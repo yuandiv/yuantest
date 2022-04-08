@@ -21,7 +21,8 @@
       <form action="../../index3.html" method="post">
         {% csrf_token %}
         <div class="input-group mb-3">
-          <input type="text" class="form-control" placeholder="Username">
+          {% comment %} <input type="text" class="form-control" placeholder="Username"> {% endcomment %}
+          {{ form.username }}
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fa fa-user"></span>
@@ -29,7 +30,8 @@
           </div>
         </div>
         <div class="input-group mb-3">
-          <input type="password" class="form-control" placeholder="Password">
+          {% comment %} <input type="password" class="form-control" placeholder="Password"> {% endcomment %}
+          {{ form.password }}
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-lock"></span>
