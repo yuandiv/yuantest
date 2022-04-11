@@ -17,12 +17,10 @@
   <div class="card">
     <div class="card-body register-card-body">
       <p class="login-box-msg">Register a new membership</p>
-
+      
       <form action="" method="post">
         {% csrf_token %}
         <div class="input-group mb-3">
-          {% comment %} <label class="bmd-label-floating">Username</label> {% endcomment %}
-          {% comment %} <input type="text" class="form-control" placeholder="Username"> {% endcomment %}
             {{ form.username }}
           <div class="input-group-append">
             <div class="input-group-text">
@@ -31,7 +29,6 @@
           </div>
         </div>
         <div class="input-group mb-3">
-          {% comment %} <input type="email" class="form-control" placeholder="Email"> {% endcomment %}
           {{ form.email }}
           <div class="input-group-append">
             <div class="input-group-text">
@@ -40,7 +37,6 @@
           </div>
         </div>
         <div class="input-group mb-3">
-          {% comment %} <input type="password" class="form-control" placeholder="Password"> {% endcomment %}
           {{ form.password1 }}
           <div class="input-group-append">
             <div class="input-group-text">
@@ -49,7 +45,6 @@
           </div>
         </div>
         <div class="input-group mb-3">
-          {% comment %} <input type="password" class="form-control" placeholder="Retype password"> {% endcomment %}
           {{ form.password2 }}
           <div class="input-group-append">
             <div class="input-group-text">
@@ -73,8 +68,13 @@
           <!-- /.col -->
         </div>
       </form>
-
       <a href="{% url 'login' %}" class="text-center">I already have a membership</a>
+      <br />
+      <h6 class="card-category">
+        {% if msg %}
+          <span class="text-danger">{{ msg | safe }}</span>
+        {% endif %}
+      </h6>
     </div>
     <!-- /.form-box -->
   </div><!-- /.card -->

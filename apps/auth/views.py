@@ -10,7 +10,6 @@ def login_view(request):
     msg = None
 
     if request.method == "POST":
-
         if form.is_valid():
             username = form.cleaned_data.get("username")
             password = form.cleaned_data.get("password")
@@ -19,34 +18,25 @@ def login_view(request):
                 login(request, user)
                 return redirect("/")
             else:
-                msg = 'Invalid credentials'
+                msg = '用户名或密码认证失败！'
         else:
-            msg = 'Error validating the form'
+            msg = '请输入有效的用户名或密码！'
 
     return render(request, "auth/login.html", {"form": form, "msg": msg})
 
 
 def register_user(request):
+    form = SignUpForm(request.POST or None)
     msg = None
     success = False
 
     if request.method == "POST":
-        form = SignUpForm(request.POST)
         if form.is_valid():
             form.save()
-            username = form.cleaned_data.get("username")
-            raw_password = form.cleaned_data.get("password1")
-            user = authenticate(username=username, password=raw_password)
-
-            msg = 'User created - please <a href="/login">login</a>.'
+            msg = '用户注册成功！'
             success = True
-
-            # return redirect("/login/")
-
         else:
-            msg = 'Form is not valid'
-    else:
-        form = SignUpForm()
+            msg = form.errors
 
     return render(request, "auth/register.html", {"form": form, "msg": msg, "success": success})
 
@@ -65,8 +55,6 @@ def forgot_password(request):
 
             msg = 'User created - please <a href="/login">login</a>.'
             success = True
-
-            # return redirect("/login/")
 
         else:
             msg = 'Form is not valid'
