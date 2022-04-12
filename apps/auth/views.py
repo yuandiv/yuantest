@@ -1,7 +1,7 @@
 # -*- encoding: utf-8 -*-
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from .forms import LoginForm, SignUpForm
+from .forms import LoginForm
 
 
 def login_view(request):
@@ -23,42 +23,3 @@ def login_view(request):
             msg = '请输入有效的用户名或密码！'
 
     return render(request, "auth/login.html", {"form": form, "msg": msg})
-
-
-def register_user(request):
-    form = SignUpForm(request.POST or None)
-    msg = None
-    success = False
-
-    if request.method == "POST":
-        if form.is_valid():
-            form.save()
-            msg = '用户注册成功！'
-            success = True
-        else:
-            msg = form.errors
-
-    return render(request, "auth/register.html", {"form": form, "msg": msg, "success": success})
-
-
-def forgot_password(request):
-    msg = None
-    success = False
-
-    if request.method == "POST":
-        form = SignUpForm(request.POST)
-        if form.is_valid():
-            form.save()
-            username = form.cleaned_data.get("username")
-            raw_password = form.cleaned_data.get("password1")
-            user = authenticate(username=username, password=raw_password)
-
-            msg = 'User created - please <a href="/login">login</a>.'
-            success = True
-
-        else:
-            msg = 'Form is not valid'
-    else:
-        form = SignUpForm()
-
-    return render(request, "auth/forgot-password.html", {"form": form, "msg": msg, "success": success})

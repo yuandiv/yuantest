@@ -1,0 +1,86 @@
+{% extends "layouts/base-site.html" %}
+{% block body_class%} login-page {% endblock %}
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+  {{ block.super }}
+{% endblock stylesheets %}
+
+
+{% block body %}
+<div class="login-box">
+  <div class="login-logo">
+    <a href=""><b>Yuan</b>TEST</a>
+  </div>
+  <!-- /.login-logo -->
+  {% block login_card %}
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Sign in to start your session</p>
+      
+
+      <form action="" method="post">
+        {% csrf_token %}
+        <div class="input-group mb-3">
+          {{ form.username }}
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fa fa-user"></span>
+            </div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          {{ form.password }}
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-lock"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-8">
+            <div class="icheck-primary">
+              <input type="checkbox" id="remember">
+              <label for="remember">
+                Remember Me
+              </label>
+            </div>
+          </div>
+          <!-- /.col -->
+          <div class="col-4">
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </div>
+          <!-- /.col -->
+        </div>
+      </form>
+
+      <p class="mb-1">
+        <a href="{% url 'forgot-password' %}">I forgot my password</a>
+      </p>
+      <p class="mb-0">
+        <a href="{% url 'register' %}" class="text-center">Register a new membership</a>
+      </p>
+    </br>
+      <h6 class="card-category">
+        {% if msg %}
+        <span class="text-danger">{{ msg | safe }}</span>
+        {% endif %}
+      </h6>
+    </div>
+    <!-- /.login-card-body -->
+  </div>
+  {% endblock login_card %}
+</div>
+
+{% endblock body %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+  {{ block.super}}
+  <script>
+    $(document).ready(function () {
+
+
+    });
+  </script>
+{% endblock javascripts %}
