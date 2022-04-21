@@ -1,5 +1,3 @@
-import hashlib
-import imp
 from django.contrib.auth.models import User, Group
 from django.contrib import auth
 from django.contrib.auth import login
