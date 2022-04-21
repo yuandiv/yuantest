@@ -6,7 +6,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.views import APIView
 from api.serializers import UserSerializer, GroupSerializer,LoginSerializer
-from api.utils.json_response import ErrorResponse
+from api.utils.json_response import SuccessResponse, ErrorResponse
 
 class UserViewSet(viewsets.ModelViewSet):
     """
@@ -35,7 +35,8 @@ class LoginAPIView(APIView):
                                      password=password)
         if user_obj:
             login(request, user_obj)
-            return redirect('/')
+            # return redirect('/')
+            return SuccessResponse(msg="OK")
         else:
             return ErrorResponse(msg="账号/密码错误")
 
