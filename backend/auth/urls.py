@@ -14,7 +14,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import include, path
-from api import views
+from auth import views
 from rest_framework import routers
 
 router = routers.SimpleRouter()
@@ -25,5 +25,6 @@ router.register(r'group',views.GroupViewSet)
 # Additionally, we include login URLs for the browsable API.
 urlpatterns = [
     path('',include(router.urls)),
-    path('login/',views.LoginAPIView.as_view()),
+    path('login/',views.LoginView.as_view()),
+    path('logout/',views.LogoutView.as_view()),
 ]

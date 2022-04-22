@@ -5,8 +5,8 @@ from django.shortcuts import redirect
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.views import APIView
-from api.serializers import UserSerializer, GroupSerializer,LoginSerializer
-from api.utils.json_response import SuccessResponse, ErrorResponse
+from auth.serializers import UserSerializer, GroupSerializer,LoginSerializer
+from auth.utils.json_response import SuccessResponse, ErrorResponse,DetailResponse
 
 class UserViewSet(viewsets.ModelViewSet):
     """
@@ -22,7 +22,7 @@ class GroupViewSet(viewsets.ModelViewSet):
     queryset = Group.objects.all()
     serializer_class = GroupSerializer
 
-class LoginAPIView(APIView):
+class LoginView(APIView):
     """接口文档的登录接口"""
     serializer_class = LoginSerializer
     authentication_classes = []
@@ -35,8 +35,11 @@ class LoginAPIView(APIView):
                                      password=password)
         if user_obj:
             login(request, user_obj)
-            # return redirect('/')
-            return SuccessResponse(msg="OK")
+            return redirect('/')
         else:
             return ErrorResponse(msg="账号/密码错误")
+
+class LogoutView(APIView):
+    def post(self, request):
+        return DetailResponse(msg="注销成功")
 
