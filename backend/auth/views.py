@@ -23,7 +23,9 @@ class GroupViewSet(viewsets.ModelViewSet):
     serializer_class = GroupSerializer
 
 class LoginView(APIView):
-    """接口文档的登录接口"""
+    """
+    登录系统
+    """
     serializer_class = LoginSerializer
     authentication_classes = []
     permission_classes = []
@@ -40,6 +42,9 @@ class LoginView(APIView):
             return ErrorResponse(msg="账号/密码错误")
 
 class LogoutView(APIView):
+    """
+    退出系统
+    """
     def post(self, request):
         return DetailResponse(msg="注销成功")
 

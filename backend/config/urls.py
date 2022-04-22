@@ -22,7 +22,7 @@ schema_view = get_swagger_view(title='Yuantest API')
 # Wire up our API using automatic URL routing.
 # Additionally, we include login URLs for the browsable API.
 urlpatterns = [
-    path('',schema_view),
+    path(r'docs/',schema_view),
     path('admin/',admin.site.urls),
     path('auth/', include('auth.urls')),
     path('api-auth/', include('rest_framework.urls', namespace='rest_framework'))
