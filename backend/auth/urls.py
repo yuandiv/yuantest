@@ -25,6 +25,8 @@ router.register(r'group',views.GroupViewSet)
 # Additionally, we include login URLs for the browsable API.
 urlpatterns = [
     path('',include(router.urls)),
+    path('captcha/',views.CaptchaView.as_view()),
     path('login/',views.LoginView.as_view()),
     path('logout/',views.LogoutView.as_view()),
+    
 ]

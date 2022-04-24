@@ -1,3 +1,4 @@
+from imp import IMP_HOOK
 from django.contrib.auth.models import User, Group
 from django.contrib import auth
 from django.contrib.auth import login
@@ -7,6 +8,8 @@ from rest_framework.decorators import action
 from rest_framework.views import APIView
 from auth.serializers import UserSerializer, GroupSerializer,LoginSerializer
 from auth.utils.json_response import SuccessResponse, ErrorResponse,DetailResponse
+from captcha.views import CaptchaStore,captcha_image
+import base64
 
 class UserViewSet(viewsets.ModelViewSet):
     """
@@ -21,6 +24,19 @@ class GroupViewSet(viewsets.ModelViewSet):
     """
     queryset = Group.objects.all()
     serializer_class = GroupSerializer
+
+class CaptchaView(APIView):
+    """
+    获取验证码。
+    """
+    def get(self, request):
+        hashkey = CaptchaStore.generate_key()
+        id = CaptchaStore.objects.filter(hashkey=hashkey).first().id
+        imgage = captcha_image(request, hashkey)
+        # 将图片转换为base64
+        image_base = base64.b64encode(imgage.content)
+        json_data = {"key": id, "image_base": "data:image/png;base64," + image_base.decode('utf-8')}
+        return SuccessResponse(data=json_data)
 
 class LoginView(APIView):
     """
