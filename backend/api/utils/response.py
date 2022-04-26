@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from rest_framework.response import Response
 
+
 class SuccessResponse(Response):
     """
     标准响应成功的返回, SuccessResponse(data)或者SuccessResponse(data=data)
