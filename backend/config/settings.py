@@ -147,10 +147,6 @@ USE_TZ = False
 
 STATIC_URL = 'static/'
 
-# # 设置django的静态文件目录
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, "static"),
-]
 
 MEDIA_ROOT = 'media'  # 项目下的目录
 MEDIA_URL = "/media/"  # 跟STATIC_URL类似，指定用户可以通过这个url找到文件
