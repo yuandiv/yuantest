@@ -1507,8 +1507,6 @@ def area_list(code_list, pcode=None, depth=1):
         if children:
             area_list(code_list=children, pcode=code, depth=depth + 1)
 
-
-
 # 项目init 初始化，默认会执行 main 方法进行初始化
 def main(reset=False):
     Initialize(reset).run()
@@ -1522,6 +1520,3 @@ def main(reset=False):
             code = ele.pop("code")
             Area.objects.update_or_create(code=code, defaults=ele)
 
-
-if __name__ == '__main__':
-    main()
