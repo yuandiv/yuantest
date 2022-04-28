@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework_swagger',
-    'rest_framework.authtoken',
+    'django_comment_migrate',
     'rest_framework',
     'django_filters',
     'corsheaders',
@@ -368,7 +368,7 @@ API_MODEL_MAP = {
     "/api/plugins_market/plugins/": "插件市场",
 }
 # 表前缀
-TABLE_PREFIX = "dvadmin_"
+TABLE_PREFIX = "yuantest_"
 DJANGO_CELERY_BEAT_TZ_AWARE = False
 CELERY_TIMEZONE = 'Asia/Shanghai'  # celery 时区问题
 # 静态页面压缩

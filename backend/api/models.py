@@ -10,7 +10,7 @@ STATUS_CHOICES = (
     (1, "启用"),
 )
 
-TABLE_PREFIX="yuantest"
+table_prefix = settings.TABLE_PREFIX  # 数据库表名前缀
 
 class CoreModel(models.Model):
     """
@@ -60,7 +60,7 @@ class Users(AbstractUser, CoreModel):
         super().set_password(hashlib.md5(raw_password.encode(encoding='UTF-8')).hexdigest())
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_users"
+        db_table = table_prefix + "system_users"
         verbose_name = '用户表'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
@@ -77,7 +77,7 @@ class Post(CoreModel):
     status = models.IntegerField(choices=STATUS_CHOICES, default=1, verbose_name="岗位状态", help_text="岗位状态")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_post"
+        db_table = table_prefix + "system_post"
         verbose_name = '岗位表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -104,7 +104,7 @@ class Role(CoreModel):
                                         help_text="关联菜单的接口按钮")
 
     class Meta:
-        db_table = TABLE_PREFIX + 'system_role'
+        db_table = table_prefix + 'system_role'
         verbose_name = '角色表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -122,7 +122,7 @@ class Dept(CoreModel):
                                db_constraint=False, null=True, blank=True, help_text="上级部门")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_dept"
+        db_table = table_prefix + "system_dept"
         verbose_name = '部门表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -133,7 +133,7 @@ class Button(CoreModel):
     value = models.CharField(max_length=64, unique=True, verbose_name="权限值", help_text="权限值")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_button"
+        db_table = table_prefix + "system_button"
         verbose_name = '权限标识表'
         verbose_name_plural = verbose_name
         ordering = ('-name',)
@@ -159,7 +159,7 @@ class Menu(CoreModel):
     visible = models.BooleanField(default=True, blank=True, verbose_name="侧边栏中是否显示", help_text="侧边栏中是否显示")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_menu"
+        db_table = table_prefix + "system_menu"
         verbose_name = '菜单表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -180,7 +180,7 @@ class MenuButton(CoreModel):
     method = models.IntegerField(default=0, verbose_name="接口请求方法", null=True, blank=True, help_text="接口请求方法")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_menu_button"
+        db_table = table_prefix + "system_menu_button"
         verbose_name = '菜单权限表'
         verbose_name_plural = verbose_name
         ordering = ('-name',)
@@ -198,7 +198,7 @@ class Dictionary(CoreModel):
     remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
-        db_table = TABLE_PREFIX + 'dictionary'
+        db_table = table_prefix + 'dictionary'
         verbose_name = "字典表"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -218,7 +218,7 @@ class OperationLog(CoreModel):
     status = models.BooleanField(default=False, verbose_name="响应状态", help_text="响应状态")
 
     class Meta:
-        db_table = TABLE_PREFIX + 'system_operation_log'
+        db_table = table_prefix + 'system_operation_log'
         verbose_name = '操作日志'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
@@ -244,7 +244,7 @@ class FileList(CoreModel):
         super(FileList, self).save(*args, **kwargs)
 
     class Meta:
-        db_table = TABLE_PREFIX + 'file_list'
+        db_table = table_prefix + 'file_list'
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
@@ -261,7 +261,7 @@ class Area(CoreModel):
                               db_constraint=False, null=True, blank=True, help_text="父地区编码")
 
     class Meta:
-        db_table = TABLE_PREFIX + "area"
+        db_table = table_prefix + "area"
         verbose_name = '地区表'
         verbose_name_plural = verbose_name
         ordering = ('code',)
@@ -282,7 +282,7 @@ class ApiWhiteList(CoreModel):
     enable_datasource = models.BooleanField(default=True, verbose_name="激活数据权限", help_text="激活数据权限", blank=True)
 
     class Meta:
-        db_table = TABLE_PREFIX + "api_white_list"
+        db_table = table_prefix + "api_white_list"
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
@@ -320,7 +320,7 @@ class SystemConfig(CoreModel):
     setting = models.JSONField(null=True, blank=True, verbose_name="配置", help_text="配置")
 
     class Meta:
-        db_table = TABLE_PREFIX + "system_config"
+        db_table = table_prefix + "system_config"
         verbose_name = '系统配置表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -352,7 +352,7 @@ class LoginLog(CoreModel):
     login_type = models.IntegerField(default=1, choices=LOGIN_TYPE_CHOICES, verbose_name="登录类型", help_text="登录类型")
 
     class Meta:
-        db_table = TABLE_PREFIX + 'system_login_log'
+        db_table = table_prefix + 'system_login_log'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
         ordering = ('-create_datetime',)
