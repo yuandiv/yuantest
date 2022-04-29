@@ -16,6 +16,7 @@ Including another URLconf
 from django.urls import include, path
 from api import views
 from rest_framework import routers
+from api.views import LoginView, CaptchaView, ApiLogin, LogoutView
 
 router = routers.SimpleRouter()
 router.register(r'menu', views.MenuViewSet)
@@ -35,13 +36,10 @@ router.register(r'system_config', views.SystemConfigViewSet)
 # Additionally, we include login URLs for the browsable API.
 urlpatterns = [
     path('',include(router.urls)),
-    # path('captcha',views.CaptchaAPIView.as_view()),
-    # path('login',views.LoginAPIView.as_view()),
-    # path('logout',views.LogoutAPIView.as_view()),
-    # path('getInfo',views.GetInfoAPIView.as_view()),
-    # path('getRouters',views.GetRoutersAPIView.as_view()),
-    # path('register',views.RegisterAPIView.as_view()),
-    # path('reset-password',views.ResetPasswordAPIView.as_view()),
+    path('apiLogin', ApiLogin.as_view()),
+    path('login', LoginView.as_view(), name='token_obtain_pair'),
+    path('logout', LogoutView.as_view(), name='token_obtain_pair'),
+    path('captcha', CaptchaView.as_view()),
     path('role/roleId_get_menu/<int:pk>/', views.RoleViewSet.as_view({'get': 'roleId_get_menu'})),
     path('menu/web_router/', views.MenuViewSet.as_view({'get': 'web_router'})),
     path('user/user_info/', views.UserViewSet.as_view({'get': 'user_info', 'put': 'update_user_info'})),

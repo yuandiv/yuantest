@@ -25,14 +25,13 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from config import settings
-from api.views import LoginView, CaptchaView, ApiLogin, LogoutView
 from api.utils.swagger import CustomOpenAPISchemaGenerator
 
 schema_view = get_schema_view(
     openapi.Info(
         title="Snippets API",
         default_version='v1',
-        description="Test description",
+        description="YuanTest测试管理平台接口",
         terms_of_service="https://www.google.com/policies/terms/",
         contact=openapi.Contact(email="contact@snippets.local"),
         license=openapi.License(name="BSD License"),
@@ -50,12 +49,7 @@ urlpatterns = [
             name='schema-json'),
     path('', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path(r'redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
+    path('token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/system/', include('api.urls')),
-    path('api/login/', LoginView.as_view(), name='token_obtain_pair'),
-    path('api/logout/', LogoutView.as_view(), name='token_obtain_pair'),
-    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     re_path(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
-    path('api/captcha/', CaptchaView.as_view()),
-    path('apiLogin/', ApiLogin.as_view()),
-    path('admin/',admin.site.urls),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + static(settings.STATIC_URL,document_root=settings.STATIC_URL)
