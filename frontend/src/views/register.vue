@@ -37,10 +37,10 @@
           <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
-      <el-form-item prop="code" v-if="captchaOnOff">
+      <el-form-item prop="captcha" v-if="captchaOnOff">
         <el-input
           size="large" 
-          v-model="registerForm.code"
+          v-model="registerForm.captcha"
           auto-complete="off"
           placeholder="验证码"
           style="width: 63%"
@@ -48,8 +48,8 @@
         >
           <template #prefix><svg-icon icon-class="validCode" class="el-input__icon input-icon" /></template>
         </el-input>
-        <div class="register-code">
-          <img :src="codeUrl" @click="getCode" class="register-code-img"/>
+        <div class="register-captcha">
+          <img :src="codeUrl" @click="getCode" class="register-captcha-img"/>
         </div>
       </el-form-item>
       <el-form-item style="width:100%;">
@@ -86,7 +86,7 @@ const registerForm = ref({
   username: "",
   password: "",
   confirmPassword: "",
-  code: "",
+  captcha: "",
   uuid: ""
 });
 
@@ -111,7 +111,7 @@ const registerRules = {
     { required: true, trigger: "blur", message: "请再次输入您的密码" },
     { required: true, validator: equalToPassword, trigger: "blur" }
   ],
-  code: [{ required: true, trigger: "change", message: "请输入验证码" }]
+  captcha: [{ required: true, trigger: "change", message: "请输入验证码" }]
 };
 
 const codeUrl = ref("");
@@ -190,7 +190,7 @@ getCode();
   text-align: center;
   color: #bfbfbf;
 }
-.register-code {
+.register-captcha {
   width: 33%;
   height: 40px;
   float: right;
@@ -211,7 +211,7 @@ getCode();
   font-size: 12px;
   letter-spacing: 1px;
 }
-.register-code-img {
+.register-captcha-img {
   height: 40px;
   padding-left: 12px;
 }

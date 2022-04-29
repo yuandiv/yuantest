@@ -25,9 +25,9 @@
           <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
-      <el-form-item prop="code" v-if="captchaOnOff">
+      <el-form-item prop="captcha" v-if="captchaOnOff">
         <el-input
-          v-model="loginForm.code"
+          v-model="loginForm.captcha"
           size="large"
           auto-complete="off"
           placeholder="验证码"
@@ -36,8 +36,8 @@
         >
           <template #prefix><svg-icon icon-class="validCode" class="el-input__icon input-icon" /></template>
         </el-input>
-        <div class="login-code">
-          <img :src="codeUrl" @click="getCode" class="login-code-img"/>
+        <div class="login-captcha">
+          <img :src="codeUrl" @click="getCode" class="login-captcha-img"/>
         </div>
       </el-form-item>
       <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox>
@@ -77,14 +77,14 @@ const loginForm = ref({
   username: "admin",
   password: "admin123",
   rememberMe: false,
-  code: "",
+  captcha: "",
   uuid: ""
 });
 
 const loginRules = {
   username: [{ required: true, trigger: "blur", message: "请输入您的账号" }],
   password: [{ required: true, trigger: "blur", message: "请输入您的密码" }],
-  code: [{ required: true, trigger: "change", message: "请输入验证码" }]
+  captcha: [{ required: true, trigger: "change", message: "请输入验证码" }]
 };
 
 const codeUrl = ref("");
@@ -186,7 +186,7 @@ getCookie();
   text-align: center;
   color: #bfbfbf;
 }
-.login-code {
+.login-captcha {
   width: 33%;
   height: 40px;
   float: right;
@@ -207,7 +207,7 @@ getCookie();
   font-size: 12px;
   letter-spacing: 1px;
 }
-.login-code-img {
+.login-captcha-img {
   height: 40px;
   padding-left: 12px;
 }
