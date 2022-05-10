@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
 import os,sys
-from .env import *
+from .db import *
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
@@ -27,8 +27,12 @@ PLUGINS_PATH = os.path.join(BASE_DIR, 'plugins')
  os.path.isdir(os.path.join(PLUGINS_PATH, ele)) and not ele.startswith('__')]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = locals().get('DEBUG', True)
-ALLOWED_HOSTS = locals().get('ALLOWED_HOSTS', ['*'])
+DEBUG = True  
+ALLOWED_HOSTS = ["*"]
+# 登录接口 /api/token/ 是否需要验证码认证，用于测试，正式环境建议取消
+LOGIN_NO_CAPTCHA_AUTH = True  
+# 启动登录详细概略获取(通过调用api获取ip详细地址)
+ENABLE_LOGIN_ANALYSIS_LOG = True 
 
 # Application definition
 
@@ -183,26 +187,18 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',  # 只有经过身份认证确定用户身份才能访问
-        # 'rest_framework.permissions.IsAdminUser', # is_staff=True才能访问 —— 管理员(员工)权限
-        # 'rest_framework.permissions.AllowAny', # 允许所有
-        # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', # 有身份 或者 只读访问(self.list,self.retrieve)
+        # 只有经过身份认证确定用户身份才能访问
+        'rest_framework.permissions.IsAuthenticated',  
+        # is_staff=True才能访问 —— 管理员(员工)权限
+        # 'rest_framework.permissions.IsAdminUser', 
+        # 允许所有
+        # 'rest_framework.permissions.AllowAny', 
+        # 有身份 或者 只读访问(self.list,self.retrieve)
+        # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', 
     ],
     'EXCEPTION_HANDLER': 'api.utils.exception.CustomExceptionHandler',  # 自定义的异常处理
 }
 
-# REST_FRAMEWORK = {
-#     'DEFAULT_SCHEMA_CLASS':'rest_framework.schemas.coreapi.AutoSchema',
-#     'DEFAULT_AUTHENTICATION_CLASSES': (
-#         'rest_framework.authentication.BasicAuthentication',
-#         'rest_framework.authentication.SessionAuthentication',
-#         'rest_framework.authentication.TokenAuthentication',
-#     ),
-#     'DEFAULT_PERMISSION_CLASSES': [
-#         # 'rest_framework.permissions.IsAuthenticated'
-#     ],
-#     'PAGE_SIZE': 10
-# }
 # ================================================= #
 # ******************** 登录方式配置 **************** #
 # ================================================= #
@@ -369,13 +365,15 @@ API_MODEL_MAP = {
 # 表前缀
 TABLE_PREFIX = "yuantest_"
 DJANGO_CELERY_BEAT_TZ_AWARE = False
-CELERY_TIMEZONE = 'Asia/Shanghai'  # celery 时区问题
+# celery 时区问题
+CELERY_TIMEZONE = 'Asia/Shanghai'  
 # 静态页面压缩
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 # 初始化需要执行的列表，用来初始化后执行
 INITIALIZE_RESET_LIST = []
-ALL_MODELS_OBJECTS = []  # 所有app models 对象
+# 所有app models 对象
+ALL_MODELS_OBJECTS = []  
 # api 插件
 REGISTER_PLUGINS = (
-    # ""
+
 )

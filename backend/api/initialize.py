@@ -12,7 +12,7 @@ from django.db import connection
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 django.setup()
 from api.models import Dept, Button, Menu, MenuButton, Role, Users,Area
-from config.env import BASE_DIR
+from config.db import BASE_DIR
 
 area_code_list = []
 
