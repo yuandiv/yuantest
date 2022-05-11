@@ -1,6 +1,5 @@
 import base64
 import hashlib
-from uuid import uuid4
 from rest_framework import status
 from django.contrib.auth.models import User
 from django.contrib import auth
@@ -55,18 +54,16 @@ class CaptchaView(APIView):
     def get(self, request):
         hashkey = CaptchaStore.generate_key()
         id = CaptchaStore.objects.filter(hashkey=hashkey).first().id
-        imgage = captcha_image(request, hashkey)
-        # 将图片转换为base64
-        image_base = base64.b64encode(imgage.content)
-        json_data = {"key": id, "image_base": "data:image/png;base64," + image_base.decode('utf-8')}
+        # 获取图片，并将图片转换为base64
+        image_base = base64.b64encode(captcha_image(request, hashkey).content)
         data = {
             "msg":"操作成功",
+            # "img":"data:image/png;base64," + image_base.decode('utf-8'),
             "img":image_base.decode('utf-8'),
             "code":200,
             "captchaOnOff":True,
-            "uuid":uuid4()
+            "id":id
             }
-        # return SuccessResponse(data=json_data)
         return Response(data=data,status=status.HTTP_200_OK)
 
 class LoginView(TokenObtainPairView):

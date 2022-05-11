@@ -15,6 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # mysql 设置
 # DATABASE_ENGINE = "django.db.backends.mysql"
 
+# postgresql 设置
 DATABASE_ENGINE = 'django.db.backends.postgresql'
 # 数据库名称
 DATABASE_NAME = 'yuantest' 
