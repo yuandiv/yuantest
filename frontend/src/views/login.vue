@@ -78,7 +78,7 @@ const loginForm = ref({
   password: "admin123",
   rememberMe: false,
   captcha: "",
-  uuid: ""
+  id: ""
 });
 
 const loginRules = {
@@ -129,7 +129,7 @@ function getCode() {
     captchaOnOff.value = res.captchaOnOff === undefined ? true : res.captchaOnOff;
     if (captchaOnOff.value) {
       codeUrl.value = "data:image/gif;base64," + res.img;
-      loginForm.value.uuid = res.uuid;
+      loginForm.value.id = res.id;
     }
   });
 }
