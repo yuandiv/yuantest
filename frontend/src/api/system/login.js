@@ -1,12 +1,12 @@
 import request from '@/utils/request'
 
 // 登录方法
-export function login(username, password, captcha, uuid) {
+export function login(username, password, captcha, id) {
   const data = {
     username,
     password,
     captcha,
-    uuid
+    id
   }
   return request({
     url: '/system/login',

@@ -87,7 +87,7 @@ const registerForm = ref({
   password: "",
   confirmPassword: "",
   captcha: "",
-  uuid: ""
+  id: ""
 });
 
 const equalToPassword = (rule, value, callback) => {
@@ -145,7 +145,7 @@ function getCode() {
     captchaOnOff.value = res.captchaOnOff === undefined ? true : res.captchaOnOff;
     if (captchaOnOff.value) {
       codeUrl.value = "data:image/gif;base64," + res.img;
-      registerForm.value.uuid = res.uuid;
+      registerForm.value.id = res.id;
     }
   });
 }
