@@ -35,9 +35,9 @@ const user = {
       const username = userInfo.username.trim()
       const password = userInfo.password
       const captcha = userInfo.captcha
-      const uuid = userInfo.uuid
+      const id = userInfo.id
       return new Promise((resolve, reject) => {
-        login(username, password, captcha, uuid).then(res => {
+        login(username, password, captcha, id).then(res => {
           setToken(res.token)
           commit('SET_TOKEN', res.token)
           resolve()
