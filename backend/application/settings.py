@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'django_filters',
     'corsheaders',  # 注册跨域app
-    'dvadmin.system',
+    'api.system',
     'drf_yasg',
     'captcha',
 ]
@@ -64,7 +64,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'dvadmin.utils.middleware.ApiLoggingMiddleware',
+    'api.utils.middleware.ApiLoggingMiddleware',
 ]
 
 ROOT_URLCONF = 'application.urls'
@@ -247,11 +247,11 @@ REST_FRAMEWORK = {
     'DATE_FORMAT': "%Y-%m-%d",
     'DEFAULT_FILTER_BACKENDS': (
         # 'django_filters.rest_framework.DjangoFilterBackend',
-        'dvadmin.utils.filters.CustomDjangoFilterBackend',
+        'api.utils.filters.CustomDjangoFilterBackend',
         'rest_framework.filters.SearchFilter',
         'rest_framework.filters.OrderingFilter',
     ),
-    'DEFAULT_PAGINATION_CLASS': 'dvadmin.utils.pagination.CustomPagination',  # 自定义分页
+    'DEFAULT_PAGINATION_CLASS': 'api.utils.pagination.CustomPagination',  # 自定义分页
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
@@ -262,14 +262,14 @@ REST_FRAMEWORK = {
         # 'rest_framework.permissions.AllowAny', # 允许所有
         # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', # 有身份 或者 只读访问(self.list,self.retrieve)
     ],
-    'EXCEPTION_HANDLER': 'dvadmin.utils.exception.CustomExceptionHandler',  # 自定义的异常处理
+    'EXCEPTION_HANDLER': 'api.utils.exception.CustomExceptionHandler',  # 自定义的异常处理
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
 # ================================================= #
 
 AUTHENTICATION_BACKENDS = [
-    'dvadmin.utils.backends.CustomBackend'
+    'api.utils.backends.CustomBackend'
 ]
 # ================================================= #
 # ****************** simplejwt配置 ***************** #
@@ -313,7 +313,7 @@ SWAGGER_SETTINGS = {
     'OPERATIONS_SORTER': 'alpha',
     'VALIDATOR_URL': None,
     'AUTO_SCHEMA_TYPE': 2,  # 分组根据url层级分，0、1 或 2 层
-    'DEFAULT_AUTO_SCHEMA_CLASS': 'dvadmin.utils.swagger.CustomSwaggerAutoSchema',
+    'DEFAULT_AUTO_SCHEMA_CLASS': 'api.utils.swagger.CustomSwaggerAutoSchema',
 }
 
 # ================================================= #
@@ -348,7 +348,7 @@ API_MODEL_MAP = {
     "/api/plugins_market/plugins/": "插件市场",
 }
 # 表前缀
-TABLE_PREFIX = "dvadmin_"
+TABLE_PREFIX = "api_"
 DJANGO_CELERY_BEAT_TZ_AWARE = False
 CELERY_TIMEZONE = 'Asia/Shanghai'  # celery 时区问题
 # 静态页面压缩
@@ -356,7 +356,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 # 初始化需要执行的列表，用来初始化后执行
 INITIALIZE_RESET_LIST = []
 ALL_MODELS_OBJECTS = []  # 所有app models 对象
-# dvadmin 插件
+# api 插件
 REGISTER_PLUGINS = (
     # ""
 )

@@ -9,7 +9,7 @@ export function login(username, password, captcha, id) {
     id
   }
   return request({
-    url: '/system/login',
+    url: '/login',
     headers: {
       isToken: false
     },
@@ -21,7 +21,7 @@ export function login(username, password, captcha, id) {
 // 注册方法
 export function register(data) {
   return request({
-    url: '/system/register',
+    url: '/register',
     headers: {
       isToken: false
     },
@@ -33,7 +33,7 @@ export function register(data) {
 // 获取用户详细信息
 export function getInfo() {
   return request({
-    url: '/system/getInfo',
+    url: '/getInfo',
     method: 'get'
   })
 }
@@ -49,7 +49,7 @@ export function logout() {
 // 获取验证码
 export function getCodeImg() {
   return request({
-    url: '/system/captcha',
+    url: '/captcha',
     headers: {
       isToken: false
     },
