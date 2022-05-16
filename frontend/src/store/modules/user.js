@@ -36,6 +36,7 @@ const user = {
       const password = userInfo.password
       const captcha = userInfo.captcha
       const id = userInfo.id
+      console.log(password)
       return new Promise((resolve, reject) => {
         login(username, password, captcha, id).then(res => {
           setToken(res.token)
