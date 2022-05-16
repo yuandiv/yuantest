@@ -1,20 +1,20 @@
-from api.system.models import ApiWhiteList
+from api.system.models import WhiteList
 from api.utils.serializers import CustomModelSerializer
 from api.utils.viewset import CustomModelViewSet
 
 
-class ApiWhiteListSerializer(CustomModelSerializer):
+class WhiteListSerializer(CustomModelSerializer):
     """
     接口白名单-序列化器
     """
 
     class Meta:
-        model = ApiWhiteList
+        model = WhiteList
         fields = "__all__"
         read_only_fields = ["id"]
 
 
-class ApiWhiteListViewSet(CustomModelViewSet):
+class WhiteListViewSet(CustomModelViewSet):
     """
     接口白名单
     list:查询
@@ -23,6 +23,6 @@ class ApiWhiteListViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = ApiWhiteList.objects.all()
-    serializer_class = ApiWhiteListSerializer
+    queryset = WhiteList.objects.all()
+    serializer_class = WhiteListSerializer
     # permission_classes = []

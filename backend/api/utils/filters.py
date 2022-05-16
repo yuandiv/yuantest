@@ -14,7 +14,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from django_filters.utils import get_model_field
 from rest_framework.filters import BaseFilterBackend
 
-from api.system.models import Dept, ApiWhiteList
+from api.system.models import Dept, WhiteList
 
 
 def get_dept(dept_id: int, dept_all_list=None, dept_list=None):
@@ -57,12 +57,12 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
         methodList = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
         method = methodList.index(method)
         # ***接口白名单***
-        api_white_list = ApiWhiteList.objects.filter(enable_datasource=False).values(permission__api=F('url'),
+        white_list = WhiteList.objects.filter(enable_datasource=False).values(permission__api=F('url'),
                                                                                      permission__method=F('method'))
-        api_white_list = [
+        white_list = [
             str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for item
-            in api_white_list if item.get('permission__api')]
-        for item in api_white_list:
+            in white_list if item.get('permission__api')]
+        for item in white_list:
             new_api = api + ":" + str(method)
             matchObj = re.match(item, new_api, re.M | re.I)
             if matchObj is None:

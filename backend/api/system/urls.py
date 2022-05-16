@@ -1,7 +1,7 @@
 from django.urls import path
 from rest_framework import routers
 
-from api.system.views.api_white_list import ApiWhiteListViewSet
+from api.system.views.white_list import WhiteListViewSet
 from api.system.views.area import AreaViewSet
 from api.system.views.button import ButtonViewSet
 from api.system.views.dept import DeptViewSet
@@ -26,7 +26,7 @@ system_url.register(r'operation_log', OperationLogViewSet)
 system_url.register(r'dictionary', DictionaryViewSet)
 system_url.register(r'area', AreaViewSet)
 system_url.register(r'file', FileViewSet)
-system_url.register(r'api_white_list', ApiWhiteListViewSet)
+system_url.register(r'white_list', WhiteListViewSet)
 system_url.register(r'system_config', SystemConfigViewSet)
 
 urlpatterns = [

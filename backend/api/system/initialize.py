@@ -341,9 +341,9 @@ class Initialize(CoreInitialize):
                 "name": "接口白名单",
                 "sort": 7,
                 "is_link": 0,
-                "web_path": "/apiWhiteList",
-                "component": "system/whiteList/index",
-                "component_name": "whiteList",
+                "web_path": "/WhiteList",
+                "component": "system/white_list/index",
+                "component_name": "white_list",
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
@@ -963,7 +963,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "编辑",
                 "value": "Update",
-                "api": "/api/system/api_white_list/{id}/",
+                "api": "/api/system/white_list/{id}/",
                 "method": 2,
                 "creator_id": 1,
                 "menu_id": 9
@@ -977,7 +977,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "查询",
                 "value": "Search",
-                "api": "/api/system/api_white_list/",
+                "api": "/api/system/white_list/",
                 "method": 0,
                 "creator_id": 1,
                 "menu_id": 9
@@ -991,7 +991,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "详情",
                 "value": "Retrieve",
-                "api": "/api/system/api_white_list/{id}/",
+                "api": "/api/system/white_list/{id}/",
                 "method": 0,
                 "creator_id": 1,
                 "menu_id": 9
@@ -1005,7 +1005,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "新增",
                 "value": "Create",
-                "api": "/api/system/api_white_list/",
+                "api": "/api/system/white_list/",
                 "method": 1,
                 "creator_id": 1,
                 "menu_id": 9
@@ -1019,7 +1019,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "删除",
                 "value": "Delete",
-                "api": "/api/system/api_white_list/{id}/",
+                "api": "/api/system/white_list/{id}/",
                 "method": 3,
                 "creator_id": 1,
                 "menu_id": 9

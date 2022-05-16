@@ -6,7 +6,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.db.models import F
 from rest_framework.permissions import BasePermission
 
-from api.system.models import ApiWhiteList
+from api.system.models import WhiteList
 
 
 def ValidationApi(reqApi, validApi):
@@ -77,10 +77,10 @@ class CustomPermission(BasePermission):
             methodList = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
             method = methodList.index(method)
             # ***接口白名单***
-            api_white_list = ApiWhiteList.objects.values(permission__api=F('url'), permission__method=F('method'))
-            api_white_list = [
+            white_list = WhiteList.objects.values(permission__api=F('url'), permission__method=F('method'))
+            white_list = [
                 str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
-                item in api_white_list if item.get('permission__api')]
+                item in white_list if item.get('permission__api')]
             # ********#
             if not hasattr(request.user, "role"):
                 return False
@@ -89,7 +89,7 @@ class CustomPermission(BasePermission):
                 str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
                 item in
                        userApiList if item.get('permission__api')]
-            new_api_ist =  api_white_list + ApiList
+            new_api_ist =  white_list + ApiList
             new_api = api + ":" + str(method)
             for item in new_api_ist:
                 matchObj = re.match(item, new_api, re.M | re.I)
