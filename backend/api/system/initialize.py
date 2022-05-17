@@ -1352,7 +1352,7 @@ class Initialize(CoreInitialize):
         """
         data = [
             {
-                "password": "pbkdf2_sha256$260000$g17x5wlSiW1FZAh1Eudchw$ZeSAqj3Xak0io8v/pmPW0BX9EX5R2zFXDwbbD68oBFk=",
+                "password": "pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=",
                 "last_login": None,
                 "is_superuser": 1,
                 "first_name": "",
@@ -1375,7 +1375,7 @@ class Initialize(CoreInitialize):
                 "dept_id": 1
             },
             {
-                "password": "pbkdf2_sha256$260000$g17x5wlSiW1FZAh1Eudchw$ZeSAqj3Xak0io8v/pmPW0BX9EX5R2zFXDwbbD68oBFk=",
+                "password": "pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=",
                 "last_login": None,
                 "is_superuser": 0,
                 "first_name": "",

@@ -298,7 +298,7 @@ SWAGGER_SETTINGS = {
     },
     # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
 
-    'LOGIN_URL': 'apiLogin/',
+    'LOGIN_URL': 'api/system/api_login',
     # 'LOGIN_URL': 'rest_framework:login',
     'LOGOUT_URL': 'rest_framework:logout',
     # 'DOC_EXPANSION': None,

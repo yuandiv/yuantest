@@ -23,7 +23,6 @@ from rest_framework_simplejwt.views import (
 )
 
 from application import settings
-from api.system.views.login import LoginView, CaptchaView, ApiLogin, LogoutView
 from api.utils.swagger import CustomOpenAPISchemaGenerator
 
 schema_view = get_schema_view(
@@ -47,11 +46,8 @@ urlpatterns = [
     path('', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
     path(r'redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
     path('api/system/', include('api.system.urls')),
-    path('api/login', LoginView.as_view(), name='token_obtain_pair'),
-    path('api/logout/', LogoutView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     re_path(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
-    path('api/captcha/', CaptchaView.as_view()),
-    path('apiLogin/', ApiLogin.as_view()),
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + static(settings.STATIC_URL,
-                                                                                      document_root=settings.STATIC_URL)
+] + \
+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
+static(settings.STATIC_URL,document_root=settings.STATIC_URL)

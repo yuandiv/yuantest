@@ -27,6 +27,9 @@ from rest_framework.response import Response
 
 
 class CaptchaView(APIView):
+    """
+    获取验证码接口
+    """
     authentication_classes = []
     permission_classes = []
 
@@ -90,7 +93,7 @@ class LoginSerializer(TokenObtainPairSerializer):
                 else:
                     self.image_code and self.image_code.delete()
                     raise CustomValidationError("图片验证码错误")
-        # data = super().validate(attrs)
+        data = super().validate(attrs)
         data = attrs
         data['name'] = self.user.name
         data['userId'] = self.user.id
@@ -154,6 +157,7 @@ class LoginTokenView(TokenObtainPairView):
 
 
 class LogoutView(APIView):
+    """退出接口"""
     def post(self, request):
         return DetailResponse(msg="注销成功")
 

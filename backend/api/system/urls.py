@@ -14,6 +14,7 @@ from api.system.views.operation_log import OperationLogViewSet
 from api.system.views.role import RoleViewSet
 from api.system.views.system_config import SystemConfigViewSet
 from api.system.views.user import UserViewSet
+from api.system.views.login import LoginView, CaptchaView, ApiLogin, LogoutView
 
 system_url = routers.SimpleRouter()
 system_url.register(r'menu', MenuViewSet)
@@ -43,5 +44,9 @@ urlpatterns = [
     path('system_config/get_relation_info/', SystemConfigViewSet.as_view({'get': 'get_relation_info'})),
     path('login_log/', LoginLogViewSet.as_view({'get': 'list'})),
     path('login_log/<int:pk>/', LoginLogViewSet.as_view({'get': 'retrieve'})),
+    path('login', LoginView.as_view(), name='token_obtain_pair'),
+    path('logout', LogoutView.as_view(), name='token_obtain_pair'),
+    path('captcha', CaptchaView.as_view()),
+    path('api_login', ApiLogin.as_view()),
 ]
 urlpatterns += system_url.urls
