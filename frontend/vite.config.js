@@ -28,12 +28,13 @@ export default defineConfig(({ mode, command }) => {
       port: 80,
       host: true,
       open: true,
+      // 为开发服务器配置自定义代理规则
       proxy: {
-        // https://cn.vitejs.dev/config/#server-proxy
         '/api': {
+          // 后台地址
           target: 'http://localhost:8000',
           changeOrigin: true,
-          // rewrite: (p) => p.replace(/^\/api/, '')
+          rewrite: (path) => path.replace(/^\/api/, '')
         }
       }
     },

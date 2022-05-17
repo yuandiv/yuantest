@@ -12,10 +12,10 @@ def get_summary(string):
         return result[0]
 
 class CustomSwaggerAutoSchema(SwaggerAutoSchema):
+    # 设置swagger接口显示
     def get_tags(self, operation_keys=None):
         tags = super().get_tags(operation_keys)
         if "api" in tags and operation_keys:
-            #  `operation_keys` 内容像这样 ['v1', 'prize_join_log', 'create']
             tags[0] = operation_keys[SWAGGER_SETTINGS.get('AUTO_SCHEMA_TYPE', 2)]
         return tags
 
