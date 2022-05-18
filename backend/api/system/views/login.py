@@ -18,7 +18,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 
 from application import settings
 from api.system.models import Users
-from api.utils.json_response import SuccessResponse, ErrorResponse, DetailResponse
+from api.utils.json_response import JsonResponse
 from api.utils.request_util import save_login_log
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError
@@ -48,7 +48,7 @@ class CaptchaView(APIView):
         # 将图片转换为base64
         image_base = base64.b64encode(imgage.content)
         # json_data = {"key": id, "image_base": "data:image/png;base64," + image_base.decode('utf-8')}
-        # return SuccessResponse(data=json_data)
+        # return JsonResponse(data=json_data)
         data = {
             "msg":"操作成功",
             # "img":"data:image/png;base64," + image_base.decode('utf-8'),
@@ -154,7 +154,7 @@ class LoginTokenView(TokenObtainPairView):
 class LogoutView(APIView):
     """退出接口"""
     def post(self, request):
-        return DetailResponse(msg="注销成功")
+        return JsonResponse(msg="注销成功")
 
 
 class ApiLoginSerializer(CustomModelSerializer):
@@ -182,4 +182,4 @@ class ApiLogin(APIView):
             login(request, user_obj)
             return redirect('/')
         else:
-            return ErrorResponse(msg="账号/密码错误")
+            return JsonResponse(msg="账号/密码错误")

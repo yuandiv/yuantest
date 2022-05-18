@@ -54,6 +54,6 @@ export function getCodeImg() {
       isToken: false
     },
     method: 'get',
-    timeout: 2000
+    timeout: 20000
   })
 }

@@ -8,10 +8,12 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 
 from api.system.models import Users
-from api.utils.json_response import ErrorResponse, DetailResponse
+from api.utils.json_response import JsonResponse
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomUniqueValidator
 from api.utils.viewset import CustomModelViewSet
+from django.core import serializers as se
+
 
 
 class UserSerializer(CustomModelSerializer):
@@ -77,7 +79,8 @@ class ExportUserProfileSerializer(CustomModelSerializer):
     """
     用户导出 序列化器
     """
-    last_login = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
+    last_login = serializers.DateTimeField(
+        format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
     dept__deptName = serializers.CharField(source='dept.deptName', default='')
     dept__owner = serializers.CharField(source='dept.owner', default='')
     gender = serializers.CharField(source='get_gender_display', read_only=True)
@@ -92,7 +95,8 @@ class UserProfileImportSerializer(CustomModelSerializer):
 
     def save(self, **kwargs):
         data = super().save(**kwargs)
-        password = hashlib.new('md5', str(self.initial_data.get('password', '')).encode(encoding='UTF-8')).hexdigest()
+        password = hashlib.new('md5', str(self.initial_data.get(
+            'password', '')).encode(encoding='UTF-8')).hexdigest()
         data.set_password(password)
         data.save()
         return data
@@ -102,13 +106,16 @@ class UserProfileImportSerializer(CustomModelSerializer):
         if type(data) is dict:
             data['role'] = str(data['role']).split(',')
             data['dept_id'] = str(data['dept']).split(',')
-            data['gender'] = {'男': '1', '女': '0', '未知': '2'}.get(data['gender'])
-            data['is_active'] = {'启用': True, '禁用': False}.get(data['is_active'])
+            data['gender'] = {'男': '1', '女': '0',
+                              '未知': '2'}.get(data['gender'])
+            data['is_active'] = {'启用': True,
+                                 '禁用': False}.get(data['is_active'])
         return super().run_validation(data)
 
     class Meta:
         model = Users
-        exclude = ('password', 'post', 'user_permissions', 'groups', 'is_superuser', 'date_joined')
+        exclude = ('password', 'post', 'user_permissions',
+                   'groups', 'is_superuser', 'date_joined')
 
 
 class UserViewSet(CustomModelViewSet):
@@ -124,7 +131,8 @@ class UserViewSet(CustomModelViewSet):
     serializer_class = UserSerializer
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
-    filter_fields = ['name', 'username', 'gender', 'is_active', 'dept', 'user_type']
+    filter_fields = ['name', 'username', 'gender',
+                     'is_active', 'dept', 'user_type']
     # filter_fields = {
     #     'name': ['icontains'],
     #     'username': ['icontains'],
@@ -134,7 +142,8 @@ class UserViewSet(CustomModelViewSet):
     # }
     search_fields = ['username', 'name', 'gender', 'dept__name', 'role__name']
     # 导出
-    export_field_label = ['用户账号', '用户名称', '用户邮箱', '手机号码', '用户性别', '帐号状态', '最后登录时间', '部门名称', '部门负责人']
+    export_field_label = ['用户账号', '用户名称', '用户邮箱', '手机号码',
+                          '用户性别', '帐号状态', '最后登录时间', '部门名称', '部门负责人']
     export_serializer_class = ExportUserProfileSerializer
     # 导入
     import_serializer_class = UserProfileImportSerializer
@@ -147,20 +156,28 @@ class UserViewSet(CustomModelViewSet):
         """获取当前用户信息"""
         user = request.user
         result = {
-            "name": user.name,
-            "mobile": user.mobile,
-            "gender": user.gender,
-            "email": user.email,
-            'avatar':user.avatar
+            "permissions": ["*:*:*"],
+            "roles": ["admin"],
+            "user": {
+                'admin':user.is_superuser,
+                'avatar':user.avatar,
+                'createBy':user.creator,
+                'createTime':user.create_datetime,
+                'delFlag':'0',
+                'dept':{
+                    'parent':user.dept.parent,
+
+                }
+            }
         }
-        return DetailResponse(data=result, msg="获取成功")
+        return JsonResponse(data=result, msg="获取成功")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
     def update_user_info(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
-        return DetailResponse(data=None, msg="修改成功")
+        return JsonResponse(data=None, msg="修改成功")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
     def change_password(self, request, *args, **kwargs):
@@ -172,15 +189,15 @@ class UserViewSet(CustomModelViewSet):
         new_pwd2 = data.get('newPassword2')
         if instance:
             if new_pwd != new_pwd2:
-                return ErrorResponse(msg="两次密码不匹配")
+                return JsonResponse(msg="两次密码不匹配")
             elif instance.check_password(old_pwd):
                 instance.password = make_password(new_pwd)
                 instance.save()
-                return DetailResponse(data=None, msg="修改成功")
+                return JsonResponse(data=None, msg="修改成功")
             else:
-                return ErrorResponse(msg="旧密码不正确")
+                return JsonResponse(msg="旧密码不正确")
         else:
-            return ErrorResponse(msg="未获取到用户")
+            return JsonResponse(msg="未获取到用户")
 
     @action(methods=['PUT'], detail=True)
     def reset_password(self, request, pk):
@@ -193,10 +210,10 @@ class UserViewSet(CustomModelViewSet):
         new_pwd2 = data.get('newPassword2')
         if instance:
             if new_pwd != new_pwd2:
-                return ErrorResponse(msg="两次密码不匹配")
+                return JsonResponse(msg="两次密码不匹配")
             else:
                 instance.password = make_password(new_pwd)
                 instance.save()
-                return DetailResponse(data=None, msg="修改成功")
+                return JsonResponse(data=None, msg="修改成功")
         else:
-            return ErrorResponse(msg="未获取到用户")
+            return JsonResponse(msg="未获取到用户")

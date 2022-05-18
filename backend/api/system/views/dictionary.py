@@ -3,7 +3,7 @@
 from rest_framework import serializers
 
 from api.system.models import Dictionary
-from api.utils.json_response import SuccessResponse
+from api.utils.json_response import JsonResponse
 from api.utils.serializers import CustomModelSerializer
 from api.utils.viewset import CustomModelViewSet
 

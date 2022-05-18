@@ -9,7 +9,7 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 from rest_framework.request import Request
 
 from api.utils.import_export import import_to_data
-from api.utils.json_response import DetailResponse
+from api.utils.json_response import JsonResponse
 from api.utils.request_util import get_verbose_name
 
 
@@ -75,7 +75,7 @@ class ImportSerializerMixin:
             serializer = self.import_serializer_class(instance, data=ele)
             serializer.is_valid(raise_exception=True)
             serializer.save()
-        return DetailResponse(msg=f"导入成功！")
+        return JsonResponse(msg=f"导入成功！")
 
 
 class ExportSerializerMixin:

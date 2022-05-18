@@ -8,7 +8,7 @@ from rest_framework import exceptions
 from rest_framework.exceptions import APIException as DRFAPIException, AuthenticationFailed
 from rest_framework.views import set_rollback
 
-from api.utils.json_response import ErrorResponse
+from api.utils.json_response import JsonResponse
 
 logger = logging.getLogger(__name__)
 
@@ -48,4 +48,4 @@ def CustomExceptionHandler(ex, context):
     # for key in errorMsg:
     #     msg = errorMsg[key][0]
 
-    return ErrorResponse(msg=msg, code=code)
+    return JsonResponse(msg=msg, code=code)

@@ -2,7 +2,7 @@
 from rest_framework import serializers
 
 from api.system.models import Dept
-from api.utils.json_response import SuccessResponse
+from api.utils.json_response import JsonResponse
 from api.utils.serializers import CustomModelSerializer
 from api.utils.viewset import CustomModelViewSet
 
@@ -56,4 +56,4 @@ class DeptViewSet(CustomModelViewSet):
     #         serializer = self.get_serializer(page, many=True, request=request)
     #         return self.get_paginated_response(serializer.data)
     #     serializer = self.get_serializer(queryset, many=True, request=request)
-    #     return SuccessResponse(data=serializer.data, msg="获取成功")
+    #     return JsonResponse(data=serializer.data, msg="获取成功")

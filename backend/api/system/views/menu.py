@@ -4,7 +4,7 @@ from rest_framework import serializers
 from rest_framework.decorators import action
 
 from api.system.models import Menu, MenuButton, Button
-from api.utils.json_response import SuccessResponse
+from api.utils.json_response import JsonResponse
 from api.utils.serializers import CustomModelSerializer
 from api.utils.viewset import CustomModelViewSet
 
@@ -94,4 +94,4 @@ class MenuViewSet(CustomModelViewSet):
             queryset = Menu.objects.filter(id__in=menuIds, status=1)
         serializer = WebRouterSerializer(queryset, many=True, request=request)
         data = serializer.data
-        return SuccessResponse(data=data,total=len(data),msg="获取成功")
+        return JsonResponse(data=data,total=len(data),msg="获取成功")

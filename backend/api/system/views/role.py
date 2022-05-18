@@ -8,7 +8,7 @@ from api.system.models import Role, Menu
 from api.system.views.dept import DeptSerializer
 from api.system.views.menu import MenuSerializer
 from api.system.views.menu_button import MenuButtonSerializer
-from api.utils.json_response import SuccessResponse
+from api.utils.json_response import JsonResponse
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomUniqueValidator
 from api.utils.viewset import CustomModelViewSet
@@ -83,5 +83,5 @@ class RoleViewSet(CustomModelViewSet):
         # queryset = instance.menu.all()
         queryset = Menu.objects.filter(status=1).all()
         serializer = MenuPermissonSerializer(queryset, many=True)
-        return SuccessResponse(data=serializer.data)
+        return JsonResponse(data=serializer.data)
 
