@@ -94,20 +94,15 @@ class LoginSerializer(TokenObtainPairSerializer):
                     self.image_code and self.image_code.delete()
                     raise CustomValidationError("图片验证码错误")
         data = super().validate(attrs)
-        data = attrs
-        data['name'] = self.user.name
-        data['userId'] = self.user.id
-        data['avatar'] = self.user.avatar
         request = self.context.get('request')
         request.user = self.user
         # 记录登录日志
         save_login_log(request=request)
         return {
-            "code": 2000,
-            "msg": "请求成功",
-            "data": data
+            "code": status.HTTP_200_OK,
+            "msg": "操作成功",
+            "token": data.get('access')
         }
-
 
 class LoginView(TokenObtainPairView):
     """

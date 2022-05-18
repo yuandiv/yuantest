@@ -282,7 +282,7 @@ SIMPLE_JWT = {
     # token刷新后的有效时间
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
     # 设置前缀
-    'AUTH_HEADER_TYPES': ('JWT',),
+    'AUTH_HEADER_TYPES': ('Bearer',),
     'ROTATE_REFRESH_TOKENS': True,
 }
 
@@ -298,12 +298,12 @@ SWAGGER_SETTINGS = {
     },
     # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
 
-    'LOGIN_URL': 'api/system/api_login',
+    'LOGIN_URL': 'system/api_login',
     # 'LOGIN_URL': 'rest_framework:login',
     'LOGOUT_URL': 'rest_framework:logout',
     # 'DOC_EXPANSION': None,
     # 'SHOW_REQUEST_HEADERS':True,
-    # 'USE_SESSION_AUTH': True,
+    'USE_SESSION_AUTH': True,
     # 'DOC_EXPANSION': 'list',
     # 接口文档中方法列表以首字母升序排列
     'APIS_SORTER': 'alpha',

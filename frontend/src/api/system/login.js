@@ -33,7 +33,7 @@ export function register(data) {
 // 获取用户详细信息
 export function getInfo() {
   return request({
-    url: '/system/getInfo',
+    url: '/system/user/user_info',
     method: 'get'
   })
 }
@@ -54,6 +54,6 @@ export function getCodeImg() {
       isToken: false
     },
     method: 'get',
-    timeout: 20000
+    timeout: 2000
   })
 }
