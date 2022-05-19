@@ -167,7 +167,12 @@ class UserViewSet(CustomModelViewSet):
                 'dept':{
                     'parent':user.dept.parent,
 
-                }
+                },
+                'dept_id':user.dept_id,
+                'email':user.email,
+                'loginDate':user.last_login,
+                'username':user.name,
+
             }
         }
         return JsonResponse(data=result, msg="获取成功")
