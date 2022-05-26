@@ -15,7 +15,7 @@ class CustomPagination(PageNumberPagination):
     django_paginator_class = DjangoPaginator
 
     def get_paginated_response(self, data):
-        code = 2000
+        code = 200
         msg = 'success'
         res = {
             "page": int(self.get_page_number(self.request, paginator)) or 1,
@@ -24,7 +24,7 @@ class CustomPagination(PageNumberPagination):
             "data": data
         }
         if not data:
-            code = 2000
+            code = 200
             msg = "暂无数据"
             res['data'] = []
 

@@ -129,7 +129,7 @@ class LoginTokenSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         if not getattr(settings, 'LOGIN_NO_CAPTCHA_AUTH', False):
             return {
-                "code": 4000,
+                "code": 500,
                 "msg": "该接口暂未开通!",
                 "data": None
             }
@@ -137,7 +137,7 @@ class LoginTokenSerializer(TokenObtainPairSerializer):
         data['name'] = self.user.name
         data['userId'] = self.user.id
         return {
-            "code": 2000,
+            "code": 200,
             "msg": "请求成功",
             "data": data
         }

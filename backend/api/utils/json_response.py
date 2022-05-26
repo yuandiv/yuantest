@@ -10,17 +10,17 @@ class JsonResponse(Response):
 
     def __init__(self, paging=False,code=200, data=None, msg='操作成功', status=None, template_name=None, headers=None, exception=False,
                  content_type=None, page=1, limit=1, total=1):
-        result = {
+        data = {
             "code": code,
             "data": data,
             "msg": msg
         }
         if(paging):
-            result["data"] = {
+            data["data"] = {
                 "page": page,
                 "limit": limit,
                 "total": total,
                 "data": data
             },
-        super().__init__(data=result, status=status, template_name=template_name,
+        super().__init__(data=data, status=status, template_name=template_name,
                          headers=headers, exception=exception, content_type=content_type)
