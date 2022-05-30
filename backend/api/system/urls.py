@@ -1,28 +1,31 @@
 # -*- coding: utf-8 -*-
 
+from os import system
 from django.urls import path
 from rest_framework import routers
 from api.system.views import *
 from django.contrib.auth import logout
 
-system_url = routers.SimpleRouter()
-system_url.register(r'menu', MenuViewSet)
-system_url.register(r'button', ButtonViewSet)
-system_url.register(r'menu_button', MenuButtonViewSet)
-system_url.register(r'role', RoleViewSet)
-system_url.register(r'dept', DeptViewSet)
-system_url.register(r'user', UserViewSet)
-system_url.register(r'operation_log', OperationLogViewSet)
-system_url.register(r'dictionary', DictionaryViewSet)
-system_url.register(r'area', AreaViewSet)
-system_url.register(r'file', FileViewSet)
-system_url.register(r'white_list', WhiteListViewSet)
-system_url.register(r'system_config', SystemConfigViewSet)
+router = routers.SimpleRouter()
+router.register(r'menu', MenuViewSet)
+router.register(r'router', RouterViewSet)
+router.register(r'button', ButtonViewSet)
+router.register(r'menu_button', MenuButtonViewSet)
+router.register(r'role', RoleViewSet)
+router.register(r'dept', DeptViewSet)
+router.register(r'user', UserViewSet)
+router.register(r'operation_log', OperationLogViewSet)
+router.register(r'dictionary', DictionaryViewSet)
+router.register(r'area', AreaViewSet)
+router.register(r'file', FileViewSet)
+router.register(r'white_list', WhiteListViewSet)
+router.register(r'system_config', SystemConfigViewSet)
 
 urlpatterns = [
     path('role/roleId_get_menu/<int:pk>',
          RoleViewSet.as_view({'get': 'roleId_get_menu'})),
     path('menu/web_router', MenuViewSet.as_view({'get': 'web_router'})),
+    path('router/get_router', RouterViewSet.as_view({'get': 'get_router'})),
     path('user/user_info',
          UserViewSet.as_view({'get': 'user_info', 'put': 'update_user_info'})),
     path('user/change_password/<int:pk>',
@@ -47,4 +50,4 @@ urlpatterns = [
     path('captcha', CaptchaView.as_view()),
     path('api_login', ApiLogin.as_view()),
 ]
-urlpatterns += system_url.urls
+urlpatterns += router.urls

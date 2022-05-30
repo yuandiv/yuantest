@@ -490,3 +490,34 @@ class WhiteListViewSet(CustomModelViewSet):
     queryset = WhiteList.objects.all()
     serializer_class = WhiteListSerializer
     # permission_classes = []
+
+
+class RouterViewSet(CustomModelViewSet):
+    """
+    菜单管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = Router.objects.all()
+    serializer_class = MenuSerializer
+    create_serializer_class = MenuCreateSerializer
+    update_serializer_class = MenuCreateSerializer
+    search_fields = ['name', 'status']
+    filter_fields = ['parent', 'name', 'status',
+                     'is_link', 'visible', 'cache', 'is_catalog']
+    extra_filter_backends = []
+
+    @action(methods=['GET'], detail=True, permission_classes=[])
+    def get_router(self, request):
+        """用于前端获取当前角色的路由"""
+        user = request.user
+        queryset = self.queryset.filter()
+        if not user.is_superuser:
+            menuIds = user.role.values_list('menu__id', flat=True)
+            queryset = Router.objects.filter(id__in=menuIds)
+        serializer = RouterSerializer(queryset, many=True, request=request)
+        data = serializer.data
+        return JsonResponse(data=data, total=len(data), msg="获取成功")
