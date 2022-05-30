@@ -1,9 +1,8 @@
-# 初始化
-import datetime
+# -*- coding: utf-8 -*-
+
 import os
-
 import django
-
+import datetime
 from api.utils.core_initialize import CoreInitialize
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')

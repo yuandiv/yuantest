@@ -1,10 +1,12 @@
-# 城市联动
+# -*- coding: utf-8 -*-
+
 """
-到乡级 使用方法
+城市联动，到乡级
 1. https://www.npmjs.com/package/china-division 下载数据，把对应的json放入对应目录
 2. 修改此文件中对应json名
 3. 右击执行此py文件进行初始化
 """
+
 import json
 import os
 
