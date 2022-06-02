@@ -572,12 +572,41 @@ class WhiteListSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
+class SubRouterSerializer(CustomModelSerializer):
+    """
+    子路由-序列化器
+    """
+    meta = serializers.SerializerMethodField(read_only=True)
+
+    def get_meta(self,instance):
+        queryset = MenuInfo.objects.filter(id=instance.meta_id)
+        if(queryset):
+            return MenuInfoSerializer(queryset, many=True, request=self.request).data[0]
+        else:
+            return None
+
+    class Meta:
+        model = SubRouter
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class MenuInfoSerializer(CustomModelSerializer):
+    """
+    子路由-序列化器
+    """
+    class Meta:
+        model = MenuInfo
+        fields = "__all__"
+        read_only_fields = ["id"]
+
 
 class RouterSerializer(CustomModelSerializer):
     """
     前端菜单路由的简单序列化器
     """
     menuPermission = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
+    meta = serializers.SerializerMethodField(read_only=True)
 
     def get_menuPermission(self, instance):
         # 判断是否是超级管理员
@@ -593,6 +622,20 @@ class RouterSerializer(CustomModelSerializer):
                 return queryset
             else:
                 return None
+
+    def get_children(self,instance):
+        queryset = SubRouter.objects.filter(parent=instance.id)
+        if(queryset):
+            return SubRouterSerializer(queryset, many=True, request=self.request).data
+        else:
+            return None
+
+    def get_meta(self,instance):
+        queryset = MenuInfo.objects.filter(id=instance.meta_id)
+        if(queryset):
+            return MenuInfoSerializer(queryset, many=True, request=self.request).data[0]
+        else:
+            return None
 
     class Meta:
         model = Router
