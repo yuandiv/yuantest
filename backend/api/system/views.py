@@ -514,7 +514,7 @@ class RouterViewSet(CustomModelViewSet):
     def get_router(self, request):
         """用于前端获取当前角色的路由"""
         user = request.user
-        queryset = self.queryset.filter()
+        queryset = self.queryset.filter(parent=None)
         if not user.is_superuser:
             menuIds = user.role.values_list('menu__id', flat=True)
             queryset = Router.objects.filter(id__in=menuIds)
