@@ -428,7 +428,7 @@ class LoginLog(CoreModel):
         ordering = ('-create_datetime',)
 
 
-class Router(CoreModel):
+class Router(models.Model):
     parent = models.IntegerField(default=1,  verbose_name="上级菜单", null=True, blank=True, help_text="上级菜单")
     alwaysShow = models.BooleanField(default=True, verbose_name="是否一直展示", help_text="是否一直展示")
     hidden = models.BooleanField(default=True, verbose_name="是否隐藏", help_text="是否隐藏")
@@ -445,7 +445,7 @@ class Router(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('name',)
 
-class MenuInfo(CoreModel):
+class MenuInfo(models.Model):
     noCache = models.BooleanField(default=True, verbose_name="缓存设置", help_text="缓存设置")
     title = models.CharField(max_length=64, verbose_name="", help_text="菜单名称")
     icon = models.CharField(max_length=64, verbose_name="菜单图标", help_text="菜单图标")

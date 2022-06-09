@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import hashlib
+import re
 from application import settings
 from datetime import datetime, timedelta
 from captcha.views import CaptchaStore
@@ -589,7 +590,6 @@ class RouterSerializer(CustomModelSerializer):
     menuPermission = serializers.SerializerMethodField(read_only=True)
     children = serializers.SerializerMethodField(read_only=True)
     meta = serializers.SerializerMethodField(read_only=True)
-    # parent = Router.objects.filter()
 
     def get_menuPermission(self, instance):
         # 判断是否是超级管理员
@@ -624,3 +624,15 @@ class RouterSerializer(CustomModelSerializer):
         model = Router
         fields = "__all__"
         read_only_fields = ["id"]
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if(data['children']==None):
+            # del data['children']
+            # del data['redirect']
+            # del data['parent']
+            # del data['menuPermission']
+            # del data['modifier_name']
+            # del data['alwaysShow']
+            del data['id']
+        return data
