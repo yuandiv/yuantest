@@ -573,14 +573,13 @@ class WhiteListSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class MenuInfoSerializer(CustomModelSerializer):
+class RouterMetaSerializer(CustomModelSerializer):
     """
     子路由-序列化器
     """
     class Meta:
-        model = MenuInfo
-        fields = "__all__"
-        read_only_fields = ["id"]
+        model = Router
+        fields = ['icon', 'link','noCache','title']
 
 
 class RouterSerializer(CustomModelSerializer):
@@ -614,9 +613,9 @@ class RouterSerializer(CustomModelSerializer):
             return None
 
     def get_meta(self,instance):
-        queryset = MenuInfo.objects.filter(id=instance.meta_id)
+        queryset = Router.objects.filter(id=instance.id)
         if(queryset):
-            return MenuInfoSerializer(queryset, many=True, request=self.request).data[0]
+            return RouterMetaSerializer(queryset, many=True, request=self.request).data[0]
         else:
             return None
 
@@ -625,14 +624,8 @@ class RouterSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-    def to_representation(self, instance):
-        data = super().to_representation(instance)
-        if(data['children']==None):
-            # del data['children']
-            # del data['redirect']
-            # del data['parent']
-            # del data['menuPermission']
-            # del data['modifier_name']
-            # del data['alwaysShow']
-            del data['id']
-        return data
+    # def to_representation(self, instance):
+    #     data = super().to_representation(instance)
+    #     if(data['children']==None):
+    #         del data['alwaysShow']
+    #     return data

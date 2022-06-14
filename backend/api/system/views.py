@@ -503,12 +503,6 @@ class RouterViewSet(CustomModelViewSet):
     """
     queryset = Router.objects.all()
     serializer_class = MenuSerializer
-    create_serializer_class = MenuCreateSerializer
-    update_serializer_class = MenuCreateSerializer
-    search_fields = ['name', 'status']
-    filter_fields = ['parent', 'name', 'status',
-                     'is_link', 'visible', 'cache', 'is_catalog']
-    extra_filter_backends = []
 
     @action(methods=['GET'], detail=True, permission_classes=[])
     def get_router(self, request):

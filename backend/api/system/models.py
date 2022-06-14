@@ -430,30 +430,44 @@ class LoginLog(CoreModel):
 
 class Router(models.Model):
     parent = models.IntegerField(default=1,  verbose_name="上级菜单", null=True, blank=True, help_text="上级菜单")
-    alwaysShow = models.BooleanField(default=True, verbose_name="是否一直展示", help_text="是否一直展示")
+    alwaysShow = models.BooleanField(default=True,null=True, blank=True, verbose_name="是否一直展示", help_text="是否一直展示")
     hidden = models.BooleanField(default=True, verbose_name="是否隐藏", help_text="是否隐藏")
     component = models.CharField(max_length=64, verbose_name="组件信息", help_text="组件信息")
     name = models.CharField(max_length=64, verbose_name="路由名称", help_text="路由名称")
     path = models.CharField(max_length=64, verbose_name="路由地址", help_text="路由地址")
     redirect = models.CharField(max_length=64, null=True, blank=True,  verbose_name="重定向信息", help_text="重定向信息")
-    meta = models.ForeignKey(to='MenuInfo', verbose_name='菜单信息', on_delete=models.PROTECT, db_constraint=False, null=True,
-                             blank=True, help_text="菜单信息")
-
+    noCache = models.BooleanField(default=True, verbose_name="缓存设置", help_text="缓存设置")
+    title = models.CharField(default=None,max_length=64, verbose_name="", help_text="菜单名称")
+    icon = models.CharField(default=None,max_length=64, verbose_name="菜单图标", help_text="菜单图标")
+    link = models.CharField(default=None,max_length=64, null=True, blank=True, verbose_name="菜单链接", help_text="菜单链接")
+    sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
     class Meta:
         db_table = table_prefix + "system_router"
         verbose_name = '路由表'
         verbose_name_plural = verbose_name
-        ordering = ('name',)
+        ordering = ('sort',)
 
-class MenuInfo(models.Model):
-    noCache = models.BooleanField(default=True, verbose_name="缓存设置", help_text="缓存设置")
-    title = models.CharField(max_length=64, verbose_name="", help_text="菜单名称")
-    icon = models.CharField(max_length=64, verbose_name="菜单图标", help_text="菜单图标")
-    link = models.CharField(max_length=64, null=True, blank=True, verbose_name="菜单链接", help_text="菜单链接")
-
+class Dict(models.Model):
+    createBy = models.CharField(max_length=100,verbose_name="创建人", help_text="创建人")
+    createTime = models.CharField(max_length=100,verbose_name="创建时间", help_text="创建时间")
+    cssClass = models.CharField(max_length=100,verbose_name="css类", help_text="css类")
+    default = models.BooleanField(default=True, blank=True, verbose_name="是否默认", help_text="是否默认")
+    dictCode = models.IntegerField(default=1, verbose_name="字典代码", null=True, blank=True, help_text="字典代码")
+    dictLabel = models.CharField(max_length=100,verbose_name="字典变量", help_text="字典变量")
+    dictSort = models.IntegerField(default=1, verbose_name="字典排序", null=True, blank=True, help_text="字典排序")
+    dictType = models.CharField(max_length=100,verbose_name="字典类型", help_text="字典类型")
+    dictValue = models.CharField(max_length=100,verbose_name="字典值", help_text="字典值")
+    isDefault = models.CharField(max_length=100,verbose_name="是否默认", help_text="是否默认")
+    listClass = models.CharField(max_length=100,verbose_name="列表类", help_text="列表类")
+    params = models.JSONField(max_length=100, verbose_name="值", help_text="值", null=True, blank=True)
+    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
+    searchValue = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询条件", help_text="查询条件") 
+    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
+    updateBy = models.CharField(max_length=100, blank=True,null=True, verbose_name="修改人", help_text="修改人")
+    updateTime = models.CharField(max_length=100, blank=True,null=True, verbose_name="修改时间", help_text="修改时间")
+    sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
     class Meta:
-        db_table = table_prefix + "system_menu_info"
-        verbose_name = '菜单信息表'
+        db_table = table_prefix + 'system_dict'
+        verbose_name = "字典表"
         verbose_name_plural = verbose_name
-        ordering = ('title',)
-
+        ordering = ('sort',)
