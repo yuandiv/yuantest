@@ -77,19 +77,10 @@ class DeptViewSet(CustomModelViewSet):
     #     return JsonResponse(data=serializer.data, msg="获取成功")
 
 
-class DictionaryViewSet(CustomModelViewSet):
-    """
-    字典管理接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Dictionary.objects.all()
-    serializer_class = DictionarySerializer
-    extra_filter_backends = []
-    search_fields = ['label']
+
+
+
+
 
 
 class FileViewSet(CustomModelViewSet):
@@ -139,11 +130,9 @@ class CaptchaView(APIView):
     def get(self, request):
         hashkey = CaptchaStore.generate_key()
         id = CaptchaStore.objects.filter(hashkey=hashkey).first().id
-        imgage = captcha_image(request, hashkey)
+        image = captcha_image(request, hashkey)
         # 将图片转换为base64
-        image_base = base64.b64encode(imgage.content)
-        # json_data = {"key": id, "image_base": "data:image/png;base64," + image_base.decode('utf-8')}
-        # return JsonResponse(data=json_data)
+        image_base = base64.b64encode(image.content)
         data = {
             "msg": "操作成功",
             # "img":"data:image/png;base64," + image_base.decode('utf-8'),
@@ -238,6 +227,7 @@ class MenuViewSet(CustomModelViewSet):
             queryset = Menu.objects.filter(id__in=menuIds, status=1)
         serializer = WebRouterSerializer(queryset, many=True, request=request)
         data = serializer.data
+        return Response(data=serializer.data, msg="success")
         return JsonResponse(data=data, total=len(data), msg="获取成功")
 
 
@@ -515,3 +505,18 @@ class RouterViewSet(CustomModelViewSet):
         serializer = RouterSerializer(queryset, many=True, request=request)
         data = serializer.data
         return JsonResponse(data=data, total=len(data), msg="获取成功")
+
+
+class DictTypeViewSet(CustomModelViewSet):
+    """
+    字典管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = DictType.objects.all()
+    serializer_class = DictTypeSerializer
+    # extra_filter_backends = []
+    # search_fields = ['dictType']

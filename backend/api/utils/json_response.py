@@ -19,8 +19,8 @@ class JsonResponse(Response):
             data["data"] = {
                 "page": page,
                 "limit": limit,
-                "total": total,
-                "data": data
+                "rows": data,
+                "total": total
             },
         super().__init__(data=data, status=status, template_name=template_name,
                          headers=headers, exception=exception, content_type=content_type)

@@ -113,7 +113,7 @@ export const constantRoutes = [
     hidden: true,
     children: [
       {
-        path: 'index/:dictId(\\d+)',
+        path: 'index/:id(\\d+)',
         component: () => import('@/views/system/dict/data'),
         name: 'Data',
         meta: { title: '字典数据', activeMenu: '/system/dict' }

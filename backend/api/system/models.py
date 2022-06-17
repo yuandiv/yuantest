@@ -204,31 +204,6 @@ class MenuButton(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-name',)
 
-
-class Dictionary(CoreModel):
-    code = models.CharField(max_length=100, blank=True,
-                            null=True, verbose_name="编码", help_text="编码")
-    label = models.CharField(max_length=100, blank=True,
-                             null=True, verbose_name="显示名称", help_text="显示名称")
-    value = models.CharField(max_length=100, blank=True,
-                             null=True, verbose_name="实际值", help_text="实际值")
-    parent = models.ForeignKey(to='self', related_name='sublist', db_constraint=False, on_delete=models.PROTECT,
-                               blank=True, null=True,
-                               verbose_name="父级", help_text="父级")
-    status = models.BooleanField(
-        default=True, blank=True, verbose_name="状态", help_text="状态")
-    sort = models.IntegerField(
-        default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
-    remark = models.CharField(
-        max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
-
-    class Meta:
-        db_table = table_prefix + 'system_dictionary'
-        verbose_name = "字典表"
-        verbose_name_plural = verbose_name
-        ordering = ('sort',)
-
-
 class OperationLog(CoreModel):
     request_modular = models.CharField(
         max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
@@ -447,27 +422,36 @@ class Router(models.Model):
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
-class Dict(models.Model):
-    createBy = models.CharField(max_length=100,verbose_name="创建人", help_text="创建人")
-    createTime = models.CharField(max_length=100,verbose_name="创建时间", help_text="创建时间")
-    cssClass = models.CharField(max_length=100,verbose_name="css类", help_text="css类")
-    default = models.BooleanField(default=True, blank=True, verbose_name="是否默认", help_text="是否默认")
-    dictCode = models.IntegerField(default=1, verbose_name="字典代码", null=True, blank=True, help_text="字典代码")
-    dictLabel = models.CharField(max_length=100,verbose_name="字典变量", help_text="字典变量")
-    dictSort = models.IntegerField(default=1, verbose_name="字典排序", null=True, blank=True, help_text="字典排序")
-    dictType = models.CharField(max_length=100,verbose_name="字典类型", help_text="字典类型")
-    dictValue = models.CharField(max_length=100,verbose_name="字典值", help_text="字典值")
-    isDefault = models.CharField(max_length=100,verbose_name="是否默认", help_text="是否默认")
-    listClass = models.CharField(max_length=100,verbose_name="列表类", help_text="列表类")
-    params = models.JSONField(max_length=100, verbose_name="值", help_text="值", null=True, blank=True)
+class DictType(CoreModel):
+    dictName = models.CharField(max_length=100, blank=True,null=True, verbose_name="名称", help_text="名称")
+    dictType = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
+    params = models.CharField(max_length=100, blank=True,null=True, verbose_name="参数", help_text="参数")
     remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
-    searchValue = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询条件", help_text="查询条件") 
+    searchValue = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询", help_text="查询")
     status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
-    updateBy = models.CharField(max_length=100, blank=True,null=True, verbose_name="修改人", help_text="修改人")
-    updateTime = models.CharField(max_length=100, blank=True,null=True, verbose_name="修改时间", help_text="修改时间")
-    sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
+    sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
+
     class Meta:
-        db_table = table_prefix + 'system_dict'
-        verbose_name = "字典表"
+        db_table = table_prefix + 'system_dict_type'
+        verbose_name = "字典类型表"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
+
+
+class DictData(CoreModel):
+    dictType = models.ForeignKey(to="DictType", db_constraint=False, related_name="type", on_delete=models.CASCADE,verbose_name="类型", help_text='类型')
+    cssClass = models.CharField(max_length=100, blank=True,null=True, verbose_name="CSS", help_text="CSS")
+    default = models.BooleanField(default=True, blank=True,null=True, verbose_name="默认状态", help_text="默认状态")
+    dictCode = models.IntegerField(default=0, blank=True,null=True, verbose_name="代码", help_text="代码")
+    dictLabel = models.CharField(max_length=100, blank=True,null=True, verbose_name="描述", help_text="描述")
+    dictSort = models.CharField(max_length=100, blank=True,null=True, verbose_name="排序", help_text="排序")
+    dictValue = models.CharField(max_length=100, blank=True,null=True, verbose_name="值", help_text="值")
+    isDefault = models.CharField(max_length=100, blank=True,null=True, verbose_name="是否默认", help_text="是否默认")
+    listClass = models.CharField(max_length=100, blank=True,null=True, verbose_name="类列表", help_text="类列表")
+    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
+
+    class Meta:
+        db_table = table_prefix + 'system_dict_data'
+        verbose_name = "字典表"
+        verbose_name_plural = verbose_name
+        ordering = ('dictSort',)

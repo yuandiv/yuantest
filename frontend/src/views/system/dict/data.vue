@@ -5,7 +5,7 @@
             <el-select v-model="queryParams.dictType">
                <el-option
                   v-for="item in typeOptions"
-                  :key="item.dictId"
+                  :key="item.id"
                   :label="item.dictName"
                   :value="item.dictType"
                />
@@ -232,8 +232,8 @@ const data = reactive({
 const { queryParams, form, rules } = toRefs(data);
 
 /** 查询字典类型详细 */
-function getTypes(dictId) {
-  getType(dictId).then(response => {
+function getTypes(id) {
+  getType(id).then(response => {
     queryParams.value.dictType = response.data.dictType;
     defaultDictType.value = response.data.dictType;
     getList();
@@ -243,7 +243,7 @@ function getTypes(dictId) {
 /** 查询字典类型列表 */
 function getTypeList() {
   listType().then(response => {
-    typeOptions.value = response.rows;
+    typeOptions.value = response.data['data'];
   });
 }
 /** 查询字典数据列表 */
@@ -350,6 +350,6 @@ function handleExport() {
   }, `dict_data_${new Date().getTime()}.xlsx`);
 }
 
-getTypes(route.params && route.params.dictId);
+getTypes(route.params && route.params.id);
 getTypeList();
 </script>

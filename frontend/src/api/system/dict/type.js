@@ -3,16 +3,17 @@ import request from '@/utils/request'
 // 查询字典类型列表
 export function listType(query) {
   return request({
-    url: '/system/dict/type/list',
+    // url: '/system/dict/type/list',
+    url: '/system/dict/type/',
     method: 'get',
     params: query
   })
 }
 
 // 查询字典类型详细
-export function getType(dictId) {
+export function getType(id) {
   return request({
-    url: '/system/dict/type/' + dictId,
+    url: '/system/dict/type/' + id,
     method: 'get'
   })
 }
@@ -36,9 +37,9 @@ export function updateType(data) {
 }
 
 // 删除字典类型
-export function delType(dictId) {
+export function delType(id) {
   return request({
-    url: '/system/dict/type/' + dictId,
+    url: '/system/dict/type/' + id,
     method: 'delete'
   })
 }

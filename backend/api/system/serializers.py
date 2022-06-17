@@ -77,46 +77,38 @@ class DeptCreateUpdateSerializer(CustomModelSerializer):
         fields = '__all__'
 
 
-class DictionarySerializer(CustomModelSerializer):
-    """
-    字典-序列化器
-    """
-
-    class Meta:
-        model = Dictionary
-        fields = "__all__"
-        read_only_fields = ["id"]
 
 
-class DictionaryCreateUpdateSerializer(CustomModelSerializer):
-    """
-    字典管理 创建/更新时的列化器
-    """
 
-    class Meta:
-        model = Dictionary
-        fields = '__all__'
+# class DictCreateUpdateSerializer(CustomModelSerializer):
+#     """
+#     字典管理 创建/更新时的列化器
+#     """
+
+#     class Meta:
+#         model = Dict
+#         fields = '__all__'
 
 
-class DictionaryTreeSerializer(CustomModelSerializer):
-    """
-    字典表的树形序列化器
-    """
-    children = serializers.SerializerMethodField(read_only=True)
+# class DictTreeSerializer(CustomModelSerializer):
+#     """
+#     字典表的树形序列化器
+#     """
+#     children = serializers.SerializerMethodField(read_only=True)
 
-    def get_children(self, instance):
-        queryset = Dictionary.objects.filter(
-            parent=instance.id).filter(status=1)
-        if queryset:
-            serializer = DictionaryTreeSerializer(queryset, many=True)
-            return serializer.data
-        else:
-            return None
+#     def get_children(self, instance):
+#         queryset = Dict.objects.filter(
+#             parent=instance.id).filter(status=1)
+#         if queryset:
+#             serializer = DictTreeSerializer(queryset, many=True)
+#             return serializer.data
+#         else:
+#             return None
 
-    class Meta:
-        model = Dictionary
-        fields = "__all__"
-        read_only_fields = ["id"]
+#     class Meta:
+#         model = Dict
+#         fields = "__all__"
+#         read_only_fields = ["id"]
 
 
 class FileSerializer(CustomModelSerializer):
@@ -624,8 +616,22 @@ class RouterSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-    # def to_representation(self, instance):
-    #     data = super().to_representation(instance)
-    #     if(data['children']==None):
-    #         del data['alwaysShow']
-    #     return data
+class DictTypeSerializer(CustomModelSerializer):
+    """
+    字典-序列化器
+    """
+
+    class Meta:
+        model = DictType
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class DictDataSerializer(CustomModelSerializer):
+    """
+    字典-序列化器
+    """
+
+    class Meta:
+        model = DictData
+        fields = "__all__"
+        read_only_fields = ["id"]
