@@ -142,10 +142,10 @@ function handleRegister() {
 
 function getCode() {
   getCodeImg().then(res => {
-    captchaOnOff.value = res.captchaOnOff === undefined ? true : res.captchaOnOff;
+    captchaOnOff.value = res.data.captchaOnOff === undefined ? true : res.data.captchaOnOff;
     if (captchaOnOff.value) {
-      codeUrl.value = "data:image/gif;base64," + res.img;
-      registerForm.value.id = res.id;
+      codeUrl.value = "data:image/gif;base64," + res.data.img;
+      registerForm.value.id = res.data.id;
     }
   });
 }

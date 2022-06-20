@@ -16,6 +16,7 @@ router.register(r'dept', DeptViewSet)
 router.register(r'user', UserViewSet)
 router.register(r'operation_log', OperationLogViewSet)
 router.register(r'dict/type', DictTypeViewSet)
+router.register(r'dict/data', DictDataViewSet)
 router.register(r'area', AreaViewSet)
 router.register(r'file', FileViewSet)
 router.register(r'white_list', WhiteListViewSet)
@@ -29,8 +30,6 @@ urlpatterns = [
     # 路由模块
     path('router/get_router', RouterViewSet.as_view({'get': 'get_router'})),
     # 字典模块
-    # path('dict/type',DictTypeViewSet.as_view({'get':'list'})),
-
     path('login_log', LoginLogViewSet.as_view({'get': 'list'})),
     path('login_log/<int:pk>', LoginLogViewSet.as_view({'get': 'retrieve'})),
     path('role/roleId_get_menu/<int:pk>',RoleViewSet.as_view({'get': 'roleId_get_menu'})),

@@ -4,10 +4,10 @@ import logging
 import traceback
 
 from django.db.models import ProtectedError
+from api.utils.json_response import JsonResponse
 from rest_framework import exceptions
 from rest_framework.exceptions import APIException as DRFAPIException, AuthenticationFailed
 from rest_framework.views import set_rollback
-from rest_framework.response import Response
 
 logger = logging.getLogger(__name__)
 
@@ -47,4 +47,4 @@ def CustomExceptionHandler(ex, context):
     # for key in errorMsg:
     #     msg = errorMsg[key][0]
 
-    return Response(msg=msg, code=code)
+    return JsonResponse(msg=msg, code=code)

@@ -6,8 +6,7 @@ from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework.decorators import action
 from rest_framework.viewsets import ModelViewSet
-from rest_framework.response import Response
-
+from api.utils.json_response import JsonResponse
 from api.utils.filters import DataLevelPermissionsFilter
 from api.utils.import_export_mixin import ExportSerializerMixin, ImportSerializerMixin
 from api.utils.permission import CustomPermission
@@ -55,21 +54,21 @@ class CustomModelViewSet(ModelViewSet,ImportSerializerMixin,ExportSerializerMixi
         serializer = self.get_serializer(data=request.data, request=request)
         serializer.is_valid(raise_exception=True)
         self.perform_create(serializer)
-        return Response(data=serializer.data, msg="新增成功")
+        return JsonResponse(data=serializer.data, msg="新增成功")
 
     def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
+        serializer = self.get_serializer(queryset, many=True, request=request)
         page = self.paginate_queryset(queryset)
         if page is not None:
             serializer = self.get_serializer(page, many=True, request=request)
-            return self.get_paginated_response(serializer.data)
-        serializer = self.get_serializer(queryset, many=True, request=request)
-        return Response(data=serializer.data, msg="获取成功")
+            # return self.get_paginated_response(serializer.data)
+        return JsonResponse(data=serializer.data, msg="获取成功")
 
     def retrieve(self, request, *args, **kwargs):
         instance = self.get_object()
         serializer = self.get_serializer(instance)
-        return Response(data=serializer.data, msg="获取成功")
+        return JsonResponse(data=serializer.data, msg="获取成功")
 
     def update(self, request, *args, **kwargs):
         partial = kwargs.pop('partial', False)
@@ -82,12 +81,12 @@ class CustomModelViewSet(ModelViewSet,ImportSerializerMixin,ExportSerializerMixi
             # If 'prefetch_related' has been applied to a queryset, we need to
             # forcibly invalidate the prefetch cache on the instance.
             instance._prefetched_objects_cache = {}
-        return Response(data=serializer.data, msg="更新成功")
+        return JsonResponse(data=serializer.data, msg="更新成功")
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
         self.perform_destroy(instance)
-        return Response(data=[], msg="删除成功")
+        return JsonResponse(data=[], msg="删除成功")
 
 
     keys = openapi.Schema(description='主键列表',type=openapi.TYPE_ARRAY,items=openapi.TYPE_STRING)
@@ -102,6 +101,6 @@ class CustomModelViewSet(ModelViewSet,ImportSerializerMixin,ExportSerializerMixi
         keys = request_data.get('keys',None)
         if keys:
             self.get_queryset().filter(id__in=keys).delete()
-            return Response(data=[], msg="删除成功")
+            return JsonResponse(data=[], msg="删除成功")
         else:
-            return Response(msg="未获取到keys字段")
+            return JsonResponse(msg="未获取到keys字段")

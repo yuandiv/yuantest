@@ -243,7 +243,7 @@ function getTypes(id) {
 /** 查询字典类型列表 */
 function getTypeList() {
   listType().then(response => {
-    typeOptions.value = response.data['data'];
+    typeOptions.value = response.data;
   });
 }
 /** 查询字典数据列表 */

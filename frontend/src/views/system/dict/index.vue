@@ -219,8 +219,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    typeList.value = response.data.data;
-    total.value = response.data.data.total;
+    typeList.value = response.data;
+    total.value = response.data.total;
     loading.value = false;
   });
 }

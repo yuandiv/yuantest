@@ -134,14 +134,12 @@ class CaptchaView(APIView):
         # 将图片转换为base64
         image_base = base64.b64encode(image.content)
         data = {
-            "msg": "操作成功",
+            "id": id,
             # "img":"data:image/png;base64," + image_base.decode('utf-8'),
             "img": image_base.decode('utf-8'),
-            "code": 200,
             "captchaOnOff": True,
-            "id": id
         }
-        return Response(data=data, status=status.HTTP_200_OK)
+        return JsonResponse(data=data)
 
 
 class LoginView(TokenObtainPairView):
@@ -518,5 +516,15 @@ class DictTypeViewSet(CustomModelViewSet):
     """
     queryset = DictType.objects.all()
     serializer_class = DictTypeSerializer
-    # extra_filter_backends = []
-    # search_fields = ['dictType']
+
+class DictDataViewSet(CustomModelViewSet):
+    """
+    字典管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = DictData.objects.all()
+    serializer_class = DictDataSerializer

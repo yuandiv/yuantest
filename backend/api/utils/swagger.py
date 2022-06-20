@@ -15,7 +15,7 @@ class CustomSwaggerAutoSchema(SwaggerAutoSchema):
     # 设置swagger接口显示
     def get_tags(self, operation_keys=None):
         tags = super().get_tags(operation_keys)
-        if "api" in tags and operation_keys:
+        if "system" in tags and operation_keys:
             tags[0] = operation_keys[SWAGGER_SETTINGS.get('AUTO_SCHEMA_TYPE', 2)]
         return tags
 
