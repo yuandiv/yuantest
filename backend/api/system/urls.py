@@ -30,6 +30,8 @@ urlpatterns = [
     # 路由模块
     path('router/get_router', RouterViewSet.as_view({'get': 'get_router'})),
     # 字典模块
+    # path('dict/data/type/<int:pk>',DictDataViewSet.as_view({'get':'get_data_by_type_id'})),
+    path('dict/data/type/<str:pk>',DictDataViewSet.as_view({'get':'get_data_by_type_name'})),
     path('login_log', LoginLogViewSet.as_view({'get': 'list'})),
     path('login_log/<int:pk>', LoginLogViewSet.as_view({'get': 'retrieve'})),
     path('role/roleId_get_menu/<int:pk>',RoleViewSet.as_view({'get': 'roleId_get_menu'})),

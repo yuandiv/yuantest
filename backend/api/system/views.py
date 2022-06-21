@@ -528,3 +528,24 @@ class DictDataViewSet(CustomModelViewSet):
     """
     queryset = DictData.objects.all()
     serializer_class = DictDataSerializer
+
+    @action(methods=['GET'], detail=True, permission_classes=[])
+    def get_data_by_type_id(self, request, pk):
+        """
+        通过DictType id获取对应的字典数据
+        """
+        queryset = self.queryset.filter(id=pk)
+        serializer = DictDataSerializer(queryset, many=True, request=request)
+        data = serializer.data
+        return JsonResponse(data=data, total=len(data), msg="获取成功")
+
+    @action(methods=['GET'], detail=True, permission_classes=[])
+    def get_data_by_type_name(self, request, pk):
+        """
+        通过DictType dictType获取对应的字典数据
+        """
+        id = DictType.objects.filter(dictType=pk).first().id
+        queryset = self.queryset.filter(id=id)
+        serializer = DictDataSerializer(queryset, many=True, request=request)
+        data = serializer.data
+        return JsonResponse(data=data, total=len(data), msg="获取成功")

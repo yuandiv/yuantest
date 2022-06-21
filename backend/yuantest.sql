@@ -1577,6 +1577,13 @@ COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_d
 --
 
 COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "cssClass", "default", "dictCode", "dictLabel", "dictSort", "dictValue", "isDefault", "listClass", remark, creator_id, "dictType_id") FROM stdin;
+1	\N	\N	\N	\N	\N	\N	t	1	男	1	0	Y	\N	性别男	1	1
+2	\N	\N	\N	\N	\N	\N	f	2	女	2	1	N	\N	性别女	1	1
+3	\N	\N	\N	\N	\N	\N	f	3	未知	3	2	N	\N	性别未知	1	1
+4	\N	\N	\N	\N	\N	\N	t	4	显示	1	0	Y	primary	显示菜单	1	2
+5	\N	\N	\N	\N	\N	\N	f	5	隐藏	2	1	N	danger	隐藏菜单	1	2
+6	\N	\N	\N	\N	\N	\N	\N	6	正常	1	0	Y	primary	正常状态	1	3
+7	\N	\N	\N	\N	\N	\N	\N	7	停用	2	1	N	danger	停用状态	1	3
 \.
 
 
@@ -1587,6 +1594,14 @@ COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, upd
 COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "dictName", "dictType", params, remark, "searchValue", status, sort, creator_id) FROM stdin;
 1	\N	\N	\N	\N	\N	用户性别	sys_user_sex	\N	用户性别列表	\N	0	\N	1
 2	\N	\N	\N	\N	\N	菜单状态	sys_show_hide	\N	菜单状态列表	\N	0	\N	1
+3	\N	\N	\N	\N	\N	系统开关	sys_normal_disable	\N	系统开关列表	\N	0	\N	1
+4	\N	\N	\N	\N	\N	任务状态	sys_job_status	\N	任务状态列表	\N	0	\N	1
+5	\N	\N	\N	\N	\N	任务分组	sys_job_group	\N	任务分组列表	\N	0	\N	1
+6	\N	\N	\N	\N	\N	系统是否	sys_yes_no	\N	系统是否列表	\N	0	\N	1
+7	\N	\N	\N	\N	\N	通知类型	sys_notice_type	\N	通知类型列表	\N	0	\N	1
+8	\N	\N	\N	\N	\N	通知状态	sys_notice_status	\N	通知状态列表	\N	0	\N	1
+9	\N	\N	\N	\N	\N	操作类型	sys_oper_type	\N	操作类型列表	\N	0	\N	1
+10	\N	\N	\N	\N	\N	系统状态	sys_common_status	\N	登录状态列表	\N	0	\N	1
 \.
 
 
@@ -1723,6 +1738,31 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 22	\N	\N	\N	2022-06-17 16:42:38.421997+08	2022-06-17 16:42:37.788305+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '35', 'id': 27}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 23	\N	\N	1	2022-06-17 17:00:11.647636+08	2022-06-17 17:00:11.647636+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '注销成功'}	f	1
 24	\N	\N	\N	2022-06-17 17:00:23.142837+08	2022-06-17 17:00:22.478124+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 28}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+25	\N	\N	\N	2022-06-20 08:14:23.086105+08	2022-06-20 08:14:22.457632+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '16', 'id': 30}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+26	\N	\N	\N	2022-06-20 08:22:44.953949+08	2022-06-20 08:22:44.369013+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 31}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+27	\N	\N	1	2022-06-20 08:51:47.28419+08	2022-06-20 08:51:47.28419+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '注销成功'}	f	1
+28	\N	\N	\N	2022-06-20 08:59:16.98811+08	2022-06-20 08:59:16.40962+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '8', 'id': 34}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+29	\N	\N	\N	2022-06-20 09:15:24.857886+08	2022-06-20 09:15:24.857886+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+30	\N	\N	\N	2022-06-20 09:16:39.98617+08	2022-06-20 09:16:39.98617+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+31	\N	\N	\N	2022-06-20 09:17:30.733324+08	2022-06-20 09:17:30.733324+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+32	\N	\N	\N	2022-06-20 09:23:34.972958+08	2022-06-20 09:23:34.972958+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+33	\N	\N	\N	2022-06-20 09:37:49.710832+08	2022-06-20 09:37:49.710832+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+34	\N	\N	\N	2022-06-20 09:38:58.546088+08	2022-06-20 09:38:58.546088+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+35	\N	\N	\N	2022-06-20 09:40:02.963088+08	2022-06-20 09:40:02.385553+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '48', 'id': 47}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': None}	f	\N
+36	\N	\N	1	2022-06-20 09:44:08.242367+08	2022-06-20 09:44:08.242367+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '注销成功'}	f	1
+37	\N	\N	\N	2022-06-20 09:44:15.104937+08	2022-06-20 09:44:15.104937+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+38	\N	\N	\N	2022-06-20 09:46:20.46974+08	2022-06-20 09:46:20.46974+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+39	\N	\N	\N	2022-06-20 09:50:35.101784+08	2022-06-20 09:50:34.477014+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '4', 'id': 52}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '.validate() should return the validated data'}	f	\N
+40	\N	\N	\N	2022-06-20 09:52:12.273698+08	2022-06-20 09:52:12.273698+08		\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+41	\N	\N	\N	2022-06-20 09:53:06.319702+08	2022-06-20 09:53:05.723526+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '5', 'id': 56}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+42	\N	\N	\N	2022-06-20 11:55:39.391549+08	2022-06-20 11:55:38.753557+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '9', 'id': 57}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+43	\N	\N	\N	2022-06-20 17:14:49.627691+08	2022-06-20 17:14:49.056108+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '14', 'id': 60}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+44	\N	\N	\N	2022-06-21 09:32:47.794295+08	2022-06-21 09:32:47.220355+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 63}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+45	\N	\N	\N	2022-06-21 14:01:23.394632+08	2022-06-21 14:01:22.797459+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '18', 'id': 65}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+46	\N	\N	1	2022-06-21 14:35:50.062496+08	2022-06-21 14:35:49.923819+08	字典类型表	/system/dict/type/	{'csrfmiddlewaretoken': 'UCb2XItYDIbd8sCBBZkrNX9uhw2bfiahBbohqHFBnZsgezuw9vI2YuEh55qd0KXz', 'update_datetime': '', 'description': '', 'modifier': '', 'dept_belong_id': '', 'dictName': '', 'dictType': '', 'params': '', 'remark': '', 'searchValue': '', 'status': '', 'sort': '', 'creator': ''}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'dictType': [ErrorDetail(string='该字段不能为空。', code='blank')]}}	f	1
+47	\N	\N	1	2022-06-21 14:36:19.874453+08	2022-06-21 14:36:19.584241+08	字典类型表	/system/dict/type/	{'csrfmiddlewaretoken': 'KjdFc5RpdUm1KFEYOAUPRT02FJh5MiW1rSqUF432XbD4QMwTm6iq2qvPtiF7xKJj', 'update_datetime': '', 'description': '', 'modifier': '', 'dept_belong_id': '', 'dictName': '', 'dictType': '测试', 'params': '', 'remark': '', 'searchValue': '', 'status': '', 'sort': '', 'creator': ''}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(1)" 已经存在\\n'}	f	1
+48	\N	\N	\N	2022-06-21 16:07:26.431408+08	2022-06-21 16:07:25.846626+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 66}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+49	\N	\N	\N	2022-06-21 18:32:45.60649+08	2022-06-21 18:32:44.914341+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 67}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 \.
 
 
@@ -1875,7 +1915,7 @@ COPY public.api_system_router (id, "alwaysShow", hidden, component, name, path, 
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, dept_belong_id, update_datetime, create_datetime, username, email, mobile, avatar, name, gender, user_type, creator_id, dept_id) FROM stdin;
 pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1		2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	1	0	\N	1
-pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-17 17:00:23.128875+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	1	2022-06-17 17:00:23.129872+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1
+pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-21 18:32:45.586543+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	1	2022-06-21 18:32:45.587542+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1
 \.
 
 
@@ -2049,6 +2089,24 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 16	4+3=	7	37a03b69f1e707ac48908b111d831c05248145be	2022-06-16 17:27:58.203522+08
 21	4*10=	40	040f1a5a4cfda72e477a6acb8626f97ad036c027	2022-06-16 17:49:40.701088+08
 26	10-6=	4	8a1dcc93b5e41c95e1cb5e1ef4da4617b8e5c252	2022-06-17 16:35:07.052492+08
+29	7*8=	56	d21028717ff004b973442525f3d04a6978a782ee	2022-06-20 07:56:17.450617+08
+32	6*2=	12	1bb78cfb932778de03962dae093ff5dce4288bd5	2022-06-20 08:52:49.150487+08
+33	9-3=	6	5c563b65e7599c9a9261ce37fa5bc19ba9aa3575	2022-06-20 08:59:03.113979+08
+36	8+4=	12	b42f0d7db735fadb4c8ceaf44084e10a59ac9472	2022-06-20 09:16:25.796572+08
+38	10+3=	13	5d78a66d2abfc7d13377ba9e4183bb592973c219	2022-06-20 09:17:49.970207+08
+40	2*4=	8	418653c96b566702d047438cc5e9d39aefde4b4f	2022-06-20 09:18:38.086479+08
+42	6-3=	3	72840bc63315e6cb30b9b8347a118fe32a1379e6	2022-06-20 09:24:35.792876+08
+44	9+2=	11	65cb27ae0350c15232231a05bcb245ee138ce0e0	2022-06-20 09:38:50.012764+08
+46	5+10=	15	34ab3edfbbe7612be415885a233085ecf3271e39	2022-06-20 09:39:58.801034+08
+49	9-7=	2	8e2ba520289bda226f443d63b2a496e8a7ef5784	2022-06-20 09:45:16.091765+08
+51	2*2=	4	a2397f18c2f0f0aea255dfdf8ed31f13b958327e	2022-06-20 09:47:21.511088+08
+53	6-5=	1	b9ad52d9a6a6d063429487eb389cf7cb254a4799	2022-06-20 09:51:35.146664+08
+55	5*6=	30	681e2924e38d3d2aba624b82a0bb99b369f4a9ef	2022-06-20 09:53:13.191453+08
+58	9-4=	5	45a56636d9ea7b64828df4eb488e274395378355	2022-06-20 17:14:21.561862+08
+59	10+1=	11	f8c5596907e62c48ade43f4e0868eb1a81100cbd	2022-06-20 17:14:25.270162+08
+61	5-1=	4	4449fa3a6aa178926519ef1f7cb334d7ce1ed405	2022-06-21 09:25:55.309801+08
+62	9*7=	63	4c2dabde8c9f49c9459a727f8b16b5886483ce73	2022-06-21 09:26:00.464584+08
+64	10*4=	40	aa19e6a4ba0c5eb8917b76412ca3e24c38b32f31	2022-06-21 14:00:46.170146+08
 \.
 
 
@@ -2173,7 +2231,7 @@ SELECT pg_catalog.setval('public.api_system_dict_data_id_seq', 1, false);
 -- Name: api_system_dict_type_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_dict_type_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_dict_type_id_seq', 3, true);
 
 
 --
@@ -2208,7 +2266,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 1, false);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 24, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 49, true);
 
 
 --
@@ -2320,7 +2378,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 92, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 28, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 67, true);
 
 
 --
