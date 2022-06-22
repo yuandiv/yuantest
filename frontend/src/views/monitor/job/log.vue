@@ -195,10 +195,10 @@ const route = useRoute();
 const data = reactive({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    limit: 10,
     dictName: undefined,
-    dictType: undefined,
+    type: undefined,
     status: undefined
   }
 });

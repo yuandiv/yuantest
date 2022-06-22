@@ -19,9 +19,9 @@ class CustomPagination(PageNumberPagination):
         msg = 'success'
         res = {
             "page": int(self.get_page_number(self.request, paginator)) or 1,
-            "total": self.page.paginator.count,
             "limit": int(self.get_page_size(self.request)) or 10,
-            "data": data
+            "rows": data,
+            "total": self.page.paginator.count,
         }
         if not data:
             code = 200
@@ -31,6 +31,5 @@ class CustomPagination(PageNumberPagination):
         return Response(OrderedDict([
             ('code', code),
             ('msg', msg),
-            # ('total',self.page.paginator.count),
             ('data', res),
         ]))

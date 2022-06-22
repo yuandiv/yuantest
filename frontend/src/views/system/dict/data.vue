@@ -1,13 +1,13 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="字典名称" prop="dictType">
-            <el-select v-model="queryParams.dictType">
+         <el-form-item label="字典名称" prop="type">
+            <el-select v-model="queryParams.type">
                <el-option
                   v-for="item in typeOptions"
                   :key="item.id"
                   :label="item.dictName"
-                  :value="item.dictType"
+                  :value="item.type"
                />
             </el-select>
          </el-form-item>
@@ -128,8 +128,8 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
@@ -137,7 +137,7 @@
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
          <el-form ref="dataRef" :model="form" :rules="rules" label-width="80px">
             <el-form-item label="字典类型">
-               <el-input v-model="form.dictType" :disabled="true" />
+               <el-input v-model="form.type" :disabled="true" />
             </el-form-item>
             <el-form-item label="数据标签" prop="dictLabel">
                <el-input v-model="form.dictLabel" placeholder="请输入数据标签" />
@@ -216,10 +216,10 @@ const listClassOptions = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    limit: 10,
     dictName: undefined,
-    dictType: undefined,
+    type: undefined,
     status: undefined
   },
   rules: {
@@ -234,8 +234,8 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询字典类型详细 */
 function getTypes(id) {
   getType(id).then(response => {
-    queryParams.value.dictType = response.data.dictType;
-    defaultDictType.value = response.data.dictType;
+    queryParams.value.type = response.data.rows.type;
+    defaultDictType.value = response.data.rows.type;
     getList();
   });
 }
@@ -243,15 +243,15 @@ function getTypes(id) {
 /** 查询字典类型列表 */
 function getTypeList() {
   listType().then(response => {
-    typeOptions.value = response.data;
+    typeOptions.value = response.data.rows;
   });
 }
 /** 查询字典数据列表 */
 function getList() {
   loading.value = true;
   listData(queryParams.value).then(response => {
-    dataList.value = response.rows;
-    total.value = response.total;
+    dataList.value = response.data.rows;
+    total.value = response.data.rows.total;
     loading.value = false;
   });
 }
@@ -287,7 +287,7 @@ function handleClose() {
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
-  queryParams.value.dictType = defaultDictType;
+  queryParams.value.type = defaultDictType;
   handleQuery();
 }
 /** 新增按钮操作 */
@@ -295,7 +295,7 @@ function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加字典数据";
-  form.value.dictType = queryParams.value.dictType;
+  form.value.type = queryParams.value.type;
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
@@ -308,7 +308,7 @@ function handleUpdate(row) {
   reset();
   const dictCode = row.dictCode || ids.value;
   getData(dictCode).then(response => {
-    form.value = response.data;
+    form.value = response.data.rows;
     open.value = true;
     title.value = "修改字典数据";
   });

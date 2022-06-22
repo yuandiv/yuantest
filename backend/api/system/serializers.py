@@ -634,11 +634,11 @@ class DictDataSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
     
-    type = serializers.SerializerMethodField(read_only=True)
+    # type = serializers.SerializerMethodField(read_only=True)
 
-    def get_type(self,instance):
-        queryset = DictType.objects.filter(id=instance.id)
-        if(queryset):
-            return DictTypeSerializer(queryset, many=True, request=self.request).data[0]
-        else:
-            return None
+    # def get_type(self,instance):
+    #     queryset = DictType.objects.filter(id=instance.id)
+    #     if(queryset):
+    #         return DictTypeSerializer(queryset, many=True, request=self.request).data[0]
+    #     else:
+    #         return None

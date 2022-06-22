@@ -10,9 +10,9 @@
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="字典类型" prop="dictType">
+         <el-form-item label="字典类型" prop="type">
             <el-input
-               v-model="queryParams.dictType"
+               v-model="queryParams.type"
                placeholder="请输入字典类型"
                clearable
                style="width: 240px"
@@ -108,7 +108,7 @@
          <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true">
             <template #default="scope">
                <router-link :to="'/system/dict-data/index/' + scope.row.id" class="link-type">
-                  <span>{{ scope.row.dictType }}</span>
+                  <span>{{ scope.row.type }}</span>
                </router-link>
             </template>
          </el-table-column>
@@ -155,8 +155,8 @@
             <el-form-item label="字典名称" prop="dictName">
                <el-input v-model="form.dictName" placeholder="请输入字典名称" />
             </el-form-item>
-            <el-form-item label="字典类型" prop="dictType">
-               <el-input v-model="form.dictType" placeholder="请输入字典类型" />
+            <el-form-item label="字典类型" prop="type">
+               <el-input v-model="form.type" placeholder="请输入字典类型" />
             </el-form-item>
             <el-form-item label="状态" prop="status">
                <el-radio-group v-model="form.status">
@@ -186,7 +186,6 @@ import { listType, getType, delType, addType, updateType, refreshCache } from "@
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
-
 const typeList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -204,12 +203,12 @@ const data = reactive({
     page: 1,
     limit: 10,
     dictName: undefined,
-    dictType: undefined,
+    type: undefined,
     status: undefined
   },
   rules: {
     dictName: [{ required: true, message: "字典名称不能为空", trigger: "blur" }],
-    dictType: [{ required: true, message: "字典类型不能为空", trigger: "blur" }]
+    type: [{ required: true, message: "字典类型不能为空", trigger: "blur" }]
   },
 });
 
@@ -219,8 +218,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    typeList.value = response.data;
-    total.value = response.data.total;
+    typeList.value = response.data.rows;
+    total.value = response.data.rows.total;
     loading.value = false;
   });
 }
@@ -234,7 +233,7 @@ function reset() {
   form.value = {
     id: undefined,
     dictName: undefined,
-    dictType: undefined,
+    type: undefined,
     status: "0",
     remark: undefined
   };
@@ -268,7 +267,7 @@ function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
   getType(id).then(response => {
-    form.value = response.data;
+    form.value = response.data.rows;
     open.value = true;
     title.value = "修改字典类型";
   });
