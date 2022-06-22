@@ -220,11 +220,145 @@ CREATE TABLE public.api_system_dict_data (
     "listClass" character varying(100),
     remark character varying(2000),
     creator_id bigint,
-    "dictType_id" bigint NOT NULL
+    type character varying(100) NOT NULL,
+    status character varying(100)
 );
 
 
 ALTER TABLE public.api_system_dict_data OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_dict_data; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_dict_data IS '字典表';
+
+
+--
+-- Name: COLUMN api_system_dict_data.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_dict_data.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_dict_data.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_dict_data.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_dict_data.update_datetime; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.update_datetime IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_dict_data.create_datetime; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.create_datetime IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_dict_data."cssClass"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."cssClass" IS 'CSS';
+
+
+--
+-- Name: COLUMN api_system_dict_data."default"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."default" IS '默认状态';
+
+
+--
+-- Name: COLUMN api_system_dict_data."dictCode"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."dictCode" IS '代码';
+
+
+--
+-- Name: COLUMN api_system_dict_data."dictLabel"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."dictLabel" IS '描述';
+
+
+--
+-- Name: COLUMN api_system_dict_data."dictSort"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."dictSort" IS '排序';
+
+
+--
+-- Name: COLUMN api_system_dict_data."dictValue"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."dictValue" IS '值';
+
+
+--
+-- Name: COLUMN api_system_dict_data."isDefault"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."isDefault" IS '是否默认';
+
+
+--
+-- Name: COLUMN api_system_dict_data."listClass"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data."listClass" IS '类列表';
+
+
+--
+-- Name: COLUMN api_system_dict_data.remark; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.remark IS '备注';
+
+
+--
+-- Name: COLUMN api_system_dict_data.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_dict_data.type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.type IS '类型';
+
+
+--
+-- Name: COLUMN api_system_dict_data.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_data.status IS '状态';
+
 
 --
 -- Name: api_system_dict_data_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -259,7 +393,7 @@ CREATE TABLE public.api_system_dict_type (
     update_datetime timestamp with time zone,
     create_datetime timestamp with time zone,
     "dictName" character varying(100),
-    "dictType" character varying(100) NOT NULL,
+    type character varying(100) NOT NULL,
     params character varying(100),
     remark character varying(2000),
     "searchValue" character varying(100),
@@ -270,6 +404,111 @@ CREATE TABLE public.api_system_dict_type (
 
 
 ALTER TABLE public.api_system_dict_type OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_dict_type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_dict_type IS '字典类型表';
+
+
+--
+-- Name: COLUMN api_system_dict_type.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_dict_type.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_dict_type.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_dict_type.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_dict_type.update_datetime; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.update_datetime IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_dict_type.create_datetime; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.create_datetime IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_dict_type."dictName"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type."dictName" IS '名称';
+
+
+--
+-- Name: COLUMN api_system_dict_type.type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.type IS '类型';
+
+
+--
+-- Name: COLUMN api_system_dict_type.params; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.params IS '参数';
+
+
+--
+-- Name: COLUMN api_system_dict_type.remark; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.remark IS '备注';
+
+
+--
+-- Name: COLUMN api_system_dict_type."searchValue"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type."searchValue" IS '查询';
+
+
+--
+-- Name: COLUMN api_system_dict_type.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.status IS '状态';
+
+
+--
+-- Name: COLUMN api_system_dict_type.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.sort IS '排序';
+
+
+--
+-- Name: COLUMN api_system_dict_type.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_dict_type_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -1576,14 +1815,14 @@ COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_d
 -- Data for Name: api_system_dict_data; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "cssClass", "default", "dictCode", "dictLabel", "dictSort", "dictValue", "isDefault", "listClass", remark, creator_id, "dictType_id") FROM stdin;
-1	\N	\N	\N	\N	\N	\N	t	1	男	1	0	Y	\N	性别男	1	1
-2	\N	\N	\N	\N	\N	\N	f	2	女	2	1	N	\N	性别女	1	1
-3	\N	\N	\N	\N	\N	\N	f	3	未知	3	2	N	\N	性别未知	1	1
-4	\N	\N	\N	\N	\N	\N	t	4	显示	1	0	Y	primary	显示菜单	1	2
-5	\N	\N	\N	\N	\N	\N	f	5	隐藏	2	1	N	danger	隐藏菜单	1	2
-6	\N	\N	\N	\N	\N	\N	\N	6	正常	1	0	Y	primary	正常状态	1	3
-7	\N	\N	\N	\N	\N	\N	\N	7	停用	2	1	N	danger	停用状态	1	3
+COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "cssClass", "default", "dictCode", "dictLabel", "dictSort", "dictValue", "isDefault", "listClass", remark, creator_id, type, status) FROM stdin;
+3	\N	\N	\N	\N	\N	\N	f	3	未知	3	2	N	\N	性别未知	1	sys_user_sex	0
+4	\N	\N	\N	\N	\N	\N	t	4	显示	1	0	Y	primary	显示菜单	1	sys_show_hide	0
+5	\N	\N	\N	\N	\N	\N	f	5	隐藏	2	1	N	danger	隐藏菜单	1	sys_show_hide	0
+6	\N	\N	\N	\N	\N	\N	\N	6	正常	1	0	Y	primary	正常状态	1	sys_normal_disable	0
+7	\N	\N	\N	\N	\N	\N	\N	7	停用	2	1	N	danger	停用状态	1	sys_normal_disable	0
+1	\N	\N	\N	\N	\N	\N	t	1	男	1	0	Y	\N	性别男	1	sys_user_sex	0
+2	\N	\N	\N	\N	\N	\N	f	2	女	2	1	N	\N	性别女	1	sys_user_sex	0
 \.
 
 
@@ -1591,7 +1830,7 @@ COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, upd
 -- Data for Name: api_system_dict_type; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "dictName", "dictType", params, remark, "searchValue", status, sort, creator_id) FROM stdin;
+COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "dictName", type, params, remark, "searchValue", status, sort, creator_id) FROM stdin;
 1	\N	\N	\N	\N	\N	用户性别	sys_user_sex	\N	用户性别列表	\N	0	\N	1
 2	\N	\N	\N	\N	\N	菜单状态	sys_show_hide	\N	菜单状态列表	\N	0	\N	1
 3	\N	\N	\N	\N	\N	系统开关	sys_normal_disable	\N	系统开关列表	\N	0	\N	1
@@ -1601,7 +1840,6 @@ COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, upd
 7	\N	\N	\N	\N	\N	通知类型	sys_notice_type	\N	通知类型列表	\N	0	\N	1
 8	\N	\N	\N	\N	\N	通知状态	sys_notice_status	\N	通知状态列表	\N	0	\N	1
 9	\N	\N	\N	\N	\N	操作类型	sys_oper_type	\N	操作类型列表	\N	0	\N	1
-10	\N	\N	\N	\N	\N	系统状态	sys_common_status	\N	登录状态列表	\N	0	\N	1
 \.
 
 
@@ -1763,6 +2001,16 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 47	\N	\N	1	2022-06-21 14:36:19.874453+08	2022-06-21 14:36:19.584241+08	字典类型表	/system/dict/type/	{'csrfmiddlewaretoken': 'KjdFc5RpdUm1KFEYOAUPRT02FJh5MiW1rSqUF432XbD4QMwTm6iq2qvPtiF7xKJj', 'update_datetime': '', 'description': '', 'modifier': '', 'dept_belong_id': '', 'dictName': '', 'dictType': '测试', 'params': '', 'remark': '', 'searchValue': '', 'status': '', 'sort': '', 'creator': ''}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(1)" 已经存在\\n'}	f	1
 48	\N	\N	\N	2022-06-21 16:07:26.431408+08	2022-06-21 16:07:25.846626+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 66}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 49	\N	\N	\N	2022-06-21 18:32:45.60649+08	2022-06-21 18:32:44.914341+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 67}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+50	\N	\N	\N	2022-06-22 09:18:45.829559+08	2022-06-22 09:18:45.057074+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '2', 'id': 69}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+51	\N	\N	\N	2022-06-22 11:45:13.905835+08	2022-06-22 11:45:13.281427+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 70}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+52	\N	\N	1	2022-06-22 11:46:02.770937+08	2022-06-22 11:46:02.75148+08	字典类型表	/system/dict/type/	{'id': 1, 'modifier_name': None, 'creator_name': '超级管理员', 'create_datetime': None, 'update_datetime': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'dictName': '用户性别', 'dictType': 'sys_user_sex', 'params': None, 'remark': '用户性别列表s', 'searchValue': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+53	\N	\N	1	2022-06-22 11:46:47.13336+08	2022-06-22 11:46:47.085737+08	字典类型表	/system/dict/type/10/	{}	DELETE	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '删除成功'}	f	1
+54	\N	\N	\N	2022-06-22 15:05:40.061426+08	2022-06-22 15:05:39.373784+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '16', 'id': 71}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+55	\N	\N	\N	2022-06-22 17:21:14.006157+08	2022-06-22 17:21:14.007155+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
+56	\N	\N	\N	2022-06-22 17:21:15.430196+08	2022-06-22 17:21:15.430196+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
+57	\N	\N	\N	2022-06-22 17:21:21.193398+08	2022-06-22 17:21:21.193398+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
+58	\N	\N	\N	2022-06-22 17:21:37.877354+08	2022-06-22 17:21:37.260859+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 72}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+59	\N	\N	\N	2022-06-22 17:54:49.287056+08	2022-06-22 17:54:48.372533+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 84}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 \.
 
 
@@ -1915,7 +2163,7 @@ COPY public.api_system_router (id, "alwaysShow", hidden, component, name, path, 
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, dept_belong_id, update_datetime, create_datetime, username, email, mobile, avatar, name, gender, user_type, creator_id, dept_id) FROM stdin;
 pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1		2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	1	0	\N	1
-pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-21 18:32:45.586543+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	1	2022-06-21 18:32:45.587542+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1
+pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-22 17:54:49.22921+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	1	2022-06-22 17:54:49.230208+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1
 \.
 
 
@@ -2107,6 +2355,18 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 61	5-1=	4	4449fa3a6aa178926519ef1f7cb334d7ce1ed405	2022-06-21 09:25:55.309801+08
 62	9*7=	63	4c2dabde8c9f49c9459a727f8b16b5886483ce73	2022-06-21 09:26:00.464584+08
 64	10*4=	40	aa19e6a4ba0c5eb8917b76412ca3e24c38b32f31	2022-06-21 14:00:46.170146+08
+68	4*2=	8	27ae7bc9192de2afbdae6a78c3674b7aeaed035e	2022-06-22 09:18:55.285952+08
+73	4*6=	24	03dc0841c0f15ec321a29166d15f82feadb03260	2022-06-22 17:51:22.287125+08
+74	2+3=	5	77bd5fb7613f10f39ea7ae3ceaeac3a7ea69d8ec	2022-06-22 17:51:56.318167+08
+75	3*4=	12	65f9c941c9a69bf24985a673e7a5f28192f457a9	2022-06-22 17:52:08.163568+08
+76	10+3=	13	d56b8f9ea162e520814af7c2ad0e8ab8e139e668	2022-06-22 17:53:03.704143+08
+77	5-4=	1	35213607c08e787f9d392976fcfa5f1d84aa83f7	2022-06-22 17:53:20.70897+08
+78	10-5=	5	8dd8e3ac101dd53a98cba3ab0692538f713fb236	2022-06-22 17:54:07.469851+08
+79	6+6=	12	780b88e771bfb5910dc25dc8328f1d71ecfbb15a	2022-06-22 17:54:15.52475+08
+80	5-2=	3	9ee4bd98334adc0f8debad34497824d470036148	2022-06-22 17:54:22.643687+08
+81	4*10=	40	a03425da682e4ce290c9c4e5c4edb3037845ebf6	2022-06-22 17:55:08.703492+08
+82	2*3=	6	fb9970aa64b3c6e7a7d0d5aada8cb07d1bde517f	2022-06-22 17:55:09.126163+08
+83	8+7=	15	0c7386d85a25c202957cee88b4e6d841b6fbdb2a	2022-06-22 17:55:32.949997+08
 \.
 
 
@@ -2179,6 +2439,9 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 31	system	0009_dict_dictname_alter_dict_dictvalue_and_more	2022-06-16 14:07:31.73823+08
 32	system	0010_alter_dict_default_alter_dict_dictcode	2022-06-16 14:18:20.108808+08
 33	system	0011_dictdata_dicttype_delete_dict_dictdata_dicttype	2022-06-16 15:38:19.233224+08
+34	system	0012_dictdata_type_alter_dicttype_params_and_more	2022-06-22 15:03:58.808642+08
+35	system	0013_rename_dicttype_dicttype_type_and_more	2022-06-22 15:18:14.801939+08
+36	system	0014_dictdata_status	2022-06-22 15:39:04.035433+08
 \.
 
 
@@ -2266,7 +2529,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 1, false);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 49, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 59, true);
 
 
 --
@@ -2378,7 +2641,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 92, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 67, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 84, true);
 
 
 --
@@ -2392,7 +2655,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 23, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 33, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 36, true);
 
 
 --
@@ -2853,13 +3116,6 @@ CREATE INDEX api_system_dept_parent_id_481d8b21 ON public.api_system_dept USING 
 --
 
 CREATE INDEX api_system_dict_data_creator_id_972a87fc ON public.api_system_dict_data USING btree (creator_id);
-
-
---
--- Name: api_system_dict_data_dictType_id_bb4e5b20; Type: INDEX; Schema: public; Owner: postgres
---
-
-CREATE INDEX "api_system_dict_data_dictType_id_bb4e5b20" ON public.api_system_dict_data USING btree ("dictType_id");
 
 
 --
