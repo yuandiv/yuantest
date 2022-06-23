@@ -1,9 +1,9 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="字典名称" prop="dictName">
+         <el-form-item label="字典名称" prop="name">
             <el-input
-               v-model="queryParams.dictName"
+               v-model="queryParams.name"
                placeholder="请输入字典名称"
                clearable
                style="width: 240px"
@@ -104,7 +104,7 @@
       <el-table v-loading="loading" :data="typeList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column label="字典编号" align="center" prop="id" />
-         <el-table-column label="字典名称" align="center" prop="dictName" :show-overflow-tooltip="true"/>
+         <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true"/>
          <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true">
             <template #default="scope">
                <router-link :to="'/system/dict-data/index/' + scope.row.id" class="link-type">
@@ -118,9 +118,9 @@
             </template>
          </el-table-column>
          <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
-         <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+         <el-table-column label="创建时间" align="center" prop="create_time" width="180">
             <template #default="scope">
-               <span>{{ parseTime(scope.row.createTime) }}</span>
+               <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -152,8 +152,8 @@
       <!-- 添加或修改参数配置对话框 -->
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
          <el-form ref="dictRef" :model="form" :rules="rules" label-width="80px">
-            <el-form-item label="字典名称" prop="dictName">
-               <el-input v-model="form.dictName" placeholder="请输入字典名称" />
+            <el-form-item label="字典名称" prop="name">
+               <el-input v-model="form.name" placeholder="请输入字典名称" />
             </el-form-item>
             <el-form-item label="字典类型" prop="type">
                <el-input v-model="form.type" placeholder="请输入字典类型" />
@@ -202,12 +202,12 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    dictName: undefined,
+    name: undefined,
     type: undefined,
     status: undefined
   },
   rules: {
-    dictName: [{ required: true, message: "字典名称不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "字典名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "字典类型不能为空", trigger: "blur" }]
   },
 });
@@ -232,7 +232,7 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    dictName: undefined,
+    name: undefined,
     type: undefined,
     status: "0",
     remark: undefined
@@ -266,8 +266,9 @@ function handleSelectionChange(selection) {
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
+  console.log(id)
   getType(id).then(response => {
-    form.value = response.data.rows;
+    form.value = response.data;
     open.value = true;
     title.value = "修改字典类型";
   });

@@ -35,8 +35,8 @@ class CustomModelSerializer(DynamicFieldsMixin,ModelSerializer):
     # 数据所属部门字段
     dept_belong_id_field_name = 'dept_belong_id'
     # 添加默认时间返回格式
-    create_datetime = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
-    update_datetime = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False)
+    create_time = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
+    update_time = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False)
 
 
     def __init__(self, instance=None, data=empty, request=None, **kwargs):

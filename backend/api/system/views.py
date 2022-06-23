@@ -238,7 +238,7 @@ class OperationLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = OperationLog.objects.order_by('-create_datetime')
+    queryset = OperationLog.objects.order_by('-create_time')
     serializer_class = OperationLogSerializer
     # permission_classes = []
 
@@ -276,7 +276,7 @@ class SystemConfigViewSet(CustomModelViewSet):
     retrieve:详情
     destroy:删除
     """
-    queryset = SystemConfig.objects.order_by('sort', 'create_datetime')
+    queryset = SystemConfig.objects.order_by('sort', 'create_time')
     serializer_class = SystemConfigChinldernSerializer
     create_serializer_class = SystemConfigCreateSerializer
     retrieve_serializer_class = SystemConfigChinldernSerializer
@@ -404,7 +404,7 @@ class UserViewSet(CustomModelViewSet):
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'createBy': user.creator,
-                'createTime': user.create_datetime,
+                'createTime': user.create_time,
                 'delFlag': '0',
                 'dept': {
                     'parent': user.dept.parent,
@@ -516,6 +516,7 @@ class DictTypeViewSet(CustomModelViewSet):
     """
     queryset = DictType.objects.all()
     serializer_class = DictTypeSerializer
+    update_serializer_class = DictTypeSerializer
 
 class DictDataViewSet(CustomModelViewSet):
     """
@@ -538,5 +539,5 @@ class DictDataViewSet(CustomModelViewSet):
         queryset = self.queryset.filter(type=type)
         serializer = DictDataSerializer(queryset, many=True, request=request)
         data = serializer.data
-        return self.get_paginated_response(serializer.data)
+        # return self.get_paginated_response(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

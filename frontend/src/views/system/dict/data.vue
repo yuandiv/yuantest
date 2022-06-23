@@ -95,16 +95,16 @@
             </template>
          </el-table-column>
          <el-table-column label="字典键值" align="center" prop="dictValue" />
-         <el-table-column label="字典排序" align="center" prop="dictSort" />
+         <el-table-column label="字典排序" align="center" prop="sort" />
          <el-table-column label="状态" align="center" prop="status">
             <template #default="scope">
                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
          </el-table-column>
          <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
-         <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+         <el-table-column label="创建时间" align="center" prop="create_time" width="180">
             <template #default="scope">
-               <span>{{ parseTime(scope.row.createTime) }}</span>
+               <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
@@ -148,8 +148,8 @@
             <el-form-item label="样式属性" prop="cssClass">
                <el-input v-model="form.cssClass" placeholder="请输入样式属性" />
             </el-form-item>
-            <el-form-item label="显示排序" prop="dictSort">
-               <el-input-number v-model="form.dictSort" controls-position="right" :min="0" />
+            <el-form-item label="显示排序" prop="sort">
+               <el-input-number v-model="form.sort" controls-position="right" :min="0" />
             </el-form-item>
             <el-form-item label="回显样式" prop="listClass">
                <el-select v-model="form.listClass">
@@ -225,7 +225,7 @@ const data = reactive({
   rules: {
     dictLabel: [{ required: true, message: "数据标签不能为空", trigger: "blur" }],
     dictValue: [{ required: true, message: "数据键值不能为空", trigger: "blur" }],
-    dictSort: [{ required: true, message: "数据顺序不能为空", trigger: "blur" }]
+    sort: [{ required: true, message: "数据顺序不能为空", trigger: "blur" }]
   }
 });
 
@@ -234,8 +234,8 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询字典类型详细 */
 function getTypes(id) {
   getType(id).then(response => {
-    queryParams.value.type = response.data.rows.type;
-    defaultDictType.value = response.data.rows.type;
+    queryParams.value.type = response.data.type;
+    defaultDictType.value = response.data.type;
     getList();
   });
 }
@@ -268,7 +268,7 @@ function reset() {
     dictValue: undefined,
     cssClass: undefined,
     listClass: "default",
-    dictSort: 0,
+    sort: 0,
     status: "0",
     remark: undefined
   };
@@ -276,7 +276,7 @@ function reset() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+//   queryParams.value.pageNum = 1;
   getList();
 }
 /** 返回按钮操作 */
