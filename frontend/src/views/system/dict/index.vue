@@ -266,7 +266,6 @@ function handleSelectionChange(selection) {
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  console.log(id)
   getType(id).then(response => {
     form.value = response.data;
     open.value = true;
@@ -278,10 +277,9 @@ function submitForm() {
   proxy.$refs["dictRef"].validate(valid => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateType(form.value).then(response => {
+        updateType(form.value.id,form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
-          console.log("这里是提交！")
           getList();
         });
       } else {
@@ -289,7 +287,6 @@ function submitForm() {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
-          console.log("这里是提交！")
         });
       }
     }
@@ -301,7 +298,6 @@ function handleDelete(row) {
   proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
     return delType(dictIds);
   }).then(() => {
-   console.log("这里是删除！")
     getList();
     
     proxy.$modal.msgSuccess("删除成功");
@@ -320,6 +316,5 @@ function handleRefreshCache() {
   });
 }
 
-console.log("这里是最后！")
 getList();
 </script>
