@@ -142,8 +142,8 @@
       </el-table>
 
       <pagination
-         v-show="total > 0"
-         :total="total"
+         v-show="queryParams.total > 0"
+         :total="queryParams.total"
          v-model:page="queryParams.page"
          v-model:limit="queryParams.limit"
          @pagination="getList"
@@ -216,7 +216,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 /** 查询字典类型列表 */
 function getList() {
-  loading.value = true;
+  loading.value = true
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
     typeList.value = response.data.rows;
     total.value = response.data.rows.total;
@@ -241,7 +241,7 @@ function reset() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.page = 1;
+//   queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -281,6 +281,7 @@ function submitForm() {
         updateType(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
+          console.log("这里是提交！")
           getList();
         });
       } else {
@@ -288,6 +289,7 @@ function submitForm() {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
+          console.log("这里是提交！")
         });
       }
     }
@@ -299,7 +301,9 @@ function handleDelete(row) {
   proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
     return delType(dictIds);
   }).then(() => {
+   console.log("这里是删除！")
     getList();
+    
     proxy.$modal.msgSuccess("删除成功");
   }).catch(() => {});
 }
@@ -316,5 +320,6 @@ function handleRefreshCache() {
   });
 }
 
+console.log("这里是最后！")
 getList();
 </script>

@@ -6,7 +6,7 @@
                <el-option
                   v-for="item in typeOptions"
                   :key="item.id"
-                  :label="item.dictName"
+                  :label="item.name"
                   :value="item.type"
                />
             </el-select>
@@ -126,8 +126,8 @@
       </el-table>
 
       <pagination
-         v-show="total > 0"
-         :total="total"
+         v-show="queryParams.total > 0"
+         :total="queryParams.total"
          v-model:page="queryParams.page"
          v-model:limit="queryParams.limit"
          @pagination="getList"
@@ -218,7 +218,7 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    dictName: undefined,
+    name: undefined,
     type: undefined,
     status: undefined
   },
