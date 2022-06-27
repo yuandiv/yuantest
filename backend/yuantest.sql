@@ -29,8 +29,8 @@ CREATE TABLE public.api_system_area (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(100) NOT NULL,
     code character varying(20) NOT NULL,
     level bigint NOT NULL,
@@ -43,6 +43,111 @@ CREATE TABLE public.api_system_area (
 
 
 ALTER TABLE public.api_system_area OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_area; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_area IS '地区表';
+
+
+--
+-- Name: COLUMN api_system_area.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_area.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_area.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_area.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_area.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_area.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_area.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.name IS '名称';
+
+
+--
+-- Name: COLUMN api_system_area.code; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.code IS '地区编码';
+
+
+--
+-- Name: COLUMN api_system_area.level; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.level IS '地区层级(1省份 2城市 3区县 4乡级)';
+
+
+--
+-- Name: COLUMN api_system_area.pinyin; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.pinyin IS '拼音';
+
+
+--
+-- Name: COLUMN api_system_area.initials; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.initials IS '首字母';
+
+
+--
+-- Name: COLUMN api_system_area.enable; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.enable IS '是否启用';
+
+
+--
+-- Name: COLUMN api_system_area.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_area.pcode_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_area.pcode_id IS '父地区编码';
+
 
 --
 -- Name: api_system_area_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -74,8 +179,8 @@ CREATE TABLE public.api_system_button (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(64) NOT NULL,
     value character varying(64) NOT NULL,
     creator_id bigint
@@ -83,6 +188,76 @@ CREATE TABLE public.api_system_button (
 
 
 ALTER TABLE public.api_system_button OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_button; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_button IS '权限标识表';
+
+
+--
+-- Name: COLUMN api_system_button.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_button.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_button.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_button.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_button.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_button.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_button.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.name IS '权限名称';
+
+
+--
+-- Name: COLUMN api_system_button.value; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.value IS '权限值';
+
+
+--
+-- Name: COLUMN api_system_button.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_button.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_button_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -114,8 +289,8 @@ CREATE TABLE public.api_system_config (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     title character varying(50) NOT NULL,
     key character varying(20) NOT NULL,
     value jsonb,
@@ -132,6 +307,139 @@ CREATE TABLE public.api_system_config (
 
 
 ALTER TABLE public.api_system_config OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_config; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_config IS '系统配置表';
+
+
+--
+-- Name: COLUMN api_system_config.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_config.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_config.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_config.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_config.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_config.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_config.title; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.title IS '标题';
+
+
+--
+-- Name: COLUMN api_system_config.key; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.key IS '键';
+
+
+--
+-- Name: COLUMN api_system_config.value; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.value IS '值';
+
+
+--
+-- Name: COLUMN api_system_config.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.sort IS '排序';
+
+
+--
+-- Name: COLUMN api_system_config.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.status IS '启用状态';
+
+
+--
+-- Name: COLUMN api_system_config.data_options; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.data_options IS '数据options';
+
+
+--
+-- Name: COLUMN api_system_config.form_item_type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.form_item_type IS '表单类型';
+
+
+--
+-- Name: COLUMN api_system_config.rule; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.rule IS '校验规则';
+
+
+--
+-- Name: COLUMN api_system_config.placeholder; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.placeholder IS '提示信息';
+
+
+--
+-- Name: COLUMN api_system_config.setting; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.setting IS '配置';
+
+
+--
+-- Name: COLUMN api_system_config.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_config.parent_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_config.parent_id IS '父级';
+
 
 --
 -- Name: api_system_config_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -163,8 +471,8 @@ CREATE TABLE public.api_system_dept (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(64) NOT NULL,
     sort integer NOT NULL,
     owner character varying(32),
@@ -177,6 +485,111 @@ CREATE TABLE public.api_system_dept (
 
 
 ALTER TABLE public.api_system_dept OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_dept; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_dept IS '部门表';
+
+
+--
+-- Name: COLUMN api_system_dept.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_dept.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_dept.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_dept.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_dept.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_dept.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_dept.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.name IS '部门名称';
+
+
+--
+-- Name: COLUMN api_system_dept.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.sort IS '显示排序';
+
+
+--
+-- Name: COLUMN api_system_dept.owner; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.owner IS '负责人';
+
+
+--
+-- Name: COLUMN api_system_dept.phone; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.phone IS '联系电话';
+
+
+--
+-- Name: COLUMN api_system_dept.email; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.email IS '邮箱';
+
+
+--
+-- Name: COLUMN api_system_dept.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.status IS '部门状态';
+
+
+--
+-- Name: COLUMN api_system_dept.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_dept.parent_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dept.parent_id IS '上级部门';
+
 
 --
 -- Name: api_system_dept_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -208,13 +621,13 @@ CREATE TABLE public.api_system_dict_data (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     "cssClass" character varying(100),
     "default" boolean,
     "dictCode" integer,
     "dictLabel" character varying(100),
-    "dictSort" character varying(100),
+    sort character varying(100),
     "dictValue" character varying(100),
     "isDefault" character varying(100),
     "listClass" character varying(100),
@@ -263,17 +676,17 @@ COMMENT ON COLUMN public.api_system_dict_data.dept_belong_id IS '数据归属部
 
 
 --
--- Name: COLUMN api_system_dict_data.update_datetime; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_data.update_time; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_data.update_datetime IS '修改时间';
+COMMENT ON COLUMN public.api_system_dict_data.update_time IS '修改时间';
 
 
 --
--- Name: COLUMN api_system_dict_data.create_datetime; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_data.create_time; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_data.create_datetime IS '创建时间';
+COMMENT ON COLUMN public.api_system_dict_data.create_time IS '创建时间';
 
 
 --
@@ -305,10 +718,10 @@ COMMENT ON COLUMN public.api_system_dict_data."dictLabel" IS '描述';
 
 
 --
--- Name: COLUMN api_system_dict_data."dictSort"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_data.sort; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_data."dictSort" IS '排序';
+COMMENT ON COLUMN public.api_system_dict_data.sort IS '排序';
 
 
 --
@@ -390,13 +803,13 @@ CREATE TABLE public.api_system_dict_type (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
-    "dictName" character varying(100),
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
+    name character varying(100),
     type character varying(100) NOT NULL,
     params character varying(100),
     remark character varying(2000),
-    "searchValue" character varying(100),
+    search character varying(100),
     status character varying(100),
     sort integer,
     creator_id bigint
@@ -441,24 +854,24 @@ COMMENT ON COLUMN public.api_system_dict_type.dept_belong_id IS '数据归属部
 
 
 --
--- Name: COLUMN api_system_dict_type.update_datetime; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_type.update_time; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_type.update_datetime IS '修改时间';
-
-
---
--- Name: COLUMN api_system_dict_type.create_datetime; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_dict_type.create_datetime IS '创建时间';
+COMMENT ON COLUMN public.api_system_dict_type.update_time IS '修改时间';
 
 
 --
--- Name: COLUMN api_system_dict_type."dictName"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_type.create_time; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_type."dictName" IS '名称';
+COMMENT ON COLUMN public.api_system_dict_type.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_dict_type.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_dict_type.name IS '名称';
 
 
 --
@@ -483,10 +896,10 @@ COMMENT ON COLUMN public.api_system_dict_type.remark IS '备注';
 
 
 --
--- Name: COLUMN api_system_dict_type."searchValue"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_type.search; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_type."searchValue" IS '查询';
+COMMENT ON COLUMN public.api_system_dict_type.search IS '查询';
 
 
 --
@@ -540,8 +953,8 @@ CREATE TABLE public.api_system_file_list (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(50),
     url character varying(100) NOT NULL,
     md5sum character varying(36) NOT NULL,
@@ -550,6 +963,76 @@ CREATE TABLE public.api_system_file_list (
 
 
 ALTER TABLE public.api_system_file_list OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_file_list; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_file_list IS '文件管理';
+
+
+--
+-- Name: COLUMN api_system_file_list.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_file_list.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_file_list.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_file_list.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_file_list.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_file_list.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_file_list.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.name IS '名称';
+
+
+--
+-- Name: COLUMN api_system_file_list.md5sum; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.md5sum IS '文件md5';
+
+
+--
+-- Name: COLUMN api_system_file_list.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_file_list.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_file_list_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -581,8 +1064,8 @@ CREATE TABLE public.api_system_login_log (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     username character varying(32),
     ip character varying(32),
     agent text,
@@ -605,6 +1088,181 @@ CREATE TABLE public.api_system_login_log (
 
 
 ALTER TABLE public.api_system_login_log OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_login_log; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_login_log IS '登录日志';
+
+
+--
+-- Name: COLUMN api_system_login_log.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_login_log.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_login_log.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_login_log.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_login_log.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_login_log.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_login_log.username; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.username IS '登录用户名';
+
+
+--
+-- Name: COLUMN api_system_login_log.ip; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.ip IS '登录ip';
+
+
+--
+-- Name: COLUMN api_system_login_log.agent; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.agent IS 'agent信息';
+
+
+--
+-- Name: COLUMN api_system_login_log.browser; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.browser IS '浏览器名';
+
+
+--
+-- Name: COLUMN api_system_login_log.os; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.os IS '操作系统';
+
+
+--
+-- Name: COLUMN api_system_login_log.continent; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.continent IS '州';
+
+
+--
+-- Name: COLUMN api_system_login_log.country; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.country IS '国家';
+
+
+--
+-- Name: COLUMN api_system_login_log.province; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.province IS '省份';
+
+
+--
+-- Name: COLUMN api_system_login_log.city; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.city IS '城市';
+
+
+--
+-- Name: COLUMN api_system_login_log.district; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.district IS '县区';
+
+
+--
+-- Name: COLUMN api_system_login_log.isp; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.isp IS '运营商';
+
+
+--
+-- Name: COLUMN api_system_login_log.area_code; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.area_code IS '区域代码';
+
+
+--
+-- Name: COLUMN api_system_login_log.country_english; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.country_english IS '英文全称';
+
+
+--
+-- Name: COLUMN api_system_login_log.country_code; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.country_code IS '简称';
+
+
+--
+-- Name: COLUMN api_system_login_log.longitude; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.longitude IS '经度';
+
+
+--
+-- Name: COLUMN api_system_login_log.latitude; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.latitude IS '纬度';
+
+
+--
+-- Name: COLUMN api_system_login_log.login_type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.login_type IS '登录类型';
+
+
+--
+-- Name: COLUMN api_system_login_log.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_login_log.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -636,8 +1294,8 @@ CREATE TABLE public.api_system_menu (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     icon character varying(64),
     name character varying(64) NOT NULL,
     sort integer,
@@ -657,6 +1315,146 @@ CREATE TABLE public.api_system_menu (
 ALTER TABLE public.api_system_menu OWNER TO postgres;
 
 --
+-- Name: TABLE api_system_menu; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_menu IS '菜单表';
+
+
+--
+-- Name: COLUMN api_system_menu.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_menu.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_menu.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_menu.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_menu.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_menu.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_menu.icon; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.icon IS '菜单图标';
+
+
+--
+-- Name: COLUMN api_system_menu.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.name IS '菜单名称';
+
+
+--
+-- Name: COLUMN api_system_menu.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.sort IS '显示排序';
+
+
+--
+-- Name: COLUMN api_system_menu.is_link; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.is_link IS '是否外链';
+
+
+--
+-- Name: COLUMN api_system_menu.is_catalog; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.is_catalog IS '是否目录';
+
+
+--
+-- Name: COLUMN api_system_menu.web_path; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.web_path IS '路由地址';
+
+
+--
+-- Name: COLUMN api_system_menu.component; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.component IS '组件地址';
+
+
+--
+-- Name: COLUMN api_system_menu.component_name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.component_name IS '组件名称';
+
+
+--
+-- Name: COLUMN api_system_menu.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.status IS '菜单状态';
+
+
+--
+-- Name: COLUMN api_system_menu.cache; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.cache IS '是否页面缓存';
+
+
+--
+-- Name: COLUMN api_system_menu.visible; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.visible IS '侧边栏中是否显示';
+
+
+--
+-- Name: COLUMN api_system_menu.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_menu.parent_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.parent_id IS '上级菜单';
+
+
+--
 -- Name: api_system_menu_button; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -665,8 +1463,8 @@ CREATE TABLE public.api_system_menu_button (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(64) NOT NULL,
     value character varying(64) NOT NULL,
     api character varying(200) NOT NULL,
@@ -677,6 +1475,97 @@ CREATE TABLE public.api_system_menu_button (
 
 
 ALTER TABLE public.api_system_menu_button OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_menu_button; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_menu_button IS '菜单权限表';
+
+
+--
+-- Name: COLUMN api_system_menu_button.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_menu_button.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_menu_button.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_menu_button.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_menu_button.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_menu_button.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_menu_button.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.name IS '名称';
+
+
+--
+-- Name: COLUMN api_system_menu_button.value; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.value IS '权限值';
+
+
+--
+-- Name: COLUMN api_system_menu_button.api; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.api IS '接口地址';
+
+
+--
+-- Name: COLUMN api_system_menu_button.method; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.method IS '接口请求方法';
+
+
+--
+-- Name: COLUMN api_system_menu_button.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_menu_button.menu_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu_button.menu_id IS '关联菜单';
+
 
 --
 -- Name: api_system_menu_button_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -729,8 +1618,8 @@ CREATE TABLE public.api_system_operation_log (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     request_modular character varying(64),
     request_path character varying(400),
     request_body text,
@@ -747,6 +1636,139 @@ CREATE TABLE public.api_system_operation_log (
 
 
 ALTER TABLE public.api_system_operation_log OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_operation_log; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_operation_log IS '操作日志';
+
+
+--
+-- Name: COLUMN api_system_operation_log.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_operation_log.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_operation_log.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_operation_log.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_operation_log.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_operation_log.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_modular; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_modular IS '请求模块';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_path; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_path IS '请求地址';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_body; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_body IS '请求参数';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_method; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_method IS '请求方式';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_msg; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_msg IS '操作说明';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_ip; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_ip IS '请求ip地址';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_browser; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_browser IS '请求浏览器';
+
+
+--
+-- Name: COLUMN api_system_operation_log.response_code; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.response_code IS '响应状态码';
+
+
+--
+-- Name: COLUMN api_system_operation_log.request_os; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.request_os IS '操作系统';
+
+
+--
+-- Name: COLUMN api_system_operation_log.json_result; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.json_result IS '返回信息';
+
+
+--
+-- Name: COLUMN api_system_operation_log.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.status IS '响应状态';
+
+
+--
+-- Name: COLUMN api_system_operation_log.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_operation_log.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -778,8 +1800,8 @@ CREATE TABLE public.api_system_post (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(64) NOT NULL,
     code character varying(32) NOT NULL,
     sort integer NOT NULL,
@@ -789,6 +1811,90 @@ CREATE TABLE public.api_system_post (
 
 
 ALTER TABLE public.api_system_post OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_post; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_post IS '岗位表';
+
+
+--
+-- Name: COLUMN api_system_post.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_post.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_post.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_post.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_post.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_post.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_post.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.name IS '岗位名称';
+
+
+--
+-- Name: COLUMN api_system_post.code; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.code IS '岗位编码';
+
+
+--
+-- Name: COLUMN api_system_post.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.sort IS '岗位顺序';
+
+
+--
+-- Name: COLUMN api_system_post.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.status IS '岗位状态';
+
+
+--
+-- Name: COLUMN api_system_post.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_post.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_post_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -820,8 +1926,8 @@ CREATE TABLE public.api_system_role (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     name character varying(64) NOT NULL,
     key character varying(64) NOT NULL,
     sort integer NOT NULL,
@@ -834,6 +1940,111 @@ CREATE TABLE public.api_system_role (
 
 
 ALTER TABLE public.api_system_role OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_role; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_role IS '角色表';
+
+
+--
+-- Name: COLUMN api_system_role.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_role.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_role.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_role.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_role.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_role.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_role.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.name IS '角色名称';
+
+
+--
+-- Name: COLUMN api_system_role.key; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.key IS '权限字符';
+
+
+--
+-- Name: COLUMN api_system_role.sort; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.sort IS '角色顺序';
+
+
+--
+-- Name: COLUMN api_system_role.status; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.status IS '角色状态';
+
+
+--
+-- Name: COLUMN api_system_role.admin; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.admin IS '是否为admin';
+
+
+--
+-- Name: COLUMN api_system_role.data_range; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.data_range IS '数据权限范围';
+
+
+--
+-- Name: COLUMN api_system_role.remark; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.remark IS '备注';
+
+
+--
+-- Name: COLUMN api_system_role.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_role_dept; Type: TABLE; Schema: public; Owner: postgres
@@ -1119,9 +2330,8 @@ CREATE TABLE public.api_system_users (
     id bigint NOT NULL,
     description character varying(255),
     modifier character varying(255),
-    dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     username character varying(150) NOT NULL,
     email character varying(255),
     mobile character varying(255),
@@ -1130,11 +2340,145 @@ CREATE TABLE public.api_system_users (
     gender integer,
     user_type integer,
     creator_id bigint,
-    dept_id bigint
+    dept_id bigint,
+    dept_belong_id character varying(255)
 );
 
 
 ALTER TABLE public.api_system_users OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_users; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_users IS '用户表';
+
+
+--
+-- Name: COLUMN api_system_users.is_superuser; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.is_superuser IS 'Designates that this user has all permissions without explicitly assigning them.';
+
+
+--
+-- Name: COLUMN api_system_users.is_staff; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.is_staff IS 'Designates whether the user can log into this admin site.';
+
+
+--
+-- Name: COLUMN api_system_users.is_active; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.is_active IS 'Designates whether this user should be treated as active. Unselect this instead of deleting accounts.';
+
+
+--
+-- Name: COLUMN api_system_users.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_users.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_users.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_users.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_users.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_users.username; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.username IS '用户账号';
+
+
+--
+-- Name: COLUMN api_system_users.email; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.email IS '邮箱';
+
+
+--
+-- Name: COLUMN api_system_users.mobile; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.mobile IS '电话';
+
+
+--
+-- Name: COLUMN api_system_users.avatar; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.avatar IS '头像';
+
+
+--
+-- Name: COLUMN api_system_users.name; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.name IS '姓名';
+
+
+--
+-- Name: COLUMN api_system_users.gender; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.gender IS '性别';
+
+
+--
+-- Name: COLUMN api_system_users.user_type; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.user_type IS '用户类型';
+
+
+--
+-- Name: COLUMN api_system_users.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_users.dept_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.dept_id IS '关联部门';
+
+
+--
+-- Name: COLUMN api_system_users.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.dept_belong_id IS '数据归属部门';
+
 
 --
 -- Name: api_system_users_groups; Type: TABLE; Schema: public; Owner: postgres
@@ -1306,8 +2650,8 @@ CREATE TABLE public.api_system_white_list (
     description character varying(255),
     modifier character varying(255),
     dept_belong_id character varying(255),
-    update_datetime timestamp with time zone,
-    create_datetime timestamp with time zone,
+    update_time timestamp with time zone,
+    create_time timestamp with time zone,
     url character varying(200) NOT NULL,
     method integer,
     enable_datasource boolean NOT NULL,
@@ -1316,6 +2660,83 @@ CREATE TABLE public.api_system_white_list (
 
 
 ALTER TABLE public.api_system_white_list OWNER TO postgres;
+
+--
+-- Name: TABLE api_system_white_list; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON TABLE public.api_system_white_list IS '接口白名单';
+
+
+--
+-- Name: COLUMN api_system_white_list.id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.id IS 'Id';
+
+
+--
+-- Name: COLUMN api_system_white_list.description; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.description IS '描述';
+
+
+--
+-- Name: COLUMN api_system_white_list.modifier; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.modifier IS '修改人';
+
+
+--
+-- Name: COLUMN api_system_white_list.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_white_list.update_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.update_time IS '修改时间';
+
+
+--
+-- Name: COLUMN api_system_white_list.create_time; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.create_time IS '创建时间';
+
+
+--
+-- Name: COLUMN api_system_white_list.url; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.url IS 'url地址';
+
+
+--
+-- Name: COLUMN api_system_white_list.method; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.method IS '接口请求方法';
+
+
+--
+-- Name: COLUMN api_system_white_list.enable_datasource; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.enable_datasource IS '激活数据权限';
+
+
+--
+-- Name: COLUMN api_system_white_list.creator_id; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_white_list.creator_id IS '创建人';
+
 
 --
 -- Name: api_system_white_list_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -1771,7 +3192,7 @@ ALTER TABLE ONLY public.django_migrations ALTER COLUMN id SET DEFAULT nextval('p
 -- Data for Name: api_system_area; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_area (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, code, level, pinyin, initials, enable, creator_id, pcode_id) FROM stdin;
+COPY public.api_system_area (id, description, modifier, dept_belong_id, update_time, create_time, name, code, level, pinyin, initials, enable, creator_id, pcode_id) FROM stdin;
 \.
 
 
@@ -1779,7 +3200,7 @@ COPY public.api_system_area (id, description, modifier, dept_belong_id, update_d
 -- Data for Name: api_system_button; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_button (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, value, creator_id) FROM stdin;
+COPY public.api_system_button (id, description, modifier, dept_belong_id, update_time, create_time, name, value, creator_id) FROM stdin;
 1	\N	1	1	2022-06-10 15:08:45.300499+08	2022-06-10 15:08:45.300499+08	新增	Create	1
 2	\N	1	1	2022-06-10 15:08:45.304623+08	2022-06-10 15:08:45.304623+08	编辑	Update	1
 3	\N	1	1	2022-06-10 15:08:45.307423+08	2022-06-10 15:08:45.307423+08	删除	Delete	1
@@ -1796,7 +3217,7 @@ COPY public.api_system_button (id, description, modifier, dept_belong_id, update
 -- Data for Name: api_system_config; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_config (id, description, modifier, dept_belong_id, update_datetime, create_datetime, title, key, value, sort, status, data_options, form_item_type, rule, placeholder, setting, creator_id, parent_id) FROM stdin;
+COPY public.api_system_config (id, description, modifier, dept_belong_id, update_time, create_time, title, key, value, sort, status, data_options, form_item_type, rule, placeholder, setting, creator_id, parent_id) FROM stdin;
 \.
 
 
@@ -1804,7 +3225,7 @@ COPY public.api_system_config (id, description, modifier, dept_belong_id, update
 -- Data for Name: api_system_dept; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, sort, owner, phone, email, status, creator_id, parent_id) FROM stdin;
+COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_time, create_time, name, sort, owner, phone, email, status, creator_id, parent_id) FROM stdin;
 1		1	1	2022-06-10 15:08:45.286096+08	2022-06-10 15:08:45.286096+08	api团队	1				t	1	\N
 2	\N	1	2	2022-06-10 15:08:45.290831+08	2022-06-10 15:08:45.290831+08	技术部	1	\N	\N	\N	t	1	1
 3		1	3	2022-06-10 15:08:45.293485+08	2022-06-10 15:08:45.293485+08	运营部	2				t	1	1
@@ -1815,7 +3236,7 @@ COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_d
 -- Data for Name: api_system_dict_data; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "cssClass", "default", "dictCode", "dictLabel", "dictSort", "dictValue", "isDefault", "listClass", remark, creator_id, type, status) FROM stdin;
+COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, update_time, create_time, "cssClass", "default", "dictCode", "dictLabel", sort, "dictValue", "isDefault", "listClass", remark, creator_id, type, status) FROM stdin;
 3	\N	\N	\N	\N	\N	\N	f	3	未知	3	2	N	\N	性别未知	1	sys_user_sex	0
 4	\N	\N	\N	\N	\N	\N	t	4	显示	1	0	Y	primary	显示菜单	1	sys_show_hide	0
 5	\N	\N	\N	\N	\N	\N	f	5	隐藏	2	1	N	danger	隐藏菜单	1	sys_show_hide	0
@@ -1830,7 +3251,7 @@ COPY public.api_system_dict_data (id, description, modifier, dept_belong_id, upd
 -- Data for Name: api_system_dict_type; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, update_datetime, create_datetime, "dictName", type, params, remark, "searchValue", status, sort, creator_id) FROM stdin;
+COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, update_time, create_time, name, type, params, remark, search, status, sort, creator_id) FROM stdin;
 1	\N	\N	\N	\N	\N	用户性别	sys_user_sex	\N	用户性别列表	\N	0	\N	1
 2	\N	\N	\N	\N	\N	菜单状态	sys_show_hide	\N	菜单状态列表	\N	0	\N	1
 3	\N	\N	\N	\N	\N	系统开关	sys_normal_disable	\N	系统开关列表	\N	0	\N	1
@@ -1840,6 +3261,8 @@ COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, upd
 7	\N	\N	\N	\N	\N	通知类型	sys_notice_type	\N	通知类型列表	\N	0	\N	1
 8	\N	\N	\N	\N	\N	通知状态	sys_notice_status	\N	通知状态列表	\N	0	\N	1
 9	\N	\N	\N	\N	\N	操作类型	sys_oper_type	\N	操作类型列表	\N	0	\N	1
+10	\N	1	1	2022-06-24 15:26:41.754662+08	2022-06-23 10:31:51.150555+08	操作类型	sys_oper_type	\N	操作类型列表	\N	0	1	1
+13	\N	1	1	2022-06-24 15:31:46.551389+08	2022-06-24 15:29:48.22627+08	ab	a	\N	a	\N	0	1	1
 \.
 
 
@@ -1847,7 +3270,7 @@ COPY public.api_system_dict_type (id, description, modifier, dept_belong_id, upd
 -- Data for Name: api_system_file_list; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_file_list (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, url, md5sum, creator_id) FROM stdin;
+COPY public.api_system_file_list (id, description, modifier, dept_belong_id, update_time, create_time, name, url, md5sum, creator_id) FROM stdin;
 \.
 
 
@@ -1855,7 +3278,7 @@ COPY public.api_system_file_list (id, description, modifier, dept_belong_id, upd
 -- Data for Name: api_system_login_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_login_log (id, description, modifier, dept_belong_id, update_datetime, create_datetime, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, creator_id) FROM stdin;
+COPY public.api_system_login_log (id, description, modifier, dept_belong_id, update_time, create_time, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, creator_id) FROM stdin;
 \.
 
 
@@ -1863,7 +3286,7 @@ COPY public.api_system_login_log (id, description, modifier, dept_belong_id, upd
 -- Data for Name: api_system_menu; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_menu (id, description, modifier, dept_belong_id, update_datetime, create_datetime, icon, name, sort, is_link, is_catalog, web_path, component, component_name, status, cache, visible, creator_id, parent_id) FROM stdin;
+COPY public.api_system_menu (id, description, modifier, dept_belong_id, update_time, create_time, icon, name, sort, is_link, is_catalog, web_path, component, component_name, status, cache, visible, creator_id, parent_id) FROM stdin;
 1		1		2022-06-10 15:08:45.327333+08	2022-06-10 15:08:45.327333+08	navicon	菜单管理	1	f	f	/menu	system/menu	menu	t	f	t	1	2
 2		1	1	2022-06-10 15:08:45.331021+08	2022-06-10 15:08:45.331021+08	cog	系统管理	1	f	t				t	f	t	1	\N
 3		1		2022-06-10 15:08:45.333481+08	2022-06-10 15:08:45.333481+08	users	用户管理	6	f	f	/user	system/user/index	user	t	f	t	1	2
@@ -1888,7 +3311,7 @@ COPY public.api_system_menu (id, description, modifier, dept_belong_id, update_d
 -- Data for Name: api_system_menu_button; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_menu_button (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, value, api, method, creator_id, menu_id) FROM stdin;
+COPY public.api_system_menu_button (id, description, modifier, dept_belong_id, update_time, create_time, name, value, api, method, creator_id, menu_id) FROM stdin;
 1	\N	1	1	2022-06-10 15:08:45.376488+08	2022-06-10 15:08:45.376488+08	查询	Search	/api/system/menu/	0	1	1
 2	\N	1	1	2022-06-10 15:08:45.379806+08	2022-06-10 15:08:45.379806+08	编辑	Update	/api/system/menu/{id}/	2	1	1
 3	\N	1	1	2022-06-10 15:08:45.381795+08	2022-06-10 15:08:45.381795+08	新增	Create	/api/system/menu/	1	1	1
@@ -1951,7 +3374,7 @@ COPY public.api_system_menu_button (id, description, modifier, dept_belong_id, u
 -- Data for Name: api_system_operation_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_operation_log (id, description, modifier, dept_belong_id, update_datetime, create_datetime, request_modular, request_path, request_body, request_method, request_msg, request_ip, request_browser, response_code, request_os, json_result, status, creator_id) FROM stdin;
+COPY public.api_system_operation_log (id, description, modifier, dept_belong_id, update_time, create_time, request_modular, request_path, request_body, request_method, request_msg, request_ip, request_browser, response_code, request_os, json_result, status, creator_id) FROM stdin;
 1	\N	\N	\N	2022-06-10 15:11:38.613002+08	2022-06-10 15:11:37.994335+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '10', 'id': 1}	POST	\N	127.0.0.1	Edge 101.0.1210	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 2	\N	\N	\N	2022-06-13 09:27:33.145086+08	2022-06-13 09:27:31.996114+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '14', 'id': 3}	POST	\N	127.0.0.1	Edge 101.0.1210	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 3	\N	\N	\N	2022-06-13 09:55:10.707151+08	2022-06-13 09:55:10.051646+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '10', 'id': 4}	POST	\N	127.0.0.1	Edge 101.0.1210	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
@@ -2011,6 +3434,55 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 57	\N	\N	\N	2022-06-22 17:21:21.193398+08	2022-06-22 17:21:21.193398+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
 58	\N	\N	\N	2022-06-22 17:21:37.877354+08	2022-06-22 17:21:37.260859+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 72}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 59	\N	\N	\N	2022-06-22 17:54:49.287056+08	2022-06-22 17:54:48.372533+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 84}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+60	\N	\N	\N	2022-06-23 10:09:34.33006+08	2022-06-23 10:09:33.597215+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '0', 'id': 86}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+61	\N	\N	\N	2022-06-23 10:11:50.102532+08	2022-06-23 10:11:49.450068+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '28', 'id': 87}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+62	\N	\N	1	2022-06-23 10:30:05.04744+08	2022-06-23 10:30:04.926214+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(4)" 已经存在\\n'}	f	1
+63	\N	\N	1	2022-06-23 10:30:09.864491+08	2022-06-23 10:30:09.818602+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(5)" 已经存在\\n'}	f	1
+64	\N	\N	1	2022-06-23 10:30:13.801904+08	2022-06-23 10:30:13.76086+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(6)" 已经存在\\n'}	f	1
+65	\N	\N	1	2022-06-23 10:30:17.47143+08	2022-06-23 10:30:17.42877+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(7)" 已经存在\\n'}	f	1
+66	\N	\N	1	2022-06-23 10:30:21.286407+08	2022-06-23 10:30:21.24474+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(8)" 已经存在\\n'}	f	1
+67	\N	\N	1	2022-06-23 10:30:25.34747+08	2022-06-23 10:30:25.310484+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_type_pkey"\\nDETAIL:  键值"(id)=(9)" 已经存在\\n'}	f	1
+68	\N	\N	1	2022-06-23 10:30:29.339178+08	2022-06-23 10:30:29.314383+08	字典类型表	/system/dict/type/	{'dictName': '工作模式', 'type': 'sys_work_mode', 'status': '0', 'remark': '工作模式列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '新增成功'}	f	1
+69	\N	\N	1	2022-06-23 10:30:56.404261+08	2022-06-23 10:30:56.368357+08	字典类型表	/system/dict/type/10/	{}	DELETE	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '删除成功'}	f	1
+70	\N	\N	1	2022-06-23 10:31:51.160303+08	2022-06-23 10:31:51.135453+08	字典类型表	/system/dict/type/	{'dictName': '操作类型', 'type': 'sys_oper_type', 'status': '0', 'remark': '操作类型列表'}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '新增成功'}	f	1
+71	\N	\N	\N	2022-06-23 11:06:51.773962+08	2022-06-23 11:06:51.164503+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 88}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+72	\N	\N	\N	2022-06-23 12:11:08.294615+08	2022-06-23 12:11:07.67464+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '28', 'id': 89}	POST	\N	127.0.0.1	Chrome 64.0.3282	200	Windows 8	{'code': 200, 'msg': '操作成功'}	f	\N
+73	\N	\N	\N	2022-06-23 15:53:19.945032+08	2022-06-23 15:53:19.242712+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '2', 'id': 95}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+74	\N	\N	\N	2022-06-23 15:59:53.705682+08	2022-06-23 15:59:53.127402+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 96}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+75	\N	\N	1	2022-06-23 16:05:16.302848+08	2022-06-23 16:05:16.282901+08	字典类型表	/system/dict/type/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_id': None, 'name': '系统开关', 'type': 'sys_normal_disable', 'params': None, 'remark': '系统开关列表', 'search': None, 'status': '1', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+76	\N	\N	\N	2022-06-23 16:11:27.876241+08	2022-06-23 16:11:27.188652+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 97}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+77	\N	\N	1	2022-06-23 16:12:30.328575+08	2022-06-23 16:12:30.310623+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+78	\N	\N	1	2022-06-23 16:26:57.409606+08	2022-06-23 16:26:57.388645+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+79	\N	\N	1	2022-06-23 16:27:57.754331+08	2022-06-23 16:27:22.255574+08	字典类型表	/api-auth/login/	{'csrfmiddlewaretoken': 'jrFN6p489MMHLqxzEwzOdllo2pVS02j6Zuh4pExegT7K4GM3dPAzrcCmYVg3f35q', 'next': '/system/dict/type/10/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 102.0.1245	\N	Windows 10	{'code': None, 'msg': None}	f	1
+80	\N	\N	1	2022-06-23 16:33:53.163922+08	2022-06-23 16:33:53.135449+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+81	\N	\N	1	2022-06-23 16:33:58.344293+08	2022-06-23 16:33:58.322988+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+82	\N	\N	1	2022-06-23 16:35:48.106248+08	2022-06-23 16:35:48.08463+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+83	\N	\N	1	2022-06-23 16:35:50.55909+08	2022-06-23 16:35:50.53749+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+84	\N	\N	\N	2022-06-23 17:07:19.79399+08	2022-06-23 17:07:19.743271+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 98}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '验证码过期'}	f	\N
+85	\N	\N	\N	2022-06-23 17:07:24.330013+08	2022-06-23 17:07:23.740253+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '14', 'id': 99}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+86	\N	\N	\N	2022-06-23 17:46:24.628317+08	2022-06-23 17:46:23.966338+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '12', 'id': 100}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+87	\N	\N	1	2022-06-23 17:47:13.45991+08	2022-06-23 17:47:13.43687+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+88	\N	\N	1	2022-06-23 17:47:17.455611+08	2022-06-23 17:47:17.434906+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表4', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+89	\N	\N	1	2022-06-23 17:47:23.083914+08	2022-06-23 17:47:23.061642+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表455', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+90	\N	\N	\N	2022-06-23 17:47:37.705583+08	2022-06-23 17:47:37.705583+08	字典类型表	\N	\N	\N	\N	\N	\N	\N	\N	\N	f	\N
+91	\N	\N	1	2022-06-23 18:01:58.222096+08	2022-06-23 18:01:58.186531+08	字典类型表	/system/dict/type/	{'name': 's', 'type': 's', 'status': '0', 'remark': 's'}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '新增成功'}	f	1
+92	\N	\N	1	2022-06-23 18:02:12.816503+08	2022-06-23 18:02:12.793484+08	字典类型表	/system/dict/type/	{'id': 12, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 18:01:58', 'update_time': '2022-06-23 18:01:58', 'description': None, 'modifier': '1', 'dept_belong_id': None, 'name': 's', 'type': 's', 'params': None, 'remark': 'sfss', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+93	\N	\N	1	2022-06-23 18:02:22.69362+08	2022-06-23 18:02:17.753681+08	字典类型表	/system/dict/type/12/	{}	DELETE	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '删除成功'}	f	1
+94	\N	\N	\N	2022-06-24 14:25:47.878825+08	2022-06-24 14:25:47.286193+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '12', 'id': 103}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+95	\N	\N	1	2022-06-24 15:21:38.025636+08	2022-06-24 15:21:38.00366+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+96	\N	\N	1	2022-06-24 15:26:34.121805+08	2022-06-24 15:26:27.164511+08	字典类型表	/system/dict/type/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表s', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '更新成功'}	f	1
+97	\N	\N	1	2022-06-24 15:26:41.768625+08	2022-06-24 15:26:41.723745+08	字典类型表	/system/dict/type/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-24 15:26:34', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '更新成功'}	f	1
+98	\N	\N	1	2022-06-24 15:26:48.646951+08	2022-06-24 15:26:48.610308+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+99	\N	\N	1	2022-06-24 15:26:57.497306+08	2022-06-24 15:26:57.458411+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+100	\N	\N	1	2022-06-24 15:27:07.68619+08	2022-06-24 15:27:07.647601+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+101	\N	\N	1	2022-06-24 15:27:11.267894+08	2022-06-24 15:27:11.226004+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表s', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+102	\N	\N	1	2022-06-24 15:29:48.240571+08	2022-06-24 15:29:48.209397+08	字典类型表	/system/dict/type/	{'name': 'a', 'type': 'a', 'status': '0', 'remark': 'a'}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '新增成功'}	f	1
+103	\N	\N	1	2022-06-24 15:31:46.565027+08	2022-06-24 15:31:46.522626+08	字典类型表	/system/dict/type/13/	{'id': 13, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-24 15:29:48', 'update_time': '2022-06-24 15:29:48', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': 'ab', 'type': 'a', 'params': None, 'remark': 'a', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '更新成功'}	f	1
+104	\N	\N	1	2022-06-24 15:32:17.363429+08	2022-06-24 15:32:17.325052+08	字典类型表	/system/dict/type/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '系统开关', 'type': 'sys_normal_disable', 'params': None, 'remark': '系统开关列表s', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+105	\N	\N	1	2022-06-24 15:32:21.469699+08	2022-06-24 15:32:21.431793+08	字典类型表	/system/dict/type/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '系统开关', 'type': 'sys_normal_disable', 'params': None, 'remark': '系统开关列表s', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+106	\N	\N	\N	2022-06-24 17:59:07.572925+08	2022-06-24 17:59:06.981812+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '36', 'id': 104}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+107	\N	\N	1	2022-06-24 18:10:00.702413+08	2022-06-24 18:10:00.702413+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '注销成功'}	f	1
+108	\N	\N	\N	2022-06-24 18:10:07.645689+08	2022-06-24 18:10:06.97052+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 105}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 \.
 
 
@@ -2018,7 +3490,7 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 -- Data for Name: api_system_post; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_post (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, code, sort, status, creator_id) FROM stdin;
+COPY public.api_system_post (id, description, modifier, dept_belong_id, update_time, create_time, name, code, sort, status, creator_id) FROM stdin;
 \.
 
 
@@ -2026,7 +3498,7 @@ COPY public.api_system_post (id, description, modifier, dept_belong_id, update_d
 -- Data for Name: api_system_role; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_role (id, description, modifier, dept_belong_id, update_datetime, create_datetime, name, key, sort, status, admin, data_range, remark, creator_id) FROM stdin;
+COPY public.api_system_role (id, description, modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, data_range, remark, creator_id) FROM stdin;
 1	\N	1	1	2022-06-10 15:08:45.507856+08	2022-06-10 15:08:45.507856+08	管理员	admin	1	t	t	3	\N	1
 \.
 
@@ -2161,9 +3633,9 @@ COPY public.api_system_router (id, "alwaysShow", hidden, component, name, path, 
 -- Data for Name: api_system_users; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, dept_belong_id, update_datetime, create_datetime, username, email, mobile, avatar, name, gender, user_type, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1		2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	1	0	\N	1
-pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-22 17:54:49.22921+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	1	2022-06-22 17:54:49.230208+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1
+COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, update_time, create_time, username, email, mobile, avatar, name, gender, user_type, creator_id, dept_id, dept_belong_id) FROM stdin;
+pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1	2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	1	0	\N	1	\N
+pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-24 18:10:07.593825+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	2022-06-24 18:10:07.594823+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1	\N
 \.
 
 
@@ -2204,7 +3676,7 @@ COPY public.api_system_users_user_permissions (id, users_id, permission_id) FROM
 -- Data for Name: api_system_white_list; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_white_list (id, description, modifier, dept_belong_id, update_datetime, create_datetime, url, method, enable_datasource, creator_id) FROM stdin;
+COPY public.api_system_white_list (id, description, modifier, dept_belong_id, update_time, create_time, url, method, enable_datasource, creator_id) FROM stdin;
 \.
 
 
@@ -2329,8 +3801,11 @@ COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
 --
 
 COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) FROM stdin;
+101	6-2=	4	894c3f3de304e7c0dddfbc5905ba3cee922c0dc7	2022-06-24 09:46:21.023002+08
 2	8+2=	10	eb77a2b2047fc4629a67e180f0afcd1835ca5ff2	2022-06-13 09:09:53.884886+08
+102	2*8=	16	56e490b6b19149ec283b673bfa39042c469d85b4	2022-06-24 14:04:36.927676+08
 5	7+2=	9	d81fc28ff0aa4895584ab03047a486bab55292dc	2022-06-13 13:46:11.456211+08
+106	9-4=	5	e014441ac2fb36d47752bc0e37964e35821b445f	2022-06-27 08:39:48.886182+08
 10	6-1=	5	5f1648101ddb7d3d853a1ed5f38b64d9469b741b	2022-06-14 10:19:45.052203+08
 12	9-4=	5	9b72b54cc4a3f78fbc3dd69fccacf72d452b4809	2022-06-16 11:15:29.178374+08
 14	4*5=	20	3354041804d8f8c75765edc79cc40be40da7933b	2022-06-16 16:18:55.515531+08
@@ -2367,6 +3842,12 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 81	4*10=	40	a03425da682e4ce290c9c4e5c4edb3037845ebf6	2022-06-22 17:55:08.703492+08
 82	2*3=	6	fb9970aa64b3c6e7a7d0d5aada8cb07d1bde517f	2022-06-22 17:55:09.126163+08
 83	8+7=	15	0c7386d85a25c202957cee88b4e6d841b6fbdb2a	2022-06-22 17:55:32.949997+08
+85	7*3=	21	5d5c2375744312348acd25f6b8711bd6e04daa67	2022-06-23 09:45:37.784466+08
+90	6+2=	8	1a603d4c13ff004b0929750aefd4524524e03168	2022-06-23 15:51:30.594787+08
+91	7-3=	4	e6c0efa093948f6a63a4aa43f7b371b1fe32bc7c	2022-06-23 15:51:31.474435+08
+92	9*5=	45	f06ace847c10524163e49573c2664910a93d01bc	2022-06-23 15:53:02.230088+08
+93	6-4=	2	8a2187d1898a97153a74a5aae4240d81b6bcf86e	2022-06-23 15:53:57.715119+08
+94	8-2=	6	8645f4434aee687cb9044bbfc6f2fcc3e7855fbf	2022-06-23 15:53:58.028567+08
 \.
 
 
@@ -2442,6 +3923,10 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 34	system	0012_dictdata_type_alter_dicttype_params_and_more	2022-06-22 15:03:58.808642+08
 35	system	0013_rename_dicttype_dicttype_type_and_more	2022-06-22 15:18:14.801939+08
 36	system	0014_dictdata_status	2022-06-22 15:39:04.035433+08
+37	system	0015_alter_filelist_options_alter_loginlog_options_and_more	2022-06-23 11:06:04.361219+08
+38	system	0016_rename_dictname_dicttype_name_and_more	2022-06-23 11:50:53.365265+08
+39	system	0017_rename_dept_id_area_dept_belong_id_and_more	2022-06-23 16:18:58.851527+08
+40	system	0018_alter_dictdata_options_rename_dictsort_dictdata_sort	2022-06-23 16:26:43.992874+08
 \.
 
 
@@ -2452,6 +3937,7 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
 siiehoe114tmk8if7e89orb84znu4lwz	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o0w9J:PF8hq13wbt1uz6DE6NsDwbe0paPJCa-jUhLSxvVlSXQ	2022-06-28 10:19:21.54194+08
 q5691y7ly8xm3lxvtpaplg76ogo3p0ah	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o1mSO:WzihAHC47AxxSxaAQXyAafjbZOHwVMcvuBP1gj8kSck	2022-06-30 18:10:32.394397+08
+qraglljmfxlp31jcg2wtnx1tn1gjsjiq	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o4IBx:WhL_t0hSoZXbXz55Z8vl-EpUU-JwnUCQSEm60p7e50s	2022-07-07 16:27:57.757344+08
 \.
 
 
@@ -2494,7 +3980,7 @@ SELECT pg_catalog.setval('public.api_system_dict_data_id_seq', 1, false);
 -- Name: api_system_dict_type_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_dict_type_id_seq', 3, true);
+SELECT pg_catalog.setval('public.api_system_dict_type_id_seq', 13, true);
 
 
 --
@@ -2529,7 +4015,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 1, false);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 59, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 108, true);
 
 
 --
@@ -2641,7 +4127,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 92, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 84, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 106, true);
 
 
 --
@@ -2655,7 +4141,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 23, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 36, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 40, true);
 
 
 --
