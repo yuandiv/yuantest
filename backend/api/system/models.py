@@ -5,6 +5,7 @@ import hashlib
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from api.utils.models import CoreModel, table_prefix
+from api.system.dept.models import *
 
 STATUS_CHOICES = (
     (0, "禁用"),
@@ -12,34 +13,56 @@ STATUS_CHOICES = (
 )
 
 
+# class Users(AbstractUser, CoreModel):
+#     username = models.CharField(
+#         max_length=150, unique=True, db_index=True, verbose_name='用户账号', help_text="用户账号")
+#     email = models.EmailField(
+#         max_length=255, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
+#     mobile = models.CharField(
+#         max_length=255, verbose_name="电话", null=True, blank=True, help_text="电话")
+#     avatar = models.CharField(
+#         max_length=255, verbose_name="头像", null=True, blank=True, help_text="头像")
+#     name = models.CharField(max_length=40, verbose_name="姓名", help_text="姓名")
+#     GENDER_CHOICES = (
+#         (0, "女"),
+#         (1, "男"),
+#     )
+#     gender = models.IntegerField(choices=GENDER_CHOICES, default=1, verbose_name="性别", null=True, blank=True,
+#                                  help_text="性别")
+#     USER_TYPE = (
+#         (0, "后台用户"),
+#         (1, "前台用户"),
+#     )
+#     user_type = models.IntegerField(choices=USER_TYPE, default=0, verbose_name="用户类型", null=True, blank=True,
+#                                     help_text="用户类型")
+#     post = models.ManyToManyField(
+#         to='Post', verbose_name='关联岗位', db_constraint=False, help_text="关联岗位")
+#     role = models.ManyToManyField(
+#         to='Role', verbose_name='关联角色', db_constraint=False, help_text="关联角色")
+#     dept = models.ForeignKey(to='Dept', verbose_name='所属部门', on_delete=models.PROTECT, db_constraint=False, null=True,
+#                              blank=True, help_text="关联部门")
+
+#     def set_password(self, raw_password):
+#         super().set_password(hashlib.md5(raw_password.encode(encoding='UTF-8')).hexdigest())
+
+#     class Meta:
+#         db_table = table_prefix + "system_users"
+#         verbose_name = '用户表'
+#         verbose_name_plural = verbose_name
+#         ordering = ('-create_time',)
+
+
 class Users(AbstractUser, CoreModel):
-    username = models.CharField(
-        max_length=150, unique=True, db_index=True, verbose_name='用户账号', help_text="用户账号")
-    email = models.EmailField(
-        max_length=255, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
-    mobile = models.CharField(
-        max_length=255, verbose_name="电话", null=True, blank=True, help_text="电话")
-    avatar = models.CharField(
-        max_length=255, verbose_name="头像", null=True, blank=True, help_text="头像")
+    username = models.CharField(max_length=150, unique=True, db_index=True, verbose_name='用户账号', help_text="用户账号")
+    email = models.EmailField(max_length=255, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
+    mobile = models.CharField(max_length=255, verbose_name="电话", null=True, blank=True, help_text="电话")
+    avatar = models.CharField(max_length=255, verbose_name="头像", null=True, blank=True, help_text="头像")
     name = models.CharField(max_length=40, verbose_name="姓名", help_text="姓名")
-    GENDER_CHOICES = (
-        (0, "女"),
-        (1, "男"),
-    )
-    gender = models.IntegerField(choices=GENDER_CHOICES, default=1, verbose_name="性别", null=True, blank=True,
-                                 help_text="性别")
-    USER_TYPE = (
-        (0, "后台用户"),
-        (1, "前台用户"),
-    )
-    user_type = models.IntegerField(choices=USER_TYPE, default=0, verbose_name="用户类型", null=True, blank=True,
-                                    help_text="用户类型")
-    post = models.ManyToManyField(
-        to='Post', verbose_name='关联岗位', db_constraint=False, help_text="关联岗位")
-    role = models.ManyToManyField(
-        to='Role', verbose_name='关联角色', db_constraint=False, help_text="关联角色")
-    dept = models.ForeignKey(to='Dept', verbose_name='所属部门', on_delete=models.PROTECT, db_constraint=False, null=True,
-                             blank=True, help_text="关联部门")
+    sex = models.IntegerField(default=1, verbose_name="性别", null=True, blank=True, help_text="性别")
+    post = models.ManyToManyField(to='Post', verbose_name='关联岗位', db_constraint=False, help_text="关联岗位")
+    role = models.ManyToManyField(to='Role', verbose_name='关联角色', db_constraint=False, help_text="关联角色")
+    dept = models.ForeignKey(to='Dept', verbose_name='所属部门', on_delete=models.PROTECT, db_constraint=False, null=True, blank=True, help_text="关联部门")
+    remark = models.TextField(verbose_name="备注", help_text="备注", null=True, blank=True)
 
     def set_password(self, raw_password):
         super().set_password(hashlib.md5(raw_password.encode(encoding='UTF-8')).hexdigest())
@@ -49,6 +72,7 @@ class Users(AbstractUser, CoreModel):
         verbose_name = '用户表'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
+
 
 
 class Post(CoreModel):
@@ -108,27 +132,7 @@ class Role(CoreModel):
         ordering = ('sort',)
 
 
-class Dept(CoreModel):
-    name = models.CharField(
-        max_length=64, verbose_name="部门名称", help_text="部门名称")
-    sort = models.IntegerField(
-        default=1, verbose_name="显示排序", help_text="显示排序")
-    owner = models.CharField(
-        max_length=32, verbose_name="负责人", null=True, blank=True, help_text="负责人")
-    phone = models.CharField(
-        max_length=32, verbose_name="联系电话", null=True, blank=True, help_text="联系电话")
-    email = models.EmailField(
-        max_length=32, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
-    status = models.BooleanField(default=True, verbose_name="部门状态", null=True, blank=True,
-                                 help_text="部门状态")
-    parent = models.ForeignKey(to='Dept', on_delete=models.CASCADE, default=None, verbose_name="上级部门",
-                               db_constraint=False, null=True, blank=True, help_text="上级部门")
 
-    class Meta:
-        db_table = table_prefix + "system_dept"
-        verbose_name = '部门表'
-        verbose_name_plural = verbose_name
-        ordering = ('sort',)
 
 
 class Button(CoreModel):
@@ -263,29 +267,29 @@ class FileList(CoreModel):
         ordering = ('-create_time',)
 
 
-class Area(CoreModel):
-    name = models.CharField(max_length=100, verbose_name="名称", help_text="名称")
-    code = models.CharField(max_length=20, verbose_name="地区编码",
-                            help_text="地区编码", unique=True, db_index=True)
-    level = models.BigIntegerField(
-        verbose_name="地区层级(1省份 2城市 3区县 4乡级)", help_text="地区层级(1省份 2城市 3区县 4乡级)")
-    pinyin = models.CharField(
-        max_length=255, verbose_name="拼音", help_text="拼音")
-    initials = models.CharField(
-        max_length=20, verbose_name="首字母", help_text="首字母")
-    enable = models.BooleanField(
-        default=True, verbose_name="是否启用", help_text="是否启用")
-    pcode = models.ForeignKey(to='self', verbose_name='父地区编码', to_field="code", on_delete=models.CASCADE,
-                              db_constraint=False, null=True, blank=True, help_text="父地区编码")
+# class Area(CoreModel):
+#     name = models.CharField(max_length=100, verbose_name="名称", help_text="名称")
+#     code = models.CharField(max_length=20, verbose_name="地区编码",
+#                             help_text="地区编码", unique=True, db_index=True)
+#     level = models.BigIntegerField(
+#         verbose_name="地区层级(1省份 2城市 3区县 4乡级)", help_text="地区层级(1省份 2城市 3区县 4乡级)")
+#     pinyin = models.CharField(
+#         max_length=255, verbose_name="拼音", help_text="拼音")
+#     initials = models.CharField(
+#         max_length=20, verbose_name="首字母", help_text="首字母")
+#     enable = models.BooleanField(
+#         default=True, verbose_name="是否启用", help_text="是否启用")
+#     pcode = models.ForeignKey(to='self', verbose_name='父地区编码', to_field="code", on_delete=models.CASCADE,
+#                               db_constraint=False, null=True, blank=True, help_text="父地区编码")
 
-    class Meta:
-        db_table = table_prefix + "system_area"
-        verbose_name = '地区表'
-        verbose_name_plural = verbose_name
-        ordering = ('code',)
+#     class Meta:
+#         db_table = table_prefix + "system_area"
+#         verbose_name = '地区表'
+#         verbose_name_plural = verbose_name
+#         ordering = ('code',)
 
-    def __str__(self):
-        return f"{self.name}"
+#     def __str__(self):
+#         return f"{self.name}"
 
 
 class WhiteList(CoreModel):

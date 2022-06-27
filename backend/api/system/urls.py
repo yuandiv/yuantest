@@ -11,10 +11,9 @@ router.register(r'menu', MenuViewSet)
 router.register(r'button', ButtonViewSet)
 router.register(r'menu_button', MenuButtonViewSet)
 router.register(r'role', RoleViewSet)
-router.register(r'dept', DeptViewSet)
 router.register(r'user', UserViewSet)
 router.register(r'operation_log', OperationLogViewSet)
-router.register(r'area', AreaViewSet)
+# router.register(r'area', AreaViewSet)
 router.register(r'file', FileViewSet)
 router.register(r'white_list', WhiteListViewSet)
 router.register(r'system_config', SystemConfigViewSet)
@@ -26,6 +25,8 @@ urlpatterns = [
     path('logout', LogoutView.as_view(), name='token_obtain_pair'),
     path('router/', include('api.system.router.urls')),
     path('dict/', include('api.system.dict.urls')),
+    path('dept/', include('api.system.dept.urls')),
+    
     path('login_log', LoginLogViewSet.as_view({'get': 'list'})),
     path('login_log/<int:pk>', LoginLogViewSet.as_view({'get': 'retrieve'})),
     path('role/roleId_get_menu/<int:pk>',RoleViewSet.as_view({'get': 'roleId_get_menu'})),

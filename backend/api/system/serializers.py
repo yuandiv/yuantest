@@ -11,31 +11,32 @@ from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from api.system.dept.serializers import *
 
 
-class AreaSerializer(CustomModelSerializer):
-    """
-    地区-序列化器
-    """
-    pcode_count = serializers.SerializerMethodField(read_only=True)
+# class AreaSerializer(CustomModelSerializer):
+#     """
+#     地区-序列化器
+#     """
+#     pcode_count = serializers.SerializerMethodField(read_only=True)
 
-    def get_pcode_count(self, instance: Area):
-        return Area.objects.filter(pcode=instance).count()
+#     def get_pcode_count(self, instance: Area):
+#         return Area.objects.filter(pcode=instance).count()
 
-    class Meta:
-        model = Area
-        fields = "__all__"
-        read_only_fields = ["id"]
+#     class Meta:
+#         model = Area
+#         fields = "__all__"
+#         read_only_fields = ["id"]
 
 
-class AreaCreateUpdateSerializer(CustomModelSerializer):
-    """
-    地区管理 创建/更新时的列化器
-    """
+# class AreaCreateUpdateSerializer(CustomModelSerializer):
+#     """
+#     地区管理 创建/更新时的列化器
+#     """
 
-    class Meta:
-        model = Area
-        fields = '__all__'
+#     class Meta:
+#         model = Area
+#         fields = '__all__'
 
 
 class ButtonSerializer(CustomModelSerializer):
@@ -47,38 +48,6 @@ class ButtonSerializer(CustomModelSerializer):
         model = Button
         fields = "__all__"
         read_only_fields = ["id"]
-
-
-class DeptSerializer(CustomModelSerializer):
-    """
-    部门-序列化器
-    """
-    parent_name = serializers.CharField(read_only=True, source='parent.name')
-
-    class Meta:
-        model = Dept
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class DeptCreateUpdateSerializer(CustomModelSerializer):
-    """
-    部门管理 创建/更新时的列化器
-    """
-
-    def create(self, validated_data):
-        instance = super().create(validated_data)
-        instance.dept_belong_id = instance.id
-        instance.save()
-        return instance
-
-    class Meta:
-        model = Dept
-        fields = '__all__'
-
-
-
-
 
 # class DictCreateUpdateSerializer(CustomModelSerializer):
 #     """

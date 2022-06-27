@@ -1,9 +1,9 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch">
-         <el-form-item label="部门名称" prop="deptName">
+         <el-form-item label="部门名称" prop="name">
             <el-input
-               v-model="queryParams.deptName"
+               v-model="queryParams.name"
                placeholder="请输入部门名称"
                clearable
                @keyup.enter="handleQuery"
@@ -50,20 +50,20 @@
          v-if="refreshTable"
          v-loading="loading"
          :data="deptList"
-         row-key="deptId"
+         row-key="id"
          :default-expand-all="isExpandAll"
          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       >
-         <el-table-column prop="deptName" label="部门名称" width="260"></el-table-column>
-         <el-table-column prop="orderNum" label="排序" width="200"></el-table-column>
+         <el-table-column prop="name" label="部门名称" width="260"></el-table-column>
+         <el-table-column prop="sort" label="排序" width="200"></el-table-column>
          <el-table-column prop="status" label="状态" width="100">
             <template #default="scope">
                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
          </el-table-column>
-         <el-table-column label="创建时间" align="center" prop="createTime" width="200">
+         <el-table-column label="创建时间" align="center" prop="create_time" width="200">
             <template #default="scope">
-               <span>{{ parseTime(scope.row.createTime) }}</span>
+               <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -81,7 +81,7 @@
                   v-hasPermi="['system:dept:add']"
                >新增</el-button>
                <el-button
-                  v-if="scope.row.parentId != 0"
+                  v-if="scope.row.parent != 0"
                   type="text"
                   icon="Delete"
                   @click="handleDelete(scope.row)"
@@ -95,24 +95,24 @@
       <el-dialog :title="title" v-model="open" width="600px" append-to-body>
          <el-form ref="deptRef" :model="form" :rules="rules" label-width="80px">
             <el-row>
-               <el-col :span="24" v-if="form.parentId !== 0">
-                  <el-form-item label="上级部门" prop="parentId">
+               <el-col :span="24" v-if="form.parent !== 0">
+                  <el-form-item label="上级部门" prop="parent">
                      <tree-select
-                        v-model:value="form.parentId"
+                        v-model:value="form.parent"
                         :options="deptOptions"
-                        :objMap="{ value: 'deptId', label: 'deptName', children: 'children' }"
+                        :objMap="{ value: 'id', label: 'name', children: 'children' }"
                         placeholder="选择上级部门"
                      />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="部门名称" prop="deptName">
-                     <el-input v-model="form.deptName" placeholder="请输入部门名称" />
+                  <el-form-item label="部门名称" prop="name">
+                     <el-input v-model="form.name" placeholder="请输入部门名称" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="显示排序" prop="orderNum">
-                     <el-input-number v-model="form.orderNum" controls-position="right" :min="0" />
+                  <el-form-item label="显示排序" prop="sort">
+                     <el-input-number v-model="form.sort" controls-position="right" :min="0" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
@@ -171,13 +171,13 @@ const refreshTable = ref(true);
 const data = reactive({
   form: {},
   queryParams: {
-    deptName: undefined,
+    name: undefined,
     status: undefined
   },
   rules: {
-    parentId: [{ required: true, message: "上级部门不能为空", trigger: "blur" }],
-    deptName: [{ required: true, message: "部门名称不能为空", trigger: "blur" }],
-    orderNum: [{ required: true, message: "显示排序不能为空", trigger: "blur" }],
+    parent: [{ required: true, message: "上级部门不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "部门名称不能为空", trigger: "blur" }],
+    sort: [{ required: true, message: "显示排序不能为空", trigger: "blur" }],
     email: [{ type: "email", message: "请输入正确的邮箱地址", trigger: ["blur", "change"] }],
     phone: [{ pattern: /^1[3|4|5|6|7|8|9][0-9]\d{8}$/, message: "请输入正确的手机号码", trigger: "blur" }]
   },
@@ -189,7 +189,7 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listDept(queryParams.value).then(response => {
-    deptList.value = proxy.handleTree(response.data, "deptId");
+    deptList.value = proxy.handleTree(response.data.rows, "id");
     loading.value = false;
   });
 }
@@ -201,10 +201,10 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    deptId: undefined,
-    parentId: undefined,
-    deptName: undefined,
-    orderNum: 0,
+    id: undefined,
+    parent: undefined,
+    name: undefined,
+    sort: 0,
     leader: undefined,
     phone: undefined,
     email: undefined,
@@ -225,10 +225,10 @@ function resetQuery() {
 async function handleAdd(row) {
   reset();
   await listDept().then(response => {
-    deptOptions.value = proxy.handleTree(response.data, "deptId");
+    deptOptions.value = proxy.handleTree(response.data.rows, "id");
   });
   if (row != undefined) {
-    form.value.parentId = row.deptId;
+    form.value.parent = row.id;
   }
   open.value = true;
   title.value = "添加部门";
@@ -244,10 +244,10 @@ function toggleExpandAll() {
 /** 修改按钮操作 */
 async function handleUpdate(row) {
   reset();
-  await listDeptExcludeChild(row.deptId).then(response => {
-    deptOptions.value = proxy.handleTree(response.data, "deptId");
+  await listDeptExcludeChild(row.id).then(response => {
+    deptOptions.value = proxy.handleTree(response.data, "id");
   });
-  getDept(row.deptId).then(response => {
+  getDept(row.id).then(response => {
     form.value = response.data;
     open.value = true;
     title.value = "修改部门";
@@ -257,7 +257,7 @@ async function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["deptRef"].validate(valid => {
     if (valid) {
-      if (form.value.deptId != undefined) {
+      if (form.value.id != undefined) {        
         updateDept(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -275,8 +275,8 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除名称为"' + row.deptName + '"的数据项?').then(function() {
-    return delDept(row.deptId);
+  proxy.$modal.confirm('是否确认删除名称为"' + row.name + '"的数据项?').then(function() {
+    return delDept(row.id);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");

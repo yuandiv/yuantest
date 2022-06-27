@@ -347,6 +347,7 @@ API_MODEL_MAP = {
     "/api/login/": "登录模块",
     "/api/plugins_market/plugins/": "插件市场",
 }
+APPEND_SLASH = False
 # 表前缀
 TABLE_PREFIX = "api_"
 DJANGO_CELERY_BEAT_TZ_AWARE = False

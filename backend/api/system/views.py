@@ -24,18 +24,18 @@ from api.utils.json_response import JsonResponse
 from api.utils.models import get_all_models_objects
 from captcha.views import CaptchaStore, captcha_image
 
-class AreaViewSet(CustomModelViewSet):
-    """
-    地区管理接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Area.objects.all()
-    serializer_class = AreaSerializer
-    extra_filter_backends = []
+# class AreaViewSet(CustomModelViewSet):
+#     """
+#     地区管理接口
+#     list:查询
+#     create:新增
+#     update:修改
+#     retrieve:单例
+#     destroy:删除
+#     """
+#     queryset = Area.objects.all()
+#     serializer_class = AreaSerializer
+#     extra_filter_backends = []
 
 
 class ButtonViewSet(CustomModelViewSet):
@@ -373,8 +373,8 @@ class UserViewSet(CustomModelViewSet):
     serializer_class = UserSerializer
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
-    filter_fields = ['name', 'username', 'gender',
-                     'is_active', 'dept', 'user_type']
+    filter_fields = ['name', 'username', 'sex',
+                     'is_active', 'dept',]
     # filter_fields = {
     #     'name': ['icontains'],
     #     'username': ['icontains'],
@@ -406,11 +406,11 @@ class UserViewSet(CustomModelViewSet):
                 'createBy': user.creator,
                 'createTime': user.create_time,
                 'delFlag': '0',
-                'dept': {
-                    'parent': user.dept.parent,
+                # 'dept': {
+                #     'parent': user.dept.parent,
 
-                },
-                'dept_id': user.dept_id,
+                # },
+                # 'dept_id': user.dept_id,
                 'email': user.email,
                 'loginDate': user.last_login,
                 'username': user.name,

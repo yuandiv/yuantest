@@ -3,24 +3,24 @@ import request from '@/utils/request'
 // 查询部门列表
 export function listDept(query) {
   return request({
-    url: '/system/dept/list',
+    url: '/system/dept/',
     method: 'get',
     params: query
   })
 }
 
 // 查询部门列表（排除节点）
-export function listDeptExcludeChild(deptId) {
+export function listDeptExcludeChild(id) {
   return request({
-    url: '/system/dept/list/exclude/' + deptId,
+    url: '/system/dept/exclude/' + id,
     method: 'get'
   })
 }
 
 // 查询部门详细
-export function getDept(deptId) {
+export function getDept(id) {
   return request({
-    url: '/system/dept/' + deptId,
+    url: '/system/dept/' + id + '/',
     method: 'get'
   })
 }
@@ -34,9 +34,9 @@ export function treeselect() {
 }
 
 // 根据角色ID查询部门树结构
-export function roleDeptTreeselect(roleId) {
+export function roleDeptTreeselect(id) {
   return request({
-    url: '/system/dept/roleDeptTreeselect/' + roleId,
+    url: '/system/dept/roleDeptTreeselect/' + id,
     method: 'get'
   })
 }
@@ -44,7 +44,7 @@ export function roleDeptTreeselect(roleId) {
 // 新增部门
 export function addDept(data) {
   return request({
-    url: '/system/dept',
+    url: '/system/dept/',
     method: 'post',
     data: data
   })
@@ -53,16 +53,16 @@ export function addDept(data) {
 // 修改部门
 export function updateDept(data) {
   return request({
-    url: '/system/dept',
+    url: '/system/dept/' + data.id + '/',
     method: 'put',
     data: data
   })
 }
 
 // 删除部门
-export function delDept(deptId) {
+export function delDept(id) {
   return request({
-    url: '/system/dept/' + deptId,
+    url: '/system/dept/' + id + '/',
     method: 'delete'
   })
 }
