@@ -21,156 +21,6 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: api_system_area; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE public.api_system_area (
-    id bigint NOT NULL,
-    description character varying(255),
-    modifier character varying(255),
-    dept_belong_id character varying(255),
-    update_time timestamp with time zone,
-    create_time timestamp with time zone,
-    name character varying(100) NOT NULL,
-    code character varying(20) NOT NULL,
-    level bigint NOT NULL,
-    pinyin character varying(255) NOT NULL,
-    initials character varying(20) NOT NULL,
-    enable boolean NOT NULL,
-    creator_id bigint,
-    pcode_id character varying(20)
-);
-
-
-ALTER TABLE public.api_system_area OWNER TO postgres;
-
---
--- Name: TABLE api_system_area; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON TABLE public.api_system_area IS '地区表';
-
-
---
--- Name: COLUMN api_system_area.id; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.id IS 'Id';
-
-
---
--- Name: COLUMN api_system_area.description; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.description IS '描述';
-
-
---
--- Name: COLUMN api_system_area.modifier; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.modifier IS '修改人';
-
-
---
--- Name: COLUMN api_system_area.dept_belong_id; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.dept_belong_id IS '数据归属部门';
-
-
---
--- Name: COLUMN api_system_area.update_time; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.update_time IS '修改时间';
-
-
---
--- Name: COLUMN api_system_area.create_time; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.create_time IS '创建时间';
-
-
---
--- Name: COLUMN api_system_area.name; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.name IS '名称';
-
-
---
--- Name: COLUMN api_system_area.code; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.code IS '地区编码';
-
-
---
--- Name: COLUMN api_system_area.level; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.level IS '地区层级(1省份 2城市 3区县 4乡级)';
-
-
---
--- Name: COLUMN api_system_area.pinyin; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.pinyin IS '拼音';
-
-
---
--- Name: COLUMN api_system_area.initials; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.initials IS '首字母';
-
-
---
--- Name: COLUMN api_system_area.enable; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.enable IS '是否启用';
-
-
---
--- Name: COLUMN api_system_area.creator_id; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.creator_id IS '创建人';
-
-
---
--- Name: COLUMN api_system_area.pcode_id; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_area.pcode_id IS '父地区编码';
-
-
---
--- Name: api_system_area_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
---
-
-CREATE SEQUENCE public.api_system_area_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER TABLE public.api_system_area_id_seq OWNER TO postgres;
-
---
--- Name: api_system_area_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
---
-
-ALTER SEQUENCE public.api_system_area_id_seq OWNED BY public.api_system_area.id;
-
-
---
 -- Name: api_system_button; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -478,9 +328,13 @@ CREATE TABLE public.api_system_dept (
     owner character varying(32),
     phone character varying(32),
     email character varying(32),
-    status boolean,
+    status character varying(32),
     creator_id bigint,
-    parent_id bigint
+    parent_id bigint,
+    ancestors character varying(100),
+    params character varying(100),
+    remark text,
+    search character varying(100)
 );
 
 
@@ -2337,11 +2191,11 @@ CREATE TABLE public.api_system_users (
     mobile character varying(255),
     avatar character varying(255),
     name character varying(40) NOT NULL,
-    gender integer,
-    user_type integer,
     creator_id bigint,
     dept_id bigint,
-    dept_belong_id character varying(255)
+    dept_belong_id character varying(255),
+    remark text,
+    sex integer
 );
 
 
@@ -2446,20 +2300,6 @@ COMMENT ON COLUMN public.api_system_users.name IS '姓名';
 
 
 --
--- Name: COLUMN api_system_users.gender; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_users.gender IS '性别';
-
-
---
--- Name: COLUMN api_system_users.user_type; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_users.user_type IS '用户类型';
-
-
---
 -- Name: COLUMN api_system_users.creator_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -2478,6 +2318,20 @@ COMMENT ON COLUMN public.api_system_users.dept_id IS '关联部门';
 --
 
 COMMENT ON COLUMN public.api_system_users.dept_belong_id IS '数据归属部门';
+
+
+--
+-- Name: COLUMN api_system_users.remark; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.remark IS '备注';
+
+
+--
+-- Name: COLUMN api_system_users.sex; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_users.sex IS '性别';
 
 
 --
@@ -2986,13 +2840,6 @@ CREATE TABLE public.django_session (
 ALTER TABLE public.django_session OWNER TO postgres;
 
 --
--- Name: api_system_area id; Type: DEFAULT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.api_system_area ALTER COLUMN id SET DEFAULT nextval('public.api_system_area_id_seq'::regclass);
-
-
---
 -- Name: api_system_button id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -3189,14 +3036,6 @@ ALTER TABLE ONLY public.django_migrations ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
--- Data for Name: api_system_area; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY public.api_system_area (id, description, modifier, dept_belong_id, update_time, create_time, name, code, level, pinyin, initials, enable, creator_id, pcode_id) FROM stdin;
-\.
-
-
---
 -- Data for Name: api_system_button; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -3225,10 +3064,12 @@ COPY public.api_system_config (id, description, modifier, dept_belong_id, update
 -- Data for Name: api_system_dept; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_time, create_time, name, sort, owner, phone, email, status, creator_id, parent_id) FROM stdin;
-1		1	1	2022-06-10 15:08:45.286096+08	2022-06-10 15:08:45.286096+08	api团队	1				t	1	\N
-2	\N	1	2	2022-06-10 15:08:45.290831+08	2022-06-10 15:08:45.290831+08	技术部	1	\N	\N	\N	t	1	1
-3		1	3	2022-06-10 15:08:45.293485+08	2022-06-10 15:08:45.293485+08	运营部	2				t	1	1
+COPY public.api_system_dept (id, description, modifier, dept_belong_id, update_time, create_time, name, sort, owner, phone, email, status, creator_id, parent_id, ancestors, params, remark, search) FROM stdin;
+1	\N	\N	\N	\N	\N	若依科技	1	\N	15888888888	ry@qq.com	0	1	0	0	\N	\N	\N
+2	\N	\N	\N	\N	\N	深圳总公司	2	\N	15888888888	ry@qq.com	0	1	1	0,100	\N	\N	\N
+3	\N	\N	\N	\N	\N	长沙分公司	3	\N	15888888888	ry@qq.com	0	1	1	0,100	\N	\N	\N
+4	\N	\N	\N	\N	\N	研发部门	4	\N	15888888888	ry@qq.com	0	1	2	0,100,101	\N	\N	\N
+5	\N	1	5	2022-06-27 15:47:00.258942+08	2022-06-27 15:47:00.256944+08	测试部	0	\N	\N	\N	0	1	1	\N	\N	\N	\N
 \.
 
 
@@ -3456,6 +3297,7 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 79	\N	\N	1	2022-06-23 16:27:57.754331+08	2022-06-23 16:27:22.255574+08	字典类型表	/api-auth/login/	{'csrfmiddlewaretoken': 'jrFN6p489MMHLqxzEwzOdllo2pVS02j6Zuh4pExegT7K4GM3dPAzrcCmYVg3f35q', 'next': '/system/dict/type/10/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 102.0.1245	\N	Windows 10	{'code': None, 'msg': None}	f	1
 80	\N	\N	1	2022-06-23 16:33:53.163922+08	2022-06-23 16:33:53.135449+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
 81	\N	\N	1	2022-06-23 16:33:58.344293+08	2022-06-23 16:33:58.322988+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
+122	\N	\N	1	2022-06-27 15:43:13.429842+08	2022-06-27 15:43:13.409212+08	部门表	/system/dept/undefined/	{'parent': 1, 'name': '测试版', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
 82	\N	\N	1	2022-06-23 16:35:48.106248+08	2022-06-23 16:35:48.08463+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
 83	\N	\N	1	2022-06-23 16:35:50.55909+08	2022-06-23 16:35:50.53749+08	字典类型表	/system/dict/type/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	f	1
 84	\N	\N	\N	2022-06-23 17:07:19.79399+08	2022-06-23 17:07:19.743271+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 98}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '验证码过期'}	f	\N
@@ -3473,6 +3315,7 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 96	\N	\N	1	2022-06-24 15:26:34.121805+08	2022-06-24 15:26:27.164511+08	字典类型表	/system/dict/type/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-23 10:31:51', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表s', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '更新成功'}	f	1
 97	\N	\N	1	2022-06-24 15:26:41.768625+08	2022-06-24 15:26:41.723745+08	字典类型表	/system/dict/type/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': '2022-06-23 10:31:51', 'update_time': '2022-06-24 15:26:34', 'description': None, 'modifier': '1', 'dept_belong_id': '1', 'name': '操作类型', 'type': 'sys_oper_type', 'params': None, 'remark': '操作类型列表', 'search': None, 'status': '0', 'sort': 1, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '更新成功'}	f	1
 98	\N	\N	1	2022-06-24 15:26:48.646951+08	2022-06-24 15:26:48.610308+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
+123	\N	\N	1	2022-06-27 15:43:30.0271+08	2022-06-27 15:43:30.005076+08	部门表	/system/dept/undefined/	{'parent': 4, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
 99	\N	\N	1	2022-06-24 15:26:57.497306+08	2022-06-24 15:26:57.458411+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
 100	\N	\N	1	2022-06-24 15:27:07.68619+08	2022-06-24 15:27:07.647601+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
 101	\N	\N	1	2022-06-24 15:27:11.267894+08	2022-06-24 15:27:11.226004+08	字典类型表	/system/dict/type/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'create_time': None, 'update_time': None, 'description': None, 'modifier': None, 'dept_belong_id': None, 'name': '菜单状态', 'type': 'sys_show_hide', 'params': None, 'remark': '菜单状态列表s', 'search': None, 'status': '0', 'sort': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': {'update_time': [ErrorDetail(string='该字段不能为 null。', code='null')]}}	f	1
@@ -3483,6 +3326,32 @@ COPY public.api_system_operation_log (id, description, modifier, dept_belong_id,
 106	\N	\N	\N	2022-06-24 17:59:07.572925+08	2022-06-24 17:59:06.981812+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '36', 'id': 104}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 107	\N	\N	1	2022-06-24 18:10:00.702413+08	2022-06-24 18:10:00.702413+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '注销成功'}	f	1
 108	\N	\N	\N	2022-06-24 18:10:07.645689+08	2022-06-24 18:10:06.97052+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '13', 'id': 105}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+109	\N	\N	\N	2022-06-27 08:56:23.25646+08	2022-06-27 08:56:22.598793+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '24', 'id': 107}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+110	\N	\N	\N	2022-06-27 08:58:10.587843+08	2022-06-27 08:58:10.01002+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 108}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+111	\N	\N	\N	2022-06-27 09:19:42.348061+08	2022-06-27 09:19:42.316618+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '9', 'id': 109}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	f	\N
+114	\N	\N	\N	2022-06-27 13:47:45.060507+08	2022-06-27 13:47:44.474412+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '1', 'id': 112}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+112	\N	\N	1	2022-06-27 09:20:49.197331+08	2022-06-27 09:19:51.005588+08		/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'kYVVrbAUyONeDsvu8srANHUlecgVNTjg42MF5SIqYc65xkPuSPI6d7g5aWA8VpDo', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 102.0.1245	\N	Windows 10	{'code': None, 'msg': None}	f	1
+113	\N	\N	\N	2022-06-27 10:46:09.862279+08	2022-06-27 10:46:09.245952+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '15', 'id': 111}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+115	\N	\N	\N	2022-06-27 14:35:34.513373+08	2022-06-27 14:35:33.72832+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 114}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+116	\N	\N	\N	2022-06-27 14:37:39.76787+08	2022-06-27 14:37:39.182359+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '7', 'id': 115}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+117	\N	\N	\N	2022-06-27 14:39:22.340325+08	2022-06-27 14:39:21.736903+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 116}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+118	\N	\N	\N	2022-06-27 15:01:38.478883+08	2022-06-27 15:01:37.607005+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '2', 'id': 118}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+119	\N	\N	\N	2022-06-27 15:16:50.825237+08	2022-06-27 15:16:50.197297+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '4', 'id': 120}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
+120	\N	\N	1	2022-06-27 15:39:44.021676+08	2022-06-27 15:39:43.991132+08	部门表	/system/dept/undefined/	{'parent': 4, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+121	\N	\N	1	2022-06-27 15:41:21.215325+08	2022-06-27 15:41:21.194353+08	部门表	/system/dept/undefined/	{'parent': 1, 'name': '测试版', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+124	\N	\N	1	2022-06-27 15:43:31.753701+08	2022-06-27 15:43:31.73176+08	部门表	/system/dept/undefined/	{'parent': 4, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+125	\N	\N	1	2022-06-27 15:43:48.98079+08	2022-06-27 15:43:48.957094+08	部门表	/system/dept/undefined/	{'parent': 4, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+126	\N	\N	1	2022-06-27 15:44:14.117956+08	2022-06-27 15:44:14.093023+08	部门表	/system/dept/undefined/	{'parent': 4, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+127	\N	\N	1	2022-06-27 15:44:33.815795+08	2022-06-27 15:44:33.795607+08	部门表	/system/dept/undefined/	{'parent': 2, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	f	1
+128	\N	\N	1	2022-06-27 15:46:52.81372+08	2022-06-27 15:46:52.689055+08	部门表	/system/dept/	{'parent': 1, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dept_pkey"\\nDETAIL:  键值"(id)=(2)" 已经存在\\n'}	f	1
+129	\N	\N	1	2022-06-27 15:46:56.445811+08	2022-06-27 15:46:56.386005+08	部门表	/system/dept/	{'parent': 1, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dept_pkey"\\nDETAIL:  键值"(id)=(3)" 已经存在\\n'}	f	1
+130	\N	\N	1	2022-06-27 15:46:57.960306+08	2022-06-27 15:46:57.895476+08	部门表	/system/dept/	{'parent': 1, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dept_pkey"\\nDETAIL:  键值"(id)=(4)" 已经存在\\n'}	f	1
+131	\N	\N	1	2022-06-27 15:47:00.273548+08	2022-06-27 15:47:00.214027+08	部门表	/system/dept/	{'parent': 1, 'name': '测试部', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '新增成功'}	f	1
+132	\N	\N	1	2022-06-27 16:30:19.684384+08	2022-06-27 15:48:31.004014+08	部门表	/	{}	DELETE	\N	127.0.0.1	Edge 102.0.1245	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “DELETE” 不被允许。', code='method_not_allowed')}	f	1
+133	\N	\N	1	2022-06-27 16:38:31.926868+08	2022-06-27 16:38:31.838106+08	部门表	/system/dept/6/	{}	DELETE	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '删除成功'}	f	1
+134	\N	\N	\N	2022-06-27 17:17:35.939763+08	2022-06-27 17:17:35.939763+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
+135	\N	\N	\N	2022-06-27 17:17:37.079908+08	2022-06-27 17:17:37.079908+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 102.0.1245	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
+136	\N	\N	\N	2022-06-27 17:18:02.76134+08	2022-06-27 17:18:02.064202+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '3', 'id': 121}	POST	\N	127.0.0.1	Edge 102.0.1245	200	Windows 10	{'code': 200, 'msg': '操作成功'}	f	\N
 \.
 
 
@@ -3633,9 +3502,9 @@ COPY public.api_system_router (id, "alwaysShow", hidden, component, name, path, 
 -- Data for Name: api_system_users; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, update_time, create_time, username, email, mobile, avatar, name, gender, user_type, creator_id, dept_id, dept_belong_id) FROM stdin;
-pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1	2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	1	0	\N	1	\N
-pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-24 18:10:07.593825+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	2022-06-24 18:10:07.594823+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	1	0	\N	1	\N
+COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, description, modifier, update_time, create_time, username, email, mobile, avatar, name, creator_id, dept_id, dept_belong_id, remark, sex) FROM stdin;
+pbkdf2_sha256$320000$uj5E52PGdwl2jFDFItfRdE$L5WpVnmlNeTCygKOnjC2jn/ztZpAXJ0dr3ReT1tYfUI=	\N	f			t	t	2022-06-10 15:08:45.565399+08	2		1	2022-06-10 15:08:45.565399+08	2022-06-10 15:08:45.565399+08	admin	api@django-vue-admin.com	13333333333		管理员	\N	1	\N	\N	1
+pbkdf2_sha256$320000$fCadwBIAzUdH5Azo73H3dQ$m3JZgCZ884ruVEZuhTWy/Tzpe0npFah2htHqkadD8Io=	2022-06-27 17:18:02.746377+08	t			t	t	2022-06-10 15:08:45.561408+08	1	\N	1	2022-06-27 17:18:02.747376+08	2022-06-10 15:08:45.562407+08	superadmin	api@django-vue-admin.com	13333333333	\N	超级管理员	\N	1	\N	\N	1
 \.
 
 
@@ -3810,8 +3679,11 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 12	9-4=	5	9b72b54cc4a3f78fbc3dd69fccacf72d452b4809	2022-06-16 11:15:29.178374+08
 14	4*5=	20	3354041804d8f8c75765edc79cc40be40da7933b	2022-06-16 16:18:55.515531+08
 16	4+3=	7	37a03b69f1e707ac48908b111d831c05248145be	2022-06-16 17:27:58.203522+08
+113	2*6=	12	a47188b57066a0e3b82a0504b912870eb7b6f469	2022-06-27 14:36:15.685141+08
 21	4*10=	40	040f1a5a4cfda72e477a6acb8626f97ad036c027	2022-06-16 17:49:40.701088+08
+117	6*1=	6	f85f35cf61063b1b1c58e0969a2662a93847228f	2022-06-27 15:02:24.743246+08
 26	10-6=	4	8a1dcc93b5e41c95e1cb5e1ef4da4617b8e5c252	2022-06-17 16:35:07.052492+08
+119	1-1=	0	b8afa87803a3141ce39a9a2b0ee27e988b3f2b12	2022-06-27 15:17:42.312847+08
 29	7*8=	56	d21028717ff004b973442525f3d04a6978a782ee	2022-06-20 07:56:17.450617+08
 32	6*2=	12	1bb78cfb932778de03962dae093ff5dce4288bd5	2022-06-20 08:52:49.150487+08
 33	9-3=	6	5c563b65e7599c9a9261ce37fa5bc19ba9aa3575	2022-06-20 08:59:03.113979+08
@@ -3927,6 +3799,9 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 38	system	0016_rename_dictname_dicttype_name_and_more	2022-06-23 11:50:53.365265+08
 39	system	0017_rename_dept_id_area_dept_belong_id_and_more	2022-06-23 16:18:58.851527+08
 40	system	0018_alter_dictdata_options_rename_dictsort_dictdata_sort	2022-06-23 16:26:43.992874+08
+41	system	0002_users_remark	2022-06-27 11:29:09.964194+08
+42	system	0003_remove_users_gender_remove_users_user_type_users_sex	2022-06-27 11:40:41.047438+08
+43	system	0004_dept_ancestors_dept_params_dept_remark_dept_search_and_more	2022-06-27 14:27:23.714955+08
 \.
 
 
@@ -3938,14 +3813,8 @@ COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
 siiehoe114tmk8if7e89orb84znu4lwz	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o0w9J:PF8hq13wbt1uz6DE6NsDwbe0paPJCa-jUhLSxvVlSXQ	2022-06-28 10:19:21.54194+08
 q5691y7ly8xm3lxvtpaplg76ogo3p0ah	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o1mSO:WzihAHC47AxxSxaAQXyAafjbZOHwVMcvuBP1gj8kSck	2022-06-30 18:10:32.394397+08
 qraglljmfxlp31jcg2wtnx1tn1gjsjiq	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o4IBx:WhL_t0hSoZXbXz55Z8vl-EpUU-JwnUCQSEm60p7e50s	2022-07-07 16:27:57.757344+08
+fgjldss16zzxqqqdhj2cic2zz56lggkz	.eJxVizsOAiEQQO9CbTbDwCxgqQchwy8QvxGojHdXky20fZ-n8DxH9bPnh29J7IUUu18WOJ7y9Sv43pY52rkvG-vLcfZxuxy25O-r3OtnApM5AjmllAVgYoeISYMqGpOxBcmq4FbOpEhrkMDFlDVQLggRnRSvN5BqM38:1o5dQn:d2S4xRtzMvQ3pXHLG4ak2nl5VyqZUy8lhD46CfB_73s	2022-07-11 09:20:49.200323+08
 \.
-
-
---
--- Name: api_system_area_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
-SELECT pg_catalog.setval('public.api_system_area_id_seq', 1, false);
 
 
 --
@@ -3966,7 +3835,7 @@ SELECT pg_catalog.setval('public.api_system_config_id_seq', 1, false);
 -- Name: api_system_dept_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_dept_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_dept_id_seq', 6, true);
 
 
 --
@@ -4015,7 +3884,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 1, false);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 108, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 136, true);
 
 
 --
@@ -4127,7 +3996,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 92, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 106, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 121, true);
 
 
 --
@@ -4141,23 +4010,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 23, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 40, true);
-
-
---
--- Name: api_system_area api_system_area_code_key; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.api_system_area
-    ADD CONSTRAINT api_system_area_code_key UNIQUE (code);
-
-
---
--- Name: api_system_area api_system_area_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.api_system_area
-    ADD CONSTRAINT api_system_area_pkey PRIMARY KEY (id);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 43, true);
 
 
 --
@@ -4518,34 +4371,6 @@ ALTER TABLE ONLY public.django_migrations
 
 ALTER TABLE ONLY public.django_session
     ADD CONSTRAINT django_session_pkey PRIMARY KEY (session_key);
-
-
---
--- Name: api_system_area_code_5c099dfd_like; Type: INDEX; Schema: public; Owner: postgres
---
-
-CREATE INDEX api_system_area_code_5c099dfd_like ON public.api_system_area USING btree (code varchar_pattern_ops);
-
-
---
--- Name: api_system_area_creator_id_19cae572; Type: INDEX; Schema: public; Owner: postgres
---
-
-CREATE INDEX api_system_area_creator_id_19cae572 ON public.api_system_area USING btree (creator_id);
-
-
---
--- Name: api_system_area_pcode_id_9e7d3d45; Type: INDEX; Schema: public; Owner: postgres
---
-
-CREATE INDEX api_system_area_pcode_id_9e7d3d45 ON public.api_system_area USING btree (pcode_id);
-
-
---
--- Name: api_system_area_pcode_id_9e7d3d45_like; Type: INDEX; Schema: public; Owner: postgres
---
-
-CREATE INDEX api_system_area_pcode_id_9e7d3d45_like ON public.api_system_area USING btree (pcode_id varchar_pattern_ops);
 
 
 --

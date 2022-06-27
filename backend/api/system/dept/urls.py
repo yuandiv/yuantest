@@ -10,6 +10,7 @@ router = routers.SimpleRouter()
 router.register(r'', DeptViewSet)
 
 urlpatterns = [ 
+    path('treeselect',DeptViewSet.as_view({'get':'treeselect'})),
     path('exclude/<int:pk>',DeptViewSet.as_view({'get':'exclude'})),
 ]
 urlpatterns += router.urls

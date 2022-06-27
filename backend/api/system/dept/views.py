@@ -22,6 +22,13 @@ class DeptViewSet(CustomModelViewSet):
     # extra_filter_backends = []
 
     @action(methods=['GET'], detail=True, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = Dept.objects.filter().exclude(id=kwargs.get('pk')).all()
+        serializer = DeptSerializer(queryset, many=True, request=request)
+        data = serializer.data
+        return JsonResponse(data=data, msg="获取成功")
+
+    @action(methods=['GET'], detail=True, permission_classes=[])
     def exclude(self, request, *args, **kwargs):
         queryset = Dept.objects.filter().exclude(id=kwargs.get('pk')).all()
         serializer = DeptSerializer(queryset, many=True, request=request)
