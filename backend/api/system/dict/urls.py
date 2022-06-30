@@ -11,6 +11,6 @@ router.register(r'type', DictTypeViewSet)
 router.register(r'data', DictDataViewSet)
 
 urlpatterns = [ 
-    path('data/type/<str:type>',DictDataViewSet.as_view({'get':'get_type_data'})),
+    
 ]
 urlpatterns += router.urls

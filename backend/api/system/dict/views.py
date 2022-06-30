@@ -30,15 +30,3 @@ class DictDataViewSet(CustomModelViewSet):
     """
     queryset = DictData.objects.all()
     serializer_class = DictDataSerializer
-
-    @action(methods=['GET'], detail=True, permission_classes=[])
-    def get_type_data(self, request, type):
-        """
-        通过DictType dictType获取对应的字典数据
-        """
-        # id = DictType.objects.filter(type=type).first().id
-        queryset = self.queryset.filter(type=type)
-        serializer = DictDataSerializer(queryset, many=True, request=request)
-        data = serializer.data
-        # return self.get_paginated_response(serializer.data)
-        return JsonResponse(data=data, msg="获取成功")

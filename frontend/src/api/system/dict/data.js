@@ -20,7 +20,7 @@ export function getData(dictCode) {
 // 根据字典类型查询字典数据信息
 export function getDicts(type) {
   return request({
-    url: '/system/dict/data/type/' + type,
+    url:`/system/dict/data/?type=${type}`,
     method: 'get'
   })
 }
