@@ -154,8 +154,8 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
@@ -302,8 +302,8 @@ const dataScopeOptions = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    limit: 10,
     roleName: undefined,
     roleKey: undefined,
     status: undefined
@@ -328,7 +328,7 @@ function getList() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */

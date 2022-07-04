@@ -10,9 +10,9 @@ export function listData(query) {
 }
 
 // 查询字典数据详细
-export function getData(dictCode) {
+export function getData(id) {
   return request({
-    url: '/system/dict/data/' + dictCode,
+    url: `/system/dict/data/${id}/`,
     method: 'get'
   })
 }
@@ -28,7 +28,7 @@ export function getDicts(type) {
 // 新增字典数据
 export function addData(data) {
   return request({
-    url: '/system/dict/data',
+    url: '/system/dict/data/',
     method: 'post',
     data: data
   })
@@ -37,16 +37,16 @@ export function addData(data) {
 // 修改字典数据
 export function updateData(data) {
   return request({
-    url: '/system/dict/data',
+    url: `/system/dict/data/${data.id}/`,
     method: 'put',
     data: data
   })
 }
 
 // 删除字典数据
-export function delData(dictCode) {
+export function delData(id) {
   return request({
-    url: '/system/dict/data/' + dictCode,
+    url: `/system/dict/data/${id}/`,
     method: 'delete'
   })
 }

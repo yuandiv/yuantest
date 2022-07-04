@@ -13,7 +13,6 @@ from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from api.system.models import *
@@ -182,53 +181,6 @@ class ApiLogin(APIView):
         else:
             return JsonResponse(msg="账号/密码错误")
 
-
-class MenuButtonViewSet(CustomModelViewSet):
-    """
-    菜单按钮接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = MenuButton.objects.all()
-    serializer_class = MenuButtonSerializer
-    extra_filter_backends = []
-
-
-class MenuViewSet(CustomModelViewSet):
-    """
-    菜单管理接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Menu.objects.all()
-    serializer_class = MenuSerializer
-    create_serializer_class = MenuCreateSerializer
-    update_serializer_class = MenuCreateSerializer
-    search_fields = ['name', 'status']
-    filter_fields = ['parent', 'name', 'status',
-                     'is_link', 'visible', 'cache', 'is_catalog']
-    extra_filter_backends = []
-
-    @action(methods=['GET'], detail=True, permission_classes=[])
-    def web_router(self, request):
-        """用于前端获取当前角色的路由"""
-        user = request.user
-        queryset = self.queryset.filter(status=1)
-        if not user.is_superuser:
-            menuIds = user.role.values_list('menu__id', flat=True)
-            queryset = Menu.objects.filter(id__in=menuIds, status=1)
-        serializer = WebRouterSerializer(queryset, many=True, request=request)
-        data = serializer.data
-        return Response(data=serializer.data, msg="success")
-        return JsonResponse(data=data, total=len(data), msg="获取成功")
-
-
 class OperationLogViewSet(CustomModelViewSet):
     """
     操作日志接口
@@ -241,31 +193,6 @@ class OperationLogViewSet(CustomModelViewSet):
     queryset = OperationLog.objects.order_by('-create_time')
     serializer_class = OperationLogSerializer
     # permission_classes = []
-
-
-class RoleViewSet(CustomModelViewSet):
-    """
-    角色管理接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Role.objects.all()
-    serializer_class = RoleSerializer
-    create_serializer_class = RoleCreateUpdateSerializer
-    update_serializer_class = RoleCreateUpdateSerializer
-
-    @action(methods=['GET'], detail=True, permission_classes=[])
-    def roleId_get_menu(self, request, *args, **kwargs):
-        """通过角色id获取该角色用于的菜单"""
-        # instance = self.get_object()
-        # queryset = instance.menu.all()
-        queryset = Menu.objects.filter(status=1).all()
-        serializer = MenuPermissonSerializer(queryset, many=True)
-        return JsonResponse(data=serializer.data)
-
 
 class SystemConfigViewSet(CustomModelViewSet):
     """

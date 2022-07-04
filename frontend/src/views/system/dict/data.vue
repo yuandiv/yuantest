@@ -11,9 +11,9 @@
                />
             </el-select>
          </el-form-item>
-         <el-form-item label="字典标签" prop="dictLabel">
+         <el-form-item label="字典标签" prop="label">
             <el-input
-               v-model="queryParams.dictLabel"
+               v-model="queryParams.label"
                placeholder="请输入字典标签"
                clearable
                @keyup.enter="handleQuery"
@@ -87,14 +87,14 @@
 
       <el-table v-loading="loading" :data="dataList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="字典编码" align="center" prop="dictCode" />
-         <el-table-column label="字典标签" align="center" prop="dictLabel">
+         <el-table-column label="字典编码" align="center" prop="code" />
+         <el-table-column label="字典标签" align="center" prop="label">
             <template #default="scope">
-               <span v-if="scope.row.listClass == '' || scope.row.listClass == 'default'">{{ scope.row.dictLabel }}</span>
-               <el-tag v-else :type="scope.row.listClass == 'primary' ? '' : scope.row.listClass">{{ scope.row.dictLabel }}</el-tag>
+               <span v-if="scope.row.classes == '' || scope.row.classes == 'default'">{{ scope.row.label }}</span>
+               <el-tag v-else :type="scope.row.classes == 'primary' ? '' : scope.row.classes">{{ scope.row.label }}</el-tag>
             </template>
          </el-table-column>
-         <el-table-column label="字典键值" align="center" prop="dictValue" />
+         <el-table-column label="字典键值" align="center" prop="value" />
          <el-table-column label="字典排序" align="center" prop="sort" />
          <el-table-column label="状态" align="center" prop="status">
             <template #default="scope">
@@ -139,20 +139,20 @@
             <el-form-item label="字典类型">
                <el-input v-model="form.type" :disabled="true" />
             </el-form-item>
-            <el-form-item label="数据标签" prop="dictLabel">
-               <el-input v-model="form.dictLabel" placeholder="请输入数据标签" />
+            <el-form-item label="数据标签" prop="label">
+               <el-input v-model="form.label" placeholder="请输入数据标签" />
             </el-form-item>
-            <el-form-item label="数据键值" prop="dictValue">
-               <el-input v-model="form.dictValue" placeholder="请输入数据键值" />
+            <el-form-item label="数据键值" prop="value">
+               <el-input v-model="form.value" placeholder="请输入数据键值" />
             </el-form-item>
-            <el-form-item label="样式属性" prop="cssClass">
-               <el-input v-model="form.cssClass" placeholder="请输入样式属性" />
+            <el-form-item label="样式属性" prop="css">
+               <el-input v-model="form.css" placeholder="请输入样式属性" />
             </el-form-item>
             <el-form-item label="显示排序" prop="sort">
                <el-input-number v-model="form.sort" controls-position="right" :min="0" />
             </el-form-item>
-            <el-form-item label="回显样式" prop="listClass">
-               <el-select v-model="form.listClass">
+            <el-form-item label="回显样式" prop="classes">
+               <el-select v-model="form.classes">
                   <el-option
                      v-for="item in listClassOptions"
                      :key="item.value"
@@ -223,8 +223,8 @@ const data = reactive({
     status: undefined
   },
   rules: {
-    dictLabel: [{ required: true, message: "数据标签不能为空", trigger: "blur" }],
-    dictValue: [{ required: true, message: "数据键值不能为空", trigger: "blur" }],
+    label: [{ required: true, message: "数据标签不能为空", trigger: "blur" }],
+    value: [{ required: true, message: "数据键值不能为空", trigger: "blur" }],
     sort: [{ required: true, message: "数据顺序不能为空", trigger: "blur" }]
   }
 });
@@ -263,11 +263,11 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    dictCode: undefined,
-    dictLabel: undefined,
-    dictValue: undefined,
-    cssClass: undefined,
-    listClass: "default",
+    code: undefined,
+    label: undefined,
+    value: undefined,
+    css: undefined,
+    classes: "default",
     sort: 0,
     status: "0",
     remark: undefined
@@ -299,16 +299,16 @@ function handleAdd() {
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.dictCode);
+  ids.value = selection.map(item => item.code);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
-  const dictCode = row.dictCode || ids.value;
-  getData(dictCode).then(response => {
-    form.value = response.data.rows;
+  const id = row.id || ids.value;
+  getData(id).then(response => {
+    form.value = response.data;
     open.value = true;
     title.value = "修改字典数据";
   });
@@ -317,7 +317,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["dataRef"].validate(valid => {
     if (valid) {
-      if (form.value.dictCode != undefined) {
+      if (form.value.code != undefined) {
         updateData(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -335,9 +335,9 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const dictCodes = row.dictCode || ids.value;
-  proxy.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？').then(function() {
-    return delData(dictCodes);
+  const dictIds = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
+    return delData(dictIds);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");

@@ -15,7 +15,7 @@
             <div class="head-container">
                <el-tree
                   :data="deptOptions"
-                  :props="{ label: 'label', children: 'children' }"
+                  :props="{ label: 'name', children: 'children' }"
                   :expand-on-click-node="false"
                   :filter-node-method="filterNode"
                   ref="deptTreeRef"
@@ -211,7 +211,7 @@
                         v-model:value="form.deptId"
                         :options="deptOptions"
                         placeholder="请选择归属部门"
-                        :objMap="{ value: 'id', label: 'label', children: 'children' }"
+                        :objMap="{ value: 'id', label: 'name', children: 'children' }"
                      />
                   </el-form-item>
                </el-col>
