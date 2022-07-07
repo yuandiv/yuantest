@@ -7,7 +7,7 @@ from api.system.dept.views import *
 from django.contrib.auth import logout
 
 router = routers.SimpleRouter()
-router.register(r'', DeptViewSet)
+router.register(r'dept', DeptViewSet)
 
 urlpatterns = [ 
     path('treeselect',DeptViewSet.as_view({'get':'treeselect'})),

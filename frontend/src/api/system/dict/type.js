@@ -12,7 +12,7 @@ export function listType(query) {
 // 查询字典类型详细
 export function getType(id) {
   return request({
-    url: '/system/dict/type/' + id + '/',
+    url: `/system/dict/type/${id}/`,
     method: 'get'
   })
 }
@@ -27,9 +27,9 @@ export function addType(data) {
 }
 
 // 修改字典类型
-export function updateType(id,data) {
+export function updateType(data) {
   return request({
-    url: '/system/dict/type/' + id + '/',
+    url: `/system/dict/type/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -38,7 +38,7 @@ export function updateType(id,data) {
 // 删除字典类型
 export function delType(id) {
   return request({
-    url: '/system/dict/type/' + id + '/',
+    url: `/system/dict/type/${id}/`,
     method: 'delete'
   })
 }

@@ -10,8 +10,8 @@ class Post(CoreModel):
         (1, "在职"),
     )
     status = models.IntegerField(choices=STATUS_CHOICES, default=1, verbose_name="岗位状态", help_text="岗位状态")
-    remark = models.TextField(null=True, blank=True, verbose_name="备注", help_text="备注")
     search = models.CharField(null=True, blank=True, max_length=32, verbose_name="查询", help_text="查询")
+    remark = models.TextField(null=True, blank=True, verbose_name="备注", help_text="备注")
 
     class Meta:
         db_table = table_prefix + "system_post"

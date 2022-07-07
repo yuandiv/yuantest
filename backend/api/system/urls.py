@@ -18,16 +18,16 @@ router.register(r'white_list', WhiteListViewSet)
 router.register(r'system_config', SystemConfigViewSet)
 
 urlpatterns = [
+    path('', include('api.system.router.urls')),
+    path('', include('api.system.dict.urls')),
+    path('', include('api.system.dept.urls')),
+    path('', include('api.system.post.urls')),
+    path('',include('api.system.role.urls')),
+    path('',include('api.system.menu.urls')),
     path('api_login', ApiLogin.as_view()),
     path('captcha', CaptchaView.as_view()),
     path('login', LoginView.as_view(), name='token_obtain_pair'),
     path('logout', LogoutView.as_view(), name='token_obtain_pair'),
-    path('router/', include('api.system.router.urls')),
-    path('dict/', include('api.system.dict.urls')),
-    path('dept/', include('api.system.dept.urls')),
-    path('post/', include('api.system.post.urls')),
-    path('role/',include('api.system.role.urls')),
-    path('menu/',include('api.system.menu.urls')),
     path('login_log', LoginLogViewSet.as_view({'get': 'list'})),
     path('login_log/<int:pk>', LoginLogViewSet.as_view({'get': 'retrieve'})),
     path('user/user_info',UserViewSet.as_view({'get': 'user_info', 'put': 'update_user_info'})),

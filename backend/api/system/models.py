@@ -51,7 +51,7 @@ STATUS_CHOICES = (
 #         db_table = table_prefix + "system_users"
 #         verbose_name = '用户表'
 #         verbose_name_plural = verbose_name
-#         ordering = ('-create_time',)
+#         ordering = ('-ctime',)
 
 
 class Users(AbstractUser, CoreModel):
@@ -73,7 +73,7 @@ class Users(AbstractUser, CoreModel):
         db_table = table_prefix + "system_users"
         verbose_name = '用户表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 class Button(CoreModel):
     name = models.CharField(max_length=64, unique=True,
@@ -115,7 +115,7 @@ class OperationLog(CoreModel):
         db_table = table_prefix + 'system_operation_log'
         verbose_name = '操作日志'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 
 def media_file_name(instance, filename):
@@ -143,7 +143,7 @@ class FileList(CoreModel):
         db_table = table_prefix + 'system_file_list'
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 
 # class Area(CoreModel):
@@ -189,7 +189,7 @@ class WhiteList(CoreModel):
         db_table = table_prefix + "system_white_list"
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 
 class SystemConfig(CoreModel):
@@ -283,6 +283,6 @@ class LoginLog(CoreModel):
         db_table = table_prefix + 'system_login_log'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 

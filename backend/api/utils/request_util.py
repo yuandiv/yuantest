@@ -212,5 +212,5 @@ def save_login_log(request):
     analysis_data['browser'] = get_browser(request)
     analysis_data['os'] = get_os(request)
     analysis_data['creator_id'] = request.user.id
-    analysis_data['dept_belong_id'] = getattr(request.user, 'dept_id', '')
+    analysis_data['did'] = getattr(request.user, 'dept_id', '')
     LoginLog.objects.create(**analysis_data)

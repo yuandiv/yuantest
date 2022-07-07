@@ -1,9 +1,9 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch">
-         <el-form-item label="菜单名称" prop="menuName">
+         <el-form-item label="菜单名称" prop="name">
             <el-input
-               v-model="queryParams.menuName"
+               v-model="queryParams.name"
                placeholder="请输入菜单名称"
                clearable
                @keyup.enter="handleQuery"
@@ -50,17 +50,17 @@
          v-if="refreshTable"
          v-loading="loading"
          :data="menuList"
-         row-key="menuId"
+         row-key="id"
          :default-expand-all="isExpandAll"
          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       >
-         <el-table-column prop="menuName" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
+         <el-table-column prop="name" label="菜单名称" :show-overflow-tooltip="true" width="160"></el-table-column>
          <el-table-column prop="icon" label="图标" align="center" width="100">
             <template #default="scope">
                <svg-icon :icon-class="scope.row.icon" />
             </template>
          </el-table-column>
-         <el-table-column prop="orderNum" label="排序" width="60"></el-table-column>
+         <el-table-column prop="sort" label="排序" width="60"></el-table-column>
          <el-table-column prop="perms" label="权限标识" :show-overflow-tooltip="true"></el-table-column>
          <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true"></el-table-column>
          <el-table-column prop="status" label="状态" width="80">
@@ -104,23 +104,23 @@
                <el-col :span="24">
                   <el-form-item label="上级菜单">
                      <tree-select
-                        v-model:value="form.parentId"
+                        v-model:value="form.parent"
                         :options="menuOptions"
-                        :objMap="{ value: 'menuId', label: 'menuName', children: 'children' }"
+                        :objMap="{ value: 'id', label: 'name', children: 'children' }"
                         placeholder="选择上级菜单"
                      />
                   </el-form-item>
                </el-col>
                <el-col :span="24">
-                  <el-form-item label="菜单类型" prop="menuType">
-                     <el-radio-group v-model="form.menuType">
+                  <el-form-item label="菜单类型" prop="type">
+                     <el-radio-group v-model="form.type">
                         <el-radio label="M">目录</el-radio>
                         <el-radio label="C">菜单</el-radio>
                         <el-radio label="F">按钮</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
-               <el-col :span="24" v-if="form.menuType != 'F'">
+               <el-col :span="24" v-if="form.type != 'F'">
                   <el-form-item label="菜单图标" prop="icon">
                      <el-popover
                         placement="bottom-start"
@@ -147,16 +147,16 @@
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="菜单名称" prop="menuName">
-                     <el-input v-model="form.menuName" placeholder="请输入菜单名称" />
+                  <el-form-item label="菜单名称" prop="name">
+                     <el-input v-model="form.name" placeholder="请输入菜单名称" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="显示排序" prop="orderNum">
-                     <el-input-number v-model="form.orderNum" controls-position="right" :min="0" />
+                  <el-form-item label="显示排序" prop="sort">
+                     <el-input-number v-model="form.sort" controls-position="right" :min="0" />
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType != 'F'">
+               <el-col :span="12" v-if="form.type != 'F'">
                   <el-form-item>
                      <template #label>
                         <span>
@@ -165,13 +165,13 @@
                            </el-tooltip>是否外链
                         </span>
                      </template>
-                     <el-radio-group v-model="form.isFrame">
+                     <el-radio-group v-model="form.link">
                         <el-radio label="0">是</el-radio>
                         <el-radio label="1">否</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType != 'F'">
+               <el-col :span="12" v-if="form.type != 'F'">
                   <el-form-item prop="path">
                      <template #label>
                         <span>
@@ -184,7 +184,7 @@
                      <el-input v-model="form.path" placeholder="请输入路由地址" />
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType == 'C'">
+               <el-col :span="12" v-if="form.type == 'C'">
                   <el-form-item prop="component">
                      <template #label>
                         <span>
@@ -197,7 +197,7 @@
                      <el-input v-model="form.component" placeholder="请输入组件路径" />
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType != 'M'">
+               <el-col :span="12" v-if="form.type != 'M'">
                   <el-form-item>
                      <el-input v-model="form.perms" placeholder="请输入权限标识" maxlength="100" />
                      <template #label>
@@ -210,7 +210,7 @@
                      </template>
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType == 'C'">
+               <el-col :span="12" v-if="form.type == 'C'">
                   <el-form-item>
                      <el-input v-model="form.query" placeholder="请输入路由参数" maxlength="255" />
                      <template #label>
@@ -223,7 +223,7 @@
                      </template>
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType == 'C'">
+               <el-col :span="12" v-if="form.type == 'C'">
                   <el-form-item>
                      <template #label>
                         <span>
@@ -233,13 +233,13 @@
                            是否缓存
                         </span>
                      </template>
-                     <el-radio-group v-model="form.isCache">
+                     <el-radio-group v-model="form.cache">
                         <el-radio label="0">缓存</el-radio>
                         <el-radio label="1">不缓存</el-radio>
                      </el-radio-group>
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType != 'F'">
+               <el-col :span="12" v-if="form.type != 'F'">
                   <el-form-item>
                      <template #label>
                         <span>
@@ -258,7 +258,7 @@
                      </el-radio-group>
                   </el-form-item>
                </el-col>
-               <el-col :span="12" v-if="form.menuType != 'F'">
+               <el-col :span="12" v-if="form.type != 'F'">
                   <el-form-item>
                      <template #label>
                         <span>
@@ -311,12 +311,12 @@ const iconSelectRef = ref(null);
 const data = reactive({
   form: {},
   queryParams: {
-    menuName: undefined,
+    name: undefined,
     visible: undefined
   },
   rules: {
-    menuName: [{ required: true, message: "菜单名称不能为空", trigger: "blur" }],
-    orderNum: [{ required: true, message: "菜单顺序不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "菜单名称不能为空", trigger: "blur" }],
+    sort: [{ required: true, message: "菜单顺序不能为空", trigger: "blur" }],
     path: [{ required: true, message: "路由地址不能为空", trigger: "blur" }]
   },
 });
@@ -327,7 +327,7 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listMenu(queryParams.value).then(response => {
-    menuList.value = proxy.handleTree(response.data, "menuId");
+    menuList.value = proxy.handleTree(response.data.rows, "id");
     loading.value = false;
   });
 }
@@ -335,8 +335,8 @@ function getList() {
 async function getTreeselect() {
   menuOptions.value = [];
   await listMenu().then(response => {
-    const menu = { menuId: 0, menuName: "主类目", children: [] };
-    menu.children = proxy.handleTree(response.data, "menuId");
+    const menu = { id: 0, name: "主类目", children: [] };
+    menu.children = proxy.handleTree(response.data.rows, "id");
     menuOptions.value.push(menu);
   });
 }
@@ -348,14 +348,14 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    menuId: undefined,
-    parentId: 0,
-    menuName: undefined,
+    id: undefined,
+    parent: undefined,
+    name: undefined,
     icon: undefined,
-    menuType: "M",
-    orderNum: undefined,
-    isFrame: "1",
-    isCache: "0",
+    type: "M",
+    sort: undefined,
+    link: "1",
+    cache: "0",
     visible: "0",
     status: "0"
   };
@@ -389,10 +389,10 @@ function resetQuery() {
 async function handleAdd(row) {
   reset();
   await getTreeselect();
-  if (row != null && row.menuId) {
-    form.value.parentId = row.menuId;
+  if (row != null && row.id) {
+    form.value.parent = row.id;
   } else {
-    form.value.parentId = 0;
+    form.value.parent = null;
   }
   open.value = true;
   title.value = "添加菜单";
@@ -409,7 +409,7 @@ function toggleExpandAll() {
 async function handleUpdate(row) {
   reset();
   await getTreeselect();
-  getMenu(row.menuId).then(response => {
+  getMenu(row.id).then(response => {
     form.value = response.data;
     open.value = true;
     title.value = "修改菜单";
@@ -419,7 +419,7 @@ async function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["menuRef"].validate(valid => {
     if (valid) {
-      if (form.value.menuId != undefined) {
+      if (form.value.id != undefined) {
         updateMenu(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -437,8 +437,8 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除名称为"' + row.menuName + '"的数据项?').then(function() {
-    return delMenu(row.menuId);
+  proxy.$modal.confirm('是否确认删除名称为"' + row.name + '"的数据项?').then(function() {
+    return delMenu(row.id);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");

@@ -5,7 +5,7 @@ from rest_framework import routers
 from api.system.role.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', RoleViewSet)
+router.register(r'role', RoleViewSet)
 
 urlpatterns = [ 
     # path('roleId_get_menu/<int:pk>',RoleViewSet.as_view({'get': 'roleId_get_menu'})),

@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.system.router.models import *
+from api.system.menu.models import *
 from api.system.router.serializers import *
 
 class RouterViewSet(CustomModelViewSet):
@@ -15,7 +15,7 @@ class RouterViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = Router.objects.all()
+    queryset = Menu.objects.all()
     serializer_class = RouterSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
@@ -25,7 +25,7 @@ class RouterViewSet(CustomModelViewSet):
         queryset = self.queryset.filter(parent=None)
         if not user.is_superuser:
             menuIds = user.role.values_list('menu__id', flat=True)
-            queryset = Router.objects.filter(id__in=menuIds)
+            queryset = Menu.objects.filter(id__in=menuIds)
         serializer = RouterSerializer(queryset, many=True, request=request)
         data = serializer.data
         return JsonResponse(data=data, total=len(data), msg="获取成功")

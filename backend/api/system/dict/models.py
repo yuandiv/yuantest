@@ -14,7 +14,7 @@ class DictType(CoreModel):
         db_table = table_prefix + 'system_dict_type'
         verbose_name = "字典类型表"
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)
 
 class DictData(CoreModel):
     type = models.CharField(max_length=100, default='', verbose_name="类型", help_text="类型")
@@ -33,4 +33,4 @@ class DictData(CoreModel):
         db_table = table_prefix + 'system_dict_data'
         verbose_name = "字典表"
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-ctime',)

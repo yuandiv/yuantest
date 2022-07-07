@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.system.router.models import *
+from api.system.menu.models import *
 from rest_framework import serializers, status
 
 class RouterMetaSerializer(CustomModelSerializer):
     """
     子路由-序列化器
     """
+    title = serializers.CharField(source="name")
     class Meta:
-        model = Router
-        fields = ['icon', 'link','noCache','title']
+        model = Menu
+        fields = ['icon', 'link','cache','title']
 
 
 class RouterSerializer(CustomModelSerializer):
@@ -37,21 +38,21 @@ class RouterSerializer(CustomModelSerializer):
     #             return None
 
     def get_children(self,instance):
-        queryset = Router.objects.filter(parent=instance.id)
+        queryset = Menu.objects.filter(parent=instance.id)
         if(queryset):
             return RouterSerializer(queryset, many=True, request=self.request).data
         else:
             return None
 
     def get_meta(self,instance):
-        queryset = Router.objects.filter(id=instance.id)
+        queryset = Menu.objects.filter(id=instance.id)
         if(queryset):
             return RouterMetaSerializer(queryset, many=True, request=self.request).data[0]
         else:
             return None
 
     class Meta:
-        model = Router
+        model = Menu
         fields = "__all__"
         read_only_fields = ["id"]
 

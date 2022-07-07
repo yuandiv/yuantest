@@ -31,7 +31,7 @@ class DeptCreateUpdateSerializer(CustomModelSerializer):
 
     def create(self, validated_data):
         instance = super().create(validated_data)
-        instance.dept_belong_id = instance.id
+        instance.did = instance.id
         instance.save()
         return instance
 

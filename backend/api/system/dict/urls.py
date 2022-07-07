@@ -7,8 +7,8 @@ from api.system.dict.views import *
 from django.contrib.auth import logout
 
 router = routers.SimpleRouter()
-router.register(r'type', DictTypeViewSet)
-router.register(r'data', DictDataViewSet)
+router.register(r'dict/type', DictTypeViewSet)
+router.register(r'dict/data', DictDataViewSet)
 
 urlpatterns = [ 
     

@@ -33,10 +33,10 @@ class CustomModelSerializer(DynamicFieldsMixin,ModelSerializer):
     creator_field_id = 'creator'
     creator_name = serializers.SlugRelatedField(slug_field="name", source="creator", read_only=True)
     # 数据所属部门字段
-    dept_belong_id_field_name = 'dept_belong_id'
+    dept_belong_id_field_name = 'did'
     # 添加默认时间返回格式
-    create_time = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
-    update_time = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False)
+    ctime = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
+    utime = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False)
 
 
     def __init__(self, instance=None, data=empty, request=None, **kwargs):

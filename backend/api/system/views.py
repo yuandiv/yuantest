@@ -190,7 +190,7 @@ class OperationLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = OperationLog.objects.order_by('-create_time')
+    queryset = OperationLog.objects.order_by('-ctime')
     serializer_class = OperationLogSerializer
     # permission_classes = []
 
@@ -203,7 +203,7 @@ class SystemConfigViewSet(CustomModelViewSet):
     retrieve:详情
     destroy:删除
     """
-    queryset = SystemConfig.objects.order_by('sort', 'create_time')
+    queryset = SystemConfig.objects.order_by('sort', 'ctime')
     serializer_class = SystemConfigChinldernSerializer
     create_serializer_class = SystemConfigCreateSerializer
     retrieve_serializer_class = SystemConfigChinldernSerializer
@@ -331,7 +331,7 @@ class UserViewSet(CustomModelViewSet):
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'createBy': user.creator,
-                'createTime': user.create_time,
+                'createTime': user.ctime,
                 'delFlag': '0',
                 # 'dept': {
                 #     'parent': user.dept.parent,

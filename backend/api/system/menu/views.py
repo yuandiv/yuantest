@@ -36,7 +36,7 @@ class MenuViewSet(CustomModelViewSet):
     update_serializer_class = MenuCreateSerializer
     search_fields = ['name', 'status']
     filter_fields = ['parent', 'name', 'status',
-                     'is_link', 'visible', 'cache', 'is_catalog']
+                    'visible', 'cache']
     extra_filter_backends = []
 
     @action(methods=['GET'], detail=True, permission_classes=[])

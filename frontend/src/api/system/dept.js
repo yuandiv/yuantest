@@ -12,7 +12,7 @@ export function listDept(query) {
 // 查询部门列表（排除节点）
 export function listDeptExcludeChild(id) {
   return request({
-    url: '/system/dept/exclude/' + id,
+    url: `/system/dept/exclude/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function listDeptExcludeChild(id) {
 // 查询部门详细
 export function getDept(id) {
   return request({
-    url: '/system/dept/' + id + '/',
+    url: `/system/dept/${id}/`,
     method: 'get'
   })
 }
@@ -28,7 +28,7 @@ export function getDept(id) {
 // 查询部门下拉树结构
 export function treeselect() {
   return request({
-    url: '/system/dept/treeselect',
+    url: '/system/dept/treeselect/',
     method: 'get'
   })
 }
@@ -53,7 +53,7 @@ export function addDept(data) {
 // 修改部门
 export function updateDept(data) {
   return request({
-    url: '/system/dept/' + data.id + '/',
+    url: `/system/dept/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -62,7 +62,7 @@ export function updateDept(data) {
 // 删除部门
 export function delDept(id) {
   return request({
-    url: '/system/dept/' + id + '/',
+    url: `/system/dept/${id}/`,
     method: 'delete'
   })
 }
