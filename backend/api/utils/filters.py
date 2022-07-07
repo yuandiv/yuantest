@@ -79,13 +79,13 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             if not user_dept_id:
                 return queryset.none()
 
-            # 1. 判断过滤的数据是否有创建人所在部门 "did" 字段
-            if not getattr(queryset.model, 'did', None):
+            # 1. 判断过滤的数据是否有创建人所在部门 "dept_belong_id" 字段
+            if not getattr(queryset.model, 'dept_belong_id', None):
                 return queryset
 
             # 2. 如果用户没有关联角色则返回本部门数据
             if not hasattr(request.user, 'role'):
-                return queryset.filter(did=user_dept_id)
+                return queryset.filter(dept_belong_id=user_dept_id)
 
             # 3. 根据所有角色 获取所有权限范围
             # (0, "仅本人数据权限"),
@@ -104,7 +104,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
 
             # 4. 只为仅本人数据权限时只返回过滤本人数据，并且部门为自己本部门(考虑到用户会变部门，只能看当前用户所在的部门数据)
             if 0 in dataScope_list:
-                return queryset.filter(creator=request.user, did=user_dept_id)
+                return queryset.filter(creator=request.user, dept_belong_id=user_dept_id)
 
             # 5. 自定数据权限 获取部门，根据部门过滤
             dept_list = []

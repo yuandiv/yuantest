@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
-
-from api.system.role.models import *
-from api.system.dept.serializers import *
-from api.utils.validator import CustomUniqueValidator
 from api.utils.serializers import CustomModelSerializer
+from api.system.models import Role
 
 class RoleSerializer(CustomModelSerializer):
     """

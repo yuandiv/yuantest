@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.system.dict.models import *
+from api.system.models import DictType,DictData
 from api.system.dict.serializers import *
 
 class DictTypeViewSet(CustomModelViewSet):

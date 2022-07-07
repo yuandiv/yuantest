@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.system.menu.models import *
+from api.system.models import Menu
 from api.system.router.serializers import *
 
 class RouterViewSet(CustomModelViewSet):
@@ -18,7 +18,7 @@ class RouterViewSet(CustomModelViewSet):
     queryset = Menu.objects.all()
     serializer_class = RouterSerializer
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=['GET'], detail=True, permission_classes=[])
     def get_routers(self, request):
         """用于前端获取当前角色的路由"""
         user = request.user

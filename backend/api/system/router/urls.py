@@ -7,7 +7,7 @@ from api.system.router.views import *
 from django.contrib.auth import logout
 
 router = routers.SimpleRouter()
-router.register('router', RouterViewSet)
+router.register('', RouterViewSet)
 
 urlpatterns = [ 
         path('get_routers/', RouterViewSet.as_view({'get': 'get_routers'})),

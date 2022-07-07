@@ -33,7 +33,7 @@ export function register(data) {
 // 获取用户详细信息
 export function getInfo() {
   return request({
-    url: '/system/user/user_info',
+    url: '/system/user/get_info/',
     method: 'get'
   })
 }

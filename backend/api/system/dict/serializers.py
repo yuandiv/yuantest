@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.system.dict.models import *
+from api.system.models import DictType,DictData
 
 class DictTypeSerializer(CustomModelSerializer):
     """

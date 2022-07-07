@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.system.post.models import *
+from api.system.models import Post
 
 class PostSerializer(CustomModelSerializer):
     """

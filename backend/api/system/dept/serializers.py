@@ -2,7 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from api.system.dept.models import *
+from api.system.models import Dept
 
 class DeptSerializer(CustomModelSerializer):
     """
@@ -31,7 +31,7 @@ class DeptCreateUpdateSerializer(CustomModelSerializer):
 
     def create(self, validated_data):
         instance = super().create(validated_data)
-        instance.did = instance.id
+        instance.dept_belong_id = instance.id
         instance.save()
         return instance
 

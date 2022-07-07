@@ -243,7 +243,7 @@
             <el-row>
                <el-col :span="12">
                   <el-form-item label="用户性别">
-                     <el-select v-model="form.sex" placeholder="请选择">
+                     <el-select v-model="form.gender" placeholder="请选择">
                         <el-option
                            v-for="dict in sys_user_sex"
                            :key="dict.value"
@@ -566,7 +566,7 @@ function reset() {
     password: undefined,
     mobile: undefined,
     email: undefined,
-    sex: undefined,
+    gender: undefined,
     status: "0",
     remark: undefined,
     post: [],

@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.system.dept.models import *
+from api.system.models import Dept
 from api.system.dept.serializers import *
 
 class DeptViewSet(CustomModelViewSet):
