@@ -112,6 +112,9 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {
+            'min_length': 9,
+        }
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
@@ -119,6 +122,20 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
+]
+
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.BCryptPasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+    'django.contrib.auth.hashers.SHA1PasswordHasher',
+    'django.contrib.auth.hashers.MD5PasswordHasher',
+    'django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher',
+    'django.contrib.auth.hashers.UnsaltedMD5PasswordHasher',
+    'django.contrib.auth.hashers.CryptPasswordHasher',
 ]
 
 # Internationalization
@@ -298,13 +315,13 @@ SWAGGER_SETTINGS = {
     },
     # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
 
-    'LOGIN_URL': 'system/api_login',
-    # 'LOGIN_URL': 'rest_framework:login',
+    # 'LOGIN_URL': 'system/api_login',
+    'LOGIN_URL': 'rest_framework:login',
     'LOGOUT_URL': 'rest_framework:logout',
-    # 'DOC_EXPANSION': None,
-    # 'SHOW_REQUEST_HEADERS':True,
+    'SHOW_REQUEST_HEADERS':True,
     'USE_SESSION_AUTH': True,
-    # 'DOC_EXPANSION': 'list',
+    'DOC_EXPANSION': 'list',
+    # 'DOC_EXPANSION': None,
     # 接口文档中方法列表以首字母升序排列
     'APIS_SORTER': 'alpha',
     # 如果支持json提交, 则接口文档中包含json输入框

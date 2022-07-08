@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from captcha.views import CaptchaStore
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
+from api.utils.request_util import save_login_log
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
@@ -46,10 +47,10 @@ class LoginSerializer(TokenObtainPairSerializer):
                     self.image_code and self.image_code.delete()
                     raise CustomValidationError("图片验证码错误")
         data = super().validate(attrs)
-        # request = self.context.get('request')
-        # request.user = self.user
-        # # 记录登录日志
-        # save_login_log(request=request)
+        # 记录登录日志
+        request = self.context.get('request')
+        request.user = self.user
+        save_login_log(request=request)
         return {
             "code": status.HTTP_200_OK,
             "msg": "操作成功",
