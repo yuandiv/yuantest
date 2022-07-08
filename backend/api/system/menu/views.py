@@ -21,5 +21,5 @@ class MenuViewSet(CustomModelViewSet):
     create_serializer_class = MenuCreateSerializer
     update_serializer_class = MenuCreateSerializer
     search_fields = ['name', 'status']
-    filter_fields = ['parent', 'name', 'status', 'visible', 'cache']
+    filter_fields = ['parent', 'name', 'status', 'hidden', 'cache']
     extra_filter_backends = []

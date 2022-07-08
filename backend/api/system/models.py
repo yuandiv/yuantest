@@ -61,12 +61,12 @@ class Menu(CoreModel):
     component_name = models.CharField(max_length=50, verbose_name="组件名称", null=True, blank=True, help_text="组件名称")
     status = models.BooleanField(default=True, verbose_name="菜单状态", help_text="菜单状态") 
     cache = models.BooleanField(default=True, verbose_name="是否缓存", help_text="是否缓存")
-    visible = models.BooleanField(default=True, verbose_name="侧边栏中是否显示", help_text="侧边栏中是否显示")
+    hidden = models.BooleanField(default=True, verbose_name="侧边栏中是否显示", help_text="侧边栏中是否显示")
     query = models.CharField(max_length=64, verbose_name="查询",null=True, blank=True, help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
     params = models.CharField(max_length=128, verbose_name="路由参数", blank=True,null=True, help_text="路由参数")
     search = models.CharField(max_length=128, verbose_name="查询结果", blank=True,null=True, help_text="查询结果")
-    nest = models.BooleanField(default=False, verbose_name="是否嵌套", help_text="是否嵌套") 
+    nesting = models.BooleanField(default=False, verbose_name="是否嵌套", blank=True,null=True, help_text="是否嵌套") 
     redirect = models.CharField(max_length=128, verbose_name="是否重定向", null=True, blank=True, help_text="是否重定向")
     remark = models.TextField(null=True, blank=True, verbose_name="备注", help_text="备注")
 
@@ -80,10 +80,10 @@ class DictType(CoreModel):
     name = models.CharField(max_length=100, blank=True,null=True, verbose_name="名称", help_text="名称")
     type = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
     params = models.CharField(max_length=100, blank=True,null=True, verbose_name="参数", help_text="参数")
-    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
     search = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询", help_text="查询")
-    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
+    status = models.CharField(max_length=100, default="0", verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
+    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
         db_table = table_prefix + 'system_dict_type'
@@ -170,7 +170,6 @@ class WhiteList(CoreModel):
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
-
 
 class Config(CoreModel):
     parent = models.ForeignKey(to='self', verbose_name='父级', on_delete=models.CASCADE,
