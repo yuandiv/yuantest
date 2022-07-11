@@ -12,7 +12,7 @@ export function listDept(query) {
 // 查询部门列表（排除节点）
 export function listDeptExcludeChild(id) {
   return request({
-    url: `/system/dept/exclude/${id}/`,
+    url: `/system/dept/exclude/${id}`,
     method: 'get'
   })
 }

@@ -60,7 +60,7 @@ class Menu(CoreModel):
     hidden = models.BooleanField(default=True, verbose_name="侧边栏中是否显示", help_text="侧边栏中是否显示")
     query = models.CharField(max_length=64, verbose_name="查询",null=True, blank=True, help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
-    params = models.CharField(max_length=128, verbose_name="路由参数", blank=True,null=True, help_text="路由参数")
+    params = models.CharField(max_length=128, verbose_name="参数", blank=True,null=True, help_text="参数")
     search = models.CharField(max_length=128, verbose_name="查询结果", blank=True,null=True, help_text="查询结果")
     nesting = models.BooleanField(default=False, verbose_name="是否嵌套", blank=True,null=True, help_text="是否嵌套") 
     redirect = models.CharField(max_length=128, verbose_name="是否重定向", null=True, blank=True, help_text="是否重定向")
@@ -79,7 +79,7 @@ class DictType(CoreModel):
     search = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询", help_text="查询")
     status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
-    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
+    remark = models.CharField(max_length=1000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
         db_table = table_prefix + 'system_dict_type'
@@ -96,8 +96,8 @@ class DictData(CoreModel):
     value = models.CharField(max_length=100, blank=True,null=True, verbose_name="值", help_text="值")
     isDefault = models.CharField(max_length=100, blank=True,null=True, verbose_name="是否默认", help_text="是否默认")
     classes = models.CharField(max_length=100, blank=True,null=True, verbose_name="类列表", help_text="类列表")
-    remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
     status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
+    remark = models.CharField(max_length=1000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
         db_table = table_prefix + 'system_dict_data'
@@ -167,44 +167,19 @@ class WhiteList(CoreModel):
         ordering = ('-create_time',)
 
 class Config(CoreModel):
-    parent = models.ForeignKey(to='self', verbose_name='父级', on_delete=models.CASCADE,
-                               db_constraint=False, null=True, blank=True, help_text="父级")
-    title = models.CharField(max_length=50, verbose_name="标题", help_text="标题")
-    key = models.CharField(max_length=20, verbose_name="键", help_text="键")
-    value = models.JSONField(max_length=100, verbose_name="值", help_text="值", null=True, blank=True)
-    sort = models.IntegerField(default=0, verbose_name="排序", help_text="排序", blank=True)
-    status = models.BooleanField(default=False, verbose_name="启用状态", help_text="启用状态")
-    data_options = models.JSONField(verbose_name="数据options", help_text="数据options", null=True, blank=True)
-    FORM_ITEM_TYPE_LIST = (
-        (0, 'text'),
-        (1, 'textarea'),
-        (2, 'number'),
-        (3, 'select'),
-        (4, 'radio'),
-        (5, 'checkbox'),
-        (6, 'date'),
-        (7, 'datetime'),
-        (8, 'time'),
-        (9, 'imgs'),
-        (10, 'files'),
-        (11, 'array'),
-        (12, 'foreignkey'),
-        (13, 'manytomany'),
-    )
-    form_item_type = models.IntegerField(choices=FORM_ITEM_TYPE_LIST, verbose_name="表单类型", help_text="表单类型", default=0,
-                                         blank=True)
-    rule = models.JSONField(null=True, blank=True, verbose_name="校验规则", help_text="校验规则")
-    placeholder = models.CharField(max_length=50, null=True, blank=True, verbose_name="提示信息", help_text="提示信息")
-    setting = models.JSONField(null=True, blank=True, verbose_name="配置", help_text="配置")
+    name = models.CharField(default="", max_length=100, verbose_name="参数名称", help_text="参数名称")
+    key = models.CharField(default="", max_length=100, verbose_name="参数键名", help_text="参数键名")
+    value = models.CharField(default="", max_length=50, verbose_name="参数键值", help_text="参数键值")
+    type = models.CharField(default="", max_length=50, verbose_name="系统内置", help_text="系统内置")
+    search = models.CharField(max_length=100, blank=True, null=True, verbose_name="查询", help_text="查询")
+    params = models.CharField(max_length=100, blank=True,null=True, verbose_name="参数", help_text="参数")
+    remark = models.CharField(max_length=1000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
         db_table = table_prefix + "system_config"
         verbose_name = '系统配置表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
-
-    def __str__(self):
-        return f"{self.title}"
+        ordering = ('id',)
 
 class LoginLog(CoreModel):
     LOGIN_TYPE_CHOICES = (

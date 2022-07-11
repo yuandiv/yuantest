@@ -1,26 +1,26 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="参数名称" prop="configName">
+         <el-form-item label="参数名称" prop="name">
             <el-input
-               v-model="queryParams.configName"
+               v-model="queryParams.name"
                placeholder="请输入参数名称"
                clearable
                style="width: 240px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="参数键名" prop="configKey">
+         <el-form-item label="参数键名" prop="key">
             <el-input
-               v-model="queryParams.configKey"
+               v-model="queryParams.key"
                placeholder="请输入参数键名"
                clearable
                style="width: 240px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="系统内置" prop="configType">
-            <el-select v-model="queryParams.configType" placeholder="系统内置" clearable>
+         <el-form-item label="系统内置" prop="type">
+            <el-select v-model="queryParams.type" placeholder="系统内置" clearable>
                <el-option
                   v-for="dict in sys_yes_no"
                   :key="dict.value"
@@ -98,19 +98,19 @@
 
       <el-table v-loading="loading" :data="configList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="参数主键" align="center" prop="configId" />
-         <el-table-column label="参数名称" align="center" prop="configName" :show-overflow-tooltip="true" />
-         <el-table-column label="参数键名" align="center" prop="configKey" :show-overflow-tooltip="true" />
-         <el-table-column label="参数键值" align="center" prop="configValue" />
-         <el-table-column label="系统内置" align="center" prop="configType">
+         <el-table-column label="参数主键" align="center" prop="id" />
+         <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" />
+         <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" />
+         <el-table-column label="参数键值" align="center" prop="value" />
+         <el-table-column label="系统内置" align="center" prop="type">
             <template #default="scope">
-               <dict-tag :options="sys_yes_no" :value="scope.row.configType" />
+               <dict-tag :options="sys_yes_no" :value="scope.row.type" />
             </template>
          </el-table-column>
          <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
-         <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+         <el-table-column label="创建时间" align="center" prop="create_time" width="180">
             <template #default="scope">
-               <span>{{ parseTime(scope.row.createTime) }}</span>
+               <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
@@ -134,25 +134,25 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
       <!-- 添加或修改参数配置对话框 -->
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
          <el-form ref="configRef" :model="form" :rules="rules" label-width="80px">
-            <el-form-item label="参数名称" prop="configName">
-               <el-input v-model="form.configName" placeholder="请输入参数名称" />
+            <el-form-item label="参数名称" prop="name">
+               <el-input v-model="form.name" placeholder="请输入参数名称" />
             </el-form-item>
-            <el-form-item label="参数键名" prop="configKey">
-               <el-input v-model="form.configKey" placeholder="请输入参数键名" />
+            <el-form-item label="参数键名" prop="key">
+               <el-input v-model="form.key" placeholder="请输入参数键名" />
             </el-form-item>
-            <el-form-item label="参数键值" prop="configValue">
-               <el-input v-model="form.configValue" placeholder="请输入参数键值" />
+            <el-form-item label="参数键值" prop="value">
+               <el-input v-model="form.value" placeholder="请输入参数键值" />
             </el-form-item>
-            <el-form-item label="系统内置" prop="configType">
-               <el-radio-group v-model="form.configType">
+            <el-form-item label="系统内置" prop="type">
+               <el-radio-group v-model="form.type">
                   <el-radio
                      v-for="dict in sys_yes_no"
                      :key="dict.value"
@@ -194,16 +194,16 @@ const dateRange = ref([]);
 const data = reactive({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
-    configName: undefined,
-    configKey: undefined,
-    configType: undefined
+    page: 1,
+    limit: 10,
+    name: undefined,
+    key: undefined,
+    type: undefined
   },
   rules: {
-    configName: [{ required: true, message: "参数名称不能为空", trigger: "blur" }],
-    configKey: [{ required: true, message: "参数键名不能为空", trigger: "blur" }],
-    configValue: [{ required: true, message: "参数键值不能为空", trigger: "blur" }]
+    name: [{ required: true, message: "参数名称不能为空", trigger: "blur" }],
+    key: [{ required: true, message: "参数键名不能为空", trigger: "blur" }],
+    value: [{ required: true, message: "参数键值不能为空", trigger: "blur" }]
   }
 });
 
@@ -213,8 +213,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listConfig(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    configList.value = response.rows;
-    total.value = response.total;
+    configList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -226,18 +226,18 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    configId: undefined,
-    configName: undefined,
-    configKey: undefined,
-    configValue: undefined,
-    configType: "Y",
+    id: undefined,
+    name: undefined,
+    key: undefined,
+    value: undefined,
+    type: "Y",
     remark: undefined
   };
   proxy.resetForm("configRef");
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -248,7 +248,7 @@ function resetQuery() {
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.configId);
+  ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -261,8 +261,8 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
-  const configId = row.configId || ids.value;
-  getConfig(configId).then(response => {
+  const id = row.id || ids.value;
+  getConfig(id).then(response => {
     form.value = response.data;
     open.value = true;
     title.value = "修改参数";
@@ -272,7 +272,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["configRef"].validate(valid => {
     if (valid) {
-      if (form.value.configId != undefined) {
+      if (form.value.id != undefined) {
         updateConfig(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -290,9 +290,9 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const configIds = row.configId || ids.value;
-  proxy.$modal.confirm('是否确认删除参数编号为"' + configIds + '"的数据项？').then(function () {
-    return delConfig(configIds);
+  const ids = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除参数编号为"' + ids + '"的数据项？').then(function () {
+    return delConfig(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");

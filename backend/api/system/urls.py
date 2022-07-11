@@ -1,20 +1,9 @@
 # -*- coding: utf-8 -*-
 
-from os import system
-from django.urls import path, include, re_path
+from django.urls import path, include
 from rest_framework import routers
-from django.contrib.auth import logout
 
 router = routers.SimpleRouter()
-# router.register(r'menu', MenuViewSet)
-# router.register(r'button', ButtonViewSet)
-# router.register(r'menu_button', MenuButtonViewSet)
-# router.register(r'user', UserViewSet)
-# router.register(r'operation_log', OperationLogViewSet)
-# router.register(r'area', AreaViewSet)
-# router.register(r'file', FileViewSet)
-# router.register(r'white_list', WhiteListViewSet)
-# router.register(r'config', ConfigViewSet)
 
 urlpatterns = [
     path('',include('api.system.login.urls')),
