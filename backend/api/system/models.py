@@ -81,7 +81,7 @@ class DictType(CoreModel):
     type = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
     params = models.CharField(max_length=100, blank=True,null=True, verbose_name="参数", help_text="参数")
     search = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询", help_text="查询")
-    status = models.CharField(max_length=100, default="0", verbose_name="状态", help_text="状态")
+    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
     remark = models.CharField(max_length=2000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
@@ -89,13 +89,12 @@ class DictType(CoreModel):
         db_table = table_prefix + 'system_dict_type'
         verbose_name = "字典类型表"
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
 
 class DictData(CoreModel):
     type = models.CharField(max_length=100, default='', verbose_name="类型", help_text="类型")
     css = models.CharField(max_length=100, blank=True,null=True, verbose_name="CSS", help_text="CSS")
     default = models.BooleanField(default=True, blank=True,null=True, verbose_name="默认状态", help_text="默认状态")
-    code = models.IntegerField(default=0, blank=True,null=True, verbose_name="代码", help_text="代码")
     label = models.CharField(max_length=100, blank=True,null=True, verbose_name="描述", help_text="描述")
     sort = models.CharField(max_length=100, blank=True,null=True, verbose_name="排序", help_text="排序")
     value = models.CharField(max_length=100, blank=True,null=True, verbose_name="值", help_text="值")
@@ -108,7 +107,7 @@ class DictData(CoreModel):
         db_table = table_prefix + 'system_dict_data'
         verbose_name = "字典表"
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
 
 class Dept(CoreModel):
     name = models.CharField(max_length=64, verbose_name="部门名称", help_text="部门名称")

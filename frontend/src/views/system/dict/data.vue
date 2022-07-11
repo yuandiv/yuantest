@@ -87,15 +87,15 @@
 
       <el-table v-loading="loading" :data="dataList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="字典编码" align="center" prop="code" />
-         <el-table-column label="字典标签" align="center" prop="label">
+         <el-table-column label="数据编号" align="center" prop="id" />
+         <el-table-column label="数据标签" align="center" prop="label">
             <template #default="scope">
                <span v-if="scope.row.classes == '' || scope.row.classes == 'default'">{{ scope.row.label }}</span>
                <el-tag v-else :type="scope.row.classes == 'primary' ? '' : scope.row.classes">{{ scope.row.label }}</el-tag>
             </template>
          </el-table-column>
-         <el-table-column label="字典键值" align="center" prop="value" />
-         <el-table-column label="字典排序" align="center" prop="sort" />
+         <el-table-column label="数据键值" align="center" prop="value" />
+         <el-table-column label="显示排序" align="center" prop="sort" />
          <el-table-column label="状态" align="center" prop="status">
             <template #default="scope">
                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
@@ -263,7 +263,7 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    code: undefined,
+    id: undefined,
     label: undefined,
     value: undefined,
     css: undefined,
@@ -299,7 +299,7 @@ function handleAdd() {
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.code);
+  ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -317,7 +317,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["dataRef"].validate(valid => {
     if (valid) {
-      if (form.value.code != undefined) {
+      if (form.value.id != undefined) {
         updateData(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
