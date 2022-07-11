@@ -35,11 +35,7 @@ class Post(CoreModel):
     name = models.CharField(null=False, max_length=64,verbose_name="岗位名称", help_text="岗位名称")
     code = models.CharField(max_length=32, verbose_name="岗位编码", help_text="岗位编码")
     sort = models.IntegerField(default=1, verbose_name="岗位顺序", help_text="岗位顺序")
-    STATUS_CHOICES = (
-        (0, "离职"),
-        (1, "在职"),
-    )
-    status = models.IntegerField(choices=STATUS_CHOICES, default=1, verbose_name="岗位状态", help_text="岗位状态")
+    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="岗位状态", help_text="岗位状态")
     search = models.CharField(null=True, blank=True, max_length=32, verbose_name="查询", help_text="查询")
     remark = models.TextField(null=True, blank=True, verbose_name="备注", help_text="备注")
 
@@ -89,7 +85,7 @@ class DictType(CoreModel):
         db_table = table_prefix + 'system_dict_type'
         verbose_name = "字典类型表"
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)
 
 class DictData(CoreModel):
     type = models.CharField(max_length=100, default='', verbose_name="类型", help_text="类型")
@@ -107,7 +103,7 @@ class DictData(CoreModel):
         db_table = table_prefix + 'system_dict_data'
         verbose_name = "字典表"
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)
 
 class Dept(CoreModel):
     name = models.CharField(max_length=64, verbose_name="部门名称", help_text="部门名称")
@@ -257,12 +253,10 @@ class OperationLog(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
-
 def media_file_name(instance, filename):
     h = instance.md5sum
     basename, ext = os.path.splitext(filename)
     return os.path.join('files', h[0:1], h[1:2], h + ext.lower())
-
 
 class FileList(CoreModel):
     name = models.CharField(max_length=50, null=True, blank=True, verbose_name="名称", help_text="名称")
