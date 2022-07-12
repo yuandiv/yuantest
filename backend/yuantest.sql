@@ -2960,6 +2960,7 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 119	\N	\N	\N	2022-07-12 17:28:43.805775+08	2022-07-12 17:28:43.759736+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
 120	\N	\N	\N	2022-07-12 17:30:42.549336+08	2022-07-12 17:30:42.515428+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 121	\N	\N	\N	2022-07-12 17:30:55.157228+08	2022-07-12 17:30:55.127308+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+122	\N	\N	\N	2022-07-12 18:08:26.282489+08	2022-07-12 18:08:26.220926+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
 \.
 
 
@@ -2980,6 +2981,7 @@ COPY public.api_system_post (id, "desc", modifier, dept_belong_id, update_time, 
 --
 
 COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search) FROM stdin;
+1	\N	1	\N	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	f	超级管理员	1	\N	t	t	\N
 \.
 
 
@@ -3291,7 +3293,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 12, true);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 121, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 122, true);
 
 
 --
@@ -3312,7 +3314,7 @@ SELECT pg_catalog.setval('public.api_system_role_dept_id_seq', 1, false);
 -- Name: api_system_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_role_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_role_id_seq', 1, true);
 
 
 --
