@@ -186,7 +186,7 @@ CREATE TABLE public.api_system_dept (
     owner character varying(32),
     phone character varying(32),
     email character varying(32),
-    status character varying(32),
+    status character varying(32) NOT NULL,
     params character varying(100),
     ancestors character varying(100),
     search character varying(100),
@@ -286,7 +286,7 @@ COMMENT ON COLUMN public.api_system_dept.email IS '邮箱';
 -- Name: COLUMN api_system_dept.status; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dept.status IS '部门状态';
+COMMENT ON COLUMN public.api_system_dept.status IS '状态';
 
 
 --
@@ -372,7 +372,7 @@ CREATE TABLE public.api_system_dict_data (
     "isDefault" character varying(100),
     classes character varying(100),
     remark character varying(1000),
-    status character varying(100),
+    status character varying(32) NOT NULL,
     creator_id bigint
 );
 
@@ -542,7 +542,7 @@ CREATE TABLE public.api_system_dict_type (
     params character varying(100),
     remark character varying(1000),
     search character varying(100),
-    status character varying(100),
+    status character varying(32) NOT NULL,
     sort integer,
     creator_id bigint
 );
@@ -1032,13 +1032,12 @@ CREATE TABLE public.api_system_menu (
     name character varying(64) NOT NULL,
     sort integer,
     type character varying(64) NOT NULL,
-    link boolean NOT NULL,
+    link character varying(64),
     path character varying(128),
     component character varying(128),
     component_name character varying(50),
-    status boolean NOT NULL,
+    status character varying(32) NOT NULL,
     cache boolean NOT NULL,
-    hidden boolean NOT NULL,
     query character varying(64),
     perms character varying(128),
     params character varying(128),
@@ -1047,7 +1046,8 @@ CREATE TABLE public.api_system_menu (
     redirect character varying(128),
     remark text,
     creator_id bigint,
-    parent_id bigint
+    parent_id bigint,
+    visible character varying(64)
 );
 
 
@@ -1162,7 +1162,7 @@ COMMENT ON COLUMN public.api_system_menu.component_name IS '组件名称';
 -- Name: COLUMN api_system_menu.status; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_menu.status IS '菜单状态';
+COMMENT ON COLUMN public.api_system_menu.status IS '状态';
 
 
 --
@@ -1170,13 +1170,6 @@ COMMENT ON COLUMN public.api_system_menu.status IS '菜单状态';
 --
 
 COMMENT ON COLUMN public.api_system_menu.cache IS '是否缓存';
-
-
---
--- Name: COLUMN api_system_menu.hidden; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_menu.hidden IS '侧边栏中是否显示';
 
 
 --
@@ -1243,6 +1236,13 @@ COMMENT ON COLUMN public.api_system_menu.parent_id IS '上级菜单';
 
 
 --
+-- Name: COLUMN api_system_menu.visible; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_menu.visible IS '显示状态';
+
+
+--
 -- Name: api_system_menu_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -1284,7 +1284,7 @@ CREATE TABLE public.api_system_operation_log (
     response_code character varying(32),
     request_os character varying(64),
     json_result text,
-    status boolean NOT NULL,
+    status character varying(32) NOT NULL,
     creator_id bigint
 );
 
@@ -1414,7 +1414,7 @@ COMMENT ON COLUMN public.api_system_operation_log.json_result IS '返回信息';
 -- Name: COLUMN api_system_operation_log.status; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_operation_log.status IS '响应状态';
+COMMENT ON COLUMN public.api_system_operation_log.status IS '状态';
 
 
 --
@@ -1459,7 +1459,7 @@ CREATE TABLE public.api_system_post (
     name character varying(64) NOT NULL,
     code character varying(32) NOT NULL,
     sort integer NOT NULL,
-    status character varying(100),
+    status character varying(32) NOT NULL,
     search character varying(32),
     remark text,
     creator_id bigint
@@ -1542,7 +1542,7 @@ COMMENT ON COLUMN public.api_system_post.sort IS '岗位顺序';
 -- Name: COLUMN api_system_post.status; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_post.status IS '岗位状态';
+COMMENT ON COLUMN public.api_system_post.status IS '状态';
 
 
 --
@@ -1601,11 +1601,14 @@ CREATE TABLE public.api_system_role (
     name character varying(64) NOT NULL,
     key character varying(64) NOT NULL,
     sort integer NOT NULL,
-    status character varying(64) NOT NULL,
+    status character varying(32) NOT NULL,
     admin boolean NOT NULL,
-    data_range integer NOT NULL,
     remark text,
-    creator_id bigint
+    creator_id bigint,
+    del_flag character varying(32),
+    dept_check_strictly boolean NOT NULL,
+    menu_check_strictly boolean NOT NULL,
+    search character varying(100)
 );
 
 
@@ -1685,7 +1688,7 @@ COMMENT ON COLUMN public.api_system_role.sort IS '角色顺序';
 -- Name: COLUMN api_system_role.status; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_role.status IS '角色状态';
+COMMENT ON COLUMN public.api_system_role.status IS '状态';
 
 
 --
@@ -1693,13 +1696,6 @@ COMMENT ON COLUMN public.api_system_role.status IS '角色状态';
 --
 
 COMMENT ON COLUMN public.api_system_role.admin IS '是否为admin';
-
-
---
--- Name: COLUMN api_system_role.data_range; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_role.data_range IS '数据权限范围';
 
 
 --
@@ -1714,6 +1710,34 @@ COMMENT ON COLUMN public.api_system_role.remark IS '备注';
 --
 
 COMMENT ON COLUMN public.api_system_role.creator_id IS '创建人';
+
+
+--
+-- Name: COLUMN api_system_role.del_flag; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.del_flag IS '删除标记';
+
+
+--
+-- Name: COLUMN api_system_role.dept_check_strictly; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.dept_check_strictly IS '是否父子联动';
+
+
+--
+-- Name: COLUMN api_system_role.menu_check_strictly; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.menu_check_strictly IS '是否父子联动';
+
+
+--
+-- Name: COLUMN api_system_role.search; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.search IS '查询';
 
 
 --
@@ -2784,6 +2808,9 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 5	\N	\N	\N	2022-07-11 14:06:38.11185+08	2022-07-11 14:06:38.11185+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 6	\N	\N	\N	2022-07-11 18:36:36.797463+08	2022-07-11 18:36:36.797463+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 7	\N	\N	\N	2022-07-11 18:36:53.494141+08	2022-07-11 18:36:53.494141+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+8	\N	\N	\N	2022-07-12 10:47:12.645516+08	2022-07-12 10:47:12.645516+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+9	\N	\N	\N	2022-07-12 13:55:40.150076+08	2022-07-12 13:55:40.150076+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+10	\N	\N	\N	2022-07-12 16:42:43.528884+08	2022-07-12 16:42:43.528884+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 \.
 
 
@@ -2791,18 +2818,19 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 -- Data for Name: api_system_menu; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_menu (id, "desc", modifier, dept_belong_id, update_time, create_time, icon, name, sort, type, link, path, component, component_name, status, cache, hidden, query, perms, params, search, nesting, redirect, remark, creator_id, parent_id) FROM stdin;
-0	\N	\N	1	\N	2022-06-25 10:08:50+08	system	系统管理	1	M	f	/system	Layout	\N	t	t	f	\N	\N	\N	\N	t	noRedirect	\N	1	\N
-1	\N	\N	1	\N	2022-06-25 10:08:50+08	monitor	系统监控	2	M	f	/monitor	Layout	\N	t	t	f	\N	\N	\N	\N	t	noRedirect	\N	1	\N
-2	\N	\N	1	\N	2022-06-25 10:08:50+08	tool	系统工具	3	M	f	/tool	Layout	\N	t	t	f	\N	\N	\N	\N	t	noRedirect	\N	1	\N
-3	\N	\N	1	\N	2022-06-25 10:08:50+08	guide	若依官网	4	M	f	http://ruoyi.vip	Layout	\N	t	t	f	\N	\N	\N	\N	t	noRedirect	\N	1	\N
-4	\N	\N	1	\N	2022-06-25 10:08:50+08	user	用户管理	1	C	f	user	system/user/index	\N	t	t	f	\N	system:user:list	\N	\N	\N	\N	\N	1	0
-5	\N	\N	1	\N	2022-06-25 10:08:50+08	peoples	角色管理	2	C	f	role	system/role/index	\N	t	t	f	\N	system:role:list	\N	\N	\N	\N	\N	1	0
-6	\N	\N	1	\N	2022-06-25 10:08:50+08	tree-table	菜单管理	3	C	f	menu	system/menu/index	\N	t	t	f	\N	system:menu:list	\N	\N	\N	\N	\N	1	0
-7	\N	\N	1	\N	2022-06-25 10:08:50+08	tree	部门管理	4	C	f	dept	system/dept/index	\N	t	t	f	\N	system:dept:list	\N	\N	\N	\N	\N	1	0
-8	\N	\N	1	\N	2022-06-25 10:08:50+08	post	岗位管理	5	C	f	post	system/post/index	\N	t	t	f	\N	system:post:list	\N	\N	\N	\N	\N	1	0
-9	\N	\N	1	\N	2022-06-25 10:08:50+08	dict	字典管理	6	C	f	dict	system/dict/index	\N	t	t	f	\N	system:dict:list	\N	\N	\N	\N	\N	1	0
-10	\N	\N	1	\N	2022-06-25 10:08:50+08	edit	参数设置	7	C	f	config	system/config/index	\N	t	t	f	\N	system:config:list	\N	\N	\N	\N	\N	1	0
+COPY public.api_system_menu (id, "desc", modifier, dept_belong_id, update_time, create_time, icon, name, sort, type, link, path, component, component_name, status, cache, query, perms, params, search, nesting, redirect, remark, creator_id, parent_id, visible) FROM stdin;
+4	\N	\N	1	\N	2022-06-25 10:08:50+08	guide	若依官网	4	M	1	http://ruoyi.vip	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+3	\N	\N	1	\N	2022-06-25 10:08:50+08	tool	系统工具	3	M	1	/tool	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+2	\N	\N	1	\N	2022-06-25 10:08:50+08	monitor	系统监控	2	M	1	/monitor	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+1	\N	\N	1	\N	2022-06-25 10:08:50+08	system	系统管理	1	M	1	/system	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+5	\N	\N	1	\N	2022-06-25 10:08:50+08	user	用户管理	1	C	1	user	system/user/index	\N	0	t	\N	system:user:list	\N	\N	\N	\N	\N	1	1	0
+6	\N	\N	1	\N	2022-06-25 10:08:50+08	peoples	角色管理	2	C	1	role	system/role/index	\N	0	t	\N	system:role:list	\N	\N	\N	\N	\N	1	1	0
+7	\N	\N	1	\N	2022-06-25 10:08:50+08	tree-table	菜单管理	3	C	1	menu	system/menu/index	\N	0	t	\N	system:menu:list	\N	\N	\N	\N	\N	1	1	0
+8	\N	\N	1	\N	2022-06-25 10:08:50+08	tree	部门管理	4	C	1	dept	system/dept/index	\N	0	t	\N	system:dept:list	\N	\N	\N	\N	\N	1	1	0
+9	\N	\N	1	\N	2022-06-25 10:08:50+08	post	岗位管理	5	C	1	post	system/post/index	\N	0	t	\N	system:post:list	\N	\N	\N	\N	\N	1	1	0
+10	\N	\N	1	\N	2022-06-25 10:08:50+08	dict	字典管理	6	C	1	dict	system/dict/index	\N	0	t	\N	system:dict:list	\N	\N	\N	\N	\N	1	1	0
+11	\N	\N	1	\N	2022-06-25 10:08:50+08	edit	参数设置	7	C	1	config	system/config/index	\N	0	t	\N	system:config:list	\N	\N	\N	\N	\N	1	1	\N
+12	\N	1	\N	2022-07-12 17:28:43.78882+08	2022-07-12 17:28:43.78882+08	\N	用户查询	1	F	1	\N	\N	\N	0	f	\N	system:user:query	\N	\N	f	\N	\N	1	5	0
 \.
 
 
@@ -2811,108 +2839,127 @@ COPY public.api_system_menu (id, "desc", modifier, dept_belong_id, update_time, 
 --
 
 COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, update_time, create_time, request_modular, request_path, request_body, request_method, request_msg, request_ip, request_browser, response_code, request_os, json_result, status, creator_id) FROM stdin;
-1	\N	\N	\N	2022-07-07 17:36:51.234542+08	2022-07-07 17:36:51.234542+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'T6UGj7sSMARQ2T6FkklPiruuOnfriiB21sX0tLrvsXLpkxUUmkx2RrirIEgk79WF', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-2	\N	\N	\N	2022-07-07 17:37:05.644355+08	2022-07-07 17:37:05.644355+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'jGc3tBjY2gbkwGGQxxUvo8vKmDdEgqAlr2fnDfiBID5TOku5zx6IX8jHgUex5hVY', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-3	\N	\N	\N	2022-07-07 17:37:33.510353+08	2022-07-07 17:37:33.510353+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'Ra4HTVomAj5bouEGWPEwPtpU2D023b8TZw713znZgGZKG8sVYPQJotdRWU1VS2tw', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-4	\N	\N	\N	2022-07-07 17:38:39.458783+08	2022-07-07 17:38:39.458783+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'KKfQKQFP465xCTjHPaNCfLeympElbtfqS6iaUuEsKtZ6Ux7WRaZPOL2vgGFe0kA3', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-5	\N	\N	\N	2022-07-07 17:38:56.951661+08	2022-07-07 17:38:56.951661+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'ZQnQZ9t7sGFJ6Lf2SwBkvAS5IuHoz87w7cqa9NsK83ziop3hUwNx4AG2CLIhoZs9', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-6	\N	\N	\N	2022-07-07 17:39:08.2164+08	2022-07-07 17:39:08.2164+08	\N	/api-auth/login/	{'csrfmiddlewaretoken': 'qGgxBtoz4nDwkxoGmOQqWQ58JGFD3RH1y2jRL7ncKKx5CbcVoO2DvQT5DXGwSI2E', 'next': '/system/api_login', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	f	1
-7	\N	\N	\N	2022-07-07 17:44:20.247982+08	2022-07-07 17:44:20.247982+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'NvNU5zYb2itTY9x7xt0cLvtPb1HTEZvYjsTuh8dLmECCBRRyFZaFvZ51dx2G6ov7', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-8	\N	\N	\N	2022-07-07 17:50:38.470254+08	2022-07-07 17:50:38.470254+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'prPNTmRuxUvFvE9ZvaDd3YVNLseKbemjVoVn5V64RgEo8mtqDGNGNsxZNYzxDDms', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-9	\N	\N	\N	2022-07-07 17:51:08.34491+08	2022-07-07 17:51:08.34491+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'prPNTmRuxUvFvE9ZvaDd3YVNLseKbemjVoVn5V64RgEo8mtqDGNGNsxZNYzxDDms', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-10	\N	\N	\N	2022-07-07 17:52:06.498612+08	2022-07-07 17:52:06.498612+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'em9snwsJVoGHpqGtpUvXqgp8AOVaR8LkKjf2z5HjfKPq280UxqFqaK1kCkgXjxLt', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-11	\N	\N	\N	2022-07-07 17:54:26.346312+08	2022-07-07 17:54:26.058179+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 1}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	\N
-12	\N	\N	\N	2022-07-07 18:06:28.306345+08	2022-07-07 18:06:28.306345+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'eocGZzceGufFiRx8q5h9aWSjmzLVpuImKligb8rO0QooVzRzyBrCUquvo56IRTIv', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-13	\N	\N	\N	2022-07-07 18:20:37.481122+08	2022-07-07 18:20:37.482127+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'U2qFUJLTsHHpWBvN1Ju1Ro4B3IUZgPYBqZwf6i0tM3Q8zjPe9fEuBSGN5efMIeYK', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-14	\N	\N	\N	2022-07-08 09:41:09.113754+08	2022-07-08 09:41:09.113754+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'F1BR88Vn1YwqFAQv8tccE6P8oAVAKDaVbYHrkHaXlkF9iiaWgZmFoArkq6gnc2a4', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	t	\N
-15	\N	\N	\N	2022-07-08 09:42:16.110817+08	2022-07-08 09:42:16.110817+08	\N	/api-auth/login/	{'csrfmiddlewaretoken': '1Bmeus4LnjsoyKVJzyRZS72NFANMDO7ixysOG1jlHFB7bsfaH41sCBEZH68z5d7r', 'next': '/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	f	1
-16	\N	\N	\N	2022-07-08 09:43:30.513282+08	2022-07-08 09:43:30.201928+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '12', 'id': 4}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	\N
-21	\N	\N	\N	2022-07-08 18:10:34.010729+08	2022-07-08 18:10:33.973862+08	字典表	/system/dict/data/	{'label': '失败', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '停用状态', 'type': 'sys_common_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-17	\N	\N	\N	2022-07-08 09:46:30.914351+08	2022-07-08 09:44:40.072739+08		/api-auth/login/	{'csrfmiddlewaretoken': 'SOCLo3Cgf98CcV3Gf313RdD2HJInkpIF8zoQaGU5k2SzzJS4OPyjfDlYRE1Kk52N', 'next': '', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	f	1
-18	\N	\N	\N	2022-07-08 13:51:30.926399+08	2022-07-08 13:51:30.069824+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wfxa', 'id': 7}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	1
-19	\N	\N	\N	2022-07-08 17:52:58.749055+08	2022-07-08 17:52:58.143995+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'srby', 'id': 8}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	1
-20	\N	\N	\N	2022-07-08 18:09:49.377062+08	2022-07-08 18:09:49.336173+08	字典表	/system/dict/data/	{'label': '成功', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_common_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-22	\N	\N	\N	2022-07-11 09:03:25.118772+08	2022-07-11 09:03:13.583152+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'tvlv', 'id': 9}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1C8D60>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-23	\N	\N	\N	2022-07-11 09:03:38.005745+08	2022-07-11 09:03:37.678242+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xdvo', 'id': 10}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DDDE0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-63	\N	\N	\N	2022-07-11 13:55:34.997708+08	2022-07-11 13:55:22.969491+08		/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	t	1
-64	\N	\N	\N	2022-07-11 14:06:38.156662+08	2022-07-11 14:06:37.659597+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'jcbq', 'id': 37}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	1
-24	\N	\N	\N	2022-07-11 09:04:08.854857+08	2022-07-11 09:04:08.459888+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'blsh', 'id': 11}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DCC40>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-25	\N	\N	\N	2022-07-11 09:06:19.725214+08	2022-07-11 09:04:58.291608+08		/api-auth/login/	{'csrfmiddlewaretoken': 'VrA680ThCBFDkchSSCtfBIVar89c5WwM5g6hp4WxNaxyN9f3lq7mlCXtvPgB6mU8', 'next': '/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	192.168.18.212	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	f	1
-26	\N	\N	\N	2022-07-11 09:06:48.918298+08	2022-07-11 09:06:37.489375+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hmfh', 'id': 15}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDCC3D840>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-27	\N	\N	\N	2022-07-11 09:06:55.659331+08	2022-07-11 09:06:55.634778+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hmfh', 'id': 16}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	f	\N
-28	\N	\N	\N	2022-07-11 09:07:16.235775+08	2022-07-11 09:07:04.774066+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dkfw', 'id': 17}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDCC3CA60>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-29	\N	\N	\N	2022-07-11 09:11:44.466128+08	2022-07-11 09:10:58.663477+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dkfw', 'id': 18}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	f	\N
-30	\N	\N	\N	2022-07-11 09:12:40.758547+08	2022-07-11 09:11:54.161617+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hqzj', 'id': 21}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DFBE0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-31	\N	\N	\N	2022-07-11 09:15:12.556804+08	2022-07-11 09:14:55.864327+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'vvsn', 'id': 23}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000021194DA9FF0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-32	\N	\N	\N	2022-07-11 09:16:50.821328+08	2022-07-11 09:16:34.131454+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'lcjn', 'id': 25}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495A4B190>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-33	\N	\N	\N	2022-07-11 09:17:59.143963+08	2022-07-11 09:17:47.692459+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'SOFR', 'id': 27}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495C0B9A0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-34	\N	\N	\N	2022-07-11 09:18:13.086272+08	2022-07-11 09:18:13.061212+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'SOFR', 'id': 28}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	f	\N
-35	\N	\N	\N	2022-07-11 09:19:23.463475+08	2022-07-11 09:18:27.91998+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'iret', 'id': 29}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495BEE860>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	f	1
-36	\N	\N	\N	2022-07-11 09:29:17.426403+08	2022-07-11 09:29:11.16104+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xksy', 'id': 31}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': 'list indices must be integers or slices, not str'}	f	1
-37	\N	\N	\N	2022-07-11 09:30:17.623462+08	2022-07-11 09:30:17.299737+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'rtqq', 'id': 34}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	t	1
-38	\N	\N	\N	2022-07-11 09:55:01.400935+08	2022-07-11 09:55:01.359732+08	字典表	/system/dict/data/	{'label': '男', 'value': '0', 'classes': 'default', 'sort': 1, 'status': '0', 'remark': '性别男', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-39	\N	\N	\N	2022-07-11 09:55:32.154929+08	2022-07-11 09:55:32.11965+08	字典表	/system/dict/data/	{'label': '女', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '性别女', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-40	\N	\N	\N	2022-07-11 09:56:14.824152+08	2022-07-11 09:56:14.788247+08	字典表	/system/dict/data/	{'label': '未知', 'value': '2', 'classes': 'default', 'sort': 3, 'status': '0', 'remark': '性别未知', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-41	\N	\N	\N	2022-07-11 09:58:39.364324+08	2022-07-11 09:58:39.31968+08	字典表	/system/dict/data/	{'label': '显示', 'value': '0', 'classes': 'default', 'sort': 1, 'status': '0', 'remark': '菜单显示', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-42	\N	\N	\N	2022-07-11 10:37:49.291011+08	2022-07-11 10:37:49.256172+08	字典表	/system/dict/data/	{'label': '隐藏', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '菜单隐藏', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-43	\N	\N	\N	2022-07-11 10:55:11.728648+08	2022-07-11 10:55:11.675411+08	字典表	/system/dict/data/4/	{'id': 4, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 09:58:39', 'update_time': '2022-07-11 09:58:39', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '显示', 'sort': 1, 'value': '0', 'isDefault': None, 'classes': 'primary', 'remark': '菜单显示', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-44	\N	\N	\N	2022-07-11 10:56:59.098937+08	2022-07-11 10:56:59.045091+08	字典表	/system/dict/data/5/	{'id': 5, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 10:37:49', 'update_time': '2022-07-11 10:37:49', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '隐藏', 'sort': '2', 'value': '1', 'isDefault': None, 'classes': 'danger', 'remark': '隐藏菜单', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-45	\N	\N	\N	2022-07-11 10:58:23.94213+08	2022-07-11 10:58:23.909217+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_normal_disable'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-46	\N	\N	\N	2022-07-11 10:58:58.632809+08	2022-07-11 10:58:58.598898+08	字典表	/system/dict/data/	{'label': '停用', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '停用状态', 'type': 'sys_normal_disable'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-47	\N	\N	\N	2022-07-11 11:00:38.883621+08	2022-07-11 11:00:38.849713+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-48	\N	\N	\N	2022-07-11 11:01:20.662446+08	2022-07-11 11:01:20.630561+08	字典表	/system/dict/data/	{'label': '停止', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '停止状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-49	\N	\N	\N	2022-07-11 11:02:14.987906+08	2022-07-11 11:02:14.935046+08	字典表	/system/dict/data/11/	{'id': 11, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:01:20', 'update_time': '2022-07-11 11:01:20', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_job_status', 'css': None, 'default': True, 'label': '停止', 'sort': '2', 'value': '1', 'isDefault': None, 'classes': 'danger', 'remark': '停止状态', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-50	\N	\N	\N	2022-07-11 11:03:50.923005+08	2022-07-11 11:03:50.888217+08	字典表	/system/dict/data/	{'label': '默认', 'value': 'DEFAULT', 'classes': 'default', 'sort': 0, 'status': '0', 'remark': '默认分组', 'type': 'sys_job_group'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-51	\N	\N	\N	2022-07-11 11:05:07.50491+08	2022-07-11 11:05:07.472205+08	字典表	/system/dict/data/	{'label': '系统', 'value': 'SYSTEM', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '系统分组', 'type': 'sys_job_group'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-52	\N	\N	\N	2022-07-11 11:05:17.480566+08	2022-07-11 11:05:17.429525+08	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:03:50', 'update_time': '2022-07-11 11:03:50', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_job_group', 'css': None, 'default': True, 'label': '默认', 'sort': 1, 'value': 'DEFAULT', 'isDefault': None, 'classes': 'default', 'remark': '默认分组', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-53	\N	\N	\N	2022-07-11 11:18:55.829367+08	2022-07-11 11:18:55.789804+08	字典表	/system/dict/data/	{'label': '是', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '系统默认是', 'type': 'sys_yes_no'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-54	\N	\N	\N	2022-07-11 11:19:51.093523+08	2022-07-11 11:19:51.057851+08	字典表	/system/dict/data/	{'label': '否', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '系统默认否', 'type': 'sys_yes_no'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-55	\N	\N	\N	2022-07-11 11:21:45.397153+08	2022-07-11 11:21:45.363684+08	字典表	/system/dict/data/	{'label': '通知', 'value': '0', 'classes': 'info', 'sort': 1, 'status': '0', 'remark': '通知', 'type': 'sys_notice_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-56	\N	\N	\N	2022-07-11 11:22:53.714827+08	2022-07-11 11:22:53.677655+08	字典表	/system/dict/data/	{'label': '公告', 'value': '1', 'classes': 'success', 'sort': 2, 'status': '0', 'remark': '公告', 'type': 'sys_notice_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-57	\N	\N	\N	2022-07-11 11:23:17.179585+08	2022-07-11 11:23:17.131713+08	字典表	/system/dict/data/16/	{'id': 16, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:21:45', 'update_time': '2022-07-11 11:21:45', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_notice_type', 'css': None, 'default': True, 'label': '通知', 'sort': '1', 'value': '0', 'isDefault': None, 'classes': 'warning', 'remark': '通知', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-58	\N	\N	\N	2022-07-11 11:24:36.541925+08	2022-07-11 11:24:36.507063+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_notice_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-59	\N	\N	\N	2022-07-11 11:25:32.593734+08	2022-07-11 11:25:32.561293+08	字典表	/system/dict/data/	{'label': '关闭', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '关闭状态', 'type': 'sys_notice_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-61	\N	\N	\N	2022-07-11 11:35:36.13027+08	2022-07-11 11:35:36.13027+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-60	\N	\N	\N	2022-07-11 11:33:10.755883+08	2022-07-11 11:27:55.873718+08	字典表	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-62	\N	\N	\N	2022-07-11 13:53:04.665739+08	2022-07-11 13:53:04.665739+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-65	\N	\N	\N	2022-07-11 14:08:32.74618+08	2022-07-11 14:08:32.69962+08	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:18:55', 'update_time': '2022-07-11 11:18:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_yes_no', 'css': None, 'default': True, 'label': '是', 'sort': 1, 'value': 'Y', 'isDefault': None, 'classes': 'primary', 'remark': '系统默认是', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-83	\N	\N	\N	2022-07-11 15:37:33.949908+08	2022-07-11 15:37:33.916139+08	系统配置表	/system/config/	{'name': '用户管理-账号初始密码', 'key': 'sys.user.initPassword', 'value': '123456', 'type': 'Y', 'remark': '初始化密码 123456'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-66	\N	\N	\N	2022-07-11 14:08:42.974158+08	2022-07-11 14:08:42.922009+08	字典表	/system/dict/data/13/	{'id': 13, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:19:51', 'update_time': '2022-07-11 11:19:51', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_yes_no', 'css': None, 'default': True, 'label': '否', 'sort': '2', 'value': 'N', 'isDefault': None, 'classes': 'danger', 'remark': '系统默认否', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-84	\N	\N	\N	2022-07-11 15:38:14.901509+08	2022-07-11 15:38:14.870593+08	系统配置表	/system/config/	{'name': '主框架页-侧边栏主题', 'key': 'sys.index.sideTheme', 'value': 'theme-dark', 'type': 'Y', 'remark': '深色主题theme-dark，浅色主题theme-light'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-67	\N	\N	\N	2022-07-11 14:10:48.320299+08	2022-07-11 14:10:48.219642+08	字典表	/system/dict/data/	{'label': '导出', 'value': '5', 'classes': 'warning', 'sort': 5, 'status': '0', 'remark': '导出操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_data_pkey"\\nDETAIL:  键值"(id)=(21)" 已经存在\\n'}	f	1
-68	\N	\N	\N	2022-07-11 14:10:51.800158+08	2022-07-11 14:10:51.765073+08	字典表	/system/dict/data/	{'label': '导出', 'value': '5', 'classes': 'warning', 'sort': 5, 'status': '0', 'remark': '导出操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-69	\N	\N	\N	2022-07-11 14:11:04.70201+08	2022-07-11 14:11:04.653653+08	字典表	/system/dict/data/18/	{'id': 18, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '新增', 'sort': '1', 'value': '1', 'isDefault': None, 'classes': 'info', 'remark': '新增操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-70	\N	\N	\N	2022-07-11 14:11:15.677878+08	2022-07-11 14:11:15.629009+08	字典表	/system/dict/data/19/	{'id': 19, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '修改', 'sort': '2', 'value': '2', 'isDefault': None, 'classes': 'info', 'remark': '修改操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-71	\N	\N	\N	2022-07-11 14:11:20.197484+08	2022-07-11 14:11:20.139048+08	字典表	/system/dict/data/20/	{'id': 20, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '删除', 'sort': '3', 'value': '3', 'isDefault': None, 'classes': 'danger', 'remark': '删除操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-72	\N	\N	\N	2022-07-11 14:11:24.143218+08	2022-07-11 14:11:24.091021+08	字典表	/system/dict/data/21/	{'id': 21, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '授权', 'sort': '4', 'value': '4', 'isDefault': None, 'classes': 'primary', 'remark': '授权操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-73	\N	\N	\N	2022-07-11 14:11:50.879154+08	2022-07-11 14:11:50.844471+08	字典表	/system/dict/data/	{'label': '导入', 'value': '6', 'classes': 'warning', 'sort': 6, 'status': '0', 'remark': '导入操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-74	\N	\N	\N	2022-07-11 14:12:15.774438+08	2022-07-11 14:12:15.738224+08	字典表	/system/dict/data/	{'label': '强退', 'value': '7', 'classes': 'danger', 'sort': 7, 'status': '0', 'remark': '强退操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-75	\N	\N	\N	2022-07-11 14:12:47.580217+08	2022-07-11 14:12:47.547268+08	字典表	/system/dict/data/	{'label': '生成代码', 'value': '8', 'classes': 'warning', 'sort': 8, 'status': '0', 'remark': '生成操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-76	\N	\N	\N	2022-07-11 14:13:13.846035+08	2022-07-11 14:13:13.813123+08	字典表	/system/dict/data/	{'label': '清空数据', 'value': '9', 'classes': 'danger', 'sort': 9, 'status': '0', 'remark': '清空操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-77	\N	\N	\N	2022-07-11 14:27:44.9051+08	2022-07-11 14:27:44.871985+08	岗位表	/system/post/	{'code': 'ceo', 'name': '董事长', 'sort': 1, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-78	\N	\N	\N	2022-07-11 14:28:06.751329+08	2022-07-11 14:28:06.705957+08	岗位表	/system/post/1/	{'id': 1, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 14:27:44', 'update_time': '2022-07-11 14:27:44', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '董事长', 'code': 'ceo', 'sort': 1, 'status': '0', 'search': None, 'remark': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	t	1
-79	\N	\N	\N	2022-07-11 14:29:10.966924+08	2022-07-11 14:29:10.933012+08	岗位表	/system/post/	{'code': 'se', 'name': '项目经理', 'sort': 2, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-80	\N	\N	\N	2022-07-11 14:29:40.730802+08	2022-07-11 14:29:40.696452+08	岗位表	/system/post/	{'code': 'hr', 'name': '人力资源', 'sort': 3, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-81	\N	\N	\N	2022-07-11 14:30:20.663977+08	2022-07-11 14:30:20.630951+08	岗位表	/system/post/	{'code': 'user', 'name': '普通员工', 'sort': 4, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-82	\N	\N	\N	2022-07-11 15:26:54.223229+08	2022-07-11 15:26:54.180286+08	系统配置表	/system/config/	{'name': '主框架页-默认皮肤样式名称', 'key': 'sys.index.skinName', 'value': 'skin-blue', 'type': 'Y', 'remark': '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaOnOff', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-86	\N	\N	\N	2022-07-11 15:39:29.373552+08	2022-07-11 15:39:29.341176+08	系统配置表	/system/config/	{'name': '账号自助-是否开启用户注册功能', 'key': 'sys.account.registerUser', 'value': 'false', 'type': 'Y', 'remark': '是否开启注册用户功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-87	\N	\N	\N	2022-07-11 15:42:19.89134+08	2022-07-11 15:42:19.849453+08	部门表	/system/dept/	{'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-88	\N	\N	\N	2022-07-11 15:44:20.536533+08	2022-07-11 15:44:20.481244+08	部门表	/system/dept/1/	{}	DELETE	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '删除成功'}	t	1
-89	\N	\N	\N	2022-07-11 15:48:59.231509+08	2022-07-11 15:48:59.162108+08	部门表	/system/dept/	{'parent': 1, 'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-90	\N	\N	\N	2022-07-11 15:49:38.933695+08	2022-07-11 15:49:38.892765+08	部门表	/system/dept/	{'parent': 1, 'name': '长沙分公司', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-91	\N	\N	\N	2022-07-11 15:50:18.640695+08	2022-07-11 15:50:18.59859+08	部门表	/system/dept/	{'parent': 2, 'name': '研发部门', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-92	\N	\N	\N	2022-07-11 15:51:28.206444+08	2022-07-11 15:51:28.161439+08	部门表	/system/dept/	{'parent': 2, 'name': '市场部门', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-93	\N	\N	\N	2022-07-11 15:52:03.671227+08	2022-07-11 15:52:03.622352+08	部门表	/system/dept/	{'parent': 2, 'name': '测试部门', 'sort': 3, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-94	\N	\N	\N	2022-07-11 15:52:32.572879+08	2022-07-11 15:52:32.527093+08	部门表	/system/dept/	{'parent': 2, 'name': '财务部门', 'sort': 4, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-95	\N	\N	\N	2022-07-11 15:53:05.1832+08	2022-07-11 15:53:05.132338+08	部门表	/system/dept/	{'parent': 2, 'name': '运维部门', 'sort': 5, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-96	\N	\N	\N	2022-07-11 15:53:35.665794+08	2022-07-11 15:53:35.616925+08	部门表	/system/dept/	{'parent': 3, 'name': '市场部门', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-97	\N	\N	\N	2022-07-11 15:54:05.854672+08	2022-07-11 15:54:05.813779+08	部门表	/system/dept/	{'parent': 3, 'name': '财务部门', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	t	1
-98	\N	\N	\N	2022-07-11 18:27:30.111966+08	2022-07-11 18:27:30.111966+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-99	\N	\N	\N	2022-07-11 18:27:31.067238+08	2022-07-11 18:27:31.067238+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-100	\N	\N	\N	2022-07-11 18:27:32.267386+08	2022-07-11 18:27:32.267386+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	f	\N
-101	\N	\N	\N	2022-07-11 18:36:41.457072+08	2022-07-11 18:36:36.18915+08		/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	t	1
-102	\N	\N	\N	2022-07-11 18:37:49.401085+08	2022-07-11 18:36:52.990916+08		/system/logout	{}	POST	\N	192.168.18.212	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	t	1
+1	\N	\N	\N	2022-07-07 17:36:51.234542+08	2022-07-07 17:36:51.234542+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'T6UGj7sSMARQ2T6FkklPiruuOnfriiB21sX0tLrvsXLpkxUUmkx2RrirIEgk79WF', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+2	\N	\N	\N	2022-07-07 17:37:05.644355+08	2022-07-07 17:37:05.644355+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'jGc3tBjY2gbkwGGQxxUvo8vKmDdEgqAlr2fnDfiBID5TOku5zx6IX8jHgUex5hVY', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+3	\N	\N	\N	2022-07-07 17:37:33.510353+08	2022-07-07 17:37:33.510353+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'Ra4HTVomAj5bouEGWPEwPtpU2D023b8TZw713znZgGZKG8sVYPQJotdRWU1VS2tw', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+4	\N	\N	\N	2022-07-07 17:38:39.458783+08	2022-07-07 17:38:39.458783+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'KKfQKQFP465xCTjHPaNCfLeympElbtfqS6iaUuEsKtZ6Ux7WRaZPOL2vgGFe0kA3', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+5	\N	\N	\N	2022-07-07 17:38:56.951661+08	2022-07-07 17:38:56.951661+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'ZQnQZ9t7sGFJ6Lf2SwBkvAS5IuHoz87w7cqa9NsK83ziop3hUwNx4AG2CLIhoZs9', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+6	\N	\N	\N	2022-07-07 17:39:08.2164+08	2022-07-07 17:39:08.2164+08	\N	/api-auth/login/	{'csrfmiddlewaretoken': 'qGgxBtoz4nDwkxoGmOQqWQ58JGFD3RH1y2jRL7ncKKx5CbcVoO2DvQT5DXGwSI2E', 'next': '/system/api_login', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	false	1
+7	\N	\N	\N	2022-07-07 17:44:20.247982+08	2022-07-07 17:44:20.247982+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'NvNU5zYb2itTY9x7xt0cLvtPb1HTEZvYjsTuh8dLmECCBRRyFZaFvZ51dx2G6ov7', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+8	\N	\N	\N	2022-07-07 17:50:38.470254+08	2022-07-07 17:50:38.470254+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'prPNTmRuxUvFvE9ZvaDd3YVNLseKbemjVoVn5V64RgEo8mtqDGNGNsxZNYzxDDms', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+9	\N	\N	\N	2022-07-07 17:51:08.34491+08	2022-07-07 17:51:08.34491+08	\N	/system/api_login	{'csrfmiddlewaretoken': 'prPNTmRuxUvFvE9ZvaDd3YVNLseKbemjVoVn5V64RgEo8mtqDGNGNsxZNYzxDDms', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+10	\N	\N	\N	2022-07-07 17:52:06.498612+08	2022-07-07 17:52:06.498612+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'em9snwsJVoGHpqGtpUvXqgp8AOVaR8LkKjf2z5HjfKPq280UxqFqaK1kCkgXjxLt', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+11	\N	\N	\N	2022-07-07 17:54:26.346312+08	2022-07-07 17:54:26.058179+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '6', 'id': 1}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	\N
+12	\N	\N	\N	2022-07-07 18:06:28.306345+08	2022-07-07 18:06:28.306345+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'eocGZzceGufFiRx8q5h9aWSjmzLVpuImKligb8rO0QooVzRzyBrCUquvo56IRTIv', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+13	\N	\N	\N	2022-07-07 18:20:37.481122+08	2022-07-07 18:20:37.482127+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'U2qFUJLTsHHpWBvN1Ju1Ro4B3IUZgPYBqZwf6i0tM3Q8zjPe9fEuBSGN5efMIeYK', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+14	\N	\N	\N	2022-07-08 09:41:09.113754+08	2022-07-08 09:41:09.113754+08	\N	/system/api_login	{'next': '/', 'csrfmiddlewaretoken': 'F1BR88Vn1YwqFAQv8tccE6P8oAVAKDaVbYHrkHaXlkF9iiaWgZmFoArkq6gnc2a4', 'username': 'superadmin', 'password': '***********'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '账号/密码错误'}	true	\N
+15	\N	\N	\N	2022-07-08 09:42:16.110817+08	2022-07-08 09:42:16.110817+08	\N	/api-auth/login/	{'csrfmiddlewaretoken': '1Bmeus4LnjsoyKVJzyRZS72NFANMDO7ixysOG1jlHFB7bsfaH41sCBEZH68z5d7r', 'next': '/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	false	1
+16	\N	\N	\N	2022-07-08 09:43:30.513282+08	2022-07-08 09:43:30.201928+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': '12', 'id': 4}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	\N
+21	\N	\N	\N	2022-07-08 18:10:34.010729+08	2022-07-08 18:10:33.973862+08	字典表	/system/dict/data/	{'label': '失败', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '停用状态', 'type': 'sys_common_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+17	\N	\N	\N	2022-07-08 09:46:30.914351+08	2022-07-08 09:44:40.072739+08		/api-auth/login/	{'csrfmiddlewaretoken': 'SOCLo3Cgf98CcV3Gf313RdD2HJInkpIF8zoQaGU5k2SzzJS4OPyjfDlYRE1Kk52N', 'next': '', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	127.0.0.1	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	false	1
+18	\N	\N	\N	2022-07-08 13:51:30.926399+08	2022-07-08 13:51:30.069824+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wfxa', 'id': 7}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+19	\N	\N	\N	2022-07-08 17:52:58.749055+08	2022-07-08 17:52:58.143995+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'srby', 'id': 8}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+20	\N	\N	\N	2022-07-08 18:09:49.377062+08	2022-07-08 18:09:49.336173+08	字典表	/system/dict/data/	{'label': '成功', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_common_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+22	\N	\N	\N	2022-07-11 09:03:25.118772+08	2022-07-11 09:03:13.583152+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'tvlv', 'id': 9}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1C8D60>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+23	\N	\N	\N	2022-07-11 09:03:38.005745+08	2022-07-11 09:03:37.678242+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xdvo', 'id': 10}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DDDE0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+63	\N	\N	\N	2022-07-11 13:55:34.997708+08	2022-07-11 13:55:22.969491+08		/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	true	1
+64	\N	\N	\N	2022-07-11 14:06:38.156662+08	2022-07-11 14:06:37.659597+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'jcbq', 'id': 37}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+24	\N	\N	\N	2022-07-11 09:04:08.854857+08	2022-07-11 09:04:08.459888+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'blsh', 'id': 11}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DCC40>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+25	\N	\N	\N	2022-07-11 09:06:19.725214+08	2022-07-11 09:04:58.291608+08		/api-auth/login/	{'csrfmiddlewaretoken': 'VrA680ThCBFDkchSSCtfBIVar89c5WwM5g6hp4WxNaxyN9f3lq7mlCXtvPgB6mU8', 'next': '/', 'username': 'superadmin', 'password': '***********', 'submit': 'Log in'}	POST	\N	192.168.18.212	Edge 103.0.1264	\N	Windows 10	{'code': None, 'msg': None}	false	1
+26	\N	\N	\N	2022-07-11 09:06:48.918298+08	2022-07-11 09:06:37.489375+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hmfh', 'id': 15}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDCC3D840>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+27	\N	\N	\N	2022-07-11 09:06:55.659331+08	2022-07-11 09:06:55.634778+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hmfh', 'id': 16}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	false	\N
+28	\N	\N	\N	2022-07-11 09:07:16.235775+08	2022-07-11 09:07:04.774066+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dkfw', 'id': 17}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDCC3CA60>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+29	\N	\N	\N	2022-07-11 09:11:44.466128+08	2022-07-11 09:10:58.663477+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dkfw', 'id': 18}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	false	\N
+30	\N	\N	\N	2022-07-11 09:12:40.758547+08	2022-07-11 09:11:54.161617+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hqzj', 'id': 21}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001CEDC1DFBE0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+31	\N	\N	\N	2022-07-11 09:15:12.556804+08	2022-07-11 09:14:55.864327+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'vvsn', 'id': 23}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000021194DA9FF0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+32	\N	\N	\N	2022-07-11 09:16:50.821328+08	2022-07-11 09:16:34.131454+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'lcjn', 'id': 25}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495A4B190>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+33	\N	\N	\N	2022-07-11 09:17:59.143963+08	2022-07-11 09:17:47.692459+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'SOFR', 'id': 27}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495C0B9A0>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+34	\N	\N	\N	2022-07-11 09:18:13.086272+08	2022-07-11 09:18:13.061212+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'SOFR', 'id': 28}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	false	\N
+35	\N	\N	\N	2022-07-11 09:19:23.463475+08	2022-07-11 09:18:27.91998+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'iret', 'id': 29}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "HTTPSConnectionPool(host='ip.django-vue-admin.com', port=443): Max retries exceeded with url: /ip/analysis (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x0000026495BEE860>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed'))"}	false	1
+36	\N	\N	\N	2022-07-11 09:29:17.426403+08	2022-07-11 09:29:11.16104+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xksy', 'id': 31}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': 'list indices must be integers or slices, not str'}	false	1
+37	\N	\N	\N	2022-07-11 09:30:17.623462+08	2022-07-11 09:30:17.299737+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'rtqq', 'id': 34}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+38	\N	\N	\N	2022-07-11 09:55:01.400935+08	2022-07-11 09:55:01.359732+08	字典表	/system/dict/data/	{'label': '男', 'value': '0', 'classes': 'default', 'sort': 1, 'status': '0', 'remark': '性别男', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+39	\N	\N	\N	2022-07-11 09:55:32.154929+08	2022-07-11 09:55:32.11965+08	字典表	/system/dict/data/	{'label': '女', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '性别女', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+40	\N	\N	\N	2022-07-11 09:56:14.824152+08	2022-07-11 09:56:14.788247+08	字典表	/system/dict/data/	{'label': '未知', 'value': '2', 'classes': 'default', 'sort': 3, 'status': '0', 'remark': '性别未知', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+41	\N	\N	\N	2022-07-11 09:58:39.364324+08	2022-07-11 09:58:39.31968+08	字典表	/system/dict/data/	{'label': '显示', 'value': '0', 'classes': 'default', 'sort': 1, 'status': '0', 'remark': '菜单显示', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+42	\N	\N	\N	2022-07-11 10:37:49.291011+08	2022-07-11 10:37:49.256172+08	字典表	/system/dict/data/	{'label': '隐藏', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '菜单隐藏', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+43	\N	\N	\N	2022-07-11 10:55:11.728648+08	2022-07-11 10:55:11.675411+08	字典表	/system/dict/data/4/	{'id': 4, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 09:58:39', 'update_time': '2022-07-11 09:58:39', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '显示', 'sort': 1, 'value': '0', 'isDefault': None, 'classes': 'primary', 'remark': '菜单显示', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+44	\N	\N	\N	2022-07-11 10:56:59.098937+08	2022-07-11 10:56:59.045091+08	字典表	/system/dict/data/5/	{'id': 5, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 10:37:49', 'update_time': '2022-07-11 10:37:49', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '隐藏', 'sort': '2', 'value': '1', 'isDefault': None, 'classes': 'danger', 'remark': '隐藏菜单', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+45	\N	\N	\N	2022-07-11 10:58:23.94213+08	2022-07-11 10:58:23.909217+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_normal_disable'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+46	\N	\N	\N	2022-07-11 10:58:58.632809+08	2022-07-11 10:58:58.598898+08	字典表	/system/dict/data/	{'label': '停用', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '停用状态', 'type': 'sys_normal_disable'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+47	\N	\N	\N	2022-07-11 11:00:38.883621+08	2022-07-11 11:00:38.849713+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+48	\N	\N	\N	2022-07-11 11:01:20.662446+08	2022-07-11 11:01:20.630561+08	字典表	/system/dict/data/	{'label': '停止', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '停止状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+49	\N	\N	\N	2022-07-11 11:02:14.987906+08	2022-07-11 11:02:14.935046+08	字典表	/system/dict/data/11/	{'id': 11, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:01:20', 'update_time': '2022-07-11 11:01:20', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_job_status', 'css': None, 'default': True, 'label': '停止', 'sort': '2', 'value': '1', 'isDefault': None, 'classes': 'danger', 'remark': '停止状态', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+50	\N	\N	\N	2022-07-11 11:03:50.923005+08	2022-07-11 11:03:50.888217+08	字典表	/system/dict/data/	{'label': '默认', 'value': 'DEFAULT', 'classes': 'default', 'sort': 0, 'status': '0', 'remark': '默认分组', 'type': 'sys_job_group'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+51	\N	\N	\N	2022-07-11 11:05:07.50491+08	2022-07-11 11:05:07.472205+08	字典表	/system/dict/data/	{'label': '系统', 'value': 'SYSTEM', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '系统分组', 'type': 'sys_job_group'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+52	\N	\N	\N	2022-07-11 11:05:17.480566+08	2022-07-11 11:05:17.429525+08	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:03:50', 'update_time': '2022-07-11 11:03:50', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_job_group', 'css': None, 'default': True, 'label': '默认', 'sort': 1, 'value': 'DEFAULT', 'isDefault': None, 'classes': 'default', 'remark': '默认分组', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+53	\N	\N	\N	2022-07-11 11:18:55.829367+08	2022-07-11 11:18:55.789804+08	字典表	/system/dict/data/	{'label': '是', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '系统默认是', 'type': 'sys_yes_no'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+54	\N	\N	\N	2022-07-11 11:19:51.093523+08	2022-07-11 11:19:51.057851+08	字典表	/system/dict/data/	{'label': '否', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '系统默认否', 'type': 'sys_yes_no'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+55	\N	\N	\N	2022-07-11 11:21:45.397153+08	2022-07-11 11:21:45.363684+08	字典表	/system/dict/data/	{'label': '通知', 'value': '0', 'classes': 'info', 'sort': 1, 'status': '0', 'remark': '通知', 'type': 'sys_notice_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+56	\N	\N	\N	2022-07-11 11:22:53.714827+08	2022-07-11 11:22:53.677655+08	字典表	/system/dict/data/	{'label': '公告', 'value': '1', 'classes': 'success', 'sort': 2, 'status': '0', 'remark': '公告', 'type': 'sys_notice_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+57	\N	\N	\N	2022-07-11 11:23:17.179585+08	2022-07-11 11:23:17.131713+08	字典表	/system/dict/data/16/	{'id': 16, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:21:45', 'update_time': '2022-07-11 11:21:45', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_notice_type', 'css': None, 'default': True, 'label': '通知', 'sort': '1', 'value': '0', 'isDefault': None, 'classes': 'warning', 'remark': '通知', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+58	\N	\N	\N	2022-07-11 11:24:36.541925+08	2022-07-11 11:24:36.507063+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_notice_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+59	\N	\N	\N	2022-07-11 11:25:32.593734+08	2022-07-11 11:25:32.561293+08	字典表	/system/dict/data/	{'label': '关闭', 'value': '1', 'classes': 'danger', 'sort': 2, 'status': '0', 'remark': '关闭状态', 'type': 'sys_notice_status'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+61	\N	\N	\N	2022-07-11 11:35:36.13027+08	2022-07-11 11:35:36.13027+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+60	\N	\N	\N	2022-07-11 11:33:10.755883+08	2022-07-11 11:27:55.873718+08	字典表	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+62	\N	\N	\N	2022-07-11 13:53:04.665739+08	2022-07-11 13:53:04.665739+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+65	\N	\N	\N	2022-07-11 14:08:32.74618+08	2022-07-11 14:08:32.69962+08	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:18:55', 'update_time': '2022-07-11 11:18:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_yes_no', 'css': None, 'default': True, 'label': '是', 'sort': 1, 'value': 'Y', 'isDefault': None, 'classes': 'primary', 'remark': '系统默认是', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+83	\N	\N	\N	2022-07-11 15:37:33.949908+08	2022-07-11 15:37:33.916139+08	系统配置表	/system/config/	{'name': '用户管理-账号初始密码', 'key': 'sys.user.initPassword', 'value': '123456', 'type': 'Y', 'remark': '初始化密码 123456'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+66	\N	\N	\N	2022-07-11 14:08:42.974158+08	2022-07-11 14:08:42.922009+08	字典表	/system/dict/data/13/	{'id': 13, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:19:51', 'update_time': '2022-07-11 11:19:51', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_yes_no', 'css': None, 'default': True, 'label': '否', 'sort': '2', 'value': 'N', 'isDefault': None, 'classes': 'danger', 'remark': '系统默认否', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+84	\N	\N	\N	2022-07-11 15:38:14.901509+08	2022-07-11 15:38:14.870593+08	系统配置表	/system/config/	{'name': '主框架页-侧边栏主题', 'key': 'sys.index.sideTheme', 'value': 'theme-dark', 'type': 'Y', 'remark': '深色主题theme-dark，浅色主题theme-light'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+67	\N	\N	\N	2022-07-11 14:10:48.320299+08	2022-07-11 14:10:48.219642+08	字典表	/system/dict/data/	{'label': '导出', 'value': '5', 'classes': 'warning', 'sort': 5, 'status': '0', 'remark': '导出操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dict_data_pkey"\\nDETAIL:  键值"(id)=(21)" 已经存在\\n'}	false	1
+68	\N	\N	\N	2022-07-11 14:10:51.800158+08	2022-07-11 14:10:51.765073+08	字典表	/system/dict/data/	{'label': '导出', 'value': '5', 'classes': 'warning', 'sort': 5, 'status': '0', 'remark': '导出操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+69	\N	\N	\N	2022-07-11 14:11:04.70201+08	2022-07-11 14:11:04.653653+08	字典表	/system/dict/data/18/	{'id': 18, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '新增', 'sort': '1', 'value': '1', 'isDefault': None, 'classes': 'info', 'remark': '新增操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+70	\N	\N	\N	2022-07-11 14:11:15.677878+08	2022-07-11 14:11:15.629009+08	字典表	/system/dict/data/19/	{'id': 19, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '修改', 'sort': '2', 'value': '2', 'isDefault': None, 'classes': 'info', 'remark': '修改操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+71	\N	\N	\N	2022-07-11 14:11:20.197484+08	2022-07-11 14:11:20.139048+08	字典表	/system/dict/data/20/	{'id': 20, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '删除', 'sort': '3', 'value': '3', 'isDefault': None, 'classes': 'danger', 'remark': '删除操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+72	\N	\N	\N	2022-07-11 14:11:24.143218+08	2022-07-11 14:11:24.091021+08	字典表	/system/dict/data/21/	{'id': 21, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 11:27:55', 'update_time': '2022-07-11 11:27:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_oper_type', 'css': '', 'default': True, 'label': '授权', 'sort': '4', 'value': '4', 'isDefault': None, 'classes': 'primary', 'remark': '授权操作', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+73	\N	\N	\N	2022-07-11 14:11:50.879154+08	2022-07-11 14:11:50.844471+08	字典表	/system/dict/data/	{'label': '导入', 'value': '6', 'classes': 'warning', 'sort': 6, 'status': '0', 'remark': '导入操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+74	\N	\N	\N	2022-07-11 14:12:15.774438+08	2022-07-11 14:12:15.738224+08	字典表	/system/dict/data/	{'label': '强退', 'value': '7', 'classes': 'danger', 'sort': 7, 'status': '0', 'remark': '强退操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+75	\N	\N	\N	2022-07-11 14:12:47.580217+08	2022-07-11 14:12:47.547268+08	字典表	/system/dict/data/	{'label': '生成代码', 'value': '8', 'classes': 'warning', 'sort': 8, 'status': '0', 'remark': '生成操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+76	\N	\N	\N	2022-07-11 14:13:13.846035+08	2022-07-11 14:13:13.813123+08	字典表	/system/dict/data/	{'label': '清空数据', 'value': '9', 'classes': 'danger', 'sort': 9, 'status': '0', 'remark': '清空操作', 'type': 'sys_oper_type'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+77	\N	\N	\N	2022-07-11 14:27:44.9051+08	2022-07-11 14:27:44.871985+08	岗位表	/system/post/	{'code': 'ceo', 'name': '董事长', 'sort': 1, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+78	\N	\N	\N	2022-07-11 14:28:06.751329+08	2022-07-11 14:28:06.705957+08	岗位表	/system/post/1/	{'id': 1, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 14:27:44', 'update_time': '2022-07-11 14:27:44', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '董事长', 'code': 'ceo', 'sort': 1, 'status': '0', 'search': None, 'remark': None, 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
+79	\N	\N	\N	2022-07-11 14:29:10.966924+08	2022-07-11 14:29:10.933012+08	岗位表	/system/post/	{'code': 'se', 'name': '项目经理', 'sort': 2, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+80	\N	\N	\N	2022-07-11 14:29:40.730802+08	2022-07-11 14:29:40.696452+08	岗位表	/system/post/	{'code': 'hr', 'name': '人力资源', 'sort': 3, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+81	\N	\N	\N	2022-07-11 14:30:20.663977+08	2022-07-11 14:30:20.630951+08	岗位表	/system/post/	{'code': 'user', 'name': '普通员工', 'sort': 4, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+82	\N	\N	\N	2022-07-11 15:26:54.223229+08	2022-07-11 15:26:54.180286+08	系统配置表	/system/config/	{'name': '主框架页-默认皮肤样式名称', 'key': 'sys.index.skinName', 'value': 'skin-blue', 'type': 'Y', 'remark': '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaOnOff', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+86	\N	\N	\N	2022-07-11 15:39:29.373552+08	2022-07-11 15:39:29.341176+08	系统配置表	/system/config/	{'name': '账号自助-是否开启用户注册功能', 'key': 'sys.account.registerUser', 'value': 'false', 'type': 'Y', 'remark': '是否开启注册用户功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+87	\N	\N	\N	2022-07-11 15:42:19.89134+08	2022-07-11 15:42:19.849453+08	部门表	/system/dept/	{'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+88	\N	\N	\N	2022-07-11 15:44:20.536533+08	2022-07-11 15:44:20.481244+08	部门表	/system/dept/1/	{}	DELETE	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '删除成功'}	true	1
+89	\N	\N	\N	2022-07-11 15:48:59.231509+08	2022-07-11 15:48:59.162108+08	部门表	/system/dept/	{'parent': 1, 'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+90	\N	\N	\N	2022-07-11 15:49:38.933695+08	2022-07-11 15:49:38.892765+08	部门表	/system/dept/	{'parent': 1, 'name': '长沙分公司', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+91	\N	\N	\N	2022-07-11 15:50:18.640695+08	2022-07-11 15:50:18.59859+08	部门表	/system/dept/	{'parent': 2, 'name': '研发部门', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+92	\N	\N	\N	2022-07-11 15:51:28.206444+08	2022-07-11 15:51:28.161439+08	部门表	/system/dept/	{'parent': 2, 'name': '市场部门', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+93	\N	\N	\N	2022-07-11 15:52:03.671227+08	2022-07-11 15:52:03.622352+08	部门表	/system/dept/	{'parent': 2, 'name': '测试部门', 'sort': 3, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+94	\N	\N	\N	2022-07-11 15:52:32.572879+08	2022-07-11 15:52:32.527093+08	部门表	/system/dept/	{'parent': 2, 'name': '财务部门', 'sort': 4, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+95	\N	\N	\N	2022-07-11 15:53:05.1832+08	2022-07-11 15:53:05.132338+08	部门表	/system/dept/	{'parent': 2, 'name': '运维部门', 'sort': 5, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+96	\N	\N	\N	2022-07-11 15:53:35.665794+08	2022-07-11 15:53:35.616925+08	部门表	/system/dept/	{'parent': 3, 'name': '市场部门', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+97	\N	\N	\N	2022-07-11 15:54:05.854672+08	2022-07-11 15:54:05.813779+08	部门表	/system/dept/	{'parent': 3, 'name': '财务部门', 'sort': 2, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+98	\N	\N	\N	2022-07-11 18:27:30.111966+08	2022-07-11 18:27:30.111966+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+99	\N	\N	\N	2022-07-11 18:27:31.067238+08	2022-07-11 18:27:31.067238+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+100	\N	\N	\N	2022-07-11 18:27:32.267386+08	2022-07-11 18:27:32.267386+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	false	\N
+101	\N	\N	\N	2022-07-11 18:36:41.457072+08	2022-07-11 18:36:36.18915+08		/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	true	1
+102	\N	\N	\N	2022-07-11 18:37:49.401085+08	2022-07-11 18:36:52.990916+08		/system/logout	{}	POST	\N	192.168.18.212	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	true	1
+103	\N	\N	\N	2022-07-12 10:47:12.676004+08	2022-07-12 10:47:12.132462+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'YLQY', 'id': 41}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+104	\N	\N	\N	2022-07-12 13:55:40.175012+08	2022-07-12 13:55:39.647407+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'AMKP', 'id': 42}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	true	1
+105	\N	\N	\N	2022-07-12 16:40:05.97897+08	2022-07-12 16:40:05.97897+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+106	\N	\N	\N	2022-07-12 16:40:07.031503+08	2022-07-12 16:40:07.031503+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+107	\N	\N	\N	2022-07-12 16:42:43.550193+08	2022-07-12 16:42:42.968627+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'TAEZ', 'id': 44}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+108	\N	\N	\N	2022-07-12 17:28:26.929534+08	2022-07-12 17:28:26.761982+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(1)" 已经存在\\n'}	False	1
+109	\N	\N	\N	2022-07-12 17:28:28.902078+08	2022-07-12 17:28:28.823288+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(2)" 已经存在\\n'}	False	1
+110	\N	\N	\N	2022-07-12 17:28:30.237368+08	2022-07-12 17:28:30.181289+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(3)" 已经存在\\n'}	False	1
+111	\N	\N	\N	2022-07-12 17:28:31.999431+08	2022-07-12 17:28:31.932608+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(4)" 已经存在\\n'}	False	1
+112	\N	\N	\N	2022-07-12 17:28:34.541228+08	2022-07-12 17:28:34.483347+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(5)" 已经存在\\n'}	False	1
+113	\N	\N	\N	2022-07-12 17:28:36.348102+08	2022-07-12 17:28:36.287266+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(6)" 已经存在\\n'}	False	1
+114	\N	\N	\N	2022-07-12 17:28:37.372066+08	2022-07-12 17:28:37.313457+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(7)" 已经存在\\n'}	False	1
+115	\N	\N	\N	2022-07-12 17:28:38.507683+08	2022-07-12 17:28:38.448841+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(8)" 已经存在\\n'}	False	1
+116	\N	\N	\N	2022-07-12 17:28:40.106508+08	2022-07-12 17:28:40.048665+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(9)" 已经存在\\n'}	False	1
+117	\N	\N	\N	2022-07-12 17:28:41.211767+08	2022-07-12 17:28:41.158875+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(10)" 已经存在\\n'}	False	1
+118	\N	\N	\N	2022-07-12 17:28:42.509216+08	2022-07-12 17:28:42.448345+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_menu_pkey"\\nDETAIL:  键值"(id)=(11)" 已经存在\\n'}	False	1
+119	\N	\N	\N	2022-07-12 17:28:43.805775+08	2022-07-12 17:28:43.759736+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+120	\N	\N	\N	2022-07-12 17:30:42.549336+08	2022-07-12 17:30:42.515428+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+121	\N	\N	\N	2022-07-12 17:30:55.157228+08	2022-07-12 17:30:55.127308+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 \.
 
 
@@ -2932,7 +2979,7 @@ COPY public.api_system_post (id, "desc", modifier, dept_belong_id, update_time, 
 -- Data for Name: api_system_role; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, data_range, remark, creator_id) FROM stdin;
+COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search) FROM stdin;
 \.
 
 
@@ -2957,7 +3004,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 --
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "desc", modifier, dept_belong_id, update_time, create_time, username, email, mobile, avatar, name, gender, remark, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-11 18:36:53.28978+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-11 18:36:53.28978+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
+pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-12 16:42:43.303209+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-12 16:42:43.304206+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
 \.
 
 
@@ -3112,6 +3159,8 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 32	GYWV	gywv	c4f20374451cb2c12fd3033349e64cffd2479101	2022-07-11 09:30:17.505193+08
 33	BNIG	bnig	0efe128cf034dc55480e9ebcd7eb4bbf7e20c4a2	2022-07-11 09:31:05.811836+08
 36	CKDS	ckds	61cd6db0d8ec43dc25834387a0ea16d56f890b8a	2022-07-11 13:56:36.572975+08
+40	BSTW	bstw	5b87cf6a121fc39e510df4bb1e25c8c273052ef1	2022-07-12 09:25:12.867582+08
+43	TNUL	tnul	de11ac911cfd6db9418f519171f1b50ef0e59ec3	2022-07-12 16:43:23.183793+08
 \.
 
 
@@ -3171,6 +3220,11 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 24	system	0007_alter_dicttype_status	2022-07-11 11:12:28.094452+08
 25	system	0008_alter_dictdata_options_alter_dicttype_options_and_more	2022-07-11 14:37:11.445773+08
 26	system	0009_alter_config_options_remove_config_data_options_and_more	2022-07-11 15:16:08.714401+08
+27	system	0010_alter_menu_status	2022-07-12 10:51:41.284741+08
+28	system	0011_remove_menu_hidden_menu_visible_alter_menu_link	2022-07-12 11:01:02.365495+08
+29	system	0012_remove_role_data_range_role_del_flag_and_more	2022-07-12 16:39:42.293005+08
+30	system	0013_alter_dept_status_alter_dictdata_status_and_more	2022-07-12 16:39:42.473078+08
+31	system	0014_alter_role_dept_alter_role_menu	2022-07-12 17:35:59.589193+08
 \.
 
 
@@ -3223,21 +3277,21 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 7, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 10, true);
 
 
 --
 -- Name: api_system_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_menu_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_menu_id_seq', 12, true);
 
 
 --
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 102, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 121, true);
 
 
 --
@@ -3335,7 +3389,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 68, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 39, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 44, true);
 
 
 --
@@ -3349,7 +3403,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 17, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 26, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 31, true);
 
 
 --
