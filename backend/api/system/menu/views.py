@@ -6,6 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.system.models import Menu
 from api.system.menu.serializers import *
 from rest_framework.response import Response
+from api.utils.tree_utils import list_to_tree
 
 class MenuViewSet(CustomModelViewSet):
     """
@@ -21,5 +22,12 @@ class MenuViewSet(CustomModelViewSet):
     create_serializer_class = MenuCreateSerializer
     update_serializer_class = MenuCreateSerializer
     search_fields = ['name', 'status']
-    filter_fields = ['parent', 'name', 'status', 'hidden', 'cache']
+    filter_fields = ['parent', 'name', 'status', 'visible', 'cache']
     extra_filter_backends = []
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = Menu.objects.all()
+        serializer = MenuTreeSelectSerializer(queryset, many=True, request=request)
+        data = list_to_tree(None,serializer.data)
+        return JsonResponse(data=data, msg="获取成功")

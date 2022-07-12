@@ -5,6 +5,7 @@ from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
 from api.system.models import Dept
 from api.system.dept.serializers import *
+from api.utils.tree_utils import list_to_tree
 
 class DeptViewSet(CustomModelViewSet):
     """
@@ -25,7 +26,7 @@ class DeptViewSet(CustomModelViewSet):
     def treeselect(self, request, *args, **kwargs):
         queryset = Dept.objects.all()
         serializer = DeptSerializer(queryset, many=True, request=request)
-        data = list_to_tree(0,serializer.data)
+        data = list_to_tree(None,serializer.data)
         return JsonResponse(data=data, msg="获取成功")
 
     @action(methods=['GET'], detail=False, permission_classes=[])
@@ -34,11 +35,3 @@ class DeptViewSet(CustomModelViewSet):
         serializer = DeptSerializer(queryset, many=True, request=request)
         data = serializer.data
         return JsonResponse(data=data, msg="获取成功")
-
-def list_to_tree(index,dict_list,sub_field='children',pid_field='parent',id_field='id'):
-    sub = []
-    for x in dict_list:
-        if(x[pid_field]==index):
-            x[sub_field]=list_to_tree(x[id_field],dict_list)
-            sub.append(x)
-    return sub

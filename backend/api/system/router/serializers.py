@@ -21,6 +21,7 @@ class RouterSerializer(CustomModelSerializer):
     """
     children = serializers.SerializerMethodField(read_only=True)
     meta = serializers.SerializerMethodField(read_only=True)
+    hidden = serializers.BooleanField(source="visible")
 
     def get_children(self,instance):
         queryset = Menu.objects.filter(parent=instance.id)

@@ -8,6 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', MenuViewSet)
 
 urlpatterns = [ 
-
+    path('treeselect',MenuViewSet.as_view({'get':'treeselect'})),
 ]
 urlpatterns += router.urls

@@ -35,7 +35,7 @@ class Post(CoreModel):
     name = models.CharField(null=False, max_length=64,verbose_name="岗位名称", help_text="岗位名称")
     code = models.CharField(max_length=32, verbose_name="岗位编码", help_text="岗位编码")
     sort = models.IntegerField(default=1, verbose_name="岗位顺序", help_text="岗位顺序")
-    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="岗位状态", help_text="岗位状态")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     search = models.CharField(null=True, blank=True, max_length=32, verbose_name="查询", help_text="查询")
     remark = models.TextField(null=True, blank=True, verbose_name="备注", help_text="备注")
 
@@ -51,13 +51,13 @@ class Menu(CoreModel):
     name = models.CharField(max_length=64, verbose_name="菜单名称", help_text="菜单名称")
     sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
     type = models.CharField(default='M', max_length=64, verbose_name="菜单类型", help_text="菜单类型")
-    link = models.BooleanField(default=False, verbose_name="是否外链", help_text="是否外链") 
+    link = models.CharField(max_length=64, blank=True, null=True, verbose_name="是否外链", help_text="是否外链")
     path = models.CharField(max_length=128, verbose_name="路由地址", null=True, blank=True, help_text="路由地址")
     component = models.CharField(max_length=128, verbose_name="组件地址", null=True, blank=True, help_text="组件地址")
     component_name = models.CharField(max_length=50, verbose_name="组件名称", null=True, blank=True, help_text="组件名称")
-    status = models.BooleanField(default=True, verbose_name="菜单状态", help_text="菜单状态") 
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     cache = models.BooleanField(default=True, verbose_name="是否缓存", help_text="是否缓存")
-    hidden = models.BooleanField(default=True, verbose_name="侧边栏中是否显示", help_text="侧边栏中是否显示")
+    visible = models.CharField(max_length=64, blank=True, null=True, verbose_name="显示状态", help_text="显示状态")
     query = models.CharField(max_length=64, verbose_name="查询",null=True, blank=True, help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
     params = models.CharField(max_length=128, verbose_name="参数", blank=True,null=True, help_text="参数")
@@ -77,7 +77,7 @@ class DictType(CoreModel):
     type = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
     params = models.CharField(max_length=100, blank=True,null=True, verbose_name="参数", help_text="参数")
     search = models.CharField(max_length=100, blank=True,null=True, verbose_name="查询", help_text="查询")
-    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
     remark = models.CharField(max_length=1000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
@@ -96,7 +96,7 @@ class DictData(CoreModel):
     value = models.CharField(max_length=100, blank=True,null=True, verbose_name="值", help_text="值")
     isDefault = models.CharField(max_length=100, blank=True,null=True, verbose_name="是否默认", help_text="是否默认")
     classes = models.CharField(max_length=100, blank=True,null=True, verbose_name="类列表", help_text="类列表")
-    status = models.CharField(max_length=100, blank=True,null=True, verbose_name="状态", help_text="状态")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     remark = models.CharField(max_length=1000, blank=True, null=True, verbose_name="备注", help_text="备注")
 
     class Meta:
@@ -111,7 +111,7 @@ class Dept(CoreModel):
     owner = models.CharField(max_length=32, verbose_name="负责人", null=True, blank=True, help_text="负责人")
     phone = models.CharField(max_length=32, verbose_name="联系电话", null=True, blank=True, help_text="联系电话")
     email = models.EmailField(max_length=32, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
-    status =  models.CharField(max_length=32, verbose_name="部门状态", null=True, blank=True, help_text="部门状态")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     params = models.CharField(max_length=100, verbose_name="参数", blank=True,null=True, help_text="参数")
     ancestors = models.CharField(max_length=100, verbose_name="参数", blank=True,null=True, help_text="参数")
     parent = models.ForeignKey(to='Dept', on_delete=models.CASCADE, default=None, verbose_name="上级部门",db_constraint=False, null=True, blank=True, help_text="上级部门")
@@ -125,23 +125,18 @@ class Dept(CoreModel):
         ordering = ('sort',)
 
 class Role(CoreModel):
-    name = models.CharField(max_length=64, verbose_name="角色名称", help_text="角色名称")
-    key = models.CharField(max_length=64, unique=True,verbose_name="权限字符", help_text="权限字符")
-    sort = models.IntegerField(default=1, verbose_name="角色顺序", help_text="角色顺序")
-    status = models.CharField(max_length=64, verbose_name="角色状态", help_text="角色状态")
     admin = models.BooleanField(default=False, verbose_name="是否为admin", help_text="是否为admin")
-    DATASCOPE_CHOICES = (
-        (0, "仅本人数据权限"),
-        (1, "本部门及以下数据权限"),
-        (2, "本部门数据权限"),
-        (3, "全部数据权限"),
-        (4, "自定数据权限"),
-    )
-    data_range = models.IntegerField(default=0, choices=DATASCOPE_CHOICES, verbose_name="数据权限范围", help_text="数据权限范围")
+    key = models.CharField(max_length=64, unique=True,verbose_name="权限字符", help_text="权限字符")
+    name = models.CharField(max_length=64, verbose_name="角色名称", help_text="角色名称")
+    sort = models.IntegerField(default=1, verbose_name="角色顺序", help_text="角色顺序")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
+    dept = models.ManyToManyField(to='Dept', blank=True, null=True, verbose_name='数据权限-关联部门', db_constraint=False, help_text="数据权限-关联部门")
+    dept_check_strictly = models.BooleanField(default=True, verbose_name="是否父子联动", help_text="是否父子联动")
+    menu = models.ManyToManyField(to='Menu', blank=True, null=True, verbose_name='关联菜单', db_constraint=False, help_text="关联菜单")
+    menu_check_strictly = models.BooleanField(default=True, verbose_name="是否父子联动", help_text="是否父子联动")
+    search = models.CharField(max_length=100, blank=True, null=True, verbose_name="查询", help_text="查询")
+    del_flag = models.CharField(max_length=32, blank=True, null=True, verbose_name="删除标记", help_text="删除标记")
     remark = models.TextField(verbose_name="备注", help_text="备注", null=True, blank=True)
-    dept = models.ManyToManyField(to='Dept', verbose_name='数据权限-关联部门', db_constraint=False, help_text="数据权限-关联部门")
-    menu = models.ManyToManyField(to='Menu', verbose_name='关联菜单', db_constraint=False, help_text="关联菜单")
-    # permission = models.ManyToManyField(to='MenuButton', verbose_name='关联菜单的接口按钮', db_constraint=False,help_text="关联菜单的接口按钮")
 
     class Meta:
         db_table = table_prefix + 'system_role'
@@ -220,7 +215,7 @@ class OperationLog(CoreModel):
     response_code = models.CharField(max_length=32, verbose_name="响应状态码", null=True, blank=True, help_text="响应状态码")
     request_os = models.CharField(max_length=64, verbose_name="操作系统", null=True, blank=True, help_text="操作系统")
     json_result = models.TextField(verbose_name="返回信息", null=True, blank=True, help_text="返回信息")
-    status = models.BooleanField(default=False, verbose_name="响应状态", help_text="响应状态")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
 
     class Meta:
         db_table = table_prefix + 'system_operation_log'

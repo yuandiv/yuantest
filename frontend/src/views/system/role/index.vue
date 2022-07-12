@@ -1,18 +1,18 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" v-show="showSearch" :inline="true">
-         <el-form-item label="角色名称" prop="roleName">
+         <el-form-item label="角色名称" prop="name">
             <el-input
-               v-model="queryParams.roleName"
+               v-model="queryParams.name"
                placeholder="请输入角色名称"
                clearable
                style="width: 240px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="权限字符" prop="roleKey">
+         <el-form-item label="权限字符" prop="key">
             <el-input
-               v-model="queryParams.roleKey"
+               v-model="queryParams.key"
                placeholder="请输入权限字符"
                clearable
                style="width: 240px"
@@ -94,10 +94,10 @@
       <!-- 表格数据 -->
       <el-table v-loading="loading" :data="roleList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="角色编号" prop="roleId" width="120" />
-         <el-table-column label="角色名称" prop="roleName" :show-overflow-tooltip="true" width="150" />
-         <el-table-column label="权限字符" prop="roleKey" :show-overflow-tooltip="true" width="150" />
-         <el-table-column label="显示顺序" prop="roleSort" width="100" />
+         <el-table-column label="角色编号" prop="id" width="120" />
+         <el-table-column label="角色名称" prop="name" :show-overflow-tooltip="true" width="150" />
+         <el-table-column label="权限字符" prop="key" :show-overflow-tooltip="true" width="150" />
+         <el-table-column label="显示顺序" prop="sort" width="100" />
          <el-table-column label="状态" align="center" width="100">
             <template #default="scope">
                <el-switch
@@ -115,7 +115,7 @@
          </el-table-column>
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
-              <el-tooltip content="修改" placement="top" v-if="scope.row.roleId !== 1">
+              <el-tooltip content="修改" placement="top" v-if="scope.row.id !== 1">
                 <el-button
                   type="text"
                   icon="Edit"
@@ -123,7 +123,7 @@
                   v-hasPermi="['system:role:edit']"
                 ></el-button>
               </el-tooltip>
-              <el-tooltip content="删除" placement="top" v-if="scope.row.roleId !== 1">
+              <el-tooltip content="删除" placement="top" v-if="scope.row.id !== 1">
                 <el-button
                   type="text"
                   icon="Delete"
@@ -131,7 +131,7 @@
                   v-hasPermi="['system:role:remove']"
                 ></el-button>
               </el-tooltip>
-              <el-tooltip content="数据权限" placement="top" v-if="scope.row.roleId !== 1">
+              <el-tooltip content="数据权限" placement="top" v-if="scope.row.id !== 1">
                 <el-button
                   type="text"
                   icon="CircleCheck"
@@ -139,7 +139,7 @@
                   v-hasPermi="['system:role:edit']"
                 ></el-button>
               </el-tooltip>
-              <el-tooltip content="分配用户" placement="top" v-if="scope.row.roleId !== 1">
+              <el-tooltip content="分配用户" placement="top" v-if="scope.row.id !== 1">
                 <el-button
                   type="text"
                   icon="User"
@@ -162,10 +162,10 @@
       <!-- 添加或修改角色配置对话框 -->
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
          <el-form ref="roleRef" :model="form" :rules="rules" label-width="100px">
-            <el-form-item label="角色名称" prop="roleName">
-               <el-input v-model="form.roleName" placeholder="请输入角色名称" />
+            <el-form-item label="角色名称" prop="name">
+               <el-input v-model="form.name" placeholder="请输入角色名称" />
             </el-form-item>
-            <el-form-item prop="roleKey">
+            <el-form-item prop="key">
                <template #label>
                   <span>
                      <el-tooltip content="控制器中定义的权限字符，如：@PreAuthorize(`@ss.hasRole('admin')`)" placement="top">
@@ -174,10 +174,10 @@
                      权限字符
                   </span>
                </template>
-               <el-input v-model="form.roleKey" placeholder="请输入权限字符" />
+               <el-input v-model="form.key" placeholder="请输入权限字符" />
             </el-form-item>
-            <el-form-item label="角色顺序" prop="roleSort">
-               <el-input-number v-model="form.roleSort" controls-position="right" :min="0" />
+            <el-form-item label="角色顺序" prop="sort">
+               <el-input-number v-model="form.sort" controls-position="right" :min="0" />
             </el-form-item>
             <el-form-item label="状态">
                <el-radio-group v-model="form.status">
@@ -191,14 +191,14 @@
             <el-form-item label="菜单权限">
                <el-checkbox v-model="menuExpand" @change="handleCheckedTreeExpand($event, 'menu')">展开/折叠</el-checkbox>
                <el-checkbox v-model="menuNodeAll" @change="handleCheckedTreeNodeAll($event, 'menu')">全选/全不选</el-checkbox>
-               <el-checkbox v-model="form.menuCheckStrictly" @change="handleCheckedTreeConnect($event, 'menu')">父子联动</el-checkbox>
+               <el-checkbox v-model="form.menu_check_strictly" @change="handleCheckedTreeConnect($event, 'menu')">父子联动</el-checkbox>
                <el-tree
                   class="tree-border"
                   :data="menuOptions"
                   show-checkbox
                   ref="menuRef"
                   node-key="id"
-                  :check-strictly="!form.menuCheckStrictly"
+                  :check-strictly="!form.menu_check_strictly"
                   empty-text="加载中，请稍候"
                   :props="{ label: 'label', children: 'children' }"
                ></el-tree>
@@ -219,10 +219,10 @@
       <el-dialog :title="title" v-model="openDataScope" width="500px" append-to-body>
          <el-form :model="form" label-width="80px">
             <el-form-item label="角色名称">
-               <el-input v-model="form.roleName" :disabled="true" />
+               <el-input v-model="form.name" :disabled="true" />
             </el-form-item>
             <el-form-item label="权限字符">
-               <el-input v-model="form.roleKey" :disabled="true" />
+               <el-input v-model="form.key" :disabled="true" />
             </el-form-item>
             <el-form-item label="权限范围">
                <el-select v-model="form.dataScope" @change="dataScopeSelectChange">
@@ -237,7 +237,7 @@
             <el-form-item label="数据权限" v-show="form.dataScope == 2">
                <el-checkbox v-model="deptExpand" @change="handleCheckedTreeExpand($event, 'dept')">展开/折叠</el-checkbox>
                <el-checkbox v-model="deptNodeAll" @change="handleCheckedTreeNodeAll($event, 'dept')">全选/全不选</el-checkbox>
-               <el-checkbox v-model="form.deptCheckStrictly" @change="handleCheckedTreeConnect($event, 'dept')">父子联动</el-checkbox>
+               <el-checkbox v-model="form.dept_check_strictly" @change="handleCheckedTreeConnect($event, 'dept')">父子联动</el-checkbox>
                <el-tree
                   class="tree-border"
                   :data="deptOptions"
@@ -245,7 +245,7 @@
                   default-expand-all
                   ref="deptRef"
                   node-key="id"
-                  :check-strictly="!form.deptCheckStrictly"
+                  :check-strictly="!form.dept_check_strictly"
                   empty-text="加载中，请稍候"
                   :props="{ label: 'label', children: 'children' }"
                ></el-tree>
@@ -304,14 +304,14 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    roleName: undefined,
-    roleKey: undefined,
+    name: undefined,
+    key: undefined,
     status: undefined
   },
   rules: {
-    roleName: [{ required: true, message: "角色名称不能为空", trigger: "blur" }],
-    roleKey: [{ required: true, message: "权限字符不能为空", trigger: "blur" }],
-    roleSort: [{ required: true, message: "角色顺序不能为空", trigger: "blur" }]
+    name: [{ required: true, message: "角色名称不能为空", trigger: "blur" }],
+    key: [{ required: true, message: "权限字符不能为空", trigger: "blur" }],
+    sort: [{ required: true, message: "角色顺序不能为空", trigger: "blur" }]
   },
 });
 
@@ -339,7 +339,7 @@ function resetQuery() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const roleIds = row.roleId || ids.value;
+  const roleIds = row.id || ids.value;
   proxy.$modal.confirm('是否确认删除角色编号为"' + roleIds + '"的数据项?').then(function () {
     return delRole(roleIds);
   }).then(() => {
@@ -355,15 +355,15 @@ function handleExport() {
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.roleId);
+  ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
 /** 角色状态修改 */
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
-  proxy.$modal.confirm('确认要"' + text + '""' + row.roleName + '"角色吗?').then(function () {
-    return changeRoleStatus(row.roleId, row.status);
+  proxy.$modal.confirm('确认要"' + text + '""' + row.name + '"角色吗?').then(function () {
+    return changeRoleStatus(row.id, row.status);
   }).then(() => {
     proxy.$modal.msgSuccess(text + "成功");
   }).catch(function () {
@@ -385,7 +385,7 @@ function handleCommand(command, row) {
 }
 /** 分配用户 */
 function handleAuthUser(row) {
-  router.push("/system/role-auth/user/" + row.roleId);
+  router.push("/system/role-auth/user/" + row.id);
 }
 /** 查询菜单树结构 */
 function getMenuTreeselect() {
@@ -412,15 +412,15 @@ function reset() {
   deptExpand.value = true;
   deptNodeAll.value = false;
   form.value = {
-    roleId: undefined,
-    roleName: undefined,
-    roleKey: undefined,
-    roleSort: 0,
+    id: undefined,
+    name: undefined,
+    key: undefined,
+    sort: 0,
     status: "0",
     menuIds: [],
     deptIds: [],
-    menuCheckStrictly: true,
-    deptCheckStrictly: true,
+    menu_check_strictly: true,
+    dept_check_strictly: true,
     remark: undefined
   };
   proxy.resetForm("roleRef");
@@ -435,11 +435,11 @@ function handleAdd() {
 /** 修改角色 */
 function handleUpdate(row) {
   reset();
-  const roleId = row.roleId || ids.value;
-  const roleMenu = getRoleMenuTreeselect(roleId);
-  getRole(roleId).then(response => {
+  const id = row.id || ids.value;
+  const roleMenu = getRoleMenuTreeselect(id);
+  getRole(id).then(response => {
     form.value = response.data;
-    form.value.roleSort = Number(form.value.roleSort);
+    form.value.sort = Number(form.value.sort);
     open.value = true;
     nextTick(() => {
       roleMenu.then((res) => {
@@ -455,15 +455,15 @@ function handleUpdate(row) {
   });
 }
 /** 根据角色ID查询菜单树结构 */
-function getRoleMenuTreeselect(roleId) {
-  return roleMenuTreeselect(roleId).then(response => {
+function getRoleMenuTreeselect(id) {
+  return roleMenuTreeselect(id).then(response => {
     menuOptions.value = response.menus;
     return response;
   });
 }
 /** 根据角色ID查询部门树结构 */
-function getRoleDeptTreeselect(roleId) {
-  return roleDeptTreeselect(roleId).then(response => {
+function getRoleDeptTreeselect(id) {
+  return roleDeptTreeselect(id).then(response => {
     deptOptions.value = response.depts;
     return response;
   });
@@ -493,9 +493,9 @@ function handleCheckedTreeNodeAll(value, type) {
 /** 树权限（父子联动） */
 function handleCheckedTreeConnect(value, type) {
   if (type == "menu") {
-    form.value.menuCheckStrictly = value ? true : false;
+    form.value.menu_check_strictly = value ? true : false;
   } else if (type == "dept") {
-    form.value.deptCheckStrictly = value ? true : false;
+    form.value.dept_check_strictly = value ? true : false;
   }
 }
 /** 所有菜单节点数据 */
@@ -511,7 +511,7 @@ function getMenuAllCheckedKeys() {
 function submitForm() {
   proxy.$refs["roleRef"].validate(valid => {
     if (valid) {
-      if (form.value.roleId != undefined) {
+      if (form.value.id != undefined) {
         form.value.menuIds = getMenuAllCheckedKeys();
         updateRole(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
@@ -543,8 +543,8 @@ function dataScopeSelectChange(value) {
 /** 分配数据权限操作 */
 function handleDataScope(row) {
   reset();
-  const roleDeptTreeselect = getRoleDeptTreeselect(row.roleId);
-  getRole(row.roleId).then(response => {
+  const roleDeptTreeselect = getRoleDeptTreeselect(row.id);
+  getRole(row.id).then(response => {
     form.value = response.data;
     openDataScope.value = true;
     nextTick(() => {
@@ -561,7 +561,7 @@ function handleDataScope(row) {
 }
 /** 提交按钮（数据权限） */
 function submitDataScope() {
-  if (form.value.roleId != undefined) {
+  if (form.value.id != undefined) {
     form.value.deptIds = getDeptAllCheckedKeys();
     dataScope(form.value).then(response => {
       proxy.$modal.msgSuccess("修改成功");
