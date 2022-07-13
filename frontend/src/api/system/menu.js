@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询菜单列表
 export function listMenu(query) {
   return request({
-    url: '/system/menu/',
+    url: '/system/menu/?page=1&limit=10000',
     method: 'get',
     params: query
   })
