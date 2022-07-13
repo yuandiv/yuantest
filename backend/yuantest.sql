@@ -1037,7 +1037,7 @@ CREATE TABLE public.api_system_menu (
     component character varying(128),
     component_name character varying(50),
     status character varying(32) NOT NULL,
-    cache boolean NOT NULL,
+    cache character varying(32) NOT NULL,
     query character varying(64),
     perms character varying(128),
     params character varying(128),
@@ -1169,7 +1169,7 @@ COMMENT ON COLUMN public.api_system_menu.status IS '状态';
 -- Name: COLUMN api_system_menu.cache; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_menu.cache IS '是否缓存';
+COMMENT ON COLUMN public.api_system_menu.cache IS '状态';
 
 
 --
@@ -1810,10 +1810,10 @@ CREATE TABLE public.api_system_role_menu (
 ALTER TABLE public.api_system_role_menu OWNER TO postgres;
 
 --
--- Name: api_system_role_menu_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+-- Name: api_system_role_menus_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
-CREATE SEQUENCE public.api_system_role_menu_id_seq
+CREATE SEQUENCE public.api_system_role_menus_id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1822,13 +1822,13 @@ CREATE SEQUENCE public.api_system_role_menu_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.api_system_role_menu_id_seq OWNER TO postgres;
+ALTER TABLE public.api_system_role_menus_id_seq OWNER TO postgres;
 
 --
--- Name: api_system_role_menu_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+-- Name: api_system_role_menus_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
-ALTER SEQUENCE public.api_system_role_menu_id_seq OWNED BY public.api_system_role_menu.id;
+ALTER SEQUENCE public.api_system_role_menus_id_seq OWNED BY public.api_system_role_menu.id;
 
 
 --
@@ -2618,7 +2618,7 @@ ALTER TABLE ONLY public.api_system_role_dept ALTER COLUMN id SET DEFAULT nextval
 -- Name: api_system_role_menu id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
-ALTER TABLE ONLY public.api_system_role_menu ALTER COLUMN id SET DEFAULT nextval('public.api_system_role_menu_id_seq'::regclass);
+ALTER TABLE ONLY public.api_system_role_menu ALTER COLUMN id SET DEFAULT nextval('public.api_system_role_menus_id_seq'::regclass);
 
 
 --
@@ -2811,6 +2811,13 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 8	\N	\N	\N	2022-07-12 10:47:12.645516+08	2022-07-12 10:47:12.645516+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 9	\N	\N	\N	2022-07-12 13:55:40.150076+08	2022-07-12 13:55:40.150076+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 10	\N	\N	\N	2022-07-12 16:42:43.528884+08	2022-07-12 16:42:43.528884+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+11	\N	\N	\N	2022-07-12 18:14:05.775708+08	2022-07-12 18:14:05.775708+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+12	\N	\N	\N	2022-07-13 11:46:00.265486+08	2022-07-13 11:46:00.265486+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+13	\N	\N	\N	2022-07-13 14:15:50.960946+08	2022-07-13 14:15:50.960946+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+14	\N	\N	\N	2022-07-13 14:16:30.260058+08	2022-07-13 14:16:30.260058+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+15	\N	\N	\N	2022-07-13 16:18:20.667643+08	2022-07-13 16:18:20.667643+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+16	\N	\N	\N	2022-07-13 16:28:26.930208+08	2022-07-13 16:28:26.930208+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+17	\N	\N	\N	2022-07-13 18:19:38.223543+08	2022-07-13 18:19:38.223543+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 \.
 
 
@@ -2819,18 +2826,90 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 --
 
 COPY public.api_system_menu (id, "desc", modifier, dept_belong_id, update_time, create_time, icon, name, sort, type, link, path, component, component_name, status, cache, query, perms, params, search, nesting, redirect, remark, creator_id, parent_id, visible) FROM stdin;
-4	\N	\N	1	\N	2022-06-25 10:08:50+08	guide	若依官网	4	M	1	http://ruoyi.vip	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
-3	\N	\N	1	\N	2022-06-25 10:08:50+08	tool	系统工具	3	M	1	/tool	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
-2	\N	\N	1	\N	2022-06-25 10:08:50+08	monitor	系统监控	2	M	1	/monitor	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
-1	\N	\N	1	\N	2022-06-25 10:08:50+08	system	系统管理	1	M	1	/system	Layout	\N	0	t	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
-5	\N	\N	1	\N	2022-06-25 10:08:50+08	user	用户管理	1	C	1	user	system/user/index	\N	0	t	\N	system:user:list	\N	\N	\N	\N	\N	1	1	0
-6	\N	\N	1	\N	2022-06-25 10:08:50+08	peoples	角色管理	2	C	1	role	system/role/index	\N	0	t	\N	system:role:list	\N	\N	\N	\N	\N	1	1	0
-7	\N	\N	1	\N	2022-06-25 10:08:50+08	tree-table	菜单管理	3	C	1	menu	system/menu/index	\N	0	t	\N	system:menu:list	\N	\N	\N	\N	\N	1	1	0
-8	\N	\N	1	\N	2022-06-25 10:08:50+08	tree	部门管理	4	C	1	dept	system/dept/index	\N	0	t	\N	system:dept:list	\N	\N	\N	\N	\N	1	1	0
-9	\N	\N	1	\N	2022-06-25 10:08:50+08	post	岗位管理	5	C	1	post	system/post/index	\N	0	t	\N	system:post:list	\N	\N	\N	\N	\N	1	1	0
-10	\N	\N	1	\N	2022-06-25 10:08:50+08	dict	字典管理	6	C	1	dict	system/dict/index	\N	0	t	\N	system:dict:list	\N	\N	\N	\N	\N	1	1	0
-11	\N	\N	1	\N	2022-06-25 10:08:50+08	edit	参数设置	7	C	1	config	system/config/index	\N	0	t	\N	system:config:list	\N	\N	\N	\N	\N	1	1	\N
-12	\N	1	\N	2022-07-12 17:28:43.78882+08	2022-07-12 17:28:43.78882+08	\N	用户查询	1	F	1	\N	\N	\N	0	f	\N	system:user:query	\N	\N	f	\N	\N	1	5	0
+18	\N	1	\N	2022-07-13 15:54:41.638717+08	2022-07-13 15:45:04.770158+08	redis	缓存监控	5	C	1	cache	monitor/cache/index	\N	0	0	\N	monitor:cache:list	\N	\N	\N	\N	\N	1	2	0
+19	\N	1	\N	2022-07-13 15:54:50.135296+08	2022-07-13 15:53:36.244414+08	code	缓存列表	6	C	1	cacheList	monitor/cache/list	\N	0	0	\N	monitor:cache:list	\N	\N	\N	\N	\N	1	2	0
+20	\N	1	\N	2022-07-13 15:56:11.524848+08	2022-07-13 15:56:11.524848+08	build	表单构建	1	C	1	tool:build:list	tool/build/index	\N	0	0	\N	\N	\N	\N	\N	\N	\N	1	3	0
+21	\N	1	\N	2022-07-13 15:57:30.554295+08	2022-07-13 15:57:30.554295+08	code	代码生成	2	C	1	gen	tool/gen/index	\N	0	0	\N	tool:gen:list	\N	\N	\N	\N	\N	1	3	0
+22	\N	1	\N	2022-07-13 15:58:38.297158+08	2022-07-13 15:58:30.590907+08	swagger	系统接口	3	C	1	swagger	tool/swagger/index	\N	0	0	\N	tool:swagger:list	\N	\N	\N	\N	\N	1	3	0
+25	\N	1	\N	2022-07-13 16:00:35.213422+08	2022-07-13 16:00:35.213422+08	#	用户修改	3	F	1	\N	\N	\N	0	0	\N	system:user:edit	\N	\N	\N	\N	\N	1	5	0
+12	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	message	通知公告	8	C	1	notice	system/notice/index	\N	0	0	\N	system:notice:list	\N	\N	\N	\N	\N	1	1	0
+13	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	log	日志管理	9	C	1	log	Layout	\N	0	0	\N	\N	\N	\N	\N	\N	\N	1	1	0
+14	\N	1	\N	2022-07-13 14:50:08.394069+08	2022-07-13 14:50:08.394069+08	online	在线用户	1	C	1	online	monitor/online/index	\N	0	0	\N	monitor:online:list	\N	\N	\N	\N	\N	1	2	0
+15	\N	1	\N	2022-07-13 15:37:04.901484+08	2022-07-13 14:50:08.394069+08	job	定时任务	2	C	1	job	monitor/job/index	\N	0	0	\N	monitor:job:list	\N	\N	\N	\N	\N	1	2	0
+16	\N	1	\N	2022-07-13 15:38:29.095185+08	2022-07-13 15:38:29.095185+08	druid	数据监控	3	C	1	druid	monitor/druid/index	\N	0	0	\N	monitor:druid:list	\N	\N	\N	\N	\N	1	2	0
+17	\N	1	\N	2022-07-13 15:54:24.430956+08	2022-07-13 15:39:22.677356+08	server	服务监控	4	C	1	server	monitor/server/index	\N	0	0	\N	monitor:server:list	\N	\N	\N	\N	\N	1	2	0
+26	\N	1	\N	2022-07-13 16:00:58.132282+08	2022-07-13 16:00:58.133279+08	\N	用户删除	4	F	1	\N	\N	\N	0	0	\N	system:user:remove	\N	\N	\N	\N	\N	1	5	0
+27	\N	1	\N	2022-07-13 16:01:18.385528+08	2022-07-13 16:01:18.385528+08	\N	用户导出	5	F	1	\N	\N	\N	0	0	\N	system:user:export	\N	\N	\N	\N	\N	1	5	0
+1	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	system	系统管理	1	M	1	/system	Layout	\N	0	0	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+2	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	monitor	系统监控	2	M	1	/monitor	Layout	\N	0	0	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+3	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	tool	系统工具	3	M	1	/tool	Layout	\N	0	0	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+4	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	guide	若依官网	4	M	1	http://ruoyi.vip	Layout	\N	0	0	\N	\N	\N	\N	t	noRedirect	\N	1	\N	0
+5	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	user	用户管理	1	C	1	user	system/user/index	\N	0	0	\N	system:user:list	\N	\N	\N	\N	\N	1	1	0
+6	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	peoples	角色管理	2	C	1	role	system/role/index	\N	0	0	\N	system:role:list	\N	\N	\N	\N	\N	1	1	0
+7	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	tree-table	菜单管理	3	C	1	menu	system/menu/index	\N	0	0	\N	system:menu:list	\N	\N	\N	\N	\N	1	1	0
+8	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	tree	部门管理	4	C	1	dept	system/dept/index	\N	0	0	\N	system:dept:list	\N	\N	\N	\N	\N	1	1	0
+9	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	post	岗位管理	5	C	1	post	system/post/index	\N	0	0	\N	system:post:list	\N	\N	\N	\N	\N	1	1	0
+10	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	dict	字典管理	6	C	1	dict	system/dict/index	\N	0	0	\N	system:dict:list	\N	\N	\N	\N	\N	1	1	0
+11	\N	1	1	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	edit	参数设置	7	C	1	config	system/config/index	\N	0	0	\N	system:config:list	\N	\N	\N	\N	\N	1	1	0
+23	\N	1	\N	2022-07-13 15:59:47.166324+08	2022-07-13 15:59:47.166324+08	#	用户查询	1	F	1	\N	\N	\N	0	0	\N	system:user:query	\N	\N	\N	\N	\N	1	5	0
+24	\N	1	\N	2022-07-13 16:00:16.146633+08	2022-07-13 16:00:16.146633+08	#	用户新增	2	F	1	\N	\N	\N	0	0	\N	system:user:add	\N	\N	\N	\N	\N	1	5	0
+28	\N	1	\N	2022-07-13 16:01:38.950323+08	2022-07-13 16:01:38.950323+08	\N	用户导入	6	F	1	\N	\N	\N	0	0	\N	system:user:import	\N	\N	\N	\N	\N	1	5	0
+29	\N	1	\N	2022-07-13 16:02:08.018014+08	2022-07-13 16:02:08.018014+08	\N	重置密码	7	F	1	\N	\N	\N	0	0	\N	system:user:resetPwd	\N	\N	\N	\N	\N	1	5	0
+30	\N	1	\N	2022-07-13 16:03:11.767373+08	2022-07-13 16:03:11.767373+08	\N	角色查询	1	F	1	\N	\N	\N	0	0	\N	system:role:query	\N	\N	\N	\N	\N	1	6	0
+31	\N	1	\N	2022-07-13 16:03:27.719039+08	2022-07-13 16:03:27.719039+08	\N	角色新增	2	F	1	\N	\N	\N	0	0	\N	system:role:add	\N	\N	\N	\N	\N	1	6	0
+32	\N	1	\N	2022-07-13 16:03:41.547715+08	2022-07-13 16:03:41.547715+08	\N	角色修改	3	F	1	\N	\N	\N	0	0	\N	system:role:edit	\N	\N	\N	\N	\N	1	6	0
+33	\N	1	\N	2022-07-13 16:04:01.988401+08	2022-07-13 16:04:01.988401+08	\N	角色删除	4	F	1	\N	\N	\N	0	0	\N	system:role:remove	\N	\N	\N	\N	\N	1	6	0
+34	\N	1	\N	2022-07-13 16:04:21.923149+08	2022-07-13 16:04:21.923149+08	\N	角色导出	5	F	1	\N	\N	\N	0	0	\N	system:role:export	\N	\N	\N	\N	\N	1	6	0
+35	\N	1	\N	2022-07-13 16:04:58.94661+08	2022-07-13 16:04:58.94661+08	\N	菜单查询	1	F	1	\N	\N	\N	0	0	\N	system:menu:query	\N	\N	\N	\N	\N	1	7	0
+36	\N	1	\N	2022-07-13 16:05:37.290719+08	2022-07-13 16:05:37.290719+08	\N	菜单新增	2	F	1	\N	\N	\N	0	0	\N	system:menu:add	\N	\N	\N	\N	\N	1	7	0
+37	\N	1	\N	2022-07-13 16:05:53.699242+08	2022-07-13 16:05:53.699242+08	\N	菜单修改	3	F	1	\N	\N	\N	0	0	\N	system:menu:edit	\N	\N	\N	\N	\N	1	7	0
+38	\N	1	\N	2022-07-13 16:06:22.491482+08	2022-07-13 16:06:22.491482+08	\N	菜单删除	4	F	1	\N	\N	\N	0	0	\N	system:menu:remove	\N	\N	\N	\N	\N	1	7	0
+39	\N	1	\N	2022-07-13 16:36:41.989328+08	2022-07-13 16:36:41.989328+08	\N	部门查询	1	F	1	\N	\N	\N	0	0	\N	system:dept:query	\N	\N	\N	\N	\N	1	8	0
+40	\N	1	\N	2022-07-13 16:37:09.44474+08	2022-07-13 16:37:09.44474+08	\N	部门新增	2	F	1	\N	\N	\N	0	0	\N	system:dept:add	\N	\N	\N	\N	\N	1	8	0
+41	\N	1	\N	2022-07-13 16:37:26.158771+08	2022-07-13 16:37:26.158771+08	\N	部门修改	3	F	1	\N	\N	\N	0	0	\N	system:dept:edit	\N	\N	\N	\N	\N	1	8	0
+42	\N	1	\N	2022-07-13 16:37:43.887558+08	2022-07-13 16:37:43.887558+08	\N	部门删除	4	F	1	\N	\N	\N	0	0	\N	system:dept:remove	\N	\N	\N	\N	\N	1	8	0
+43	\N	1	\N	2022-07-13 16:38:15.244146+08	2022-07-13 16:38:15.244146+08	\N	岗位查询	1	F	1	\N	\N	\N	0	0	\N	system:post:query	\N	\N	\N	\N	\N	1	9	0
+44	\N	1	\N	2022-07-13 16:38:33.21614+08	2022-07-13 16:38:33.21614+08	\N	岗位新增	2	F	1	\N	\N	\N	0	0	\N	system:post:add	\N	\N	\N	\N	\N	1	9	0
+45	\N	1	\N	2022-07-13 16:38:51.228051+08	2022-07-13 16:38:51.228051+08	\N	岗位修改	3	F	1	\N	\N	\N	0	0	\N	system:post:edit	\N	\N	\N	\N	\N	1	9	0
+46	\N	1	\N	2022-07-13 16:39:10.328072+08	2022-07-13 16:39:10.328072+08	\N	岗位删除	4	F	1	\N	\N	\N	0	0	\N	system:post:remove	\N	\N	\N	\N	\N	1	9	0
+47	\N	1	\N	2022-07-13 16:39:26.934333+08	2022-07-13 16:39:26.934333+08	\N	岗位导出	5	F	1	\N	\N	\N	0	0	\N	system:post:export	\N	\N	\N	\N	\N	1	9	0
+48	\N	1	\N	2022-07-13 16:40:06.330286+08	2022-07-13 16:40:06.330286+08	\N	字典查询	1	F	1	\N	\N	\N	0	0	\N	system:dict:query	\N	\N	\N	\N	\N	1	10	0
+49	\N	1	\N	2022-07-13 16:40:18.877515+08	2022-07-13 16:40:18.877515+08	\N	字典新增	2	F	1	\N	\N	\N	0	0	\N	system:dict:add	\N	\N	\N	\N	\N	1	10	0
+50	\N	1	\N	2022-07-13 16:40:31.455127+08	2022-07-13 16:40:31.455127+08	\N	字典修改	3	F	1	\N	\N	\N	0	0	\N	system:dict:edit	\N	\N	\N	\N	\N	1	10	0
+51	\N	1	\N	2022-07-13 16:40:50.985207+08	2022-07-13 16:40:50.986203+08	\N	字典删除	4	F	1	\N	\N	\N	0	0	\N	system:dict:remove	\N	\N	\N	\N	\N	1	10	0
+52	\N	1	\N	2022-07-13 16:41:10.799709+08	2022-07-13 16:41:10.799709+08	\N	字典导出	5	F	1	\N	\N	\N	0	0	\N	system:dict:export	\N	\N	\N	\N	\N	1	10	0
+53	\N	1	\N	2022-07-13 17:25:15.832675+08	2022-07-13 17:25:15.832675+08	\N	参数查询	1	F	1	\N	\N	\N	0	0	\N	system:config:query	\N	\N	\N	\N	\N	1	11	0
+54	\N	1	\N	2022-07-13 17:25:31.78008+08	2022-07-13 17:25:31.78008+08	\N	参数新增	2	F	1	\N	\N	\N	0	0	\N	system:config:add	\N	\N	\N	\N	\N	1	11	0
+55	\N	1	\N	2022-07-13 17:28:11.101318+08	2022-07-13 17:28:11.101318+08	\N	参数修改	3	F	1	\N	\N	\N	0	0	\N	system:config:edit	\N	\N	\N	\N	\N	1	11	0
+56	\N	1	\N	2022-07-13 17:28:39.685428+08	2022-07-13 17:28:39.685428+08	\N	参数删除	4	F	1	\N	\N	\N	0	0	\N	system:config:remove	\N	\N	\N	\N	\N	1	11	0
+57	\N	1	\N	2022-07-13 17:28:58.16051+08	2022-07-13 17:28:58.16051+08	\N	参数导出	5	F	1	\N	\N	\N	0	0	\N	system:config:export	\N	\N	\N	\N	\N	1	11	0
+58	\N	1	\N	2022-07-13 17:29:25.370725+08	2022-07-13 17:29:25.370725+08	\N	公告查询	1	F	1	\N	\N	\N	0	0	\N	system:notice:query	\N	\N	\N	\N	\N	1	12	0
+59	\N	1	\N	2022-07-13 17:32:54.196102+08	2022-07-13 17:32:54.196102+08	\N	公告新增	2	F	1	\N	\N	\N	0	0	\N	system:notice:add	\N	\N	\N	\N	\N	1	12	0
+60	\N	1	\N	2022-07-13 17:33:15.689921+08	2022-07-13 17:33:15.689921+08	\N	公告修改	3	F	1	\N	\N	\N	0	0	\N	system:notice:edit	\N	\N	\N	\N	\N	1	12	0
+61	\N	1	\N	2022-07-13 17:33:31.575898+08	2022-07-13 17:33:31.575898+08	\N	公告删除	4	F	1	\N	\N	\N	0	0	\N	system:notice:remove	\N	\N	\N	\N	\N	1	12	0
+62	\N	1	\N	2022-07-13 17:36:44.899873+08	2022-07-13 17:36:44.899873+08	form	操作日志	1	C	1	operlog	monitor/operlog/index	\N	0	0	\N	monitor:operlog:list	\N	\N	\N	\N	\N	1	13	0
+63	\N	1	\N	2022-07-13 17:38:46.63613+08	2022-07-13 17:38:46.63613+08	logininfor	登录日志	2	C	1	logininfor	monitor/logininfor/index	\N	0	0	\N	monitor:logininfor:list	\N	\N	\N	\N	\N	1	13	0
+65	\N	1	\N	2022-07-13 17:40:27.663774+08	2022-07-13 17:40:27.663774+08	\N	操作删除	2	F	1	\N	\N	\N	0	0	\N	monitor:operlog:remove	\N	\N	\N	\N	\N	1	62	0
+64	\N	1	\N	2022-07-13 17:40:38.643122+08	2022-07-13 17:39:47.729154+08	\N	操作查询	1	F	1	\N	\N	\N	0	0	\N	monitor:operlog:query	\N	\N	\N	\N	\N	1	62	0
+66	\N	1	\N	2022-07-13 17:41:01.618784+08	2022-07-13 17:41:01.618784+08	\N	日志导出	3	F	1	\N	\N	\N	0	0	\N	monitor:operlog:export	\N	\N	\N	\N	\N	1	62	0
+67	\N	1	\N	2022-07-13 17:41:21.807666+08	2022-07-13 17:41:21.807666+08	\N	登录查询	1	F	1	\N	\N	\N	0	0	\N	monitor:logininfor:query	\N	\N	\N	\N	\N	1	63	0
+68	\N	1	\N	2022-07-13 17:41:41.516518+08	2022-07-13 17:41:41.516518+08	\N	登录删除	2	F	1	\N	\N	\N	0	0	\N	monitor:logininfor:remove	\N	\N	\N	\N	\N	1	63	0
+69	\N	1	\N	2022-07-13 17:41:57.020195+08	2022-07-13 17:41:57.020195+08	\N	日志导出	3	F	1	\N	\N	\N	0	0	\N	monitor:logininfor:export	\N	\N	\N	\N	\N	1	63	0
+70	\N	1	\N	2022-07-13 17:42:25.426172+08	2022-07-13 17:42:25.426172+08	\N	在线查询	1	F	1	\N	\N	\N	0	0	\N	monitor:online:query	\N	\N	\N	\N	\N	1	14	0
+71	\N	1	\N	2022-07-13 17:42:46.535062+08	2022-07-13 17:42:46.535062+08	\N	批量强退	2	F	1	\N	\N	\N	0	0	\N	monitor:online:batchLogout	\N	\N	\N	\N	\N	1	14	0
+72	\N	1	\N	2022-07-13 17:43:10.267423+08	2022-07-13 17:43:10.267423+08	\N	单条强退	3	F	1	\N	\N	\N	0	0	\N	monitor:online:forceLogout	\N	\N	\N	\N	\N	1	14	0
+73	\N	1	\N	2022-07-13 17:43:44.708404+08	2022-07-13 17:43:44.708404+08	\N	任务查询	1	F	1	\N	\N	\N	0	0	\N	monitor:job:query	\N	\N	\N	\N	\N	1	15	0
+74	\N	1	\N	2022-07-13 17:43:58.805113+08	2022-07-13 17:43:58.805113+08	\N	任务新增	2	F	1	\N	\N	\N	0	0	\N	monitor:job:add	\N	\N	\N	\N	\N	1	15	0
+75	\N	1	\N	2022-07-13 17:44:19.706119+08	2022-07-13 17:44:19.706119+08	\N	任务修改	3	F	1	\N	\N	\N	0	0	\N	monitor:job:edit	\N	\N	\N	\N	\N	1	15	0
+78	\N	1	\N	2022-07-13 17:47:14.272402+08	2022-07-13 17:47:14.272402+08	\N	任务删除	4	F	1	\N	\N	\N	0	0	\N	monitor:job:remove	\N	\N	\N	\N	\N	1	15	0
+76	\N	1	\N	2022-07-13 17:47:27.563867+08	2022-07-13 17:45:55.35278+08	\N	状态修改	5	F	1	\N	\N	\N	0	0	\N	monitor:job:changeStatus	\N	\N	\N	\N	\N	1	15	0
+77	\N	1	\N	2022-07-13 17:47:39.818656+08	2022-07-13 17:46:31.237524+08	\N	任务导出	6	F	1	\N	\N	\N	0	0	\N	monitor:job:export	\N	\N	\N	\N	\N	1	15	0
+79	\N	1	\N	2022-07-13 17:48:12.748155+08	2022-07-13 17:48:12.748155+08	\N	生成查询	1	F	1	\N	\N	\N	0	0	\N	tool:gen:query	\N	\N	\N	\N	\N	1	20	0
+80	\N	1	\N	2022-07-13 17:48:29.907198+08	2022-07-13 17:48:29.907198+08	\N	生成修改	2	F	1	\N	\N	\N	0	0	\N	tool:gen:edit	\N	\N	\N	\N	\N	1	20	0
+81	\N	1	\N	2022-07-13 17:48:45.765803+08	2022-07-13 17:48:45.765803+08	\N	导入代码	3	F	1	\N	\N	\N	0	0	\N	tool:gen:import	\N	\N	\N	\N	\N	1	20	0
+82	\N	1	\N	2022-07-13 17:49:05.609176+08	2022-07-13 17:49:05.610173+08	\N	生成删除	4	F	1	\N	\N	\N	0	0	\N	tool:gen:remove	\N	\N	\N	\N	\N	1	20	0
+83	\N	1	\N	2022-07-13 17:49:23.601551+08	2022-07-13 17:49:23.601551+08	\N	预览代码	5	F	1	\N	\N	\N	0	0	\N	tool:gen:preview	\N	\N	\N	\N	\N	1	20	0
+84	\N	1	\N	2022-07-13 17:49:59.657157+08	2022-07-13 17:49:59.657157+08	\N	生成代码	6	F	1	\N	\N	\N	0	0	\N	tool:gen:code	\N	\N	\N	\N	\N	1	20	0
 \.
 
 
@@ -2883,6 +2962,7 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 40	\N	\N	\N	2022-07-11 09:56:14.824152+08	2022-07-11 09:56:14.788247+08	字典表	/system/dict/data/	{'label': '未知', 'value': '2', 'classes': 'default', 'sort': 3, 'status': '0', 'remark': '性别未知', 'type': 'sys_user_sex'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 41	\N	\N	\N	2022-07-11 09:58:39.364324+08	2022-07-11 09:58:39.31968+08	字典表	/system/dict/data/	{'label': '显示', 'value': '0', 'classes': 'default', 'sort': 1, 'status': '0', 'remark': '菜单显示', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 42	\N	\N	\N	2022-07-11 10:37:49.291011+08	2022-07-11 10:37:49.256172+08	字典表	/system/dict/data/	{'label': '隐藏', 'value': '1', 'classes': 'default', 'sort': 2, 'status': '0', 'remark': '菜单隐藏', 'type': 'sys_show_hide'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+195	\N	\N	\N	2022-07-13 17:43:44.721982+08	2022-07-13 17:43:44.680444+08	菜单表	/system/menu/	{'parent': 15, 'name': '任务查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
 43	\N	\N	\N	2022-07-11 10:55:11.728648+08	2022-07-11 10:55:11.675411+08	字典表	/system/dict/data/4/	{'id': 4, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 09:58:39', 'update_time': '2022-07-11 09:58:39', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '显示', 'sort': 1, 'value': '0', 'isDefault': None, 'classes': 'primary', 'remark': '菜单显示', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
 44	\N	\N	\N	2022-07-11 10:56:59.098937+08	2022-07-11 10:56:59.045091+08	字典表	/system/dict/data/5/	{'id': 5, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-11 10:37:49', 'update_time': '2022-07-11 10:37:49', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'type': 'sys_show_hide', 'css': None, 'default': True, 'label': '隐藏', 'sort': '2', 'value': '1', 'isDefault': None, 'classes': 'danger', 'remark': '隐藏菜单', 'status': '0', 'creator': 1}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	true	1
 45	\N	\N	\N	2022-07-11 10:58:23.94213+08	2022-07-11 10:58:23.909217+08	字典表	/system/dict/data/	{'label': '正常', 'value': '0', 'classes': 'primary', 'sort': 1, 'status': '0', 'remark': '正常状态', 'type': 'sys_normal_disable'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
@@ -2961,6 +3041,104 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 120	\N	\N	\N	2022-07-12 17:30:42.549336+08	2022-07-12 17:30:42.515428+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 121	\N	\N	\N	2022-07-12 17:30:55.157228+08	2022-07-12 17:30:55.127308+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 122	\N	\N	\N	2022-07-12 18:08:26.282489+08	2022-07-12 18:08:26.220926+08	角色表	/system/role/	{'name': '超级管理员', 'key': 'admin', 'sort': 1, 'status': '0', 'menuIds': [1, 5, 12, 6, 7, 8, 9, 10, 11, 2, 3, 4], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '超级管理员'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+123	\N	\N	\N	2022-07-12 18:14:05.787045+08	2022-07-12 18:14:05.293032+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'HCUG', 'id': 46}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+124	\N	\N	\N	2022-07-13 11:46:00.281156+08	2022-07-13 11:45:59.735037+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'HYRA', 'id': 48}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+125	\N	\N	\N	2022-07-13 14:15:50.978899+08	2022-07-13 14:15:50.454044+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'IOKG', 'id': 49}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+196	\N	\N	\N	2022-07-13 17:43:58.819043+08	2022-07-13 17:43:58.776959+08	菜单表	/system/menu/	{'parent': 15, 'name': '任务新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+126	\N	\N	\N	2022-07-13 14:16:30.272988+08	2022-07-13 14:16:29.702019+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'NVJI', 'id': 50}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+127	\N	\N	\N	2022-07-13 14:20:33.84398+08	2022-07-13 14:20:33.797157+08	菜单表	/system/menu/	{'parent': 1, 'name': '通知公告', 'icon': 'message', 'type': 'C', 'sort': 8, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'notice', 'component': 'system/notice/index', 'perms': 'system:notice:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+128	\N	\N	\N	2022-07-13 14:46:56.016842+08	2022-07-13 14:46:55.969967+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+129	\N	\N	\N	2022-07-13 14:50:08.41202+08	2022-07-13 14:50:08.35617+08	菜单表	/system/menu/	{'parent': 2, 'name': '在线用户', 'icon': 'online', 'type': 'C', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/online/index', 'path': 'online', 'perms': 'monitor:online:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+130	\N	\N	\N	2022-07-13 15:37:04.918439+08	2022-07-13 15:37:04.865579+08	菜单表	/system/menu/15/	{'id': 15, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 14:50:08', 'update_time': '2022-07-13 14:50:08', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': 'job', 'name': '定时任务', 'sort': 2, 'type': 'C', 'link': '1', 'path': 'job', 'component': 'monitor/job/index', 'component_name': None, 'status': '0', 'cache': False, 'visible': '0', 'query': None, 'perms': 'monitor:job:list', 'params': None, 'search': None, 'nesting': False, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 2}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+131	\N	\N	\N	2022-07-13 15:38:29.110356+08	2022-07-13 15:38:29.067202+08	菜单表	/system/menu/	{'parent': 2, 'name': '数据监控', 'icon': 'druid', 'type': 'C', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/druid/index', 'perms': 'monitor:druid:list', 'path': 'druid'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+132	\N	\N	\N	2022-07-13 15:39:22.69353+08	2022-07-13 15:39:22.649433+08	菜单表	/system/menu/	{'parent': 2, 'name': '服务监控', 'icon': 'server', 'type': 'C', 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/server/index', 'path': 'server', 'perms': 'monitor:server:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+133	\N	\N	\N	2022-07-13 15:45:04.785892+08	2022-07-13 15:45:04.742231+08	菜单表	/system/menu/	{'parent': 2, 'name': '缓存监控', 'icon': 'redis', 'type': 'C', 'sort': 4, 'link': '1', 'cache': '1', 'visible': '0', 'status': '0', 'component': 'monitor/cache/index', 'path': 'cache', 'perms': 'monitor:cache:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+134	\N	\N	\N	2022-07-13 15:53:36.267353+08	2022-07-13 15:53:36.218654+08	菜单表	/system/menu/	{'parent': 2, 'name': '缓存列表', 'icon': 'code', 'type': 'C', 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'cacheList', 'perms': 'monitor:cache:list', 'component': 'monitor/cache/list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+135	\N	\N	\N	2022-07-13 15:54:24.449907+08	2022-07-13 15:54:24.385114+08	菜单表	/system/menu/17/	{'id': 17, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 15:39:22', 'update_time': '2022-07-13 15:39:22', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': 'server', 'name': '服务监控', 'sort': 4, 'type': 'C', 'link': '1', 'path': 'server', 'component': 'monitor/server/index', 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:server:list', 'params': None, 'search': None, 'nesting': False, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 2}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+136	\N	\N	\N	2022-07-13 15:54:41.655673+08	2022-07-13 15:54:41.598402+08	菜单表	/system/menu/18/	{'id': 18, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 15:45:04', 'update_time': '2022-07-13 15:45:04', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': 'redis', 'name': '缓存监控', 'sort': 5, 'type': 'C', 'link': '1', 'path': 'cache', 'component': 'monitor/cache/index', 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:cache:list', 'params': None, 'search': None, 'nesting': False, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 2}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+137	\N	\N	\N	2022-07-13 15:54:50.153275+08	2022-07-13 15:54:50.100281+08	菜单表	/system/menu/19/	{'id': 19, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 15:53:36', 'update_time': '2022-07-13 15:53:36', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': 'code', 'name': '缓存列表', 'sort': 6, 'type': 'C', 'link': '1', 'path': 'cacheList', 'component': 'monitor/cache/list', 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:cache:list', 'params': None, 'search': None, 'nesting': False, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 2}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+138	\N	\N	\N	2022-07-13 15:56:11.540805+08	2022-07-13 15:56:11.496924+08	菜单表	/system/menu/	{'parent': 3, 'name': '表单构建', 'icon': 'build', 'type': 'C', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'tool/build/index', 'path': 'tool:build:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+139	\N	\N	\N	2022-07-13 15:57:30.569255+08	2022-07-13 15:57:30.525374+08	菜单表	/system/menu/	{'parent': 3, 'name': '代码生成', 'icon': 'code', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:list', 'component': 'tool/gen/index', 'path': 'gen'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+140	\N	\N	\N	2022-07-13 15:58:30.606864+08	2022-07-13 15:58:30.562297+08	菜单表	/system/menu/	{'parent': 3, 'name': '系统接口', 'icon': 'swagger', 'type': 'C', 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'tool/swagger/index', 'path': 'swagger', 'perms': 'tool:swagger:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+164	\N	\N	\N	2022-07-13 16:38:15.256115+08	2022-07-13 16:38:15.215603+08	菜单表	/system/menu/	{'parent': 9, 'name': '岗位查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:post:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+141	\N	\N	\N	2022-07-13 15:58:38.313117+08	2022-07-13 15:58:38.263656+08	菜单表	/system/menu/22/	{'id': 22, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 15:58:30', 'update_time': '2022-07-13 15:58:30', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': 'swagger', 'name': '系统接口', 'sort': 3, 'type': 'C', 'link': '1', 'path': 'swagger', 'component': 'tool/swagger/index', 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'tool:swagger:list', 'params': None, 'search': None, 'nesting': False, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 3}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+142	\N	\N	\N	2022-07-13 15:59:47.179293+08	2022-07-13 15:59:47.141393+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+143	\N	\N	\N	2022-07-13 16:00:16.161594+08	2022-07-13 16:00:16.116714+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+144	\N	\N	\N	2022-07-13 16:00:35.228383+08	2022-07-13 16:00:35.188619+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+145	\N	\N	\N	2022-07-13 16:00:58.148237+08	2022-07-13 16:00:58.103447+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+146	\N	\N	\N	2022-07-13 16:01:18.400799+08	2022-07-13 16:01:18.360544+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户导出', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+147	\N	\N	\N	2022-07-13 16:01:38.967278+08	2022-07-13 16:01:38.921402+08	菜单表	/system/menu/	{'parent': 5, 'name': '用户导入', 'type': 'F', 'sort': 6, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:import'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+148	\N	\N	\N	2022-07-13 16:02:08.032975+08	2022-07-13 16:02:07.99009+08	菜单表	/system/menu/	{'parent': 5, 'name': '重置密码', 'type': 'F', 'sort': 7, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:user:resetPwd'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+149	\N	\N	\N	2022-07-13 16:03:11.782334+08	2022-07-13 16:03:11.740853+08	菜单表	/system/menu/	{'parent': 6, 'name': '角色查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:role:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+150	\N	\N	\N	2022-07-13 16:03:27.734997+08	2022-07-13 16:03:27.692032+08	菜单表	/system/menu/	{'parent': 6, 'name': '角色新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:role:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+151	\N	\N	\N	2022-07-13 16:03:41.562794+08	2022-07-13 16:03:41.518885+08	菜单表	/system/menu/	{'parent': 6, 'name': '角色修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:role:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+152	\N	\N	\N	2022-07-13 16:04:02.005323+08	2022-07-13 16:04:01.959299+08	菜单表	/system/menu/	{'parent': 6, 'name': '角色删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:role:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+153	\N	\N	\N	2022-07-13 16:04:21.939109+08	2022-07-13 16:04:21.894228+08	菜单表	/system/menu/	{'parent': 6, 'name': '角色导出', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:role:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+154	\N	\N	\N	2022-07-13 16:04:58.96157+08	2022-07-13 16:04:58.917923+08	菜单表	/system/menu/	{'parent': 7, 'name': '菜单查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:menu:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+155	\N	\N	\N	2022-07-13 16:05:37.308671+08	2022-07-13 16:05:37.258804+08	菜单表	/system/menu/	{'parent': 7, 'name': '菜单新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:menu:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+156	\N	\N	\N	2022-07-13 16:05:53.716231+08	2022-07-13 16:05:53.671593+08	菜单表	/system/menu/	{'parent': 7, 'name': '菜单修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:menu:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+157	\N	\N	\N	2022-07-13 16:06:22.50744+08	2022-07-13 16:06:22.467544+08	菜单表	/system/menu/	{'parent': 7, 'name': '菜单删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:menu:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+158	\N	\N	\N	2022-07-13 16:18:20.683665+08	2022-07-13 16:18:20.184634+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'GNAE', 'id': 51}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+159	\N	\N	\N	2022-07-13 16:28:26.942172+08	2022-07-13 16:28:26.473222+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'QUFU', 'id': 52}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+160	\N	\N	\N	2022-07-13 16:36:42.001459+08	2022-07-13 16:36:41.962403+08	菜单表	/system/menu/	{'parent': 8, 'name': '部门查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dept:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+161	\N	\N	\N	2022-07-13 16:37:09.456708+08	2022-07-13 16:37:09.411795+08	菜单表	/system/menu/	{'parent': 8, 'name': '部门新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dept:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+162	\N	\N	\N	2022-07-13 16:37:26.169707+08	2022-07-13 16:37:26.131036+08	菜单表	/system/menu/	{'parent': 8, 'name': '部门修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dept:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+163	\N	\N	\N	2022-07-13 16:37:43.897638+08	2022-07-13 16:37:43.856815+08	菜单表	/system/menu/	{'parent': 8, 'name': '部门删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dept:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+165	\N	\N	\N	2022-07-13 16:38:33.230102+08	2022-07-13 16:38:33.183227+08	菜单表	/system/menu/	{'parent': 9, 'name': '岗位新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:post:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+166	\N	\N	\N	2022-07-13 16:38:51.240545+08	2022-07-13 16:38:51.198864+08	菜单表	/system/menu/	{'parent': 9, 'name': '岗位修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:post:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+197	\N	\N	\N	2022-07-13 17:44:19.718739+08	2022-07-13 17:44:19.679191+08	菜单表	/system/menu/	{'parent': 15, 'name': '任务修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+167	\N	\N	\N	2022-07-13 16:39:10.342035+08	2022-07-13 16:39:10.299148+08	菜单表	/system/menu/	{'parent': 9, 'name': '岗位删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': '\\t system:post:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+168	\N	\N	\N	2022-07-13 16:39:26.946301+08	2022-07-13 16:39:26.904414+08	菜单表	/system/menu/	{'parent': 9, 'name': '岗位导出', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:post:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+169	\N	\N	\N	2022-07-13 16:40:06.341665+08	2022-07-13 16:40:06.300219+08	菜单表	/system/menu/	{'parent': 10, 'name': '字典查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dict:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+170	\N	\N	\N	2022-07-13 16:40:18.891478+08	2022-07-13 16:40:18.84959+08	菜单表	/system/menu/	{'parent': 10, 'name': '字典新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dict:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+171	\N	\N	\N	2022-07-13 16:40:31.470499+08	2022-07-13 16:40:31.42421+08	菜单表	/system/menu/	{'parent': 10, 'name': '字典修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dict:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+172	\N	\N	\N	2022-07-13 16:40:50.99518+08	2022-07-13 16:40:50.956285+08	菜单表	/system/menu/	{'parent': 10, 'name': '字典删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dict:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+173	\N	\N	\N	2022-07-13 16:41:10.812643+08	2022-07-13 16:41:10.771752+08	菜单表	/system/menu/	{'parent': 10, 'name': '字典导出', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:dict:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+174	\N	\N	\N	2022-07-13 17:25:15.844815+08	2022-07-13 17:25:15.802842+08	菜单表	/system/menu/	{'parent': 11, 'name': '参数查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:config:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+175	\N	\N	\N	2022-07-13 17:25:31.793048+08	2022-07-13 17:25:31.751158+08	菜单表	/system/menu/	{'parent': 11, 'name': '参数新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:config:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+176	\N	\N	\N	2022-07-13 17:28:11.11628+08	2022-07-13 17:28:11.071399+08	菜单表	/system/menu/	{'parent': 11, 'name': '参数修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:config:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+177	\N	\N	\N	2022-07-13 17:28:39.697336+08	2022-07-13 17:28:39.657504+08	菜单表	/system/menu/	{'parent': 11, 'name': '参数删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:config:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+178	\N	\N	\N	2022-07-13 17:28:58.172511+08	2022-07-13 17:28:58.130384+08	菜单表	/system/menu/	{'parent': 11, 'name': '参数导出', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:config:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+179	\N	\N	\N	2022-07-13 17:29:25.384688+08	2022-07-13 17:29:25.34177+08	菜单表	/system/menu/	{'parent': 12, 'name': '公告查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:notice:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+180	\N	\N	\N	2022-07-13 17:32:54.209068+08	2022-07-13 17:32:54.166978+08	菜单表	/system/menu/	{'parent': 12, 'name': '公告新增', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:notice:add'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+181	\N	\N	\N	2022-07-13 17:33:15.702886+08	2022-07-13 17:33:15.663688+08	菜单表	/system/menu/	{'parent': 12, 'name': '公告修改', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:notice:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+182	\N	\N	\N	2022-07-13 17:33:31.587866+08	2022-07-13 17:33:31.547972+08	菜单表	/system/menu/	{'parent': 12, 'name': '公告删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'system:notice:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+183	\N	\N	\N	2022-07-13 17:36:44.911843+08	2022-07-13 17:36:44.871068+08	菜单表	/system/menu/	{'parent': 13, 'name': '操作日志', 'icon': 'form', 'type': 'C', 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:operlog:list', 'path': 'operlog', 'component': 'monitor/operlog/index'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+184	\N	\N	\N	2022-07-13 17:38:46.6481+08	2022-07-13 17:38:46.60721+08	菜单表	/system/menu/	{'parent': 13, 'name': '登录日志', 'icon': 'logininfor', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/logininfor/index', 'path': 'logininfor', 'perms': 'monitor:logininfor:list'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+185	\N	\N	\N	2022-07-13 17:39:47.742086+08	2022-07-13 17:39:47.702652+08	菜单表	/system/menu/	{'parent': 13, 'name': '操作查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:operlog:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+186	\N	\N	\N	2022-07-13 17:40:27.675743+08	2022-07-13 17:40:27.632377+08	菜单表	/system/menu/	{'parent': 62, 'name': '操作删除', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:operlog:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+187	\N	\N	\N	2022-07-13 17:40:38.657094+08	2022-07-13 17:40:38.587281+08	菜单表	/system/menu/64/	{'id': 64, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 17:39:47', 'update_time': '2022-07-13 17:39:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': None, 'name': '操作查询', 'sort': 1, 'type': 'F', 'link': '1', 'path': None, 'component': None, 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:operlog:query', 'params': None, 'search': None, 'nesting': None, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 62}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+188	\N	\N	\N	2022-07-13 17:41:01.628758+08	2022-07-13 17:41:01.591858+08	菜单表	/system/menu/	{'parent': 62, 'name': '日志导出', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:operlog:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+198	\N	\N	\N	2022-07-13 17:45:55.367742+08	2022-07-13 17:45:55.321747+08	菜单表	/system/menu/	{'parent': 15, 'name': '状态修改', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:changeStatus'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+189	\N	\N	\N	2022-07-13 17:41:21.819098+08	2022-07-13 17:41:21.776895+08	菜单表	/system/menu/	{'parent': 63, 'name': '登录查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:logininfor:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+199	\N	\N	\N	2022-07-13 17:46:31.249485+08	2022-07-13 17:46:31.210592+08	菜单表	/system/menu/	{'parent': 15, 'name': '任务导出', 'type': 'F', 'sort': 7, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+190	\N	\N	\N	2022-07-13 17:41:41.527836+08	2022-07-13 17:41:41.486699+08	菜单表	/system/menu/	{'parent': 63, 'name': '登录删除', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:logininfor:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+200	\N	\N	\N	2022-07-13 17:47:14.283927+08	2022-07-13 17:47:14.244476+08	菜单表	/system/menu/	{'parent': 15, 'name': '任务删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:job:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+191	\N	\N	\N	2022-07-13 17:41:57.030816+08	2022-07-13 17:41:56.994263+08	菜单表	/system/menu/	{'parent': 63, 'name': '日志导出', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:logininfor:export'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+201	\N	\N	\N	2022-07-13 17:47:27.575836+08	2022-07-13 17:47:27.522065+08	菜单表	/system/menu/76/	{'id': 76, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 17:45:55', 'update_time': '2022-07-13 17:45:55', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': None, 'name': '状态修改', 'sort': 5, 'type': 'F', 'link': '1', 'path': None, 'component': None, 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:job:changeStatus', 'params': None, 'search': None, 'nesting': None, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 15}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+192	\N	\N	\N	2022-07-13 17:42:25.439511+08	2022-07-13 17:42:25.388274+08	菜单表	/system/menu/	{'parent': 14, 'name': '在线查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:online:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+202	\N	\N	\N	2022-07-13 17:47:39.831623+08	2022-07-13 17:47:39.779988+08	菜单表	/system/menu/77/	{'id': 77, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-13 17:46:31', 'update_time': '2022-07-13 17:46:31', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'icon': None, 'name': '任务导出', 'sort': 6, 'type': 'F', 'link': '1', 'path': None, 'component': None, 'component_name': None, 'status': '0', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'monitor:job:export', 'params': None, 'search': None, 'nesting': None, 'redirect': None, 'remark': None, 'creator': 1, 'parent': 15}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+193	\N	\N	\N	2022-07-13 17:42:46.547+08	2022-07-13 17:42:46.502152+08	菜单表	/system/menu/	{'parent': 14, 'name': '批量强退', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:online:batchLogout'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+203	\N	\N	\N	2022-07-13 17:48:12.761154+08	2022-07-13 17:48:12.718238+08	菜单表	/system/menu/	{'parent': 20, 'name': '生成查询', 'type': 'F', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:query'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+194	\N	\N	\N	2022-07-13 17:43:10.279072+08	2022-07-13 17:43:10.235659+08	菜单表	/system/menu/	{'parent': 14, 'name': '单条强退', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'monitor:online:forceLogout'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+204	\N	\N	\N	2022-07-13 17:48:29.920128+08	2022-07-13 17:48:29.876246+08	菜单表	/system/menu/	{'parent': 20, 'name': '生成修改', 'type': 'F', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:edit'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+205	\N	\N	\N	2022-07-13 17:48:45.776775+08	2022-07-13 17:48:45.736888+08	菜单表	/system/menu/	{'parent': 20, 'name': '导入代码', 'type': 'F', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:import'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+206	\N	\N	\N	2022-07-13 17:49:05.621019+08	2022-07-13 17:49:05.582415+08	菜单表	/system/menu/	{'parent': 20, 'name': '生成删除', 'type': 'F', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:remove'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+207	\N	\N	\N	2022-07-13 17:49:23.615547+08	2022-07-13 17:49:23.57067+08	菜单表	/system/menu/	{'parent': 20, 'name': '预览代码', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:preview'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+208	\N	\N	\N	2022-07-13 17:49:59.671087+08	2022-07-13 17:49:59.628202+08	菜单表	/system/menu/	{'parent': 20, 'name': '生成代码', 'type': 'F', 'sort': 6, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:code'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+220	\N	\N	\N	2022-07-13 18:19:38.231524+08	2022-07-13 18:19:37.768831+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'RRDB', 'id': 53}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+209	\N	\N	\N	2022-07-13 17:51:47.005094+08	2022-07-13 17:51:46.979058+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+210	\N	\N	\N	2022-07-13 17:51:51.161277+08	2022-07-13 17:51:51.134198+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+211	\N	\N	\N	2022-07-13 17:51:55.186304+08	2022-07-13 17:51:55.157956+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+212	\N	\N	\N	2022-07-13 17:52:03.354929+08	2022-07-13 17:52:03.326187+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+213	\N	\N	\N	2022-07-13 17:52:09.80152+08	2022-07-13 17:52:09.766615+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+214	\N	\N	\N	2022-07-13 17:52:25.877908+08	2022-07-13 17:52:25.839013+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+215	\N	\N	\N	2022-07-13 17:52:38.721673+08	2022-07-13 17:52:38.694744+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+216	\N	\N	\N	2022-07-13 17:52:39.935523+08	2022-07-13 17:52:39.906938+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+217	\N	\N	\N	2022-07-13 17:53:02.265058+08	2022-07-13 17:53:02.236148+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+218	\N	\N	\N	2022-07-13 17:53:08.615148+08	2022-07-13 17:53:08.588181+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+219	\N	\N	\N	2022-07-13 17:53:23.221942+08	2022-07-13 17:53:23.188034+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
+221	\N	\N	\N	2022-07-13 18:20:48.343238+08	2022-07-13 18:20:48.0856+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69, 2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19, 3, 20, 79, 80, 81, 82, 83, 84, 21, 22, 4], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='列表不能为空。', code='empty')]}}	False	1
 \.
 
 
@@ -2981,7 +3159,7 @@ COPY public.api_system_post (id, "desc", modifier, dept_belong_id, update_time, 
 --
 
 COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search) FROM stdin;
-1	\N	1	\N	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	f	超级管理员	1	\N	t	t	\N
+1	\N	1	\N	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	t	超级管理员	1	\N	t	t	\N
 \.
 
 
@@ -3006,7 +3184,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 --
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "desc", modifier, dept_belong_id, update_time, create_time, username, email, mobile, avatar, name, gender, remark, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-12 16:42:43.303209+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-12 16:42:43.304206+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
+pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-13 18:19:38.076953+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-13 18:19:38.077952+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
 \.
 
 
@@ -3163,6 +3341,8 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 36	CKDS	ckds	61cd6db0d8ec43dc25834387a0ea16d56f890b8a	2022-07-11 13:56:36.572975+08
 40	BSTW	bstw	5b87cf6a121fc39e510df4bb1e25c8c273052ef1	2022-07-12 09:25:12.867582+08
 43	TNUL	tnul	de11ac911cfd6db9418f519171f1b50ef0e59ec3	2022-07-12 16:43:23.183793+08
+45	LFAI	lfai	583b25c9db81dec60961cb160b4f76bf7d8471f1	2022-07-12 18:14:57.075169+08
+47	CTIO	ctio	1977d1ad58e9dbf5bafbeb389283bf041da05249	2022-07-13 09:39:26.210848+08
 \.
 
 
@@ -3227,6 +3407,11 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 29	system	0012_remove_role_data_range_role_del_flag_and_more	2022-07-12 16:39:42.293005+08
 30	system	0013_alter_dept_status_alter_dictdata_status_and_more	2022-07-12 16:39:42.473078+08
 31	system	0014_alter_role_dept_alter_role_menu	2022-07-12 17:35:59.589193+08
+32	system	0015_alter_menu_cache_alter_role_dept_alter_role_menu	2022-07-13 15:47:30.665458+08
+33	system	0016_rename_dept_role_depts_rename_menu_role_menus_and_more	2022-07-13 17:57:31.986066+08
+34	system	0017_rename_menus_role_menu_remove_role_depts_role_dept	2022-07-13 18:02:32.554555+08
+35	system	0018_remove_role_menu_role_menus	2022-07-13 18:02:32.659597+08
+36	system	0019_rename_menus_role_menu	2022-07-13 18:02:32.70436+08
 \.
 
 
@@ -3279,21 +3464,21 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 10, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 17, true);
 
 
 --
 -- Name: api_system_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_menu_id_seq', 12, true);
+SELECT pg_catalog.setval('public.api_system_menu_id_seq', 84, true);
 
 
 --
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 122, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 221, true);
 
 
 --
@@ -3318,10 +3503,10 @@ SELECT pg_catalog.setval('public.api_system_role_id_seq', 1, true);
 
 
 --
--- Name: api_system_role_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+-- Name: api_system_role_menus_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_role_menu_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_role_menus_id_seq', 1, false);
 
 
 --
@@ -3391,7 +3576,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 68, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 44, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 53, true);
 
 
 --
@@ -3405,7 +3590,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 17, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 31, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 36, true);
 
 
 --
@@ -3505,19 +3690,19 @@ ALTER TABLE ONLY public.api_system_role
 
 
 --
--- Name: api_system_role_menu api_system_role_menu_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: api_system_role_menu api_system_role_menus_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.api_system_role_menu
-    ADD CONSTRAINT api_system_role_menu_pkey PRIMARY KEY (id);
+    ADD CONSTRAINT api_system_role_menus_pkey PRIMARY KEY (id);
 
 
 --
--- Name: api_system_role_menu api_system_role_menu_role_id_menu_id_b0fd4734_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
+-- Name: api_system_role_menu api_system_role_menus_role_id_menu_id_3f34480e_uniq; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
 ALTER TABLE ONLY public.api_system_role_menu
-    ADD CONSTRAINT api_system_role_menu_role_id_menu_id_b0fd4734_uniq UNIQUE (role_id, menu_id);
+    ADD CONSTRAINT api_system_role_menus_role_id_menu_id_3f34480e_uniq UNIQUE (role_id, menu_id);
 
 
 --
@@ -3818,17 +4003,17 @@ CREATE INDEX api_system_role_key_3afdc135_like ON public.api_system_role USING b
 
 
 --
--- Name: api_system_role_menu_menu_id_7c83ee1e; Type: INDEX; Schema: public; Owner: postgres
+-- Name: api_system_role_menus_menu_id_514ee249; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_role_menu_menu_id_7c83ee1e ON public.api_system_role_menu USING btree (menu_id);
+CREATE INDEX api_system_role_menus_menu_id_514ee249 ON public.api_system_role_menu USING btree (menu_id);
 
 
 --
--- Name: api_system_role_menu_role_id_d47f6292; Type: INDEX; Schema: public; Owner: postgres
+-- Name: api_system_role_menus_role_id_52ed7a3b; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_role_menu_role_id_d47f6292 ON public.api_system_role_menu USING btree (role_id);
+CREATE INDEX api_system_role_menus_role_id_52ed7a3b ON public.api_system_role_menu USING btree (role_id);
 
 
 --

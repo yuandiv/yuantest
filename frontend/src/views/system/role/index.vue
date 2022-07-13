@@ -417,8 +417,8 @@ function reset() {
     key: undefined,
     sort: 0,
     status: "0",
-    menuIds: [],
-    deptIds: [],
+    menu: [],
+    dept: [],
     menu_check_strictly: true,
     dept_check_strictly: true,
     remark: undefined
@@ -464,7 +464,7 @@ function getRoleMenuTreeselect(id) {
 /** 根据角色ID查询部门树结构 */
 function getRoleDeptTreeselect(id) {
   return roleDeptTreeselect(id).then(response => {
-    deptOptions.value = response.depts;
+    deptOptions.value = response.dept;
     return response;
   });
 }
@@ -512,14 +512,14 @@ function submitForm() {
   proxy.$refs["roleRef"].validate(valid => {
     if (valid) {
       if (form.value.id != undefined) {
-        form.value.menuIds = getMenuAllCheckedKeys();
+        form.value.menu = getMenuAllCheckedKeys();
         updateRole(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        form.value.menuIds = getMenuAllCheckedKeys();
+        form.value.menu = getMenuAllCheckedKeys();
         addRole(form.value).then(response => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
@@ -562,7 +562,7 @@ function handleDataScope(row) {
 /** 提交按钮（数据权限） */
 function submitDataScope() {
   if (form.value.id != undefined) {
-    form.value.deptIds = getDeptAllCheckedKeys();
+    form.value.dept = getDeptAllCheckedKeys();
     dataScope(form.value).then(response => {
       proxy.$modal.msgSuccess("修改成功");
       openDataScope.value = false;
