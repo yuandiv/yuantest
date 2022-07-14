@@ -33,14 +33,6 @@ export function treeselect() {
   })
 }
 
-// 根据角色ID查询部门树结构
-export function roleDeptTreeselect(id) {
-  return request({
-    url: '/system/dept/roleDeptTreeselect/' + id,
-    method: 'get'
-  })
-}
-
 // 新增部门
 export function addDept(data) {
   return request({

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from dataclasses import fields
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.system.models import Dept
@@ -8,21 +9,21 @@ class DeptSerializer(CustomModelSerializer):
     """
     部门-序列化器
     """
-    parent_name = serializers.CharField(read_only=True, source='parent.name')
-    children = serializers.SerializerMethodField(read_only=True)
-
-    def get_children(self,instance):
-        queryset = Dept.objects.filter(parent=instance.id)
-        if(queryset):
-            return DeptSerializer(queryset, many=True, request=self.request).data
-        else:
-            return None
-
     class Meta:
         model = Dept
         fields = "__all__"
         read_only_fields = ["id"]
 
+class DeptTreeSelectSerializer(CustomModelSerializer):
+    """
+    树型菜单表的序列化器
+    """
+    label = serializers.CharField(source='name')
+
+    class Meta:
+        model = Dept
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 class DeptCreateUpdateSerializer(CustomModelSerializer):
     """

@@ -17,6 +17,7 @@ export function getRole(id) {
   })
 }
 
+
 // 新增角色
 export function addRole(data) {
   return request({
@@ -45,9 +46,9 @@ export function dataScope(data) {
 }
 
 // 角色状态修改
-export function changeRoleStatus(roleId, status) {
+export function changeRoleStatus(id, status) {
   const data = {
-    roleId,
+    id,
     status
   }
   return request({
@@ -107,5 +108,21 @@ export function authUserSelectAll(data) {
     url: '/system/role/authUser/selectAll',
     method: 'put',
     params: data
+  })
+}
+
+// 根据角色ID查询菜单下拉树结构
+export function roleMenuTreeselect(id) {
+  return request({
+    url: `/system/role/get_menus/${id}`,
+    method: 'get'
+  })
+}
+
+// 根据角色ID查询部门树结构
+export function roleDeptTreeselect(id) {
+  return request({
+    url: `/system/role/get_depts/${id}`,
+    method: 'get'
   })
 }

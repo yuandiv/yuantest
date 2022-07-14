@@ -263,8 +263,8 @@
 
 <script setup name="Role">
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole } from "@/api/system/role";
-import { roleMenuTreeselect, treeselect as menuTreeselect } from "@/api/system/menu";
-import { treeselect as deptTreeselect, roleDeptTreeselect } from "@/api/system/dept";
+import { treeselect } from "@/api/system/menu";
+import { roleMenuTreeselect, roleDeptTreeselect} from "@/api/system/role";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -292,11 +292,11 @@ const deptRef = ref(null);
 
 /** 数据范围选项*/
 const dataScopeOptions = ref([
-  { value: "1", label: "全部数据权限" },
-  { value: "2", label: "自定数据权限" },
+  { value: "1", label: "仅本人数据权限" },
+  { value: "2", label: "本部门及以下数据权限" },
   { value: "3", label: "本部门数据权限" },
-  { value: "4", label: "本部门及以下数据权限" },
-  { value: "5", label: "仅本人数据权限" }
+  { value: "4", label: "全部数据权限" },
+  { value: "5", label: "自定数据权限" }, 
 ]);
 
 const data = reactive({
@@ -389,7 +389,7 @@ function handleAuthUser(row) {
 }
 /** 查询菜单树结构 */
 function getMenuTreeselect() {
-  menuTreeselect().then(response => {
+  treeselect().then(response => {
     menuOptions.value = response.data;
   });
 }
@@ -443,7 +443,7 @@ function handleUpdate(row) {
     open.value = true;
     nextTick(() => {
       roleMenu.then((res) => {
-        let checkedKeys = res.checkedKeys;
+        let checkedKeys = res.data[0].checkedKeys;
         checkedKeys.forEach((v) => {
           nextTick(() => {
             menuRef.value.setChecked(v, true, false);
@@ -457,14 +457,14 @@ function handleUpdate(row) {
 /** 根据角色ID查询菜单树结构 */
 function getRoleMenuTreeselect(id) {
   return roleMenuTreeselect(id).then(response => {
-    menuOptions.value = response.menus;
+    menuOptions.value = response.data[0].menus;
     return response;
   });
 }
 /** 根据角色ID查询部门树结构 */
 function getRoleDeptTreeselect(id) {
   return roleDeptTreeselect(id).then(response => {
-    deptOptions.value = response.dept;
+    deptOptions.value = response.data[0].depts;
     return response;
   });
 }
@@ -551,7 +551,7 @@ function handleDataScope(row) {
       roleDeptTreeselect.then(res => {
         nextTick(() => {
           if (deptRef.value) {
-            deptRef.value.setCheckedKeys(res.checkedKeys);
+            deptRef.value.setCheckedKeys(res.data[0].checkedKeys);
           }
         });
       });

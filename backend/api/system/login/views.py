@@ -39,7 +39,7 @@ class CaptchaView(APIView):
         data = {
             "id": id,
             "img": image_base.decode('utf-8'),
-            "captchaOnOff": True,
+            "captchaEnabled": True,
         }
         return JsonResponse(data=data)
 

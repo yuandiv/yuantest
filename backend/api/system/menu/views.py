@@ -6,7 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.system.models import Menu
 from api.system.menu.serializers import *
 from rest_framework.response import Response
-from api.utils.tree_utils import list_to_tree
+from api.utils.tree_utils import list2tree
 
 class MenuViewSet(CustomModelViewSet):
     """
@@ -29,5 +29,5 @@ class MenuViewSet(CustomModelViewSet):
     def treeselect(self, request, *args, **kwargs):
         queryset = Menu.objects.all()
         serializer = MenuTreeSelectSerializer(queryset, many=True, request=request)
-        data = list_to_tree(None,serializer.data)
+        data = list2tree(None,serializer.data)
         return JsonResponse(data=data, msg="获取成功")

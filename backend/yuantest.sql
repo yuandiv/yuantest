@@ -2713,7 +2713,7 @@ COPY public.api_system_config (id, "desc", modifier, dept_belong_id, update_time
 1	\N	1	\N	2022-07-11 15:26:54.199293+08	2022-07-11 15:26:54.199293+08	sys.index.skinName	skin-blue	1	主框架页-默认皮肤样式名称	\N	蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow	\N	Y
 2	\N	1	\N	2022-07-11 15:37:33.934362+08	2022-07-11 15:37:33.934362+08	sys.user.initPassword	123456	1	用户管理-账号初始密码	\N	初始化密码 123456	\N	Y
 3	\N	1	\N	2022-07-11 15:38:14.886549+08	2022-07-11 15:38:14.886549+08	sys.index.sideTheme	theme-dark	1	主框架页-侧边栏主题	\N	深色主题theme-dark，浅色主题theme-light	\N	Y
-4	\N	1	\N	2022-07-11 15:38:58.71737+08	2022-07-11 15:38:58.71737+08	sys.account.captchaOnOff	true	1	账号自助-验证码开关	\N	是否开启验证码功能（true开启，false关闭）	\N	Y
+4	\N	1	\N	2022-07-11 15:38:58.71737+08	2022-07-11 15:38:58.71737+08	sys.account.captchaEnabled	true	1	账号自助-验证码开关	\N	是否开启验证码功能（true开启，false关闭）	\N	Y
 5	\N	1	\N	2022-07-11 15:39:29.358688+08	2022-07-11 15:39:29.358688+08	sys.account.registerUser	false	1	账号自助-是否开启用户注册功能	\N	是否开启注册用户功能（true开启，false关闭）	\N	Y
 \.
 
@@ -3003,7 +3003,7 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 80	\N	\N	\N	2022-07-11 14:29:40.730802+08	2022-07-11 14:29:40.696452+08	岗位表	/system/post/	{'code': 'hr', 'name': '人力资源', 'sort': 3, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 81	\N	\N	\N	2022-07-11 14:30:20.663977+08	2022-07-11 14:30:20.630951+08	岗位表	/system/post/	{'code': 'user', 'name': '普通员工', 'sort': 4, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 82	\N	\N	\N	2022-07-11 15:26:54.223229+08	2022-07-11 15:26:54.180286+08	系统配置表	/system/config/	{'name': '主框架页-默认皮肤样式名称', 'key': 'sys.index.skinName', 'value': 'skin-blue', 'type': 'Y', 'remark': '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
-85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaOnOff', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaEnabled', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 86	\N	\N	\N	2022-07-11 15:39:29.373552+08	2022-07-11 15:39:29.341176+08	系统配置表	/system/config/	{'name': '账号自助-是否开启用户注册功能', 'key': 'sys.account.registerUser', 'value': 'false', 'type': 'Y', 'remark': '是否开启注册用户功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 87	\N	\N	\N	2022-07-11 15:42:19.89134+08	2022-07-11 15:42:19.849453+08	部门表	/system/dept/	{'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 88	\N	\N	\N	2022-07-11 15:44:20.536533+08	2022-07-11 15:44:20.481244+08	部门表	/system/dept/1/	{}	DELETE	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '删除成功'}	true	1

@@ -17,14 +17,19 @@ class RoleViewSet(CustomModelViewSet):
     """
     queryset = Role.objects.all()
     serializer_class = RoleSerializer
-    # create_serializer_class = RoleCreateUpdateSerializer
-    # update_serializer_class = RoleCreateUpdateSerializer
+    create_serializer_class = RoleCreateUpdateSerializer
+    update_serializer_class = RoleCreateUpdateSerializer
 
-    # @action(methods=['GET'], detail=True, permission_classes=[])
-    # def roleId_get_menu(self, request, *args, **kwargs):
-    #     """通过角色id获取该角色用于的菜单"""
-    #     # instance = self.get_object()
-    #     # queryset = instance.menu.all()
-    #     queryset = Menu.objects.filter(status=1).all()
-    #     serializer = MenuPermissonSerializer(queryset, many=True)
-    #     return JsonResponse(data=serializer.data)
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def get_menus(self, request, *args, **kwargs):
+        """通过角色id获取该角色用于的菜单"""
+        queryset = Role.objects.filter(id=kwargs.get('pk'))
+        serializer = RoleMenuTreeselectSerializer(queryset, many=True)
+        return JsonResponse(data=serializer.data)
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def get_depts(self, request, *args, **kwargs):
+        """通过角色id获取该角色用于的菜单"""
+        queryset = Role.objects.filter(id=kwargs.get('pk'))
+        serializer = RoleDeptTreeselectSerializer(queryset, many=True)
+        return JsonResponse(data=serializer.data)

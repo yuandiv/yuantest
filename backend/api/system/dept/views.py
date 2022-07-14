@@ -5,7 +5,7 @@ from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
 from api.system.models import Dept
 from api.system.dept.serializers import *
-from api.utils.tree_utils import list_to_tree
+from api.utils.tree_utils import list2tree
 
 class DeptViewSet(CustomModelViewSet):
     """
@@ -25,8 +25,8 @@ class DeptViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = Dept.objects.all()
-        serializer = DeptSerializer(queryset, many=True, request=request)
-        data = list_to_tree(None,serializer.data)
+        serializer = DeptTreeSelectSerializer(queryset, many=True, request=request)
+        data = list2tree(None,serializer.data)
         return JsonResponse(data=data, msg="获取成功")
 
     @action(methods=['GET'], detail=False, permission_classes=[])
