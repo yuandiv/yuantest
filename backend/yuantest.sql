@@ -2713,7 +2713,7 @@ COPY public.api_system_config (id, "desc", modifier, dept_belong_id, update_time
 1	\N	1	\N	2022-07-11 15:26:54.199293+08	2022-07-11 15:26:54.199293+08	sys.index.skinName	skin-blue	1	主框架页-默认皮肤样式名称	\N	蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow	\N	Y
 2	\N	1	\N	2022-07-11 15:37:33.934362+08	2022-07-11 15:37:33.934362+08	sys.user.initPassword	123456	1	用户管理-账号初始密码	\N	初始化密码 123456	\N	Y
 3	\N	1	\N	2022-07-11 15:38:14.886549+08	2022-07-11 15:38:14.886549+08	sys.index.sideTheme	theme-dark	1	主框架页-侧边栏主题	\N	深色主题theme-dark，浅色主题theme-light	\N	Y
-4	\N	1	\N	2022-07-11 15:38:58.71737+08	2022-07-11 15:38:58.71737+08	sys.account.captchaEnabled	true	1	账号自助-验证码开关	\N	是否开启验证码功能（true开启，false关闭）	\N	Y
+4	\N	1	\N	2022-07-11 15:38:58.71737+08	2022-07-11 15:38:58.71737+08	sys.account.captchaOnOff	true	1	账号自助-验证码开关	\N	是否开启验证码功能（true开启，false关闭）	\N	Y
 5	\N	1	\N	2022-07-11 15:39:29.358688+08	2022-07-11 15:39:29.358688+08	sys.account.registerUser	false	1	账号自助-是否开启用户注册功能	\N	是否开启注册用户功能（true开启，false关闭）	\N	Y
 \.
 
@@ -2818,6 +2818,13 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 15	\N	\N	\N	2022-07-13 16:18:20.667643+08	2022-07-13 16:18:20.667643+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 16	\N	\N	\N	2022-07-13 16:28:26.930208+08	2022-07-13 16:28:26.930208+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 17	\N	\N	\N	2022-07-13 18:19:38.223543+08	2022-07-13 18:19:38.223543+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+18	\N	\N	\N	2022-07-14 10:37:40.870743+08	2022-07-14 10:37:40.870743+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+19	\N	\N	\N	2022-07-14 11:22:37.612074+08	2022-07-14 11:22:37.612074+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+20	\N	\N	\N	2022-07-14 13:58:37.818496+08	2022-07-14 13:58:37.818496+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+21	\N	\N	\N	2022-07-14 16:05:04.878159+08	2022-07-14 16:05:04.878159+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+22	\N	\N	\N	2022-07-14 17:09:58.332146+08	2022-07-14 17:09:58.332146+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+23	\N	\N	\N	2022-07-14 17:35:08.345195+08	2022-07-14 17:35:08.345195+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+24	\N	\N	\N	2022-07-14 17:41:24.745444+08	2022-07-14 17:41:24.745444+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 \.
 
 
@@ -3003,7 +3010,7 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 80	\N	\N	\N	2022-07-11 14:29:40.730802+08	2022-07-11 14:29:40.696452+08	岗位表	/system/post/	{'code': 'hr', 'name': '人力资源', 'sort': 3, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 81	\N	\N	\N	2022-07-11 14:30:20.663977+08	2022-07-11 14:30:20.630951+08	岗位表	/system/post/	{'code': 'user', 'name': '普通员工', 'sort': 4, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 82	\N	\N	\N	2022-07-11 15:26:54.223229+08	2022-07-11 15:26:54.180286+08	系统配置表	/system/config/	{'name': '主框架页-默认皮肤样式名称', 'key': 'sys.index.skinName', 'value': 'skin-blue', 'type': 'Y', 'remark': '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
-85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaEnabled', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
+85	\N	\N	\N	2022-07-11 15:38:58.731814+08	2022-07-11 15:38:58.700495+08	系统配置表	/system/config/	{'name': '账号自助-验证码开关', 'key': 'sys.account.captchaOnOff', 'value': 'true', 'type': 'Y', 'remark': '是否开启验证码功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 86	\N	\N	\N	2022-07-11 15:39:29.373552+08	2022-07-11 15:39:29.341176+08	系统配置表	/system/config/	{'name': '账号自助-是否开启用户注册功能', 'key': 'sys.account.registerUser', 'value': 'false', 'type': 'Y', 'remark': '是否开启注册用户功能（true开启，false关闭）'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 87	\N	\N	\N	2022-07-11 15:42:19.89134+08	2022-07-11 15:42:19.849453+08	部门表	/system/dept/	{'name': '深圳总公司', 'sort': 1, 'leader': '若依', 'phone': '15888888888', 'email': 'ry@qq.com', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	true	1
 88	\N	\N	\N	2022-07-11 15:44:20.536533+08	2022-07-11 15:44:20.481244+08	部门表	/system/dept/1/	{}	DELETE	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '删除成功'}	true	1
@@ -3127,6 +3134,7 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 207	\N	\N	\N	2022-07-13 17:49:23.615547+08	2022-07-13 17:49:23.57067+08	菜单表	/system/menu/	{'parent': 20, 'name': '预览代码', 'type': 'F', 'sort': 5, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:preview'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
 208	\N	\N	\N	2022-07-13 17:49:59.671087+08	2022-07-13 17:49:59.628202+08	菜单表	/system/menu/	{'parent': 20, 'name': '生成代码', 'type': 'F', 'sort': 6, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'perms': 'tool:gen:code'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
 220	\N	\N	\N	2022-07-13 18:19:38.231524+08	2022-07-13 18:19:37.768831+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'RRDB', 'id': 53}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+222	\N	\N	\N	2022-07-14 10:37:40.880716+08	2022-07-14 10:37:40.390739+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'HWGM', 'id': 55}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
 209	\N	\N	\N	2022-07-13 17:51:47.005094+08	2022-07-13 17:51:46.979058+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 210	\N	\N	\N	2022-07-13 17:51:51.161277+08	2022-07-13 17:51:51.134198+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 211	\N	\N	\N	2022-07-13 17:51:55.186304+08	2022-07-13 17:51:55.157956+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
@@ -3139,6 +3147,24 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 218	\N	\N	\N	2022-07-13 17:53:08.615148+08	2022-07-13 17:53:08.588181+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 219	\N	\N	\N	2022-07-13 17:53:23.221942+08	2022-07-13 17:53:23.188034+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1
 221	\N	\N	\N	2022-07-13 18:20:48.343238+08	2022-07-13 18:20:48.0856+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69, 2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19, 3, 20, 79, 80, 81, 82, 83, 84, 21, 22, 4], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='列表不能为空。', code='empty')]}}	False	1
+223	\N	\N	\N	2022-07-14 11:22:31.12842+08	2022-07-14 11:22:31.097705+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'PBJZ', 'id': 57}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	False	\N
+224	\N	\N	\N	2022-07-14 11:22:37.620054+08	2022-07-14 11:22:37.015306+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'SCNB', 'id': 58}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+225	\N	\N	\N	2022-07-14 11:39:28.150811+08	2022-07-14 11:39:28.068033+08	角色表	/system/role/	{'name': '普通用户', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通用户'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='列表不能为空。', code='empty')]}}	False	1
+226	\N	\N	\N	2022-07-14 11:39:43.699442+08	2022-07-14 11:39:43.620652+08	角色表	/system/role/	{'name': '普通用户', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通用户'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='列表不能为空。', code='empty')]}}	False	1
+227	\N	\N	\N	2022-07-14 11:40:37.037185+08	2022-07-14 11:40:36.96453+08	角色表	/system/role/	{'name': '普通用户', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通用户'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='列表不能为空。', code='empty')]}}	False	1
+228	\N	\N	\N	2022-07-14 13:54:25.655352+08	2022-07-14 11:41:52.846677+08	角色表	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+229	\N	\N	\N	2022-07-14 13:58:37.826773+08	2022-07-14 13:58:37.370842+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ZMVU', 'id': 59}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+230	\N	\N	\N	2022-07-14 16:01:45.119659+08	2022-07-14 16:01:45.119659+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+231	\N	\N	\N	2022-07-14 16:01:47.054179+08	2022-07-14 16:01:47.054179+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+232	\N	\N	\N	2022-07-14 16:01:48.315597+08	2022-07-14 16:01:48.315597+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+233	\N	\N	\N	2022-07-14 16:01:49.375541+08	2022-07-14 16:01:49.375541+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N
+234	\N	\N	\N	2022-07-14 16:05:04.888132+08	2022-07-14 16:05:04.299892+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'FCXB', 'id': 60}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+235	\N	\N	\N	2022-07-14 16:09:06.563064+08	2022-07-14 16:09:06.004376+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-12 18:08:26', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [], 'menu': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69, 2, 14, 70, 71, 72, 15, 73, 74, 75, 78, 76, 77, 16, 17, 18, 19]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+236	\N	\N	\N	2022-07-14 16:10:52.01197+08	2022-07-14 16:10:51.907284+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-14 16:09:06', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [], 'menu': [1, 5, 23]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+237	\N	\N	\N	2022-07-14 17:09:58.348104+08	2022-07-14 17:09:57.786126+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'NLBE', 'id': 61}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+238	\N	\N	\N	2022-07-14 17:35:08.35417+08	2022-07-14 17:35:07.841706+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'IKOO', 'id': 63}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+239	\N	\N	\N	2022-07-14 17:41:24.754421+08	2022-07-14 17:41:24.264125+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'YHAN', 'id': 65}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+240	\N	\N	\N	2022-07-14 17:47:13.240198+08	2022-07-14 17:47:13.154425+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-14 16:10:51', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [], 'menu': [1, 5, 23]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
 \.
 
 
@@ -3159,7 +3185,8 @@ COPY public.api_system_post (id, "desc", modifier, dept_belong_id, update_time, 
 --
 
 COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search) FROM stdin;
-1	\N	1	\N	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	t	超级管理员	1	\N	t	t	\N
+1	\N	1	1	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	t	超级管理员	1	0	t	t	\N
+2	\N	1	1	2022-07-14 17:47:13.19033+08	2022-07-12 18:08:26.243467+08	普通角色	common	2	0	f	普通角色	1	0	t	t	\N
 \.
 
 
@@ -3176,6 +3203,9 @@ COPY public.api_system_role_dept (id, role_id, dept_id) FROM stdin;
 --
 
 COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
+1	2	1
+3	2	5
+18	2	23
 \.
 
 
@@ -3184,7 +3214,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 --
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "desc", modifier, dept_belong_id, update_time, create_time, username, email, mobile, avatar, name, gender, remark, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-13 18:19:38.076953+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-13 18:19:38.077952+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
+pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-14 17:41:24.572592+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-14 17:41:24.57359+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
 \.
 
 
@@ -3343,6 +3373,10 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 43	TNUL	tnul	de11ac911cfd6db9418f519171f1b50ef0e59ec3	2022-07-12 16:43:23.183793+08
 45	LFAI	lfai	583b25c9db81dec60961cb160b4f76bf7d8471f1	2022-07-12 18:14:57.075169+08
 47	CTIO	ctio	1977d1ad58e9dbf5bafbeb389283bf041da05249	2022-07-13 09:39:26.210848+08
+54	RKRP	rkrp	912a7c6d175e3d2425370bcdd16cc85b96eb25ff	2022-07-14 09:38:57.08512+08
+56	EZQT	ezqt	144666fed478bebd2afa259ddf284118e721525d	2022-07-14 11:11:01.252529+08
+62	EZWR	ezwr	ce83b137e385ff00dfe049d3beb20db69d085a32	2022-07-14 17:35:59.048076+08
+64	UJMJ	ujmj	f57c103c026c7f4e4cbc217c6ada2ee3f3d0f4aa	2022-07-14 17:42:07.707325+08
 \.
 
 
@@ -3464,7 +3498,7 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 17, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 24, true);
 
 
 --
@@ -3478,7 +3512,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 84, true);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 221, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 240, true);
 
 
 --
@@ -3506,7 +3540,7 @@ SELECT pg_catalog.setval('public.api_system_role_id_seq', 1, true);
 -- Name: api_system_role_menus_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_role_menus_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_role_menus_id_seq', 73, true);
 
 
 --
@@ -3576,7 +3610,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 68, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 53, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 65, true);
 
 
 --
