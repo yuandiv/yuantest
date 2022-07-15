@@ -225,7 +225,7 @@
                <el-input v-model="form.key" :disabled="true" />
             </el-form-item>
             <el-form-item label="权限范围">
-               <el-select v-model="form.dataScope" @change="dataScopeSelectChange">
+               <el-select v-model="form.data_scope" @change="dataScopeSelectChange">
                   <el-option
                      v-for="item in dataScopeOptions"
                      :key="item.value"
@@ -234,7 +234,7 @@
                   ></el-option>
                </el-select>
             </el-form-item>
-            <el-form-item label="数据权限" v-show="form.dataScope == 2">
+            <el-form-item label="数据权限" v-show="form.data_scope == 4">
                <el-checkbox v-model="deptExpand" @change="handleCheckedTreeExpand($event, 'dept')">展开/折叠</el-checkbox>
                <el-checkbox v-model="deptNodeAll" @change="handleCheckedTreeNodeAll($event, 'dept')">全选/全不选</el-checkbox>
                <el-checkbox v-model="form.dept_check_strictly" @change="handleCheckedTreeConnect($event, 'dept')">父子联动</el-checkbox>
@@ -263,8 +263,10 @@
 
 <script setup name="Role">
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole } from "@/api/system/role";
-import { treeselect } from "@/api/system/menu";
-import { roleMenuTreeselect, roleDeptTreeselect} from "@/api/system/role";
+import { treeselect as menuTreeselect } from "@/api/system/menu";
+import { treeselect as deptTreeselect } from "@/api/system/dept";
+import { roleMenuTreeselect, roleDeptTreeselect } from "@/api/system/role";
+
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -292,11 +294,11 @@ const deptRef = ref(null);
 
 /** 数据范围选项*/
 const dataScopeOptions = ref([
-  { value: "1", label: "仅本人数据权限" },
-  { value: "2", label: "本部门及以下数据权限" },
-  { value: "3", label: "本部门数据权限" },
-  { value: "4", label: "全部数据权限" },
-  { value: "5", label: "自定数据权限" }, 
+  { value: "0", label: "仅本人数据权限" },
+  { value: "1", label: "本部门及以下数据权限" },
+  { value: "2", label: "本部门数据权限" },
+  { value: "3", label: "全部数据权限" },
+  { value: "4", label: "自定数据权限" }, 
 ]);
 
 const data = reactive({
@@ -339,9 +341,9 @@ function resetQuery() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const roleIds = row.id || ids.value;
-  proxy.$modal.confirm('是否确认删除角色编号为"' + roleIds + '"的数据项?').then(function () {
-    return delRole(roleIds);
+  const ids = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除角色编号为"' + ids + '"的数据项?').then(function () {
+    return delRole(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");
@@ -389,7 +391,7 @@ function handleAuthUser(row) {
 }
 /** 查询菜单树结构 */
 function getMenuTreeselect() {
-  treeselect().then(response => {
+  menuTreeselect().then(response => {
     menuOptions.value = response.data;
   });
 }
@@ -443,7 +445,7 @@ function handleUpdate(row) {
     open.value = true;
     nextTick(() => {
       roleMenu.then((res) => {
-        let checkedKeys = res.data[0].checkedKeys;
+        let checkedKeys = res.data[0].menu;
         checkedKeys.forEach((v) => {
           nextTick(() => {
             menuRef.value.setChecked(v, true, false);
@@ -536,7 +538,7 @@ function cancel() {
 }
 /** 选择角色权限范围触发 */
 function dataScopeSelectChange(value) {
-  if (value !== "2") {
+  if (value !== "4") {
     deptRef.value.setCheckedKeys([]);
   }
 }
@@ -551,7 +553,7 @@ function handleDataScope(row) {
       roleDeptTreeselect.then(res => {
         nextTick(() => {
           if (deptRef.value) {
-            deptRef.value.setCheckedKeys(res.data[0].checkedKeys);
+            deptRef.value.setCheckedKeys(res.data[0].dept);
           }
         });
       });

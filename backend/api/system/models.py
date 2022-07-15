@@ -125,19 +125,27 @@ class Dept(CoreModel):
         ordering = ('sort',)
 
 class Role(CoreModel):
-    admin = models.BooleanField(default=False, verbose_name="是否为admin", help_text="是否为admin")
-    key = models.CharField(max_length=64, unique=True,verbose_name="权限字符", help_text="权限字符")
     name = models.CharField(max_length=64, verbose_name="角色名称", help_text="角色名称")
+    key = models.CharField(max_length=64, unique=True,verbose_name="权限字符", help_text="权限字符")
     sort = models.IntegerField(default=1, verbose_name="角色顺序", help_text="角色顺序")
     status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
+    admin = models.BooleanField(default=False, verbose_name="是否为admin", help_text="是否为admin")
+    DATASCOPE_CHOICES = (
+        (0, "仅本人数据权限"),
+        (1, "本部门及以下数据权限"),
+        (2, "本部门数据权限"),
+        (3, "全部数据权限"),
+        (4, "自定数据权限"),
+    )
+    data_scope = models.IntegerField(default=0, choices=DATASCOPE_CHOICES, verbose_name="数据权限", help_text="数据权限范围")
+    remark = models.TextField(verbose_name="备注", help_text="备注", null=True, blank=True)
     dept = models.ManyToManyField(to='Dept', verbose_name='数据权限-关联部门', db_constraint=False, help_text="数据权限-关联部门")
-    dept_check_strictly = models.BooleanField(default=True, verbose_name="是否父子联动", help_text="是否父子联动")
     menu = models.ManyToManyField(to='Menu', verbose_name='关联菜单', db_constraint=False, help_text="关联菜单")
+    dept_check_strictly = models.BooleanField(default=True, verbose_name="是否父子联动", help_text="是否父子联动")
     menu_check_strictly = models.BooleanField(default=True, verbose_name="是否父子联动", help_text="是否父子联动")
     search = models.CharField(max_length=100, blank=True, null=True, verbose_name="查询", help_text="查询")
     del_flag = models.CharField(max_length=32, blank=True, null=True, verbose_name="删除标记", help_text="删除标记")
-    remark = models.TextField(verbose_name="备注", help_text="备注", null=True, blank=True)
-
+    
     class Meta:
         db_table = table_prefix + 'system_role'
         verbose_name = '角色表'

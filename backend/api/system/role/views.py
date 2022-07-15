@@ -21,15 +21,21 @@ class RoleViewSet(CustomModelViewSet):
     update_serializer_class = RoleCreateUpdateSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def get_menus(self, request, *args, **kwargs):
+    def getMenus(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的菜单"""
         queryset = Role.objects.filter(id=kwargs.get('pk'))
         serializer = RoleMenuTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def get_depts(self, request, *args, **kwargs):
+    def getDepts(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的菜单"""
         queryset = Role.objects.filter(id=kwargs.get('pk'))
         serializer = RoleDeptTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def dataScope(self, request, *args, **kwargs):
+        """通过角色id获取该角色用于的菜单"""
+        Role.objects.filter(id=request.data['id']).update(**request.data)
+        return JsonResponse(data=None, msg="修改ssdsdf")

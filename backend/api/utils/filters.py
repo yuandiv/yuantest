@@ -93,13 +93,13 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             # (2, "本部门数据权限"),
             # (3, "全部数据权限"),
             # (4, "自定数据权限")
-            role_list = request.user.role.filter(status=1).values('admin', 'data_range')
+            role_list = request.user.role.filter(status=1).values('admin', 'data_scope')
             dataScope_list = [] # 权限范围列表
             for ele in role_list:
                 # 判断用户是否为超级管理员角色/如果拥有[全部数据权限]则返回所有数据
-                if 3 == ele.get('data_range') or ele.get('admin') == True:
+                if 3 == ele.get('data_scope') or ele.get('admin') == True:
                     return queryset
-                dataScope_list.append(ele.get('data_range'))
+                dataScope_list.append(ele.get('data_scope'))
             dataScope_list = list(set(dataScope_list))
 
             # 4. 只为仅本人数据权限时只返回过滤本人数据，并且部门为自己本部门(考虑到用户会变部门，只能看当前用户所在的部门数据)

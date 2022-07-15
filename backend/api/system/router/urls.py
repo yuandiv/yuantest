@@ -10,6 +10,6 @@ router = routers.SimpleRouter()
 router.register('', RouterViewSet)
 
 urlpatterns = [ 
-        path('get_routers/', RouterViewSet.as_view({'get': 'get_routers'})),
+        path('getRouters/', RouterViewSet.as_view({'get': 'getRouters'})),
 ]
 urlpatterns += router.urls

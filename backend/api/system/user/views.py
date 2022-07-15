@@ -42,7 +42,7 @@ class UserViewSet(CustomModelViewSet):
                          'is_active': '帐号状态(启用/禁用)', 'password': '登录密码', 'dept': '部门ID', 'role': '角色ID'}
 
     @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
-    def get_info(self, request):
+    def getInfo(self, request):
         """获取当前用户信息"""
         user = request.user
         result = {
@@ -68,14 +68,14 @@ class UserViewSet(CustomModelViewSet):
         return JsonResponse(data=result, msg="获取成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[IsAuthenticated])
-    def update_info(self, request):
+    def updateInfo(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
         return JsonResponse(data=None, msg="修改成功")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
-    def change_password(self, request, *args, **kwargs):
+    def changePassword(self, request, *args, **kwargs):
         """密码修改"""
         instance = Users.objects.filter(id=kwargs.get('pk')).first()
         data = request.data
@@ -95,7 +95,7 @@ class UserViewSet(CustomModelViewSet):
             return JsonResponse(msg="未获取到用户")
 
     @action(methods=['PUT'], detail=False)
-    def reset_password(self, request, pk):
+    def resetPassword(self, request, pk):
         """
         密码重置
         """

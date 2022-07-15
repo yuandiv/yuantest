@@ -8,7 +8,8 @@ router = routers.SimpleRouter()
 router.register(r'', RoleViewSet)
 
 urlpatterns = [ 
-    path('get_menus/<int:pk>',RoleViewSet.as_view({'get': 'get_menus'})),
-    path('get_depts/<int:pk>',RoleViewSet.as_view({'get': 'get_depts'})),
+    path('getMenus/<int:pk>',RoleViewSet.as_view({'get': 'getMenus'})),
+    path('getDepts/<int:pk>',RoleViewSet.as_view({'get': 'getDepts'})),
+    path('dataScope',RoleViewSet.as_view({'put': 'dataScope'}))
 ]
 urlpatterns += router.urls

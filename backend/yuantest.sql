@@ -1608,7 +1608,8 @@ CREATE TABLE public.api_system_role (
     del_flag character varying(32),
     dept_check_strictly boolean NOT NULL,
     menu_check_strictly boolean NOT NULL,
-    search character varying(100)
+    search character varying(100),
+    data_scope integer NOT NULL
 );
 
 
@@ -1738,6 +1739,13 @@ COMMENT ON COLUMN public.api_system_role.menu_check_strictly IS '是否父子联
 --
 
 COMMENT ON COLUMN public.api_system_role.search IS '查询';
+
+
+--
+-- Name: COLUMN api_system_role.data_scope; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_role.data_scope IS '数据权限范围';
 
 
 --
@@ -2825,6 +2833,10 @@ COPY public.api_system_login_log (id, "desc", modifier, dept_belong_id, update_t
 22	\N	\N	\N	2022-07-14 17:09:58.332146+08	2022-07-14 17:09:58.332146+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 23	\N	\N	\N	2022-07-14 17:35:08.345195+08	2022-07-14 17:35:08.345195+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 24	\N	\N	\N	2022-07-14 17:41:24.745444+08	2022-07-14 17:41:24.745444+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+25	\N	\N	\N	2022-07-15 14:27:24.485556+08	2022-07-15 14:27:24.485556+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+26	\N	\N	\N	2022-07-15 16:32:31.328951+08	2022-07-15 16:32:31.328951+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+27	\N	\N	\N	2022-07-15 17:34:07.946967+08	2022-07-15 17:34:07.946967+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
+28	\N	\N	\N	2022-07-15 17:48:10.346725+08	2022-07-15 17:48:10.346725+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1
 \.
 
 
@@ -3165,6 +3177,30 @@ COPY public.api_system_operation_log (id, "desc", modifier, dept_belong_id, upda
 238	\N	\N	\N	2022-07-14 17:35:08.35417+08	2022-07-14 17:35:07.841706+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'IKOO', 'id': 63}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
 239	\N	\N	\N	2022-07-14 17:41:24.754421+08	2022-07-14 17:41:24.264125+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'YHAN', 'id': 65}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
 240	\N	\N	\N	2022-07-14 17:47:13.240198+08	2022-07-14 17:47:13.154425+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-14 16:10:51', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [], 'menu': [1, 5, 23]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+241	\N	\N	\N	2022-07-15 14:27:15.734533+08	2022-07-15 14:27:15.709454+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'QJMV', 'id': 69}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '验证码过期'}	False	\N
+242	\N	\N	\N	2022-07-15 14:27:24.497559+08	2022-07-15 14:27:23.808541+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'kuop', 'id': 70}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+243	\N	\N	\N	2022-07-15 15:25:47.303788+08	2022-07-15 15:25:47.181344+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-14 17:47:13', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [6], 'menu': [1, 5, 6, 23, 31]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+244	\N	\N	\N	2022-07-15 15:53:32.180636+08	2022-07-15 15:53:32.042938+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-15 15:25:47', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [6], 'menu': [1, 5, 23, 6, 31], 'menuIds': [1, 5, 6, 7, 23, 31, 35]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+245	\N	\N	\N	2022-07-15 15:53:51.09464+08	2022-07-15 15:53:50.975084+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-15 15:53:32', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [6], 'menu': [1, 5, 23, 6, 31], 'menuIds': [1, 5, 6, 7, 23, 31, 36, 4]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+246	\N	\N	\N	2022-07-15 15:58:29.521925+08	2022-07-15 15:58:29.38629+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-15 15:53:51', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [6], 'menu': [1, 5, 6, 7, 23, 31, 35]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+247	\N	\N	\N	2022-07-15 15:59:01.445425+08	2022-07-15 15:59:01.312745+08	角色表	/system/role/2/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-12 18:08:26', 'update_time': '2022-07-15 15:58:29', 'desc': None, 'modifier': '1', 'dept_belong_id': '1', 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': '0', 'remark': '普通角色', 'creator': 1, 'dept': [6], 'menu': [1, 5, 6, 7, 23, 31, 35, 37]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '更新成功'}	True	1
+248	\N	\N	\N	2022-07-15 16:32:31.338926+08	2022-07-15 16:32:30.842951+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'sorx', 'id': 71}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+249	\N	\N	\N	2022-07-15 16:40:07.30397+08	2022-07-15 16:40:07.246125+08	角色表	/system/role/2/	{}	DELETE	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '删除成功'}	True	1
+250	\N	\N	\N	2022-07-15 16:40:47.206385+08	2022-07-15 16:40:47.083713+08	角色表	/system/role/	{'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'menu': [1, 5, 23, 24, 25, 26, 27, 28, 29], 'dept': [], 'menu_check_strictly': True, 'dept_check_strictly': True}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1
+251	\N	\N	\N	2022-07-15 17:17:30.40216+08	2022-07-15 17:16:00.536385+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'remark': None, 'creator': 1, 'dept': [], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29], 'dataScope': '1'}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+252	\N	\N	\N	2022-07-15 17:18:33.5394+08	2022-07-15 17:17:40.939272+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'remark': None, 'creator': 1, 'dept': [1, 2, 4, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29], 'dataScope': '5'}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+253	\N	\N	\N	2022-07-15 17:30:36.642751+08	2022-07-15 17:18:58.565966+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'admin': False, 'key': 'common', 'name': '普通角色', 'sort': 2, 'status': '0', 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'remark': None, 'creator': 1, 'dept': [1, 2, 5, 6], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29], 'dataScope': '5'}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+254	\N	\N	\N	2022-07-15 17:34:07.954946+08	2022-07-15 17:34:07.02594+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'jfak', 'id': 73}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+255	\N	\N	\N	2022-07-15 17:36:44.963792+08	2022-07-15 17:36:44.942847+08	角色表	/system/role/data_scope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '1', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+256	\N	\N	\N	2022-07-15 17:37:39.328869+08	2022-07-15 17:37:39.306928+08	角色表	/system/role/data_scope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '5', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 4], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+257	\N	\N	\N	2022-07-15 17:48:10.3567+08	2022-07-15 17:48:09.777249+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'kapv', 'id': 76}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+258	\N	\N	\N	2022-07-15 18:00:13.438482+08	2022-07-15 18:00:13.405589+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1
+259	\N	\N	\N	2022-07-15 18:04:24.736757+08	2022-07-15 18:03:37.221433+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "'dict' object has no attribute 'id'"}	False	1
+260	\N	\N	\N	2022-07-15 18:05:29.439825+08	2022-07-15 18:04:44.793967+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "'dict' object has no attribute 'id'"}	False	1
+261	\N	\N	\N	2022-07-15 18:06:59.133419+08	2022-07-15 18:06:25.820901+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "'dict' object has no attribute 'id'"}	False	1
+262	\N	\N	\N	2022-07-15 18:07:16.598021+08	2022-07-15 18:07:16.520462+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "Role has no field named 'modifier_name'"}	False	1
+263	\N	\N	\N	2022-07-15 18:07:22.775701+08	2022-07-15 18:07:22.730822+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "Role has no field named 'modifier_name'"}	False	1
+264	\N	\N	\N	2022-07-15 18:16:18.188186+08	2022-07-15 18:07:44.448566+08	角色表	/system/role/dataScope	{'id': 2, 'modifier_name': None, 'creator_name': '', 'create_time': '2022-07-15 16:40:47', 'update_time': '2022-07-15 16:40:47', 'desc': None, 'modifier': '1', 'dept_belong_id': None, 'name': '普通角色', 'key': 'common', 'sort': 2, 'status': '0', 'admin': False, 'data_scope': '4', 'remark': None, 'dept_check_strictly': True, 'menu_check_strictly': True, 'search': None, 'del_flag': None, 'creator': 1, 'dept': [1, 2, 5], 'menu': [5, 23, 1, 24, 25, 26, 27, 28, 29]}	PUT	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': "Role has no field named 'modifier_name'"}	False	1
 \.
 
 
@@ -3184,9 +3220,9 @@ COPY public.api_system_post (id, "desc", modifier, dept_belong_id, update_time, 
 -- Data for Name: api_system_role; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search) FROM stdin;
-1	\N	1	1	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	t	超级管理员	1	0	t	t	\N
-2	\N	1	1	2022-07-14 17:47:13.19033+08	2022-07-12 18:08:26.243467+08	普通角色	common	2	0	f	普通角色	1	0	t	t	\N
+COPY public.api_system_role (id, "desc", modifier, dept_belong_id, update_time, create_time, name, key, sort, status, admin, remark, creator_id, del_flag, dept_check_strictly, menu_check_strictly, search, data_scope) FROM stdin;
+1	\N	1	1	2022-07-12 18:08:26.243467+08	2022-07-12 18:08:26.243467+08	超级管理员	admin	1	0	t	超级管理员	1	0	t	t	\N	0
+2	\N	1	\N	2022-07-15 16:40:47.11064+08	2022-07-15 16:40:47.11064+08	普通角色	common	2	0	f	\N	1	\N	t	t	\N	0
 \.
 
 
@@ -3203,9 +3239,15 @@ COPY public.api_system_role_dept (id, role_id, dept_id) FROM stdin;
 --
 
 COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
-1	2	1
-3	2	5
-18	2	23
+79	2	1
+80	2	5
+81	2	23
+82	2	24
+83	2	25
+84	2	26
+85	2	27
+86	2	28
+87	2	29
 \.
 
 
@@ -3214,7 +3256,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 --
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "desc", modifier, dept_belong_id, update_time, create_time, username, email, mobile, avatar, name, gender, remark, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-14 17:41:24.572592+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-14 17:41:24.57359+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
+pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-15 17:48:10.145264+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	\N	2022-07-15 17:48:10.146262+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N
 \.
 
 
@@ -3377,6 +3419,12 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 56	EZQT	ezqt	144666fed478bebd2afa259ddf284118e721525d	2022-07-14 11:11:01.252529+08
 62	EZWR	ezwr	ce83b137e385ff00dfe049d3beb20db69d085a32	2022-07-14 17:35:59.048076+08
 64	UJMJ	ujmj	f57c103c026c7f4e4cbc217c6ada2ee3f3d0f4aa	2022-07-14 17:42:07.707325+08
+66	JNVM	jnvm	07559bdf4f1cb76c09a3b9ebf00d39884d612263	2022-07-15 09:14:56.17681+08
+67	YQXL	yqxl	a410d6723bf31dc3148ad05ad4e5e8ff9af6568a	2022-07-15 09:15:04.836423+08
+68	YPSV	ypsv	4c790d64a1744e54d09e0cc76a908e60d3774be4	2022-07-15 14:20:23.604574+08
+72	OHXC	ohxc	d8e9e526334bd53117efb2e612916d8469a16db3	2022-07-15 17:31:38.2322+08
+74	PQZC	pqzc	b1ca8773ba6a8347d4379a438c150a475b7e4f75	2022-07-15 17:45:01.073357+08
+75	QETG	qetg	3281bf36ddd07d097b83b05adf80ff2fcd4ff057	2022-07-15 17:48:11.283488+08
 \.
 
 
@@ -3446,6 +3494,7 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 34	system	0017_rename_menus_role_menu_remove_role_depts_role_dept	2022-07-13 18:02:32.554555+08
 35	system	0018_remove_role_menu_role_menus	2022-07-13 18:02:32.659597+08
 36	system	0019_rename_menus_role_menu	2022-07-13 18:02:32.70436+08
+37	system	0020_role_data_scope	2022-07-15 17:32:26.371293+08
 \.
 
 
@@ -3498,7 +3547,7 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 24, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 28, true);
 
 
 --
@@ -3512,7 +3561,7 @@ SELECT pg_catalog.setval('public.api_system_menu_id_seq', 84, true);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 240, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 264, true);
 
 
 --
@@ -3533,14 +3582,14 @@ SELECT pg_catalog.setval('public.api_system_role_dept_id_seq', 1, false);
 -- Name: api_system_role_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_role_id_seq', 1, true);
+SELECT pg_catalog.setval('public.api_system_role_id_seq', 2, true);
 
 
 --
 -- Name: api_system_role_menus_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_role_menus_id_seq', 73, true);
+SELECT pg_catalog.setval('public.api_system_role_menus_id_seq', 87, true);
 
 
 --
@@ -3610,7 +3659,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 68, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 65, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 76, true);
 
 
 --
@@ -3624,7 +3673,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 17, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 36, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 37, true);
 
 
 --

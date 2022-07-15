@@ -27,12 +27,7 @@ class RoleMenuTreeselectSerializer(CustomModelSerializer):
     """
     树型菜单表的序列化器-角色维度
     """
-    checkedkeys = serializers.SerializerMethodField(read_only=True)
     menus = serializers.SerializerMethodField(read_only=True)
-
-    def get_checkedkeys(self,instance):
-        menu_list = Role.objects.filter(id=instance.id).values_list('menu', flat=True)
-        return menu_list
 
     def get_menus(self,instance):
         queryset = Menu.objects.all()
@@ -49,12 +44,7 @@ class RoleDeptTreeselectSerializer(CustomModelSerializer):
     """
     树型菜单表的序列化器-角色维度
     """
-    checkedkeys = serializers.SerializerMethodField(read_only=True)
     depts = serializers.SerializerMethodField(read_only=True)
-
-    def get_checkedkeys(self,instance):
-        dept_list = Role.objects.filter(id=instance.id).values_list('dept', flat=True)
-        return dept_list
 
     def get_depts(self,instance):
         queryset = Dept.objects.all()

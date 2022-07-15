@@ -114,7 +114,7 @@ export function authUserSelectAll(data) {
 // 根据角色ID查询菜单下拉树结构
 export function roleMenuTreeselect(id) {
   return request({
-    url: `/system/role/get_menus/${id}`,
+    url: `/system/role/getMenus/${id}`,
     method: 'get'
   })
 }
@@ -122,7 +122,7 @@ export function roleMenuTreeselect(id) {
 // 根据角色ID查询部门树结构
 export function roleDeptTreeselect(id) {
   return request({
-    url: `/system/role/get_depts/${id}`,
+    url: `/system/role/getDepts/${id}`,
     method: 'get'
   })
 }
