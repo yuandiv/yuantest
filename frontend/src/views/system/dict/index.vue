@@ -142,8 +142,8 @@
       </el-table>
 
       <pagination
-         v-show="queryParams.total > 0"
-         :total="queryParams.total"
+         v-show="total > 0"
+         :total="total"
          v-model:page="queryParams.page"
          v-model:limit="queryParams.limit"
          @pagination="getList"
@@ -219,7 +219,7 @@ function getList() {
   loading.value = true
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
     typeList.value = response.data.rows;
-    total.value = response.data.rows.total;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -241,7 +241,7 @@ function reset() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-//   queryParams.value.page = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -277,7 +277,7 @@ function submitForm() {
   proxy.$refs["dictRef"].validate(valid => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateType(form.value.id,form.value).then(response => {
+        updateType(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
