@@ -262,7 +262,7 @@
 </template>
 
 <script setup name="Role">
-import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole } from "@/api/system/role";
+import { addRole, changeRoleStatus, delRole, getRole, listRole, updateRole } from "@/api/system/role";
 import { treeselect as menuTreeselect } from "@/api/system/menu";
 import { treeselect as deptTreeselect } from "@/api/system/dept";
 import { roleMenuTreeselect, roleDeptTreeselect } from "@/api/system/role";
@@ -553,6 +553,7 @@ function handleDataScope(row) {
       roleDeptTreeselect.then(res => {
         nextTick(() => {
           if (deptRef.value) {
+            console.log(res.data[0].dept)
             deptRef.value.setCheckedKeys(res.data[0].dept);
           }
         });
@@ -565,7 +566,7 @@ function handleDataScope(row) {
 function submitDataScope() {
   if (form.value.id != undefined) {
     form.value.dept = getDeptAllCheckedKeys();
-    dataScope(form.value).then(response => {
+    updateRole(form.value).then(response => {
       proxy.$modal.msgSuccess("修改成功");
       openDataScope.value = false;
       getList();
