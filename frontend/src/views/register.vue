@@ -122,7 +122,7 @@ function handleRegister() {
   proxy.$refs.registerRef.validate(valid => {
     if (valid) {
       loading.value = true;
-      register(registerForm.value).then(res => {
+      register(registerForm.value).then(response => {
         const username = registerForm.value.username;
         ElMessageBox.alert("<font color='red'>恭喜你，您的账号 " + username + " 注册成功！</font>", "系统提示", {
           dangerouslyUseHTMLString: true,
@@ -141,11 +141,11 @@ function handleRegister() {
 }
 
 function getCode() {
-  getCodeImg().then(res => {
-    captchaEnabled.value = res.data.captchaEnabled === undefined ? true : res.data.captchaEnabled;
+  getCodeImg().then(response => {
+    captchaEnabled.value = response.data.captchaEnabled === undefined ? true : response.data.captchaEnabled;
     if (captchaEnabled.value) {
-      codeUrl.value = "data:image/gif;base64," + res.data.img;
-      registerForm.value.id = res.data.id;
+      codeUrl.value = "data:image/gif;base64," + response.data.img;
+      registerForm.value.id = response.data.id;
     }
   });
 }

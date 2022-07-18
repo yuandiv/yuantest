@@ -434,10 +434,10 @@ function getTreeselect() {
 /** 查询用户列表 */
 function getList() {
   loading.value = true;
-  listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(res => {
+  listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
     loading.value = false;
-    userList.value = res.data.rows;
-    total.value = res.total;
+    userList.value = response.data.rows;
+    total.value = response.data.total;
   });
 };
 /** 节点单击事件 */

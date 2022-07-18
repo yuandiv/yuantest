@@ -444,8 +444,8 @@ function handleUpdate(row) {
     form.value.sort = Number(form.value.sort);
     openMenuScope.value = true;
     nextTick(() => {
-      roleMenus.then((res) => {
-        let checkedKeys = res.data[0].menu;
+      roleMenus.then((response) => {
+        let checkedKeys = response.data[0].menu;
         checkedKeys.forEach((v) => {
           nextTick(() => {
             menuRef.value.setChecked(v, true, false);
@@ -552,8 +552,8 @@ function handleDataScope(row) {
     form.value.sort = Number(form.value.sort);
     openDeptScope.value = true;
     nextTick(() => {
-      roleDepts.then((res) => {
-        let checkedKeys = res.data[0].dept;
+      roleDepts.then((response) => {
+        let checkedKeys = response.data[0].dept;
         checkedKeys.forEach((v) => {
           nextTick(() => {
             deptRef.value.setChecked(v, true, false);
