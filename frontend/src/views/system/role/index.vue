@@ -160,7 +160,7 @@
       />
 
       <!-- 添加或修改角色配置对话框 -->
-      <el-dialog :title="title" v-model="open" width="500px" append-to-body>
+      <el-dialog :title="title" v-model="openMenuScope" width="500px" append-to-body>
          <el-form ref="roleRef" :model="form" :rules="rules" label-width="100px">
             <el-form-item label="角色名称" prop="name">
                <el-input v-model="form.name" placeholder="请输入角色名称" />
@@ -196,6 +196,7 @@
                   class="tree-border"
                   :data="menuOptions"
                   show-checkbox
+                  default-expand-all
                   ref="menuRef"
                   node-key="id"
                   :check-strictly="!form.menu_check_strictly"
@@ -216,7 +217,7 @@
       </el-dialog>
 
       <!-- 分配角色数据权限对话框 -->
-      <el-dialog :title="title" v-model="openDataScope" width="500px" append-to-body>
+      <el-dialog :title="title" v-model="openDeptScope" width="500px" append-to-body>
          <el-form :model="form" label-width="80px">
             <el-form-item label="角色名称">
                <el-input v-model="form.name" :disabled="true" />
@@ -271,9 +272,7 @@ import { roleMenuTreeselect, roleDeptTreeselect } from "@/api/system/role";
 const router = useRouter();
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
-
 const roleList = ref([]);
-const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
 const ids = ref([]);
@@ -283,12 +282,13 @@ const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
 const menuOptions = ref([]);
-const menuExpand = ref(false);
+const menuExpand = ref(true);
 const menuNodeAll = ref(false);
 const deptExpand = ref(true);
 const deptNodeAll = ref(false);
 const deptOptions = ref([]);
-const openDataScope = ref(false);
+const openMenuScope = ref(false);
+const openDeptScope = ref(false);
 const menuRef = ref(null);
 const deptRef = ref(null);
 
@@ -409,7 +409,7 @@ function reset() {
   if (menuRef.value != undefined) {
     menuRef.value.setCheckedKeys([]);
   }
-  menuExpand.value = false;
+  menuExpand.value = true;
   menuNodeAll.value = false;
   deptExpand.value = true;
   deptNodeAll.value = false;
@@ -431,20 +431,20 @@ function reset() {
 function handleAdd() {
   reset();
   getMenuTreeselect();
-  open.value = true;
+  openMenuScope.value = true;
   title.value = "添加角色";
 }
 /** 修改角色 */
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  const roleMenu = getRoleMenuTreeselect(id);
+  const roleMenus = getRoleMenuTreeselect(id);
   getRole(id).then(response => {
     form.value = response.data;
     form.value.sort = Number(form.value.sort);
-    open.value = true;
+    openMenuScope.value = true;
     nextTick(() => {
-      roleMenu.then((res) => {
+      roleMenus.then((res) => {
         let checkedKeys = res.data[0].menu;
         checkedKeys.forEach((v) => {
           nextTick(() => {
@@ -517,14 +517,14 @@ function submitForm() {
         form.value.menu = getMenuAllCheckedKeys();
         updateRole(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
+          openMenuScope.value = false;
           getList();
         });
       } else {
         form.value.menu = getMenuAllCheckedKeys();
         addRole(form.value).then(response => {
           proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
+          openMenuScope.value = false;
           getList();
         });
       }
@@ -533,7 +533,7 @@ function submitForm() {
 }
 /** 取消按钮 */
 function cancel() {
-  open.value = false;
+  openMenuScope.value = false;
   reset();
 }
 /** 选择角色权限范围触发 */
@@ -545,17 +545,19 @@ function dataScopeSelectChange(value) {
 /** 分配数据权限操作 */
 function handleDataScope(row) {
   reset();
-  const roleDeptTreeselect = getRoleDeptTreeselect(row.id);
-  getRole(row.id).then(response => {
+  const id = row.id || ids.value;
+  const roleDepts = getRoleDeptTreeselect(id);
+  getRole(id).then(response => {
     form.value = response.data;
-    openDataScope.value = true;
+    form.value.sort = Number(form.value.sort);
+    openDeptScope.value = true;
     nextTick(() => {
-      roleDeptTreeselect.then(res => {
-        nextTick(() => {
-          if (deptRef.value) {
-            console.log(res.data[0].dept)
-            deptRef.value.setCheckedKeys(res.data[0].dept);
-          }
+      roleDepts.then((res) => {
+        let checkedKeys = res.data[0].dept;
+        checkedKeys.forEach((v) => {
+          nextTick(() => {
+            deptRef.value.setChecked(v, true, false);
+          });
         });
       });
     });
@@ -568,14 +570,14 @@ function submitDataScope() {
     form.value.dept = getDeptAllCheckedKeys();
     updateRole(form.value).then(response => {
       proxy.$modal.msgSuccess("修改成功");
-      openDataScope.value = false;
+      openDeptScope.value = false;
       getList();
     });
   }
 }
 /** 取消按钮（数据权限）*/
 function cancelDataScope() {
-  openDataScope.value = false;
+  openDeptScope.value = false;
   reset();
 }
 
