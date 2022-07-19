@@ -3,16 +3,36 @@
 import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
-from api.system.models import Users
+from api.system.models import Users,Dept,Post,Role
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
-from api.system.dept.serializers import *
+from api.system.dept.serializers import DeptSerializer
+from api.system.post.serializers import PostSerializer
+from api.system.role.serializers import RoleSerializer
 
 class UserSerializer(CustomModelSerializer):
     """
     用户管理-序列化器
     """
+    depts = serializers.SerializerMethodField(read_only=True)
+    roles = serializers.SerializerMethodField(read_only=True)
+    posts = serializers.SerializerMethodField(read_only=True)
+
+    def get_depts(self,instance):
+        queryset = Dept.objects.filter(id=instance.dept.id)
+        serializer = DeptSerializer(queryset, many=True, request=self.request)
+        return serializer.data
+    
+    def get_roles(self,instance):
+        queryset = Role.objects.all()
+        serializer = RoleSerializer(queryset, many=True, request=self.request)
+        return serializer.data
+
+    def get_posts(self,instance):
+        queryset = Post.objects.all()
+        serializer = PostSerializer(queryset, many=True, request=self.request)
+        return serializer.data
 
     class Meta:
         model = Users

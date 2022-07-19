@@ -27,7 +27,7 @@
          <el-table @row-click="clickRow" ref="refTable" :data="userList" @selection-change="handleSelectionChange" height="260px">
             <el-table-column type="selection" width="55"></el-table-column>
             <el-table-column label="用户名称" prop="username" :show-overflow-tooltip="true" />
-            <el-table-column label="用户昵称" prop="nickname" :show-overflow-tooltip="true" />
+            <el-table-column label="用户昵称" prop="name" :show-overflow-tooltip="true" />
             <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
             <el-table-column label="手机" prop="mobile" :show-overflow-tooltip="true" />
             <el-table-column label="状态" align="center" prop="status">

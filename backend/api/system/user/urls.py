@@ -13,6 +13,7 @@ urlpatterns = [
     path('export', UserViewSet.as_view({'post': 'export_data', })),
     path('import',UserViewSet.as_view({'get': 'import_data', 'post': 'import_data'})),  
     path('changePassword/<int:pk>',UserViewSet.as_view({'put': 'changePassword'})),
+    path('<int:pk>/changeStatus',UserViewSet.as_view({'put': 'changeStatus'})),
     path('resetPassword/<int:pk>',UserViewSet.as_view({'put': 'resetPassword'})),
 ]
 urlpatterns += router.urls

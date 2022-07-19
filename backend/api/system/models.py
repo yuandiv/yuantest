@@ -20,6 +20,7 @@ class Users(AbstractUser, CoreModel):
     post = models.ManyToManyField(to='Post', verbose_name='关联岗位', db_constraint=False, help_text="关联岗位")
     role = models.ManyToManyField(to='Role', verbose_name='关联角色', db_constraint=False, help_text="关联角色")
     dept = models.ForeignKey(to='Dept', verbose_name='所属部门', on_delete=models.PROTECT, db_constraint=False, null=True, blank=True, help_text="关联部门")
+    status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     remark = models.TextField(verbose_name="备注", help_text="备注", null=True, blank=True)
 
     def set_password(self, raw_password):

@@ -94,6 +94,18 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
+    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    def changeStatus(self, request, *args, **kwargs):
+        """修改状态"""
+        instance = Users.objects.filter(id=kwargs.get('pk')).first()
+        data = request.data
+        if instance:
+            instance.status = data['status']
+            instance.save()
+            return JsonResponse(data={'status':instance.status}, msg="修改成功")
+        else:
+            return JsonResponse(msg="修改失败")
+
     @action(methods=['PUT'], detail=False)
     def resetPassword(self, request, pk):
         """

@@ -13,7 +13,7 @@ export function listUser(query) {
 // 查询用户详细
 export function getUser(id) {
   return request({
-    url: '/system/user/' + parseStrEmpty(id),
+    url: `/system/user/${parseStrEmpty(id)}/`,
     method: 'get'
   })
 }
@@ -30,7 +30,7 @@ export function addUser(data) {
 // 修改用户
 export function updateUser(data) {
   return request({
-    url: '/system/user',
+    url: `/system/user/${data.id}`,
     method: 'put',
     data: data
   })
@@ -39,7 +39,7 @@ export function updateUser(data) {
 // 删除用户
 export function delUser(id) {
   return request({
-    url: '/system/user/' + id,
+    url: `/system/user/${id}/`,
     method: 'delete'
   })
 }
@@ -58,13 +58,9 @@ export function resetUserPwd(id, password) {
 }
 
 // 用户状态修改
-export function changeUserStatus(id, status) {
-  const data = {
-    id,
-    status
-  }
+export function changeUserStatus(data) {
   return request({
-    url: '/system/user/changeStatus',
+    url: `/system/user/${data.id}/changeStatus`,
     method: 'put',
     data: data
   })
