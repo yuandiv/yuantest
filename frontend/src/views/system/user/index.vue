@@ -133,7 +133,7 @@
                <el-table-column label="用户编号" align="center" key="id" prop="id" v-if="columns[0].visible" />
                <el-table-column label="用户名称" align="center" key="username" prop="username" v-if="columns[1].visible" :show-overflow-tooltip="true" />
                <el-table-column label="用户昵称" align="center" key="name" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true" />
-               <el-table-column label="部门" align="center" key="deptName" prop="depts[0].name" v-if="columns[3].visible" :show-overflow-tooltip="true" />
+               <el-table-column label="部门" align="center" key="deptName" prop="deptName" v-if="columns[3].visible" :show-overflow-tooltip="true" />
                <el-table-column label="手机号码" align="center" key="mobile" prop="mobile" v-if="columns[4].visible" width="120" />
                <el-table-column label="状态" align="center" key="status" v-if="columns[5].visible">
                   <template #default="scope">
@@ -145,9 +145,9 @@
                      ></el-switch>
                   </template>
                </el-table-column>
-               <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" width="160">
+               <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[6].visible" width="160">
                   <template #default="scope">
-                     <span>{{ parseTime(scope.row.create_time) }}</span>
+                     <span>{{ parseTime(scope.row.createTime) }}</span>
                   </template>
                </el-table-column>
                <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
@@ -248,10 +248,10 @@
                   <el-form-item label="用户性别">
                      <el-select v-model="form.gender" placeholder="请选择">
                         <el-option
-                           v-for="dict in sys_user_sex"
-                           :key="dict.value"
-                           :label="dict.label"
-                           :value="dict.value"
+                           v-for="item in sys_user_sex"
+                           :key="item.value"
+                           :label="item.label"
+                           :value="item.value"
                         ></el-option>
                      </el-select>
                   </el-form-item>
@@ -351,7 +351,10 @@
 <script setup name="User">
 import { getToken } from "@/utils/auth";
 import { treeselect } from "@/api/system/dept";
+import { listRole } from "@/api/system/role";
+import { listPost } from "@/api/system/post";
 import { changeUserStatus, listUser, resetUserPwd, delUser, getUser, updateUser, addUser } from "@/api/system/user";
+
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -418,6 +421,23 @@ const data = reactive({
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+/** 查询所有可用角色 **/
+function getRoles() {
+  return listRole().then(response => {
+    roleOptions.value = response.data.rows;
+    return response;
+  });
+}
+
+/** 查询所有可用岗位 **/
+function getPosts() {
+  return listPost().then(response => {
+    postOptions.value = response.data.rows;
+    return response;
+  });
+}
+
 
 /** 通过条件过滤节点  */
 const filterNode = (value, data) => {
@@ -513,7 +533,8 @@ function handleResetPwd(row) {
     inputPattern: /^.{5,20}$/,
     inputErrorMessage: "用户密码长度必须介于 5 和 20 之间",
   }).then(({ value }) => {
-    resetUserPwd(row.id, value).then(response => {
+    row.password  = value
+    resetUserPwd(row).then(response => {
       proxy.$modal.msgSuccess("修改成功，新密码是：" + value);
     });
   }).catch(() => {});
@@ -587,8 +608,8 @@ function handleAdd() {
   reset();
   initTreeData();
   getUser().then(response => {
-    postOptions.value = response.posts;
-    roleOptions.value = response.roles;
+    getRoles();
+    getPosts();
     open.value = true;
     title.value = "添加用户";
     form.value.password = initPassword.value;
@@ -600,10 +621,9 @@ function handleUpdate(row) {
   initTreeData();
   const id = row.id || ids.value;
   getUser(id).then(response => {
-   console.log(response)
     form.value = response.data;
-    postOptions.value = response.data.posts;
-    roleOptions.value = response.data.roles;
+    getRoles();
+    getPosts();
     form.value.post = response.data.post;
     form.value.role = response.data.role;
     open.value = true;

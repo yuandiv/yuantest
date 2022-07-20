@@ -12,11 +12,7 @@ class Users(AbstractUser, CoreModel):
     mobile = models.CharField(max_length=255, verbose_name="电话", null=True, blank=True, help_text="电话")
     avatar = models.CharField(max_length=255, verbose_name="头像", null=True, blank=True, help_text="头像")
     name = models.CharField(max_length=40, verbose_name="姓名", help_text="姓名")
-    GENDER_CHOICES = (
-        (0, "女"),
-        (1, "男"),
-    )
-    gender = models.IntegerField(choices=GENDER_CHOICES, default=1, verbose_name="性别", null=True, blank=True, help_text="性别")
+    gender = models.CharField(max_length=32, default="2", verbose_name="性别", help_text="性别")
     post = models.ManyToManyField(to='Post', verbose_name='关联岗位', db_constraint=False, help_text="关联岗位")
     role = models.ManyToManyField(to='Role', verbose_name='关联角色', db_constraint=False, help_text="关联角色")
     dept = models.ForeignKey(to='Dept', verbose_name='所属部门', on_delete=models.PROTECT, db_constraint=False, null=True, blank=True, help_text="关联部门")
@@ -30,7 +26,7 @@ class Users(AbstractUser, CoreModel):
         db_table = table_prefix + "system_users"
         verbose_name = '用户表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-createTime',)
 
 class Post(CoreModel):
     name = models.CharField(null=False, max_length=64,verbose_name="岗位名称", help_text="岗位名称")
@@ -168,7 +164,7 @@ class WhiteList(CoreModel):
         db_table = table_prefix + "system_white_list"
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-createTime',)
 
 class Config(CoreModel):
     name = models.CharField(default="", max_length=100, verbose_name="参数名称", help_text="参数名称")
@@ -211,7 +207,7 @@ class LoginLog(CoreModel):
         db_table = table_prefix + 'system_login_log'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-createTime',)
 
 class OperationLog(CoreModel):
     request_modular = models.CharField(max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
@@ -230,7 +226,7 @@ class OperationLog(CoreModel):
         db_table = table_prefix + 'system_operation_log'
         verbose_name = '操作日志'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-createTime',)
 
 def media_file_name(instance, filename):
     h = instance.md5sum
@@ -254,4 +250,4 @@ class FileList(CoreModel):
         db_table = table_prefix + 'system_file_list'
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-createTime',)

@@ -21,7 +21,7 @@ export function getUser(id) {
 // 新增用户
 export function addUser(data) {
   return request({
-    url: '/system/user',
+    url: '/system/user/',
     method: 'post',
     data: data
   })
@@ -30,7 +30,7 @@ export function addUser(data) {
 // 修改用户
 export function updateUser(data) {
   return request({
-    url: `/system/user/${data.id}`,
+    url: `/system/user/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -45,13 +45,9 @@ export function delUser(id) {
 }
 
 // 用户密码重置
-export function resetUserPwd(id, password) {
-  const data = {
-    id,
-    password
-  }
+export function resetUserPwd(data) {
   return request({
-    url: '/system/user/resetPwd',
+    url: `/system/user/${data.id}/resetPassword`,
     method: 'put',
     data: data
   })
@@ -108,7 +104,7 @@ export function uploadAvatar(data) {
 // 查询授权角色
 export function getAuthRole(id) {
   return request({
-    url: '/system/user/authRole/' + id,
+    url: `/system/user/${id}/authRole/`,
     method: 'get'
   })
 }
@@ -116,7 +112,7 @@ export function getAuthRole(id) {
 // 保存授权角色
 export function updateAuthRole(data) {
   return request({
-    url: '/system/user/authRole',
+    url: `/system/user/${data.id}/authRole/`,
     method: 'put',
     params: data
   })

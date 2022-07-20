@@ -52,7 +52,7 @@ class UserViewSet(CustomModelViewSet):
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'createBy': user.creator,
-                'createTime': user.create_time,
+                'createTime': user.createTime,
                 'delFlag': '0',
                 # 'dept': {
                 #     'parent': user.dept.parent,
@@ -98,9 +98,8 @@ class UserViewSet(CustomModelViewSet):
     def changeStatus(self, request, *args, **kwargs):
         """修改状态"""
         instance = Users.objects.filter(id=kwargs.get('pk')).first()
-        data = request.data
         if instance:
-            instance.status = data['status']
+            instance.status = request.data['status']
             instance.save()
             return JsonResponse(data={'status':instance.status}, msg="修改成功")
         else:

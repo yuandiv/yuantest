@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from dataclasses import fields
 import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
@@ -15,24 +16,7 @@ class UserSerializer(CustomModelSerializer):
     """
     用户管理-序列化器
     """
-    depts = serializers.SerializerMethodField(read_only=True)
-    roles = serializers.SerializerMethodField(read_only=True)
-    posts = serializers.SerializerMethodField(read_only=True)
-
-    def get_depts(self,instance):
-        queryset = Dept.objects.filter(id=instance.dept.id)
-        serializer = DeptSerializer(queryset, many=True, request=self.request)
-        return serializer.data
-    
-    def get_roles(self,instance):
-        queryset = Role.objects.all()
-        serializer = RoleSerializer(queryset, many=True, request=self.request)
-        return serializer.data
-
-    def get_posts(self,instance):
-        queryset = Post.objects.all()
-        serializer = PostSerializer(queryset, many=True, request=self.request)
-        return serializer.data
+    deptName = serializers.CharField(source='dept.name', default='')
 
     class Meta:
         model = Users
@@ -42,6 +26,16 @@ class UserSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
+class UserAuthRoleSerializer(CustomModelSerializer):
+    user = UserSerializer()
+
+    class Meta:
+        model = Users
+        read_only_fields = ["id"]
+        exclude = ['password']
+        extra_kwargs = {
+            'post': {'required': False},
+        }
 
 class UserCreateSerializer(CustomModelSerializer):
     """
