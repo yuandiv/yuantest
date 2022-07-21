@@ -21,14 +21,14 @@ class RoleViewSet(CustomModelViewSet):
     update_serializer_class = RoleCreateUpdateSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def getMenus(self, request, *args, **kwargs):
+    def get_menus(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的菜单"""
         queryset = Role.objects.filter(id=kwargs.get('pk'))
         serializer = RoleMenuTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def getDepts(self, request, *args, **kwargs):
+    def get_depts(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的菜单"""
         queryset = Role.objects.filter(id=kwargs.get('pk'))
         serializer = RoleDeptTreeselectSerializer(queryset, many=True)

@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from dataclasses import fields
 import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
@@ -16,7 +15,13 @@ class UserSerializer(CustomModelSerializer):
     """
     用户管理-序列化器
     """
-    deptName = serializers.CharField(source='dept.name', default='')
+    dept_id = serializers.IntegerField()
+    dept = serializers.SerializerMethodField(read_only=True)
+
+    def get_dept(self,instance):
+        queryset = Dept.objects.filter(id=instance.dept.id)
+        serializer = DeptSerializer(queryset, many=True, request=self.request)
+        return serializer.data[0]    
 
     class Meta:
         model = Users

@@ -19,7 +19,7 @@ class RouterViewSet(CustomModelViewSet):
     serializer_class = RouterSerializer
 
     @action(methods=['GET'], detail=True, permission_classes=[])
-    def getRouters(self, request):
+    def get_routers(self, request):
         """用于前端获取当前角色的路由"""
         user = request.user
         queryset = self.queryset.filter(parent=None)

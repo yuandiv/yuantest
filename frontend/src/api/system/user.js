@@ -30,7 +30,7 @@ export function addUser(data) {
 // 修改用户
 export function updateUser(data) {
   return request({
-    url: `/system/user/${data.id}/`,
+    url: `/system/user/${id}/`,
     method: 'put',
     data: data
   })
@@ -47,7 +47,7 @@ export function delUser(id) {
 // 用户密码重置
 export function resetUserPwd(data) {
   return request({
-    url: `/system/user/${data.id}/resetPassword`,
+    url: `/system/user/${data.id}/reset_password`,
     method: 'put',
     data: data
   })
@@ -56,7 +56,7 @@ export function resetUserPwd(data) {
 // 用户状态修改
 export function changeUserStatus(data) {
   return request({
-    url: `/system/user/${data.id}/changeStatus`,
+    url: `/system/user/${data.id}/change_status`,
     method: 'put',
     data: data
   })
@@ -98,22 +98,5 @@ export function uploadAvatar(data) {
     url: '/system/user/profile/avatar',
     method: 'post',
     data: data
-  })
-}
-
-// 查询授权角色
-export function getAuthRole(id) {
-  return request({
-    url: `/system/user/${id}/authRole/`,
-    method: 'get'
-  })
-}
-
-// 保存授权角色
-export function updateAuthRole(data) {
-  return request({
-    url: `/system/user/${data.id}/authRole/`,
-    method: 'put',
-    params: data
   })
 }

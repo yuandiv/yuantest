@@ -52,7 +52,7 @@ class UserViewSet(CustomModelViewSet):
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'createBy': user.creator,
-                'createTime': user.createTime,
+                'create_time': user.create_time,
                 'delFlag': '0',
                 # 'dept': {
                 #     'parent': user.dept.parent,
@@ -75,7 +75,7 @@ class UserViewSet(CustomModelViewSet):
         return JsonResponse(data=None, msg="修改成功")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
-    def changePassword(self, request, *args, **kwargs):
+    def change_password(self, request, *args, **kwargs):
         """密码修改"""
         instance = Users.objects.filter(id=kwargs.get('pk')).first()
         data = request.data
@@ -95,7 +95,7 @@ class UserViewSet(CustomModelViewSet):
             return JsonResponse(msg="未获取到用户")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
-    def changeStatus(self, request, *args, **kwargs):
+    def change_status(self, request, *args, **kwargs):
         """修改状态"""
         instance = Users.objects.filter(id=kwargs.get('pk')).first()
         if instance:
@@ -106,7 +106,7 @@ class UserViewSet(CustomModelViewSet):
             return JsonResponse(msg="修改失败")
 
     @action(methods=['PUT'], detail=False)
-    def resetPassword(self, request, pk):
+    def reset_password(self, request, pk):
         """
         密码重置
         """

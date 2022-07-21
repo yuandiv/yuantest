@@ -1284,7 +1284,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "重置密码",
                 "value": "ResetPwd",
-                "api": "/api/system/user/resetPassword/{id}/",
+                "api": "/api/system/user/reset_password/{id}/",
                 "method": 2,
                 "creator_id": 1,
                 "menu_id": 3
