@@ -59,7 +59,7 @@
       <el-table v-loading="loading" :data="userList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column label="用户名称" prop="username" :show-overflow-tooltip="true" />
-         <el-table-column label="用户昵称" prop="nickName" :show-overflow-tooltip="true" />
+         <el-table-column label="用户昵称" prop="name" :show-overflow-tooltip="true" />
          <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
          <el-table-column label="手机" prop="mobile" :show-overflow-tooltip="true" />
          <el-table-column label="状态" align="center" prop="status">
@@ -98,6 +98,7 @@
 <script setup name="AuthUser">
 import selectUser from "./selectUser";
 import { allocatedUserList, authUserCancel, authUserCancelAll } from "@/api/system/role";
+import { listUser, updateUser } from "@/api/system/user";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -121,9 +122,9 @@ const queryParams = reactive({
 /** 查询授权用户列表 */
 function getList() {
   loading.value = true;
-  allocatedUserList(queryParams).then(response => {
-    userList.value = response.rows;
-    total.value = response.total;
+  listUser(queryParams).then(response => {
+    userList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }

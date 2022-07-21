@@ -60,6 +60,7 @@
 
 <script setup name="SelectUser">
 import { authUserSelectAll, unallocatedUserList } from "@/api/system/role";
+import { listUser, updateUser } from "@/api/system/user";
 
 const props = defineProps({
   roleId: {
@@ -99,7 +100,7 @@ function handleSelectionChange(selection) {
 }
 // 查询表数据
 function getList() {
-  unallocatedUserList(queryParams).then(response => {
+  listUser(queryParams).then(response => {
     userList.value = response.data.rows;
     total.value = response.data.total;
   });
