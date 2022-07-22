@@ -28,7 +28,6 @@ class RoleAuthUserSerializer(CustomModelSerializer):
     """
     角色-序列化器
     """
-    users = UserSerializer(many=True,read_only=True)
 
     class Meta:
         model = Role

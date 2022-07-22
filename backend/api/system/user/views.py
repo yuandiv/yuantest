@@ -42,7 +42,7 @@ class UserViewSet(CustomModelViewSet):
                          'is_active': '帐号状态(启用/禁用)', 'password': '登录密码', 'dept': '部门ID', 'role': '角色ID'}
 
     @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
-    def getInfo(self, request):
+    def get_info(self, request):
         """获取当前用户信息"""
         user = request.user
         result = {
@@ -68,7 +68,7 @@ class UserViewSet(CustomModelViewSet):
         return JsonResponse(data=result, msg="获取成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[IsAuthenticated])
-    def updateInfo(self, request):
+    def update_info(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
@@ -123,3 +123,5 @@ class UserViewSet(CustomModelViewSet):
                 return JsonResponse(data=None, msg="修改成功")
         else:
             return JsonResponse(msg="未获取到用户")
+
+    

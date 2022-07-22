@@ -8,8 +8,8 @@ router = routers.SimpleRouter()
 router.register(r'', UserViewSet)
 
 urlpatterns = [ 
-    path('getInfo',UserViewSet.as_view({'get': 'getInfo'})),
-    path('updateInfo',UserViewSet.as_view({'put': 'updateInfo'})),
+    path('get_info',UserViewSet.as_view({'get': 'get_info'})),
+    path('update_info',UserViewSet.as_view({'put': 'update_info'})),
     path('export', UserViewSet.as_view({'post': 'export', })),
     path('import',UserViewSet.as_view({'get': 'import', 'post': 'import'})),  
     path('<int:pk>/change_password',UserViewSet.as_view({'put': 'change_password'})),
