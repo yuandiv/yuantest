@@ -37,15 +37,11 @@ export function updateRole(data) {
 }
 
 // 角色状态修改
-export function changeRoleStatus(id, status) {
-  const data = {
-    id,
-    status
-  }
+export function changeRoleStatus(id,status) {
   return request({
-    url: '/system/role/changeStatus',
+    url: `/system/role/${id}/change_status`,
     method: 'put',
-    data: data
+    data: status
   })
 }
 

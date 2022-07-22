@@ -31,16 +31,6 @@ class UserSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
-class UserAuthRoleSerializer(CustomModelSerializer):
-    user = UserSerializer()
-
-    class Meta:
-        model = Users
-        read_only_fields = ["id"]
-        exclude = ['password']
-        extra_kwargs = {
-            'post': {'required': False},
-        }
 
 class UserCreateSerializer(CustomModelSerializer):
     """

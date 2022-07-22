@@ -499,7 +499,7 @@ function handleExport() {
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
   proxy.$modal.confirm('确认要"' + text + '""' + row.username + '"用户吗?').then(function () {
-    return changeUserStatus(row);
+    return changeUserStatus(row.id,row.status);
   }).then(() => {
     proxy.$modal.msgSuccess(text + "成功");
   }).catch(function () {

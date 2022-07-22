@@ -28,7 +28,7 @@ export function addUser(data) {
 }
 
 // 修改用户
-export function updateUser(data) {
+export function updateUser(id, data) {
   return request({
     url: `/system/user/${id}/`,
     method: 'put',
@@ -54,11 +54,11 @@ export function resetUserPwd(data) {
 }
 
 // 用户状态修改
-export function changeUserStatus(data) {
+export function changeUserStatus(id,status) {
   return request({
-    url: `/system/user/${data.id}/change_status`,
+    url: `/system/user/${id}/change_status`,
     method: 'put',
-    data: data
+    data: status
   })
 }
 
