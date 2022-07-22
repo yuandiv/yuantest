@@ -98,7 +98,6 @@
 <script setup name="AuthUser">
 import selectUser from "./selectUser";
 import { allocatedUserList, authUserCancel, authUserCancelAll } from "@/api/system/role";
-import { listUser, updateUser } from "@/api/system/user";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -122,7 +121,7 @@ const queryParams = reactive({
 /** 查询授权用户列表 */
 function getList() {
   loading.value = true;
-  listUser(queryParams).then(response => {
+  allocatedUserList(queryParams).then(response => {
     userList.value = response.data.rows;
     total.value = response.data.total;
     loading.value = false;

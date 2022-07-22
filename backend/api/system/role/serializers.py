@@ -6,6 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from api.utils.serializers import CustomModelSerializer
 from api.system.menu.serializers import MenuSerializer,MenuTreeSelectSerializer
 from api.system.dept.serializers import DeptSerializer,DeptTreeSelectSerializer
+from api.system.user.serializers import UserSerializer
 from api.utils.validator import CustomUniqueValidator
 from api.utils.serializers import CustomModelSerializer
 from api.utils.json_response import JsonResponse
@@ -17,6 +18,17 @@ class RoleSerializer(CustomModelSerializer):
     """
     角色-序列化器
     """
+
+    class Meta:
+        model = Role
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class RoleAuthUserSerializer(CustomModelSerializer):
+    """
+    角色-序列化器
+    """
+    users = UserSerializer(many=True,read_only=True)
 
     class Meta:
         model = Role

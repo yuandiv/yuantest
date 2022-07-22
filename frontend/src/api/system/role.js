@@ -56,7 +56,7 @@ export function delRole(id) {
 // 查询角色已授权用户列表
 export function allocatedUserList(query) {
   return request({
-    url: '/system/role/authUser/allocatedList',
+    url: '/system/role/auth/allocated_list',
     method: 'get',
     params: query
   })
@@ -65,7 +65,7 @@ export function allocatedUserList(query) {
 // 查询角色未授权用户列表
 export function unallocatedUserList(query) {
   return request({
-    url: '/system/role/authUser/unallocatedList',
+    url: '/system/role/auth/unallocated_list',
     method: 'get',
     params: query
   })
@@ -74,7 +74,7 @@ export function unallocatedUserList(query) {
 // 取消用户授权角色
 export function authUserCancel(data) {
   return request({
-    url: '/system/role/authUser/cancel',
+    url: '/system/role/auth/cancel',
     method: 'put',
     data: data
   })
@@ -83,7 +83,7 @@ export function authUserCancel(data) {
 // 批量取消用户授权角色
 export function authUserCancelAll(data) {
   return request({
-    url: '/system/role/authUser/cancelAll',
+    url: '/system/role/auth/cancel_all',
     method: 'put',
     params: data
   })
@@ -92,7 +92,7 @@ export function authUserCancelAll(data) {
 // 授权用户选择
 export function authUserSelectAll(data) {
   return request({
-    url: '/system/role/authUser/selectAll',
+    url: '/system/role/auth/select_all',
     method: 'put',
     params: data
   })
@@ -101,7 +101,7 @@ export function authUserSelectAll(data) {
 // 根据角色ID查询菜单下拉树结构
 export function roleMenuTreeselect(id) {
   return request({
-    url: `/system/role/get_menus/${id}`,
+    url: `/system/role/${id}/get_menus`,
     method: 'get'
   })
 }
@@ -109,7 +109,7 @@ export function roleMenuTreeselect(id) {
 // 根据角色ID查询部门树结构
 export function roleDeptTreeselect(id) {
   return request({
-    url: `/system/role/get_depts/${id}`,
+    url: `/system/role/${id}/get_depts`,
     method: 'get'
   })
 }
