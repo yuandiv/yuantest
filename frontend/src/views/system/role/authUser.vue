@@ -113,7 +113,7 @@ const userIds = ref([]);
 const queryParams = reactive({
   page: 1,
   limit: 10,
-  id: route.params.id,
+  roleId: route.params.roleId,
   username: undefined,
   mobile: undefined,
 });
@@ -122,8 +122,8 @@ const queryParams = reactive({
 function getList() {
   loading.value = true;
   allocatedUserList(queryParams).then(response => {
-    userList.value = response.data.rows;
-    total.value = response.data.total;
+    userList.value = response.data;
+    total.value = response.total;
     loading.value = false;
   });
 }
@@ -154,7 +154,7 @@ function openSelectUser() {
 /** 取消授权按钮操作 */
 function cancelAuthUser(row) {
   proxy.$modal.confirm('确认要取消该用户"' + row.username + '"角色吗？').then(function () {
-    return authUserCancel({ userId: row.userId, roleId: queryParams.roleId });
+    return authUserCancel({ userId: row.id, roleId: queryParams.roleId });
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("取消授权成功");

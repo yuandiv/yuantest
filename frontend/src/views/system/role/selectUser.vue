@@ -60,7 +60,6 @@
 
 <script setup name="SelectUser">
 import { authUserSelectAll, unallocatedUserList } from "@/api/system/role";
-import { listUser, updateUser } from "@/api/system/user";
 
 const props = defineProps({
   roleId: {
@@ -94,15 +93,17 @@ function show() {
 function clickRow(row) {
   proxy.$refs["refTable"].toggleRowSelection(row);
 }
+
 // 多选框选中数据
 function handleSelectionChange(selection) {
-  userIds.value = selection.map(item => item.userId);
+  userIds.value = selection.map(item => item.id);
+  console.log(userIds.value)
 }
 // 查询表数据
 function getList() {
-  listUser(queryParams).then(response => {
-    userList.value = response.data.rows;
-    total.value = response.data.total;
+  unallocatedUserList(queryParams).then(response => {
+    userList.value = response.data;
+    total.value = response.total;
   });
 }
 /** 搜索按钮操作 */
@@ -124,9 +125,9 @@ function handleSelectUser() {
     proxy.$modal.msgError("请选择要分配的用户");
     return;
   }
-  authUserSelectAll({ roleId: roleId, userIds: uIds }).then(res => {
-    proxy.$modal.msgSuccess(res.msg);
-    if (res.code === 200) {
+  authUserSelectAll({ roleId: roleId, userIds: uIds }).then(response => {
+    proxy.$modal.msgSuccess(response.msg);
+    if (response.code === 200) {
       visible.value = false;
       emit("ok");
     }
