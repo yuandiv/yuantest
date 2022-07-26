@@ -24,7 +24,7 @@ class RouterSerializer(CustomModelSerializer):
     hidden = serializers.BooleanField(source="visible")
 
     def get_children(self,instance):
-        queryset = Menu.objects.filter(parent=instance.id,type__in=['M','C'])
+        queryset = Menu.objects.filter(parent=instance.id,type__in = ['M','C'])
         if(queryset):
             return RouterSerializer(queryset, many=True, request=self.request).data
         else:
@@ -47,6 +47,6 @@ class RouterSerializer(CustomModelSerializer):
 
     class Meta:
         model = Menu
-        fields = ['children', 'meta', 'component', 'hidden', 'name', 'path', 'nesting', 'redirect']
+        fields = ['id', 'parent', 'children', 'meta', 'component', 'hidden', 'name', 'path', 'nesting', 'redirect']
         read_only_fields = ["id"]
 
