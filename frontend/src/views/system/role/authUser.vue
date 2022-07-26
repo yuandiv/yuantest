@@ -56,7 +56,7 @@
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
-      <el-table v-loading="loading" :data="userList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="userList" ref="userRef" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column label="用户名称" prop="username" :show-overflow-tooltip="true" />
          <el-table-column label="用户昵称" prop="name" :show-overflow-tooltip="true" />
@@ -124,6 +124,11 @@ function getList() {
   allocatedUserList(queryParams).then(response => {
     userList.value = response.data;
     total.value = response.total;
+   //  nextTick(() => {
+   //      userList.value.forEach(row => {
+   //        proxy.$refs["userRef"].toggleRowSelection(row);
+   //      });
+   //    });
     loading.value = false;
   });
 }
