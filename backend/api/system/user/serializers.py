@@ -9,7 +9,6 @@ from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from api.system.dept.serializers import DeptSerializer
 from api.system.post.serializers import PostSerializer
-# from api.system.role.serializers import RoleSerializer
 
 class UserSerializer(CustomModelSerializer):
     """

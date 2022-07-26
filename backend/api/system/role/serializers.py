@@ -24,16 +24,6 @@ class RoleSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-class RoleAuthUserSerializer(CustomModelSerializer):
-    """
-    角色-序列化器
-    """
-
-    class Meta:
-        model = Role
-        fields = "__all__"
-        read_only_fields = ["id"]
-
 class RoleMenuTreeselectSerializer(CustomModelSerializer):
     """
     树型菜单表的序列化器-角色维度

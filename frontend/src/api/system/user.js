@@ -100,3 +100,48 @@ export function uploadAvatar(data) {
     data: data
   })
 }
+
+// 查询角色已授权用户列表
+export function allocatedRoleList(query) {
+  return request({
+    url: '/system/user/authRole/allocated',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询角色未授权用户列表
+export function unallocatedRoleList(query) {
+  return request({
+    url: '/system/user/authRole/unallocated',
+    method: 'get',
+    params: query
+  })
+}
+
+// 取消角色对应用户的授权
+export function authRoleCancel(data) {
+  return request({
+    url: '/system/user/authRole/cancel',
+    method: 'put',
+    data: data
+  })
+}
+
+// 批量取消用户授权角色
+export function authRoleCancelAll(data) {
+  return request({
+    url: '/system/user/authRole/cancel_all',
+    method: 'put',
+    params: data
+  })
+}
+
+// 授权用户选择
+export function authRoleSelectAll(data) {
+  return request({
+    url: '/system/user/authRole/select_all',
+    method: 'put',
+    params: data
+  })
+}

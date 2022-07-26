@@ -6,6 +6,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from api.system.models import Users
 from api.system.user.serializers import *
+from api.system.role.serializers import RoleSerializer
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
 
@@ -122,4 +123,43 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
-    
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def allocated(self, request, *args, **kwargs):
+        """通过用户id获取授权角色列表"""
+        queryset = Role.objects.filter(users__id__contains=request.query_params['userId'])
+        serializer = RoleSerializer(queryset, many=True)
+        return JsonResponse(data=serializer.data)
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def unallocated(self, request, *args, **kwargs):
+        """通过用户id获取未授权角色列表"""
+        queryset = Role.objects.exclude(users__id__contains=request.query_params['userId'])
+        serializer = RoleSerializer(queryset, many=True)
+        return JsonResponse(data=serializer.data)
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def cancel(self, request, *args, **kwargs):
+        """通过用户id取消当前授权角色"""
+        current_user = Users(id=request.data['userId']) 
+        selected_role = Role(id=request.data['roleId'])               
+        # 单纯去掉用户和角色的多对多关系，不删除任意一方数据
+        current_user.role.remove(selected_role)  
+        return JsonResponse(msg="取消授权成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def cancel_all(self, request, *args, **kwargs):
+        """通过用户id取消所有授权角色"""
+        current_user = Users(id=request.GET.get("userId"))
+        selected_roles = Role(id=request.GET.get("roleIds"))
+        selected_roles_list = map(int, selected_roles.id.split(','))
+        current_user.role.remove(*selected_roles_list)       
+        return JsonResponse(msg="批量取消授权成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def select_all(self, request, *args, **kwargs):
+        """通过用户id为所选角色授权"""
+        current_user = Users(id=request.GET.get("userId"))
+        selected_roles = Role(id=request.GET.get("roleIds"))
+        selected_roles_list = map(int, selected_roles.id.split(','))
+        current_user.role.add(*selected_roles_list)       
+        return JsonResponse(msg="批量添加授权成功")
