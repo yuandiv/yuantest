@@ -71,7 +71,7 @@ export function unallocatedUserList(query) {
   })
 }
 
-// 取消用户授权角色
+// 取消角色对应用户的授权
 export function authUserCancel(data) {
   return request({
     url: '/system/role/authUser/cancel',

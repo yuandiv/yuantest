@@ -107,9 +107,7 @@ class UserViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False)
     def reset_password(self, request, pk):
-        """
-        密码重置
-        """
+        """密码重置"""
         instance = Users.objects.filter(id=pk).first()
         data = request.data
         new_pwd = data.get('newPassword')

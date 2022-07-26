@@ -50,7 +50,7 @@ class RoleViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def cancel(self, request, *args, **kwargs):
-        """取消当前用户该角色授权"""
+        """通过角色id取消当前用户授权"""
         current_role = Role(id=request.data['roleId'])
         selected_user = Users(id=request.data['userId'])        
         # 单纯去掉用户和角色的多对多关系，不删除任意一方数据
@@ -59,16 +59,15 @@ class RoleViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def cancel_all(self, request, *args, **kwargs):
-        """取消所有用户该角色授权"""
+        """通过角色id取消所有用户授权"""
         queryset = Users.objects.exclude(role__id__contains=request.query_params['roleId'])
         queryset.delete()
         return JsonResponse(msg="取消授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def select_all(self, request, *args, **kwargs):
-        """为所有用户授权该角色"""
+        """通过角色id为所选用户授权"""
         current_role = Role(id=request.GET.get("roleId"))
         selected_users = Users(id=request.GET.get("userIds"))
-        selected_users.role.add(current_role)
-        
+        selected_users.role.add(current_role)       
         return JsonResponse(msg="用户授权成功")
