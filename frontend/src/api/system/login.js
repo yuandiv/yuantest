@@ -39,10 +39,11 @@ export function getInfo() {
 }
 
 // 退出方法
-export function logout() {
+export function logout(data) {
   return request({
     url: '/system/logout',
-    method: 'post'
+    method: 'post',
+    data: data
   })
 }
 
