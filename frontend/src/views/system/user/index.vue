@@ -349,7 +349,7 @@
 </template>
 
 <script setup name="User">
-import { getToken } from "@/utils/auth";
+import { getToken, tokenKey } from "@/utils/auth";
 import { treeselect } from "@/api/system/dept";
 import { listRole } from "@/api/system/role";
 import { listPost } from "@/api/system/post";
@@ -386,7 +386,7 @@ const upload = reactive({
   // 是否更新已经存在的用户数据
   updateSupport: 0,
   // 设置上传的请求头部
-  headers: { Authorization: "Bearer " + getToken() },
+  headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/system/user/importData"
 });

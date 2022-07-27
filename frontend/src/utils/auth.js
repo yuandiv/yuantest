@@ -1,15 +1,18 @@
 import Cookies from 'js-cookie'
 
-const TokenKey = 'Admin-Token'
-
-export function getToken() {
-  return Cookies.get(TokenKey)
+export const tokenKey = {
+  access: 'Access-Token',
+  refresh: 'Refresh-Token'
 }
 
-export function setToken(token) {
-  return Cookies.set(TokenKey, token)
+export function getToken(key) {
+  return Cookies.get(key)
 }
 
-export function removeToken() {
-  return Cookies.remove(TokenKey)
+export function setToken(key,value) {
+  return Cookies.set(key,value)
+}
+
+export function removeToken(key) {
+  return Cookies.remove(key)
 }

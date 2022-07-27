@@ -1,12 +1,12 @@
 import { login, logout, getInfo } from '@/api/system/login'
-import { getToken, setToken, removeToken } from '@/utils/auth'
+import { getToken, setToken, removeToken, tokenKey } from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
 const useUserStore = defineStore(
   'user',
   {
     state: () => ({
-      token: getToken(),
+      token: getToken(tokenKey.access),
       name: '',
       avatar: '',
       roles: [],
@@ -21,8 +21,9 @@ const useUserStore = defineStore(
         const id = userInfo.id
         return new Promise((resolve, reject) => {
           login(username, password, captcha, id).then(res => {
-            setToken(res.token)
-            this.token = res.token
+            setToken(tokenKey.access, res.data.access)
+            setToken(tokenKey.refresh, res.data.refresh)
+            this.token = res.data.access
             resolve()
           }).catch(error => {
             reject(error)
@@ -57,7 +58,8 @@ const useUserStore = defineStore(
             this.token = ''
             this.roles = []
             this.permissions = []
-            removeToken()
+            removeToken(tokenKey.access)
+            removeToken(tokenKey.refresh)
             resolve()
           }).catch(error => {
             reject(error)

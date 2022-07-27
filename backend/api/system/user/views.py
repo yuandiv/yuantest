@@ -52,7 +52,7 @@ class UserViewSet(CustomModelViewSet):
             "user": {
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
-                'createBy': user.creator,
+                'creator': user.creator,
                 'create_time': user.create_time,
                 'delFlag': '0',
                 # 'dept': {
@@ -61,8 +61,8 @@ class UserViewSet(CustomModelViewSet):
                 # },
                 # 'dept_id': user.dept_id,
                 'email': user.email,
-                'loginDate': user.last_login,
-                'username': user.name,
+                'last_login': user.last_login,
+                'username': user.username,
 
             }
         }

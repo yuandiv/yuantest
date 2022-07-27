@@ -47,6 +47,17 @@ export function logout(data) {
   })
 }
 
+// 刷新token
+export function refreshToken(refresh) {
+  return request({
+    url: 'token/refresh',
+    method: 'post',
+    data: {
+      refresh: refresh
+    }
+  })
+}
+
 // 获取验证码
 export function getCodeImg() {
   return request({

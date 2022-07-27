@@ -54,7 +54,7 @@ class LoginSerializer(TokenObtainPairSerializer):
         return {
             "code": status.HTTP_200_OK,
             "msg": "操作成功",
-            "token": data.get('access')
+            "data": data
         }
 
 

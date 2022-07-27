@@ -31,6 +31,16 @@ class UserSerializer(CustomModelSerializer):
         }
 
 
+class UserInfoSerializer(CustomModelSerializer):
+    permissions = serializers.SerializerMethodField(read_only=True)
+    roles = serializers.SerializerMethodField(read_only=True)
+    user = UserSerializer(read_only=True)
+
+    class Meta:
+        model = Users
+        read_only_fields = ["id"]
+        fields = '__all__'
+
 class UserCreateSerializer(CustomModelSerializer):
     """
     用户新增-序列化器
