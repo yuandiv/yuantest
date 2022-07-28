@@ -251,3 +251,16 @@ class FileList(CoreModel):
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
+
+class Notice(CoreModel):
+    noticeTitle = models.CharField(max_length=64, verbose_name="公告标题", help_text="公告标题")
+    noticeType = models.CharField(max_length=32, verbose_name="公告类型", help_text="公告类型")
+    status = models.CharField(max_length=32, default="0", verbose_name="公告状态", help_text="公告状态")
+    noticeContent = models.TextField(null=True, blank=True, verbose_name="公告内容", help_text="公告内容")
+    remark = models.TextField(null=True, blank=True, verbose_name="备注信息", help_text="备注信息")
+
+    class Meta:
+        db_table = table_prefix + "system_notice"
+        verbose_name = '系统公告表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
