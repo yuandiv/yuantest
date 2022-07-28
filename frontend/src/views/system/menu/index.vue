@@ -98,16 +98,18 @@
       </el-table>
 
       <!-- 添加或修改菜单对话框 -->
-      <el-dialog :title="title" v-model="open" width="680px" :before-close="handleClose" append-to-body>
+      <el-dialog :title="title" v-model="open" width="680px" append-to-body>
          <el-form ref="menuRef" :model="form" :rules="rules" label-width="100px">
             <el-row>
                <el-col :span="24">
                   <el-form-item label="上级菜单">
-                     <tree-select
-                        v-model:value="form.parent"
-                        :options="menuOptions"
-                        :objMap="{ value: 'id', label: 'name', children: 'children' }"
+                     <el-tree-select
+                        v-model="form.parent"
+                        :data="menuOptions"
+                        :props="{ value: 'id', label: 'name', children: 'children' }"
+                        value-key="id"
                         placeholder="选择上级菜单"
+                        check-strictly
                      />
                   </el-form-item>
                </el-col>
@@ -130,7 +132,7 @@
                         @show="showSelectIcon"
                      >
                         <template #reference>
-                           <el-input v-model="form.icon" placeholder="点击选择图标" @click="showSelectIcon" readonly>
+                           <el-input v-model="form.icon" placeholder="点击选择图标" @click="showSelectIcon" v-click-outside="hideSelectIcon" readonly>
                               <template #prefix>
                                  <svg-icon
                                     v-if="form.icon"
@@ -293,6 +295,7 @@
 import { addMenu, delMenu, getMenu, listMenu, updateMenu } from "@/api/system/menu";
 import SvgIcon from "@/components/SvgIcon";
 import IconSelect from "@/components/IconSelect";
+import { ClickOutside as vClickOutside } from 'element-plus'
 
 const { proxy } = getCurrentInstance();
 const { sys_show_hide, sys_normal_disable } = proxy.useDict("sys_show_hide", "sys_normal_disable");
@@ -332,9 +335,9 @@ function getList() {
   });
 }
 /** 查询菜单下拉树结构 */
-async function getTreeselect() {
+function getTreeselect() {
   menuOptions.value = [];
-  await listMenu().then(response => {
+  listMenu().then(response => {
     const menu = { id: 0, name: "主类目", children: [] };
     menu.children = proxy.handleTree(response.data.rows, "id");
     menuOptions.value.push(menu);
@@ -349,7 +352,7 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    parent: undefined,
+    parent: 0,
     name: undefined,
     icon: undefined,
     type: "M",
@@ -371,10 +374,13 @@ function selected(name) {
   form.value.icon = name;
   showChooseIcon.value = false;
 }
-/** 关闭弹窗隐藏图标选择 */
-function handleClose() {
-  cancel();
-  showChooseIcon.value = false;
+/** 图标外层点击隐藏下拉列表 */
+function hideSelectIcon(event) {
+  var elem = event.relatedTarget || event.srcElement || event.target || event.currentTarget;
+  var className = elem.className;
+  if (className !== "el-input__inner") {
+    showChooseIcon.value = false;
+  }
 }
 /** 搜索按钮操作 */
 function handleQuery() {
@@ -386,13 +392,13 @@ function resetQuery() {
   handleQuery();
 }
 /** 新增按钮操作 */
-async function handleAdd(row) {
+function handleAdd(row) {
   reset();
-  await getTreeselect();
+  getTreeselect();
   if (row != null && row.id) {
     form.value.parent = row.id;
   } else {
-    form.value.parent = null;
+    form.value.parent = 0;
   }
   open.value = true;
   title.value = "添加菜单";
