@@ -29,7 +29,7 @@ class CustomModelViewSet(ModelViewSet,ImportSerializerMixin,ExportSerializerMixi
     filter_fields = '__all__'
     search_fields = ()
     extra_filter_backends = [DataLevelPermissionsFilter]
-    permission_classes = [CustomPermission]
+    # permission_classes = [CustomPermission]  # TODO：待完善
     import_field_dict = {}
     export_field_label = []
 
