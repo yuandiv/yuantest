@@ -17,5 +17,6 @@ urlpatterns = [
     path('config/',include('api.system.config.urls')),
     path('white_list/',include('api.system.white_list.urls')),
     path('login_log/',include('api.system.login_log.urls')),
+    path('notice/',include('api.system.notice.urls')),
 ]
 urlpatterns += router.urls
