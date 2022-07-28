@@ -26,7 +26,7 @@ class RouterViewSet(CustomModelViewSet):
         queryset = self.queryset.filter(parent=None)
         if not user.is_superuser:
             menuIds = user.role.values_list('menu__id', flat=True)
-            queryset = Menu.objects.filter(id__in=menuIds)
+            queryset = Menu.objects.filter(id__in=menuIds, parent=None, status=0)
         serializer = RouterSerializer(queryset, many=True, request=request)
         data = serializer.data
         return JsonResponse(data=data, total=len(data), msg="获取成功")

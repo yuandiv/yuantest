@@ -6,7 +6,6 @@ from rest_framework.permissions import IsAuthenticated
 from api.utils.serializers import CustomModelSerializer
 from api.system.menu.serializers import MenuSerializer,MenuTreeSelectSerializer
 from api.system.dept.serializers import DeptSerializer,DeptTreeSelectSerializer
-from api.system.user.serializers import UserSerializer
 from api.utils.validator import CustomUniqueValidator
 from api.utils.serializers import CustomModelSerializer
 from api.utils.json_response import JsonResponse

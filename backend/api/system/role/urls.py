@@ -10,10 +10,10 @@ router.register(r'', RoleViewSet)
 urlpatterns = [ 
     path('<int:pk>/get_menus',RoleViewSet.as_view({'get': 'get_menus'})),
     path('<int:pk>/get_depts',RoleViewSet.as_view({'get': 'get_depts'})),
-    path('authUser/allocated',RoleViewSet.as_view({'get': 'allocated'})),
-    path('authUser/unallocated',RoleViewSet.as_view({'get': 'unallocated'})),
-    path('authUser/cancel',RoleViewSet.as_view({'put': 'cancel'})),
-    path('authUser/cancel_all',RoleViewSet.as_view({'put': 'cancel_all'})),
-    path('authUser/select_all',RoleViewSet.as_view({'put': 'select_all'})),
+    path('authRole/allocated',RoleViewSet.as_view({'get': 'allocated'})),
+    path('authRole/unallocated',RoleViewSet.as_view({'get': 'unallocated'})),
+    path('authRole/cancel',RoleViewSet.as_view({'put': 'cancel'})),
+    path('authRole/cancel_all',RoleViewSet.as_view({'put': 'cancel_all'})),
+    path('authRole/select_all',RoleViewSet.as_view({'put': 'select_all'})),
 ]
 urlpatterns += router.urls

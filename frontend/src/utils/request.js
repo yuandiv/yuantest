@@ -97,7 +97,13 @@ service.interceptors.response.use(res => {
         });
       }
       else{
-        return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
+        // ElMessage({
+        //   message: '无效的会话，或者会话已过期，请重新登录。',
+        //   type: 'error'
+        // })
+        // return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
+        const message = '无效的会话，或者会话已过期，请重新登录';
+        return Promise.reject(new Error(message))
       }
     })     
     } else if (code === 500) {

@@ -53,51 +53,6 @@ export function delRole(id) {
   })
 }
 
-// 查询角色已授权用户列表
-export function allocatedUserList(query) {
-  return request({
-    url: '/system/role/authUser/allocated',
-    method: 'get',
-    params: query
-  })
-}
-
-// 查询角色未授权用户列表
-export function unallocatedUserList(query) {
-  return request({
-    url: '/system/role/authUser/unallocated',
-    method: 'get',
-    params: query
-  })
-}
-
-// 取消角色对应用户的授权
-export function authUserCancel(data) {
-  return request({
-    url: '/system/role/authUser/cancel',
-    method: 'put',
-    data: data
-  })
-}
-
-// 批量取消用户授权角色
-export function authUserCancelAll(data) {
-  return request({
-    url: '/system/role/authUser/cancel_all',
-    method: 'put',
-    params: data
-  })
-}
-
-// 授权用户选择
-export function authUserSelectAll(data) {
-  return request({
-    url: '/system/role/authUser/select_all',
-    method: 'put',
-    params: data
-  })
-}
-
 // 根据角色ID查询菜单下拉树结构
 export function roleMenuTreeselect(id) {
   return request({
@@ -111,5 +66,50 @@ export function roleDeptTreeselect(id) {
   return request({
     url: `/system/role/${id}/get_depts`,
     method: 'get'
+  })
+}
+
+// 查询角色已授权用户列表
+export function allocatedUserList(query) {
+  return request({
+    url: '/system/user/authUser/allocated',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询角色未授权用户列表
+export function unallocatedUserList(query) {
+  return request({
+    url: '/system/user/authUser/unallocated',
+    method: 'get',
+    params: query
+  })
+}
+
+// 取消角色对应用户的授权
+export function authUserCancel(data) {
+  return request({
+    url: '/system/user/authUser/cancel',
+    method: 'put',
+    data: data
+  })
+}
+
+// 批量取消角色对应用户的授权
+export function authUserCancelAll(data) {
+  return request({
+    url: '/system/user/authUser/cancel_all',
+    method: 'put',
+    params: data
+  })
+}
+
+// 批量添加角色对应用户的授权
+export function authUserSelectAll(data) {
+  return request({
+    url: '/system/user/authUser/select_all',
+    method: 'put',
+    params: data
   })
 }

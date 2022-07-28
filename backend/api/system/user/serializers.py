@@ -1,14 +1,13 @@
 # -*- coding: utf-8 -*-
-
 import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
-from api.system.models import Users,Dept,Post,Role
+from api.system.models import Users,Dept,Menu,Role
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from api.system.dept.serializers import DeptSerializer
-from api.system.post.serializers import PostSerializer
+from api.system.role.serializers import RoleSerializer
 
 class UserSerializer(CustomModelSerializer):
     """
@@ -16,11 +15,17 @@ class UserSerializer(CustomModelSerializer):
     """
     dept_id = serializers.IntegerField()
     dept = serializers.SerializerMethodField(read_only=True)
+    roles = serializers.SerializerMethodField(read_only=True)
 
     def get_dept(self,instance):
         queryset = Dept.objects.filter(id=instance.dept.id)
         serializer = DeptSerializer(queryset, many=True, request=self.request)
-        return serializer.data[0]    
+        return serializer.data[0] 
+
+    def get_roles(self,instance):
+        queryset = instance.role.all()
+        serializer = RoleSerializer(queryset, many=True, request=self.request)
+        return serializer.data
 
     class Meta:
         model = Users
@@ -29,17 +34,6 @@ class UserSerializer(CustomModelSerializer):
         extra_kwargs = {
             'post': {'required': False},
         }
-
-
-class UserInfoSerializer(CustomModelSerializer):
-    permissions = serializers.SerializerMethodField(read_only=True)
-    roles = serializers.SerializerMethodField(read_only=True)
-    user = UserSerializer(read_only=True)
-
-    class Meta:
-        model = Users
-        read_only_fields = ["id"]
-        fields = '__all__'
 
 class UserCreateSerializer(CustomModelSerializer):
     """
