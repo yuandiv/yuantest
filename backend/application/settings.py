@@ -48,10 +48,11 @@ INSTALLED_APPS = [
     'django_comment_migrate',
     'rest_framework',
     'django_filters',
-    'corsheaders',  # 注册跨域app
+    'corsheaders',  # 注册跨域
+    'drf_yasg',  # Swagger 生成器
+    'captcha',  # 验证码获取
     'api.system',
-    'drf_yasg',
-    'captcha',
+    'api.monitor',
 ]
 
 MIDDLEWARE = [
