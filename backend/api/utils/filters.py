@@ -40,7 +40,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
     """
     数据 级权限过滤器
     0. 获取用户的部门id，没有部门则返回空
-    1. 判断过滤的数据是否有创建人所在部门 "creator" 字段,没有则返回全部
+    1. 判断过滤的数据是否有创建人所在部门 "createBy" 字段,没有则返回全部
     2. 如果用户没有关联角色则返回本部门数据
     3. 根据角色的最大权限进行数据过滤(会有多个角色，进行去重取最大权限)
     3.1 判断用户是否为超级管理员角色/如果有1(所有数据) 则返回所有数据
@@ -104,7 +104,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
 
             # 4. 只为仅本人数据权限时只返回过滤本人数据，并且部门为自己本部门(考虑到用户会变部门，只能看当前用户所在的部门数据)
             if 0 in dataScope_list:
-                return queryset.filter(creator=request.user, dept_belong_id=user_dept_id)
+                return queryset.filter(createBy=request.user, dept_belong_id=user_dept_id)
 
             # 5. 自定数据权限 获取部门，根据部门过滤
             dept_list = []

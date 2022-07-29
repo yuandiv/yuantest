@@ -18,20 +18,20 @@ class CustomModelSerializer(DynamicFieldsMixin,ModelSerializer):
     (1)self.request能获取到rest_framework.request.Request对象
     """
     # 修改人的审计字段名称, 默认modifier, 继承使用时可自定义覆盖
-    modifier_field_id = 'modifier'
+    modifier_field_id = 'updateBy'
     modifier_name = serializers.SerializerMethodField(read_only=True)
 
     def get_modifier_name(self, instance):
-        if not hasattr(instance, 'modifier'):
+        if not hasattr(instance, 'updateBy'):
             return None
-        queryset = Users.objects.filter(username=instance.modifier).values_list('name', flat=True).first()
+        queryset = Users.objects.filter(username=instance.updateBy).values_list('name', flat=True).first()
         if queryset:
             return queryset
         return None
 
     # 创建人的审计字段名称, 默认creator, 继承使用时可自定义覆盖
-    creator_field_id = 'creator'
-    creator_name = serializers.SlugRelatedField(slug_field="name", source="creator", read_only=True)
+    creator_field_id = 'createBy'
+    creator_name = serializers.SlugRelatedField(slug_field="name", source="createBy", read_only=True)
     # 数据所属部门字段
     dept_belong_id_field_name = 'dept_belong_id'
     # 添加默认时间返回格式

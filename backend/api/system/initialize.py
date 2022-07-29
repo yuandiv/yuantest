@@ -22,7 +22,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -38,7 +38,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 2,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 2,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -54,7 +54,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 3,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 3,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -78,7 +78,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -89,7 +89,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 2,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -100,7 +100,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 3,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -111,7 +111,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 4,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -122,7 +122,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 5,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -133,7 +133,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 6,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -144,7 +144,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 7,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -155,7 +155,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 8,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -166,7 +166,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 9,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -185,7 +185,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -206,7 +206,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 2,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -227,7 +227,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 3,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -248,7 +248,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 4,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -269,7 +269,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 5,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -290,7 +290,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 7,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -311,7 +311,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 8,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -332,7 +332,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 9,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -353,7 +353,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 10,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -374,7 +374,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 11,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -395,7 +395,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 13,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -416,7 +416,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 15,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -437,7 +437,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 16,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -458,7 +458,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 17,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -479,7 +479,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 18,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -500,7 +500,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 19,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -521,7 +521,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 20,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -550,7 +550,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -564,7 +564,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 2,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -578,7 +578,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 3,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -592,7 +592,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 4,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -606,7 +606,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 5,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -620,7 +620,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 6,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -634,7 +634,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 7,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -648,7 +648,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 8,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -662,7 +662,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 9,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -676,7 +676,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 10,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -690,7 +690,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 11,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -704,7 +704,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 12,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -718,7 +718,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 13,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -732,7 +732,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 14,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -746,7 +746,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 15,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -760,7 +760,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 16,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -774,7 +774,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 17,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -788,7 +788,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 18,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -802,7 +802,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 19,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -816,7 +816,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 20,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -830,7 +830,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 21,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -844,7 +844,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 22,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -858,7 +858,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 23,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -872,7 +872,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 24,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -886,7 +886,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 25,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -900,7 +900,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 26,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -914,7 +914,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 27,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -928,7 +928,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 28,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -942,7 +942,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 29,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -956,7 +956,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 30,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -970,7 +970,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 31,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -984,7 +984,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 32,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -998,7 +998,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 33,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1012,7 +1012,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 34,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1026,7 +1026,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 35,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1040,7 +1040,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 36,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1054,7 +1054,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 37,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1068,7 +1068,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 38,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1082,7 +1082,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 39,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1096,7 +1096,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 40,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1110,7 +1110,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 41,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1124,7 +1124,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 42,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1138,7 +1138,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 43,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1152,7 +1152,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 44,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1166,7 +1166,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 45,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1180,7 +1180,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 46,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1194,7 +1194,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 47,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1208,7 +1208,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 48,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1222,7 +1222,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 49,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1236,7 +1236,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 50,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1250,7 +1250,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 51,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1264,7 +1264,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 52,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1278,7 +1278,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 53,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1291,7 +1291,7 @@ class Initialize(CoreInitialize):
             },{
                 "id": 54,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "1",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1305,7 +1305,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 55,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "1",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1327,7 +1327,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1360,7 +1360,7 @@ class Initialize(CoreInitialize):
                 "is_active": 1,
                 "id": 1,
                 "description": None,
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1383,7 +1383,7 @@ class Initialize(CoreInitialize):
                 "is_active": 1,
                 "id": 2,
                 "description": "",
-                "modifier": "1",
+                "updateBy": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
