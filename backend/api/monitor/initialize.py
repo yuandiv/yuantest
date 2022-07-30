@@ -12,7 +12,7 @@ from api.system.models import Dept, Button, Menu, MenuButton, Role, Users
 
 
 class Initialize(CoreInitialize):
-    creator_id = 1
+    createBy_id = 1
 
     def init_dept(self):
         """
@@ -32,7 +32,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "email": "",
                 "status": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": None
             },
             {
@@ -48,7 +48,7 @@ class Initialize(CoreInitialize):
                 "phone": None,
                 "email": None,
                 "status": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 1
             },
             {
@@ -64,7 +64,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "email": "",
                 "status": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 1
             }
         ]
@@ -84,7 +84,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "新增",
                 "value": "Create",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 2,
@@ -95,7 +95,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "编辑",
                 "value": "Update",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 3,
@@ -106,7 +106,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "删除",
                 "value": "Delete",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 4,
@@ -117,7 +117,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "详情",
                 "value": "Retrieve",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 5,
@@ -128,7 +128,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "查询",
                 "value": "Search",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 6,
@@ -139,7 +139,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "保存",
                 "value": "Save",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 7,
@@ -150,7 +150,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "导入",
                 "value": "Import",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 8,
@@ -161,7 +161,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "导出",
                 "value": "Export",
-                "creator_id": 1
+                "createBy_id": 1
             },
             {
                 "id": 9,
@@ -172,7 +172,7 @@ class Initialize(CoreInitialize):
                 "create_datetime": datetime.datetime.now(),
                 "name": "重置密码",
                 "value": "ResetPwd",
-                "creator_id": 1
+                "createBy_id": 1
             }
         ]
         self.save(Button, self.button_data, "权限表标识")
@@ -199,7 +199,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -220,7 +220,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
@@ -241,7 +241,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -262,7 +262,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -283,7 +283,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -304,7 +304,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -325,7 +325,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -346,7 +346,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
@@ -367,7 +367,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
@@ -388,7 +388,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
@@ -409,7 +409,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
@@ -430,7 +430,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
@@ -451,7 +451,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             },
@@ -472,7 +472,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
@@ -493,7 +493,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": None,
                 "is_catalog": 0
             },
@@ -514,7 +514,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             },
@@ -535,7 +535,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             }
@@ -558,7 +558,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/menu/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 1
             },
             {
@@ -572,7 +572,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/menu/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 1
             },
             {
@@ -586,7 +586,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/menu/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 1
             },
             {
@@ -600,7 +600,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/menu/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 1
             },
             {
@@ -614,7 +614,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/menu/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 1
             },
             {
@@ -628,7 +628,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/user/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -642,7 +642,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/user/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -656,7 +656,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/user/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -670,7 +670,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/user/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -684,7 +684,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/user/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -698,7 +698,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/role/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 4
             },
             {
@@ -712,7 +712,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/role/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 4
             },
             {
@@ -726,7 +726,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/role/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 4
             },
             {
@@ -740,7 +740,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/role/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 4
             },
             {
@@ -754,7 +754,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/role/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 4
             },
             {
@@ -768,7 +768,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/dept/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 5
             },
             {
@@ -782,7 +782,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/dept/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 5
             },
             {
@@ -796,7 +796,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/dept/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 5
             },
             {
@@ -810,7 +810,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/dept/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 5
             },
             {
@@ -824,7 +824,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/dept/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 5
             },
             {
@@ -838,7 +838,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/menu_button/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 7
             },
             {
@@ -852,7 +852,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/menu_button/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 7
             },
             {
@@ -866,7 +866,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/menu_button/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 7
             },
             {
@@ -880,7 +880,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/menu_button/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 7
             },
             {
@@ -894,7 +894,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/button/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 8
             },
             {
@@ -908,7 +908,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/button/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 8
             },
             {
@@ -922,7 +922,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/button/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 8
             },
             {
@@ -936,7 +936,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/button/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 8
             },
             {
@@ -950,7 +950,7 @@ class Initialize(CoreInitialize):
                 "value": "Save",
                 "api": "/api/system/role/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 6
             },
             {
@@ -964,7 +964,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/white_list/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 9
             },
             {
@@ -978,7 +978,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/white_list/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 9
             },
             {
@@ -992,7 +992,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/white_list/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 9
             },
             {
@@ -1006,7 +1006,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/white_list/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 9
             },
             {
@@ -1020,7 +1020,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/white_list/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 9
             },
             {
@@ -1034,7 +1034,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 10
             },
             {
@@ -1048,7 +1048,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/dictionary/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 10
             },
             {
@@ -1062,7 +1062,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 10
             },
             {
@@ -1076,7 +1076,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/dictionary/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 10
             },
             {
@@ -1090,7 +1090,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 10
             },
             {
@@ -1104,7 +1104,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/area/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 11
             },
             {
@@ -1118,7 +1118,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/area/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 11
             },
             {
@@ -1132,7 +1132,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/area/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 11
             },
             {
@@ -1146,7 +1146,7 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/area/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 11
             },
             {
@@ -1160,7 +1160,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/area/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 11
             },
             {
@@ -1174,7 +1174,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/operation_log/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 16
             },
             {
@@ -1188,7 +1188,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/operation_log/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 16
             },
             {
@@ -1202,7 +1202,7 @@ class Initialize(CoreInitialize):
                 "value": "Export",
                 "api": "/api/system/user/export/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -1216,7 +1216,7 @@ class Initialize(CoreInitialize):
                 "value": "Import",
                 "api": "/api/system/user/import/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },
             {
@@ -1230,7 +1230,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/file/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 13
             },
             {
@@ -1244,7 +1244,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/file/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 13
             },
             {
@@ -1258,7 +1258,7 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/file/{id}/",
                 "method": 3,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 13
             },
             {
@@ -1272,7 +1272,7 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/file/{id}/",
                 "method": 1,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 13
             },
             {
@@ -1286,7 +1286,7 @@ class Initialize(CoreInitialize):
                 "value": "ResetPwd",
                 "api": "/api/system/user/reset_password/{id}/",
                 "method": 2,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 3
             },{
                 "id": 54,
@@ -1299,7 +1299,7 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/login_log/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 20
             },
             {
@@ -1313,7 +1313,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/login_log/{id}/",
                 "method": 0,
-                "creator_id": 1,
+                "createBy_id": 1,
                 "menu_id": 20
             }
         ]
@@ -1340,7 +1340,7 @@ class Initialize(CoreInitialize):
                 "menu": [ele.get("id") for ele in self.menu_data],
                 "permission": [ele.get("id") for ele in self.menu_button_data],
                 "remark": None,
-                "creator_id": 1
+                "createBy_id": 1
             }
         ]
         self.save(Role, data, "角色表")
@@ -1370,7 +1370,7 @@ class Initialize(CoreInitialize):
                 "avatar": None,
                 "name": "超级管理员",
                 "gender": 1,
-                "creator_id": None,
+                "createBy_id": None,
                 "dept_id": 1
             },
             {
@@ -1393,7 +1393,7 @@ class Initialize(CoreInitialize):
                 "avatar": "",
                 "name": "管理员",
                 "gender": 1,
-                "creator_id": None,
+                "createBy_id": None,
                 "dept_id": 1,
                 "role": [1],
             }
