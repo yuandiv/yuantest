@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from django.contrib.auth.models import AbstractUser
 from api.utils.models import CoreModel, table_prefix
 
 class Online(CoreModel):
@@ -17,7 +16,7 @@ class Online(CoreModel):
         ordering = ('id',)
 
 class Job(CoreModel):
-    name = models.CharField(max_length=128, verbose_name="任务名称", help_text="任务名称")
+    name = models.CharField(max_length=128, default='', verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务组名", help_text="任务组名")
     concurrent = models.CharField(max_length=64, verbose_name="任务组名", help_text="任务组名")
     cronExpression = models.TextField(null=True, blank=True, verbose_name="corn执行表达式", help_text="corn执行表达式")
@@ -27,6 +26,15 @@ class Job(CoreModel):
 
     class Meta:
         db_table = table_prefix + "monitor_job"
+        verbose_name = '监控定时任务表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
+
+class JobLog(CoreModel):
+    job = models.ForeignKey(to='Job', on_delete=models.CASCADE, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+
+    class Meta:
+        db_table = table_prefix + "monitor_job_log"
         verbose_name = '监控定时任务表'
         verbose_name_plural = verbose_name
         ordering = ('id',)
