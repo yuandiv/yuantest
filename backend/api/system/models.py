@@ -7,6 +7,7 @@ from django.contrib.auth.models import AbstractUser
 from api.utils.models import CoreModel, table_prefix
 
 class Users(AbstractUser, CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     username = models.CharField(max_length=150, unique=True, db_index=True, verbose_name='用户账号', help_text="用户账号")
     email = models.EmailField(max_length=255, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
     mobile = models.CharField(max_length=255, verbose_name="电话", null=True, blank=True, help_text="电话")
@@ -27,6 +28,7 @@ class Users(AbstractUser, CoreModel):
         ordering = ('-createTime',)
 
 class Post(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(null=False, max_length=64,verbose_name="岗位名称", help_text="岗位名称")
     code = models.CharField(max_length=32, verbose_name="岗位编码", help_text="岗位编码")
     sort = models.IntegerField(default=1, verbose_name="岗位顺序", help_text="岗位顺序")
@@ -38,6 +40,7 @@ class Post(CoreModel):
         ordering = ('sort',)
 
 class Menu(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     parent = models.ForeignKey(to='Menu', on_delete=models.CASCADE, verbose_name="上级菜单", null=True, blank=True,db_constraint=False, help_text="上级菜单")
     icon = models.CharField(max_length=64, verbose_name="菜单图标", null=True, blank=True, help_text="菜单图标")
     name = models.CharField(max_length=64, verbose_name="菜单名称", help_text="菜单名称")
@@ -61,6 +64,7 @@ class Menu(CoreModel):
         ordering = ('sort',)
 
 class DictType(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(max_length=100, blank=True,null=True, verbose_name="名称", help_text="名称")
     type = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
     sort = models.IntegerField(default=1, verbose_name="排序", null=True, blank=True, help_text="排序")
@@ -72,6 +76,7 @@ class DictType(CoreModel):
         ordering = ('sort',)
 
 class DictData(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     type = models.CharField(max_length=100, default='', verbose_name="类型", help_text="类型")
     css = models.CharField(max_length=100, blank=True,null=True, verbose_name="CSS", help_text="CSS")
     default = models.BooleanField(default=True, blank=True,null=True, verbose_name="默认状态", help_text="默认状态")
@@ -88,6 +93,7 @@ class DictData(CoreModel):
         ordering = ('sort',)
 
 class Dept(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(max_length=64, verbose_name="部门名称", help_text="部门名称")
     sort = models.IntegerField(default=1, verbose_name="显示排序", help_text="显示排序")
     owner = models.CharField(max_length=32, verbose_name="负责人", null=True, blank=True, help_text="负责人")
@@ -103,6 +109,7 @@ class Dept(CoreModel):
         ordering = ('sort',)
 
 class Role(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(max_length=64, verbose_name="角色名称", help_text="角色名称")
     key = models.CharField(max_length=64, unique=True,verbose_name="权限字符", help_text="权限字符")
     sort = models.IntegerField(default=1, verbose_name="角色顺序", help_text="角色顺序")
@@ -128,6 +135,7 @@ class Role(CoreModel):
         ordering = ('sort',)
 
 class WhiteList(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     url = models.CharField(max_length=200, help_text="url地址", verbose_name="url")
     METHOD_CHOICES = (
         (0, "GET"),
@@ -145,6 +153,7 @@ class WhiteList(CoreModel):
         ordering = ('-createTime',)
 
 class Config(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(default="", max_length=100, verbose_name="参数名称", help_text="参数名称")
     key = models.CharField(default="", max_length=100, verbose_name="参数键名", help_text="参数键名")
     value = models.CharField(default="", max_length=50, verbose_name="参数键值", help_text="参数键值")
@@ -157,6 +166,7 @@ class Config(CoreModel):
         ordering = ('id',)
 
 class LoginLog(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     LOGIN_TYPE_CHOICES = (
         (1, '普通登录'),
     )
@@ -185,6 +195,7 @@ class LoginLog(CoreModel):
         ordering = ('-createTime',)
 
 class OperationLog(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     request_modular = models.CharField(max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
     request_path = models.CharField(max_length=400, verbose_name="请求地址", null=True, blank=True, help_text="请求地址")
     request_body = models.TextField(verbose_name="请求参数", null=True, blank=True, help_text="请求参数")
@@ -208,6 +219,7 @@ def media_file_name(instance, filename):
     return os.path.join('files', h[0:1], h[1:2], h + ext.lower())
 
 class FileList(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     name = models.CharField(max_length=50, null=True, blank=True, verbose_name="名称", help_text="名称")
     url = models.FileField(upload_to=media_file_name)
     md5sum = models.CharField(max_length=36, blank=True, verbose_name="文件md5", help_text="文件md5")
@@ -227,6 +239,7 @@ class FileList(CoreModel):
         ordering = ('-createTime',)
 
 class Notice(CoreModel):
+    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     noticeTitle = models.CharField(max_length=64, verbose_name="公告标题", help_text="公告标题")
     noticeType = models.CharField(max_length=32, verbose_name="公告类型", help_text="公告类型")
     noticeContent = models.TextField(null=True, blank=True, verbose_name="公告内容", help_text="公告内容")
