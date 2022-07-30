@@ -1,16 +1,16 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="任务名称" prop="jobName">
+         <el-form-item label="任务名称" prop="name">
             <el-input
-               v-model="queryParams.jobName"
+               v-model="queryParams.name"
                placeholder="请输入任务名称"
                clearable
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="任务组名" prop="jobGroup">
-            <el-select v-model="queryParams.jobGroup" placeholder="请选择任务组名" clearable>
+         <el-form-item label="任务组名" prop="group">
+            <el-select v-model="queryParams.group" placeholder="请选择任务组名" clearable>
                <el-option
                   v-for="dict in sys_job_group"
                   :key="dict.value"
@@ -88,11 +88,11 @@
 
       <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="任务编号" width="100" align="center" prop="jobId" />
-         <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
-         <el-table-column label="任务组名" align="center" prop="jobGroup">
+         <el-table-column label="任务编号" width="100" align="center" prop="id" />
+         <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" />
+         <el-table-column label="任务组名" align="center" prop="group">
             <template #default="scope">
-               <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
+               <dict-tag :options="sys_job_group" :value="scope.row.group" />
             </template>
          </el-table-column>
          <el-table-column label="调用目标字符串" align="center" prop="invokeTarget" :show-overflow-tooltip="true" />
@@ -166,13 +166,13 @@
          <el-form ref="jobRef" :model="form" :rules="rules" label-width="120px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="任务名称" prop="jobName">
-                     <el-input v-model="form.jobName" placeholder="请输入任务名称" />
+                  <el-form-item label="任务名称" prop="name">
+                     <el-input v-model="form.name" placeholder="请输入任务名称" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="任务分组" prop="jobGroup">
-                     <el-select v-model="form.jobGroup" placeholder="请选择">
+                  <el-form-item label="任务分组" prop="group">
+                     <el-select v-model="form.group" placeholder="请选择">
                         <el-option
                            v-for="dict in sys_job_group"
                            :key="dict.value"
@@ -257,8 +257,8 @@
          <el-form :model="form" label-width="120px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="任务编号：">{{ form.jobId }}</el-form-item>
-                  <el-form-item label="任务名称：">{{ form.jobName }}</el-form-item>
+                  <el-form-item label="任务编号：">{{ form.id }}</el-form-item>
+                  <el-form-item label="任务名称：">{{ form.name }}</el-form-item>
                </el-col>
                <el-col :span="12">
                   <el-form-item label="任务分组：">{{ jobGroupFormat(form) }}</el-form-item>
@@ -329,12 +329,12 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    jobName: undefined,
-    jobGroup: undefined,
+    name: undefined,
+    group: undefined,
     status: undefined
   },
   rules: {
-    jobName: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     invokeTarget: [{ required: true, message: "调用目标字符串不能为空", trigger: "blur" }],
     cronExpression: [{ required: true, message: "cron执行表达式不能为空", trigger: "blur" }]
   }
@@ -353,7 +353,7 @@ function getList() {
 }
 /** 任务组名字典翻译 */
 function jobGroupFormat(row, column) {
-  return proxy.selectDictLabel(sys_job_group.value, row.jobGroup);
+  return proxy.selectDictLabel(sys_job_group.value, row.group);
 }
 /** 取消按钮 */
 function cancel() {
@@ -363,9 +363,9 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    jobId: undefined,
-    jobName: undefined,
-    jobGroup: undefined,
+    id: undefined,
+    name: undefined,
+    group: undefined,
     invokeTarget: undefined,
     cronExpression: undefined,
     misfirePolicy: 1,
@@ -386,7 +386,7 @@ function resetQuery() {
 }
 // 多选框选中数据
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.jobId);
+  ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -409,8 +409,8 @@ function handleCommand(command, row) {
 // 任务状态修改
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
-  proxy.$modal.confirm('确认要"' + text + '""' + row.jobName + '"任务吗?').then(function () {
-    return changeJobStatus(row.jobId, row.status);
+  proxy.$modal.confirm('确认要"' + text + '""' + row.name + '"任务吗?').then(function () {
+    return changeJobStatus(row.id, row.status);
   }).then(() => {
     proxy.$modal.msgSuccess(text + "成功");
   }).catch(function () {
@@ -419,16 +419,16 @@ function handleStatusChange(row) {
 }
 /* 立即执行一次 */
 function handleRun(row) {
-  proxy.$modal.confirm('确认要立即执行一次"' + row.jobName + '"任务吗?').then(function () {
-    return runJob(row.jobId, row.jobGroup);
+  proxy.$modal.confirm('确认要立即执行一次"' + row.name + '"任务吗?').then(function () {
+    return runJob(row.id, row.group);
   }).then(() => {
     proxy.$modal.msgSuccess("执行成功");})
   .catch(() => {});
 }
 /** 任务详细信息 */
 function handleView(row) {
-  getJob(row.jobId).then(response => {
-    form.value = response.data.rows;
+  getJob(row.id).then(response => {
+    form.value = response.data;
     openView.value = true;
   });
 }
@@ -443,8 +443,8 @@ function crontabFill(value) {
 }
 /** 任务日志列表查询 */
 function handleJobLog(row) {
-  const jobId = row.jobId || 0;
-  router.push({ path: "/monitor/job-log/index", query: { jobId: jobId } });
+  const id = row.id || 0;
+  router.push({ path: "/monitor/job-log/index", query: { id: id } });
 }
 /** 新增按钮操作 */
 function handleAdd() {
@@ -455,8 +455,8 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
-  const jobId = row.jobId || ids.value;
-  getJob(jobId).then(response => {
+  const id = row.id || ids.value;
+  getJob(id).then(response => {
     form.value = response.data;
     open.value = true;
     title.value = "修改任务";
@@ -466,7 +466,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["jobRef"].validate(valid => {
     if (valid) {
-      if (form.value.jobId != undefined) {
+      if (form.value.id != undefined) {
         updateJob(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -484,9 +484,9 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const jobIds = row.jobId || ids.value;
-  proxy.$modal.confirm('是否确认删除定时任务编号为"' + jobIds + '"的数据项?').then(function () {
-    return delJob(jobIds);
+  const ids = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除定时任务编号为"' + ids + '"的数据项?').then(function () {
+    return delJob(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");
