@@ -3,16 +3,16 @@ import request from '@/utils/request'
 // 查询定时任务调度列表
 export function listJob(query) {
   return request({
-    url: '/monitor/job/list',
+    url: '/monitor/job/',
     method: 'get',
     params: query
   })
 }
 
 // 查询定时任务调度详细
-export function getJob(jobId) {
+export function getJob(id) {
   return request({
-    url: '/monitor/job/' + jobId,
+    url: `/monitor/job/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getJob(jobId) {
 // 新增定时任务调度
 export function addJob(data) {
   return request({
-    url: '/monitor/job',
+    url: '/monitor/job/',
     method: 'post',
     data: data
   })
@@ -29,16 +29,16 @@ export function addJob(data) {
 // 修改定时任务调度
 export function updateJob(data) {
   return request({
-    url: '/monitor/job',
+    url: `/monitor/job/${data.id}/`,
     method: 'put',
     data: data
   })
 }
 
 // 删除定时任务调度
-export function delJob(jobId) {
+export function delJob(id) {
   return request({
-    url: '/monitor/job/' + jobId,
+    url: `/monitor/job/${id}/`,
     method: 'delete'
   })
 }

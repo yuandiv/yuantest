@@ -7,6 +7,6 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path('online',include('api.monitor.online.urls')),
-    path('job',include('api.monitor.job.urls')),
+    path('job/',include('api.monitor.job.urls')),
 ]
 urlpatterns += router.urls

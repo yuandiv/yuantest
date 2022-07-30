@@ -3,10 +3,10 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.monitor.models import Online
-from api.monitor.online.serializers import *
+from api.monitor.models import Job
+from api.monitor.job.serializers import *
 
-class OnlineViewSet(CustomModelViewSet):
+class JobViewSet(CustomModelViewSet):
     """
     在线用户管理接口
     list:查询
@@ -15,5 +15,5 @@ class OnlineViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = Online.objects.all()
-    serializer_class = OnlineSerializer
+    queryset = Job.objects.all()
+    serializer_class = JobSerializer

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.monitor.models import Online
+from api.monitor.models import Job
 
-class OnlineSerializer(CustomModelSerializer):
+class JobSerializer(CustomModelSerializer):
     """
     在线用户-序列化器
     """
     class Meta:
-        model = Online
+        model = Job
         fields = "__all__"
         read_only_fields = ["id"]

@@ -106,11 +106,17 @@ service.interceptors.response.use(response => {
         return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
       };
     case 500:
-      ElMessage({
-        message: msg,
-        type: 'error'
-      })
-      return Promise.reject(new Error(msg))
+      if(msg=='身份认证信息未提供。'){
+        removeToken(tokenKey.access)
+        removeToken(tokenKey.refresh)
+        return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
+      }else{
+        ElMessage({
+          message: msg,
+          type: 'error'
+        })
+        return Promise.reject(new Error(msg))
+      }    
     default:
       ElNotification.error({
         title: msg

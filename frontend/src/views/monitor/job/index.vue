@@ -88,7 +88,7 @@
 
       <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="任务编号" width="100" align="center" prop="jobId" />
+         <el-table-column label="任务编号" width="100" align="center" prop="id" />
          <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
          <el-table-column label="任务组名" align="center" prop="jobGroup">
             <template #default="scope">
@@ -156,8 +156,8 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
@@ -257,7 +257,7 @@
          <el-form :model="form" label-width="120px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="任务编号：">{{ form.jobId }}</el-form-item>
+                  <el-form-item label="任务编号：">{{ form.id }}</el-form-item>
                   <el-form-item label="任务名称：">{{ form.jobName }}</el-form-item>
                </el-col>
                <el-col :span="12">
@@ -327,8 +327,8 @@ const expression = ref("");
 const data = reactive({
   form: {},
   queryParams: {
-    pageNum: 1,
-    pageSize: 10,
+    page: 1,
+    limit: 10,
     jobName: undefined,
     jobGroup: undefined,
     status: undefined
@@ -346,8 +346,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listJob(queryParams.value).then(response => {
-    jobList.value = response.rows;
-    total.value = response.total;
+    jobList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -376,7 +376,7 @@ function reset() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -427,8 +427,8 @@ function handleRun(row) {
 }
 /** 任务详细信息 */
 function handleView(row) {
-  getJob(row.jobId).then(response => {
-    form.value = response.data;
+  getJob(row.id).then(response => {
+    form.value = response.data.rows;
     openView.value = true;
   });
 }
@@ -455,7 +455,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
-  const jobId = row.jobId || ids.value;
+  const jobId = row.id || ids.value;
   getJob(jobId).then(response => {
     form.value = response.data;
     open.value = true;
@@ -466,7 +466,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["jobRef"].validate(valid => {
     if (valid) {
-      if (form.value.jobId != undefined) {
+      if (form.value.id != undefined) {
         updateJob(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
