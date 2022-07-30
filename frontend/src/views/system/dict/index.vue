@@ -182,10 +182,12 @@
 </template>
 
 <script setup name="Dict">
+import useDictStore from '@/store/modules/dict'
 import { listType, getType, delType, addType, updateType, refreshCache } from "@/api/system/dict/type";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+
 const typeList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -216,7 +218,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 /** 查询字典类型列表 */
 function getList() {
-  loading.value = true
+  loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
     typeList.value = response.data.rows;
     total.value = response.data.total;
@@ -299,7 +301,6 @@ function handleDelete(row) {
     return delType(dictIds);
   }).then(() => {
     getList();
-    
     proxy.$modal.msgSuccess("删除成功");
   }).catch(() => {});
 }
@@ -313,6 +314,7 @@ function handleExport() {
 function handleRefreshCache() {
   refreshCache().then(() => {
     proxy.$modal.msgSuccess("刷新成功");
+    useDictStore().cleanDict();
   });
 }
 

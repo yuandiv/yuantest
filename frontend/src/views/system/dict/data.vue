@@ -156,7 +156,7 @@
                   <el-option
                      v-for="item in listClassOptions"
                      :key="item.value"
-                     :label="item.label"
+                     :label="item.label + '(' + item.value + ')'"
                      :value="item.value"
                   ></el-option>
                </el-select>
@@ -185,6 +185,7 @@
 </template>
 
 <script setup name="Data">
+import useDictStore from '@/store/modules/dict'
 import { listType, getType } from "@/api/system/dict/type";
 import { listData, getData, delData, addData, updateData } from "@/api/system/dict/data";
 
@@ -276,7 +277,7 @@ function reset() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-//   queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 返回按钮操作 */
@@ -319,12 +320,14 @@ function submitForm() {
     if (valid) {
       if (form.value.id != undefined) {
         updateData(form.value).then(response => {
+          useDictStore().removeDict(queryParams.value.type);
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
         addData(form.value).then(response => {
+          useDictStore().removeDict(queryParams.value.type);
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -335,12 +338,13 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const dictIds = row.id || ids.value;
-  proxy.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？').then(function() {
-    return delData(dictIds);
+  const ids = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除字典编号为"' + ids + '"的数据项？').then(function() {
+    return delData(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");
+    useDictStore().removeDict(queryParams.value.type);
   }).catch(() => {});
 }
 /** 导出按钮操作 */

@@ -5,7 +5,6 @@ from django.contrib.auth.models import AbstractUser
 from api.utils.models import CoreModel, table_prefix
 
 class Online(CoreModel):
-    id = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     browser = models.CharField(max_length=64, verbose_name="浏览器", help_text="浏览器")
     os = models.CharField(max_length=64, verbose_name="操作系统", help_text="操作系统")
     ipaddr = models.CharField(max_length=64, verbose_name="登录IP", help_text="登录IP")
@@ -18,7 +17,6 @@ class Online(CoreModel):
         ordering = ('id',)
 
 class Job(CoreModel):
-    jobId = models.BigAutoField(primary_key=True, help_text="Id", verbose_name="Id")
     concurrent = models.CharField(max_length=64, verbose_name="任务组名", help_text="任务组名")
     cronExpression = models.TextField(null=True, blank=True, verbose_name="corn执行表达式", help_text="corn执行表达式")
     invokeTarget = models.CharField(max_length=256, verbose_name="调用目标字符串", help_text="调用目标字符串")
@@ -31,4 +29,4 @@ class Job(CoreModel):
         db_table = table_prefix + "monitor_job"
         verbose_name = '监控定时任务表'
         verbose_name_plural = verbose_name
-        ordering = ('jobId',)
+        ordering = ('id',)
