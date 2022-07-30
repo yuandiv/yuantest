@@ -23,7 +23,6 @@ class Job(CoreModel):
     jobName = models.CharField(max_length=128, verbose_name="任务名称", help_text="任务名称")
     jobGroup = models.CharField(max_length=128, verbose_name="任务组名", help_text="任务组名")
     misfirePolicy = models.CharField(max_length=64, verbose_name="执行策略", help_text="执行策略")
-    status = models.CharField(max_length=32, default="0", verbose_name="执行状态", help_text="执行状态")
     nextValidTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="下次生效时间",verbose_name="下次生效时间")
 
     class Meta:
