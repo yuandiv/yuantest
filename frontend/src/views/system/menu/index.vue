@@ -338,6 +338,7 @@ function getList() {
 function getTreeselect() {
   menuOptions.value = [];
   listMenu().then(response => {
+   console.log(response)
     const menu = { id: 0, name: "主类目", children: [] };
     menu.children = proxy.handleTree(response.data.rows, "id");
     menuOptions.value.push(menu);
