@@ -52,7 +52,7 @@ urlpatterns = [
     path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
     path('system/', include('api.system.urls')),
     path('monitor/', include('api.monitor.urls')),
-
+    path('ptms/', include('api.ptms.urls')),
 ] + \
 static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
 static(settings.STATIC_URL,document_root=settings.STATIC_URL)

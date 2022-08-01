@@ -131,6 +131,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/ptms/protocol-field',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:protocol:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/protocol/field'),
+        name: 'Field',
+        meta: { title: '协议字段', activeMenu: '/ptms/protocol' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,

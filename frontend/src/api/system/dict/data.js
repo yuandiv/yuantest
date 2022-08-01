@@ -18,7 +18,7 @@ export function getData(id) {
 }
 
 // 根据字典类型查询字典数据信息
-export function getDicts(type) {
+export function getDatas(type) {
   return request({
     url:`/system/dict/data/?type=${type}`,
     method: 'get'

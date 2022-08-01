@@ -11,10 +11,10 @@
                />
             </el-select>
          </el-form-item>
-         <el-form-item label="字典标签" prop="label">
+         <el-form-item label="数据标签" prop="label">
             <el-input
                v-model="queryParams.label"
-               placeholder="请输入字典标签"
+               placeholder="请输入数据标签"
                clearable
                @keyup.enter="handleQuery"
             />
@@ -90,8 +90,8 @@
          <el-table-column label="数据编号" align="center" prop="id" />
          <el-table-column label="数据标签" align="center" prop="label">
             <template #default="scope">
-               <span v-if="scope.row.classes == '' || scope.row.classes == 'default'">{{ scope.row.label }}</span>
-               <el-tag v-else :type="scope.row.classes == 'primary' ? '' : scope.row.classes">{{ scope.row.label }}</el-tag>
+               <span v-if="scope.row.tagType == '' || scope.row.tagType == 'default'">{{ scope.row.label }}</span>
+               <el-tag v-else :type="scope.row.tagType == 'primary' ? '' : scope.row.tagType">{{ scope.row.label }}</el-tag>
             </template>
          </el-table-column>
          <el-table-column label="数据键值" align="center" prop="value" />
@@ -126,8 +126,8 @@
       </el-table>
 
       <pagination
-         v-show="queryParams.total > 0"
-         :total="queryParams.total"
+         v-show="total > 0"
+         :total="total"
          v-model:page="queryParams.page"
          v-model:limit="queryParams.limit"
          @pagination="getList"
@@ -145,14 +145,14 @@
             <el-form-item label="数据键值" prop="value">
                <el-input v-model="form.value" placeholder="请输入数据键值" />
             </el-form-item>
-            <el-form-item label="样式属性" prop="css">
-               <el-input v-model="form.css" placeholder="请输入样式属性" />
+            <el-form-item label="样式属性" prop="tagClass">
+               <el-input v-model="form.tagClass" placeholder="请输入样式属性" />
             </el-form-item>
             <el-form-item label="显示排序" prop="sort">
                <el-input-number v-model="form.sort" controls-position="right" :min="0" />
             </el-form-item>
-            <el-form-item label="回显样式" prop="classes">
-               <el-select v-model="form.classes">
+            <el-form-item label="回显样式" prop="tagType">
+               <el-select v-model="form.tagType">
                   <el-option
                      v-for="item in listClassOptions"
                      :key="item.value"
@@ -267,8 +267,8 @@ function reset() {
     id: undefined,
     label: undefined,
     value: undefined,
-    css: undefined,
-    classes: "default",
+    tagClass: undefined,
+    tagType: "default",
     sort: 0,
     status: "0",
     remark: undefined

@@ -465,6 +465,7 @@ function getList() {
 };
 /** 节点单击事件 */
 function handleNodeClick(data) {
+   console.log(data)
   queryParams.value.dept = data.id;
   handleQuery();
 };

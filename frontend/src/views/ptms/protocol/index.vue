@@ -1,24 +1,31 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="岗位编码" prop="code">
+         <el-form-item label="协议名称" prop="name">
             <el-input
-               v-model="queryParams.code"
-               placeholder="请输入岗位编码"
+               v-model="queryParams.name"
+               placeholder="请输入协议名称"
                clearable
+               style="width: 240px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="岗位名称" prop="name">
+         <el-form-item label="协议类型" prop="type">
             <el-input
-               v-model="queryParams.name"
-               placeholder="请输入岗位名称"
+               v-model="queryParams.type"
+               placeholder="请输入协议类型"
                clearable
+               style="width: 240px"
                @keyup.enter="handleQuery"
             />
          </el-form-item>
          <el-form-item label="状态" prop="status">
-            <el-select v-model="queryParams.status" placeholder="岗位状态" clearable>
+            <el-select
+               v-model="queryParams.status"
+               placeholder="协议状态"
+               clearable
+               style="width: 240px"
+            >
                <el-option
                   v-for="dict in sys_normal_disable"
                   :key="dict.value"
@@ -26,6 +33,16 @@
                   :value="dict.value"
                />
             </el-select>
+         </el-form-item>
+         <el-form-item label="创建时间" style="width: 308px">
+            <el-date-picker
+               v-model="dateRange"
+               value-format="YYYY-MM-DD"
+               type="daterange"
+               range-separator="-"
+               start-placeholder="开始日期"
+               end-placeholder="结束日期"
+            ></el-date-picker>
          </el-form-item>
          <el-form-item>
             <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -40,7 +57,7 @@
                plain
                icon="Plus"
                @click="handleAdd"
-               v-hasPermi="['system:post:add']"
+               v-hasPermi="['system:dict:add']"
             >新增</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -50,7 +67,7 @@
                icon="Edit"
                :disabled="single"
                @click="handleUpdate"
-               v-hasPermi="['system:post:edit']"
+               v-hasPermi="['system:dict:edit']"
             >修改</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -60,7 +77,7 @@
                icon="Delete"
                :disabled="multiple"
                @click="handleDelete"
-               v-hasPermi="['system:post:remove']"
+               v-hasPermi="['system:dict:remove']"
             >删除</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -69,23 +86,38 @@
                plain
                icon="Download"
                @click="handleExport"
-               v-hasPermi="['system:post:export']"
+               v-hasPermi="['system:dict:export']"
             >导出</el-button>
+         </el-col>
+         <el-col :span="1.5">
+            <el-button
+               type="danger"
+               plain
+               icon="Refresh"
+               @click="handleRefreshCache"
+               v-hasPermi="['system:dict:remove']"
+            >刷新缓存</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
-      <el-table v-loading="loading" :data="postList" @selection-change="handleSelectionChange">
+      <el-table v-loading="loading" :data="typeList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="岗位编号" align="center" prop="id" />
-         <el-table-column label="岗位编码" align="center" prop="code" />
-         <el-table-column label="岗位名称" align="center" prop="name" />
-         <el-table-column label="岗位排序" align="center" prop="sort" />
+         <el-table-column label="协议编号" align="center" prop="id" />
+         <el-table-column label="协议名称" align="center" :show-overflow-tooltip="true">
+            <template #default="scope">
+               <router-link :to="'/ptms/protocol-field/index/' + scope.row.id" class="link-type">
+                  <span>{{ scope.row.name }}</span>
+               </router-link>
+            </template>
+         </el-table-column>
+         <el-table-column label="协议类型" align="center" prop="type" :show-overflow-tooltip="true"/>
          <el-table-column label="状态" align="center" prop="status">
             <template #default="scope">
                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
          </el-table-column>
+         <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
          <el-table-column label="创建时间" align="center" prop="createTime" width="180">
             <template #default="scope">
                <span>{{ parseTime(scope.row.createTime) }}</span>
@@ -97,13 +129,13 @@
                   type="text"
                   icon="Edit"
                   @click="handleUpdate(scope.row)"
-                  v-hasPermi="['system:post:edit']"
+                  v-hasPermi="['system:dict:edit']"
                >修改</el-button>
                <el-button
                   type="text"
                   icon="Delete"
                   @click="handleDelete(scope.row)"
-                  v-hasPermi="['system:post:remove']"
+                  v-hasPermi="['system:dict:remove']"
                >删除</el-button>
             </template>
          </el-table-column>
@@ -117,19 +149,16 @@
          @pagination="getList"
       />
 
-      <!-- 添加或修改岗位对话框 -->
+      <!-- 添加或修改参数配置对话框 -->
       <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-         <el-form ref="postRef" :model="form" :rules="rules" label-width="80px">
-            <el-form-item label="岗位名称" prop="name">
-               <el-input v-model="form.name" placeholder="请输入岗位名称" />
+         <el-form ref="dictRef" :model="form" :rules="rules" label-width="80px">
+            <el-form-item label="协议名称" prop="name">
+               <el-input v-model="form.name" placeholder="请输入协议名称" />
             </el-form-item>
-            <el-form-item label="岗位编码" prop="code">
-               <el-input v-model="form.code" placeholder="请输入编码名称" />
+            <el-form-item label="协议类型" prop="type">
+               <el-input v-model="form.type" placeholder="请输入协议类型" />
             </el-form-item>
-            <el-form-item label="岗位顺序" prop="sort">
-               <el-input-number v-model="form.sort" controls-position="right" :min="0" />
-            </el-form-item>
-            <el-form-item label="岗位状态" prop="status">
+            <el-form-item label="状态" prop="status">
                <el-radio-group v-model="form.status">
                   <el-radio
                      v-for="dict in sys_normal_disable"
@@ -139,7 +168,7 @@
                </el-radio-group>
             </el-form-item>
             <el-form-item label="备注" prop="remark">
-               <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+               <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
             </el-form-item>
          </el-form>
          <template #footer>
@@ -152,13 +181,13 @@
    </div>
 </template>
 
-<script setup name="Post">
-import { listPost, addPost, delPost, getPost, updatePost } from "@/api/system/post";
+<script setup name="Dict">
+import { listType, getType, delType, addType, updateType, refreshCache } from "@/api/ptms/protocol/type";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
-const postList = ref([]);
+const typeList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -167,30 +196,30 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
+const dateRange = ref([]);
 
 const data = reactive({
   form: {},
   queryParams: {
+    name: undefined,
+    type: undefined,
+    status: undefined,
     page: 1,
     limit: 10,
-    code: undefined,
-    name: undefined,
-    status: undefined
   },
   rules: {
-    name: [{ required: true, message: "岗位名称不能为空", trigger: "blur" }],
-    code: [{ required: true, message: "岗位编码不能为空", trigger: "blur" }],
-    sort: [{ required: true, message: "岗位顺序不能为空", trigger: "blur" }],
-  }
+    name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "协议类型不能为空", trigger: "blur" }]
+  },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询岗位列表 */
+/** 查询协议类型列表 */
 function getList() {
   loading.value = true;
-  listPost(queryParams.value).then(response => {
-    postList.value = response.data.rows;
+  listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
+    typeList.value = response.data.rows;
     total.value = response.data.total;
     loading.value = false;
   });
@@ -204,13 +233,12 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    code: undefined,
     name: undefined,
-    sort: 0,
+    type: undefined,
     status: "0",
     remark: undefined
   };
-  proxy.resetForm("postRef");
+  proxy.resetForm("dictRef");
 }
 /** 搜索按钮操作 */
 function handleQuery() {
@@ -219,8 +247,15 @@ function handleQuery() {
 }
 /** 重置按钮操作 */
 function resetQuery() {
+  dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
+}
+/** 新增按钮操作 */
+function handleAdd() {
+  reset();
+  open.value = true;
+  title.value = "添加协议类型";
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
@@ -228,34 +263,28 @@ function handleSelectionChange(selection) {
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
-/** 新增按钮操作 */
-function handleAdd() {
-  reset();
-  open.value = true;
-  title.value = "添加岗位";
-}
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  getPost(id).then(response => {
+  getType(id).then(response => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改岗位";
+    title.value = "修改协议类型";
   });
 }
 /** 提交按钮 */
 function submitForm() {
-  proxy.$refs["postRef"].validate(valid => {
+  proxy.$refs["dictRef"].validate(valid => {
     if (valid) {
       if (form.value.id != undefined) {
-        updatePost(form.value).then(response => {
+        updateType(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addPost(form.value).then(response => {
+        addType(form.value).then(response => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -266,9 +295,9 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const postIds = row.id || ids.value;
-  proxy.$modal.confirm('是否确认删除岗位编号为"' + postIds + '"的数据项？').then(function() {
-    return delPost(postIds);
+  const ids = row.id || ids.value;
+  proxy.$modal.confirm('是否确认删除协议编号为"' + ids + '"的数据项？').then(function() {
+    return delType(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");
@@ -276,9 +305,15 @@ function handleDelete(row) {
 }
 /** 导出按钮操作 */
 function handleExport() {
-  proxy.download("system/post/export", {
+  proxy.download("system/dict/type/export", {
     ...queryParams.value
-  }, `post_${new Date().getTime()}.xlsx`);
+  }, `dict_${new Date().getTime()}.xlsx`);
+}
+/** 刷新缓存按钮操作 */
+function handleRefreshCache() {
+  refreshCache().then(() => {
+    proxy.$modal.msgSuccess("刷新成功");
+  });
 }
 
 getList();
