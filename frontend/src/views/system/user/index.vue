@@ -209,7 +209,7 @@
                <el-col :span="12">
                   <el-form-item label="归属部门" prop="dept">
                      <el-tree-select
-                        v-model="form.dept_id"
+                        v-model="form.dept"
                         :data="deptOptions"
                         :props="{ value: 'id', label: 'label', children: 'children' }"
                         value-key="id"
@@ -536,6 +536,7 @@ function handleResetPwd(row) {
   }).then(({ value }) => {
     row.password  = value
     resetUserPwd(row).then(response => {
+      console.log(response)
       proxy.$modal.msgSuccess("修改成功，新密码是：" + value);
     });
   }).catch(() => {});
