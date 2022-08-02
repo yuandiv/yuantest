@@ -75,8 +75,8 @@ const router = useRouter();
 const { proxy } = getCurrentInstance();
 
 const loginForm = ref({
-  username: "superadmin",
-  password: "admin123456",
+  username: "",
+  password: "",
   rememberMe: false,
   captcha: "",
   id: ""

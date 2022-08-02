@@ -22,7 +22,7 @@ class ProtocolField(CoreModel):
     protocol = models.ForeignKey(to='ProtocolType',default=0, on_delete=models.PROTECT, verbose_name="网络协议",db_constraint=False, help_text="网络协议") 
     name = models.CharField(max_length=128, verbose_name="字段名称", help_text="字段名称")    
     type = models.CharField(max_length=128, null=True, blank=True, verbose_name="字段类型", help_text="字段类型")
-    label = models.CharField(max_length=128, null=True, blank=True, verbose_name="字段标签", help_text="字段标签")
+    tags = models.CharField(max_length=128, null=True, blank=True, verbose_name="字段标签", help_text="字段标签")
     tshark = models.CharField(max_length=256, null=True, blank=True, verbose_name="过滤条件", help_text="过滤条件")
     length = models.IntegerField(default=0, null=True, blank=True, verbose_name="字段长度", help_text="字段长度")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段描述", help_text="字段描述")
@@ -38,7 +38,7 @@ class ProtocolField(CoreModel):
 class TestCase(CoreModel):
     field = models.ForeignKey(to='ProtocolField', on_delete=models.PROTECT, verbose_name="协议字段",db_constraint=False, help_text="协议字段") 
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
-    exp = models.TextField(null=True, blank=True, verbose_name="期望值", help_text="期望值")
+    value = models.TextField(null=True, blank=True, verbose_name="字段值", help_text="字段值")
 
     class Meta:
         db_table = table_prefix + "ptms_testcase"

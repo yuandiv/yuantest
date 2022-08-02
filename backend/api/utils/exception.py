@@ -22,7 +22,7 @@ def CustomExceptionHandler(ex, context):
     :return:
     """
     msg = ''
-    code = 500
+    code = 4000
 
     if isinstance(ex, AuthenticationFailed):
         code = 401

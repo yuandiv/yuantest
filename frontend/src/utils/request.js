@@ -11,7 +11,7 @@ import { refreshToken } from '@/api/system/login'
 
 let downloadLoadingInstance;
 // 是否显示重新登录
-export let isRelogin = { show: true };
+export let isRelogin = { show: false };
 
 axios.defaults.headers['Content-Type'] = 'application/json;charset=utf-8'
 // 创建axios实例
@@ -89,14 +89,9 @@ service.interceptors.response.use(response => {
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          let refresh = getToken(tokenKey.refresh)
-          if (refresh){
-            refreshToken(refresh).then(response => {
-              setToken(tokenKey.access, response.access)
-            }).then(useUserStore().logOut().then(() => {
-              location.href = '/index';
-            })) 
-          }
+          removeToken(tokenKey.access)
+          removeToken(tokenKey.refresh)
+          location.href = '/index';
         }).catch(() => {
           isRelogin.show = false;
         })
@@ -110,17 +105,18 @@ service.interceptors.response.use(response => {
         return Promise.reject(new Error(msg))
       };
     case 500:
-      if(msg=='身份认证信息未提供。'){
-        removeToken(tokenKey.access)
-        removeToken(tokenKey.refresh)
-        return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
-      }else{
-        ElMessage({
-          message: msg,
-          type: 'error'
-        })
-        return Promise.reject(new Error(msg))
-      }    
+      ElMessage({
+        message: msg,
+        type: 'error'
+      })
+      return Promise.reject(new Error(msg))
+    case 4000:  
+      console.log(code)
+      ElMessage({
+        message: msg,
+        type: 'error'
+      })
+      return Promise.reject(new Error(msg))
     default:
       ElNotification.error({
         title: msg

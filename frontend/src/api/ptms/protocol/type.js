@@ -58,3 +58,11 @@ export function optionselect() {
     method: 'get'
   })
 }
+
+// 查询字段下拉树结构
+export function treeselect() {
+  return request({
+    url: '/ptms/protocol/type/treeselect',
+    method: 'get'
+  })
+}

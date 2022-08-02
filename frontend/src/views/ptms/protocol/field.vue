@@ -11,9 +11,9 @@
                />
             </el-select>
          </el-form-item>
-         <el-form-item label="字段标签" prop="label">
+         <el-form-item label="字段标签" prop="tags">
             <el-input
-               v-model="queryParams.label"
+               v-model="queryParams.tags"
                placeholder="请输入字段标签"
                clearable
                @keyup.enter="handleQuery"
@@ -91,12 +91,7 @@
          <el-table-column label="字段类型" align="center" prop="type" />
          <el-table-column label="字段长度" align="center" prop="length" />
          <el-table-column label="过滤条件" align="center" prop="tshark" />
-         <el-table-column label="字段标签" align="center" prop="label">
-            <template #default="scope">
-               <span v-if="scope.row.tagType == '' || scope.row.tagType == 'default'">{{ scope.row.label }}</span>
-               <el-tag v-else :type="scope.row.tagType == 'primary' ? '' : scope.row.tagType">{{ scope.row.label }}</el-tag>
-            </template>
-         </el-table-column>
+         <el-table-column label="字段标签" align="center" prop="tags" />
          <el-table-column label="是否通联" align="center" prop="istl" >
             <template #default="scope">
                <dict-tag :options="sys_yes_no" :value="scope.row.istl" />
@@ -161,21 +156,11 @@
             <el-form-item label="过滤条件" prop="tshark">
                <el-input v-model="form.tshark" placeholder="请输入过滤条件" />
             </el-form-item>
-            <el-form-item label="字段标签" prop="label">
-               <el-input v-model="form.label" placeholder="请输入字段标签" />
+            <el-form-item label="字段标签" prop="tags">
+               <el-input v-model="form.tags" placeholder="请输入字段标签" />
             </el-form-item>
             <el-form-item label="显示排序" prop="sort">
                <el-input-number v-model="form.sort" controls-position="right" :min="0" />
-            </el-form-item>
-            <el-form-item label="回显样式" prop="tagType">
-               <el-select v-model="form.tagType">
-                  <el-option
-                     v-for="item in listClassOptions"
-                     :key="item.value"
-                     :label="item.label + '(' + item.value + ')'"
-                     :value="item.value"
-                  ></el-option>
-               </el-select>
             </el-form-item>
             <el-form-item label="是否通联" prop="istl">
                <el-radio-group v-model="form.istl">
@@ -282,7 +267,6 @@ function getTypes(id) {
 function getTypeList() {
   listType().then(response => {
     typeOptions.value = response.data.rows;
-    console.log(typeOptions.value)
   });
 }
 /** 查询协议字段列表 */
@@ -308,9 +292,7 @@ function reset() {
     type: undefined,
     length: undefined,
     tshark: undefined,
-    label: undefined,
-    tagClass: undefined,
-    tagType: "default",
+    tags: undefined,
     istl: "1",
     issx: "1",
     sort: 0,
@@ -340,7 +322,7 @@ function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加协议字段";
-  form.value.protocol = queryParams.value.name;
+  form.value.protocol = queryParams.value.protocol;
 }
 /** 多选框选中字段 */
 function handleSelectionChange(selection) {

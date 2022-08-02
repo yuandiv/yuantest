@@ -7,5 +7,6 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path('protocol/',include('api.ptms.protocol.urls')),
+    path('testcase/',include('api.ptms.testcase.urls')),
 ]
 urlpatterns += router.urls

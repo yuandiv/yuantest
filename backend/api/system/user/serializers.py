@@ -3,7 +3,7 @@ import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from requests import request
-from api.system.models import Users,Dept,Menu,Role
+from api.system.models import Users,Dept
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status

@@ -536,7 +536,6 @@ function handleResetPwd(row) {
   }).then(({ value }) => {
     row.password  = value
     resetUserPwd(row).then(response => {
-      console.log(response)
       proxy.$modal.msgSuccess("修改成功，新密码是：" + value);
     });
   }).catch(() => {});

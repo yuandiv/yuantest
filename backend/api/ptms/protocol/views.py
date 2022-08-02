@@ -18,6 +18,13 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
 
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = ProtocolType.objects.all()
+        serializer = ProtocolTreeSelectSerializer(queryset, many=True, request=request)
+        data = serializer.data
+        return JsonResponse(data=data, msg="获取成功")
+
 class ProtocolFieldViewSet(CustomModelViewSet):
     """
     协议字段管理接口

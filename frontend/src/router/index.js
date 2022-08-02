@@ -145,6 +145,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/ptms/job-log',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:job:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/job/log'),
+        name: 'JobLog',
+        meta: { title: '执行日志', activeMenu: '/ptms/job' }
+      }
+    ]
+  },
+  {
     path: '/monitor/job-log',
     component: Layout,
     hidden: true,
