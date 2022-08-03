@@ -64,7 +64,7 @@
                icon="Delete"
                :disabled="multiple"
                @click="handleDelete"
-               v-hasPermi="['monitor:job:remove']"
+               v-hasPermi="['ptms:job:remove']"
             >删除</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -73,7 +73,7 @@
                plain
                icon="Delete"
                @click="handleClean"
-               v-hasPermi="['monitor:job:remove']"
+               v-hasPermi="['ptms:job:remove']"
             >清空</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -82,7 +82,7 @@
                plain
                icon="Download"
                @click="handleExport"
-               v-hasPermi="['monitor:job:export']"
+               v-hasPermi="['ptms:job:export']"
             >导出</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -123,7 +123,7 @@
                   type="text"
                   icon="View"
                   @click="handleView(scope.row)"
-                  v-hasPermi="['monitor:job:query']"
+                  v-hasPermi="['ptms:job:query']"
                >详细</el-button>
             </template>
          </el-table-column>
@@ -132,8 +132,8 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
@@ -216,12 +216,12 @@ function getList() {
 }
 // 返回按钮
 function handleClose() {
-  const obj = { path: "/monitor/job" };
+  const obj = { path: "/ptms/job" };
   proxy.$tab.closeOpenPage(obj);
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -260,7 +260,7 @@ function handleClean() {
 }
 /** 导出按钮操作 */
 function handleExport() {
-  proxy.download("monitor/jobLog/export", {
+  proxy.download("ptms/jobLog/export", {
     ...queryParams.value,
   }, `job_log_${new Date().getTime()}.xlsx`);
 }

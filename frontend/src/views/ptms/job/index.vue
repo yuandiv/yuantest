@@ -42,7 +42,7 @@
                plain
                icon="Plus"
                @click="handleAdd"
-               v-hasPermi="['monitor:job:add']"
+               v-hasPermi="['ptms:job:add']"
             >新增</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -52,7 +52,7 @@
                icon="Edit"
                :disabled="single"
                @click="handleUpdate"
-               v-hasPermi="['monitor:job:edit']"
+               v-hasPermi="['ptms:job:edit']"
             >修改</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -62,7 +62,7 @@
                icon="Delete"
                :disabled="multiple"
                @click="handleDelete"
-               v-hasPermi="['monitor:job:remove']"
+               v-hasPermi="['ptms:job:remove']"
             >删除</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -71,7 +71,7 @@
                plain
                icon="Download"
                @click="handleExport"
-               v-hasPermi="['monitor:job:export']"
+               v-hasPermi="['ptms:job:export']"
             >导出</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -80,7 +80,7 @@
                plain
                icon="Operation"
                @click="handleJobLog"
-               v-hasPermi="['monitor:job:query']"
+               v-hasPermi="['ptms:job:query']"
             >日志</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -114,7 +114,7 @@
                      type="text"
                      icon="Edit"
                      @click="handleUpdate(scope.row)"
-                     v-hasPermi="['monitor:job:edit']"
+                     v-hasPermi="['ptms:job:edit']"
                   ></el-button>
                </el-tooltip>
                <el-tooltip content="删除" placement="top">
@@ -122,7 +122,7 @@
                      type="text"
                      icon="Delete"
                      @click="handleDelete(scope.row)"
-                     v-hasPermi="['monitor:job:remove']"
+                     v-hasPermi="['ptms:job:remove']"
                   ></el-button>
                </el-tooltip>
                <el-tooltip content="执行一次" placement="top">
@@ -130,7 +130,7 @@
                      type="text"
                      icon="CaretRight"
                      @click="handleRun(scope.row)"
-                     v-hasPermi="['monitor:job:changeStatus']"
+                     v-hasPermi="['ptms:job:changeStatus']"
                   ></el-button>
                </el-tooltip>
                <el-tooltip content="任务详细" placement="top">
@@ -138,7 +138,7 @@
                      type="text"
                      icon="View"
                      @click="handleView(scope.row)"
-                     v-hasPermi="['monitor:job:query']"
+                     v-hasPermi="['ptms:job:query']"
                   ></el-button>
                </el-tooltip>
                <el-tooltip content="调度日志" placement="top">
@@ -146,7 +146,7 @@
                      type="text"
                      icon="Operation"
                      @click="handleJobLog(scope.row)"
-                     v-hasPermi="['monitor:job:query']"
+                     v-hasPermi="['ptms:job:query']"
                   ></el-button>
                </el-tooltip>
             </template>
@@ -494,7 +494,7 @@ function handleDelete(row) {
 }
 /** 导出按钮操作 */
 function handleExport() {
-  proxy.download("monitor/job/export", {
+  proxy.download("ptms/job/export", {
     ...queryParams.value,
   }, `job_${new Date().getTime()}.xlsx`);
 }
