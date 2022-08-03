@@ -5,7 +5,6 @@ from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
 from api.system.models import Menu
 from api.system.router.serializers import *
-from api.utils.tree_utils import list2tree
 
 class RouterViewSet(CustomModelViewSet):
     """

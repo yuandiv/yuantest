@@ -73,7 +73,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
         判断是否为超级管理员:
         如果不是超级管理员,则进入下一步权限判断
         """
-        if request.user.is_superuser == 0:
+        if request.user.is_superuser == False:
             # 0. 获取用户的部门id，没有部门则返回空
             user_dept_id = getattr(request.user, 'dept_id', None)
             if not user_dept_id:
@@ -93,7 +93,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             # (2, "本部门数据权限"),
             # (3, "全部数据权限"),
             # (4, "自定数据权限")
-            role_list = request.user.role.filter(status=1).values('admin', 'data_scope')
+            role_list = request.user.role.filter(status=0).values('admin', 'data_scope')
             dataScope_list = [] # 权限范围列表
             for ele in role_list:
                 # 判断用户是否为超级管理员角色/如果拥有[全部数据权限]则返回所有数据
@@ -110,7 +110,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             dept_list = []
             for ele in dataScope_list:
                 if ele == 4:
-                    dept_list.extend(request.user.role.filter(status=1).values_list('dept__id', flat=True))
+                    dept_list.extend(request.user.role.filter(status=0).values_list('dept__id', flat=True))
                 elif ele == 2:
                     dept_list.append(user_dept_id)
                 elif ele == 1:
