@@ -110,11 +110,6 @@ service.interceptors.response.use(response => {
         type: 'error'
       })
       return Promise.reject(new Error(msg))
-    case 4000:
-      removeToken(tokenKey.access)
-      removeToken(tokenKey.refresh)
-      console.log(code)
-
     default:
       ElNotification.error({
         title: msg

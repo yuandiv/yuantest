@@ -3,8 +3,8 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.monitor.models import Job
-from api.monitor.job.serializers import *
+from api.ptms.models import Job
+from api.ptms.job.serializers import *
 
 class JobViewSet(CustomModelViewSet):
     """

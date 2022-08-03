@@ -28,9 +28,9 @@ export function addTestcase(data) {
 }
 
 // 修改用户
-export function updateTestcase(id, data) {
+export function updateTestcase(data) {
   return request({
-    url: `/ptms/testcase/${id}/`,
+    url: `/ptms/testcase/${data.id}/`,
     method: 'put',
     data: data
   })

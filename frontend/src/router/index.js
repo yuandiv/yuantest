@@ -151,7 +151,7 @@ export const dynamicRoutes = [
     permissions: ['ptms:job:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index',
         component: () => import('@/views/ptms/job/log'),
         name: 'JobLog',
         meta: { title: '执行日志', activeMenu: '/ptms/job' }

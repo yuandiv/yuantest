@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.monitor.models import Job
+from api.ptms.models import Job
 
 class JobSerializer(CustomModelSerializer):
     """

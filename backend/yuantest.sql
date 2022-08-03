@@ -26,7 +26,7 @@ SET default_table_access_method = heap;
 
 CREATE TABLE public.api_monitor_job (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -37,7 +37,7 @@ CREATE TABLE public.api_monitor_job (
     "misfirePolicy" character varying(64) NOT NULL,
     status character varying(32) NOT NULL,
     "nextValidTime" timestamp with time zone,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     params character varying(256),
     "searchValue" character varying(256),
@@ -62,10 +62,10 @@ COMMENT ON COLUMN public.api_monitor_job.id IS 'Id';
 
 
 --
--- Name: COLUMN api_monitor_job."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_job."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_job."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_monitor_job."modifier" IS '修改人';
 
 
 --
@@ -139,10 +139,10 @@ COMMENT ON COLUMN public.api_monitor_job."nextValidTime" IS '下次生效时间'
 
 
 --
--- Name: COLUMN api_monitor_job."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_job."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_job."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_monitor_job."creator_id" IS '创建人';
 
 
 --
@@ -202,13 +202,13 @@ CREATE TABLE public.api_monitor_job_log (
     id bigint NOT NULL,
     "createTime" timestamp with time zone,
     "updateTime" timestamp with time zone,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     status character varying(32) NOT NULL,
     "searchValue" character varying(256),
     params character varying(256),
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     job_id bigint NOT NULL
 );
 
@@ -244,10 +244,10 @@ COMMENT ON COLUMN public.api_monitor_job_log."updateTime" IS '修改时间';
 
 
 --
--- Name: COLUMN api_monitor_job_log."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_job_log."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_job_log."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_monitor_job_log."modifier" IS '修改人';
 
 
 --
@@ -286,10 +286,10 @@ COMMENT ON COLUMN public.api_monitor_job_log.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_monitor_job_log."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_job_log."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_job_log."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_monitor_job_log."creator_id" IS '创建人';
 
 
 --
@@ -326,7 +326,7 @@ ALTER SEQUENCE public.api_monitor_job_log_id_seq OWNED BY public.api_monitor_job
 
 CREATE TABLE public.api_monitor_online (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -334,7 +334,7 @@ CREATE TABLE public.api_monitor_online (
     os character varying(64) NOT NULL,
     ipaddr character varying(64) NOT NULL,
     location text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     status character varying(32) NOT NULL,
     params character varying(256),
@@ -359,10 +359,10 @@ COMMENT ON COLUMN public.api_monitor_online.id IS 'Id';
 
 
 --
--- Name: COLUMN api_monitor_online."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_online."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_online."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_monitor_online."modifier" IS '修改人';
 
 
 --
@@ -415,10 +415,10 @@ COMMENT ON COLUMN public.api_monitor_online.location IS '登录地点';
 
 
 --
--- Name: COLUMN api_monitor_online."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_monitor_online."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_monitor_online."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_monitor_online."creator_id" IS '创建人';
 
 
 --
@@ -476,13 +476,13 @@ ALTER SEQUENCE public.api_monitor_online_id_seq OWNED BY public.api_monitor_onli
 
 CREATE TABLE public.api_system_config (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
     key character varying(100) NOT NULL,
     value character varying(50) NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     name character varying(100) NOT NULL,
     params character varying(256),
     remark text,
@@ -509,10 +509,10 @@ COMMENT ON COLUMN public.api_system_config.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_config."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_config."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_config."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_config."modifier" IS '修改人';
 
 
 --
@@ -551,10 +551,10 @@ COMMENT ON COLUMN public.api_system_config.value IS '参数键值';
 
 
 --
--- Name: COLUMN api_system_config."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_config."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_config."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_config."creator_id" IS '创建人';
 
 
 --
@@ -626,7 +626,7 @@ ALTER SEQUENCE public.api_system_config_id_seq OWNED BY public.api_system_config
 
 CREATE TABLE public.api_system_dept (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -640,7 +640,7 @@ CREATE TABLE public.api_system_dept (
     ancestors character varying(100),
     "searchValue" character varying(256),
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     parent_id bigint
 );
 
@@ -662,10 +662,10 @@ COMMENT ON COLUMN public.api_system_dept.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_dept."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dept."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dept."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_dept."modifier" IS '修改人';
 
 
 --
@@ -760,10 +760,10 @@ COMMENT ON COLUMN public.api_system_dept.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_dept."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dept."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dept."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_dept."creator_id" IS '创建人';
 
 
 --
@@ -800,7 +800,7 @@ ALTER SEQUENCE public.api_system_dept_id_seq OWNED BY public.api_system_dept.id;
 
 CREATE TABLE public.api_system_dict_data (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -814,7 +814,7 @@ CREATE TABLE public.api_system_dict_data (
     classes character varying(100),
     remark text,
     status character varying(32) NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     params character varying(256),
     "searchValue" character varying(256)
 );
@@ -837,10 +837,10 @@ COMMENT ON COLUMN public.api_system_dict_data.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_dict_data."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_data."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_data."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_dict_data."modifier" IS '修改人';
 
 
 --
@@ -935,10 +935,10 @@ COMMENT ON COLUMN public.api_system_dict_data.status IS '状态';
 
 
 --
--- Name: COLUMN api_system_dict_data."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_data."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_data."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_dict_data."creator_id" IS '创建人';
 
 
 --
@@ -982,7 +982,7 @@ ALTER SEQUENCE public.api_system_dict_data_id_seq OWNED BY public.api_system_dic
 
 CREATE TABLE public.api_system_dict_type (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -993,7 +993,7 @@ CREATE TABLE public.api_system_dict_type (
     "searchValue" character varying(256),
     status character varying(32) NOT NULL,
     sort integer,
-    "createBy_id" bigint
+    "creator_id" bigint
 );
 
 
@@ -1014,10 +1014,10 @@ COMMENT ON COLUMN public.api_system_dict_type.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_dict_type."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_type."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_type."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_dict_type."modifier" IS '修改人';
 
 
 --
@@ -1091,10 +1091,10 @@ COMMENT ON COLUMN public.api_system_dict_type.sort IS '排序';
 
 
 --
--- Name: COLUMN api_system_dict_type."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_dict_type."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_dict_type."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_dict_type."creator_id" IS '创建人';
 
 
 --
@@ -1124,14 +1124,14 @@ ALTER SEQUENCE public.api_system_dict_type_id_seq OWNED BY public.api_system_dic
 
 CREATE TABLE public.api_system_file_list (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
     name character varying(50),
     url character varying(100) NOT NULL,
     md5sum character varying(36) NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     status character varying(32) NOT NULL,
     params character varying(256),
@@ -1156,10 +1156,10 @@ COMMENT ON COLUMN public.api_system_file_list.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_file_list."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_file_list."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_file_list."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_file_list."modifier" IS '修改人';
 
 
 --
@@ -1198,10 +1198,10 @@ COMMENT ON COLUMN public.api_system_file_list.md5sum IS '文件md5';
 
 
 --
--- Name: COLUMN api_system_file_list."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_file_list."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_file_list."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_file_list."creator_id" IS '创建人';
 
 
 --
@@ -1259,7 +1259,7 @@ ALTER SEQUENCE public.api_system_file_list_id_seq OWNED BY public.api_system_fil
 
 CREATE TABLE public.api_system_login_log (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -1280,7 +1280,7 @@ CREATE TABLE public.api_system_login_log (
     longitude character varying(50),
     latitude character varying(50),
     login_type integer NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     status character varying(32) NOT NULL,
     params character varying(256),
@@ -1305,10 +1305,10 @@ COMMENT ON COLUMN public.api_system_login_log.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_login_log."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_login_log."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_login_log."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_login_log."modifier" IS '修改人';
 
 
 --
@@ -1452,10 +1452,10 @@ COMMENT ON COLUMN public.api_system_login_log.login_type IS '登录类型';
 
 
 --
--- Name: COLUMN api_system_login_log."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_login_log."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_login_log."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_login_log."creator_id" IS '创建人';
 
 
 --
@@ -1513,7 +1513,7 @@ ALTER SEQUENCE public.api_system_login_log_id_seq OWNED BY public.api_system_log
 
 CREATE TABLE public.api_system_menu (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -1533,7 +1533,7 @@ CREATE TABLE public.api_system_menu (
     nesting boolean,
     redirect character varying(128),
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     parent_id bigint,
     visible character varying(64),
     "searchValue" character varying(256)
@@ -1557,10 +1557,10 @@ COMMENT ON COLUMN public.api_system_menu.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_menu."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_menu."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_menu."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_menu."modifier" IS '修改人';
 
 
 --
@@ -1697,10 +1697,10 @@ COMMENT ON COLUMN public.api_system_menu.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_menu."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_menu."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_menu."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_menu."creator_id" IS '创建人';
 
 
 --
@@ -1751,7 +1751,7 @@ ALTER SEQUENCE public.api_system_menu_id_seq OWNED BY public.api_system_menu.id;
 
 CREATE TABLE public.api_system_notice (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -1760,7 +1760,7 @@ CREATE TABLE public.api_system_notice (
     status character varying(32) NOT NULL,
     "noticeContent" text,
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     params character varying(256),
     "searchValue" character varying(256)
 );
@@ -1783,10 +1783,10 @@ COMMENT ON COLUMN public.api_system_notice.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_notice."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_notice."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_notice."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_notice."modifier" IS '修改人';
 
 
 --
@@ -1846,10 +1846,10 @@ COMMENT ON COLUMN public.api_system_notice.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_notice."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_notice."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_notice."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_notice."creator_id" IS '创建人';
 
 
 --
@@ -1893,7 +1893,7 @@ ALTER SEQUENCE public.api_system_notice_id_seq OWNED BY public.api_system_notice
 
 CREATE TABLE public.api_system_operation_log (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -1908,7 +1908,7 @@ CREATE TABLE public.api_system_operation_log (
     request_os character varying(64),
     json_result text,
     status character varying(32) NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     params character varying(256),
     "searchValue" character varying(256)
@@ -1932,10 +1932,10 @@ COMMENT ON COLUMN public.api_system_operation_log.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_operation_log."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_operation_log."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_operation_log."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_operation_log."modifier" IS '修改人';
 
 
 --
@@ -2037,10 +2037,10 @@ COMMENT ON COLUMN public.api_system_operation_log.status IS '状态';
 
 
 --
--- Name: COLUMN api_system_operation_log."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_operation_log."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_operation_log."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_operation_log."creator_id" IS '创建人';
 
 
 --
@@ -2091,7 +2091,7 @@ ALTER SEQUENCE public.api_system_operation_log_id_seq OWNED BY public.api_system
 
 CREATE TABLE public.api_system_post (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -2100,7 +2100,7 @@ CREATE TABLE public.api_system_post (
     sort integer NOT NULL,
     status character varying(32) NOT NULL,
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     params character varying(256),
     "searchValue" character varying(256)
 );
@@ -2123,10 +2123,10 @@ COMMENT ON COLUMN public.api_system_post.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_post."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_post."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_post."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_post."modifier" IS '修改人';
 
 
 --
@@ -2186,10 +2186,10 @@ COMMENT ON COLUMN public.api_system_post.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_post."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_post."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_post."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_post."creator_id" IS '创建人';
 
 
 --
@@ -2233,7 +2233,7 @@ ALTER SEQUENCE public.api_system_post_id_seq OWNED BY public.api_system_post.id;
 
 CREATE TABLE public.api_system_role (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -2243,7 +2243,7 @@ CREATE TABLE public.api_system_role (
     status character varying(32) NOT NULL,
     admin boolean NOT NULL,
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     del_flag character varying(32),
     dept_check_strictly boolean NOT NULL,
     menu_check_strictly boolean NOT NULL,
@@ -2270,10 +2270,10 @@ COMMENT ON COLUMN public.api_system_role.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_role."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_role."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_role."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_role."modifier" IS '修改人';
 
 
 --
@@ -2340,10 +2340,10 @@ COMMENT ON COLUMN public.api_system_role.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_role."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_role."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_role."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_role."creator_id" IS '创建人';
 
 
 --
@@ -2493,7 +2493,7 @@ CREATE TABLE public.api_system_users (
     is_active boolean NOT NULL,
     date_joined timestamp with time zone NOT NULL,
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
@@ -2504,7 +2504,7 @@ CREATE TABLE public.api_system_users (
     name character varying(40) NOT NULL,
     gender character varying(32) NOT NULL,
     remark text,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     dept_id bigint,
     status character varying(32) NOT NULL,
     params character varying(256),
@@ -2550,10 +2550,10 @@ COMMENT ON COLUMN public.api_system_users.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_users."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_users."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_users."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_users."modifier" IS '修改人';
 
 
 --
@@ -2627,10 +2627,10 @@ COMMENT ON COLUMN public.api_system_users.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_users."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_users."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_users."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_users."creator_id" IS '创建人';
 
 
 --
@@ -2828,14 +2828,14 @@ ALTER SEQUENCE public.api_system_users_user_permissions_id_seq OWNED BY public.a
 
 CREATE TABLE public.api_system_white_list (
     id bigint NOT NULL,
-    "updateBy" character varying(256),
+    "modifier" character varying(256),
     dept_belong_id character varying(255),
     "updateTime" timestamp with time zone,
     "createTime" timestamp with time zone,
     url character varying(200) NOT NULL,
     method integer,
     enable_datasource boolean NOT NULL,
-    "createBy_id" bigint,
+    "creator_id" bigint,
     remark text,
     status character varying(32) NOT NULL,
     params character varying(256),
@@ -2860,10 +2860,10 @@ COMMENT ON COLUMN public.api_system_white_list.id IS 'Id';
 
 
 --
--- Name: COLUMN api_system_white_list."updateBy"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_white_list."modifier"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_white_list."updateBy" IS '修改人';
+COMMENT ON COLUMN public.api_system_white_list."modifier" IS '修改人';
 
 
 --
@@ -2909,10 +2909,10 @@ COMMENT ON COLUMN public.api_system_white_list.enable_datasource IS '激活数�
 
 
 --
--- Name: COLUMN api_system_white_list."createBy_id"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_white_list."creator_id"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_white_list."createBy_id" IS '创建人';
+COMMENT ON COLUMN public.api_system_white_list."creator_id" IS '创建人';
 
 
 --
@@ -3425,7 +3425,7 @@ ALTER TABLE ONLY public.django_migrations ALTER COLUMN id SET DEFAULT nextval('p
 -- Data for Name: api_monitor_job; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_monitor_job (id, "updateBy", dept_belong_id, "updateTime", "createTime", concurrent, "cronExpression", "invokeTarget", "group", "misfirePolicy", status, "nextValidTime", "createBy_id", remark, params, "searchValue", name) FROM stdin;
+COPY public.api_monitor_job (id, "modifier", dept_belong_id, "updateTime", "createTime", concurrent, "cronExpression", "invokeTarget", "group", "misfirePolicy", status, "nextValidTime", "creator_id", remark, params, "searchValue", name) FROM stdin;
 4	1	\N	2022-07-30 17:57:16.239544+08	2022-07-30 17:57:16.239544+08	1	a	a	DEFAULT	1	0	2022-07-30 17:57:16.239544+08	1	\N	\N	\N	a
 \.
 
@@ -3434,7 +3434,7 @@ COPY public.api_monitor_job (id, "updateBy", dept_belong_id, "updateTime", "crea
 -- Data for Name: api_monitor_job_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_monitor_job_log (id, "createTime", "updateTime", "updateBy", dept_belong_id, status, "searchValue", params, remark, "createBy_id", job_id) FROM stdin;
+COPY public.api_monitor_job_log (id, "createTime", "updateTime", "modifier", dept_belong_id, status, "searchValue", params, remark, "creator_id", job_id) FROM stdin;
 \.
 
 
@@ -3442,7 +3442,7 @@ COPY public.api_monitor_job_log (id, "createTime", "updateTime", "updateBy", dep
 -- Data for Name: api_monitor_online; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_monitor_online (id, "updateBy", dept_belong_id, "updateTime", "createTime", browser, os, ipaddr, location, "createBy_id", remark, status, params, "searchValue") FROM stdin;
+COPY public.api_monitor_online (id, "modifier", dept_belong_id, "updateTime", "createTime", browser, os, ipaddr, location, "creator_id", remark, status, params, "searchValue") FROM stdin;
 \.
 
 
@@ -3450,7 +3450,7 @@ COPY public.api_monitor_online (id, "updateBy", dept_belong_id, "updateTime", "c
 -- Data for Name: api_system_config; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_config (id, "updateBy", dept_belong_id, "updateTime", "createTime", key, value, "createBy_id", name, params, remark, "searchValue", type, status) FROM stdin;
+COPY public.api_system_config (id, "modifier", dept_belong_id, "updateTime", "createTime", key, value, "creator_id", name, params, remark, "searchValue", type, status) FROM stdin;
 1	1	\N	2022-07-11 15:26:54.199293+08	2022-07-11 15:26:54.199293+08	sys.index.skinName	skin-blue	1	主框架页-默认皮肤样式名称	{}	蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow	\N	Y	0
 2	1	\N	2022-07-11 15:37:33.934362+08	2022-07-11 15:37:33.934362+08	sys.user.initPassword	123456	1	用户管理-账号初始密码	{}	初始化密码 123456	\N	Y	0
 3	1	\N	2022-07-11 15:38:14.886549+08	2022-07-11 15:38:14.886549+08	sys.index.sideTheme	theme-dark	1	主框架页-侧边栏主题	{}	深色主题theme-dark，浅色主题theme-light	\N	Y	0
@@ -3463,7 +3463,7 @@ COPY public.api_system_config (id, "updateBy", dept_belong_id, "updateTime", "cr
 -- Data for Name: api_system_dept; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dept (id, "updateBy", dept_belong_id, "updateTime", "createTime", name, sort, owner, phone, email, status, params, ancestors, "searchValue", remark, "createBy_id", parent_id) FROM stdin;
+COPY public.api_system_dept (id, "modifier", dept_belong_id, "updateTime", "createTime", name, sort, owner, phone, email, status, params, ancestors, "searchValue", remark, "creator_id", parent_id) FROM stdin;
 1	\N	\N	\N	2022-06-25 10:08:32+08	若依科技	0	\N	15888888888	ry@qq.com	0	{}	\N	\N	\N	1	\N
 2	1	2	2022-07-11 15:48:59.210565+08	2022-07-11 15:48:59.203584+08	深圳总公司	1	\N	15888888888	ry@qq.com	0	{}	\N	\N	\N	1	1
 3	1	3	2022-07-11 15:49:38.917732+08	2022-07-11 15:49:38.914741+08	长沙分公司	2	\N	15888888888	ry@qq.com	0	{}	\N	\N	\N	1	1
@@ -3481,7 +3481,7 @@ COPY public.api_system_dept (id, "updateBy", dept_belong_id, "updateTime", "crea
 -- Data for Name: api_system_dict_data; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_data (id, "updateBy", dept_belong_id, "updateTime", "createTime", type, css, "default", label, sort, value, "isDefault", classes, remark, status, "createBy_id", params, "searchValue") FROM stdin;
+COPY public.api_system_dict_data (id, "modifier", dept_belong_id, "updateTime", "createTime", type, css, "default", label, sort, value, "isDefault", classes, remark, status, "creator_id", params, "searchValue") FROM stdin;
 1	1	\N	2022-07-11 09:55:01.38098+08	2022-07-11 09:55:01.38098+08	sys_user_sex	\N	t	男	1	0	\N	default	性别男	0	1	{}	\N
 2	1	\N	2022-07-11 09:55:32.139542+08	2022-07-11 09:55:32.139542+08	sys_user_sex	\N	t	女	2	1	\N	default	性别女	0	1	{}	\N
 3	1	\N	2022-07-11 09:56:14.808194+08	2022-07-11 09:56:14.808194+08	sys_user_sex	\N	t	未知	3	2	\N	default	性别未知	0	1	{}	\N
@@ -3515,7 +3515,7 @@ COPY public.api_system_dict_data (id, "updateBy", dept_belong_id, "updateTime", 
 -- Data for Name: api_system_dict_type; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dict_type (id, "updateBy", dept_belong_id, "updateTime", "createTime", name, type, params, remark, "searchValue", status, sort, "createBy_id") FROM stdin;
+COPY public.api_system_dict_type (id, "modifier", dept_belong_id, "updateTime", "createTime", name, type, params, remark, "searchValue", status, sort, "creator_id") FROM stdin;
 10	\N	1	\N	2022-06-25 10:10:07+08	系统状态	sys_common_status	{}	系统状态列表	\N	0	10	1
 9	\N	1	\N	2022-06-25 10:10:07+08	操作类型	sys_oper_type	{}	操作类型列表	\N	0	9	1
 8	\N	1	\N	2022-06-25 10:10:07+08	通知状态	sys_notice_status	{}	通知状态列表	\N	0	8	1
@@ -3533,7 +3533,7 @@ COPY public.api_system_dict_type (id, "updateBy", dept_belong_id, "updateTime", 
 -- Data for Name: api_system_file_list; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_file_list (id, "updateBy", dept_belong_id, "updateTime", "createTime", name, url, md5sum, "createBy_id", remark, status, params, "searchValue") FROM stdin;
+COPY public.api_system_file_list (id, "modifier", dept_belong_id, "updateTime", "createTime", name, url, md5sum, "creator_id", remark, status, params, "searchValue") FROM stdin;
 \.
 
 
@@ -3541,7 +3541,7 @@ COPY public.api_system_file_list (id, "updateBy", dept_belong_id, "updateTime", 
 -- Data for Name: api_system_login_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_login_log (id, "updateBy", dept_belong_id, "updateTime", "createTime", username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, "createBy_id", remark, status, params, "searchValue") FROM stdin;
+COPY public.api_system_login_log (id, "modifier", dept_belong_id, "updateTime", "createTime", username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, "creator_id", remark, status, params, "searchValue") FROM stdin;
 177	\N	\N	2022-07-30 10:31:57.069193+08	2022-07-30 10:31:57.069193+08	superadmin	127.0.0.1	PC / Windows 10 / Chrome 103.0.0	Chrome 103.0.0	Windows 10		保留										1	1	\N	0	\N	\N
 1	\N	\N	2022-07-08 13:51:30.907048+08	2022-07-08 13:51:30.907048+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1	\N	0	{}	\N
 2	\N	\N	2022-07-08 17:52:58.732493+08	2022-07-08 17:52:58.733489+08	superadmin	127.0.0.1	PC / Windows 10 / Edge 103.0.1264	Edge 103.0.1264	Windows 10		保留										1	1	\N	0	{}	\N
@@ -3739,7 +3739,7 @@ COPY public.api_system_login_log (id, "updateBy", dept_belong_id, "updateTime", 
 -- Data for Name: api_system_menu; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_menu (id, "updateBy", dept_belong_id, "updateTime", "createTime", icon, name, sort, type, link, path, component, component_name, status, cache, query, perms, params, nesting, redirect, remark, "createBy_id", parent_id, visible, "searchValue") FROM stdin;
+COPY public.api_system_menu (id, "modifier", dept_belong_id, "updateTime", "createTime", icon, name, sort, type, link, path, component, component_name, status, cache, query, perms, params, nesting, redirect, remark, "creator_id", parent_id, visible, "searchValue") FROM stdin;
 18	1	\N	2022-07-13 15:54:41.638717+08	2022-07-13 15:45:04.770158+08	redis	缓存监控	5	C	1	cache	monitor/cache/index	\N	0	0	\N	monitor:cache:list	{}	\N	\N	\N	1	2	0	\N
 19	1	\N	2022-07-13 15:54:50.135296+08	2022-07-13 15:53:36.244414+08	code	缓存列表	6	C	1	cacheList	monitor/cache/list	\N	0	0	\N	monitor:cache:list	{}	\N	\N	\N	1	2	0	\N
 20	1	\N	2022-07-13 15:56:11.524848+08	2022-07-13 15:56:11.524848+08	build	表单构建	1	C	1	tool:build:list	tool/build/index	\N	0	0	\N	\N	{}	\N	\N	\N	1	3	0	\N
@@ -3831,7 +3831,7 @@ COPY public.api_system_menu (id, "updateBy", dept_belong_id, "updateTime", "crea
 -- Data for Name: api_system_notice; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_notice (id, "updateBy", dept_belong_id, "updateTime", "createTime", "noticeTitle", "noticeType", status, "noticeContent", remark, "createBy_id", params, "searchValue") FROM stdin;
+COPY public.api_system_notice (id, "modifier", dept_belong_id, "updateTime", "createTime", "noticeTitle", "noticeType", status, "noticeContent", remark, "creator_id", params, "searchValue") FROM stdin;
 \.
 
 
@@ -3839,7 +3839,7 @@ COPY public.api_system_notice (id, "updateBy", dept_belong_id, "updateTime", "cr
 -- Data for Name: api_system_operation_log; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_operation_log (id, "updateBy", dept_belong_id, "updateTime", "createTime", request_modular, request_path, request_body, request_method, request_msg, request_ip, request_browser, response_code, request_os, json_result, status, "createBy_id", remark, params, "searchValue") FROM stdin;
+COPY public.api_system_operation_log (id, "modifier", dept_belong_id, "updateTime", "createTime", request_modular, request_path, request_body, request_method, request_msg, request_ip, request_browser, response_code, request_os, json_result, status, "creator_id", remark, params, "searchValue") FROM stdin;
 826	\N	\N	2022-07-30 10:31:49.215818+08	2022-07-30 10:31:49.215818+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	False	\N	\N	\N	\N
 827	\N	\N	2022-07-30 10:31:57.078169+08	2022-07-30 10:31:56.611098+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'rbls', 'id': 451}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1	\N	\N	\N
 209	\N	\N	2022-07-13 17:51:47.005094+08	2022-07-13 17:51:46.979058+08	角色表	/system/role/	{'name': '普通角色', 'key': '\\t common', 'sort': 2, 'status': '0', 'menuIds': [1, 5, 23, 24, 25, 26, 27, 28, 29, 6, 30, 31, 32, 33, 34, 7, 35, 36, 37, 38, 8, 39, 40, 41, 42, 9, 43, 44, 45, 46, 47, 10, 48, 49, 50, 51, 52, 11, 53, 54, 55, 56, 57, 12, 58, 59, 60, 61, 13, 62, 64, 65, 66, 63, 67, 68, 69], 'deptIds': [], 'menu_check_strictly': True, 'dept_check_strictly': True, 'remark': '普通角色'}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': {'dept': [ErrorDetail(string='该字段是必填项。', code='required')], 'menu': [ErrorDetail(string='该字段是必填项。', code='required')]}}	False	1	\N	{}	\N
@@ -4687,8 +4687,8 @@ COPY public.api_system_operation_log (id, "updateBy", dept_belong_id, "updateTim
 845	\N	\N	2022-07-30 11:48:59.561452+08	2022-07-30 11:48:59.068572+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xpyu', 'id': 459}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1	\N	\N	\N
 846	\N	\N	2022-07-30 14:44:21.030352+08	2022-07-30 14:44:21.029354+08	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	False	\N	\N	\N	\N
 847	\N	\N	2022-07-30 14:44:40.014971+08	2022-07-30 14:44:39.534329+08		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'qamw', 'id': 460}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	True	1	\N	\N	\N
-848	\N	\N	2022-07-30 14:46:46.996554+08	2022-07-30 14:46:46.959651+08	监控定时任务表	/monitor/job/	{'id': 1, 'modifier_name': None, 'creator_name': '', 'createTime': '2022-07-30 11:37:45', 'updateTime': '2022-07-30 11:37:45', 'updateBy': '1', 'dept_belong_id': None, 'status': '0', 'searchValue': None, 'params': None, 'remark': None, 'concurrent': '1', 'cronExpression': 'a', 'invokeTarget': 'a', 'jobName': 'a', 'jobGroup': 'DEFAULT', 'misfirePolicy': '1', 'nextValidTime': '2022-07-30 11:37:45', 'createBy': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1	\N	\N	\N
-849	\N	\N	2022-07-30 14:46:55.067625+08	2022-07-30 14:46:55.034628+08	监控定时任务表	/monitor/job/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'createTime': '2022-07-30 14:46:46', 'updateTime': '2022-07-30 14:46:46', 'updateBy': '1', 'dept_belong_id': None, 'status': '0', 'searchValue': None, 'params': None, 'remark': None, 'concurrent': '1', 'cronExpression': 'a', 'invokeTarget': 'a', 'jobName': 'a', 'jobGroup': 'DEFAULT', 'misfirePolicy': '1', 'nextValidTime': '2022-07-30 14:46:46', 'createBy': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1	\N	\N	\N
+848	\N	\N	2022-07-30 14:46:46.996554+08	2022-07-30 14:46:46.959651+08	监控定时任务表	/monitor/job/	{'id': 1, 'modifier_name': None, 'creator_name': '', 'createTime': '2022-07-30 11:37:45', 'updateTime': '2022-07-30 11:37:45', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'searchValue': None, 'params': None, 'remark': None, 'concurrent': '1', 'cronExpression': 'a', 'invokeTarget': 'a', 'jobName': 'a', 'jobGroup': 'DEFAULT', 'misfirePolicy': '1', 'nextValidTime': '2022-07-30 11:37:45', 'creator': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1	\N	\N	\N
+849	\N	\N	2022-07-30 14:46:55.067625+08	2022-07-30 14:46:55.034628+08	监控定时任务表	/monitor/job/	{'id': 2, 'modifier_name': None, 'creator_name': '', 'createTime': '2022-07-30 14:46:46', 'updateTime': '2022-07-30 14:46:46', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'searchValue': None, 'params': None, 'remark': None, 'concurrent': '1', 'cronExpression': 'a', 'invokeTarget': 'a', 'jobName': 'a', 'jobGroup': 'DEFAULT', 'misfirePolicy': '1', 'nextValidTime': '2022-07-30 14:46:46', 'creator': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	True	1	\N	\N	\N
 851	\N	\N	2022-07-30 14:50:05.069044+08	2022-07-30 14:50:05.049099+08		/token/refresh	{'refresh': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTY1OTI0OTg3OSwiaWF0IjoxNjU5MTYzNDc5LCJqdGkiOiIwYzQxMWRmN2M3N2U0M2FjOWZkNGQ5MzA1ZTk0MmRjMCIsInVzZXJfaWQiOjF9.oUHU_wmlLp4H95yX1-e5Kc--KqjWafQ7J6jrJU5TGqg'}	POST	\N	127.0.0.1	Chrome 103.0.0	\N	Windows 10	{'code': None, 'msg': None}	False	\N	\N	\N	\N
 850	\N	\N	2022-07-30 14:50:05.094976+08	2022-07-30 14:49:17.404351+08	监控定时任务表	/system/logout	{}	POST	\N	127.0.0.1	Chrome 103.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	False	\N	\N	\N	\N
 852	\N	\N	2022-07-30 14:50:08.147351+08	2022-07-30 14:50:08.102473+08		/system/logout	{}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	True	1	\N	\N	\N
@@ -4734,7 +4734,7 @@ COPY public.api_system_operation_log (id, "updateBy", dept_belong_id, "updateTim
 -- Data for Name: api_system_post; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_post (id, "updateBy", dept_belong_id, "updateTime", "createTime", name, code, sort, status, remark, "createBy_id", params, "searchValue") FROM stdin;
+COPY public.api_system_post (id, "modifier", dept_belong_id, "updateTime", "createTime", name, code, sort, status, remark, "creator_id", params, "searchValue") FROM stdin;
 1	1	\N	2022-07-11 14:28:06.737893+08	2022-07-11 14:27:44.88928+08	董事长	ceo	1	0	\N	1	{}	\N
 2	1	\N	2022-07-11 14:29:10.950963+08	2022-07-11 14:29:10.950963+08	项目经理	se	2	0	\N	1	{}	\N
 3	1	\N	2022-07-11 14:29:40.714668+08	2022-07-11 14:29:40.714668+08	人力资源	hr	3	0	\N	1	{}	\N
@@ -4746,7 +4746,7 @@ COPY public.api_system_post (id, "updateBy", dept_belong_id, "updateTime", "crea
 -- Data for Name: api_system_role; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_role (id, "updateBy", dept_belong_id, "updateTime", "createTime", name, key, sort, status, admin, remark, "createBy_id", del_flag, dept_check_strictly, menu_check_strictly, "searchValue", data_scope, params) FROM stdin;
+COPY public.api_system_role (id, "modifier", dept_belong_id, "updateTime", "createTime", name, key, sort, status, admin, remark, "creator_id", del_flag, dept_check_strictly, menu_check_strictly, "searchValue", data_scope, params) FROM stdin;
 1	1	\N	2022-07-26 13:37:55.878381+08	2022-07-26 13:37:55.878381+08	超级管理员	superadmin	1	0	t	超级管理员角色	1	\N	t	t	\N	0	{}
 5	1	\N	2022-07-26 13:45:08.073487+08	2022-07-26 13:45:08.073487+08	开发人员	developers	3	0	f	开发人员	1	\N	t	t	\N	0	{}
 6	1	\N	2022-07-26 13:46:20.552839+08	2022-07-26 13:46:20.552839+08	测试人员	testers	4	0	f	测试人员	1	\N	t	t	\N	0	{}
@@ -4915,7 +4915,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 -- Data for Name: api_system_users; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "updateBy", dept_belong_id, "updateTime", "createTime", username, email, mobile, avatar, name, gender, remark, "createBy_id", dept_id, status, params, "searchValue") FROM stdin;
+COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "modifier", dept_belong_id, "updateTime", "createTime", username, email, mobile, avatar, name, gender, remark, "creator_id", dept_id, status, params, "searchValue") FROM stdin;
 pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-30 18:03:10.282755+08	f			t	t	2022-07-07 17:38:19+08	2	\N	1	2022-07-30 18:03:10.282755+08	2022-07-07 17:38:19.508867+08	admin	superadmin@vip.com	15191571082	\N	张三	1	sss	\N	6	0	{}	\N
 pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-07-30 18:05:50.295943+08	t			t	t	2022-07-07 17:38:19.252722+08	1	\N	\N	2022-07-30 18:05:50.296941+08	2022-07-07 17:38:19.508867+08	superadmin	superadmin@vip.com	\N	\N		1	\N	\N	\N	0	{}	\N
 \.
@@ -4959,7 +4959,7 @@ COPY public.api_system_users_user_permissions (id, users_id, permission_id) FROM
 -- Data for Name: api_system_white_list; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_white_list (id, "updateBy", dept_belong_id, "updateTime", "createTime", url, method, enable_datasource, "createBy_id", remark, status, params, "searchValue") FROM stdin;
+COPY public.api_system_white_list (id, "modifier", dept_belong_id, "updateTime", "createTime", url, method, enable_datasource, "creator_id", remark, status, params, "searchValue") FROM stdin;
 \.
 
 
@@ -5406,30 +5406,30 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 47	system	0005_alter_filelist_options_alter_loginlog_options_and_more	2022-07-28 20:26:10.700216+08
 48	monitor	0001_initial	2022-07-29 20:56:47.066025+08
 49	monitor	0002_initial	2022-07-29 20:56:47.155785+08
-50	monitor	0003_rename_creator_job_createby_and_more	2022-07-29 20:58:35.329293+08
-51	system	0002_rename_creator_config_createby_and_more	2022-07-29 20:58:35.730223+08
-52	monitor	0004_rename_modifier_job_updateby_and_more	2022-07-29 21:00:29.137026+08
-53	system	0003_rename_modifier_config_updateby_and_more	2022-07-29 21:00:29.538957+08
-54	monitor	0005_rename_updateby_job_modifier_and_more	2022-07-29 21:03:57.481761+08
-55	system	0004_rename_updateby_config_modifier_and_more	2022-07-29 21:03:58.383352+08
-56	monitor	0006_rename_modifier_job_updateby_and_more	2022-07-29 21:05:07.771941+08
-57	system	0005_rename_modifier_config_updateby_and_more	2022-07-29 21:05:08.168876+08
+50	monitor	0003_rename_creator_job_creator_and_more	2022-07-29 20:58:35.329293+08
+51	system	0002_rename_creator_config_creator_and_more	2022-07-29 20:58:35.730223+08
+52	monitor	0004_rename_modifier_job_modifier_and_more	2022-07-29 21:00:29.137026+08
+53	system	0003_rename_modifier_config_modifier_and_more	2022-07-29 21:00:29.538957+08
+54	monitor	0005_rename_modifier_job_modifier_and_more	2022-07-29 21:03:57.481761+08
+55	system	0004_rename_modifier_config_modifier_and_more	2022-07-29 21:03:58.383352+08
+56	monitor	0006_rename_modifier_job_modifier_and_more	2022-07-29 21:05:07.771941+08
+57	system	0005_rename_modifier_config_modifier_and_more	2022-07-29 21:05:08.168876+08
 58	monitor	0007_remove_job_desc_remove_online_desc	2022-07-30 09:20:14.445357+08
 59	system	0006_remove_config_desc_remove_dept_desc_and_more	2022-07-30 09:20:14.819357+08
 60	monitor	0008_online_status_alter_job_status	2022-07-30 09:23:54.814954+08
 61	system	0007_config_status_filelist_status_loginlog_status_and_more	2022-07-30 09:23:54.960239+08
 62	monitor	0009_job_params_job_searchvalue_online_params_and_more	2022-07-30 09:28:31.327081+08
 63	system	0008_rename_search_config_searchvalue_and_more	2022-07-30 09:28:32.092943+08
-64	monitor	0010_alter_job_createby_alter_online_createby	2022-07-30 10:11:43.221871+08
-65	system	0009_alter_config_createby_alter_dept_createby_and_more	2022-07-30 10:11:43.548869+08
+64	monitor	0010_alter_job_creator_alter_online_creator	2022-07-30 10:11:43.221871+08
+65	system	0009_alter_config_creator_alter_dept_creator_and_more	2022-07-30 10:11:43.548869+08
 66	monitor	0011_alter_job_params_alter_online_params	2022-07-30 10:26:00.766513+08
 67	monitor	0012_alter_job_params_alter_online_params	2022-07-30 10:26:00.821968+08
 68	system	0010_alter_config_params_alter_dept_params_and_more	2022-07-30 10:26:01.291293+08
 69	system	0011_alter_config_params_alter_dept_params_and_more	2022-07-30 10:26:01.615157+08
 70	monitor	0013_alter_job_params_alter_online_params	2022-07-30 10:31:42.477842+08
 71	system	0012_alter_config_params_alter_dept_params_and_more	2022-07-30 10:31:42.816202+08
-72	monitor	0014_alter_job_params_alter_job_updateby_and_more	2022-07-30 10:41:36.365234+08
-73	system	0013_alter_config_params_alter_config_updateby_and_more	2022-07-30 10:41:37.274306+08
+72	monitor	0014_alter_job_params_alter_job_modifier_and_more	2022-07-30 10:41:36.365234+08
+73	system	0013_alter_config_params_alter_config_modifier_and_more	2022-07-30 10:41:37.274306+08
 74	monitor	0015_alter_job_options_rename_id_job_jobid_and_more	2022-07-30 15:02:54.660401+08
 75	system	0014_alter_config_searchvalue_alter_dept_searchvalue_and_more	2022-07-30 15:02:55.115019+08
 76	system	0002_rename_name_dept_deptname	2022-07-30 15:49:06.800028+08
@@ -5988,14 +5988,14 @@ ALTER TABLE ONLY public.django_session
 -- Name: api_monitor_job_creator_id_1a881ef2; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_monitor_job_creator_id_1a881ef2 ON public.api_monitor_job USING btree ("createBy_id");
+CREATE INDEX api_monitor_job_creator_id_1a881ef2 ON public.api_monitor_job USING btree ("creator_id");
 
 
 --
--- Name: api_monitor_job_log_createBy_id_2739bf40; Type: INDEX; Schema: public; Owner: postgres
+-- Name: api_monitor_job_log_creator_id_2739bf40; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX "api_monitor_job_log_createBy_id_2739bf40" ON public.api_monitor_job_log USING btree ("createBy_id");
+CREATE INDEX "api_monitor_job_log_creator_id_2739bf40" ON public.api_monitor_job_log USING btree ("creator_id");
 
 
 --
@@ -6009,21 +6009,21 @@ CREATE INDEX api_monitor_job_log_job_id_46dab185 ON public.api_monitor_job_log U
 -- Name: api_monitor_online_creator_id_9354951f; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_monitor_online_creator_id_9354951f ON public.api_monitor_online USING btree ("createBy_id");
+CREATE INDEX api_monitor_online_creator_id_9354951f ON public.api_monitor_online USING btree ("creator_id");
 
 
 --
 -- Name: api_system_config_creator_id_3c7e0b14; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_config_creator_id_3c7e0b14 ON public.api_system_config USING btree ("createBy_id");
+CREATE INDEX api_system_config_creator_id_3c7e0b14 ON public.api_system_config USING btree ("creator_id");
 
 
 --
 -- Name: api_system_dept_creator_id_3c364b2b; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_dept_creator_id_3c364b2b ON public.api_system_dept USING btree ("createBy_id");
+CREATE INDEX api_system_dept_creator_id_3c364b2b ON public.api_system_dept USING btree ("creator_id");
 
 
 --
@@ -6037,35 +6037,35 @@ CREATE INDEX api_system_dept_parent_id_481d8b21 ON public.api_system_dept USING 
 -- Name: api_system_dict_data_creator_id_972a87fc; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_dict_data_creator_id_972a87fc ON public.api_system_dict_data USING btree ("createBy_id");
+CREATE INDEX api_system_dict_data_creator_id_972a87fc ON public.api_system_dict_data USING btree ("creator_id");
 
 
 --
 -- Name: api_system_dict_type_creator_id_b5c3cded; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_dict_type_creator_id_b5c3cded ON public.api_system_dict_type USING btree ("createBy_id");
+CREATE INDEX api_system_dict_type_creator_id_b5c3cded ON public.api_system_dict_type USING btree ("creator_id");
 
 
 --
 -- Name: api_system_file_list_creator_id_50196154; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_file_list_creator_id_50196154 ON public.api_system_file_list USING btree ("createBy_id");
+CREATE INDEX api_system_file_list_creator_id_50196154 ON public.api_system_file_list USING btree ("creator_id");
 
 
 --
 -- Name: api_system_login_log_creator_id_1bebc108; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_login_log_creator_id_1bebc108 ON public.api_system_login_log USING btree ("createBy_id");
+CREATE INDEX api_system_login_log_creator_id_1bebc108 ON public.api_system_login_log USING btree ("creator_id");
 
 
 --
 -- Name: api_system_menu_creator_id_99ad1ed1; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_menu_creator_id_99ad1ed1 ON public.api_system_menu USING btree ("createBy_id");
+CREATE INDEX api_system_menu_creator_id_99ad1ed1 ON public.api_system_menu USING btree ("creator_id");
 
 
 --
@@ -6079,28 +6079,28 @@ CREATE INDEX api_system_menu_parent_id_5ac2b1cb ON public.api_system_menu USING 
 -- Name: api_system_notice_creator_id_f2ee1acd; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_notice_creator_id_f2ee1acd ON public.api_system_notice USING btree ("createBy_id");
+CREATE INDEX api_system_notice_creator_id_f2ee1acd ON public.api_system_notice USING btree ("creator_id");
 
 
 --
 -- Name: api_system_operation_log_creator_id_6f90e27f; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_operation_log_creator_id_6f90e27f ON public.api_system_operation_log USING btree ("createBy_id");
+CREATE INDEX api_system_operation_log_creator_id_6f90e27f ON public.api_system_operation_log USING btree ("creator_id");
 
 
 --
 -- Name: api_system_post_creator_id_8ec48242; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_post_creator_id_8ec48242 ON public.api_system_post USING btree ("createBy_id");
+CREATE INDEX api_system_post_creator_id_8ec48242 ON public.api_system_post USING btree ("creator_id");
 
 
 --
 -- Name: api_system_role_creator_id_f437a604; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_role_creator_id_f437a604 ON public.api_system_role USING btree ("createBy_id");
+CREATE INDEX api_system_role_creator_id_f437a604 ON public.api_system_role USING btree ("creator_id");
 
 
 --
@@ -6142,7 +6142,7 @@ CREATE INDEX api_system_role_menus_role_id_52ed7a3b ON public.api_system_role_me
 -- Name: api_system_users_creator_id_0ac0e370; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_users_creator_id_0ac0e370 ON public.api_system_users USING btree ("createBy_id");
+CREATE INDEX api_system_users_creator_id_0ac0e370 ON public.api_system_users USING btree ("creator_id");
 
 
 --
@@ -6219,7 +6219,7 @@ CREATE INDEX api_system_users_username_9a8afec6_like ON public.api_system_users 
 -- Name: api_system_white_list_creator_id_a6f22bd8; Type: INDEX; Schema: public; Owner: postgres
 --
 
-CREATE INDEX api_system_white_list_creator_id_a6f22bd8 ON public.api_system_white_list USING btree ("createBy_id");
+CREATE INDEX api_system_white_list_creator_id_a6f22bd8 ON public.api_system_white_list USING btree ("creator_id");
 
 
 --

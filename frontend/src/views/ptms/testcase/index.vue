@@ -582,6 +582,7 @@ function initTreeData() {
 function reset() {
   form.value = {
     id: undefined,
+    field: undefined,
     pcap: undefined,
     value: undefined,
     status: "0",
@@ -619,12 +620,13 @@ function submitForm() {
   proxy.$refs["testcaseRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateTestcase(form.value.id, form.value).then((response) => {
+        updateTestcase(form.value).then((response) => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
+        console.log(form.value)
         addTestcase(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;

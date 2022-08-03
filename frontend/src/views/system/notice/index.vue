@@ -9,9 +9,9 @@
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="操作人员" prop="createBy">
+         <el-form-item label="操作人员" prop="creator">
             <el-input
-               v-model="queryParams.createBy"
+               v-model="queryParams.creator"
                placeholder="请输入操作人员"
                clearable
                @keyup.enter="handleQuery"
@@ -85,7 +85,7 @@
                <dict-tag :options="sys_notice_status" :value="scope.row.status" />
             </template>
          </el-table-column>
-         <el-table-column label="创建者" align="center" prop="createBy" width="100" />
+         <el-table-column label="创建者" align="center" prop="creator" width="100" />
          <el-table-column label="创建时间" align="center" prop="createTime" width="100">
             <template #default="scope">
                <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
@@ -193,7 +193,7 @@ const data = reactive({
     page: 1,
     limit: 10,
     noticeTitle: undefined,
-    createBy: undefined,
+    creator: undefined,
     status: undefined
   },
   rules: {

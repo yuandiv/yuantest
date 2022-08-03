@@ -12,7 +12,7 @@ from api.system.models import Dept, Button, Menu, MenuButton, Role, Users
 
 
 class Initialize(CoreInitialize):
-    createBy_id = 1
+    creator_id = 1
 
     def init_dept(self):
         """
@@ -22,7 +22,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -32,13 +32,13 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "email": "",
                 "status": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": None
             },
             {
                 "id": 2,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 2,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -48,13 +48,13 @@ class Initialize(CoreInitialize):
                 "phone": None,
                 "email": None,
                 "status": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 1
             },
             {
                 "id": 3,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 3,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -64,7 +64,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "email": "",
                 "status": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 1
             }
         ]
@@ -78,101 +78,101 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "新增",
                 "value": "Create",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 2,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "编辑",
                 "value": "Update",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 3,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "删除",
                 "value": "Delete",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 4,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "详情",
                 "value": "Retrieve",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 5,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "查询",
                 "value": "Search",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 6,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "保存",
                 "value": "Save",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 7,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "导入",
                 "value": "Import",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 8,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "导出",
                 "value": "Export",
-                "createBy_id": 1
+                "creator_id": 1
             },
             {
                 "id": 9,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
                 "name": "重置密码",
                 "value": "ResetPwd",
-                "createBy_id": 1
+                "creator_id": 1
             }
         ]
         self.save(Button, self.button_data, "权限表标识")
@@ -185,7 +185,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -199,14 +199,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 2,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -220,14 +220,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
             {
                 "id": 3,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -241,14 +241,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 4,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -262,14 +262,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 5,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -283,14 +283,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 7,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -304,14 +304,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 8,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -325,14 +325,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 9,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -346,14 +346,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 2,
                 "is_catalog": 0
             },
             {
                 "id": 10,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -367,14 +367,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
             {
                 "id": 11,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -388,14 +388,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
             {
                 "id": 13,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -409,14 +409,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 17,
                 "is_catalog": 0
             },
             {
                 "id": 15,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -430,14 +430,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
             {
                 "id": 16,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -451,14 +451,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             },
             {
                 "id": 17,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -472,14 +472,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": None,
                 "is_catalog": 1
             },
             {
                 "id": 18,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -493,14 +493,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": None,
                 "is_catalog": 0
             },
             {
                 "id": 19,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -514,14 +514,14 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             },
             {
                 "id": 20,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -535,7 +535,7 @@ class Initialize(CoreInitialize):
                 "status": 1,
                 "cache": 0,
                 "visible": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "parent_id": 15,
                 "is_catalog": 0
             }
@@ -550,7 +550,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -558,13 +558,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/menu/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 1
             },
             {
                 "id": 2,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -572,13 +572,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/menu/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 1
             },
             {
                 "id": 3,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -586,13 +586,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/menu/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 1
             },
             {
                 "id": 4,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -600,13 +600,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/menu/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 1
             },
             {
                 "id": 5,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -614,13 +614,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/menu/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 1
             },
             {
                 "id": 6,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -628,13 +628,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/user/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 7,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -642,13 +642,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/user/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 8,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -656,13 +656,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/user/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 9,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -670,13 +670,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/user/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 10,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -684,13 +684,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/user/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 11,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -698,13 +698,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/role/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 4
             },
             {
                 "id": 12,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -712,13 +712,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/role/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 4
             },
             {
                 "id": 13,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -726,13 +726,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/role/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 4
             },
             {
                 "id": 14,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -740,13 +740,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/role/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 4
             },
             {
                 "id": 15,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -754,13 +754,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/role/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 4
             },
             {
                 "id": 16,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -768,13 +768,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/dept/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 5
             },
             {
                 "id": 17,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -782,13 +782,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/dept/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 5
             },
             {
                 "id": 18,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -796,13 +796,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/dept/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 5
             },
             {
                 "id": 19,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -810,13 +810,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/dept/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 5
             },
             {
                 "id": 20,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -824,13 +824,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/dept/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 5
             },
             {
                 "id": 21,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -838,13 +838,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/menu_button/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 7
             },
             {
                 "id": 22,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -852,13 +852,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/menu_button/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 7
             },
             {
                 "id": 23,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -866,13 +866,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/menu_button/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 7
             },
             {
                 "id": 24,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -880,13 +880,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/menu_button/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 7
             },
             {
                 "id": 25,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -894,13 +894,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/button/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 8
             },
             {
                 "id": 26,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -908,13 +908,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/button/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 8
             },
             {
                 "id": 27,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -922,13 +922,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/button/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 8
             },
             {
                 "id": 28,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -936,13 +936,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/button/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 8
             },
             {
                 "id": 29,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -950,13 +950,13 @@ class Initialize(CoreInitialize):
                 "value": "Save",
                 "api": "/api/system/role/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 6
             },
             {
                 "id": 30,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -964,13 +964,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/white_list/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 9
             },
             {
                 "id": 31,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -978,13 +978,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/white_list/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 9
             },
             {
                 "id": 32,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -992,13 +992,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/white_list/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 9
             },
             {
                 "id": 33,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1006,13 +1006,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/white_list/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 9
             },
             {
                 "id": 34,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1020,13 +1020,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/white_list/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 9
             },
             {
                 "id": 35,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1034,13 +1034,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 10
             },
             {
                 "id": 36,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1048,13 +1048,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/dictionary/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 10
             },
             {
                 "id": 37,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1062,13 +1062,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 10
             },
             {
                 "id": 38,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1076,13 +1076,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/dictionary/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 10
             },
             {
                 "id": 39,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1090,13 +1090,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/dictionary/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 10
             },
             {
                 "id": 40,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1104,13 +1104,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/area/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 11
             },
             {
                 "id": 41,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1118,13 +1118,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/area/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 11
             },
             {
                 "id": 42,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1132,13 +1132,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/area/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 11
             },
             {
                 "id": 43,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1146,13 +1146,13 @@ class Initialize(CoreInitialize):
                 "value": "Create",
                 "api": "/api/system/area/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 11
             },
             {
                 "id": 44,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1160,13 +1160,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/area/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 11
             },
             {
                 "id": 45,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1174,13 +1174,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/operation_log/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 16
             },
             {
                 "id": 46,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1188,13 +1188,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/operation_log/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 16
             },
             {
                 "id": 47,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1202,13 +1202,13 @@ class Initialize(CoreInitialize):
                 "value": "Export",
                 "api": "/api/system/user/export/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 48,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1216,13 +1216,13 @@ class Initialize(CoreInitialize):
                 "value": "Import",
                 "api": "/api/system/user/import/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },
             {
                 "id": 49,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1230,13 +1230,13 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/file/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 13
             },
             {
                 "id": 50,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1244,13 +1244,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/file/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 13
             },
             {
                 "id": 51,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1258,13 +1258,13 @@ class Initialize(CoreInitialize):
                 "value": "Delete",
                 "api": "/api/system/file/{id}/",
                 "method": 3,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 13
             },
             {
                 "id": 52,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1272,13 +1272,13 @@ class Initialize(CoreInitialize):
                 "value": "Update",
                 "api": "/api/system/file/{id}/",
                 "method": 1,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 13
             },
             {
                 "id": 53,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1286,12 +1286,12 @@ class Initialize(CoreInitialize):
                 "value": "ResetPwd",
                 "api": "/api/system/user/reset_password/{id}/",
                 "method": 2,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 3
             },{
                 "id": 54,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "1",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1299,13 +1299,13 @@ class Initialize(CoreInitialize):
                 "value": "Search",
                 "api": "/api/system/login_log/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 20
             },
             {
                 "id": 55,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "1",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1313,7 +1313,7 @@ class Initialize(CoreInitialize):
                 "value": "Retrieve",
                 "api": "/api/system/login_log/{id}/",
                 "method": 0,
-                "createBy_id": 1,
+                "creator_id": 1,
                 "menu_id": 20
             }
         ]
@@ -1327,7 +1327,7 @@ class Initialize(CoreInitialize):
             {
                 "id": 1,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1340,7 +1340,7 @@ class Initialize(CoreInitialize):
                 "menu": [ele.get("id") for ele in self.menu_data],
                 "permission": [ele.get("id") for ele in self.menu_button_data],
                 "remark": None,
-                "createBy_id": 1
+                "creator_id": 1
             }
         ]
         self.save(Role, data, "角色表")
@@ -1360,7 +1360,7 @@ class Initialize(CoreInitialize):
                 "is_active": 1,
                 "id": 1,
                 "description": None,
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": 1,
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1370,7 +1370,7 @@ class Initialize(CoreInitialize):
                 "avatar": None,
                 "name": "超级管理员",
                 "gender": 1,
-                "createBy_id": None,
+                "creator_id": None,
                 "dept_id": 1
             },
             {
@@ -1383,7 +1383,7 @@ class Initialize(CoreInitialize):
                 "is_active": 1,
                 "id": 2,
                 "description": "",
-                "updateBy": "1",
+                "modifier": "1",
                 "dept_belong_id": "",
                 "update_datetime": datetime.datetime.now(),
                 "create_datetime": datetime.datetime.now(),
@@ -1393,7 +1393,7 @@ class Initialize(CoreInitialize):
                 "avatar": "",
                 "name": "管理员",
                 "gender": 1,
-                "createBy_id": None,
+                "creator_id": None,
                 "dept_id": 1,
                 "role": [1],
             }

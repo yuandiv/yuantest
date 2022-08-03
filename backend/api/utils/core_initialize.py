@@ -6,16 +6,16 @@ class CoreInitialize:
     """
     使用方法：继承此类，重写 run方法，在 run 中调用 save 进行数据初始化
     """
-    createBy_id = None
+    creator_id = None
     reset = False
 
-    def __init__(self, reset=False, createBy_id=None):
+    def __init__(self, reset=False, creator_id=None):
         """
         reset: 是否重置初始化数据
-        createBy_id: 创建人id
+        creator_id: 创建人id
         """
         self.reset = reset or self.reset
-        self.createBy_id = createBy_id or self.createBy_id
+        self.creator_id = creator_id or self.creator_id
 
     def save(self, obj, data: list, name=None, no_reset=False):
         name = name or obj._meta.verbose_name

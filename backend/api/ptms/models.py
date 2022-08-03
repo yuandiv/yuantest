@@ -7,6 +7,34 @@ from django.db import models
 from api.utils.models import CoreModel, table_prefix
 
 
+class Job(CoreModel):
+    name = models.CharField(max_length=128, default='', verbose_name="任务名称", help_text="任务名称")
+    group = models.CharField(max_length=128, verbose_name="任务组名", help_text="任务组名")
+    concurrent = models.CharField(max_length=64, verbose_name="任务组名", help_text="任务组名")
+    cronExpression = models.TextField(null=True, blank=True, verbose_name="corn执行表达式", help_text="corn执行表达式")
+    invokeTarget = models.CharField(max_length=256, verbose_name="调用目标字符串", help_text="调用目标字符串")
+    misfirePolicy = models.CharField(max_length=64, verbose_name="执行策略", help_text="执行策略")
+    nextValidTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="下次生效时间",verbose_name="下次生效时间")
+
+    class Meta:
+        db_table = table_prefix + "ptms_job"
+        verbose_name = '定时任务表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
+
+class JobLog(CoreModel):
+    job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    result = models.CharField(max_length=32, default="0", verbose_name="执行结果", help_text="执行结果")
+    actual = models.TextField(verbose_name="实际值", help_text="实际值")
+    detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
+
+    class Meta:
+        db_table = table_prefix + "ptms_joblog"
+        verbose_name = '执行日志表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
+
 class ProtocolType(CoreModel):
     name = models.CharField(max_length=64,verbose_name="协议名称", help_text="协议名称")
     type = models.CharField(max_length=128, null=True, blank=True, verbose_name="协议类别", help_text="协议类别")
@@ -46,16 +74,5 @@ class TestCase(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('id',)
 
-class TestLog(CoreModel):
-    testcase = models.ForeignKey(to='TestCase', on_delete=models.CASCADE, verbose_name="测试用例",db_constraint=False, help_text="测试用例") 
-    result = models.CharField(max_length=32, default="0", verbose_name="执行结果", help_text="执行结果")
-    actual = models.TextField(verbose_name="实际值", help_text="实际值")
-    detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
-
-    class Meta:
-        db_table = table_prefix + "ptms_testlog"
-        verbose_name = '执行日志表'
-        verbose_name_plural = verbose_name
-        ordering = ('id',)
 
 
