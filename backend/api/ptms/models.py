@@ -24,7 +24,7 @@ class Job(CoreModel):
 
 class JobLog(CoreModel):
     job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
-    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
     result = models.CharField(max_length=32, default="0", verbose_name="执行结果", help_text="执行结果")
     actual = models.TextField(verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
@@ -64,9 +64,11 @@ class ProtocolField(CoreModel):
         ordering = ('id',)
 
 class TestCase(CoreModel):
+    number = models.CharField(max_length=256, default='', verbose_name="用例编号", help_text="用例编号")
     field = models.ForeignKey(to='ProtocolField', on_delete=models.PROTECT, verbose_name="协议字段",db_constraint=False, help_text="协议字段") 
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
-    value = models.TextField(null=True, blank=True, verbose_name="字段值", help_text="字段值")
+    target = models.CharField(null=True, blank=True, max_length=256, verbose_name="目标Json", help_text="目标Json")
+    expect = models.TextField(null=True, blank=True, verbose_name="字段值", help_text="字段值")
 
     class Meta:
         db_table = table_prefix + "ptms_testcase"

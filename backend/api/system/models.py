@@ -44,7 +44,6 @@ class Menu(CoreModel):
     link = models.CharField(max_length=64, blank=True, null=True, verbose_name="是否外链", help_text="是否外链")
     path = models.CharField(max_length=128, verbose_name="路由地址", null=True, blank=True, help_text="路由地址")
     component = models.CharField(max_length=128, verbose_name="组件地址", null=True, blank=True, help_text="组件地址")
-    component_name = models.CharField(max_length=50, verbose_name="组件名称", null=True, blank=True, help_text="组件名称")
     cache = models.CharField(max_length=32, default="0", verbose_name="缓存状态", help_text="缓存状态")
     visible = models.CharField(max_length=64, blank=True, null=True, verbose_name="显示状态", help_text="显示状态")
     query = models.CharField(max_length=64, verbose_name="查询",null=True, blank=True, help_text="查询")  

@@ -34,19 +34,19 @@
           v-show="showSearch"
           label-width="68px"
         >
-          <el-form-item label="字段值" prop="value">
+          <el-form-item label="用例编号" prop="number">
             <el-input
-              v-model="queryParams.value"
-              placeholder="请输入字段名称"
+              v-model="queryParams.number"
+              placeholder="请输入用例编号"
               clearable
               style="width: 240px"
               @keyup.enter="handleQuery"
             />
           </el-form-item>
-          <el-form-item label="Pcap信息" prop="pcap">
+          <el-form-item label="目标pcap" prop="pcap">
             <el-input
               v-model="queryParams.pcap"
-              placeholder="请输入Pcap信息"
+              placeholder="请输入目标pcap路径"
               clearable
               style="width: 240px"
               @keyup.enter="handleQuery"
@@ -154,8 +154,8 @@
           <el-table-column
             label="用例编号"
             align="center"
-            key="id"
-            prop="id"
+            key="number"
+            prop="number"
             v-if="columns[0].visible"
             :show-overflow-tooltip="true"
           />
@@ -168,26 +168,18 @@
             :show-overflow-tooltip="true"
           />
           <el-table-column
-            label="Pcap"
+            label="期望值"
             align="center"
-            key="pcap"
-            prop="pcap"
+            key="expect"
+            prop="expect"
             v-if="columns[2].visible"
-            :show-overflow-tooltip="true"
-          />
-          <el-table-column
-            label="字段值"
-            align="center"
-            key="value"
-            prop="value"
-            v-if="columns[3].visible"
             :show-overflow-tooltip="true"
           />
           <el-table-column
             label="状态"
             align="center"
             key="status"
-            v-if="columns[4].visible"
+            v-if="columns[3].visible"
           >
             <template #default="scope">
               <el-switch
@@ -202,7 +194,7 @@
             label="创建时间"
             align="center"
             prop="createTime"
-            v-if="columns[5].visible"
+            v-if="columns[4].visible"
             width="160"
           >
             <template #default="scope">
@@ -255,9 +247,9 @@
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="字段名称" prop="field">
+            <el-form-item label="字段名称" prop="field_id">
               <el-tree-select
-                v-model="form.field"
+                v-model="form.field_id"
                 :data="fieldOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' }"
                 value-key="id"
@@ -281,10 +273,10 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="Pcap信息" prop="pcap">
+            <el-form-item label="用例编号" prop="number">
               <el-input
-                v-model="form.pcap"
-                placeholder="请输入Pcap信息"
+                v-model="form.number"
+                placeholder="请输入用例编号"
                 maxlength="11"
               />
             </el-form-item>
@@ -292,11 +284,33 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="字段值">
+            <el-form-item label="目标pcap" prop="pcap">
               <el-input
-                v-model="form.value"
+                v-model="form.pcap"
+                placeholder="请输入目标pcap路径"
+                maxlength="11"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="目标json" prop="target">
+              <el-input
+                v-model="form.target"
+                placeholder="请输入目标json路径"
+                maxlength="11"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="期望值">
+              <el-input
+                v-model="form.expect"
                 type="textarea"
-                placeholder="请输入字段值"
+                placeholder="请输入期望值"
               ></el-input>
             </el-form-item>
           </el-col>
@@ -382,7 +396,6 @@ import {
   addTestcase,
 } from "@/api/ptms/testcase";
 
-const router = useRouter();
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
@@ -418,24 +431,23 @@ const upload = reactive({
 const columns = ref([
   { key: 0, label: `用例编号`, visible: true },
   { key: 1, label: `字段名称`, visible: true },
-  { key: 2, label: `Pcap`, visible: true },
-  { key: 3, label: `字段值`, visible: true },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
+  { key: 2, label: `期望值`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
   form: {},
   queryParams: {
-    field: undefined,
+    number: undefined,
+    field_id: undefined,
     pcap: undefined,
-    value: undefined,
     status: undefined,
     page: 1,
     limit: 10,
   },
   rules: {
-    field: [{ required: true, message: "用例字段名称不能为空", trigger: "blur" }],
+    field_id: [{ required: true, message: "用例字段名称不能为空", trigger: "blur" }],
   },
 });
 
@@ -469,7 +481,7 @@ function getList() {
 }
 /** 节点单击事件 */
 function handleNodeClick(data) {
-  queryParams.value.field = data.id;
+  queryParams.value.field_id = data.id;
   handleQuery();
 }
 /** 搜索按钮操作 */
@@ -489,7 +501,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除用例编号为"' + ids + '"的数据项？')
     .then(function () {
-      return delTestcase(userIds);
+      return delTestcase(ids);
     })
     .then(() => {
       getList();
@@ -510,7 +522,7 @@ function handleExport() {
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
   proxy.$modal
-    .confirm('确认要"' + text + '""' + row.field + '"用例吗?')
+    .confirm('确认要"' + text + '""' + row.field_id + '"用例吗?')
     .then(function () {
       return changeTestcaseStatus(row.id, row.status);
     })
@@ -582,9 +594,10 @@ function initTreeData() {
 function reset() {
   form.value = {
     id: undefined,
-    field: undefined,
+    number:undefined,
+    field_id: undefined,
     pcap: undefined,
-    value: undefined,
+    expect: undefined,
     status: "0",
     remark: undefined,
   };
@@ -626,7 +639,6 @@ function submitForm() {
           getList();
         });
       } else {
-        console.log(form.value)
         addTestcase(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
