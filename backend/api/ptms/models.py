@@ -5,7 +5,7 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class Job(CoreModel):
-    name = models.CharField(max_length=256, default='', verbose_name="任务名称", help_text="任务名称")
+    name = models.CharField(unique=True,max_length=256, default='', verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=256, verbose_name="任务组名", help_text="任务组名")
     concurrent = models.CharField(max_length=256, verbose_name="任务组名", help_text="任务组名")
     cronExpression = models.TextField(null=True, blank=True, verbose_name="corn执行表达式", help_text="corn执行表达式")
@@ -33,7 +33,7 @@ class JobLog(CoreModel):
         ordering = ('id',)
 
 class ProtocolType(CoreModel):
-    name = models.CharField(max_length=256,verbose_name="协议名称", help_text="协议名称")
+    name = models.CharField(unique=True,max_length=256,verbose_name="协议名称", help_text="协议名称")
     type = models.CharField(max_length=256, null=True, blank=True, verbose_name="协议类别", help_text="协议类别")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="协议描述", help_text="协议描述")
 
@@ -62,7 +62,7 @@ class ProtocolField(CoreModel):
         ordering = ('id',)
 
 class TestCase(CoreModel):
-    number = models.CharField(max_length=256, default='', verbose_name="用例编号", help_text="用例编号")
+    number = models.CharField(unique=True, max_length=256, default='', verbose_name="用例编号", help_text="用例编号")
     field = models.ForeignKey(to='ProtocolField', on_delete=models.PROTECT, verbose_name="协议字段",db_constraint=False, help_text="协议字段") 
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
     rule = models.CharField(null=True, blank=True, max_length=256, verbose_name="Rule路径", help_text="Rule路径")

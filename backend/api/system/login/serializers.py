@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from api.utils.request_util import save_login_log
 from api.utils.serializers import CustomModelSerializer
-from api.utils.validator import CustomValidationError, CustomUniqueValidator
+from api.utils.validator import CustomValidationError
 from rest_framework import serializers, status
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from api.system.models import Users
