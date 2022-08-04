@@ -440,14 +440,14 @@ const data = reactive({
   form: {},
   queryParams: {
     number: undefined,
-    field_id: undefined,
+    field: undefined,
     pcap: undefined,
     status: undefined,
     page: 1,
     limit: 10,
   },
   rules: {
-    field_id: [{ required: true, message: "用例字段名称不能为空", trigger: "blur" }],
+    field: [{ required: true, message: "用例字段名称不能为空", trigger: "blur" }],
   },
 });
 
@@ -481,7 +481,7 @@ function getList() {
 }
 /** 节点单击事件 */
 function handleNodeClick(data) {
-  queryParams.value.field_id = data.id;
+  queryParams.value.field = data.id;
   handleQuery();
 }
 /** 搜索按钮操作 */
