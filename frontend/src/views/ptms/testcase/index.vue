@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-row :gutter="20">
-      <!--字段数据-->
+      <!--对象搜索树型列表-->
       <el-col :span="4" :xs="24">
         <div class="head-container">
           <el-input
@@ -25,8 +25,9 @@
           />
         </div>
       </el-col>
-      <!--用例数据-->
+
       <el-col :span="20" :xs="24">
+        <!--对象搜索-->
         <el-form
           :model="queryParams"
           ref="queryRef"
@@ -85,6 +86,7 @@
           </el-form-item>
         </el-form>
 
+        <!--对象操作-->
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
             <el-button
@@ -122,7 +124,7 @@
             <el-button
               type="info"
               plain
-              icon="Upload"
+              icon="Download"
               @click="handleImport"
               v-hasPermi="['ptms:testcase:import']"
               >导入</el-button
@@ -132,7 +134,7 @@
             <el-button
               type="warning"
               plain
-              icon="Download"
+              icon="Upload"
               @click="handleExport"
               v-hasPermi="['ptms:testcase:export']"
               >导出</el-button
@@ -145,6 +147,7 @@
           ></right-toolbar>
         </el-row>
 
+        <!--对象列表-->
         <el-table
           v-loading="loading"
           :data="testcaseList"
@@ -227,6 +230,8 @@
             </template>
           </el-table-column>
         </el-table>
+
+        <!--列表分页-->
         <pagination
           v-show="total > 0"
           :total="total"
@@ -335,7 +340,7 @@
       </template>
     </el-dialog>
 
-    <!-- 用例导入对话框 -->
+    <!-- 导入对话框 -->
     <el-dialog
       :title="upload.title"
       v-model="upload.open"
@@ -427,6 +432,7 @@ const upload = reactive({
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/ptms/testcase/importData",
 });
+
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `用例编号`, visible: true },
