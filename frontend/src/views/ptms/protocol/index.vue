@@ -277,7 +277,7 @@
             <div class="el-upload__tip">
               <el-checkbox
                 v-model="upload.updateSupport"
-              />是否更新已经存在的用例数据
+              />是否更新已经存在的数据
             </div>
             <span>仅允许导入xls、xlsx格式文件。</span>
             <el-link
@@ -325,20 +325,20 @@ const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
 
-/*** 用例导入参数 */
+/*** 协议导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（用例导入）
+  // 是否显示弹出层（协议导入）
   open: false,
-  // 弹出层标题（用例导入）
+  // 弹出层标题（协议导入）
   title: "",
   // 是否禁用上传
   isUploading: false,
-  // 是否更新已经存在的用例数据
+  // 是否更新已经存在的协议数据
   updateSupport: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/ptms/protocol/importData",
+  url: import.meta.env.VITE_APP_BASE_API + "/ptms/protocol/type/import/",
 });
 
 // 列显隐信息
@@ -464,15 +464,15 @@ function handleDelete(row) {
 }
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "用例导入";
+  upload.title = "协议导入";
   upload.open = true;
 }
 /** 下载模板操作 */
 function importTemplate() {
   proxy.download(
-    "system/user/importTemplate",
+    "ptms/protocol/importTemplate",
     {},
-    `user_template_${new Date().getTime()}.xlsx`
+    `protocol_template_${new Date().getTime()}.xlsx`
   );
 }
 /**文件上传中处理 */
@@ -500,11 +500,11 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "system/dict/type/export",
+    "/ptms/protocol/type/export/",
     {
       ...queryParams.value,
     },
-    `dict_${new Date().getTime()}.xlsx`
+    `protocol_${new Date().getTime()}.xlsx`
   );
 }
 /** 刷新缓存按钮操作 */

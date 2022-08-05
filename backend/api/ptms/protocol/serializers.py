@@ -48,3 +48,33 @@ class ProtocolTreeSelectSerializer(CustomModelSerializer):
         model = ProtocolType
         fields =('id','label','children')
         read_only_fields = ["id"]
+
+class ProtocolTypeImportSerializer(CustomModelSerializer):
+    """
+    协议表导入序列化器
+    """
+    def save(self, *args, **kwargs):
+        data = super().save(*args, **kwargs)
+        data.name = self.initial_data.get('name', None)
+        data.type = self.initial_data.get('type', None)
+        data.desc = self.initial_data.get('desc', None)
+        data.status = self.initial_data.get('status', None)
+        data.remark = self.initial_data.get('remark', None)
+        data.save()
+        return data
+
+    def run_validation(self, data={}):
+        # 把excel 数据进行格式转换
+        return super().run_validation(data)
+
+    class Meta:
+        model = ProtocolType
+        exclude = ('name', 'type', 'desc', 'status', 'remark')
+
+class ProtocolTypeExportSerializer(CustomModelSerializer):
+    """
+    协议表导出序列化器
+    """
+    class Meta:
+        model = ProtocolType
+        fields = ('name', 'type', 'desc', 'status', 'remark')

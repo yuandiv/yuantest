@@ -2,10 +2,8 @@
 import os
 
 import openpyxl
-from django.conf import settings
 
-
-def import_to_data(file_url, field_data):
+def import_to_data(file, field_data):
     """
     读取导入的excel文件
     :param request:
@@ -15,9 +13,7 @@ def import_to_data(file_url, field_data):
     :return:
     """
     # 读取excel 文件
-    file_path = os.path.join(settings.MEDIA_ROOT, file_url)
-    file_path_dir = os.path.join(settings.BASE_DIR, file_path)
-    workbook = openpyxl.load_workbook(file_path_dir)
+    workbook = openpyxl.load_workbook(file)
     table = workbook[workbook.sheetnames[0]]
     # 创建一个空列表，存储Excel的数据
     tables = []
@@ -25,7 +21,7 @@ def import_to_data(file_url, field_data):
         if i == 0: continue
         array = {}
         for index, ele in enumerate(field_data.keys()):
-            cell_value = table.cell(row=row + 1, column=index + 2).value
+            cell_value = table.cell(row=row + 1, column=index + 1).value
             # 由于excel导入数字类型后，会出现数字加 .0 的，进行处理
             if type(cell_value) is float and str(cell_value).split('.')[1] == '0':
                 cell_value = int(str(cell_value).split('.')[0])

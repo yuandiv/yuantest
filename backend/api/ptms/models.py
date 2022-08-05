@@ -33,7 +33,7 @@ class JobLog(CoreModel):
         ordering = ('id',)
 
 class ProtocolType(CoreModel):
-    name = models.CharField(unique=True,max_length=256,verbose_name="协议名称", help_text="协议名称")
+    name = models.CharField(unique=True, max_length=256,verbose_name="协议名称", help_text="协议名称")
     type = models.CharField(max_length=256, null=True, blank=True, verbose_name="协议类别", help_text="协议类别")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="协议描述", help_text="协议描述")
 
