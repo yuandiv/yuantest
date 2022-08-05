@@ -152,6 +152,16 @@
         v-if="columns[4].visible"
       />
       <el-table-column
+        label="是否解析"
+        align="center"
+        prop="isjx"
+        v-if="columns[5].visible"
+      >
+        <template #default="scope">
+          <dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
+        </template>
+      </el-table-column>
+      <el-table-column
         label="是否通联"
         align="center"
         prop="istl"
@@ -227,73 +237,130 @@
     />
 
     <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="dataRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="协议名称">
-          <el-input v-model="defaultProtocolName" :disabled="true" />
-        </el-form-item>
-        <el-form-item label="字段名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入字段名称" />
-        </el-form-item>
-        <el-form-item label="SDX别名" prop="sdx">
-          <el-input v-model="form.sdx" placeholder="请输入字段类型" />
-        </el-form-item>
-        <el-form-item label="字段类型" prop="type">
-          <el-input v-model="form.type" placeholder="请输入字段类型" />
-        </el-form-item>
-        <el-form-item label="字段长度" prop="length">
-          <el-input v-model="form.length" placeholder="请输入字段长度" />
-        </el-form-item>
-        <el-form-item label="过滤条件" prop="tshark">
-          <el-input v-model="form.tshark" placeholder="请输入过滤条件" />
-        </el-form-item>
-        <el-form-item label="字段描述" prop="desc">
-          <el-input v-model="form.desc" placeholder="请输入字段描述" />
-        </el-form-item>
-        <el-form-item label="是否通联" prop="istl">
-          <el-radio-group v-model="form.istl">
-            <el-radio
-              v-for="dict in sys_yes_no"
-              :key="dict.value"
-              :label="dict.value"
-              >{{ dict.label }}</el-radio
-            >
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="是否筛选" prop="issx">
-          <el-radio-group v-model="form.issx">
-            <el-radio
-              v-for="dict in sys_yes_no"
-              :key="dict.value"
-              :label="dict.value"
-              >{{ dict.label }}</el-radio
-            >
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="状态" prop="status">
-          <el-radio-group v-model="form.status">
-            <el-radio
-              v-for="dict in sys_normal_disable"
-              :key="dict.value"
-              :label="dict.value"
-              >{{ dict.label }}</el-radio
-            >
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="字段示例" prop="demo">
-          <el-input
-            v-model="form.demo"
-            type="textarea"
-            placeholder="请输入字段示例"
-          ></el-input>
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input
-            v-model="form.remark"
-            type="textarea"
-            placeholder="请输入内容"
-          ></el-input>
-        </el-form-item>
+    <el-dialog :title="title" v-model="open" width="680px" append-to-body>
+      <el-form ref="dataRef" :model="form" :rules="rules" label-width="100px">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="协议名称">
+              <el-input v-model="defaultProtocolName" :disabled="true" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="字段名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入字段名称" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="SDX别名" prop="sdx">
+              <el-input v-model="form.sdx" placeholder="请输入sdx别名" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="字段类型" prop="type">
+              <el-input v-model="form.type" placeholder="请输入字段类型" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="字段长度" prop="length">
+              <el-input v-model="form.length" placeholder="请输入字段长度" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="过滤条件" prop="tshark">
+              <el-input v-model="form.tshark" placeholder="请输入过滤条件" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="字段描述" prop="desc">
+              <el-input v-model="form.desc" placeholder="请输入字段描述" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="是否解析" prop="isjx">
+              <el-radio-group v-model="form.isjx">
+                <el-radio
+                  v-for="dict in sys_yes_no"
+                  :key="dict.value"
+                  :label="dict.value"
+                  >{{ dict.label }}</el-radio
+                >
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="是否通联" prop="istl">
+              <el-radio-group v-model="form.istl">
+                <el-radio
+                  v-for="dict in sys_yes_no"
+                  :key="dict.value"
+                  :label="dict.value"
+                  >{{ dict.label }}</el-radio
+                >
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="是否筛选" prop="issx">
+              <el-radio-group v-model="form.issx">
+                <el-radio
+                  v-for="dict in sys_yes_no"
+                  :key="dict.value"
+                  :label="dict.value"
+                  >{{ dict.label }}</el-radio
+                >
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="字段状态" prop="status">
+              <el-radio-group v-model="form.status">
+                <el-radio
+                  v-for="dict in sys_normal_disable"
+                  :key="dict.value"
+                  :label="dict.value"
+                  >{{ dict.label }}</el-radio
+                >
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="字段示例" prop="demo">
+              <el-input
+                v-model="form.demo"
+                type="textarea"
+                placeholder="请输入字段示例"
+              ></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="备注" prop="remark">
+              <el-input
+                v-model="form.remark"
+                type="textarea"
+                placeholder="请输入内容"
+              ></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -329,7 +396,7 @@
             <div class="el-upload__tip">
               <el-checkbox
                 v-model="upload.updateSupport"
-              />是否更新已经存在的用例数据
+              />是否更新已经存在的字段数据
             </div>
             <span>仅允许导入xls、xlsx格式文件。</span>
             <el-link
@@ -381,20 +448,20 @@ const defaultProtocolName = ref("");
 const typeOptions = ref([]);
 const route = useRoute();
 
-/*** 用例导入参数 */
+/*** 字段导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（用例导入）
+  // 是否显示弹出层（字段导入）
   open: false,
-  // 弹出层标题（用例导入）
+  // 弹出层标题（字段导入）
   title: "",
   // 是否禁用上传
   isUploading: false,
-  // 是否更新已经存在的用例数据
+  // 是否更新已经存在的字段数据
   updateSupport: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/ptms/testcase/importData",
+  url: import.meta.env.VITE_APP_BASE_API + "/ptms/protocol/field/import/",
 });
 
 // 列显隐信息
@@ -431,9 +498,16 @@ const data = reactive({
     limit: 10,
   },
   rules: {
-    name: [{ required: true, message: "字段标签不能为空", trigger: "blur" }],
-    istl: [{ required: true, message: "字段键值不能为空", trigger: "blur" }],
-    issx: [{ required: true, message: "字段顺序不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
+    isjx: [
+      { required: true, message: "字段是否解析不能为空", trigger: "blur" },
+    ],
+    istl: [
+      { required: true, message: "字段是否通联不能为空", trigger: "blur" },
+    ],
+    issx: [
+      { required: true, message: "字段是否筛选不能为空", trigger: "blur" },
+    ],
   },
 });
 
@@ -480,8 +554,9 @@ function reset() {
     length: undefined,
     tshark: undefined,
     desc: undefined,
-    istl: "1",
-    issx: "1",
+    isjx: "Y",
+    istl: "N",
+    issx: "N",
     sort: 0,
     status: "0",
     remark: undefined,
@@ -563,7 +638,7 @@ function handleDelete(row) {
 }
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "用例导入";
+  upload.title = "字段导入";
   upload.open = true;
 }
 /** 下载模板操作 */
@@ -599,11 +674,11 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "system/dict/data/export",
+    "ptms/protocol/field/export/",
     {
       ...queryParams.value,
     },
-    `dict_data_${new Date().getTime()}.xlsx`
+    `field_data_${new Date().getTime()}.xlsx`
   );
 }
 

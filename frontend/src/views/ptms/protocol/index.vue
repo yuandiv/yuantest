@@ -128,15 +128,9 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column
-        label="协议编号"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-      />
-      <el-table-column
         label="协议名称"
         align="center"
-        v-if="columns[1].visible"
+        v-if="columns[0].visible"
         :show-overflow-tooltip="true"
       >
         <template #default="scope">
@@ -152,14 +146,14 @@
         label="协议类型"
         align="center"
         prop="type"
-        v-if="columns[2].visible"
+        v-if="columns[1].visible"
         :show-overflow-tooltip="true"
       />
       <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[3].visible"
+        v-if="columns[2].visible"
       >
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
@@ -169,14 +163,14 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[4].visible"
+        v-if="columns[3].visible"
         :show-overflow-tooltip="true"
       />
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[5].visible"
+        v-if="columns[4].visible"
         width="160"
       >
         <template #default="scope">
@@ -224,6 +218,9 @@
         </el-form-item>
         <el-form-item label="协议类型" prop="type">
           <el-input v-model="form.type" placeholder="请输入协议类型" />
+        </el-form-item>
+         <el-form-item label="协议描述" prop="desc">
+          <el-input v-model="form.desc" placeholder="请输入协议描述" />
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="form.status">
@@ -343,12 +340,11 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `协议编号`, visible: true },
-  { key: 1, label: `协议名称`, visible: true },
-  { key: 2, label: `协议类型`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `备注`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
+  { key: 0, label: `协议名称`, visible: true },
+  { key: 1, label: `协议类型`, visible: true },
+  { key: 2, label: `状态`, visible: true },
+  { key: 3, label: `备注`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

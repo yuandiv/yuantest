@@ -35,7 +35,7 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     
 class ProtocolTreeSelectSerializer(CustomModelSerializer):
     """
-    树型字段表的序列化器
+    树型协议字段表的序列化器
     """
     children = serializers.SerializerMethodField(read_only=True)
     label = serializers.CharField(source='name')
@@ -51,7 +51,7 @@ class ProtocolTreeSelectSerializer(CustomModelSerializer):
 
 class ProtocolTypeImportSerializer(CustomModelSerializer):
     """
-    协议表导入序列化器
+    协议导入序列化器
     """
     def save(self, *args, **kwargs):
         data = super().save(*args, **kwargs)
@@ -77,4 +77,41 @@ class ProtocolTypeExportSerializer(CustomModelSerializer):
     """
     class Meta:
         model = ProtocolType
+        fields = ('name', 'type', 'desc', 'status', 'remark')
+
+class ProtocolFieldImportSerializer(CustomModelSerializer):
+    """
+    字段导入序列化器
+    """
+    def save(self, *args, **kwargs):
+        data = super().save(*args, **kwargs)
+        data.name = self.initial_data.get('name', None)
+        data.sdx = self.initial_data.get('sdx', None)
+        data.type = self.initial_data.get('type', None)
+        data.length = self.initial_data.get('length', None)
+        data.desc = self.initial_data.get('desc', None)
+        data.tshark = self.initial_data.get('tshark', None)
+        data.isjx = self.initial_data.get('isjx', None)
+        data.istl = self.initial_data.get('istl', None)
+        data.issx = self.initial_data.get('issx', None)
+        data.remark = self.initial_data.get('remark', None)
+        data.save()
+        return data
+
+    def run_validation(self, data={}):
+        # 把excel 数据进行格式转换
+        if type(data) is dict:
+            data['protocol'] = ProtocolType.objects.filter(name=data['protocol']).values_list('id', flat=True)[0]
+        return super().run_validation(data)
+
+    class Meta:
+        model = ProtocolField
+        exclude = ('name', 'sdx', 'type', 'length', 'desc', 'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
+
+class ProtocolFieldExportSerializer(CustomModelSerializer):
+    """
+    字段导出序列化器
+    """
+    class Meta:
+        model = ProtocolField
         fields = ('name', 'type', 'desc', 'status', 'remark')

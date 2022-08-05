@@ -163,11 +163,19 @@
             :show-overflow-tooltip="true"
           />
           <el-table-column
+            label="协议名称"
+            align="center"
+            key="protocolName"
+            prop="protocolName"
+            v-if="columns[1].visible"
+            :show-overflow-tooltip="true"
+          />
+          <el-table-column
             label="字段名称"
             align="center"
             key="fieldName"
-            prop="field.name"
-            v-if="columns[1].visible"
+            prop="fieldName"
+            v-if="columns[2].visible"
             :show-overflow-tooltip="true"
           />
           <el-table-column
@@ -175,29 +183,24 @@
             align="center"
             key="expect"
             prop="expect"
-            v-if="columns[2].visible"
+            v-if="columns[3].visible"
             :show-overflow-tooltip="true"
           />
           <el-table-column
             label="状态"
             align="center"
             key="status"
-            v-if="columns[3].visible"
+            v-if="columns[4].visible"
           >
-            <template #default="scope">
-              <el-switch
-                v-model="scope.row.status"
-                active-value="0"
-                inactive-value="1"
-                @change="handleStatusChange(scope.row)"
-              ></el-switch>
-            </template>
+          <template #default="scope">
+            <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          </template>
           </el-table-column>
           <el-table-column
             label="创建时间"
             align="center"
             prop="createTime"
-            v-if="columns[4].visible"
+            v-if="columns[5].visible"
             width="160"
           >
             <template #default="scope">
@@ -252,9 +255,9 @@
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="字段名称" prop="field_id">
+            <el-form-item label="字段名称" prop="field">
               <el-tree-select
-                v-model="form.field_id"
+                v-model="form.field"
                 :data="fieldOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' }"
                 value-key="id"
@@ -288,7 +291,7 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="目标pcap" prop="pcap">
+            <el-form-item label="目标PCAP" prop="pcap">
               <el-input
                 v-model="form.pcap"
                 placeholder="请输入目标pcap路径"
@@ -298,10 +301,10 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="目标json" prop="target">
+            <el-form-item label="目标Rule" prop="rule">
               <el-input
-                v-model="form.target"
-                placeholder="请输入目标json路径"
+                v-model="form.rule"
+                placeholder="请输入目标rule路径"
               />
             </el-form-item>
           </el-col>
@@ -390,7 +393,6 @@
 import { getToken, tokenKey } from "@/utils/auth";
 import { treeselect } from "@/api/ptms/protocol/type";
 import {
-  changeTestcaseStatus,
   listTestcase,
   delTestcase,
   getTestcase,
@@ -427,16 +429,17 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/ptms/testcase/importData",
+  url: import.meta.env.VITE_APP_BASE_API + "/ptms/testcase/import/",
 });
 
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `用例编号`, visible: true },
-  { key: 1, label: `字段名称`, visible: true },
-  { key: 2, label: `期望值`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `创建时间`, visible: true },
+  { key: 1, label: `协议名称`, visible: true },
+  { key: 2, label: `字段名称`, visible: true },
+  { key: 3, label: `期望值`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -515,17 +518,17 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "system/user/export",
+    "ptms/testcase/export/",
     {
       ...queryParams.value,
     },
-    `user_${new Date().getTime()}.xlsx`
+    `testcase_${new Date().getTime()}.xlsx`
   );
 }
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
   proxy.$modal
-    .confirm('确认要"' + text + '""' + row.field_id + '"用例吗?')
+    .confirm('确认要"' + text + '""' + row.field + '"用例吗?')
     .then(function () {
       return changeTestcaseStatus(row.id, row.status);
     })
@@ -557,9 +560,9 @@ function handleImport() {
 /** 下载模板操作 */
 function importTemplate() {
   proxy.download(
-    "system/user/importTemplate",
+    "ptms/testcase/importTemplate",
     {},
-    `user_template_${new Date().getTime()}.xlsx`
+    `testcase_template_${new Date().getTime()}.xlsx`
   );
 }
 /**文件上传中处理 */
@@ -598,7 +601,7 @@ function reset() {
   form.value = {
     id: undefined,
     number:undefined,
-    field_id: undefined,
+    field: undefined,
     pcap: undefined,
     expect: undefined,
     status: "0",

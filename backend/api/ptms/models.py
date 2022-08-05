@@ -52,8 +52,9 @@ class ProtocolField(CoreModel):
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段描述", help_text="字段描述")
     tshark = models.CharField(max_length=256, null=True, blank=True, verbose_name="过滤条件", help_text="过滤条件")
     demo = models.TextField(null=True, blank=True, verbose_name="字段示例", help_text="字段示例")
-    istl = models.CharField(max_length=256, default="0", verbose_name="是否通联", help_text="是否通联")
-    issx = models.CharField(max_length=256, default="0", verbose_name="是否筛选", help_text="是否筛选")
+    isjx = models.CharField(max_length=256, default="0", verbose_name="是否解析", help_text="是否解析")
+    istl = models.CharField(max_length=256, default="1", verbose_name="是否通联", help_text="是否通联")
+    issx = models.CharField(max_length=256, default="1", verbose_name="是否筛选", help_text="是否筛选")
 
     class Meta:
         db_table = table_prefix + "ptms_protocol_field"
@@ -62,8 +63,8 @@ class ProtocolField(CoreModel):
         ordering = ('id',)
 
 class TestCase(CoreModel):
+    field = models.ForeignKey(to='ProtocolField', default=0, on_delete=models.PROTECT, db_constraint=False, verbose_name="协议字段", help_text="协议字段") 
     number = models.CharField(unique=True, max_length=256, default='', verbose_name="用例编号", help_text="用例编号")
-    field = models.ForeignKey(to='ProtocolField', on_delete=models.PROTECT, verbose_name="协议字段",db_constraint=False, help_text="协议字段") 
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
     rule = models.CharField(null=True, blank=True, max_length=256, verbose_name="Rule路径", help_text="Rule路径")
     expect = models.TextField(null=True, blank=True, verbose_name="期望值", help_text="期望值")
