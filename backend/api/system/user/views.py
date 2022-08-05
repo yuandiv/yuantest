@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
-from api.system.models import Users,Menu
+from api.system.models import Users,Menu,Role
 from api.system.user.serializers import *
 from api.system.role.serializers import RoleSerializer
 from api.utils.viewset import CustomModelViewSet

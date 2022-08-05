@@ -282,7 +282,6 @@
               <el-input
                 v-model="form.number"
                 placeholder="请输入用例编号"
-                maxlength="11"
               />
             </el-form-item>
           </el-col>
@@ -293,7 +292,6 @@
               <el-input
                 v-model="form.pcap"
                 placeholder="请输入目标pcap路径"
-                maxlength="11"
               />
             </el-form-item>
           </el-col>
@@ -304,7 +302,6 @@
               <el-input
                 v-model="form.target"
                 placeholder="请输入目标json路径"
-                maxlength="11"
               />
             </el-form-item>
           </el-col>
