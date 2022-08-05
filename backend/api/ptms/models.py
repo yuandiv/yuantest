@@ -5,13 +5,13 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class Job(CoreModel):
-    name = models.CharField(unique=True,max_length=256, default='', verbose_name="任务名称", help_text="任务名称")
-    group = models.CharField(max_length=256, verbose_name="任务组名", help_text="任务组名")
-    concurrent = models.CharField(max_length=256, verbose_name="任务组名", help_text="任务组名")
-    cronExpression = models.TextField(null=True, blank=True, verbose_name="corn执行表达式", help_text="corn执行表达式")
-    invokeTarget = models.CharField(max_length=256, verbose_name="调用目标字符串", help_text="调用目标字符串")
-    misfirePolicy = models.CharField(max_length=256, verbose_name="执行策略", help_text="执行策略")
-    nextValidTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="下次生效时间",verbose_name="下次生效时间")
+    name = models.CharField(unique=True, max_length=256, verbose_name="任务名称", help_text="任务名称")
+    group = models.CharField(unique=True, max_length=256, verbose_name="任务分组", help_text="任务分组")
+    params = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行参数", help_text="执行参数")
+    cases = models.TextField(unique=True, verbose_name="执行用例", help_text="执行用例")
+    env = models.CharField(unique=True, max_length=256, verbose_name="执行环境", help_text="执行环境")
+    policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
+    validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"
