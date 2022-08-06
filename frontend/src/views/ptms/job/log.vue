@@ -71,20 +71,11 @@
          </el-col>
          <el-col :span="1.5">
             <el-button
-               type="danger"
-               plain
-               icon="Delete"
-               @click="handleClean"
-               v-hasPermi="['ptms:joblog:clean']"
-            >清空</el-button>
-         </el-col>
-         <el-col :span="1.5">
-            <el-button
                type="warning"
                plain
                icon="Download"
                @click="handleExport"
-               v-hasPermi="['ptms:job:export']"
+               v-hasPermi="['ptms:joblog:export']"
             >导出</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -95,13 +86,14 @@
                @click="handleClose"
             >关闭</el-button>
          </el-col>
-         <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+         <right-toolbar v-model:showSearch="showSearch" @queryTable="getList">         
+         </right-toolbar>
       </el-row>
 
       <!--对象列表-->
       <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="日志编号" width="80" align="center" prop="jobLogId" />
+         <el-table-column label="日志编号" width="80" align="center" prop="id" />
          <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
          <el-table-column label="任务类型" align="center" prop="jobGroup" :show-overflow-tooltip="true">
             <template #default="scope">
@@ -124,12 +116,12 @@
                   type="text"
                   icon="View"
                   @click="handleView(scope.row)"
-                  v-hasPermi="['ptms:job:query']"
-               >详细</el-button>
+                  v-hasPermi="['ptms:joblog:query']"
+               >用例详细</el-button>
             </template>
          </el-table-column>
       </el-table>
-
+      
       <!--列表分页-->
       <pagination
          v-show="total > 0"
@@ -139,40 +131,108 @@
          @pagination="getList"
       />
 
-      <!-- 执行日志详细 -->
-      <el-dialog title="执行日志详细" v-model="open" width="700px" append-to-body>
-         <el-form :model="form" label-width="100px">
-            <el-row>
-               <el-col :span="12">
-                  <el-form-item label="日志序号：">{{ form.id }}</el-form-item>
-                  <el-form-item label="任务名称：">{{ form.jobName }}</el-form-item>
-               </el-col>
-               <el-col :span="12">
-                  <el-form-item label="任务类型：">{{ form.jobGroup }}</el-form-item>
-                  <el-form-item label="执行时间：">{{ form.createTime }}</el-form-item>
-               </el-col>
-               <el-col :span="24">
-                  <el-form-item label="调用方法：">{{ form.invokeTarget }}</el-form-item>
-               </el-col>
-               <el-col :span="24">
-                  <el-form-item label="日志信息：">{{ form.jobMessage }}</el-form-item>
-               </el-col>
-               <el-col :span="24">
-                  <el-form-item label="执行状态：">
-                     <div v-if="form.status == 0">正常</div>
-                     <div v-else-if="form.status == 1">失败</div>
-                  </el-form-item>
-               </el-col>
-               <el-col :span="24">
-                  <el-form-item label="异常信息：" v-if="form.status == 1">{{ form.exceptionInfo }}</el-form-item>
-               </el-col>
-            </el-row>
-         </el-form>
-         <template #footer>
-            <div class="dialog-footer">
-               <el-button @click="open = false">关 闭</el-button>
-            </div>
-         </template>
+      <!-- 执行用例详细 -->
+      <el-dialog title="执行用例详细" v-model="open" width="900px" append-to-body>
+         <!--对象列表-->
+        <el-table
+          v-loading="loading"
+          :data="testcaseList"
+          @selection-change="handleSelectionChange"
+        >
+          <el-table-column
+            label="用例编号"
+            align="center"
+            key="number"
+            prop="number"  
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="协议名称"
+            align="center"
+            key="protocolName"
+            prop="protocolName"
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="字段名称"
+            align="center"
+            key="fieldName"
+            prop="fieldName"
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="期望值"
+            align="center"
+            key="expect"
+            prop="expect"
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="实际值"
+            align="center"
+            key="expect"
+            prop="expect"
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="执行结果"
+            align="center"
+            key="expect"
+            prop="expect"
+            :show-overflow-tooltip="true"
+
+          />
+          <el-table-column
+            label="执行时间"
+            align="center"
+            prop="createTime"
+
+            width="160"
+          >
+            <template #default="scope">
+              <span>{{ parseTime(scope.row.createTime) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column
+            label="操作"
+            align="center"
+            width="150"
+            class-name="small-padding fixed-width"
+          >
+            <template #default="scope">
+              <el-tooltip content="修改" placement="top">
+                <el-button
+                  type="text"
+                  icon="Edit"
+                  @click="handleUpdate(scope.row)"
+                  v-hasPermi="['ptms:testcase:edit']"
+                ></el-button>
+              </el-tooltip>
+              <el-tooltip content="删除" placement="top">
+                <el-button
+                  type="text"
+                  icon="Delete"
+                  @click="handleDelete(scope.row)"
+                  v-hasPermi="['ptms:testcase:remove']"
+                ></el-button>
+              </el-tooltip>
+            </template>
+          </el-table-column>
+        </el-table>       
+
+        <!--列表分页-->
+        <pagination
+          v-show="total > 0"
+          :total="total"
+          v-model:page="queryParams.page"
+          v-model:limit="queryParams.limit"
+          @pagination="getList"
+        />
       </el-dialog>
    </div>
 </template>
@@ -192,14 +252,14 @@ const ids = ref([]);
 const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
-const route = useRoute();
 
 const data = reactive({
   form: {},
   queryParams: {
     page: 1,
     limit: 10,
-    dictName: undefined,
+    jobName: undefined,
+    jobGroup: undefined,
     type: undefined,
     status: undefined
   }
@@ -211,8 +271,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    jobLogList.value = response.rows;
-    total.value = response.total;
+    jobLogList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -234,7 +294,7 @@ function resetQuery() {
 }
 // 多选框选中数据
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.jobLogId);
+  ids.value = selection.map(item => item.id);
   multiple.value = !selection.length;
 }
 /** 详细按钮操作 */

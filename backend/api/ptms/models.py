@@ -10,6 +10,7 @@ class Job(CoreModel):
     params = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行参数", help_text="执行参数")
     cases = models.TextField(unique=True, verbose_name="执行用例", help_text="执行用例")
     env = models.CharField(unique=True, max_length=256, verbose_name="执行环境", help_text="执行环境")
+    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="任务描述", help_text="任务描述")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
 
@@ -21,7 +22,7 @@ class Job(CoreModel):
 
 class JobLog(CoreModel):
     job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
-    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
+    testcase = models.ForeignKey(to='TestCase',default='', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
     result = models.CharField(max_length=256, default="0", verbose_name="执行结果", help_text="执行结果")
     actual = models.TextField(verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
