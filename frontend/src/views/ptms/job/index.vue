@@ -16,10 +16,10 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="任务分组" prop="group">
+      <el-form-item label="任务类型" prop="group">
         <el-select
           v-model="queryParams.group"
-          placeholder="请选择任务分组"
+          placeholder="请选择任务类型"
           clearable
         >
           <el-option
@@ -126,6 +126,7 @@
         align="center"
         prop="id"
         v-if="columns[0].visible"
+        sortable
       />
       <el-table-column
         label="任务名称"
@@ -133,12 +134,14 @@
         prop="name"
         v-if="columns[1].visible"
         :show-overflow-tooltip="true"
+        sortable
       />
       <el-table-column
-        label="任务分组"
+        label="任务类型"
         align="center"
         prop="group"
         v-if="columns[2].visible"
+        sortable
       >
         <template #default="scope">
           <dict-tag :options="sys_job_group" :value="scope.row.group" />
@@ -150,12 +153,14 @@
         prop="params"
         v-if="columns[3].visible"
         :show-overflow-tooltip="true"
+        sortable
       />
       <el-table-column
         label="状态"
         align="center"
         prop="status"
         v-if="columns[4].visible"
+        sortable
       >
         <template #default="scope">
           <dict-tag :options="sys_job_status" :value="scope.row.status" />
@@ -166,6 +171,7 @@
         align="center"
         prop="createTime"
         v-if="columns[5].visible"
+        sortable
         width="160"
       >
         <template #default="scope">
@@ -243,7 +249,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务分组" prop="group">
+            <el-form-item label="任务类型" prop="group">
               <el-select v-model="form.group" placeholder="请选择">
                 <el-option
                   v-for="dict in sys_job_group"
@@ -358,7 +364,7 @@
             <el-form-item label="任务名称：">{{ form.name }}</el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务分组：">{{
+            <el-form-item label="任务类型：">{{
               jobGroupFormat(form)
             }}</el-form-item>
             <el-form-item label="创建时间：">{{
@@ -429,7 +435,7 @@ const openView = ref(false);
 const columns = ref([
   { key: 0, label: `任务编号`, visible: true },
   { key: 1, label: `任务名称`, visible: true },
-  { key: 2, label: `任务分组`, visible: true },
+  { key: 2, label: `任务类型`, visible: true },
   { key: 3, label: `执行参数`, visible: true },
   { key: 4, label: `状态`, visible: true },
   { key: 5, label: `创建时间`, visible: true },
@@ -446,7 +452,7 @@ const data = reactive({
   },
   rules: {
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
-    group: [{ required: true, message: "任务分组不能为空", trigger: "blur" }],
+    group: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     cases: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     env: [{ required: true, message: "执行环境不能为空", trigger: "blur" }],
   },
@@ -463,7 +469,7 @@ function getList() {
     loading.value = false;
   });
 }
-/** 任务分组字典翻译 */
+/** 任务类型字典翻译 */
 function jobGroupFormat(row, column) {
   return proxy.selectDictLabel(sys_job_group.value, row.group);
 }

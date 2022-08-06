@@ -1,5 +1,6 @@
 <template>
    <div class="app-container">
+      <!--对象搜索树型列表-->
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
          <el-form-item label="任务名称" prop="jobName">
             <el-input
@@ -10,10 +11,10 @@
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="任务组名" prop="jobGroup">
+         <el-form-item label="任务类型" prop="jobGroup">
             <el-select
                v-model="queryParams.jobGroup"
-               placeholder="请选择任务组名"
+               placeholder="请选择任务类型"
                clearable
                style="width: 240px"
             >
@@ -56,6 +57,7 @@
          </el-form-item>
       </el-form>
 
+      <!--对象操作-->
       <el-row :gutter="10" class="mb8">
          <el-col :span="1.5">
             <el-button
@@ -64,7 +66,7 @@
                icon="Delete"
                :disabled="multiple"
                @click="handleDelete"
-               v-hasPermi="['ptms:job:remove']"
+               v-hasPermi="['ptms:joblog:remove']"
             >删除</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -73,7 +75,7 @@
                plain
                icon="Delete"
                @click="handleClean"
-               v-hasPermi="['ptms:job:remove']"
+               v-hasPermi="['ptms:joblog:clean']"
             >清空</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -96,17 +98,16 @@
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
+      <!--对象列表-->
       <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column label="日志编号" width="80" align="center" prop="jobLogId" />
          <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
-         <el-table-column label="任务组名" align="center" prop="jobGroup" :show-overflow-tooltip="true">
+         <el-table-column label="任务类型" align="center" prop="jobGroup" :show-overflow-tooltip="true">
             <template #default="scope">
                <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
             </template>
          </el-table-column>
-         <el-table-column label="调用目标字符串" align="center" prop="invokeTarget" :show-overflow-tooltip="true" />
-         <el-table-column label="日志信息" align="center" prop="jobMessage" :show-overflow-tooltip="true" />
          <el-table-column label="执行状态" align="center" prop="status">
             <template #default="scope">
                <dict-tag :options="sys_common_status" :value="scope.row.status" />
@@ -129,6 +130,7 @@
          </el-table-column>
       </el-table>
 
+      <!--列表分页-->
       <pagination
          v-show="total > 0"
          :total="total"
@@ -137,16 +139,16 @@
          @pagination="getList"
       />
 
-      <!-- 调度日志详细 -->
-      <el-dialog title="调度日志详细" v-model="open" width="700px" append-to-body>
+      <!-- 执行日志详细 -->
+      <el-dialog title="执行日志详细" v-model="open" width="700px" append-to-body>
          <el-form :model="form" label-width="100px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="日志序号：">{{ form.jobLogId }}</el-form-item>
+                  <el-form-item label="日志序号：">{{ form.id }}</el-form-item>
                   <el-form-item label="任务名称：">{{ form.jobName }}</el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="任务分组：">{{ form.jobGroup }}</el-form-item>
+                  <el-form-item label="任务类型：">{{ form.jobGroup }}</el-form-item>
                   <el-form-item label="执行时间：">{{ form.createTime }}</el-form-item>
                </el-col>
                <el-col :span="24">
@@ -205,7 +207,7 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询调度日志列表 */
+/** 查询执行日志列表 */
 function getList() {
   loading.value = true;
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
@@ -242,7 +244,7 @@ function handleView(row) {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除调度日志编号为"' + ids.value + '"的数据项?').then(function () {
+  proxy.$modal.confirm('是否确认删除执行日志编号为"' + ids.value + '"的数据项?').then(function () {
     return delJobLog(ids.value);
   }).then(() => {
     getList();
@@ -251,7 +253,7 @@ function handleDelete(row) {
 }
 /** 清空按钮操作 */
 function handleClean() {
-  proxy.$modal.confirm("是否确认清空所有调度日志数据项?").then(function () {
+  proxy.$modal.confirm("是否确认清空所有执行日志数据项?").then(function () {
     return cleanJobLog();
   }).then(() => {
     getList();

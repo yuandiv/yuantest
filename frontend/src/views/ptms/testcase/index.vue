@@ -16,11 +16,11 @@
           <el-tree
             :data="fieldOptions"
             :props="{ value: 'id', label: 'label', children: 'children' }"
-            :expand-on-click-node="false"
             :filter-node-method="filterNode"
             ref="fieldTreeRef"
             highlight-current
-            default-expand-all
+            accordion
+            empty-text="加载中，请稍候"
             @node-click="handleNodeClick"
           />
         </div>
@@ -161,6 +161,7 @@
             prop="number"
             v-if="columns[0].visible"
             :show-overflow-tooltip="true"
+            sortable
           />
           <el-table-column
             label="协议名称"
@@ -169,6 +170,7 @@
             prop="protocolName"
             v-if="columns[1].visible"
             :show-overflow-tooltip="true"
+            sortable
           />
           <el-table-column
             label="字段名称"
@@ -177,6 +179,7 @@
             prop="fieldName"
             v-if="columns[2].visible"
             :show-overflow-tooltip="true"
+            sortable
           />
           <el-table-column
             label="期望值"
@@ -185,12 +188,14 @@
             prop="expect"
             v-if="columns[3].visible"
             :show-overflow-tooltip="true"
+            sortable
           />
           <el-table-column
             label="状态"
             align="center"
             key="status"
             v-if="columns[4].visible"
+            sortable
           >
           <template #default="scope">
             <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
@@ -201,6 +206,7 @@
             align="center"
             prop="createTime"
             v-if="columns[5].visible"
+            sortable
             width="160"
           >
             <template #default="scope">
@@ -487,8 +493,10 @@ function getList() {
 }
 /** 节点单击事件 */
 function handleNodeClick(data) {
-  queryParams.value.field = data.id;
-  handleQuery();
+  if(!data.children){
+    queryParams.value.field = data.id;
+    handleQuery();
+  }
 }
 /** 搜索按钮操作 */
 function handleQuery() {

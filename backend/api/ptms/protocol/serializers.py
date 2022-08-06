@@ -101,6 +101,7 @@ class ProtocolFieldImportSerializer(CustomModelSerializer):
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
         if type(data) is dict:
+            data['length'] = data['length'] if data['length']!="" else None
             data['protocol'] = ProtocolType.objects.filter(name=data['protocol']).values_list('id', flat=True)[0]
         return super().run_validation(data)
 
