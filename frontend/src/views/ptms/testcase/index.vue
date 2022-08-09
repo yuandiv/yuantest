@@ -12,7 +12,7 @@
             style="margin-bottom: 20px"
           />
         </div>
-        <div class="head-container">
+        <div class="tree-container">
           <el-tree
             :data="fieldOptions"
             :props="{ value: 'id', label: 'label', children: 'children' }"
@@ -666,3 +666,10 @@ function submitForm() {
 getTreeselect();
 getList();
 </script>
+<style scoped>
+.tree-container{
+  height: 750px;
+  display: block;
+  overflow-y: scroll;
+}
+</style>

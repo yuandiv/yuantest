@@ -1,13 +1,26 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.ptms.models import ProtocolType,ProtocolField
-from rest_framework import serializers, status
-
+from api.ptms.models import ProtocolType,ProtocolField,TestCase
+from rest_framework import serializers
 
 class ProtocolTypeSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
+    """
+    fieldCount = serializers.SerializerMethodField(read_only=True)
+    
+    def get_fieldCount(self,instance):
+        return len(ProtocolField.objects.filter(protocol=instance.id))
+        
+    class Meta:
+        model = ProtocolType
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class ProtocolTypeCreateUpdateSerializer(CustomModelSerializer):
+    """
+    网络协议新增修改-序列化器
     """
     class Meta:
         model = ProtocolType
@@ -15,6 +28,20 @@ class ProtocolTypeSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 class ProtocolFieldSerializer(CustomModelSerializer):
+    """
+    网络协议字段-序列化器
+    """
+    caseCount = serializers.SerializerMethodField(read_only=True)
+    
+    def get_caseCount(self,instance):
+        return len(TestCase.objects.filter(field=instance.id))
+
+    class Meta:
+        model = ProtocolField
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class ProtocolFieldCreateUpdateSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """

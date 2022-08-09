@@ -141,7 +141,7 @@
                      v-hasPermi="['monitor:job:query']"
                   ></el-button>
                </el-tooltip>
-               <el-tooltip content="调度日志" placement="top">
+               <el-tooltip content="执行日志" placement="top">
                   <el-button
                      type="text"
                      icon="Operation"
@@ -444,7 +444,7 @@ function crontabFill(value) {
 /** 任务日志列表查询 */
 function handleJobLog(row) {
   const id = row.id || 0;
-  router.push({ path: "/monitor/job-log/index", query: { id: id } });
+  router.push({ path: "/monitor/log/index", query: { id: id } });
 }
 /** 新增按钮操作 */
 function handleAdd() {

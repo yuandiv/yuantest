@@ -137,8 +137,8 @@
          @pagination="getList"
       />
 
-      <!-- 调度日志详细 -->
-      <el-dialog title="调度日志详细" v-model="open" width="700px" append-to-body>
+      <!-- 执行日志详细 -->
+      <el-dialog title="执行日志详细" v-model="open" width="700px" append-to-body>
          <el-form :model="form" label-width="100px">
             <el-row>
                <el-col :span="12">
@@ -205,7 +205,7 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询调度日志列表 */
+/** 查询执行日志列表 */
 function getList() {
   loading.value = true;
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
@@ -242,7 +242,7 @@ function handleView(row) {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除调度日志编号为"' + ids.value + '"的数据项?').then(function () {
+  proxy.$modal.confirm('是否确认删除执行日志编号为"' + ids.value + '"的数据项?').then(function () {
     return delJobLog(ids.value);
   }).then(() => {
     getList();
@@ -251,7 +251,7 @@ function handleDelete(row) {
 }
 /** 清空按钮操作 */
 function handleClean() {
-  proxy.$modal.confirm("是否确认清空所有调度日志数据项?").then(function () {
+  proxy.$modal.confirm("是否确认清空所有执行日志数据项?").then(function () {
     return cleanJobLog();
   }).then(() => {
     getList();

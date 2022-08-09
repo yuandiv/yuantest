@@ -96,16 +96,6 @@
           >导出</el-button
         >
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="info"
-          plain
-          icon="Operation"
-          @click="handleJobLog"
-          v-hasPermi="['ptms:job:query']"
-          >日志</el-button
-        >
-      </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -218,7 +208,7 @@
               v-hasPermi="['ptms:job:query']"
             ></el-button>
           </el-tooltip>
-          <el-tooltip content="调度日志" placement="top">
+          <el-tooltip content="执行日志" placement="top">
             <el-button
               type="text"
               icon="Operation"
@@ -560,8 +550,10 @@ function handleView(row) {
 
 /** 任务日志列表查询 */
 function handleJobLog(row) {
-  const id = row.id || 0;
-  router.push({ path: "/ptms/job-log/index", query: { id: id } });
+  if (row.id) {
+    router.push({ path: "/ptms/log", query:{ job: row.id }});
+  }
+  
 }
 /** 新增按钮操作 */
 function handleAdd() {

@@ -18,6 +18,8 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
+    create_serializer_class = ProtocolTypeCreateUpdateSerializer
+    update_serializer_class = ProtocolTypeCreateUpdateSerializer
     export_field_label = ['协议名称', '协议类型', '协议描述', '状态', '备注']
     export_serializer_class = ProtocolTypeExportSerializer
     import_serializer_class = ProtocolTypeImportSerializer
@@ -50,3 +52,5 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     import_serializer_class = ProtocolFieldImportSerializer
     import_field_dict = {'protocol': '协议名称', 'name': '字段名称', 'sdx': 'SDX别名', 'type': '字段类型', 'length': '字段长度',
                          'desc': '字段描述', 'tshark': '过滤条件', 'demo': '字段示例', 'remark': '字段备注', 'isjx': '是否解析', 'istl': '是否通联', 'issx': '是否筛选', }
+    create_serializer_class=ProtocolFieldCreateUpdateSerializer
+    update_serializer_class=ProtocolFieldCreateUpdateSerializer

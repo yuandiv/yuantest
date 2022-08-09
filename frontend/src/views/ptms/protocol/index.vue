@@ -130,7 +130,15 @@
       <el-table-column
         label="协议名称"
         align="center"
+        prop= "name"
         v-if="columns[0].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="字段统计"
+        align="center"
+        v-if="columns[1].visible"
         :show-overflow-tooltip="true"
         sortable
       >
@@ -139,7 +147,7 @@
             :to="'/ptms/protocol-field/index/' + scope.row.id"
             class="link-type"
           >
-            <span>{{ scope.row.name }}</span>
+            <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
@@ -147,10 +155,19 @@
         label="协议类型"
         align="center"
         prop="type"
-        v-if="columns[1].visible"
+        v-if="columns[2].visible"
         :show-overflow-tooltip="true"
         sortable
       />
+      <el-table-column
+        label="协议描述"
+        align="center"
+        prop="desc"
+        v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      
       <el-table-column
         label="状态"
         align="center"
@@ -166,7 +183,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[3].visible"
+        v-if="columns[4].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -174,7 +191,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[4].visible"
+        v-if="columns[5].visible"
         sortable
         width="160"
       >
@@ -315,6 +332,7 @@ import {
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_job_group, sys_job_status } = proxy.useDict("sys_job_group", "sys_job_status");
 
 const typeList = ref([]);
 const open = ref(false);
@@ -346,10 +364,12 @@ const upload = reactive({
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `协议名称`, visible: true },
-  { key: 1, label: `协议类型`, visible: true },
-  { key: 2, label: `状态`, visible: true },
-  { key: 3, label: `备注`, visible: true },
-  { key: 4, label: `创建时间`, visible: true },
+  { key: 1, label: `字段统计`, visible: true },
+  { key: 2, label: `协议类型`, visible: true },
+  { key: 3, label: `协议描述`, visible: false },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `备注`, visible: true },
+  { key: 6, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -379,6 +399,10 @@ function getList() {
       loading.value = false;
     }
   );
+}
+/** 任务组名字典翻译 */
+function jobGroupFormat(row, column) {
+  return proxy.selectDictLabel(sys_job_group.value, row.group);
 }
 /** 取消按钮 */
 function cancel() {

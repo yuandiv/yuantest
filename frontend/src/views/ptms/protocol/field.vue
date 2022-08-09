@@ -213,10 +213,17 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="用例统计"
+        align="center"
+        prop="caseCount"
+        v-if="columns[9].visible"
+        sortable
+      />
+      <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[9].visible"
+        v-if="columns[10].visible"
         sortable
       >
         <template #default="scope">
@@ -227,7 +234,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[10].visible"
+        v-if="columns[11].visible"
         sortable
         width="160"
       >
@@ -508,8 +515,9 @@ const columns = ref([
   { key: 6, label: `是否解析`, visible: true },
   { key: 7, label: `是否通联`, visible: true },
   { key: 8, label: `是否筛选`, visible: true },
-  { key: 9, label: `状态`, visible: true },
-  { key: 10, label: `创建时间`, visible: true },
+  { key: 9, label: `用例统计`, visible: true },
+  { key: 10, label: `状态`, visible: true },
+  { key: 11, label: `创建时间`, visible: true },
 ]);
 
 // 字段标签回显样式

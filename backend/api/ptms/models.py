@@ -22,11 +22,6 @@ class Job(CoreModel):
 
 class JobLog(CoreModel):
     job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
-    testcase = models.ForeignKey(to='TestCase',default='', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
-    result = models.CharField(max_length=256, default="0", verbose_name="执行结果", help_text="执行结果")
-    actual = models.TextField(verbose_name="实际值", help_text="实际值")
-    detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
-
     class Meta:
         db_table = table_prefix + "ptms_joblog"
         verbose_name = '执行日志表'
@@ -45,7 +40,7 @@ class ProtocolType(CoreModel):
         ordering = ('id',)
 
 class ProtocolField(CoreModel):
-    protocol = models.ForeignKey(to='ProtocolType',default=0, on_delete=models.PROTECT, db_constraint=False, verbose_name="网络协议", help_text="网络协议") 
+    protocol = models.ForeignKey(to='ProtocolType', on_delete=models.PROTECT, db_constraint=False, verbose_name="网络协议", help_text="网络协议") 
     name = models.CharField(max_length=256, verbose_name="字段名称", help_text="字段名称")   
     sdx = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段别名", help_text="字段别名")   
     type = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段类型", help_text="字段类型")
@@ -64,8 +59,8 @@ class ProtocolField(CoreModel):
         ordering = ('id',)
 
 class TestCase(CoreModel):
-    field = models.ForeignKey(to='ProtocolField', default=0, on_delete=models.PROTECT, db_constraint=False, verbose_name="协议字段", help_text="协议字段") 
-    number = models.CharField(unique=True, max_length=256, default='', verbose_name="用例编号", help_text="用例编号")
+    field = models.ForeignKey(to='ProtocolField', on_delete=models.PROTECT, db_constraint=False, verbose_name="协议字段", help_text="协议字段") 
+    number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
     rule = models.CharField(null=True, blank=True, max_length=256, verbose_name="Rule路径", help_text="Rule路径")
     expect = models.TextField(null=True, blank=True, verbose_name="期望值", help_text="期望值")
@@ -76,5 +71,16 @@ class TestCase(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('id',)
 
+class TestLog(CoreModel):
+    joblog = models.ForeignKey(to='JobLog', on_delete=models.PROTECT, db_constraint=False, verbose_name="任务日志", help_text="任务日志")
+    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
+    result = models.CharField(max_length=256, verbose_name="执行结果", help_text="执行结果")
+    actual = models.TextField(verbose_name="实际值", help_text="实际值")
+    detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
 
+    class Meta:
+        db_table = table_prefix + "ptms_testlog"
+        verbose_name = '用例执行日志表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
 

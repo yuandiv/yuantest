@@ -2,8 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from api.ptms.models import TestCase,ProtocolField,ProtocolType
-from api.ptms.protocol.serializers import ProtocolFieldSerializer
-from rest_framework import serializers, status
+from rest_framework import serializers
 
 
 class TestCaseSerializer(CustomModelSerializer):
