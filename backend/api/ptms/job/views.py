@@ -17,3 +17,7 @@ class JobViewSet(CustomModelViewSet):
     """
     queryset = Job.objects.all()
     serializer_class = JobSerializer
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def run(self, request, *args, **kwargs):
+        print(request)

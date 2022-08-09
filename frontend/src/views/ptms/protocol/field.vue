@@ -42,6 +42,48 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="是否解析" prop="isjx">
+        <el-select
+          v-model="queryParams.isjx"
+          placeholder="是否解析"
+          clearable
+        >
+          <el-option
+            v-for="dict in sys_yes_no"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="是否通联" prop="istl">
+        <el-select
+          v-model="queryParams.istl"
+          placeholder="是否通联"
+          clearable
+        >
+          <el-option
+            v-for="dict in sys_yes_no"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="是否筛选" prop="issx">
+        <el-select
+          v-model="queryParams.issx"
+          placeholder="字段状态"
+          clearable
+        >
+          <el-option
+            v-for="dict in sys_yes_no"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select
           v-model="queryParams.status"

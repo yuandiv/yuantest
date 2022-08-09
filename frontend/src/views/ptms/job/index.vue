@@ -138,18 +138,10 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="执行参数"
-        align="center"
-        prop="params"
-        v-if="columns[3].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[4].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -157,10 +149,28 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="执行参数"
+        align="center"
+        prop="params"
+        v-if="columns[4].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="进度"
+        align="center"
+        v-if="columns[5].visible"
+        sortable
+      >
+        <template #default="scope">
+          <el-progress :percentage="scope.row.progress" :indeterminate="true" />
+        </template>
+      </el-table-column>
+      <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[5].visible"
+        v-if="columns[6].visible"
         sortable
         width="160"
       >
@@ -192,7 +202,7 @@
               v-hasPermi="['ptms:job:remove']"
             ></el-button>
           </el-tooltip>
-          <el-tooltip content="执行一次" placement="top">
+          <el-tooltip content="执行" placement="top">
             <el-button
               type="text"
               icon="CaretRight"
@@ -426,9 +436,10 @@ const columns = ref([
   { key: 0, label: `任务编号`, visible: true },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
-  { key: 3, label: `执行参数`, visible: true },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `执行参数`, visible: false },
+  { key: 5, label: `进度`, visible: true },
+  { key: 6, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -533,7 +544,7 @@ function handleRun(row) {
   proxy.$modal
     .confirm('确认要立即执行一次"' + row.name + '"任务吗?')
     .then(function () {
-      return runJob(row.id, row.group);
+      return runJob(row);
     })
     .then(() => {
       proxy.$modal.msgSuccess("执行成功");
@@ -618,3 +629,14 @@ function handleExport() {
 
 getList();
 </script>
+
+<style scoped>
+.progress-container .el-progress--line {
+  margin-bottom: 15px;
+  width: 10px;
+}
+.progress-container .el-progress--circle {
+  margin-right: 15px;
+  width: 1200px;
+}
+</style>

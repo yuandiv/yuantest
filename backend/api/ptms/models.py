@@ -5,11 +5,11 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class Job(CoreModel):
-    name = models.CharField(unique=True, max_length=256, verbose_name="任务名称", help_text="任务名称")
-    group = models.CharField(unique=True, max_length=256, verbose_name="任务分组", help_text="任务分组")
+    name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
+    group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")
     params = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行参数", help_text="执行参数")
-    cases = models.TextField(unique=True, verbose_name="执行用例", help_text="执行用例")
-    env = models.CharField(unique=True, max_length=256, verbose_name="执行环境", help_text="执行环境")
+    cases = models.TextField(verbose_name="执行用例", help_text="执行用例")
+    env = models.CharField(max_length=256, verbose_name="执行环境", help_text="执行环境")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="任务描述", help_text="任务描述")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
@@ -63,7 +63,7 @@ class TestCase(CoreModel):
     number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
     rule = models.CharField(null=True, blank=True, max_length=256, verbose_name="Rule路径", help_text="Rule路径")
-    expect = models.TextField(null=True, blank=True, verbose_name="期望值", help_text="期望值")
+    expect = models.TextField(verbose_name="期望值", help_text="期望值")
 
     class Meta:
         db_table = table_prefix + "ptms_testcase"
