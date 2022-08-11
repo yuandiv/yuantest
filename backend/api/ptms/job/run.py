@@ -159,3 +159,4 @@ class Run():
             init_obj.testlog_data[0]['detail'] =  res['detail']
             init_obj.init_testlog(data,case)
             finished_count += 1
+        return {"progress":finished_count}

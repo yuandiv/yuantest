@@ -6,6 +6,7 @@ from api.ptms.models import Job, TestCase
 from api.ptms.job.serializers import *
 from api.ptms.testcase.serializers import TestCaseSerializer
 from api.ptms.job.run import Run    
+from api.utils.json_response import JsonResponse
 
 class JobViewSet(CustomModelViewSet):
     """
@@ -25,4 +26,5 @@ class JobViewSet(CustomModelViewSet):
         cases = data['cases'].split(',')
         queryset = TestCase.objects.filter(numbers__in=cases)
         data['cases'] = TestCaseSerializer(queryset,many=True,request=request).data
-        run = Run(data)
+        data = Run(data)
+        return JsonResponse(data=data)
