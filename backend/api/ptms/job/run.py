@@ -10,6 +10,7 @@ import pandas as pd
 import numpy as np
 from tools.file import File
 from tools.ssh import SSH
+from api.ptms.job.initialize import Initialize
 
 err_type = {
     'expect_err': 'EXPECT ERROR',
@@ -135,12 +136,6 @@ class Run():
         self.job = None
         self.joblog = None
 
-    def init_joblog(self,data):
-        pass
-
-    def init_testlog(self,data,case,result):
-        pass
-
     def get_obj(self, group, data):
         env = json.loads(data['env'])
         if (group == '0'):
@@ -155,9 +150,12 @@ class Run():
         data = self.data
         finished_count = data['finished']
         obj = self.get_obj(data['group'], data)
-        self.init_joblog(data)
+        init_obj = Initialize(reset=False,creator_id=data['creator_id'])
+        init_obj.init_joblog(data)
         for case in self.cases:
-            result = obj.check(case)
-            self.init_testlog(data,case,result)
+            res = obj.check(case)
+            init_obj.testlog_data[0]['result'] =  res['result']
+            init_obj.testlog_data[0]['actual'] =  res['actual']
+            init_obj.testlog_data[0]['detail'] =  res['detail']
+            init_obj.init_testlog(data,case)
             finished_count += 1
-            print(result)

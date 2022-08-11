@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import os
-from uuid import uuid4
+import time
 import django
 import datetime
 from api.utils.core_initialize import CoreInitialize
@@ -15,7 +15,7 @@ from api.ptms.models import Job,JobLog,TestLog
 class Initialize(CoreInitialize):
     creator_id = 1
     job_id = None
-    joblog_id = uuid4()
+    joblog_id = int(round(time.time()*1000))
 
     def init_joblog(self,data):
         """
@@ -27,26 +27,27 @@ class Initialize(CoreInitialize):
                 "dept_belong_id": data['dept_belong_id'],
                 "updateTime": datetime.datetime.now(),
                 "createTime": datetime.datetime.now(),
-                "status": 0,
+                "status": '0',
                 "creator_id": self.creator_id,
                 "job_id": self.job_id
             }
         ]
-        self.save(JobLog, self.joblog_data, "执行日志")
+        return self.save(JobLog, self.joblog_data, "执行日志")
 
-    def init_testlog(self,data):
+    def init_testlog(self,data, case):
         """
         初始化用例日志
         """
         self.testlog_data = [
             {
-                "id": self.joblog_id,
+                "id": self.joblog_id + case[id],
                 "dept_belong_id": data['dept_belong_id'],
                 "updateTime": datetime.datetime.now(),
                 "createTime": datetime.datetime.now(),
-                "status": 0,
+                "status": '0',
                 "creator_id": self.creator_id,
-                "job_id": self.job_id
+                "joblog_id": self.joblog_id,
+                "testcase_id": case['id'],
             }
         ]
-        self.save(TestLog, self.testlog_data, "用例日志")
+        return self.save(TestLog, self.testlog_data, "用例日志")
