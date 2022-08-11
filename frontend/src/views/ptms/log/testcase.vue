@@ -19,7 +19,7 @@
       </el-form-item>
       <el-form-item label="日志编号" prop="jobGroup">
         <el-input
-          v-model="queryParams.jobLogNumber"
+          v-model="queryParams.jobLogId"
           placeholder="请输入日志编号"
           clearable
           style="width: 240px"
@@ -28,7 +28,7 @@
       </el-form-item>
       <el-form-item label="用例编号" prop="jobGroup">
         <el-input
-          v-model="queryParams.number"
+          v-model="queryParams.tcNumber"
           placeholder="请输入用例编号"
           clearable
           style="width: 240px"
@@ -92,16 +92,16 @@
       <el-table-column
         label="用例编号"
         align="center"
-        key="number"
-        prop="number"
+        key="tcNumber"
+        prop="tcNumber"
         :show-overflow-tooltip="true"
         sortable
       />
       <el-table-column
         label="协议名称"
         align="center"
-        key="protocolName"
-        prop="protocolName"
+        key="protoName"
+        prop="protoName"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -184,7 +184,9 @@ const data = reactive({
     limit: 10,
     joblog: route.query.joblog,
     jobName: undefined,
-    jobGroup: undefined,
+    tcNumber: undefined,
+    protoName:undefined,
+    fieldName:undefined,
     type: undefined,
     status: undefined,
   },

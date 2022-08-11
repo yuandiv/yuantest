@@ -2,9 +2,10 @@
 
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
-from api.utils.json_response import JsonResponse
-from api.ptms.models import Job
+from api.ptms.models import Job, TestCase
 from api.ptms.job.serializers import *
+from api.ptms.testcase.serializers import TestCaseSerializer
+from api.ptms.job.run import Run    
 
 class JobViewSet(CustomModelViewSet):
     """
@@ -20,4 +21,8 @@ class JobViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def run(self, request, *args, **kwargs):
-        print(request)
+        data = request.data
+        cases = data['cases'].split(',')
+        queryset = TestCase.objects.filter(numbers__in=cases)
+        data['cases'] = TestCaseSerializer(queryset,many=True,request=request).data
+        run = Run(data)

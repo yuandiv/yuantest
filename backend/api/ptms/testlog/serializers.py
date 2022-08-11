@@ -8,6 +8,12 @@ class TestLogSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
+    jobName = serializers.CharField(source='joblog.job.name')
+    joblogId = serializers.CharField(source='joblog.id')
+    tcNumber = serializers.CharField(source='testcase.number')
+    protoName = serializers.CharField(source='testcase.field.protocol.name')
+    fieldName = serializers.CharField(source='testcase.field.name')
+    
     class Meta:
         model = TestLog
         fields = "__all__"

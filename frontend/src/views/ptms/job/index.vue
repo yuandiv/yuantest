@@ -261,19 +261,51 @@
             </el-form-item>
           </el-col>
         </el-row>
-
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="按行匹配" prop="isline">
+              <el-select
+                v-model="queryParams.isline"
+                placeholder="是否按行匹配"
+                clearable
+              >
+                <el-option
+                  v-for="dict in sys_yes_no"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="动态匹配" prop="isdt">
+              <el-select
+                v-model="queryParams.isdt"
+                placeholder="是否动态匹配"
+                clearable
+              >
+                <el-option
+                  v-for="dict in sys_yes_no"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row>
           <el-col :span="24">
             <el-form-item prop="params">
               <template #label>
                 <span>
-                  执行参数
+                  比对参数
                   <el-tooltip placement="top">
                     <template #content>
                       <div>
-                        执行参数示例：line_mode=True,dynamic=True
-                        比对参数示例：ignore_string_case=False,ignore_order=False
-                        <br />参数说明：多个参数用英文“,”隔开
+                        比对参数示例：{"ignore_string_case"=False,"ignore_order"=False}
+                        <br />参数说明：参数请采用JSON格式
                       </div>
                     </template>
                     <el-icon><question-filled /></el-icon>
@@ -283,7 +315,7 @@
               <el-input
                 v-model="form.params"
                 type="textarea"
-                placeholder="请输入执行参数，如：line_mode=True,dynamic=True,ignore_string_case=False,ignore_order=False"
+                placeholder='请输入执行参数，如：{"ignore_string_case"=False,"ignore_order"=False}'
               />
             </el-form-item>
           </el-col>
@@ -324,8 +356,8 @@
                   <el-tooltip placement="top">
                     <template #content>
                       <div>
-                        执行环境示例：host=XXX,post=XXX,username=XXX,password=XXX
-                        <br />参数说明：多个参数用英文“,”隔开
+                        执行环境示例：{"host"="XXX","post"="XXX","username"="XXX","password"="XXX"}
+                        <br />参数说明：参数请采用JSON格式
                       </div>
                     </template>
                     <el-icon><question-filled /></el-icon>
@@ -334,11 +366,63 @@
               </template>
               <el-input
                 v-model="form.env"
-                placeholder="请输入执行环境，如：host=XXX,post=XXX,username=XXX,password=XXX"
+                placeholder='请输入执行环境，如：{"host"="XXX","post"="XXX","username"="XXX","password"="XXX"}'
               />
             </el-form-item>
           </el-col>
         </el-row>
+
+        <el-row>
+          <el-col :span="24">
+            <el-form-item prop="params">
+              <template #label>
+                <span>
+                  产品参数
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        产品参数示例：{"pvmpip"="XXXX","pconf"="XXXX"...}
+                        <br />参数说明：参数请采用JSON格式
+                      </div>
+                    </template>
+                    <el-icon><question-filled /></el-icon>
+                  </el-tooltip>
+                </span>
+              </template>
+              <el-input
+                v-model="form.params"
+                type="textarea"
+                placeholder='请输入产品参数，如：{"pvmpip"="XXXX","pconf"="XXXX"...}'
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row>
+          <el-col :span="24">
+            <el-form-item prop="target">
+              <template #label>
+                <span>
+                  目标路径
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        目标路径示例：C:/school/logs/
+                        <br />参数说明：仅在离线模式下使用
+                      </div>
+                    </template>
+                    <el-icon><question-filled /></el-icon>
+                  </el-tooltip>
+                </span>
+              </template>
+              <el-input
+                v-model="form.env"
+                placeholder="请输入目标路径，如：C:/school/logs/"
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
         <el-form-item label="备注" prop="remark">
           <el-input
             v-model="form.remark"
@@ -415,9 +499,9 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status } = proxy.useDict(
+const { sys_job_group, sys_yes_no } = proxy.useDict(
   "sys_job_group",
-  "sys_job_status"
+  "sys_yes_no"
 );
 
 const jobList = ref([]);
