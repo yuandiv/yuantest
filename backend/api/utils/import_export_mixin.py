@@ -55,7 +55,8 @@ class ImportSerializerMixin:
             wb.save(response)
             return response
 
-        updateSupport = request.data.get('updateSupport')
+        # updateSupport = request.data.get('updateSupport')
+        updateSupport = True if(request.query_params.get('updateSupport')=='true') else False
         # 从excel中组织对应的数据结构，然后使用序列化器保存
         data = import_to_data(request.FILES['file'], self.import_field_dict)
         queryset = self.filter_queryset(self.get_queryset())
