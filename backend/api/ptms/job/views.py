@@ -24,7 +24,7 @@ class JobViewSet(CustomModelViewSet):
     def run(self, request, *args, **kwargs):
         data = request.data
         cases = data['cases'].split(',')
-        queryset = TestCase.objects.filter(numbers__in=cases)
+        queryset = TestCase.objects.filter(number__in=cases)
         data['cases'] = TestCaseSerializer(queryset,many=True,request=request).data
-        data = Run(data)
+        data = Run(data).main()
         return JsonResponse(data=data)

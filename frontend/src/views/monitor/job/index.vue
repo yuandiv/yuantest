@@ -130,7 +130,7 @@
                      type="text"
                      icon="CaretRight"
                      @click="handleRun(scope.row)"
-                     v-hasPermi="['monitor:job:changeStatus']"
+                     v-hasPermi="['monitor:job:run']"
                   ></el-button>
                </el-tooltip>
                <el-tooltip content="任务详细" placement="top">

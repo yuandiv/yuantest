@@ -10,7 +10,7 @@ class TestCaseSerializer(CustomModelSerializer):
     测试用例-序列化器
     """
     fieldName = serializers.CharField(source='field.name')
-    protocolName = serializers.CharField(source='field.protocol.name')
+    protoName = serializers.CharField(source='field.protocol.name')
 
     class Meta:
         model = TestCase
@@ -44,7 +44,7 @@ class TestCaseImportSerializer(CustomModelSerializer):
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
         if type(data) is dict:
-            protocol = ProtocolType.objects.filter(name=data['protocolName']).values_list('id', flat=True)[0]
+            protocol = ProtocolType.objects.filter(name=data['protoName']).values_list('id', flat=True)[0]
             data['field'] = ProtocolField.objects.filter(protocol=protocol).filter(name=data['fieldName']).first()
         return super().run_validation(data)
 
@@ -57,8 +57,8 @@ class TestCaseExportSerializer(CustomModelSerializer):
     字段导出序列化器
     """
     fieldName = serializers.CharField(source='field.name')
-    protocolName = serializers.CharField(source='field.protocol.name')
+    protoName = serializers.CharField(source='field.protocol.name')
 
     class Meta:
         model = TestCase
-        fields = ('number', 'protocolName', 'fieldName', 'pcap', 'rule', 'expect','remark')
+        fields = ('number', 'protoName', 'fieldName', 'pcap', 'rule', 'expect','remark')

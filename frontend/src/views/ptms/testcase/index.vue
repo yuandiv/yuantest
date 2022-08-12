@@ -166,8 +166,8 @@
           <el-table-column
             label="协议名称"
             align="center"
-            key="protocolName"
-            prop="protocolName"
+            key="protoName"
+            prop="protoName"
             v-if="columns[1].visible"
             :show-overflow-tooltip="true"
             sortable

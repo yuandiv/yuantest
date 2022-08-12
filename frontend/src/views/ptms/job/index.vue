@@ -207,7 +207,7 @@
               type="text"
               icon="CaretRight"
               @click="handleRun(scope.row)"
-              v-hasPermi="['ptms:job:changeStatus']"
+              v-hasPermi="['ptms:job:run']"
             ></el-button>
           </el-tooltip>
           <el-tooltip content="任务详细" placement="top">
@@ -304,7 +304,7 @@
                   <el-tooltip placement="top">
                     <template #content>
                       <div>
-                        比对参数示例：{"ignore_string_case"=False,"ignore_order"=False}
+                        比对参数示例：{"ignore_string_case":False,"ignore_order":False}
                         <br />参数说明：参数请采用JSON格式
                       </div>
                     </template>
@@ -315,7 +315,7 @@
               <el-input
                 v-model="form.params"
                 type="textarea"
-                placeholder='请输入执行参数，如：{"ignore_string_case"=False,"ignore_order"=False}'
+                placeholder='请输入执行参数，如：{"ignore_string_case":False,"ignore_order":False}'
               />
             </el-form-item>
           </el-col>
@@ -356,7 +356,7 @@
                   <el-tooltip placement="top">
                     <template #content>
                       <div>
-                        执行环境示例：{"host"="XXX","post"="XXX","username"="XXX","password"="XXX"}
+                        执行环境示例：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}
                         <br />参数说明：参数请采用JSON格式
                       </div>
                     </template>
@@ -366,7 +366,7 @@
               </template>
               <el-input
                 v-model="form.env"
-                placeholder='请输入执行环境，如：{"host"="XXX","post"="XXX","username"="XXX","password"="XXX"}'
+                placeholder='请输入执行环境，如：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}'
               />
             </el-form-item>
           </el-col>
@@ -374,14 +374,14 @@
 
         <el-row>
           <el-col :span="24">
-            <el-form-item prop="params">
+            <el-form-item prop="product">
               <template #label>
                 <span>
                   产品参数
                   <el-tooltip placement="top">
                     <template #content>
                       <div>
-                        产品参数示例：{"pvmpip"="XXXX","pconf"="XXXX"...}
+                        产品参数示例：{"ppath":"XXXX"}
                         <br />参数说明：参数请采用JSON格式
                       </div>
                     </template>
@@ -390,9 +390,9 @@
                 </span>
               </template>
               <el-input
-                v-model="form.params"
+                v-model="form.product"
                 type="textarea"
-                placeholder='请输入产品参数，如：{"pvmpip"="XXXX","pconf"="XXXX"...}'
+                placeholder='请输入产品参数，如：{"ppath":"XXXX"}'
               />
             </el-form-item>
           </el-col>
@@ -416,7 +416,7 @@
                 </span>
               </template>
               <el-input
-                v-model="form.env"
+                v-model="form.target"
                 placeholder="请输入目标路径，如：C:/school/logs/"
               />
             </el-form-item>

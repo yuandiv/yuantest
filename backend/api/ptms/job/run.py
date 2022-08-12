@@ -4,6 +4,7 @@ import os
 import json
 import traceback
 from telnetlib import Telnet
+from unittest import result
 from jsonpath import jsonpath
 from deepdiff import DeepDiff
 import pandas as pd
@@ -147,16 +148,12 @@ class Run():
         return obj
 
     def main(self):
-        data = self.data
-        finished_count = data['finished']
-        obj = self.get_obj(data['group'], data)
-        init_obj = Initialize(reset=False,creator_id=data['creator_id'])
-        init_obj.init_joblog(data)
+        finished_count = self.data['finished']
+        obj = self.get_obj(self.data['group'], self.data)
+        init_obj = Initialize(job_id=self.data['id'] ,reset=False,creator_id=self.data['creator'])
+        init_obj.init_joblog(self.data)
+        init_obj.init_testlog(self.data,self.cases)
         for case in self.cases:
-            res = obj.check(case)
-            init_obj.testlog_data[0]['result'] =  res['result']
-            init_obj.testlog_data[0]['actual'] =  res['actual']
-            init_obj.testlog_data[0]['detail'] =  res['detail']
-            init_obj.init_testlog(data,case)
+            result = obj.check(case)
             finished_count += 1
         return {"progress":finished_count}

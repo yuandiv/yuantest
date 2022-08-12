@@ -11,6 +11,7 @@ class SSH:
         self.__ssh.connect(hostname=host, username=username,
                            password=password, port=port)
         self.channel = self.__ssh.invoke_shell()
+        time.sleep(2)
 
     def cmd(self, cmd, keywords=r'\[.*\]\#\s*$', times=60):
         """执行命令"""
@@ -25,8 +26,9 @@ class SSH:
                 recv = recv.replace('\x1b[01;34m', '')
                 recv = recv.replace('\x1b[01;31m', '')
                 count = count + 1
+                logging.info(recv)
                 rrecv = rrecv + recv
-                if re.match(keywords, recv):
+                if re.search(keywords, recv):
                     break
         except:
             logging.error('Error:Command Error!')

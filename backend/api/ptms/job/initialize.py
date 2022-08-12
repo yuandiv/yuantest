@@ -11,11 +11,11 @@ django.setup()
 
 from api.ptms.models import Job,JobLog,TestLog
 
-
 class Initialize(CoreInitialize):
-    creator_id = 1
-    job_id = None
-    joblog_id = int(round(time.time()*1000))
+    def __init__(self,job_id, reset=False, creator_id=None):
+        super().__init__(reset, creator_id)
+        self.job_id = job_id
+        self.joblog_id = int(round(time.time()*1000))
 
     def init_joblog(self,data):
         """
@@ -34,12 +34,13 @@ class Initialize(CoreInitialize):
         ]
         return self.save(JobLog, self.joblog_data, "执行日志")
 
-    def init_testlog(self,data, case):
+    def init_testlog(self,data, cases):
         """
         初始化用例日志
         """
-        self.testlog_data = [
-            {
+        self.testlog_data = []
+        for case in cases:
+            test_log ={
                 "id": self.joblog_id + case[id],
                 "dept_belong_id": data['dept_belong_id'],
                 "updateTime": datetime.datetime.now(),
@@ -49,5 +50,5 @@ class Initialize(CoreInitialize):
                 "joblog_id": self.joblog_id,
                 "testcase_id": case['id'],
             }
-        ]
+            self.testlog_data.append(test_log)
         return self.save(TestLog, self.testlog_data, "用例日志")
