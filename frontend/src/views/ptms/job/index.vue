@@ -180,6 +180,15 @@
       </el-table-column>
 
       <el-table-column
+        label="备注"
+        align="center"
+        prop="remark"
+        v-if="columns[7].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+
+      <el-table-column
         label="操作"
         align="center"
         width="200"
@@ -265,7 +274,7 @@
           <el-col :span="12">
             <el-form-item label="按行匹配" prop="isline">
               <el-select
-                v-model="queryParams.isline"
+                v-model="form.isline"
                 placeholder="是否按行匹配"
                 clearable
               >
@@ -281,7 +290,7 @@
           <el-col :span="12">
             <el-form-item label="动态匹配" prop="isdt">
               <el-select
-                v-model="queryParams.isdt"
+                v-model="form.isdt"
                 placeholder="是否动态匹配"
                 clearable
               >
@@ -499,8 +508,9 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_yes_no } = proxy.useDict(
+const { sys_job_group,sys_job_status, sys_yes_no } = proxy.useDict(
   "sys_job_group",
+  "sys_job_status",
   "sys_yes_no"
 );
 
@@ -524,6 +534,7 @@ const columns = ref([
   { key: 4, label: `执行参数`, visible: false },
   { key: 5, label: `进度`, visible: true },
   { key: 6, label: `创建时间`, visible: true },
+  { key: 7, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -569,10 +580,14 @@ function reset() {
     id: undefined,
     name: undefined,
     group: undefined,
+    isline:undefined,
+    isdt:undefined,
     params: undefined,
     cases: undefined,
     env: undefined,
-    status: "0",
+    product:undefined,
+    target:undefined,
+    remark:undefined,
   };
   proxy.resetForm("jobRef");
 }

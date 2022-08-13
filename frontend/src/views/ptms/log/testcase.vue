@@ -17,7 +17,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="日志编号" prop="jobGroup">
+      <el-form-item label="日志编号" prop="joblogId">
         <el-input
           v-model="queryParams.jobLogId"
           placeholder="请输入日志编号"
@@ -26,7 +26,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="用例编号" prop="jobGroup">
+      <el-form-item label="用例编号" prop="tcNumber">
         <el-input
           v-model="queryParams.tcNumber"
           placeholder="请输入用例编号"
@@ -35,14 +35,20 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="执行结果" prop="jobGroup">
-        <el-input
-          v-model="queryParams.result"
-          placeholder="请输入执行结果"
+      <el-form-item label="执行结果" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择执行结果"
           clearable
           style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
+        >
+          <el-option
+            v-for="dict in sys_job_status"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker
@@ -74,12 +80,16 @@
           >导出</el-button
         >
       </el-col>
-      <!-- <el-col :span="1.5">
+      <el-col :span="1.5">
         <el-button type="warning" plain icon="Close" @click="handleClose"
           >关闭</el-button
         >
-      </el-col> -->
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList">
+      </el-col>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      >
       </right-toolbar>
     </el-row>
 
@@ -95,6 +105,7 @@
         key="tcNumber"
         prop="tcNumber"
         :show-overflow-tooltip="true"
+        v-if="columns[0].visible"
         sortable
       />
       <el-table-column
@@ -103,6 +114,7 @@
         key="protoName"
         prop="protoName"
         :show-overflow-tooltip="true"
+        v-if="columns[1].visible"
         sortable
       />
       <el-table-column
@@ -111,6 +123,7 @@
         key="fieldName"
         prop="fieldName"
         :show-overflow-tooltip="true"
+        v-if="columns[2].visible"
         sortable
       />
       <el-table-column
@@ -119,20 +132,34 @@
         key="expect"
         prop="expect"
         :show-overflow-tooltip="true"
+        v-if="columns[3].visible"
         sortable
       />
       <el-table-column
         label="实际值"
         align="center"
-        key="expect"
-        prop="expect"
+        key="actual"
+        prop="actual"
         :show-overflow-tooltip="true"
+        v-if="columns[4].visible"
         sortable
       />
+      <el-table-column
+        label="执行结果"
+        align="center"
+        prop="status"
+        v-if="columns[5].visible"
+        sortable
+      >
+        <template #default="scope">
+          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+        </template>
+      </el-table-column>
       <el-table-column
         label="执行时间"
         align="center"
         prop="createTime"
+        v-if="columns[6].visible"
         sortable
         width="160"
       >
@@ -141,13 +168,29 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="执行结果"
+        label="备注"
         align="center"
-        key="expect"
-        prop="expect"
+        prop="remark"
+        v-if="columns[7].visible"
         :show-overflow-tooltip="true"
         sortable
       />
+
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
+        <template #default="scope">
+          <el-button
+            type="text"
+            icon="View"
+            @click="handleView(scope.row)"
+            v-hasPermi="['monitor:job:query']"
+            >详细</el-button
+          >
+        </template>
+      </el-table-column>
     </el-table>
 
     <!--列表分页-->
@@ -158,6 +201,26 @@
       v-model:limit="queryParams.limit"
       @pagination="getList"
     />
+
+    <!-- 用例日志详情展示 -->
+    <el-dialog title="用例执行详细" v-model="open" width="700px" append-to-body>
+      <el-form :model="form" label-width="100px">
+        <el-input
+          :rows="8"
+          readonly="readonly"
+          prop="detail"
+          label-width="100px"
+          v-model="form.detail"
+          type="textarea"
+        />
+      </el-form>
+
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="open = false">关 闭</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -167,6 +230,7 @@ import { listTestLog } from "@/api/ptms/log/testcase";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
+const { sys_job_status } = proxy.useDict("sys_job_status");
 
 const testlogList = ref([]);
 const open = ref(false);
@@ -177,6 +241,18 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `用例编号`, visible: true },
+  { key: 1, label: `协议名称`, visible: true },
+  { key: 2, label: `字段名称`, visible: true },
+  { key: 3, label: `期望值`, visible: true },
+  { key: 4, label: `实际值`, visible: true },
+  { key: 5, label: `执行结果`, visible: true },
+  { key: 6, label: `执行时间`, visible: true },
+  { key: 7, label: `备注`, visible: false },
+]);
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -185,8 +261,8 @@ const data = reactive({
     joblog: route.query.joblog,
     jobName: undefined,
     tcNumber: undefined,
-    protoName:undefined,
-    fieldName:undefined,
+    protoName: undefined,
+    fieldName: undefined,
     type: undefined,
     status: undefined,
   },
@@ -207,6 +283,7 @@ function getList() {
     }
   );
 }
+
 // 返回按钮
 function handleClose() {
   const obj = { path: "/ptms/log" };
@@ -229,6 +306,12 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 
+/** 详细按钮操作 */
+function handleView(row) {
+  open.value = true;
+  form.value = row;
+}
+
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
@@ -239,19 +322,5 @@ function handleExport() {
     `test_log_${new Date().getTime()}.xlsx`
   );
 }
-
-// (() => {
-//   const jobId = route.query.jobId;
-//   if (jobId !== undefined && jobId != 0) {
-//     getJob(jobId).then(response => {
-//       queryParams.value.jobName = response.data.jobName;
-//       queryParams.value.jobGroup = response.data.jobGroup;
-//       getList();
-//     });
-//   } else {
-//     getList();
-//   }
-// })();
-
 getList();
 </script>

@@ -11,6 +11,9 @@ class SSH:
         self.__ssh.connect(hostname=host, username=username,
                            password=password, port=port)
         self.channel = self.__ssh.invoke_shell()
+        self.transport = paramiko.Transport(host,port)
+        self.transport.connect(username=username,password=password)
+        self.sftp = paramiko.SFTPClient.from_transport(self.transport)
         time.sleep(2)
 
     def cmd(self, cmd, keywords=r'\[.*\]\#\s*$', times=60):
@@ -33,6 +36,20 @@ class SSH:
         except:
             logging.error('Error:Command Error!')
 
+    def upload(self,localpath,remotepath):
+        self.sftp.put(localpath=localpath,remotepath=remotepath)
+
+    def download(self,localpath,remotepath):
+        self.sftp.get(remotepath=remotepath,localpath=localpath)
+
+    def read_file(self,file):
+        content = ''
+        with self.sftp.open(file) as f:
+            for line in f:
+                content +=line
+        return content
+            
+
     def ll(self, dir):
         self.cmd('cd %s' % (dir))
         res = self.cmd('ll')
@@ -40,6 +57,7 @@ class SSH:
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.__ssh.close()
+        self.transport.close()
 
     def __enter__(self):
         return self

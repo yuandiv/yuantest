@@ -16,7 +16,7 @@ class Job(CoreModel):
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="任务描述", help_text="任务描述")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     progress = models.IntegerField(default=0,verbose_name="执行进度",help_text="执行进度")
-    target = models.CharField(max_length=256, verbose_name="目标路径", help_text="目标路径")
+    target = models.CharField(max_length=256, null=True, blank=True, verbose_name="目标路径", help_text="目标路径")
     validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
 
     class Meta:
@@ -68,7 +68,7 @@ class TestCase(CoreModel):
     number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
     pcap = models.CharField(null=True, blank=True, max_length=256, verbose_name="Pcap路径", help_text="Pcap路径")
     rule = models.CharField(null=True, blank=True, max_length=256, verbose_name="Rule路径", help_text="Rule路径")
-    expect = models.TextField(verbose_name="期望值", help_text="期望值")
+    expect = models.TextField(null=True, blank=True, verbose_name="期望值", help_text="期望值")
 
     class Meta:
         db_table = table_prefix + "ptms_testcase"
@@ -80,7 +80,7 @@ class TestLog(CoreModel):
     joblog = models.ForeignKey(to='JobLog', on_delete=models.PROTECT, db_constraint=False, verbose_name="任务日志", help_text="任务日志")
     testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
     result = models.CharField(max_length=256, verbose_name="执行结果", help_text="执行结果")
-    actual = models.TextField(verbose_name="实际值", help_text="实际值")
+    actual = models.TextField(null=True, blank=True, verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
 
     class Meta:

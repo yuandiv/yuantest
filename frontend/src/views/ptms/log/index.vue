@@ -34,7 +34,7 @@
                style="width: 240px"
             >
                <el-option
-                  v-for="dict in sys_common_status"
+                  v-for="dict in sys_job_status"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -69,7 +69,7 @@
          </el-table-column>
          <el-table-column label="执行状态" align="center" prop="status">
             <template #default="scope">
-               <dict-tag :options="sys_common_status" :value="scope.row.status" />
+               <dict-tag :options="sys_job_status" :value="scope.row.status" />
             </template>
          </el-table-column>
          <el-table-column label="执行时间" align="center" prop="createTime" width="180">
@@ -137,7 +137,7 @@ const data = reactive({
 });
 
 const { queryParams, form, rules } = toRefs(data);
-const { sys_common_status, sys_job_group } = proxy.useDict("sys_common_status", "sys_job_group");
+const { sys_job_status, sys_job_group } = proxy.useDict("sys_job_status", "sys_job_group");
 
 /** 查询执行日志列表 */
 function getList() {

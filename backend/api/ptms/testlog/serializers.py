@@ -13,6 +13,7 @@ class TestLogSerializer(CustomModelSerializer):
     tcNumber = serializers.CharField(source='testcase.number')
     protoName = serializers.CharField(source='testcase.field.protocol.name')
     fieldName = serializers.CharField(source='testcase.field.name')
+    expect = serializers.CharField(source='testcase.expect')
     
     class Meta:
         model = TestLog
