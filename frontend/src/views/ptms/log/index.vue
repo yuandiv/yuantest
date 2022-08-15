@@ -60,7 +60,7 @@
       <!--对象列表-->
       <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="日志编号" width="80" align="center" prop="id" />
+         <!-- <el-table-column label="日志编号" width="80" align="center" prop="id" /> -->
          <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
          <el-table-column label="任务类型" align="center" prop="jobGroup" :show-overflow-tooltip="true">
             <template #default="scope">
@@ -72,9 +72,14 @@
                <dict-tag :options="sys_job_status" :value="scope.row.status" />
             </template>
          </el-table-column>
-         <el-table-column label="执行时间" align="center" prop="createTime" width="180">
+         <el-table-column label="开始时间" align="center" prop="createTime" width="180">
             <template #default="scope">
                <span>{{ parseTime(scope.row.createTime) }}</span>
+            </template>
+         </el-table-column>
+         <el-table-column label="结束时间" align="center" prop="endTime" width="180">
+            <template #default="scope">
+               <span>{{ parseTime(scope.row.endTime) }}</span>
             </template>
          </el-table-column>
          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -83,13 +88,13 @@
                   type="text"
                   icon="DataAnalysis"
                   @click="handleTestLog(scope.row)"
-                  v-hasPermi="['ptms:job:query']"
+                  v-hasPermi="['ptms:log:query']"
                >总览</el-button>
                <el-button
                   type="text"
                   icon="View"
                   @click="handleTestLog(scope.row)"
-                  v-hasPermi="['ptms:job:query']"
+                  v-hasPermi="['ptms:log:detail']"
                >详情</el-button>
             </template>
          </el-table-column>

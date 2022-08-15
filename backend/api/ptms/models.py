@@ -17,9 +17,7 @@ class Job(CoreModel):
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     progress = models.IntegerField(default=0,verbose_name="执行进度",help_text="执行进度")
     target = models.CharField(max_length=256, null=True, blank=True, verbose_name="目标路径", help_text="目标路径")
-    time_end = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
-    time_cost = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
-    time_valid = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
+    validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"
@@ -29,6 +27,8 @@ class Job(CoreModel):
 
 class JobLog(CoreModel):
     job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
+
     class Meta:
         db_table = table_prefix + "ptms_joblog"
         verbose_name = '执行日志表'
@@ -81,9 +81,10 @@ class TestCase(CoreModel):
 class TestLog(CoreModel):
     joblog = models.ForeignKey(to='JobLog', on_delete=models.PROTECT, db_constraint=False, verbose_name="任务日志", help_text="任务日志")
     testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT, db_constraint=False, verbose_name="测试用例", help_text="测试用例")
-    result = models.CharField(max_length=256, verbose_name="执行结果", help_text="执行结果")
     actual = models.TextField(null=True, blank=True, verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
+    startTime = models.DateTimeField(null=True, blank=True, help_text="开始时间",verbose_name="开始时间")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
 
     class Meta:
         db_table = table_prefix + "ptms_testlog"

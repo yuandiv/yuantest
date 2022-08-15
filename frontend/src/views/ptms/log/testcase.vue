@@ -76,7 +76,7 @@
           plain
           icon="Download"
           @click="handleExport"
-          v-hasPermi="['ptms:job:export']"
+          v-hasPermi="['ptms:log:export']"
           >导出</el-button
         >
       </el-col>
@@ -156,7 +156,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="执行时间"
+        label="初始化时间"
         align="center"
         prop="createTime"
         v-if="columns[6].visible"
@@ -168,10 +168,34 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="开始时间"
+        align="center"
+        prop="startTime"
+        v-if="columns[7].visible"
+        sortable
+        width="160"
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.startTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="结束时间"
+        align="center"
+        prop="endTime"
+        v-if="columns[8].visible"
+        sortable
+        width="160"
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.endTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[7].visible"
+        v-if="columns[9].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -186,7 +210,7 @@
             type="text"
             icon="View"
             @click="handleView(scope.row)"
-            v-hasPermi="['monitor:job:query']"
+            v-hasPermi="['monitor:log:detail']"
             >详细</el-button
           >
         </template>
@@ -249,8 +273,10 @@ const columns = ref([
   { key: 3, label: `期望值`, visible: true },
   { key: 4, label: `实际值`, visible: true },
   { key: 5, label: `执行结果`, visible: true },
-  { key: 6, label: `执行时间`, visible: true },
-  { key: 7, label: `备注`, visible: false },
+  { key: 6, label: `初始化时间`, visible: false },
+  { key: 7, label: `开始时间`, visible: true },
+  { key: 8, label: `结束时间`, visible: true },
+  { key: 9, label: `备注`, visible: false },
 ]);
 
 const data = reactive({

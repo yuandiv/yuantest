@@ -138,9 +138,6 @@ class Filtering():
         return {'status': status, 'type': type, 'actual': acutal, 'detail': detail}
 
 class Run(Operate):
-    def __init__(self, data) -> None:
-        super().__init__(data)
-
     def get_obj(self, data):
         env = json.loads(data['env'])
         if (data['group'] == '0'):
@@ -152,15 +149,21 @@ class Run(Operate):
     def main(self):
         i = 0
         progress = 0
-        self.update_job_progress(progress)
-        obj = self.get_obj(self.data)
-        joblog_id = self.init_joblog().id
-        testlog_id = self.init_testlog(joblog_id)
-        total_cases = len(self.cases)
-        for case in self.cases:
-            case = obj.check(case)
-            i += 1
-            progress = (i/total_cases)*100
-            self.update_job_progress()
-            self.update_testlog(joblog_id,case)
-        self.update_job_end_time()
+        try:
+            self.update_job_progress(progress=progress)
+            self.update_job_stauts(status=1)
+            obj = self.get_obj(self.data)
+            joblog_id = self.init_joblog().id
+            self.init_testlog(joblog_id)
+            total_cases = len(self.cases)
+            for case in self.cases:
+                case = obj.check(case)
+                i += 1
+                progress = (i/total_cases)*100
+                self.update_job_progress(progress=progress)
+                self.update_testlog_result(joblog_id, case)
+                self.update_joblog_result(joblog_id)
+        except:
+            self.update_job_stauts(status=3)
+        self.update_job_stauts(status=2)
+        
