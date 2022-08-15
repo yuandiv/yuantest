@@ -17,7 +17,9 @@ class Job(CoreModel):
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     progress = models.IntegerField(default=0,verbose_name="执行进度",help_text="执行进度")
     target = models.CharField(max_length=256, null=True, blank=True, verbose_name="目标路径", help_text="目标路径")
-    validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
+    time_end = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
+    time_cost = models.DateTimeField(null=True, blank=True, help_text="结束时间",verbose_name="结束时间")
+    time_valid = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间",verbose_name="生效时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"

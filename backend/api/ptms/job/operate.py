@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.ptms.models import Job, JobLog, TestLog
-
+from datetime import datetime
 
 class Operate():
     def __init__(self, data) -> None:
@@ -10,9 +10,13 @@ class Operate():
         self.creator_id = data['creator_id']
         self.dept_belong_id = data['dept_belong_id']
     
-    def update_progress(self,progress):
+    def update_job_progress(self,progress):
         """更新任务进度条"""
-        return Job.objects.filter(self.job_id).update(progress,progress)
+        return Job.objects.filter(self.job_id).update(progress=progress)
+    
+    def update_job_end_time(self):
+        """更新任务进度条"""
+        return Job.objects.filter(self.job_id).update(time_end=datetime.now())
 
     def init_joblog(self):
         """新增执行日志"""

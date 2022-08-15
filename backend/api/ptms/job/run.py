@@ -152,7 +152,7 @@ class Run(Operate):
     def main(self):
         i = 0
         progress = 0
-        self.update_progress(progress)
+        self.update_job_progress(progress)
         obj = self.get_obj(self.data)
         joblog_id = self.init_joblog().id
         testlog_id = self.init_testlog(joblog_id)
@@ -161,6 +161,6 @@ class Run(Operate):
             case = obj.check(case)
             i += 1
             progress = (i/total_cases)*100
-            self.update_progress()
+            self.update_job_progress()
             self.update_testlog(joblog_id,case)
-        return {"progress":progress}
+        self.update_job_end_time()
