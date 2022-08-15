@@ -81,14 +81,7 @@ class ProtocolTypeImportSerializer(CustomModelSerializer):
     协议导入序列化器
     """
     def save(self, *args, **kwargs):
-        data = super().save(*args, **kwargs)
-        data.name = self.initial_data.get('name', None)
-        data.type = self.initial_data.get('type', None)
-        data.desc = self.initial_data.get('desc', None)
-        data.status = self.initial_data.get('status', None)
-        data.remark = self.initial_data.get('remark', None)
-        data.save()
-        return data
+        return super().save(*args, **kwargs)
 
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
@@ -96,7 +89,8 @@ class ProtocolTypeImportSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolType
-        exclude = ('name', 'type', 'desc', 'status', 'remark')
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 class ProtocolTypeExportSerializer(CustomModelSerializer):
     """
@@ -111,19 +105,7 @@ class ProtocolFieldImportSerializer(CustomModelSerializer):
     字段导入序列化器
     """
     def save(self, *args, **kwargs):
-        data = super().save(*args, **kwargs)
-        data.name = self.initial_data.get('name', None)
-        data.sdx = self.initial_data.get('sdx', None)
-        data.type = self.initial_data.get('type', None)
-        data.length = self.initial_data.get('length', None)
-        data.desc = self.initial_data.get('desc', None)
-        data.tshark = self.initial_data.get('tshark', None)
-        data.isjx = self.initial_data.get('isjx', None)
-        data.istl = self.initial_data.get('istl', None)
-        data.issx = self.initial_data.get('issx', None)
-        data.remark = self.initial_data.get('remark', None)
-        data.save()
-        return data
+        return super().save(*args, **kwargs)
 
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
@@ -134,12 +116,14 @@ class ProtocolFieldImportSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolField
-        exclude = ('name', 'sdx', 'type', 'length', 'desc', 'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 class ProtocolFieldExportSerializer(CustomModelSerializer):
     """
     字段导出序列化器
     """
+    protoName = serializers.CharField(source='protocol.name')
     class Meta:
         model = ProtocolField
-        fields = ('name', 'type', 'desc', 'status', 'remark')
+        fields = ('protoName','name', 'sdx', 'type', 'length', 'desc', 'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')

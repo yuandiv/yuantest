@@ -31,26 +31,19 @@ class TestCaseImportSerializer(CustomModelSerializer):
     字段导入序列化器
     """
     def save(self, *args, **kwargs):
-        data = super().save(*args, **kwargs)
-        data.number = self.initial_data.get('number', None)
-        data.field = self.initial_data.get('field', None)
-        data.pcap = self.initial_data.get('pcap', None)
-        data.rule = self.initial_data.get('rule', None)
-        data.expect = self.initial_data.get('expect', None)
-        data.remark = self.initial_data.get('remark', None)
-        data.save()
-        return data
+        return super().save(*args, **kwargs)
 
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
         if type(data) is dict:
             protocol = ProtocolType.objects.filter(name=data['protoName']).values_list('id', flat=True)[0]
-            data['field'] = ProtocolField.objects.filter(protocol=protocol).filter(name=data['fieldName']).first()
+            data['field'] = ProtocolField.objects.filter(protocol=protocol).filter(name=data['fieldName']).first().id
         return super().run_validation(data)
 
     class Meta:
         model = TestCase
-        exclude = ('number', 'field', 'pcap', 'rule', 'expect', 'remark')
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 class TestCaseExportSerializer(CustomModelSerializer):
     """
