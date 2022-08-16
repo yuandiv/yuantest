@@ -23,7 +23,7 @@ class Job(CoreModel):
         db_table = table_prefix + "ptms_job"
         verbose_name = '定时任务表'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('-createTime',)
 
 class JobLog(CoreModel):
     job = models.ForeignKey(to='Job', on_delete=models.PROTECT, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
@@ -33,7 +33,7 @@ class JobLog(CoreModel):
         db_table = table_prefix + "ptms_joblog"
         verbose_name = '执行日志表'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('-createTime',)
 
 class ProtocolType(CoreModel):
     name = models.CharField(unique=True, max_length=256,verbose_name="协议名称", help_text="协议名称")

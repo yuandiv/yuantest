@@ -1,114 +1,174 @@
 <template>
-   <div class="app-container">
-      <!--对象搜索树型列表-->
-      <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="任务名称" prop="jobName">
-            <el-input
-               v-model="queryParams.jobName"
-               placeholder="请输入任务名称"
-               clearable
-               style="width: 240px"
-               @keyup.enter="handleQuery"
-            />
-         </el-form-item>
-         <el-form-item label="任务类型" prop="jobGroup">
-            <el-select
-               v-model="queryParams.jobGroup"
-               placeholder="请选择任务类型"
-               clearable
-               style="width: 240px"
-            >
-               <el-option
-                  v-for="dict in sys_job_group"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-               />
-            </el-select>
-         </el-form-item>
-         <el-form-item label="执行状态" prop="status">
-            <el-select
-               v-model="queryParams.status"
-               placeholder="请选择执行状态"
-               clearable
-               style="width: 240px"
-            >
-               <el-option
-                  v-for="dict in sys_job_status"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-               />
-            </el-select>
-         </el-form-item>
-         <el-form-item label="执行时间" style="width: 308px">
-            <el-date-picker
-               v-model="dateRange"
-               value-format="YYYY-MM-DD"
-               type="daterange"
-               range-separator="-"
-               start-placeholder="开始日期"
-               end-placeholder="结束日期"
-            ></el-date-picker>
-         </el-form-item>
-         <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-         </el-form-item>
-      </el-form>
+  <div class="app-container">
+    <!--对象搜索树型列表-->
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
+      <el-form-item label="任务名称" prop="jobName">
+        <el-input
+          v-model="queryParams.jobName"
+          placeholder="请输入任务名称"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="任务类型" prop="jobGroup">
+        <el-select
+          v-model="queryParams.jobGroup"
+          placeholder="请选择任务类型"
+          clearable
+          style="width: 240px"
+        >
+          <el-option
+            v-for="dict in sys_job_group"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="执行状态" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择执行状态"
+          clearable
+          style="width: 240px"
+        >
+          <el-option
+            v-for="dict in sys_job_status"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="执行时间" style="width: 308px">
+        <el-date-picker
+          v-model="dateRange"
+          value-format="YYYY-MM-DD"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+      </el-form-item>
+      <!--对象操作-->
+      <el-row :gutter="10" class="mb8">
+        <right-toolbar
+          v-model:showSearch="showSearch"
+          @queryTable="getList"
+          :columns="columns"
+        >
+        </right-toolbar>
+      </el-row>
+    </el-form>
 
-      <!--对象列表-->
-      <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
-         <el-table-column type="selection" width="55" align="center" />
-         <!-- <el-table-column label="日志编号" width="80" align="center" prop="id" /> -->
-         <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
-         <el-table-column label="任务类型" align="center" prop="jobGroup" :show-overflow-tooltip="true">
-            <template #default="scope">
-               <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
-            </template>
-         </el-table-column>
-         <el-table-column label="执行状态" align="center" prop="status">
-            <template #default="scope">
-               <dict-tag :options="sys_job_status" :value="scope.row.status" />
-            </template>
-         </el-table-column>
-         <el-table-column label="开始时间" align="center" prop="createTime" width="180">
-            <template #default="scope">
-               <span>{{ parseTime(scope.row.createTime) }}</span>
-            </template>
-         </el-table-column>
-         <el-table-column label="结束时间" align="center" prop="endTime" width="180">
-            <template #default="scope">
-               <span>{{ parseTime(scope.row.endTime) }}</span>
-            </template>
-         </el-table-column>
-         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
-            <template #default="scope">
-               <el-button
-                  type="text"
-                  icon="DataAnalysis"
-                  @click="handleTestLog(scope.row)"
-                  v-hasPermi="['ptms:log:query']"
-               >总览</el-button>
-               <el-button
-                  type="text"
-                  icon="View"
-                  @click="handleTestLog(scope.row)"
-                  v-hasPermi="['ptms:log:detail']"
-               >详情</el-button>
-            </template>
-         </el-table-column>
-      </el-table>
-      
-      <!--列表分页-->
-      <pagination
-         v-show="total > 0"
-         :total="total"
-         v-model:page="queryParams.page"
-         v-model:limit="queryParams.limit"
-         @pagination="getList"
+    <!--对象列表-->
+    <el-table
+      v-loading="loading"
+      :data="jobLogList"
+      @selection-change="handleSelectionChange"
+    >
+      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column
+        label="任务名称"
+        align="center"
+        prop="jobName"
+        :show-overflow-tooltip="true"
+        v-if="columns[0].visible"
+        sortable
       />
-   </div>
+      <el-table-column
+        label="任务类型"
+        align="center"
+        prop="jobGroup"
+        :show-overflow-tooltip="true"
+        v-if="columns[1].visible"
+        sortable
+      >
+        <template #default="scope">
+          <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="执行状态"
+        align="center"
+        prop="status"
+        v-if="columns[2].visible"
+        sortable
+      >
+        <template #default="scope">
+          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="开始时间"
+        align="center"
+        prop="createTime"
+        width="180"
+        v-if="columns[3].visible"
+        sortable
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="结束时间"
+        align="center"
+        prop="endTime"
+        width="180"
+        v-if="columns[4].visible"
+        sortable
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.endTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
+        <template #default="scope">
+          <el-button
+            type="text"
+            icon="DataAnalysis"
+            @click="handleTestLog(scope.row)"
+            v-hasPermi="['ptms:log:query']"
+            >总览</el-button
+          >
+          <el-button
+            type="text"
+            icon="View"
+            @click="handleTestLog(scope.row)"
+            v-hasPermi="['ptms:log:detail']"
+            >详情</el-button
+          >
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <!--列表分页-->
+    <pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page="queryParams.page"
+      v-model:limit="queryParams.limit"
+      @pagination="getList"
+    />
+  </div>
 </template>
 
 <script setup name="JobLog">
@@ -128,6 +188,15 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `任务名称`, visible: true },
+  { key: 1, label: `任务类型`, visible: true },
+  { key: 2, label: `执行状态`, visible: true },
+  { key: 3, label: `开始时间`, visible: true },
+  { key: 4, label: `结束时间`, visible: true },
+]);
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -137,21 +206,26 @@ const data = reactive({
     jobName: undefined,
     jobGroup: undefined,
     type: undefined,
-    status: undefined
-  }
+    status: undefined,
+  },
 });
 
 const { queryParams, form, rules } = toRefs(data);
-const { sys_job_status, sys_job_group } = proxy.useDict("sys_job_status", "sys_job_group");
+const { sys_job_status, sys_job_group } = proxy.useDict(
+  "sys_job_status",
+  "sys_job_group"
+);
 
 /** 查询执行日志列表 */
 function getList() {
   loading.value = true;
-  listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    jobLogList.value = response.data.rows;
-    total.value = response.data.total;
-    loading.value = false;
-  });
+  listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      jobLogList.value = response.data.rows;
+      total.value = response.data.total;
+      loading.value = false;
+    }
+  );
 }
 /** 搜索按钮操作 */
 function handleQuery() {
@@ -166,20 +240,23 @@ function resetQuery() {
 }
 // 多选框选中数据
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.id);
+  ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
 }
 /** 用例详细按钮操作 */
 function handleView(row) {
   open.value = true;
   form.value = row;
-  getCases()
+  getCases();
 }
 
 /** 任务日志列表查询 */
 function handleTestLog(row) {
   if (row.id) {
-    router.push({ path: "/ptms/log-testcase/index", query:{ joblog: row.id } });
+    router.push({
+      path: "/ptms/log-testcase/index/",
+      query: { joblog: row.id },
+    });
   }
 }
 
