@@ -154,7 +154,7 @@ export const dynamicRoutes = [
         path: 'index',
         component: () => import('@/views/ptms/log/testcase'),
         name: 'TestLog',
-        meta: { title: '日志详情', activeMenu: '/ptms/log' }
+        meta: { cache: true, title: '日志详情', activeMenu: '/ptms/log' }
       }
     ]
   },

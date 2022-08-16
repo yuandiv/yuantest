@@ -12,18 +12,46 @@ from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from tools.ssh import SSH
-from api.ptms.job.operate import flatten,status,result,err_type
+
+err_type = {
+    'expect_err': 'EXPECT ERROR',
+    'actual_err': 'LOG ERROR',
+    'file_err': 'FILE ERROR',
+    'pcap_err': 'PCAP ERROR',
+    'rule_err': 'RULE ERROR',
+    'type_err': 'TYPE ERROR',
+    'value_err': 'VALUE ERROR',
+    'exception': 'EXCEPTION OCCURS'
+}
+
+status = {
+    'norun': '0',
+    'runing': '1',
+    'success': '2',
+    'blcok': '3',
+    'failed': '4',
+}
+
+
+def flatten(items: list):
+    """yield items from any nested iterable"""
+    for x in items:
+        if isinstance(x, list):
+            yield from flatten(x)
+        else:
+            yield x
+
 
 class Analysis():
-    def __init__(self, data,*args, **kwargs ) -> None:
+    def __init__(self, data, *args, **kwargs) -> None:
         self.data = data
 
     def get_actual_offline(self, case):
         actual = {}
-        protocol = case['protoName'].replace('_','-')
+        protocol = case['protoName'].replace('_', '-')
         target_folder = self.data['target']
         for file in os.listdir(target_folder):
-            if(re.search(f'log.\d+.{protocol}.json',file,re.I)):
+            if (re.search(f'log.\d+.{protocol}.json', file, re.I)):
                 actual = File(Path(target_folder).joinpath(file)).read_json()
                 break
         return actual
@@ -35,14 +63,16 @@ class Analysis():
     def get_actual(self, case):
         field = case['fieldName']
 
-        def mac_obj(x): 
+        def mac_obj(x):
             return {'srcmac': jsonpath(x, '$..src_ip')[0], 'dstmac': jsonpath(x, '$..dst_ip')[
-            0], field: jsonpath(x, '$..{}'.format(field))} if jsonpath(x, '$..{}'.format(field)) else None
-        
+                0], field: jsonpath(x, '$..{}'.format(field))} if jsonpath(x, '$..{}'.format(field)) else None
+
         if (self.data['isdt'] == 'Y'):
-            actual = list(filter(None, list(map(mac_obj, self.get_actual_online(case)))))
+            actual = list(
+                filter(None, list(map(mac_obj, self.get_actual_online(case)))))
         else:
-            actual = list(filter(None, list(map(mac_obj, self.get_actual_offline(case)))))
+            actual = list(
+                filter(None, list(map(mac_obj, self.get_actual_offline(case)))))
         if any(actual):
             actual = pd.DataFrame(actual).sort_values(
                 by='srcmac').loc[:, field].dropna().values.tolist() if any(actual) else actual
@@ -79,17 +109,18 @@ class Analysis():
         case['detail'] = detail
         return case
 
+
 class Filtering():
-    def __init__(self, data,*args, **kwargs) -> None:
+    def __init__(self, data, *args, **kwargs) -> None:
         self.data = data
         self.kwargs = kwargs
 
-    def copy_file(self,file):
+    def copy_file(self, file):
         host = self.kwargs.get('host')
         username = self.kwargs.get('username')
         password = self.kwargs.get('password')
         port = self.kwargs.get('port')
-        with SSH(host,username,password,port) as ssh:
+        with SSH(host, username, password, port) as ssh:
             res = ssh.cmd(f'll {file}')
             pass
 
@@ -132,7 +163,7 @@ class Filtering():
             state = status['block']
             type = err_type['exception']
             detail = traceback.format_exc()
-        
+
         detail = type + "\n" + detail
         case['status'] = state
         case['actual'] = actual

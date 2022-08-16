@@ -61,6 +61,7 @@ export function runJob(data) {
   return request({
     url: '/ptms/job/run',
     method: 'put',
-    data: data
+    data: data,
+    timeout: 500000
   })
 }

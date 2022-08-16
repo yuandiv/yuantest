@@ -142,18 +142,18 @@
         class-name="small-padding fixed-width"
       >
         <template #default="scope">
-          <el-button
+          <!-- <el-button
             type="text"
             icon="DataAnalysis"
             @click="handleTestLog(scope.row)"
             v-hasPermi="['ptms:log:query']"
             >总览</el-button
-          >
+          > -->
           <el-button
             type="text"
             icon="View"
             @click="handleTestLog(scope.row)"
-            v-hasPermi="['ptms:log:detail']"
+            v-hasPermi="['ptms:log:query']"
             >详情</el-button
           >
         </template>
@@ -172,7 +172,6 @@
 </template>
 
 <script setup name="JobLog">
-import { getJob } from "@/api/ptms/job";
 import { listJobLog } from "@/api/ptms/log";
 
 const router = useRouter();
@@ -241,20 +240,32 @@ function resetQuery() {
 // 多选框选中数据
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
+
+// 更多操作触发
+function handleCommand(command, row) {
+  switch (command) {
+    case "handleTestLog":
+      handleTestLog(row);
+      break;
+    default:
+      break;
+  }
+}
+
 /** 用例详细按钮操作 */
 function handleView(row) {
   open.value = true;
   form.value = row;
-  getCases();
 }
 
 /** 任务日志列表查询 */
 function handleTestLog(row) {
   if (row.id) {
     router.push({
-      path: "/ptms/log-testcase/index/",
+      path: "/ptms/log-testcase/index",
       query: { joblog: row.id },
     });
   }

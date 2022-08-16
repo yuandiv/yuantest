@@ -249,7 +249,6 @@
 </template>
 
 <script setup name="TestLog">
-import { getJob } from "@/api/ptms/job";
 import { listTestLog } from "@/api/ptms/log/testcase";
 
 const route = useRoute();

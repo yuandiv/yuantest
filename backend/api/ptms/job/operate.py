@@ -1,41 +1,8 @@
 # -*- coding: utf-8 -*-
-from datetime import datetime
 import json
-from unittest import result
+from datetime import datetime
 from api.ptms.models import Job, JobLog, TestLog
-from api.ptms.job.product import Analysis,Filtering
-
-err_type = {
-    'expect_err': 'EXPECT ERROR',
-    'actual_err': 'LOG ERROR',
-    'file_err': 'FILE ERROR',
-    'pcap_err': 'PCAP ERROR',
-    'rule_err': 'RULE ERROR',
-    'type_err': 'TYPE ERROR',
-    'value_err': 'VALUE ERROR',
-    'exception': 'EXCEPTION OCCURS'
-}
-
-status = {
-    'norun':'0',
-    'runing':'1',
-    'success':'2',
-    'blcok':'3',
-    'failed':'4',
-} 
-
-results = {
-    'success':'0',
-    'failed':'1'
-}
-
-def flatten(items: list):
-    """yield items from any nested iterable"""
-    for x in items:
-        if isinstance(x, list):
-            yield from flatten(x)
-        else:
-            yield x
+from api.ptms.job.product import Analysis,Filtering,status
 
 class Operate():
     def __init__(self, data) -> None:
