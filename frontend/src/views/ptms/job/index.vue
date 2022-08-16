@@ -163,7 +163,7 @@
         sortable
       >
         <template #default="scope">
-          <el-progress :percentage="scope.row.progress" :indeterminate="true" />
+          <el-progress :percentage="scope.row.progress" :indeterminate="false" />
         </template>
       </el-table-column>
       <el-table-column

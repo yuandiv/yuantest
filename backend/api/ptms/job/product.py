@@ -12,32 +12,14 @@ from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from tools.ssh import SSH
-from api.ptms.job.operate import Operate
-
-err_type = {
-    'expect_err': 'EXPECT ERROR',
-    'actual_err': 'LOG ERROR',
-    'upload_err': 'FILE UPLOAD ERROR',
-    'pcap_err': 'PCAP ERROR',
-    'rule_err': 'RULE ERROR',
-    'type_err': 'TYPE ERROR',
-    'value_err': 'VALUE ERROR',
-}
-
-def flatten(items: list):
-    """yield items from any nested iterable"""
-    for x in items:
-        if isinstance(x, list):
-            yield from flatten(x)
-        else:
-            yield x
+from api.ptms.job.operate import flatten,status,result,err_type
 
 class Analysis():
     def __init__(self, data,*args, **kwargs ) -> None:
         self.data = data
 
     def get_actual_offline(self, case):
-        actual = None
+        actual = {}
         protocol = case['protoName'].replace('_','-')
         target_folder = self.data['target']
         for file in os.listdir(target_folder):
@@ -61,38 +43,38 @@ class Analysis():
             actual = list(filter(None, list(map(mac_obj, self.get_actual_online(case)))))
         else:
             actual = list(filter(None, list(map(mac_obj, self.get_actual_offline(case)))))
-        
-        actual = pd.DataFrame(actual).sort_values(
-            by='srcmac').loc[:, field].dropna().values.tolist() if any(actual) else actual
-
+        if any(actual):
+            actual = pd.DataFrame(actual).sort_values(
+                by='srcmac').loc[:, field].dropna().values.tolist() if any(actual) else actual
         if (self.data['isline'] == 'N'):
             actual = list(flatten(actual))
         return actual
 
     def check(self, case):
-        status = "1"
+        state = status['runing']
         type = err_type['value_err']
         expect = case['expect']
         expect = [expect] if expect and not isinstance(
             expect, list) else expect
         acutal = None
+        detail = ''
         try:
             acutal = self.get_actual(case)
             params = json.loads(self.data['params'])
             if diff := DeepDiff(expect, acutal, **params):
                 if jsonpath(diff, '$..old_type') or jsonpath(diff, '$..new_type'):
                     type = err_type['type_err']
-                detail = str(diff).replace('old_', 'expect_').replace(
-                    'new_', 'actual_').replace('root[', 'actual[')
-                status = "4"
+                detail = str(diff).replace('old_', 'expect_')
+                state = status['failed']
             else:
-                status = "2"
+                state = status['success']
                 type = "SUCCESS"
         except:
-            status = "3"
+            type = err_type['exception']
+            state = status['block']
             detail = traceback.format_exc()
         detail = type + "\n" + detail
-        case['status'] = status
+        case['status'] = state
         case['actual'] = acutal
         case['detail'] = detail
         return case
@@ -100,6 +82,16 @@ class Analysis():
 class Filtering():
     def __init__(self, data,*args, **kwargs) -> None:
         self.data = data
+        self.kwargs = kwargs
+
+    def copy_file(self,file):
+        host = self.kwargs.get('host')
+        username = self.kwargs.get('username')
+        password = self.kwargs.get('password')
+        port = self.kwargs.get('port')
+        with SSH(host,username,password,port) as ssh:
+            res = ssh.cmd(f'll {file}')
+            pass
 
     def upload_file(self, ssh):
         pass
@@ -124,46 +116,25 @@ class Filtering():
         return acutal
 
     def check(self, case):
-        status = False
+        state = status['runing']
         type = err_type['value_err']
         expect = case['expect']
-        detail = None
+        actual = None
+        detail = ''
         try:
-            acutal = self.get_actual(case)
-            if (int(expect) == acutal):
-                status = True
+            actual = self.get_actual(case)
+            if (int(expect) == actual):
+                state = status['success']
                 type = "SUCCESS"
+            else:
+                state = status['failed']
         except:
+            state = status['block']
+            type = err_type['exception']
             detail = traceback.format_exc()
-        return {'status': status, 'type': type, 'actual': acutal, 'detail': detail}
-
-class Run(Operate):
-    def get_obj(self, data):
-        env = json.loads(data['env'])
-        if (data['group'] == '0'):
-            obj = Analysis(data=data, **env)
-        else:
-            obj = Filtering(data=data, **env)
-        return obj
-
-    def main(self):
-        i = 0
-        progress = 0
-        try:
-            self.update_job_progress(progress=progress)
-            self.update_job_stauts(status=1)
-            obj = self.get_obj(self.data)
-            joblog_id = self.init_joblog().id
-            self.init_testlog(joblog_id)
-            total_cases = len(self.cases)
-            for case in self.cases:
-                case = obj.check(case)
-                i += 1
-                progress = (i/total_cases)*100
-                self.update_job_progress(progress=progress)
-                self.update_testlog_result(joblog_id, case)
-                self.update_joblog_result(joblog_id)
-        except:
-            self.update_job_stauts(status=3)
-        self.update_job_stauts(status=2)
         
+        detail = type + "\n" + detail
+        case['status'] = state
+        case['actual'] = actual
+        case['detail'] = detail
+        return case

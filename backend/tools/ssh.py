@@ -35,6 +35,7 @@ class SSH:
                     break
         except:
             logging.error('Error:Command Error!')
+        return recv
 
     def upload(self,localpath,remotepath):
         self.sftp.put(localpath=localpath,remotepath=remotepath)
