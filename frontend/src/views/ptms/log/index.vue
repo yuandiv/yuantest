@@ -8,27 +8,13 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="任务名称" prop="jobName">
-        <el-input
-          v-model="queryParams.jobName"
-          placeholder="请输入任务名称"
-          clearable
-          style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="任务类型" prop="jobGroup">
-        <el-select
-          v-model="queryParams.jobGroup"
-          placeholder="请选择任务类型"
-          clearable
-          style="width: 240px"
-        >
+      <el-form-item label="任务名称" prop="job">
+        <el-select v-model="queryParams.job">
           <el-option
-            v-for="dict in sys_job_group"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
+            v-for="item in jobOptions"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
           />
         </el-select>
       </el-form-item>
@@ -113,7 +99,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="开始时间"
+        label="执行时间"
         align="center"
         prop="createTime"
         width="180"
@@ -142,13 +128,6 @@
         class-name="small-padding fixed-width"
       >
         <template #default="scope">
-          <!-- <el-button
-            type="text"
-            icon="DataAnalysis"
-            @click="handleTestLog(scope.row)"
-            v-hasPermi="['ptms:log:query']"
-            >总览</el-button
-          > -->
           <el-button
             type="text"
             icon="View"
@@ -172,6 +151,7 @@
 </template>
 
 <script setup name="JobLog">
+import { listJob } from "@/api/ptms/job"
 import { listJobLog } from "@/api/ptms/log";
 
 const router = useRouter();
@@ -186,13 +166,14 @@ const ids = ref([]);
 const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
+const jobOptions = ref([]);
 
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `任务名称`, visible: true },
   { key: 1, label: `任务类型`, visible: true },
   { key: 2, label: `执行状态`, visible: true },
-  { key: 3, label: `开始时间`, visible: true },
+  { key: 3, label: `执行时间`, visible: true },
   { key: 4, label: `结束时间`, visible: true },
 ]);
 
@@ -202,8 +183,6 @@ const data = reactive({
     page: 1,
     limit: 10,
     job: route.query.job,
-    jobName: undefined,
-    jobGroup: undefined,
     type: undefined,
     status: undefined,
   },
@@ -214,6 +193,13 @@ const { sys_job_status, sys_job_group } = proxy.useDict(
   "sys_job_status",
   "sys_job_group"
 );
+
+/** 查询协议类型列表 */
+function getJobList() {
+  listJob().then((response) => {
+    jobOptions.value = response.data.rows;
+  });
+}
 
 /** 查询执行日志列表 */
 function getList() {
@@ -255,12 +241,6 @@ function handleCommand(command, row) {
   }
 }
 
-/** 用例详细按钮操作 */
-function handleView(row) {
-  open.value = true;
-  form.value = row;
-}
-
 /** 任务日志列表查询 */
 function handleTestLog(row) {
   if (row.id) {
@@ -272,4 +252,5 @@ function handleTestLog(row) {
 }
 
 getList();
+getJobList();
 </script>
