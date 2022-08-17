@@ -197,9 +197,12 @@
             v-if="columns[4].visible"
             sortable
           >
-          <template #default="scope">
-            <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
-          </template>
+            <template #default="scope">
+              <dict-tag
+                :options="sys_normal_disable"
+                :value="scope.row.status"
+              />
+            </template>
           </el-table-column>
           <el-table-column
             label="创建时间"
@@ -234,6 +237,14 @@
                   icon="Delete"
                   @click="handleDelete(scope.row)"
                   v-hasPermi="['ptms:testcase:remove']"
+                ></el-button>
+              </el-tooltip>
+              <el-tooltip content="历史记录" placement="top">
+                <el-button
+                  type="text"
+                  icon="Operation"
+                  @click="handleTestLog(scope.row)"
+                  v-hasPermi="['ptms:testcase:query']"
                 ></el-button>
               </el-tooltip>
             </template>
@@ -288,30 +299,21 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="用例编号" prop="number">
-              <el-input
-                v-model="form.number"
-                placeholder="请输入用例编号"
-              />
+              <el-input v-model="form.number" placeholder="请输入用例编号" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
             <el-form-item label="目标PCAP" prop="pcap">
-              <el-input
-                v-model="form.pcap"
-                placeholder="请输入目标pcap路径"
-              />
+              <el-input v-model="form.pcap" placeholder="请输入目标pcap路径" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
             <el-form-item label="目标Rule" prop="rule">
-              <el-input
-                v-model="form.rule"
-                placeholder="请输入目标rule路径"
-              />
+              <el-input v-model="form.rule" placeholder="请输入目标rule路径" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -406,6 +408,7 @@ import {
   addTestcase,
 } from "@/api/ptms/testcase";
 
+const router = useRouter();
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
@@ -459,7 +462,9 @@ const data = reactive({
     limit: 10,
   },
   rules: {
-    field: [{ required: true, message: "用例字段名称不能为空", trigger: "blur" }],
+    field: [
+      { required: true, message: "用例字段名称不能为空", trigger: "blur" },
+    ],
   },
 });
 
@@ -493,7 +498,7 @@ function getList() {
 }
 /** 节点单击事件 */
 function handleNodeClick(data) {
-  if(!data.children){
+  if (!data.children) {
     queryParams.value.field = data.id;
     handleQuery();
   }
@@ -550,10 +555,33 @@ function handleStatusChange(row) {
 /** 更多操作 */
 function handleCommand(command, row) {
   switch (command) {
+    case "handleAdd":
+      handleAdd(row);
+      break;
+    case "handleUpdate":
+      handleUpdate(row);
+      break;
+    case "handleDelete":
+      handleDelete(row);
+      break;
+    case "handleTestLog":
+      handleTestLog(row);
+      break;
     default:
       break;
   }
 }
+
+/** 用例日志列表查询 */
+function handleTestLog(row) {
+  if (row.id) {
+    router.push({
+      path: "/ptms/log-testcase/index",
+      query: { testcase: row.id },
+    });
+  }
+}
+
 /** 选择条数  */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
@@ -608,7 +636,7 @@ function initTreeData() {
 function reset() {
   form.value = {
     id: undefined,
-    number:undefined,
+    number: undefined,
     field: undefined,
     pcap: undefined,
     expect: undefined,
@@ -667,7 +695,7 @@ getTreeselect();
 getList();
 </script>
 <style scoped>
-.tree-container{
+.tree-container {
   height: 750px;
   display: block;
   overflow-y: scroll;

@@ -163,7 +163,7 @@
         sortable
       >
         <template #default="scope">
-          <el-progress :percentage="scope.row.progress" :indeterminate="false" />
+          <el-progress :percentage="scope.row.percentage" />
         </template>
       </el-table-column>
       <el-table-column
@@ -507,7 +507,7 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group,sys_job_status, sys_yes_no } = proxy.useDict(
+const { sys_job_group, sys_job_status, sys_yes_no } = proxy.useDict(
   "sys_job_group",
   "sys_job_status",
   "sys_yes_no"
@@ -564,6 +564,15 @@ function getList() {
     loading.value = false;
   });
 }
+
+/** 查询定时任务列表 */
+function refreshList() {
+  listJob(queryParams.value).then((response) => {
+    jobList.value = response.data.rows;
+    total.value = response.data.total;
+  });
+}
+
 /** 任务类型字典翻译 */
 function jobGroupFormat(row, column) {
   return proxy.selectDictLabel(sys_job_group.value, row.group);
@@ -579,17 +588,30 @@ function reset() {
     id: undefined,
     name: undefined,
     group: undefined,
-    isline:"Y",
-    isdt:"N",
+    isline: "Y",
+    isdt: "N",
     params: {},
     cases: undefined,
     env: {},
-    product:{},
-    target:undefined,
-    remark:undefined,
+    product: {},
+    target: undefined,
+    remark: undefined,
   };
   proxy.resetForm("jobRef");
 }
+/** 开始定时更新表格数据 ，间隔3秒*/
+let nIntervId;
+function refreshTable() {
+  if (!nIntervId) {
+    nIntervId = setInterval(refreshList, 2000);
+  }
+}
+/** 取消定时更新表格数据*/
+function stopRefreshTable() {
+  clearInterval(nIntervId);
+  nIntervId = null;
+}
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
@@ -629,12 +651,19 @@ function handleRun(row) {
   proxy.$modal
     .confirm('确认要立即执行一次"' + row.name + '"任务吗?')
     .then(function () {
-      return runJob(row);
+      refreshTable();
+      runJob(row).then(() => {
+        setTimeout(function () {
+          stopRefreshTable();
+        }, 2000);
+      });
     })
     .then(() => {
       proxy.$modal.msgSuccess("执行成功");
     })
-    .catch(() => {});
+    .catch((err) => {
+      proxy.$modal.msgError(`执行失败：${err}`);
+    });
 }
 /** 任务详细信息 */
 function handleView(row) {
@@ -647,9 +676,8 @@ function handleView(row) {
 /** 任务日志列表查询 */
 function handleJobLog(row) {
   if (row.id) {
-    router.push({ path: "/ptms/log", query:{ job: row.id }});
+    router.push({ path: "/ptms/log", query: { job: row.id } });
   }
-  
 }
 /** 新增按钮操作 */
 function handleAdd() {

@@ -56,12 +56,12 @@ export function changeJobStatus(jobId, status) {
   })
 }
 
-// 定时任务立即执行一次
+// 定时任务立即执行一次，设置接口超时时间为36000000毫秒，10小时
 export function runJob(data) {
   return request({
     url: '/ptms/job/run',
     method: 'put',
     data: data,
-    timeout: 500000
+    timeout: 36000000
   })
 }
