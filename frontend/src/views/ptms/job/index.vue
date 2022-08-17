@@ -503,7 +503,6 @@ import {
   addJob,
   updateJob,
   runJob,
-  changeJobStatus,
 } from "@/api/ptms/job";
 
 const router = useRouter();
@@ -580,12 +579,12 @@ function reset() {
     id: undefined,
     name: undefined,
     group: undefined,
-    isline:undefined,
-    isdt:undefined,
-    params: undefined,
+    isline:"Y",
+    isdt:"N",
+    params: {},
     cases: undefined,
-    env: undefined,
-    product:undefined,
+    env: {},
+    product:{},
     target:undefined,
     remark:undefined,
   };
@@ -624,21 +623,7 @@ function handleCommand(command, row) {
       break;
   }
 }
-// 任务状态修改
-function handleStatusChange(row) {
-  let text = row.status === "0" ? "启用" : "停用";
-  proxy.$modal
-    .confirm('确认要"' + text + '""' + row.name + '"任务吗?')
-    .then(function () {
-      return changeJobStatus(row.id, row.status);
-    })
-    .then(() => {
-      proxy.$modal.msgSuccess(text + "成功");
-    })
-    .catch(function () {
-      row.status = row.status === "0" ? "1" : "0";
-    });
-}
+
 /* 立即执行一次 */
 function handleRun(row) {
   proxy.$modal

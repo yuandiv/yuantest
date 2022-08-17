@@ -97,6 +97,7 @@
     <el-table
       v-loading="loading"
       :data="testlogList"
+      height="560"
       @selection-change="handleSelectionChange"
     >
       <el-table-column
@@ -292,8 +293,6 @@ const data = reactive({
     status: undefined,
   },
 });
-
-console.log(route.params);
 
 const { queryParams, form, rules } = toRefs(data);
 
