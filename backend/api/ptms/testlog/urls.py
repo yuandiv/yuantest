@@ -8,6 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', TestLogViewSet)
 
 urlpatterns = [ 
- 
+     path('export/', TestLogViewSet.as_view({'post': 'export_data', })),
 ]
 urlpatterns += router.urls

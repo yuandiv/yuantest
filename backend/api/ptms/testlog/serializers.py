@@ -4,9 +4,10 @@ from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.ptms.models import TestLog
 
+
 class TestLogSerializer(CustomModelSerializer):
     """
-    执行日志-序列化器
+    用例日志-序列化器
     """
     jobName = serializers.CharField(source='joblog.job.name')
     joblogId = serializers.CharField(source='joblog.id')
@@ -14,9 +15,21 @@ class TestLogSerializer(CustomModelSerializer):
     protoName = serializers.CharField(source='testcase.field.protocol.name')
     fieldName = serializers.CharField(source='testcase.field.name')
     expect = serializers.CharField(source='testcase.expect')
-    
+
     class Meta:
         model = TestLog
         fields = "__all__"
         read_only_fields = ["id"]
-    
+
+
+class TestLogExportSerializer(CustomModelSerializer):
+    """用例日志导出"""
+    tcNumber = serializers.CharField(source='testcase.number')
+    protoName = serializers.CharField(source='testcase.field.protocol.name')
+    fieldName = serializers.CharField(source='testcase.field.name')
+    expect = serializers.CharField(source='testcase.expect')
+
+    class Meta:
+        model = TestLog
+        fields = ('tcNumber', 'protoName', 'fieldName', 'expect', 'actual',
+                  'status', 'createTime', 'startTime', 'endTime', 'remark')

@@ -340,7 +340,7 @@ function handleView(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "ptms/jobLog/export",
+    "ptms/testlog/export",
     {
       ...queryParams.value,
     },

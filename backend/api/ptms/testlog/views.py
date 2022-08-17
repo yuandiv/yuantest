@@ -6,6 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.ptms.models import TestLog
 from api.ptms.testlog.serializers import *
 
+
 class TestLogViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -17,3 +18,6 @@ class TestLogViewSet(CustomModelViewSet):
     """
     queryset = TestLog.objects.all()
     serializer_class = TestLogSerializer
+    export_field_label = ['用例编号', '协议名称', '字段名称', '期望值', '实际值',
+                          '执行结果', '初始化时间', '开始时间', '结束时间', '备注']
+    export_serializer_class = TestLogExportSerializer
