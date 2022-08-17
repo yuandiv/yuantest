@@ -16,7 +16,7 @@ import Layout from '@/layout'
  * roles: ['admin', 'common']       // 访问路由的角色权限
  * permissions: ['a:a:a', 'b:b:b']  // 访问路由的菜单权限
  * meta : {
-    cache: true                     // 如果设置为true，则不会被 <keep-alive> 缓存(默认 false)
+    cache: true                     // 如果设置为false，则不会被 <keep-alive> 缓存(默认 true)
     title: 'title'                  // 设置该路由在侧边栏和面包屑中展示的名字
     icon: 'svg-name'                // 设置该路由的图标，对应路径src/assets/icons/svg
     breadcrumb: false               // 如果设置为false，则不会在breadcrumb面包屑中显示
@@ -154,7 +154,7 @@ export const dynamicRoutes = [
         path: 'index',
         component: () => import('@/views/ptms/log/testcase'),
         name: 'TestLog',
-        meta: { cache: true, title: '日志详情', activeMenu: '/ptms/log' }
+        meta: { cache: false, title: '日志详情', activeMenu: '/ptms/log' }
       }
     ]
   },
