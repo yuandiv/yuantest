@@ -8,28 +8,28 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="任务名称" prop="jobName">
-        <el-input
-          v-model="queryParams.jobName"
-          placeholder="请输入任务名称"
-          clearable
-          style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-      <el-form-item label="日志编号" prop="joblogId">
-        <el-input
-          v-model="queryParams.jobLogId"
-          placeholder="请输入日志编号"
-          clearable
-          style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="用例编号" prop="tcNumber">
         <el-input
           v-model="queryParams.tcNumber"
           placeholder="请输入用例编号"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="协议名称" prop="protoName">
+        <el-input
+          v-model="queryParams.protoName"
+          placeholder="请输入协议名称"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="字段名称" prop="fieldName">
+        <el-input
+          v-model="queryParams.fieldName"
+          placeholder="请输入字段名称"
           clearable
           style="width: 240px"
           @keyup.enter="handleQuery"
@@ -286,7 +286,6 @@ const data = reactive({
     limit: 10,
     joblog: route.query.joblog,
     testcase:route.query.testcase,
-    jobName: undefined,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
