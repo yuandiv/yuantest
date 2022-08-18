@@ -44,6 +44,16 @@
           />
         </el-select>
       </el-form-item>
+      <el-form-item label="执行时间" style="width: 308px">
+        <el-date-picker
+          v-model="dateRange"
+          value-format="YYYY-MM-DD"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+        ></el-date-picker>
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >搜索</el-button
@@ -517,6 +527,7 @@ const ids = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
+const dateRange = ref([]);
 const title = ref("");
 const openView = ref(false);
 const analysis = ref(false);
@@ -555,7 +566,7 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询定时任务列表 */
 function getList() {
   loading.value = true;
-  listJob(queryParams.value).then((response) => {
+  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
     jobList.value = response.data.rows;
     total.value = response.data.total;
     loading.value = false;
@@ -733,7 +744,7 @@ function jobGroupSelectChange(value) {
   } else {
     analysis.value = false;
   }
-  }
+}
 
 getList();
 </script>

@@ -49,16 +49,27 @@
         >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
-      <!--对象操作-->
-      <el-row :gutter="10" class="mb8">
-        <right-toolbar
-          v-model:showSearch="showSearch"
-          @queryTable="getList"
-          :columns="columns"
-        >
-        </right-toolbar>
-      </el-row>
     </el-form>
+
+    <!--对象操作-->
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          :disabled="multiple"
+          @click="handleDelete"
+          v-hasPermi="['ptms:log:remove']"
+          >删除</el-button
+        >
+      </el-col>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      ></right-toolbar>
+    </el-row>
 
     <!--对象列表-->
     <el-table
@@ -128,13 +139,23 @@
         class-name="small-padding fixed-width"
       >
         <template #default="scope">
-          <el-button
-            type="text"
-            icon="View"
-            @click="handleTestLog(scope.row)"
-            v-hasPermi="['ptms:log:query']"
-            >详情</el-button
-          >
+          <el-tooltip content="删除" placement="top">
+            <el-button
+              type="text"
+              icon="Delete"
+              @click="handleDelete(scope.row)"
+              v-hasPermi="['ptms:log:remove']"
+            ></el-button>
+          </el-tooltip>
+          <el-tooltip content="日志详情" placement="top">
+            <el-button
+              type="text"
+              icon="View"
+              @click="handleTestLog(scope.row)"
+              v-hasPermi="['ptms:log:query']"
+            ></el-button>
+          </el-tooltip>
+          
         </template>
       </el-table-column>
     </el-table>
@@ -152,17 +173,17 @@
 
 <script setup name="JobLog">
 import { listJob } from "@/api/ptms/job"
-import { listJobLog } from "@/api/ptms/log";
+import { listJobLog, delJobLog} from "@/api/ptms/log";
 
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-
 const jobLogList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
 const ids = ref([]);
+const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
@@ -236,9 +257,27 @@ function handleCommand(command, row) {
     case "handleTestLog":
       handleTestLog(row);
       break;
+    case "handleDelete":
+      handleDelete(row);
+      break;
     default:
       break;
   }
+}
+
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除执行日志编号为"' + ids + '"的数据项?')
+    .then(function () {
+      return delJobLog(ids);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => {});
 }
 
 /** 任务日志列表查询 */
