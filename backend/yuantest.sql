@@ -193,12 +193,13 @@ CREATE TABLE public.api_ptms_testlog (
     "searchValue" character varying(256),
     params character varying(256),
     remark text,
-    result character varying(256) NOT NULL,
-    actual text NOT NULL,
+    actual text,
     detail text NOT NULL,
     creator_id bigint,
     testcase_id bigint NOT NULL,
-    joblog_id bigint NOT NULL
+    joblog_id bigint NOT NULL,
+    "endTime" timestamp with time zone,
+    "startTime" timestamp with time zone
 );
 
 
@@ -282,13 +283,6 @@ COMMENT ON COLUMN public.api_ptms_testlog.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_ptms_testlog.result; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_ptms_testlog.result IS '执行结果';
-
-
---
 -- Name: COLUMN api_ptms_testlog.actual; Type: COMMENT; Schema: public; Owner: postgres
 --
 
@@ -321,6 +315,20 @@ COMMENT ON COLUMN public.api_ptms_testlog.testcase_id IS '测试用例';
 --
 
 COMMENT ON COLUMN public.api_ptms_testlog.joblog_id IS '任务日志';
+
+
+--
+-- Name: COLUMN api_ptms_testlog."endTime"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_testlog."endTime" IS '结束时间';
+
+
+--
+-- Name: COLUMN api_ptms_testlog."startTime"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_testlog."startTime" IS '开始时间';
 
 
 --
@@ -366,7 +374,12 @@ CREATE TABLE public.api_ptms_job (
     env character varying(256) NOT NULL,
     policy character varying(256),
     "validTime" timestamp with time zone,
-    "desc" character varying(256)
+    "desc" character varying(256),
+    percentage integer NOT NULL,
+    target character varying(256),
+    isdt character varying(256) NOT NULL,
+    isline character varying(256) NOT NULL,
+    product character varying(256)
 );
 
 
@@ -439,7 +452,7 @@ COMMENT ON COLUMN public.api_ptms_job."searchValue" IS '查询';
 -- Name: COLUMN api_ptms_job.params; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_job.params IS '执行参数';
+COMMENT ON COLUMN public.api_ptms_job.params IS '比对参数';
 
 
 --
@@ -506,6 +519,41 @@ COMMENT ON COLUMN public.api_ptms_job."desc" IS '任务描述';
 
 
 --
+-- Name: COLUMN api_ptms_job.percentage; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_job.percentage IS '执行进度';
+
+
+--
+-- Name: COLUMN api_ptms_job.target; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_job.target IS '目标路径';
+
+
+--
+-- Name: COLUMN api_ptms_job.isdt; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_job.isdt IS '是否动态比对';
+
+
+--
+-- Name: COLUMN api_ptms_job.isline; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_job.isline IS '是否按行匹配';
+
+
+--
+-- Name: COLUMN api_ptms_job.product; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_job.product IS '产品参数';
+
+
+--
 -- Name: api_ptms_job_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -542,7 +590,9 @@ CREATE TABLE public.api_ptms_joblog (
     params character varying(256),
     remark text,
     creator_id bigint,
-    job_id bigint NOT NULL
+    job_id bigint NOT NULL,
+    "endTime" timestamp with time zone,
+    detail text NOT NULL
 );
 
 
@@ -637,6 +687,20 @@ COMMENT ON COLUMN public.api_ptms_joblog.creator_id IS '创建人';
 --
 
 COMMENT ON COLUMN public.api_ptms_joblog.job_id IS '定时任务';
+
+
+--
+-- Name: COLUMN api_ptms_joblog."endTime"; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_joblog."endTime" IS '结束时间';
+
+
+--
+-- Name: COLUMN api_ptms_joblog.detail; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_ptms_joblog.detail IS '详细日志';
 
 
 --
@@ -1040,7 +1104,7 @@ CREATE TABLE public.api_ptms_testcase (
     params character varying(256),
     remark text,
     pcap character varying(256),
-    expect text NOT NULL,
+    expect text,
     creator_id bigint,
     field_id bigint NOT NULL,
     number character varying(256) NOT NULL,
@@ -4229,10 +4293,10 @@ COPY public.api_monitor_online (id, "createTime", "updateTime", modifier, dept_b
 -- Data for Name: api_ptms_job; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_job (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, "group", creator_id, cases, env, policy, "validTime", "desc") FROM stdin;
-3	2022-08-05 20:14:21.287338+08	2022-08-05 20:14:21.287338+08	1	\N	0	1	\N	a	a	a	0	1	a	a	\N	2022-08-05 20:14:21.287338+08	\N
-4	2022-08-08 08:35:33.167605+08	2022-08-08 08:35:33.167605+08	1	\N	0	1	\N	ss	s	b	1	1	s	s	\N	2022-08-08 08:35:33.167605+08	\N
-8	2022-08-09 15:55:50.806534+08	2022-08-09 15:55:50.806534+08	1	\N	0	1	\N	11111	4444	aaaaa	0	1	22222	33333	\N	2022-08-09 15:55:50.806534+08	\N
+COPY public.api_ptms_job (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, "group", creator_id, cases, env, policy, "validTime", "desc", percentage, target, isdt, isline, product) FROM stdin;
+4	2022-08-08 08:35:33.167605+08	2022-08-08 08:35:33.167605+08	1	\N	0	1	\N	ss	s	b	1	1	s	s	\N	2022-08-08 08:35:33.167605+08	\N	0		0	0	\N
+8	2022-08-09 15:55:50.806534+08	2022-08-09 15:55:50.806534+08	1	\N	0	1	\N	11111	4444	aaaaa	0	1	22222	33333	\N	2022-08-09 15:55:50.806534+08	\N	0		0	0	\N
+3	2022-08-05 20:14:21.287338+08	2022-08-13 14:57:48.331654+08	1	\N	0	1	\N	a	a	a	0	1	a	a	\N	2022-08-05 20:14:21.287338+08	\N	0		Y	N	\N
 \.
 
 
@@ -4240,8 +4304,8 @@ COPY public.api_ptms_job (id, "createTime", "updateTime", modifier, dept_belong_
 -- Data for Name: api_ptms_joblog; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_joblog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, creator_id, job_id) FROM stdin;
-1	\N	\N	\N	\N	0	\N	\N	\N	fsdfsdfdds	\N	3
+COPY public.api_ptms_joblog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, creator_id, job_id, "endTime", detail) FROM stdin;
+1	\N	\N	\N	\N	0	\N	\N	\N	fsdfsdfdds	\N	3	\N	
 \.
 
 
@@ -4250,8 +4314,8 @@ COPY public.api_ptms_joblog (id, "createTime", "updateTime", modifier, dept_belo
 --
 
 COPY public.api_ptms_protocol_field (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, type, tshark, length, "desc", istl, issx, creator_id, protocol_id, demo, sdx, isjx) FROM stdin;
-118	2022-08-05 14:55:34.756357+08	2022-08-05 14:55:44.738515+08	\N	\N	0	1	\N	\N	s	rdpssss	0	s	10	s	N	N	\N	341	\N	12	N
-120	2022-08-09 16:41:39.036462+08	2022-08-09 16:41:39.036462+08	1	\N	0	0	\N	\N	sfsfds	sfssfdsfd	sfds	ssfdds	334	sfds	N	Y	1	342	sfdsds	sfsdfds	N
+139	2022-08-15 10:05:22.106705+08	2022-08-15 10:05:22.106705+08	\N	\N	0	1	\N	\N	hgjg	rdpcdsdf	INT	ssfsfdsfs	10	s	N	N	\N	341	sfsf	rdpssss	Y
+140	2022-08-15 10:05:22.125449+08	2022-08-15 10:05:22.126444+08	\N	\N	0	1	\N	\N	kjhkhhhh	rdpcsscs	BIGINT	stest	11	是	Y	Y	\N	341	sfdsh	rdpssss	Y
 \.
 
 
@@ -4264,6 +4328,8 @@ COPY public.api_ptms_protocol_type (id, "createTime", "updateTime", modifier, de
 342	2022-08-05 14:16:01.925601+08	2022-08-05 14:16:01.927598+08	\N	\N	0	1	\N	\N	B	rdp2	rdpssss2	34	\N
 343	2022-08-05 21:05:37.971443+08	2022-08-05 21:05:37.973404+08	\N	\N	0	1	\N	\N	10	meta_rdp_001	rdp	rdpssss	\N
 344	2022-08-05 21:05:37.987369+08	2022-08-05 21:05:37.988365+08	\N	\N	0	1	\N	\N	11	meta_rdp_002	rdp	rdpssss	\N
+345	2022-08-15 07:53:48.929865+08	2022-08-15 07:53:48.935732+08	\N	\N	0	1	\N	\N	s	rdp3	rdpssss	是否是否是	\N
+346	2022-08-15 07:53:48.948734+08	2022-08-15 07:53:48.950696+08	\N	\N	1	1	\N	\N	是	rdp4	rdpssss	收费收费的	\N
 \.
 
 
@@ -4272,9 +4338,7 @@ COPY public.api_ptms_protocol_type (id, "createTime", "updateTime", modifier, de
 --
 
 COPY public.api_ptms_testcase (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, pcap, expect, creator_id, field_id, number, rule) FROM stdin;
-15	2022-08-05 15:38:53.112122+08	2022-08-05 15:51:20.118759+08	1	\N	0	1	\N	\N	a	a	a	1	118	a	a
-37	2022-08-05 17:18:57.136776+08	2022-08-05 17:18:57.138771+08	\N	\N	0	1	\N	\N	\N	0	s	\N	118	meta_rdp_001	10
-38	2022-08-05 17:18:57.159716+08	2022-08-05 17:18:57.16271+08	\N	\N	0	1	\N	\N	\N	0	0	\N	118	meta_rdp_002	11
+1	2022-08-05 15:38:53.112122+08	2022-08-05 15:51:20.118759+08	1	\N	0	1	\N	\N	a	a	a	1	118	a	a
 \.
 
 
@@ -4282,7 +4346,8 @@ COPY public.api_ptms_testcase (id, "createTime", "updateTime", modifier, dept_be
 -- Data for Name: api_ptms_testlog; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_testlog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, result, actual, detail, creator_id, testcase_id, joblog_id) FROM stdin;
+COPY public.api_ptms_testlog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, actual, detail, creator_id, testcase_id, joblog_id, "endTime", "startTime") FROM stdin;
+1	\N	\N	\N	\N	0	\N	\N	\N	\N	afsfsdsf	sfsdadas	1	1	1	\N	\N
 \.
 
 
@@ -4340,11 +4405,11 @@ COPY public.api_system_dict_data (id, "createTime", "updateTime", modifier, dept
 29	2022-08-02 20:01:35.583968+08	2022-08-02 20:01:35.583968+08	1	\N	0	2	\N	\N	失败状态	sys_common_status	\N	t	失败	1	\N	danger	1
 8	2022-08-02 19:44:31.076597+08	2022-08-09 18:05:08.769059+08	1	\N	0	1	\N	\N	未执行状态	sys_job_status	\N	t	未执行	0	\N	default	1
 9	2022-08-02 19:47:42.40827+08	2022-08-09 18:05:34.25321+08	1	\N	0	2	\N	\N	执行中状态	sys_job_status	\N	t	执行中	1	\N	primary	1
-10	2022-08-02 19:48:24.872991+08	2022-08-09 18:17:05.422681+08	1	\N	0	3	\N	\N	完成状态	sys_job_status	\N	t	完成	2	\N	success	1
 30	2022-08-09 18:17:46.284743+08	2022-08-09 18:17:57.02881+08	1	\N	0	4	\N	\N	阻塞状态	sys_job_status	\N	t	阻塞	3	\N	warning	1
 31	2022-08-09 18:18:21.49761+08	2022-08-09 18:18:21.49761+08	1	\N	0	5	\N	\N	失败状态	sys_job_status	\N	t	失败	4	\N	danger	1
 11	2022-08-02 19:50:15.482021+08	2022-08-09 18:22:12.642476+08	1	\N	0	1	\N	\N	解析测试	sys_job_group	\N	t	解析测试	0	\N	primary	1
 12	2022-08-02 19:50:49.555272+08	2022-08-09 18:23:03.310591+08	1	\N	0	2	\N	\N	规则测试	sys_job_group	\N	t	规则测试	1	\N	success	1
+10	2022-08-02 19:48:24.872991+08	2022-08-13 17:36:25.931679+08	1	\N	0	3	\N	\N	完成状态	sys_job_status	\N	t	成功	2	\N	success	1
 \.
 
 
@@ -4482,6 +4547,39 @@ COPY public.api_system_login_log (id, "createTime", "updateTime", modifier, dept
 101	2022-08-09 15:53:13.218691+08	2022-08-09 15:53:13.218691+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 102	2022-08-09 17:15:26.650788+08	2022-08-09 17:15:26.650788+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 103	2022-08-09 18:16:23.902635+08	2022-08-09 18:16:23.902635+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+104	2022-08-10 20:43:08.186914+08	2022-08-10 20:43:08.186914+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+105	2022-08-11 09:24:37.745616+08	2022-08-11 09:24:37.745616+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+106	2022-08-12 14:06:50.253175+08	2022-08-12 14:06:50.253175+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+107	2022-08-13 13:57:08.827585+08	2022-08-13 13:57:08.827585+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+108	2022-08-13 14:57:28.165917+08	2022-08-13 14:57:28.165917+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+109	2022-08-13 17:17:24.742957+08	2022-08-13 17:17:24.742957+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+110	2022-08-15 07:49:32.906481+08	2022-08-15 07:49:32.906481+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+111	2022-08-15 08:52:24.298298+08	2022-08-15 08:52:24.298298+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+112	2022-08-15 09:11:34.835045+08	2022-08-15 09:11:34.835045+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+113	2022-08-15 11:01:52.46656+08	2022-08-15 11:01:52.46656+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+114	2022-08-15 13:41:33.030043+08	2022-08-15 13:41:33.030043+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+115	2022-08-15 13:50:59.92584+08	2022-08-15 13:50:59.92584+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+116	2022-08-15 15:29:27.625482+08	2022-08-15 15:29:27.625482+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+117	2022-08-15 16:54:07.77721+08	2022-08-15 16:54:07.77721+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+118	2022-08-15 17:55:47.934204+08	2022-08-15 17:55:47.934204+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+119	2022-08-15 18:57:24.942851+08	2022-08-15 18:57:24.943356+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+120	2022-08-16 10:34:57.845834+08	2022-08-16 10:34:57.845834+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+121	2022-08-16 17:06:03.070965+08	2022-08-16 17:06:03.070965+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+122	2022-08-16 20:55:57.722283+08	2022-08-16 20:55:57.722283+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+123	2022-08-17 09:16:23.781059+08	2022-08-17 09:16:23.781563+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+124	2022-08-17 10:47:44.445404+08	2022-08-17 10:47:44.445404+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+125	2022-08-17 11:48:20.062435+08	2022-08-17 11:48:20.062435+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+126	2022-08-17 13:44:21.304323+08	2022-08-17 13:44:21.304323+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+127	2022-08-17 14:50:17.943499+08	2022-08-17 14:50:17.943499+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+128	2022-08-17 18:01:28.020906+08	2022-08-17 18:01:28.020906+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+129	2022-08-17 20:42:27.951109+08	2022-08-17 20:42:27.951109+08	\N	2	0	1	\N	\N	\N	test01	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	2
+130	2022-08-17 20:43:02.683899+08	2022-08-17 20:43:02.683899+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+131	2022-08-18 11:38:50.145234+08	2022-08-18 11:38:50.145234+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+132	2022-08-18 13:45:02.743008+08	2022-08-18 13:45:02.743008+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+133	2022-08-18 14:47:16.56139+08	2022-08-18 14:47:16.56139+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+134	2022-08-18 15:50:08.02647+08	2022-08-18 15:50:08.02647+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+135	2022-08-18 17:21:17.195818+08	2022-08-18 17:21:17.195818+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+136	2022-08-18 19:18:46.289788+08	2022-08-18 19:18:46.289788+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 \.
 
 
@@ -4850,7 +4948,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 812	2022-08-04 19:36:42.990172+08	2022-08-04 19:36:43.039813+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/importData	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	1
 846	2022-08-05 10:27:10.311117+08	2022-08-05 10:31:19.454746+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "join() argument must be str, bytes, or os.PathLike object, not 'NoneType'"}	1
 876	2022-08-05 11:51:53.170731+08	2022-08-05 11:51:53.260873+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
-911	2022-08-05 15:45:23.565117+08	2022-08-05 15:45:23.6529+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/15/	{'id': 15, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 15:38:53', 'updateTime': '2022-08-05 15:38:53', 'fieldName': 'rdpssss', 'protoName': 'rdp', 'modifier': '1', 'dept_belong_id': None, 'status': '1', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'number': 'a', 'pcap': 'a', 'rule': 'a', 'expect': 'a', 'creator': 1, 'field': 118}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+911	2022-08-05 15:45:23.565117+08	2022-08-05 15:45:23.6529+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/15/	{'id': 15, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 15:38:53', 'updateTime': '2022-08-05 15:38:53', 'fieldName': 'rdpssss', 'protocolName': 'rdp', 'modifier': '1', 'dept_belong_id': None, 'status': '1', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'number': 'a', 'pcap': 'a', 'rule': 'a', 'expect': 'a', 'creator': 1, 'field': 118}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 86	2022-08-02 20:33:39.292754+08	2022-08-02 20:33:39.344501+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/1/	{'id': 1, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:27:21', 'updateTime': '2022-08-02 20:33:32', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'name': 'a', 'group': '0', 'concurrent': '1', 'cronExpression': 'a', 'invokeTarget': 'a', 'misfirePolicy': '1', 'nextValidTime': '2022-08-02 20:27:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 160	2022-08-03 10:39:22.657658+08	2022-08-03 10:39:22.772793+08	\N	\N	True	1	\N	\N	\N	角色表	/system/role/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-03 09:20:44', 'updateTime': '2022-08-03 10:39:04', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': '产品测试', 'name': '产品测试', 'key': 'tester', 'admin': False, 'data_scope': 3, 'dept_check_strictly': True, 'menu_check_strictly': True, 'del_flag': None, 'creator': 1, 'dept': [], 'menu': [10, 11, 17]}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 258	2022-08-03 16:20:41.148304+08	2022-08-03 16:20:41.627199+08	\N	\N	True	1	\N	\N	\N	角色表	/system/role/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-03 09:20:44', 'updateTime': '2022-08-03 15:25:42', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': '产品测试', 'name': '产品测试', 'key': 'tester', 'admin': False, 'data_scope': 3, 'dept_check_strictly': True, 'menu_check_strictly': True, 'del_flag': None, 'creator': 1, 'dept': [], 'menu': [10, 11, 54, 55, 56, 57, 12, 13, 1, 2, 14, 15, 18, 19, 20, 17, 16, 3, 21, 22, 23, 24, 25, 4, 26, 27, 28, 29, 5, 30, 31, 32, 33, 6, 34, 35, 36, 37, 38, 7, 43, 39, 40, 41, 42, 8, 48, 44, 45, 46, 47, 9, 49, 50, 51, 52, 53]}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
@@ -4923,7 +5021,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 815	2022-08-04 19:39:01.981391+08	2022-08-04 19:39:02.006324+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/importData/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	1
 849	2022-08-05 10:33:53.968521+08	2022-08-05 10:40:43.091179+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "'role'"}	1
 879	2022-08-05 11:57:39.523246+08	2022-08-05 11:57:39.615997+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
-913	2022-08-05 15:51:20.069917+08	2022-08-05 15:51:20.129283+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/15/	{'id': 15, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 15:38:53', 'updateTime': '2022-08-05 15:45:23', 'fieldName': 'rdpssss', 'protoName': 'rdp', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'number': 'a', 'pcap': 'a', 'rule': 'a', 'expect': 'a', 'creator': 1, 'field': 118}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+913	2022-08-05 15:51:20.069917+08	2022-08-05 15:51:20.129283+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/15/	{'id': 15, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 15:38:53', 'updateTime': '2022-08-05 15:45:23', 'fieldName': 'rdpssss', 'protocolName': 'rdp', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'number': 'a', 'pcap': 'a', 'rule': 'a', 'expect': 'a', 'creator': 1, 'field': 118}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 89	2022-08-02 20:36:50.694357+08	2022-08-02 20:36:50.715301+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/	{'pcap': '01.pcap', 'value': 'ssss', 'status': '0', 'field': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': {'field_id': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 163	2022-08-03 10:41:20.100428+08	2022-08-03 10:41:20.131346+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': 'http', 'type': 'http', 'status': '0', 'remark': 'accLanByCli'}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 261	2022-08-03 16:28:39.011722+08	2022-08-03 16:28:39.122955+08	\N	\N	True	1	\N	\N	\N	用户表	/system/user/2/	{'id': 2, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-03 09:25:22', 'updateTime': '2022-08-03 16:20:51', 'dept_id': 2, 'dept': 1, 'roles': [{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-03 09:20:44', 'updateTime': '2022-08-03 16:27:35', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': '产品测试', 'name': '产品测试', 'key': 'tester', 'admin': False, 'data_scope': 3, 'dept_check_strictly': True, 'menu_check_strictly': True, 'del_flag': None, 'creator': 1, 'dept': [], 'menu': [43, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 48, 49, 50, 51, 52, 53, 54, 14, 15, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 1, 44, 45, 46, 47, 12, 55, 17, 56, 13, 16, 57]}], 'last_login': '2022-08-03 16:20:51', 'is_superuser': False, 'first_name': '', 'last_name': '', 'is_staff': False, 'is_active': True, 'date_joined': '2022-08-03 09:25:22', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'username': 'test01', 'email': None, 'mobile': None, 'avatar': None, 'name': 'test01', 'gender': '2', 'creator': 1, 'groups': [], 'user_permissions': [], 'post': [1], 'role': [3]}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
@@ -5060,7 +5158,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 820	2022-08-04 20:01:25.565368+08	2022-08-04 20:01:25.588939+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/importData/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “POST” 不被允许。', code='method_not_allowed')}	1
 854	2022-08-05 11:15:52.250885+08	2022-08-05 11:16:15.199723+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_ptms_protocol_type_name_5fcb28bc_uniq"\\nDETAIL:  键值"(name)=()" 已经存在\\n'}	1
 884	2022-08-05 12:46:14.23844+08	2022-08-05 12:46:19.059902+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "'ProtocolType' object is not subscriptable"}	1
-918	2022-08-05 16:13:21.538891+08	2022-08-05 16:13:22.572422+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protoName` is not valid for model `TestCase`.'}	1
+918	2022-08-05 16:13:21.538891+08	2022-08-05 16:13:22.572422+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protocolName` is not valid for model `TestCase`.'}	1
 95	2022-08-02 20:44:53.149866+08	2022-08-02 20:44:53.170813+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/	{'pcap': '11', 'value': '111', 'status': '0', 'remark': '1', 'field': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': {'field_id': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 267	2022-08-03 16:48:43.479235+08	2022-08-03 16:48:43.480233+08	\N	2	True	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '注销成功'}	3
 169	2022-08-03 11:30:33.377095+08	2022-08-03 11:30:33.439835+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/1/	{'id': 1, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:35:33', 'updateTime': '2022-08-02 20:35:33', 'modifier': '1', 'dept_belong_id': None, 'status': '1', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'name': 'a', 'type': 'a', 'desc': None, 'creator': 1}	PUT	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
@@ -5108,7 +5206,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 962	2022-08-05 20:14:21.231751+08	2022-08-05 20:14:21.305459+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'a', 'group': '0', 'params': 'a', 'cases': 'a', 'env': 'a', 'status': '0', 'remark': 'a'}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 822	2022-08-04 20:10:49.464736+08	2022-08-04 20:10:49.496543+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "'ProtocolTypeViewSet' 请配置对应的导出模板字段。"}	1
 886	2022-08-05 12:51:19.549297+08	2022-08-05 12:51:19.633574+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "'str' object has no attribute 'set'"}	1
-920	2022-08-05 16:18:17.715148+08	2022-08-05 16:18:18.824258+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/export/	{'page': '1', 'limit': '10'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protoName` is not valid for model `TestCase`.'}	1
+920	2022-08-05 16:18:17.715148+08	2022-08-05 16:18:18.824258+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/export/	{'page': '1', 'limit': '10'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protocolName` is not valid for model `TestCase`.'}	1
 97	2022-08-02 20:45:28.701043+08	2022-08-02 20:45:28.73894+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/	{'pcap': '11', 'value': '1', 'status': '0', 'remark': '1', 'field': 1}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': {'field_id': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 171	2022-08-03 11:30:49.723821+08	2022-08-03 11:30:49.79962+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/1/	{}	DELETE	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 269	2022-08-03 16:49:04.932333+08	2022-08-03 16:49:04.95228+08	\N	\N	False	1	\N	\N	\N		/system/login	{'username': 'test02', 'password': '***********', 'captcha': 'joya\\\\', 'id': 64}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	\N
@@ -5130,7 +5228,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 787	2022-08-04 18:19:30.465961+08	2022-08-04 18:19:30.504893+08	\N	2	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/	{'protocol': 2, 'name': '89', 'sdx': '89', 'type': '89', 'length': '89', 'tshark': '89', 'desc': '89', 'istl': 'Y', 'issx': 'Y', 'sort': 0, 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
 1014	2022-08-09 10:03:52.258279+08	2022-08-09 10:03:52.310141+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/71/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 887	2022-08-05 12:52:18.461767+08	2022-08-05 12:52:18.568955+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
-921	2022-08-05 16:18:23.122841+08	2022-08-05 16:18:23.189354+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/export/	{'page': '1', 'limit': '10'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protoName` is not valid for model `TestCase`.'}	1
+921	2022-08-05 16:18:23.122841+08	2022-08-05 16:18:23.189354+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/export/	{'page': '1', 'limit': '10'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'Field name `protocolName` is not valid for model `TestCase`.'}	1
 98	2022-08-02 20:46:13.949156+08	2022-08-02 20:46:14.043478+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/1/	{'pcap': 'aa', 'value': 'aa', 'status': '0', 'remark': 'a', 'field': 1}	PUT	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': 'No TestCase matches the given query.'}	1
 172	2022-08-03 11:30:57.043586+08	2022-08-03 11:30:57.081988+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/1/	{}	DELETE	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 270	2022-08-03 16:49:06.428555+08	2022-08-03 16:49:06.449499+08	\N	\N	False	1	\N	\N	\N		/system/login	{'username': 'test02', 'password': '***********', 'captcha': 'joya', 'id': 65}	POST	\N	127.0.0.1	Edge 103.0.1264	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	\N
@@ -5524,7 +5622,7 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 473	2022-08-04 17:11:05.037867+08	2022-08-04 17:11:05.067777+08	\N	2	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': '109', 'type': '109', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
 587	2022-08-04 17:22:50.845804+08	2022-08-04 17:22:50.86986+08	\N	\N	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': 'a', 'type': 'a', 'status': '0', 'remark': 'a'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': '协议名称必须唯一'}	1
 511	2022-08-04 17:14:46.809779+08	2022-08-04 17:14:46.863634+08	\N	2	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': '147', 'type': '147', 'status': '0'}	POST	\N	127.0.0.1	Edge 103.0.1264	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
-954	2022-08-05 17:15:20.736586+08	2022-08-05 17:15:21.558676+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "The field 'protoName' was included on serializer TestCaseImportSerializer in the 'exclude' option, but does not match any model field."}	1
+954	2022-08-05 17:15:20.736586+08	2022-08-05 17:15:21.558676+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': "The field 'protocolName' was included on serializer TestCaseImportSerializer in the 'exclude' option, but does not match any model field."}	1
 625	2022-08-04 17:26:51.70188+08	2022-08-04 17:26:51.732626+08	\N	2	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': '328', 'type': '328', 'status': '0', 'remark': '328'}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
 768	2022-08-04 18:16:07.796417+08	2022-08-04 18:16:07.884183+08	\N	2	True	1	\N	\N	\N	用例信息表	/ptms/testcase/	{'number': 'D:\\\\baiduwangpan\\\\BaiduNetdisk\\\\AutoUpdate\\\\Download\\\\MainAppD:\\\\baiduwangpan\\\\BaiduNetdisk\\\\AutoUpdate\\\\Download\\\\MainAppD:\\\\baiduwangpan\\\\BaiduNetdisk\\\\AutoUpdate\\\\Download\\\\MainApp', 'field_id': 8, 'pcap': 'D:\\\\baiduwangpan\\\\BaiduNetdisk\\\\AutoUpdate\\\\Download\\\\MainApp', 'expect': '123123123~!@#$%^&*()_+<>?:"', 'status': '0', 'target': 'D:\\\\baiduwangpan\\\\BaiduNetdisk\\\\AutoUpdate\\\\Download\\\\MainApp\\\\aa.json'}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
 663	2022-08-04 17:45:41.56922+08	2022-08-04 17:45:41.596933+08	\N	2	False	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': '41234123412342342345353453252352353252353245325235234523523523523453', 'type': '234523523523455555555555555555555555555555555555555555523452345', 'status': '0', 'remark': '2345235234444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444'}	POST	\N	127.0.0.1	Chrome 103.0.0	500	Windows 10	{'code': 500, 'msg': {'name': [ErrorDetail(string='请确保这个字段不能超过 50 个字符。', code='max_length')]}}	2
@@ -5631,6 +5729,177 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 1054	2022-08-09 18:22:42.201858+08	2022-08-09 18:22:42.259484+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:50:49', 'updateTime': '2022-08-02 19:50:49', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': '规则筛选', 'type': 'sys_job_group', 'tagClass': None, 'default': True, 'label': '规则测试', 'value': '1', 'isDefault': None, 'tagType': 'primary', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 1055	2022-08-09 18:22:55.663044+08	2022-08-09 18:22:55.717145+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:50:49', 'updateTime': '2022-08-09 18:22:42', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': '规则筛选', 'type': 'sys_job_group', 'tagClass': None, 'default': True, 'label': '规则测试', 'value': '1', 'isDefault': None, 'tagType': 'success', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 1056	2022-08-09 18:23:03.267672+08	2022-08-09 18:23:03.321494+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/12/	{'id': 12, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:50:49', 'updateTime': '2022-08-09 18:22:55', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': '规则测试', 'type': 'sys_job_group', 'tagClass': None, 'default': True, 'label': '规则测试', 'value': '1', 'isDefault': None, 'tagType': 'success', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1058	2022-08-10 20:42:57.214551+08	2022-08-10 20:42:57.214551+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1059	2022-08-10 20:43:03.545566+08	2022-08-10 20:43:03.576484+08	\N	\N	False	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xokq', 'id': 189}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '图片验证码错误'}	\N
+1060	2022-08-10 20:43:07.395259+08	2022-08-10 20:43:08.200877+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'qswi', 'id': 190}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1061	2022-08-11 09:16:14.111615+08	2022-08-11 09:16:14.111615+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1062	2022-08-11 09:24:37.011924+08	2022-08-11 09:24:37.75524+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'okjq', 'id': 191}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1063	2022-08-12 14:06:38.725074+08	2022-08-12 14:06:38.725074+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1064	2022-08-12 14:06:49.540087+08	2022-08-13 09:11:08.604148+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1065	2022-08-13 13:57:08.050349+08	2022-08-13 13:57:08.837556+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'qiqo', 'id': 194}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1066	2022-08-13 14:23:22.308024+08	2022-08-13 14:23:22.361879+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-05 20:14:21', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': '0', 'isdt': '0', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1067	2022-08-13 14:24:55.489736+08	2022-08-13 14:24:55.543518+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:23:22', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': '0', 'isdt': '0', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1068	2022-08-13 14:29:23.169474+08	2022-08-13 14:29:23.224326+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:24:55', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': '0', 'isdt': '0', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1069	2022-08-13 14:57:27.462834+08	2022-08-13 14:57:28.173229+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ysxe', 'id': 195}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1070	2022-08-13 14:57:48.292894+08	2022-08-13 14:57:48.342595+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/3/	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:29:23', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1071	2022-08-13 17:17:11.21082+08	2022-08-13 17:17:11.21082+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1072	2022-08-13 17:17:24.045717+08	2022-08-13 17:17:24.750972+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'uzbp', 'id': 196}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1073	2022-08-13 17:17:59.665669+08	2022-08-13 17:17:59.735482+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/2/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1074	2022-08-13 17:18:01.954563+08	2022-08-13 17:18:01.998444+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/3/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1075	2022-08-13 17:18:13.040611+08	2022-08-13 17:18:13.283899+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(39, 2022-08-13 17:18:13.134299+08, 2022-08-13 17:18:13.134299+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1076	2022-08-13 17:36:25.896772+08	2022-08-13 17:36:25.941652+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:48:24', 'updateTime': '2022-08-09 18:17:05', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': '完成状态', 'type': 'sys_job_status', 'tagClass': None, 'default': True, 'label': '成功', 'value': '2', 'isDefault': None, 'tagType': 'success', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1077	2022-08-15 07:49:21.026594+08	2022-08-15 07:49:21.026594+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1078	2022-08-15 07:49:32.019462+08	2022-08-15 07:49:32.927427+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'nfac', 'id': 197}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1079	2022-08-15 07:52:57.864153+08	2022-08-15 07:52:57.945144+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1080	2022-08-15 07:53:48.874268+08	2022-08-15 07:53:48.956679+08	\N	\N	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1081	2022-08-15 08:04:17.424713+08	2022-08-15 08:04:17.554367+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1082	2022-08-15 08:05:33.361135+08	2022-08-15 08:05:33.559817+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(40, 2022-08-15 08:05:33.424711+08, 2022-08-15 08:05:33.424711+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1083	2022-08-15 08:08:52.561872+08	2022-08-15 08:10:04.671507+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1084	2022-08-15 08:11:15.302477+08	2022-08-15 08:11:15.395037+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1085	2022-08-15 08:11:38.653397+08	2022-08-15 08:11:38.653397+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1086	2022-08-15 08:12:58.809685+08	2022-08-15 08:12:58.809685+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1087	2022-08-15 08:13:10.338135+08	2022-08-15 08:13:10.338135+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1088	2022-08-15 08:19:53.501137+08	2022-08-15 08:19:53.501137+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1089	2022-08-15 08:20:45.033712+08	2022-08-15 08:20:45.034712+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1090	2022-08-15 08:22:27.819453+08	2022-08-15 08:22:27.819453+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1091	2022-08-15 08:22:45.237304+08	2022-08-15 08:22:45.237304+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1092	2022-08-15 08:24:58.051121+08	2022-08-15 08:24:58.051121+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1093	2022-08-15 08:27:59.482215+08	2022-08-15 08:27:59.482215+08	\N	\N	0	1	\N	\N	\N	字段信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1094	2022-08-15 08:28:27.764453+08	2022-08-15 08:28:27.892066+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(41, 2022-08-15 08:28:27.843229+08, 2022-08-15 08:28:27.843229+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1095	2022-08-15 08:30:12.430249+08	2022-08-15 08:32:55.088683+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1096	2022-08-15 08:33:07.41791+08	2022-08-15 08:33:12.48578+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(42, 2022-08-15 08:33:12.440898+08, 2022-08-15 08:33:12.440898+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1097	2022-08-15 08:34:32.500926+08	2022-08-15 08:34:42.679686+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(43, 2022-08-15 08:34:42.620843+08, 2022-08-15 08:34:42.620843+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1142	2022-08-15 09:48:31.428519+08	2022-08-15 09:48:31.505319+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'field': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 ProtocolField。', code='incorrect_type')]}}	1
+1098	2022-08-15 08:34:57.13566+08	2022-08-15 08:34:57.228209+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(44, 2022-08-15 08:34:57.202313+08, 2022-08-15 08:34:57.202313+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1099	2022-08-15 08:37:45.209266+08	2022-08-15 08:37:46.357816+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(45, 2022-08-15 08:37:46.311939+08, 2022-08-15 08:37:46.312936+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1100	2022-08-15 08:40:11.956126+08	2022-08-15 08:40:12.874003+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(46, 2022-08-15 08:40:12.835142+08, 2022-08-15 08:40:12.835142+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1101	2022-08-15 08:40:43.939685+08	2022-08-15 08:45:07.370507+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(47, 2022-08-15 08:45:07.326622+08, 2022-08-15 08:45:07.326622+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1102	2022-08-15 08:52:17.755699+08	2022-08-15 08:52:17.755699+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1103	2022-08-15 08:52:23.592062+08	2022-08-15 08:52:24.305377+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'kpln', 'id': 198}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1104	2022-08-15 08:52:34.675473+08	2022-08-15 08:52:48.423271+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(48, 2022-08-15 08:52:48.365142+08, 2022-08-15 08:52:48.365142+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1105	2022-08-15 08:53:50.833401+08	2022-08-15 08:53:51.763723+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(49, 2022-08-15 08:53:51.722485+08, 2022-08-15 08:53:51.722485+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1106	2022-08-15 08:54:59.573628+08	2022-08-15 08:55:00.626048+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(50, 2022-08-15 08:55:00.583197+08, 2022-08-15 08:55:00.583197+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1107	2022-08-15 08:59:28.147774+08	2022-08-15 09:00:04.208777+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1108	2022-08-15 09:04:42.537565+08	2022-08-15 09:04:42.636268+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1109	2022-08-15 09:06:00.588802+08	2022-08-15 09:06:01.763271+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/127/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1110	2022-08-15 09:06:03.702679+08	2022-08-15 09:06:03.758532+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/128/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1111	2022-08-15 09:06:09.113749+08	2022-08-15 09:06:09.215507+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1112	2022-08-15 09:06:49.045429+08	2022-08-15 09:06:49.146174+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(51, 2022-08-15 09:06:49.112264+08, 2022-08-15 09:06:49.112264+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1113	2022-08-15 09:07:27.423258+08	2022-08-15 09:07:28.464914+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(52, 2022-08-15 09:07:28.420033+08, 2022-08-15 09:07:28.420033+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1114	2022-08-15 09:07:46.585363+08	2022-08-15 09:08:13.443499+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(53, 2022-08-15 09:08:13.388769+08, 2022-08-15 09:08:13.388769+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1115	2022-08-15 09:08:29.293413+08	2022-08-15 09:08:54.847124+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(54, 2022-08-15 09:08:54.792269+08, 2022-08-15 09:08:54.792269+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1116	2022-08-15 09:09:04.622228+08	2022-08-15 09:09:04.720965+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(55, 2022-08-15 09:09:04.697027+08, 2022-08-15 09:09:04.697027+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1117	2022-08-15 09:11:34.10698+08	2022-08-15 09:11:34.842989+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cvht', 'id': 199}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1174	2022-08-15 13:50:59.241297+08	2022-08-15 13:50:59.933807+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cnbb', 'id': 203}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1118	2022-08-15 09:11:48.745782+08	2022-08-15 09:11:48.839166+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(56, 2022-08-15 09:11:48.814247+08, 2022-08-15 09:11:48.814247+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1119	2022-08-15 09:17:14.677418+08	2022-08-15 09:17:14.789732+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  null value in column "field_id" of relation "api_ptms_testcase" violates not-null constraint\\nDETAIL:  失败, 行包含(57, 2022-08-15 09:17:14.746847+08, 2022-08-15 09:17:14.746847+08, null, null, 0, 1, null, null, null, null, null, null, null, , null).\\n'}	1
+1120	2022-08-15 09:22:23.191942+08	2022-08-15 09:22:24.136892+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'The `.create()` method does not support writable dotted-source fields by default.\\nWrite an explicit `.create()` method for serializer `api.ptms.testcase.serializers.TestCaseImportSerializer`, or set `read_only=True` on dotted-source serializer fields.'}	1
+1121	2022-08-15 09:23:33.970417+08	2022-08-15 09:26:01.707749+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1122	2022-08-15 09:26:21.285518+08	2022-08-15 09:26:21.38226+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/129/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1123	2022-08-15 09:26:23.055571+08	2022-08-15 09:26:23.122392+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/130/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1124	2022-08-15 09:26:29.280217+08	2022-08-15 09:26:29.378017+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1125	2022-08-15 09:27:06.510804+08	2022-08-15 09:27:43.534733+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1126	2022-08-15 09:28:04.463193+08	2022-08-15 09:28:04.531012+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/131/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1127	2022-08-15 09:28:06.193618+08	2022-08-15 09:28:06.295611+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/132/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1128	2022-08-15 09:28:14.12903+08	2022-08-15 09:28:58.827849+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1129	2022-08-15 09:29:13.757029+08	2022-08-15 09:29:13.844153+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1130	2022-08-15 09:30:29.395362+08	2022-08-15 09:30:53.529063+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1131	2022-08-15 09:31:25.201505+08	2022-08-15 09:32:47.683391+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1132	2022-08-15 09:33:42.664474+08	2022-08-15 09:33:43.826881+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'When a serializer is passed a `data` keyword argument you must call `.is_valid()` before attempting to access the serialized `.data` representation.\\nYou should either call `.is_valid()` first, or access `.initial_data` instead.'}	1
+1133	2022-08-15 09:34:32.48855+08	2022-08-15 09:38:38.001272+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1134	2022-08-15 09:38:57.712775+08	2022-08-15 09:39:02.869442+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "can't set attribute 'data'"}	1
+1135	2022-08-15 09:40:51.135309+08	2022-08-15 09:40:51.194152+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/133/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1136	2022-08-15 09:40:53.131169+08	2022-08-15 09:40:53.199985+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/134/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1137	2022-08-15 09:40:57.947189+08	2022-08-15 09:44:26.348234+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1138	2022-08-15 09:44:58.143297+08	2022-08-15 09:45:01.585393+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1139	2022-08-15 09:45:09.559385+08	2022-08-15 09:45:09.650568+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1140	2022-08-15 09:45:17.951656+08	2022-08-15 09:45:18.022793+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'field': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 ProtocolField。', code='incorrect_type')]}}	1
+1141	2022-08-15 09:46:47.46849+08	2022-08-15 09:46:47.545907+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'field': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 ProtocolField。', code='incorrect_type')]}}	1
+1143	2022-08-15 09:48:44.309753+08	2022-08-15 09:48:44.418463+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'field': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 ProtocolField。', code='incorrect_type')]}}	1
+1144	2022-08-15 09:48:57.921292+08	2022-08-15 09:52:00.06618+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'field': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 ProtocolField。', code='incorrect_type')]}}	1
+1145	2022-08-15 09:53:38.839698+08	2022-08-15 09:53:58.126986+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "You cannot call `.save()` after accessing `serializer.data`.If you need to access data before committing to the database then inspect 'serializer.validated_data' instead. "}	1
+1146	2022-08-15 09:54:33.798838+08	2022-08-15 09:54:38.420382+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1147	2022-08-15 09:54:56.196151+08	2022-08-15 09:54:56.306689+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': 'true'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1148	2022-08-15 09:55:54.614528+08	2022-08-15 09:55:54.688545+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1149	2022-08-15 09:56:12.154758+08	2022-08-15 09:56:12.220353+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1150	2022-08-15 09:56:55.573208+08	2022-08-15 09:56:56.651677+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1151	2022-08-15 09:57:04.41164+08	2022-08-15 09:57:04.478464+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1152	2022-08-15 09:58:03.635454+08	2022-08-15 09:58:04.713299+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'list index out of range'}	1
+1153	2022-08-15 09:58:12.926027+08	2022-08-15 09:58:12.990053+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1154	2022-08-15 09:58:19.01185+08	2022-08-15 09:58:19.077722+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1155	2022-08-15 09:58:25.285665+08	2022-08-15 09:58:25.353686+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1156	2022-08-15 09:59:37.350518+08	2022-08-15 09:59:37.438049+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/135/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1157	2022-08-15 09:59:39.060154+08	2022-08-15 09:59:39.112977+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/136/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '删除失败:该条数据与其他数据有相关绑定'}	1
+1158	2022-08-15 09:59:44.336189+08	2022-08-15 09:59:44.414537+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/136/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '删除失败:该条数据与其他数据有相关绑定'}	1
+1159	2022-08-15 09:59:52.475109+08	2022-08-15 09:59:52.528965+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/1/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '删除失败:该条数据与其他数据有相关绑定'}	1
+1160	2022-08-15 09:59:55.398812+08	2022-08-15 09:59:55.449671+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/58/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1161	2022-08-15 09:59:58.026657+08	2022-08-15 09:59:58.097468+08	\N	\N	True	1	\N	\N	\N	用例信息表	/ptms/testcase/59/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1162	2022-08-15 10:00:00.591459+08	2022-08-15 10:00:00.643322+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/1/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '删除失败:该条数据与其他数据有相关绑定'}	1
+1163	2022-08-15 10:00:06.356662+08	2022-08-15 10:00:06.418494+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/136/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1164	2022-08-15 10:00:11.240384+08	2022-08-15 10:00:11.336859+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '("Creating a ModelSerializer without either the \\'fields\\' attribute or the \\'exclude\\' attribute has been deprecated since 3.3.0, and is now disallowed. Add an explicit fields = \\'__all__\\' to the ProtocolFieldImportSerializer serializer.",)'}	1
+1165	2022-08-15 10:00:48.392544+08	2022-08-15 10:00:48.461805+08	\N	\N	False	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '("Creating a ModelSerializer without either the \\'fields\\' attribute or the \\'exclude\\' attribute has been deprecated since 3.3.0, and is now disallowed. Add an explicit fields = \\'__all__\\' to the ProtocolFieldImportSerializer serializer.",)'}	1
+1166	2022-08-15 10:03:26.974982+08	2022-08-15 10:03:28.2204+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1167	2022-08-15 10:05:13.882562+08	2022-08-15 10:05:13.95836+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/137/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1168	2022-08-15 10:05:15.827491+08	2022-08-15 10:05:15.908182+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/138/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1169	2022-08-15 10:05:22.04121+08	2022-08-15 10:05:22.132336+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/import/	{'updateSupport': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '导入成功！'}	1
+1170	2022-08-15 11:01:51.773872+08	2022-08-15 11:01:52.474864+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'fagb', 'id': 200}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1171	2022-08-15 13:41:18.16372+08	2022-08-15 13:41:18.16372+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1172	2022-08-15 13:41:32.288637+08	2022-08-15 13:41:33.038024+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ccto', 'id': 201}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1173	2022-08-15 13:50:54.17157+08	2022-08-15 13:50:54.17157+08	\N	\N	True	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	1
+1175	2022-08-15 15:29:26.883527+08	2022-08-15 15:29:27.638449+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xyiv', 'id': 205}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1176	2022-08-15 16:21:24.340533+08	2022-08-15 16:21:24.422175+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "'creator_id'"}	1
+1177	2022-08-15 16:22:35.28987+08	2022-08-15 16:22:35.372648+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "'creator_id'"}	1
+1178	2022-08-15 16:54:07.080624+08	2022-08-15 16:54:07.787681+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'oqea', 'id': 206}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1179	2022-08-15 16:54:20.177656+08	2022-08-15 16:54:20.357175+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1180	2022-08-15 17:14:28.161704+08	2022-08-15 17:14:28.224504+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1181	2022-08-15 17:14:34.247204+08	2022-08-15 17:14:34.314025+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1182	2022-08-15 17:21:50.493438+08	2022-08-15 17:21:50.553277+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1183	2022-08-15 17:25:53.568563+08	2022-08-15 17:26:21.24031+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1184	2022-08-15 17:27:12.176588+08	2022-08-15 17:27:26.456118+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1185	2022-08-15 17:28:57.520044+08	2022-08-15 17:32:09.601268+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1186	2022-08-15 17:33:56.574271+08	2022-08-15 17:33:56.707915+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'Operate.update_job() takes 1 positional argument but 2 were given'}	1
+1187	2022-08-15 17:34:03.428303+08	2022-08-15 17:34:03.485132+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'Operate.update_job() takes 1 positional argument but 2 were given'}	1
+1188	2022-08-15 17:35:13.981348+08	2022-08-15 17:35:14.076096+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'Operate.update_job() takes 1 positional argument but 2 were given'}	1
+1189	2022-08-15 17:36:13.443694+08	2022-08-15 17:36:28.43255+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'time_end': None, 'time_cost': None, 'time_valid': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1190	2022-08-15 17:55:47.26197+08	2022-08-15 17:55:47.943179+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'mkdd', 'id': 207}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1191	2022-08-15 17:55:55.762896+08	2022-08-15 17:57:45.989825+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': 'cannot unpack non-iterable int object'}	1
+1192	2022-08-15 17:58:22.987021+08	2022-08-15 17:58:23.160557+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "Operate.update_job() got an unexpected keyword argument 'progress'"}	1
+1193	2022-08-15 17:58:29.240837+08	2022-08-15 17:58:29.302635+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "Operate.update_job() got an unexpected keyword argument 'progress'"}	1
+1194	2022-08-15 18:30:34.990772+08	2022-08-15 18:30:35.10347+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "'Operate' object has no attribute 'update_job'"}	1
+1195	2022-08-15 18:30:42.221891+08	2022-08-15 18:30:42.280737+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'id': 3, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-05 20:14:21', 'updateTime': '2022-08-13 14:57:48', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'remark': 'a', 'name': 'a', 'group': '0', 'isline': 'N', 'isdt': 'Y', 'params': 'a', 'product': None, 'cases': 'a', 'env': 'a', 'desc': None, 'policy': None, 'progress': 0, 'target': '', 'validTime': '2022-08-05 20:14:21', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': "'Operate' object has no attribute 'update_job'"}	1
+1196	2022-08-15 18:57:18.40041+08	2022-08-15 18:57:18.40041+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1197	2022-08-15 18:57:24.215437+08	2022-08-15 18:57:24.950901+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'nvlw', 'id': 208}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1198	2022-08-16 10:34:49.838655+08	2022-08-16 10:34:49.838655+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1199	2022-08-16 10:34:57.104755+08	2022-08-16 10:34:57.855808+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'kily', 'id': 209}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1200	2022-08-16 17:05:56.009576+08	2022-08-16 17:05:56.009576+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1201	2022-08-16 17:06:02.391964+08	2022-08-16 17:06:03.079166+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cqfe', 'id': 210}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1202	2022-08-16 18:07:10.956483+08	2022-08-16 18:07:10.956483+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1203	2022-08-16 20:55:56.893591+08	2022-08-17 09:14:26.555502+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1204	2022-08-17 09:16:23.109319+08	2022-08-17 09:16:23.789506+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'duse', 'id': 213}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1205	2022-08-17 10:47:43.70912+08	2022-08-17 10:47:44.456376+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'kchm', 'id': 214}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1206	2022-08-17 11:48:19.341927+08	2022-08-17 11:48:20.076398+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'qfeq', 'id': 215}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1207	2022-08-17 13:44:20.644572+08	2022-08-17 13:44:21.31158+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'nwhr', 'id': 216}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1208	2022-08-17 14:50:17.242808+08	2022-08-17 14:50:17.952511+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wunw', 'id': 217}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1209	2022-08-17 18:01:27.212465+08	2022-08-17 18:01:28.030137+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'sjpb', 'id': 218}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1210	2022-08-17 20:40:44.935938+08	2022-08-17 20:40:44.935938+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1211	2022-08-17 20:42:26.858594+08	2022-08-17 20:42:27.968064+08	\N	2	True	1	\N	\N	\N		/system/login	{'username': 'test01', 'password': '***********', 'captcha': 'eiol', 'id': 219}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '操作成功'}	2
+1212	2022-08-17 20:43:01.990602+08	2022-08-18 09:13:59.711567+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1213	2022-08-18 11:38:49.449345+08	2022-08-18 11:38:50.161578+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'zwrj', 'id': 221}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1214	2022-08-18 11:38:58.250964+08	2022-08-18 11:38:58.250964+08	\N	\N	0	1	\N	\N	\N	协议信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1215	2022-08-18 11:39:42.300821+08	2022-08-18 11:39:42.300821+08	\N	\N	0	1	\N	\N	\N	协议信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1216	2022-08-18 11:41:43.092813+08	2022-08-18 11:41:43.092813+08	\N	\N	0	1	\N	\N	\N	协议信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1217	2022-08-18 13:45:02.041648+08	2022-08-18 13:45:02.750866+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'lvfs', 'id': 222}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1218	2022-08-18 13:47:00.69975+08	2022-08-18 13:47:00.69975+08	\N	\N	0	1	\N	\N	\N	协议信息表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1219	2022-08-18 13:49:46.505681+08	2022-08-18 13:49:46.505681+08	\N	\N	0	1	\N	\N	\N	用例执行日志表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1220	2022-08-18 13:51:25.80089+08	2022-08-18 13:51:25.80089+08	\N	\N	0	1	\N	\N	\N	用例执行日志表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1221	2022-08-18 14:47:15.897283+08	2022-08-18 14:47:16.570375+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'idas', 'id': 223}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1222	2022-08-18 15:50:01.069545+08	2022-08-18 15:50:01.069545+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1223	2022-08-18 15:50:07.315093+08	2022-08-18 15:50:08.033757+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'harn', 'id': 224}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1224	2022-08-18 16:28:35.363073+08	2022-08-18 16:28:35.422564+08	\N	\N	False	1	\N	\N	\N	执行日志表	/ptms/joblog/1/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '删除失败:该条数据与其他数据有相关绑定'}	1
+1225	2022-08-18 16:28:42.425557+08	2022-08-18 16:28:42.468199+08	\N	\N	True	1	\N	\N	\N	执行日志表	/ptms/joblog/2/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+1226	2022-08-18 17:21:16.52062+08	2022-08-18 17:21:17.205959+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cdtb', 'id': 225}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1227	2022-08-18 17:44:48.536008+08	2022-08-18 19:18:36.01539+08	\N	\N	False	1	\N	\N	\N	用例执行日志表	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1228	2022-08-18 19:18:45.59608+08	2022-08-18 19:18:46.297512+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'uqai', 'id': 226}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 \.
 
 
@@ -5756,8 +6025,8 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 --
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, email, mobile, avatar, name, gender, creator_id, dept_id) FROM stdin;
-pbkdf2_sha256$320000$t095UUZG5VFQLdMs1EXnzJ$q/wKCkgODSEJykqOLjVJjui1z3vhqqhAo4Cea/Bpy4E=	2022-08-09 18:16:23.897614+08	t	Z	Y	t	t	2022-07-07 17:38:19+08	1	\N	2022-08-09 18:16:23.897614+08	\N	1	0	0	\N	\N	超级管理员	superadmin	superadmin@vip.com	\N	\N	超级管理员	1	\N	\N
-pbkdf2_sha256$320000$sKLeJXxMmd4nmVr4L45E7c$gOdBxz6kqW2f0uekzjM7YGnaC8tuV6vWDpaxKq8z6Uw=	2022-08-05 20:59:36.884269+08	f			f	t	2022-08-03 09:25:22+08	2	2022-08-03 09:25:22.594755+08	2022-08-05 20:59:36.884269+08	1	1	0	1	\N	\N	\N	test01	\N	\N	\N	test01	2	1	2
+pbkdf2_sha256$390000$V1eUY2rDOlb1yNMgqSgSxJ$RRvBLatWmQuFdEY9Z43xcqz6h/FbI8V7QWuOFUCrc4I=	2022-08-17 20:42:27.93615+08	f			f	t	2022-08-03 09:25:22+08	2	2022-08-03 09:25:22.594755+08	2022-08-17 20:42:27.937148+08	1	1	0	1	\N	\N	\N	test01	\N	\N	\N	test01	2	1	2
+pbkdf2_sha256$390000$RFCn5C2xX2oneRbQbT7VhL$LI74cMRe25REcGfmx2g7/IzO9rn8n4oGrhEgnzDTm6I=	2022-08-18 19:18:46.284553+08	t	Z	Y	t	t	2022-07-07 17:38:19+08	1	\N	2022-08-18 19:18:46.28555+08	\N	1	0	0	\N	\N	超级管理员	superadmin	superadmin@vip.com	\N	\N	超级管理员	1	\N	\N
 pbkdf2_sha256$320000$Gp0DifXbMygGqms3vZD0xD$aEK1dP1380YrJDM/Q8i3N0TEXw6y/n9U13MY46ASuNk=	\N	f			f	t	2022-08-05 11:25:01.416189+08	4	2022-08-05 11:25:01.417187+08	2022-08-05 11:25:01.726401+08	1	\N	0	1	\N	\N	\N	test03	\N		\N	test03	1	1	2
 pbkdf2_sha256$320000$prd6uV9QBjz3nW78vR0UMy$+1J4anHuQ77xianX5gh1vrV2tJSeOzTkFe4lXSW589Q=	2022-08-03 16:49:11.67438+08	f			f	t	2022-08-03 16:29:21.927701+08	3	2022-08-03 16:29:21.929696+08	2022-08-03 16:49:11.675381+08	1	1	0	1	\N	\N	\N	test02	\N	\N	\N	test02	0	1	2
 pbkdf2_sha256$320000$gUZO8WQm9LmSHmQrO49U2Q$3NdLHjSj4irRLpVC4tTg8MnFEeJ/TZJMPpjHqayVnBc=	\N	f			f	t	2022-08-05 11:27:55.642666+08	5	2022-08-05 11:27:55.644661+08	2022-08-05 11:27:56.531942+08	1	\N	0	1	\N	\N	\N	test04	\N	\N	\N	test04	0	1	2
@@ -6019,6 +6288,10 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 185	LGGQ	lggq	613758753136ead10cacb961043c38407071a3b1	2022-08-09 15:26:19.670391+08
 129	GIEP	giep	c917d6f4326029abcd8d83d93c599e291d841370	2022-08-06 14:45:18.340948+08
 132	YCBI	ycbi	20cf26f26a9a9e80a665b4a67d77c82747b5db2e	2022-08-06 17:26:11.584778+08
+192	BPNL	bpnl	2365a8a13a5a938a0db8d65b7a3985a2fdbf8ad5	2022-08-12 14:07:36.143961+08
+202	FAEW	faew	600d2107943fae727b722e5b45a33967ba77d411	2022-08-15 13:51:54.307206+08
+204	UXKX	uxkx	dbd123d569b1f79fe0c0c2089e89d2cfd2a06c6e	2022-08-15 14:44:47.654915+08
+211	EZJF	ezjf	e1119adb790826290ce7274ced3cd9f8f7f02440	2022-08-16 20:47:14.72414+08
 \.
 
 
@@ -6103,6 +6376,24 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 41	ptms	0020_rename_caselog_testlog_alter_testlog_table	2022-08-09 13:53:03.700803+08
 42	ptms	0021_alter_job_cases_alter_job_env_alter_job_group_and_more	2022-08-09 15:55:47.21741+08
 43	ptms	0022_alter_testcase_expect	2022-08-09 16:51:25.054262+08
+44	ptms	0023_job_progress	2022-08-10 20:44:40.862766+08
+45	ptms	0024_job_target	2022-08-10 20:50:28.254006+08
+46	ptms	0025_job_isdt_job_isline_alter_job_params	2022-08-10 21:07:07.941244+08
+47	ptms	0026_job_product	2022-08-11 10:15:38.567325+08
+48	monitor	0003_online_uuid	2022-08-11 14:03:01.601932+08
+49	ptms	0003_job_uuid_joblog_uuid_protocolfield_uuid_and_more	2022-08-11 14:03:01.88841+08
+50	system	0002_config_uuid_dept_uuid_dictdata_uuid_dicttype_uuid_and_more	2022-08-11 14:03:02.431913+08
+51	monitor	0004_remove_online_uuid	2022-08-11 14:04:35.318066+08
+52	ptms	0004_remove_job_uuid_remove_joblog_uuid_and_more	2022-08-11 14:04:35.494161+08
+53	system	0003_remove_config_uuid_remove_dept_uuid_and_more	2022-08-11 14:04:35.929443+08
+54	ptms	0003_alter_job_target_alter_testcase_expect_and_more	2022-08-13 14:08:51.956421+08
+55	ptms	0004_rename_validtime_job_valid_time_job_end_time	2022-08-15 11:12:08.849485+08
+56	ptms	0005_rename_end_time_job_time_cost_and_more	2022-08-15 13:42:13.822725+08
+57	ptms	0006_rename_time_valid_job_validtime_remove_job_time_cost_and_more	2022-08-15 17:49:12.567473+08
+58	ptms	0007_remove_testcase_endtime_remove_testcase_starttime_and_more	2022-08-15 19:22:59.853292+08
+59	ptms	0008_alter_job_options_alter_joblog_options	2022-08-16 20:55:35.137478+08
+60	ptms	0009_rename_progress_job_percentage_alter_job_isdt_and_more	2022-08-17 17:40:55.770784+08
+61	ptms	0010_joblog_detail	2022-08-17 18:07:26.296095+08
 \.
 
 
@@ -6147,21 +6438,21 @@ SELECT pg_catalog.setval('public.api_ptms_joblog_id_seq', 1, false);
 -- Name: api_ptms_protocol_field_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_ptms_protocol_field_id_seq', 120, true);
+SELECT pg_catalog.setval('public.api_ptms_protocol_field_id_seq', 140, true);
 
 
 --
 -- Name: api_ptms_protocol_type_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_ptms_protocol_type_id_seq', 344, true);
+SELECT pg_catalog.setval('public.api_ptms_protocol_type_id_seq', 346, true);
 
 
 --
 -- Name: api_ptms_testcase_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_ptms_testcase_id_seq', 38, true);
+SELECT pg_catalog.setval('public.api_ptms_testcase_id_seq', 59, true);
 
 
 --
@@ -6203,7 +6494,7 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 103, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 136, true);
 
 
 --
@@ -6224,7 +6515,7 @@ SELECT pg_catalog.setval('public.api_system_notice_id_seq', 1, false);
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 1057, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 1228, true);
 
 
 --
@@ -6322,7 +6613,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 104, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 188, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 226, true);
 
 
 --
@@ -6336,7 +6627,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 25, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 43, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 61, true);
 
 
 --
