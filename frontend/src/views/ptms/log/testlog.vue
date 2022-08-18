@@ -250,7 +250,7 @@
 </template>
 
 <script setup name="TestLog">
-import { listTestLog } from "@/api/ptms/log/testcase";
+import { listTestLog } from "@/api/ptms/log/testlog";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -285,6 +285,7 @@ const data = reactive({
     page: 1,
     limit: 10,
     joblog: route.query.joblog,
+    testcase:route.query.testcase,
     jobName: undefined,
     tcNumber: undefined,
     protoName: undefined,

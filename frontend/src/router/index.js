@@ -145,14 +145,14 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/ptms/log-testcase',
+    path: '/ptms/log-testlog',
     component: Layout,
     hidden: true,
     permissions: ['ptms:log:list'],
     children: [
       {
         path: 'index',
-        component: () => import('@/views/ptms/log/testcase'),
+        component: () => import('@/views/ptms/log/testlog'),
         name: 'TestLog',
         meta: { cache: false, title: '日志详情', activeMenu: '/ptms/log' }
       }

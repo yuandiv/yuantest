@@ -245,7 +245,7 @@ function handleCommand(command, row) {
 function handleTestLog(row) {
   if (row.id) {
     router.push({
-      path: "/ptms/log-testcase/index",
+      path: "/ptms/log-testlog/index",
       query: { joblog: row.id },
     });
   }
