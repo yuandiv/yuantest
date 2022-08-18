@@ -543,7 +543,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/ptms/protocol/field/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/ptms/protocol/field/import",
 });
 
 // 列显隐信息
@@ -760,7 +760,7 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "ptms/protocol/field/export/",
+    "ptms/protocol/field/export",
     {
       ...queryParams.value,
     },

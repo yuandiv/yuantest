@@ -344,7 +344,7 @@ function handleExport() {
     {
       ...queryParams.value,
     },
-    `test_log_${new Date().getTime()}.xlsx`
+    `testlog_${new Date().getTime()}.xlsx`
   );
 }
 getList();
