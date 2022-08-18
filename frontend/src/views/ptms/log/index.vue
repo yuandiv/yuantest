@@ -147,15 +147,14 @@
               v-hasPermi="['ptms:log:remove']"
             ></el-button>
           </el-tooltip>
-          <el-tooltip content="日志详情" placement="top">
+          <el-tooltip content="详情" placement="top">
             <el-button
               type="text"
               icon="View"
               @click="handleTestLog(scope.row)"
-              v-hasPermi="['ptms:log:query']"
+              v-hasPermi="['ptms:log:detail']"
             ></el-button>
           </el-tooltip>
-          
         </template>
       </el-table-column>
     </el-table>
@@ -204,7 +203,6 @@ const data = reactive({
     page: 1,
     limit: 10,
     job: route.query.job,
-    type: undefined,
     status: undefined,
   },
 });

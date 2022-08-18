@@ -219,20 +219,20 @@
               v-hasPermi="['ptms:job:run']"
             ></el-button>
           </el-tooltip>
-          <el-tooltip content="任务详细" placement="top">
+          <el-tooltip content="详情" placement="top">
             <el-button
               type="text"
               icon="View"
               @click="handleView(scope.row)"
-              v-hasPermi="['ptms:job:query']"
+              v-hasPermi="['ptms:job:detail']"
             ></el-button>
           </el-tooltip>
-          <el-tooltip content="执行日志" placement="top">
+          <el-tooltip content="日志" placement="top">
             <el-button
               type="text"
               icon="Operation"
               @click="handleJobLog(scope.row)"
-              v-hasPermi="['ptms:job:query']"
+              v-hasPermi="['ptms:job:log']"
             ></el-button>
           </el-tooltip>
         </template>
@@ -534,7 +534,7 @@ const analysis = ref(false);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `任务编号`, visible: true },
+  { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
   { key: 3, label: `状态`, visible: true },
