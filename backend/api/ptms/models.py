@@ -9,17 +9,17 @@ class Job(CoreModel):
                             verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(
         max_length=128, verbose_name="任务分组", help_text="任务分组")
+    cases = models.TextField(verbose_name="执行用例", help_text="执行用例")
+    env = models.CharField(
+        max_length=256, verbose_name="执行环境", help_text="执行环境")
+    product = models.CharField(
+        max_length=256, null=True, blank=True, verbose_name="产品参数", help_text="产品参数")
+    params = models.CharField(
+        max_length=256, null=True, blank=True, verbose_name="比对参数", help_text="比对参数")
     isline = models.CharField(
         max_length=256, default="Y", verbose_name="是否按行匹配", help_text="是否按行匹配")
     isdt = models.CharField(max_length=256, default="N",
                             verbose_name="是否动态比对", help_text="是否动态比对")
-    params = models.CharField(
-        max_length=256, null=True, blank=True, verbose_name="比对参数", help_text="比对参数")
-    product = models.CharField(
-        max_length=256, null=True, blank=True, verbose_name="产品参数", help_text="产品参数")
-    cases = models.TextField(verbose_name="执行用例", help_text="执行用例")
-    env = models.CharField(
-        max_length=256, verbose_name="执行环境", help_text="执行环境")
     desc = models.CharField(max_length=256, null=True,
                             blank=True, verbose_name="任务描述", help_text="任务描述")
     policy = models.CharField(

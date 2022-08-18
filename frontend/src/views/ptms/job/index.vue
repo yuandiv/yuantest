@@ -86,16 +86,6 @@
           >删除</el-button
         >
       </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['ptms:job:export']"
-          >导出</el-button
-        >
-      </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
         @queryTable="getList"
@@ -259,7 +249,11 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="任务类型" prop="group">
-              <el-select v-model="form.group" placeholder="请选择">
+              <el-select
+                @change="jobGroupSelectChange"
+                v-model="form.group"
+                placeholder="请选择"
+              >
                 <el-option
                   v-for="dict in sys_job_group"
                   :key="dict.value"
@@ -270,7 +264,8 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row>
+
+        <el-row v-if="analysis">
           <el-col :span="12">
             <el-form-item label="按行匹配" prop="isline">
               <el-select
@@ -301,31 +296,6 @@
                   :value="dict.value"
                 />
               </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="params">
-              <template #label>
-                <span>
-                  比对参数
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        比对参数示例：{"ignore_string_case":False,"ignore_order":False}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.params"
-                type="textarea"
-                placeholder='请输入执行参数，如：{"ignore_string_case":False,"ignore_order":False}'
-              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -407,7 +377,33 @@
           </el-col>
         </el-row>
 
-        <el-row>
+        <el-row v-if="analysis">
+          <el-col :span="24">
+            <el-form-item prop="params">
+              <template #label>
+                <span>
+                  比对参数
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        比对参数示例：{"ignore_string_case":False,"ignore_order":False}
+                        <br />参数说明：参数请采用JSON格式
+                      </div>
+                    </template>
+                    <el-icon><question-filled /></el-icon>
+                  </el-tooltip>
+                </span>
+              </template>
+              <el-input
+                v-model="form.params"
+                type="textarea"
+                placeholder='请输入执行参数，如：{"ignore_string_case":False,"ignore_order":False}'
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-row v-if="analysis">
           <el-col :span="24">
             <el-form-item prop="target">
               <template #label>
@@ -523,6 +519,7 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const openView = ref(false);
+const analysis = ref(false);
 
 // 列显隐信息
 const columns = ref([
@@ -590,10 +587,10 @@ function reset() {
     group: undefined,
     isline: "Y",
     isdt: "N",
-    params: {},
+    params: undefined,
     cases: undefined,
-    env: {},
-    product: {},
+    env: undefined,
+    product: undefined,
     target: undefined,
     remark: undefined,
   };
@@ -729,16 +726,14 @@ function handleDelete(row) {
     })
     .catch(() => {});
 }
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "ptms/job/export",
-    {
-      ...queryParams.value,
-    },
-    `job_${new Date().getTime()}.xlsx`
-  );
-}
+/** 任务分组选中值发生变化时触发事件 */
+function jobGroupSelectChange(value) {
+  if (value == "0") {
+    analysis.value = true;
+  } else {
+    analysis.value = false;
+  }
+  }
 
 getList();
 </script>

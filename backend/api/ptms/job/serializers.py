@@ -4,9 +4,7 @@ from api.utils.serializers import CustomModelSerializer
 from api.ptms.models import Job
 
 class JobSerializer(CustomModelSerializer):
-    """
-    在线用户-序列化器
-    """
+    """任务序列化器"""
     class Meta:
         model = Job
         fields = "__all__"

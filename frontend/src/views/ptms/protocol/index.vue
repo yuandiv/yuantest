@@ -172,7 +172,7 @@
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[2].visible"
+        v-if="columns[4].visible"
         sortable
       >
         <template #default="scope">
@@ -183,7 +183,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[4].visible"
+        v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -191,7 +191,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[5].visible"
+        v-if="columns[6].visible"
         sortable
         width="160"
       >
