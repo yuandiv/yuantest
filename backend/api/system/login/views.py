@@ -3,7 +3,7 @@
 import base64
 import hashlib
 from django.contrib import auth
-from django.contrib.auth import login
+from django.contrib.auth import login,logout
 from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
@@ -13,6 +13,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
 from api.utils.json_response import JsonResponse
 from api.system.login.serializers import *
+from rest_framework.permissions import AllowAny
 from captcha.views import CaptchaStore, captcha_image
 
 class CaptchaView(APIView):
@@ -61,10 +62,10 @@ class LoginTokenView(TokenObtainPairView):
 
 class LogoutView(APIView):
     """退出接口"""
-
+    permission_classes = [AllowAny]
     def post(self, request):
+        logout(request)
         return JsonResponse(msg="注销成功")
-
 
 class ApiLogin(APIView):
     """接口文档的登录接口"""

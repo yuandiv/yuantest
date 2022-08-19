@@ -98,7 +98,7 @@
 
       <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="日志编号" width="80" align="center" prop="jobLogId" />
+         <el-table-column label="日志编号" width="80" align="center" prop="id" />
          <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true" />
          <el-table-column label="任务组名" align="center" prop="jobGroup" :show-overflow-tooltip="true">
             <template #default="scope">
@@ -132,17 +132,17 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.pageNum"
-         v-model:limit="queryParams.pageSize"
+         v-model:page="queryParams.page"
+         v-model:limit="queryParams.limit"
          @pagination="getList"
       />
 
-      <!-- 执行日志详细 -->
-      <el-dialog title="执行日志详细" v-model="open" width="700px" append-to-body>
+      <!-- 调度日志详细 -->
+      <el-dialog title="调度日志详细" v-model="open" width="700px" append-to-body>
          <el-form :model="form" label-width="100px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="日志序号：">{{ form.jobLogId }}</el-form-item>
+                  <el-form-item label="日志序号：">{{ form.id }}</el-form-item>
                   <el-form-item label="任务名称：">{{ form.jobName }}</el-form-item>
                </el-col>
                <el-col :span="12">
@@ -197,20 +197,18 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    dictName: undefined,
-    type: undefined,
     status: undefined
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询执行日志列表 */
+/** 查询调度日志列表 */
 function getList() {
   loading.value = true;
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    jobLogList.value = response.rows;
-    total.value = response.total;
+    jobLogList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -221,7 +219,7 @@ function handleClose() {
 }
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.pageNum = 1;
+  queryParams.value.page = 1;
   getList();
 }
 /** 重置按钮操作 */
@@ -232,7 +230,7 @@ function resetQuery() {
 }
 // 多选框选中数据
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.jobLogId);
+  ids.value = selection.map(item => item.id);
   multiple.value = !selection.length;
 }
 /** 详细按钮操作 */
@@ -242,7 +240,7 @@ function handleView(row) {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  proxy.$modal.confirm('是否确认删除执行日志编号为"' + ids.value + '"的数据项?').then(function () {
+  proxy.$modal.confirm('是否确认删除调度日志编号为"' + ids.value + '"的数据项?').then(function () {
     return delJobLog(ids.value);
   }).then(() => {
     getList();
@@ -251,7 +249,7 @@ function handleDelete(row) {
 }
 /** 清空按钮操作 */
 function handleClean() {
-  proxy.$modal.confirm("是否确认清空所有执行日志数据项?").then(function () {
+  proxy.$modal.confirm("是否确认清空所有调度日志数据项?").then(function () {
     return cleanJobLog();
   }).then(() => {
     getList();

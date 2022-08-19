@@ -19,7 +19,7 @@ const service = axios.create({
   // axios中请求配置有baseURL选项，表示请求URL公共部分
   baseURL: import.meta.env.VITE_APP_BASE_API,
   // 超时
-  timeout: 30000
+  timeout: 20000
 })
 
 // request拦截器
@@ -63,23 +63,22 @@ service.interceptors.request.use(config => {
   }
   return config
 }, error => {
-  console.log(error)
   Promise.reject(error)
 })
 
 // 响应拦截器
-service.interceptors.response.use(response => {
+service.interceptors.response.use(res => {
   // 未设置状态码则默认成功状态
-  const code = response.data.code || 200;
+  const code = res.data.code || 200;
   // 获取错误信息
-  const msg = errorCode[code] || response.data.msg || errorCode['default']
+  const msg = errorCode[code] || res.data.msg || errorCode['default']
   // 二进制数据则直接返回
-  if (response.request.responseType === 'blob' || response.request.responseType === 'arraybuffer') {
-    return response.data
+  if (res.request.responseType === 'blob' || res.request.responseType === 'arraybuffer') {
+    return res.data
   }
   switch (code) {
     case 200:
-      return Promise.resolve(response.data)
+      return Promise.resolve(res.data)
     case 401:
       if (!isRelogin.show) {
         isRelogin.show = true;
@@ -89,28 +88,26 @@ service.interceptors.response.use(response => {
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          removeToken(tokenKey.access)
-          removeToken(tokenKey.refresh)
-          location.href = '/index';
+          useUserStore().logOut().then(() => {
+            location.href = '/index';
+          })
         }).catch(() => {
           isRelogin.show = false;
-        })
+        });
       } else {
         removeToken(tokenKey.access)
         removeToken(tokenKey.refresh)
-        ElMessage({
-          message: msg,
-          type: 'error'
-        })
-        return Promise.reject(new Error(msg))
       };
+      return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
     case 500:
+      console.log('500')
       ElMessage({
         message: msg,
         type: 'error'
       })
       return Promise.reject(new Error(msg))
     default:
+      console.log('default')
       ElNotification.error({
         title: msg
       })
@@ -129,6 +126,7 @@ service.interceptors.response.use(response => {
     else if (message.includes("Request failed with status code")) {
       message = "系统接口" + message.substr(message.length - 3) + "异常";
     }
+    console.log('error')
     ElMessage({
       message: message,
       type: 'error',
