@@ -28,7 +28,7 @@ status = {
     'norun': '0',
     'runing': '1',
     'success': '2',
-    'blcok': '3',
+    'block': '3',
     'failed': '4',
 }
 
@@ -57,7 +57,6 @@ class Analysis():
         return actual
 
     def get_actual_online(self,):
-        product = json.loads(self.data['product'])
         pass
 
     def get_actual(self, case):
@@ -90,7 +89,7 @@ class Analysis():
         detail = ''
         try:
             acutal = self.get_actual(case)
-            params = json.loads(self.data['params'])
+            params = json.loads(self.data['params']) if self.data['params'] else {}
             if diff := DeepDiff(expect, acutal, **params):
                 if jsonpath(diff, '$..old_type') or jsonpath(diff, '$..new_type'):
                     type = err_type['type_err']
@@ -99,6 +98,7 @@ class Analysis():
             else:
                 state = status['success']
                 type = "SUCCESS"
+                detail = ''
         except:
             type = err_type['exception']
             state = status['block']
@@ -116,13 +116,7 @@ class Filtering():
         self.kwargs = kwargs
 
     def copy_file(self, file):
-        host = self.kwargs.get('host')
-        username = self.kwargs.get('username')
-        password = self.kwargs.get('password')
-        port = self.kwargs.get('port')
-        with SSH(host, username, password, port) as ssh:
-            res = ssh.cmd(f'll {file}')
-            pass
+        pass
 
     def upload_file(self, ssh):
         pass
@@ -134,23 +128,14 @@ class Filtering():
         pass
 
     def get_actual(self, case):
-        acutal = None
-        pcap = os.path.basename(case['pcap'])
-        ppcap = os.path.dirname(pcap) + '/'
-        with SSH(self.host, self.username, self.password, self.port) as ssh:
-            if (not pcap in ssh.ll(ppcap)):
-                return {'status': False, 'type': err_type['pcap_err'], 'actual': None, 'detail': 'Load pcap failed'}
-            if (not self.upload_file(ssh)):
-                return {'status': False, 'type': err_type['upload_err'], 'actual': None, 'detail': 'Upload file failed'}
-            if (self.send_pcap()):
-                acutal = self.get_hit_count()
-        return acutal
+        actual = self.get_hit_count()
+        return actual
 
     def check(self, case):
         state = status['runing']
         type = err_type['value_err']
         expect = case['expect']
-        actual = None
+        actual = 0
         detail = ''
         try:
             actual = self.get_actual(case)
@@ -159,6 +144,7 @@ class Filtering():
                 type = "SUCCESS"
             else:
                 state = status['failed']
+                type = err_type['value_err']
         except:
             state = status['block']
             type = err_type['exception']

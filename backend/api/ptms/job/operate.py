@@ -70,7 +70,7 @@ class RunJob(Operate):
             total_cases = len(self.cases)
             obj = self.get_obj(self.data)
             for case in self.cases:
-                self.update_testlog(startTime=datetime.now())
+                self.update_testlog(case,status=status['runing'] ,startTime=datetime.now())
                 case = obj.check(case)
                 i += 1
                 percentage = (i/total_cases)*100
@@ -78,7 +78,7 @@ class RunJob(Operate):
                 self.update_testlog(
                     case, status=case['status'], actual=case['actual'], detail=case['detail'], endTime=datetime.now())
         except:
-            self.update_job(status=status['blcok'])
-            self.update_joblog(status=status['blcok'])
+            self.update_job(status=status['block'])
+            self.update_joblog(status=status['block'])
         self.update_job(status=status['success'])
         self.update_joblog(endTime=datetime.now(), status=status['success'])
