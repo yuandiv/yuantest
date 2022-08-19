@@ -38,15 +38,15 @@ class Post(CoreModel):
 
 class Menu(CoreModel):
     parent = models.ForeignKey(to='Menu', on_delete=models.CASCADE, verbose_name="上级菜单", null=True, blank=True,db_constraint=False, help_text="上级菜单")
-    icon = models.CharField(max_length=64, verbose_name="菜单图标", null=True, blank=True, help_text="菜单图标")
+    icon = models.CharField(max_length=64, default="#", verbose_name="菜单图标", help_text="菜单图标")
     name = models.CharField(max_length=64, verbose_name="菜单名称", help_text="菜单名称")
     type = models.CharField(default='M', max_length=64, verbose_name="菜单类型", help_text="菜单类型")
     link = models.CharField(max_length=64, blank=True, null=True, verbose_name="是否外链", help_text="是否外链")
-    path = models.CharField(max_length=128, verbose_name="路由地址", null=True, blank=True, help_text="路由地址")
-    component = models.CharField(max_length=128, verbose_name="组件地址", null=True, blank=True, help_text="组件地址")
+    path = models.CharField(max_length=128, default="", verbose_name="路由地址", help_text="路由地址")
+    component = models.CharField(max_length=128, default="", verbose_name="组件地址", null=True, help_text="组件地址")
     cache = models.CharField(max_length=32, default="0", verbose_name="缓存状态", help_text="缓存状态")
-    visible = models.CharField(max_length=64, blank=True, null=True, verbose_name="显示状态", help_text="显示状态")
-    query = models.CharField(max_length=64, verbose_name="查询",null=True, blank=True, help_text="查询")  
+    visible = models.CharField(max_length=64, default="0", verbose_name="显示状态", help_text="显示状态")
+    query = models.CharField(max_length=64, default="", verbose_name="查询",null=True, help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
     nesting = models.BooleanField(blank=True, null=True, verbose_name="是否嵌套", help_text="是否嵌套") 
     redirect = models.CharField(max_length=128, verbose_name="是否重定向", null=True, blank=True, help_text="是否重定向")
@@ -220,9 +220,9 @@ class FileList(CoreModel):
         ordering = ('-createTime',)
 
 class Notice(CoreModel):
-    noticeTitle = models.CharField(max_length=64, verbose_name="公告标题", help_text="公告标题")
-    noticeType = models.CharField(max_length=32, verbose_name="公告类型", help_text="公告类型")
-    noticeContent = models.TextField(null=True, blank=True, verbose_name="公告内容", help_text="公告内容")
+    title = models.CharField(max_length=64, verbose_name="公告标题", help_text="公告标题")
+    type = models.CharField(max_length=32, verbose_name="公告类型", help_text="公告类型")
+    content = models.TextField(null=True, blank=True, verbose_name="公告内容", help_text="公告内容")
 
     class Meta:
         db_table = table_prefix + "system_notice"

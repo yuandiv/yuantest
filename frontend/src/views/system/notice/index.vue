@@ -1,9 +1,9 @@
 <template>
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="公告标题" prop="noticeTitle">
+         <el-form-item label="公告标题" prop="title">
             <el-input
-               v-model="queryParams.noticeTitle"
+               v-model="queryParams.title"
                placeholder="请输入公告标题"
                clearable
                @keyup.enter="handleQuery"
@@ -17,8 +17,8 @@
                @keyup.enter="handleQuery"
             />
          </el-form-item>
-         <el-form-item label="类型" prop="noticeType">
-            <el-select v-model="queryParams.noticeType" placeholder="公告类型" clearable>
+         <el-form-item label="类型" prop="type">
+            <el-select v-model="queryParams.type" placeholder="公告类型" clearable>
                <el-option
                   v-for="dict in sys_notice_type"
                   :key="dict.value"
@@ -68,16 +68,16 @@
 
       <el-table v-loading="loading" :data="noticeList" @selection-change="handleSelectionChange">
          <el-table-column type="selection" width="55" align="center" />
-         <el-table-column label="序号" align="center" prop="noticeId" width="100" />
+         <el-table-column label="序号" align="center" prop="id" width="100" />
          <el-table-column
             label="公告标题"
             align="center"
-            prop="noticeTitle"
+            prop="title"
             :show-overflow-tooltip="true"
          />
-         <el-table-column label="公告类型" align="center" prop="noticeType" width="100">
+         <el-table-column label="公告类型" align="center" prop="type" width="100">
             <template #default="scope">
-               <dict-tag :options="sys_notice_type" :value="scope.row.noticeType" />
+               <dict-tag :options="sys_notice_type" :value="scope.row.type" />
             </template>
          </el-table-column>
          <el-table-column label="状态" align="center" prop="status" width="100">
@@ -122,13 +122,13 @@
          <el-form ref="noticeRef" :model="form" :rules="rules" label-width="80px">
             <el-row>
                <el-col :span="12">
-                  <el-form-item label="公告标题" prop="noticeTitle">
-                     <el-input v-model="form.noticeTitle" placeholder="请输入公告标题" />
+                  <el-form-item label="公告标题" prop="title">
+                     <el-input v-model="form.title" placeholder="请输入公告标题" />
                   </el-form-item>
                </el-col>
                <el-col :span="12">
-                  <el-form-item label="公告类型" prop="noticeType">
-                     <el-select v-model="form.noticeType" placeholder="请选择">
+                  <el-form-item label="公告类型" prop="type">
+                     <el-select v-model="form.type" placeholder="请选择">
                         <el-option
                            v-for="dict in sys_notice_type"
                            :key="dict.value"
@@ -155,7 +155,7 @@
                         :rows="6"
                         type="textarea"
                         placeholder="请输入内容"
-                        v-model="form.noticeContent"
+                        v-model="form.content"
                      />
                   </el-form-item>
                </el-col>
@@ -192,13 +192,13 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    noticeTitle: undefined,
+    title: undefined,
     creator: undefined,
     status: undefined
   },
   rules: {
-    noticeTitle: [{ required: true, message: "公告标题不能为空", trigger: "blur" }],
-    noticeType: [{ required: true, message: "公告类型不能为空", trigger: "change" }]
+    title: [{ required: true, message: "公告标题不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "公告类型不能为空", trigger: "change" }]
   },
 });
 
@@ -208,8 +208,8 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listNotice(queryParams.value).then(response => {
-    noticeList.value = response.rows;
-    total.value = response.total;
+    noticeList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -221,10 +221,10 @@ function cancel() {
 /** 表单重置 */
 function reset() {
   form.value = {
-    noticeId: undefined,
-    noticeTitle: undefined,
-    noticeType: undefined,
-    noticeContent: undefined,
+    id: undefined,
+    title: undefined,
+    type: undefined,
+    content: undefined,
     status: "0"
   };
   proxy.resetForm("noticeRef");
@@ -241,7 +241,7 @@ function resetQuery() {
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  ids.value = selection.map(item => item.noticeId);
+  ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -254,8 +254,8 @@ function handleAdd() {
 /**修改按钮操作 */
 function handleUpdate(row) {
   reset();
-  const noticeId = row.noticeId || ids.value;
-  getNotice(noticeId).then(response => {
+  const id = row.id || ids.value;
+  getNotice(id).then(response => {
     form.value = response.data;
     open.value = true;
     title.value = "修改公告";
@@ -265,7 +265,7 @@ function handleUpdate(row) {
 function submitForm() {
   proxy.$refs["noticeRef"].validate(valid => {
     if (valid) {
-      if (form.value.noticeId != undefined) {
+      if (form.value.id != undefined) {
         updateNotice(form.value).then(response => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
@@ -283,7 +283,7 @@ function submitForm() {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const noticeIds = row.noticeId || ids.value
+  const noticeIds = row.id || ids.value
   proxy.$modal.confirm('是否确认删除公告编号为"' + noticeIds + '"的数据项？').then(function() {
     return delNotice(noticeIds);
   }).then(() => {
