@@ -237,7 +237,7 @@
               <el-input v-model="form.path" placeholder="请输入路由地址" />
             </el-form-item>
           </el-col>
-          <el-col :span="12" v-if="form.type == 'C'">
+          <el-col :span="12" v-if="form.type != 'F'">
             <el-form-item prop="component">
               <template #label>
                 <span>

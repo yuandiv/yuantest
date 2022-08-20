@@ -46,7 +46,7 @@ class Menu(CoreModel):
     component = models.CharField(max_length=128, default="", verbose_name="组件地址", null=True, help_text="组件地址")
     cache = models.CharField(max_length=32, default="0", verbose_name="缓存状态", help_text="缓存状态")
     visible = models.CharField(max_length=32, default="0", verbose_name="显示状态", help_text="显示状态")
-    query = models.CharField(max_length=64, default="", verbose_name="查询",null=True, help_text="查询")  
+    query = models.CharField(max_length=64, blank=True, null=True, verbose_name="查询", help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
     nesting = models.BooleanField(blank=True, null=True, verbose_name="是否嵌套", help_text="是否嵌套") 
     redirect = models.CharField(max_length=128, verbose_name="是否重定向", null=True, blank=True, help_text="是否重定向")
