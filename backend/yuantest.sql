@@ -1431,7 +1431,6 @@ CREATE TABLE public.api_system_dept (
     owner character varying(32),
     phone character varying(32),
     email character varying(32),
-    ancestors character varying(100),
     creator_id bigint,
     parent_id bigint
 );
@@ -1542,13 +1541,6 @@ COMMENT ON COLUMN public.api_system_dept.phone IS '联系电话';
 --
 
 COMMENT ON COLUMN public.api_system_dept.email IS '邮箱';
-
-
---
--- Name: COLUMN api_system_dept.ancestors; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_dept.ancestors IS '参数';
 
 
 --
@@ -2330,14 +2322,14 @@ CREATE TABLE public.api_system_menu (
     "searchValue" character varying(256),
     params character varying(256),
     remark text,
-    icon character varying(64),
+    icon character varying(64) NOT NULL,
     name character varying(64) NOT NULL,
     type character varying(64) NOT NULL,
     link character varying(64),
-    path character varying(128),
+    path character varying(128) NOT NULL,
     component character varying(128),
     cache character varying(32) NOT NULL,
-    visible character varying(64),
+    visible character varying(32) NOT NULL,
     query character varying(64),
     perms character varying(128),
     nesting boolean,
@@ -2560,9 +2552,9 @@ CREATE TABLE public.api_system_notice (
     "searchValue" character varying(256),
     params character varying(256),
     remark text,
-    "noticeTitle" character varying(64) NOT NULL,
-    "noticeType" character varying(32) NOT NULL,
-    "noticeContent" text,
+    title character varying(64) NOT NULL,
+    type character varying(32) NOT NULL,
+    content text,
     creator_id bigint
 );
 
@@ -2647,24 +2639,24 @@ COMMENT ON COLUMN public.api_system_notice.remark IS '备注信息';
 
 
 --
--- Name: COLUMN api_system_notice."noticeTitle"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_notice.title; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_notice."noticeTitle" IS '公告标题';
-
-
---
--- Name: COLUMN api_system_notice."noticeType"; Type: COMMENT; Schema: public; Owner: postgres
---
-
-COMMENT ON COLUMN public.api_system_notice."noticeType" IS '公告类型';
+COMMENT ON COLUMN public.api_system_notice.title IS '公告标题';
 
 
 --
--- Name: COLUMN api_system_notice."noticeContent"; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_notice.type; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_notice."noticeContent" IS '公告内容';
+COMMENT ON COLUMN public.api_system_notice.type IS '公告类型';
+
+
+--
+-- Name: COLUMN api_system_notice.content; Type: COMMENT; Schema: public; Owner: postgres
+--
+
+COMMENT ON COLUMN public.api_system_notice.content IS '公告内容';
 
 
 --
@@ -4368,9 +4360,9 @@ COPY public.api_system_config (id, "createTime", "updateTime", modifier, dept_be
 -- Data for Name: api_system_dept; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_dept (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, owner, phone, email, ancestors, creator_id, parent_id) FROM stdin;
-1	\N	\N	\N	\N	0	\N	\N	\N	\N	天元特通	\N	\N	\N	\N	\N	\N
-2	2022-08-03 09:23:44.63045+08	2022-08-03 09:23:44.631415+08	1	2	0	1	\N	\N	\N	产品测试	\N	\N	\N	\N	1	1
+COPY public.api_system_dept (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, owner, phone, email, creator_id, parent_id) FROM stdin;
+1	\N	\N	\N	\N	0	\N	\N	\N	\N	天元特通	\N	\N	\N	\N	\N
+2	2022-08-03 09:23:44.63045+08	2022-08-03 09:23:44.631415+08	1	2	0	1	\N	\N	\N	产品测试	\N	\N	\N	1	1
 \.
 
 
@@ -4407,9 +4399,9 @@ COPY public.api_system_dict_data (id, "createTime", "updateTime", modifier, dept
 9	2022-08-02 19:47:42.40827+08	2022-08-09 18:05:34.25321+08	1	\N	0	2	\N	\N	执行中状态	sys_job_status	\N	t	执行中	1	\N	primary	1
 30	2022-08-09 18:17:46.284743+08	2022-08-09 18:17:57.02881+08	1	\N	0	4	\N	\N	阻塞状态	sys_job_status	\N	t	阻塞	3	\N	warning	1
 31	2022-08-09 18:18:21.49761+08	2022-08-09 18:18:21.49761+08	1	\N	0	5	\N	\N	失败状态	sys_job_status	\N	t	失败	4	\N	danger	1
-11	2022-08-02 19:50:15.482021+08	2022-08-09 18:22:12.642476+08	1	\N	0	1	\N	\N	解析测试	sys_job_group	\N	t	解析测试	0	\N	primary	1
 12	2022-08-02 19:50:49.555272+08	2022-08-09 18:23:03.310591+08	1	\N	0	2	\N	\N	规则测试	sys_job_group	\N	t	规则测试	1	\N	success	1
 10	2022-08-02 19:48:24.872991+08	2022-08-13 17:36:25.931679+08	1	\N	0	3	\N	\N	完成状态	sys_job_status	\N	t	成功	2	\N	success	1
+11	2022-08-02 19:50:15.482021+08	2022-08-09 18:22:12.642476+08	1	\N	0	1	\N	\N	解析测试	sys_job_group	plain	t	解析测试	0	\N	primary	1
 \.
 
 
@@ -4580,6 +4572,40 @@ COPY public.api_system_login_log (id, "createTime", "updateTime", modifier, dept
 134	2022-08-18 15:50:08.02647+08	2022-08-18 15:50:08.02647+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 135	2022-08-18 17:21:17.195818+08	2022-08-18 17:21:17.195818+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 136	2022-08-18 19:18:46.289788+08	2022-08-18 19:18:46.289788+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+137	2022-08-19 09:29:33.045427+08	2022-08-19 09:29:33.045427+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+138	2022-08-19 11:03:32.987483+08	2022-08-19 11:03:32.987483+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+139	2022-08-19 11:03:45.058031+08	2022-08-19 11:03:45.058031+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+140	2022-08-19 11:30:57.812274+08	2022-08-19 11:30:57.812274+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+141	2022-08-19 11:55:46.104692+08	2022-08-19 11:55:46.104692+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+142	2022-08-19 13:48:15.361416+08	2022-08-19 13:48:15.361416+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+143	2022-08-19 13:48:29.496316+08	2022-08-19 13:48:29.496316+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+144	2022-08-19 13:58:51.609817+08	2022-08-19 13:58:51.609817+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+145	2022-08-19 14:02:20.572194+08	2022-08-19 14:02:20.572194+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+146	2022-08-19 14:02:34.003729+08	2022-08-19 14:02:34.003729+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+147	2022-08-19 14:16:09.487808+08	2022-08-19 14:16:09.487808+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+148	2022-08-19 14:16:16.218639+08	2022-08-19 14:16:16.218639+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+149	2022-08-19 14:25:57.328829+08	2022-08-19 14:25:57.328829+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+150	2022-08-19 14:26:15.321578+08	2022-08-19 14:26:15.321578+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+151	2022-08-19 14:27:04.388116+08	2022-08-19 14:27:04.388116+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+152	2022-08-19 14:27:15.686413+08	2022-08-19 14:27:15.686413+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+153	2022-08-19 14:40:24.472716+08	2022-08-19 14:40:24.472716+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+154	2022-08-19 14:40:34.234946+08	2022-08-19 14:40:34.234946+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+155	2022-08-19 14:44:17.634443+08	2022-08-19 14:44:17.634443+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+156	2022-08-19 14:44:23.828496+08	2022-08-19 14:44:23.828496+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+157	2022-08-19 14:47:12.524831+08	2022-08-19 14:47:12.524831+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+158	2022-08-19 14:56:12.464673+08	2022-08-19 14:56:12.464673+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+159	2022-08-19 14:56:20.095925+08	2022-08-19 14:56:20.095925+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+160	2022-08-19 16:00:16.382507+08	2022-08-19 16:00:16.382507+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Edge 104.0.1293	Edge 104.0.1293	Windows 10												1	1
+161	2022-08-19 16:00:21.642002+08	2022-08-19 16:00:21.642002+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+162	2022-08-19 16:02:53.809985+08	2022-08-19 16:02:53.809985+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+163	2022-08-19 16:13:02.225683+08	2022-08-19 16:13:02.226681+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+164	2022-08-19 16:16:35.380989+08	2022-08-19 16:16:35.38198+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+165	2022-08-19 16:20:02.827208+08	2022-08-19 16:20:02.827208+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+166	2022-08-20 09:57:13.471249+08	2022-08-20 09:57:13.471249+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+167	2022-08-20 11:53:12.202784+08	2022-08-20 11:53:12.202784+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+168	2022-08-20 14:24:16.916157+08	2022-08-20 14:24:16.916157+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+169	2022-08-20 17:13:12.327327+08	2022-08-20 17:13:12.327327+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
+170	2022-08-20 17:13:49.221727+08	2022-08-20 17:13:49.221727+08	\N	\N	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 \.
 
 
@@ -4598,64 +4624,73 @@ COPY public.api_system_menu (id, "createTime", "updateTime", modifier, dept_belo
 8	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	\N	1	0	1	\N	\N	\N	edit	参数设置	C	\N	config	system/config/index	0	0	\N	system:config:list	f	\N	1	1
 9	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	\N	1	0	1	\N	\N	\N	message	通知公告	C	\N	notice	system/notice/index	0	0	\N	system:notice:list	f	\N	1	1
 10	2022-07-13 14:20:33.826396+08	2022-07-13 14:20:33.826396+08	\N	1	0	1	\N	\N	\N	component	协议测试	M	\N	/ptms	Layout	0	0	\N	\N	t	noRedirect	1	\N
-58	2022-08-03 17:28:42.433305+08	2022-08-03 17:28:42.433305+08	1	\N	0	1	\N	\N	\N	\N	用例查询	F	1	\N	\N	0	0	\N	ptms:testcase:query	\N	\N	1	12
-61	2022-08-03 17:31:14.213793+08	2022-08-03 17:31:14.213793+08	1	\N	0	4	\N	\N	\N	\N	用例删除	F	1	\N	\N	0	0	\N	ptms:testcase:remove	\N	\N	1	12
-64	2022-08-03 17:34:32.341144+08	2022-08-03 17:34:32.341144+08	1	\N	0	1	\N	\N	\N	\N	任务查询	F	1	\N	\N	0	0	\N	ptms:job:query	\N	\N	1	13
-67	2022-08-03 17:36:31.927643+08	2022-08-03 17:36:31.927643+08	1	\N	0	4	\N	\N	\N	\N	任务删除	F	1	\N	\N	0	0	\N	ptms:job:remove	\N	\N	1	13
-59	2022-08-03 17:29:26.400538+08	2022-08-03 17:29:26.400538+08	1	\N	0	2	\N	\N	\N	\N	用例新增	F	1	\N	\N	0	0	\N	ptms:testcase:add	\N	\N	1	12
-62	2022-08-03 17:31:54.768302+08	2022-08-03 17:32:33.076997+08	1	\N	0	5	\N	\N	\N	\N	用例导入	F	1	\N	\N	0	0	\N	ptms:testcase:import	\N	\N	1	12
-65	2022-08-03 17:35:01.934444+08	2022-08-03 17:35:01.934444+08	1	\N	0	2	\N	\N	\N	\N	任务新增	F	1	\N	\N	0	0	\N	ptms:job:add	\N	\N	1	13
+58	2022-08-03 17:28:42.433305+08	2022-08-03 17:28:42.433305+08	1	\N	0	1	\N	\N	\N	#	用例查询	F	1		\N	0	0	\N	ptms:testcase:query	\N	\N	1	12
+61	2022-08-03 17:31:14.213793+08	2022-08-03 17:31:14.213793+08	1	\N	0	4	\N	\N	\N	#	用例删除	F	1		\N	0	0	\N	ptms:testcase:remove	\N	\N	1	12
+64	2022-08-03 17:34:32.341144+08	2022-08-03 17:34:32.341144+08	1	\N	0	1	\N	\N	\N	#	任务查询	F	1		\N	0	0	\N	ptms:job:query	\N	\N	1	13
+67	2022-08-03 17:36:31.927643+08	2022-08-03 17:36:31.927643+08	1	\N	0	4	\N	\N	\N	#	任务删除	F	1		\N	0	0	\N	ptms:job:remove	\N	\N	1	13
+38	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	岗位导出	F	1		\N	0	0	\N	system:post:export	\N	\N	1	6
+39	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	字典查询	F	1		\N	0	0	\N	system:dict:query	\N	\N	1	7
+40	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	字典新增	F	1		\N	0	0	\N	system:dict:add	\N	\N	1	7
+41	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	字典修改	F	1		\N	0	0	\N	system:dict:edit	\N	\N	1	7
+59	2022-08-03 17:29:26.400538+08	2022-08-03 17:29:26.400538+08	1	\N	0	2	\N	\N	\N	#	用例新增	F	1		\N	0	0	\N	ptms:testcase:add	\N	\N	1	12
+62	2022-08-03 17:31:54.768302+08	2022-08-03 17:32:33.076997+08	1	\N	0	5	\N	\N	\N	#	用例导入	F	1		\N	0	0	\N	ptms:testcase:import	\N	\N	1	12
+65	2022-08-03 17:35:01.934444+08	2022-08-03 17:35:01.934444+08	1	\N	0	2	\N	\N	\N	#	任务新增	F	1		\N	0	0	\N	ptms:job:add	\N	\N	1	13
+14	2022-08-03 09:17:24.9747+08	2022-08-03 10:23:58.478729+08	1	1	0	1	\N	\N	\N	#	用户查询	F	1		\N	0	0	\N	system:user:query	\N	\N	1	2
+15	2022-08-03 09:29:24.548782+08	2022-08-03 09:29:24.548782+08	1	1	0	1	\N	\N	\N	#	用户新增	F	1		\N	0	0	\N	system:user:add	\N	\N	1	2
 12	2022-08-02 20:07:46.945116+08	2022-08-09 09:51:57.946304+08	1	1	0	2	\N	\N	\N	tree-table	用例管理	C	1	testcase	ptms/testcase/index	0	0	\N	ptms:testcase:list	\N	\N	1	10
 13	2022-08-02 20:08:57.117645+08	2022-08-09 09:52:05.431686+08	1	1	0	3	\N	\N	\N	redis-list	任务管理	C	1	job	ptms/job/index	0	0	\N	ptms:job:list	\N	\N	1	10
+16	2022-08-03 09:30:11.49202+08	2022-08-03 09:30:46.973129+08	1	1	0	3	\N	\N	\N	#	用户修改	F	1		\N	0	0	\N	system:user:edit	\N	\N	1	2
 11	2022-08-02 20:03:21.660225+08	2022-08-09 10:04:03.067265+08	1	1	0	1	\N	\N	\N	edit	协议管理	C	1	protocol	ptms/protocol/index	0	0		ptms:protocol:list	\N	\N	1	10
-14	2022-08-03 09:17:24.9747+08	2022-08-03 10:23:58.478729+08	1	1	0	1	\N	\N	\N	\N	用户查询	F	1	\N	\N	0	0	\N	system:user:query	\N	\N	1	2
-15	2022-08-03 09:29:24.548782+08	2022-08-03 09:29:24.548782+08	1	1	0	1	\N	\N	\N	\N	用户新增	F	1	\N	\N	0	0	\N	system:user:add	\N	\N	1	2
-16	2022-08-03 09:30:11.49202+08	2022-08-03 09:30:46.973129+08	1	1	0	3	\N	\N	\N	\N	用户修改	F	1	\N	\N	0	0	\N	system:user:edit	\N	\N	1	2
-17	2022-08-03 09:31:16.08244+08	2022-08-03 09:31:16.08244+08	1	1	0	2	\N	\N	\N	\N	用户删除	F	1	\N	\N	0	0	\N	system:user:remove	\N	\N	1	2
-18	2022-08-03 15:19:36.2738+08	2022-08-03 15:19:36.2738+08	1	1	0	1	\N	\N	\N	\N	用户导出	F	1	\N	\N	0	0	\N	system:user:export	\N	\N	1	2
-19	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	用户导入	F	1	\N	\N	0	0	\N	system:user:import	\N	\N	1	2
-20	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	重置密码	F	1	\N	\N	0	0	\N	system:user:resetPwd	\N	\N	1	2
-21	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	角色查询	F	1	\N	\N	0	0	\N	system:role:query	\N	\N	1	3
-22	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	角色新增	F	1	\N	\N	0	0	\N	system:role:add	\N	\N	1	3
-23	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	角色修改	F	1	\N	\N	0	0	\N	system:role:edit	\N	\N	1	3
-24	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	角色删除	F	1	\N	\N	0	0	\N	system:role:remove	\N	\N	1	3
-25	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	角色导出	F	1	\N	\N	0	0	\N	system:role:export	\N	\N	1	3
-26	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	菜单查询	F	1	\N	\N	0	0	\N	system:menu:query	\N	\N	1	4
-27	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	菜单新增	F	1	\N	\N	0	0	\N	system:menu:add	\N	\N	1	4
-28	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	菜单修改	F	1	\N	\N	0	0	\N	system:menu:edit	\N	\N	1	4
-29	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	菜单删除	F	1	\N	\N	0	0	\N	system:menu:remove	\N	\N	1	4
-30	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	部门查询	F	1	\N	\N	0	0	\N	system:dept:query	\N	\N	1	5
-31	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	部门新增	F	1	\N	\N	0	0	\N	system:dept:add	\N	\N	1	5
-32	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	部门修改	F	1	\N	\N	0	0	\N	system:dept:edit	\N	\N	1	5
-33	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	部门删除	F	1	\N	\N	0	0	\N	system:dept:remove	\N	\N	1	5
-34	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	岗位查询	F	1	\N	\N	0	0	\N	system:post:query	\N	\N	1	6
-35	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	岗位新增	F	1	\N	\N	0	0	\N	system:post:add	\N	\N	1	6
-36	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	岗位修改	F	1	\N	\N	0	0	\N	system:post:edit	\N	\N	1	6
-37	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	岗位删除	F	1	\N	\N	0	0	\N	system:post:remove	\N	\N	1	6
-38	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	岗位导出	F	1	\N	\N	0	0	\N	system:post:export	\N	\N	1	6
-39	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	字典查询	F	1	\N	\N	0	0	\N	system:dict:query	\N	\N	1	7
-40	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	字典新增	F	1	\N	\N	0	0	\N	system:dict:add	\N	\N	1	7
-41	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	字典修改	F	1	\N	\N	0	0	\N	system:dict:edit	\N	\N	1	7
-42	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	字典删除	F	1	\N	\N	0	0	\N	system:dict:remove	\N	\N	1	7
-43	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	字典导出	F	1	\N	\N	0	0	\N	system:dict:export	\N	\N	1	7
-44	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	参数查询	F	1	\N	\N	0	0	\N	system:config:query	\N	\N	1	8
-45	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	参数新增	F	1	\N	\N	0	0	\N	system:config:add	\N	\N	1	8
-46	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	参数修改	F	1	\N	\N	0	0	\N	system:config:edit	\N	\N	1	8
-47	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	参数删除	F	1	\N	\N	0	0	\N	system:config:remove	\N	\N	1	8
-48	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	参数导出	F	1	\N	\N	0	0	\N	system:config:export	\N	\N	1	8
-49	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	公告查询	F	1	\N	\N	0	0	\N	system:notice:query	\N	\N	1	9
-50	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	公告新增	F	1	\N	\N	0	0	\N	system:notice:add	\N	\N	1	9
-51	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	公告新增	F	1	\N	\N	0	0	\N	system:notice:add	\N	\N	1	9
-52	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	公告修改	F	1	\N	\N	0	0	\N	system:notice:edit	\N	\N	1	9
-53	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	\N	公告删除	F	1	\N	\N	0	0	\N	system:notice:remove	\N	\N	1	9
-54	2022-08-03 16:13:59.319+08	2022-08-03 16:13:59.319+08	1	1	0	1	\N	\N	\N	\N	协议查询	F	1	\N	\N	0	0	\N	ptms:protocol:query	\N	\N	1	11
-55	2022-08-03 16:14:52.624392+08	2022-08-03 16:14:52.624392+08	1	1	0	2	\N	\N	\N	\N	协议新增	F	1	\N	\N	0	0	\N	ptms:protocol:add	\N	\N	1	11
-56	2022-08-03 16:15:27.133495+08	2022-08-03 16:15:27.133495+08	1	1	0	3	\N	\N	\N	\N	协议修改	F	1	\N	\N	0	0	\N	ptms:protocol:edit	\N	\N	1	11
-57	2022-08-03 16:16:10.056048+08	2022-08-03 16:16:10.057046+08	1	1	0	4	\N	\N	\N	\N	协议删除	F	1	\N	\N	0	0	\N	ptms:protocol:remove	\N	\N	1	11
-60	2022-08-03 17:30:18.10733+08	2022-08-03 17:30:18.10733+08	1	\N	0	3	\N	\N	\N	\N	用例修改	F	1	\N	\N	0	0	\N	ptms:testcase:edit	\N	\N	1	12
-63	2022-08-03 17:33:05.206817+08	2022-08-03 17:33:05.206817+08	1	\N	0	6	\N	\N	\N	\N	用例导出	F	1	\N	\N	0	0	\N	ptms:testcase:export	\N	\N	1	12
-66	2022-08-03 17:35:49.240363+08	2022-08-03 17:35:49.240363+08	1	\N	0	3	\N	\N	\N	\N	任务修改	F	1	\N	\N	0	0	\N	ptms:job:edit	\N	\N	1	13
+17	2022-08-03 09:31:16.08244+08	2022-08-03 09:31:16.08244+08	1	1	0	2	\N	\N	\N	#	用户删除	F	1		\N	0	0	\N	system:user:remove	\N	\N	1	2
+18	2022-08-03 15:19:36.2738+08	2022-08-03 15:19:36.2738+08	1	1	0	1	\N	\N	\N	#	用户导出	F	1		\N	0	0	\N	system:user:export	\N	\N	1	2
+19	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	用户导入	F	1		\N	0	0	\N	system:user:import	\N	\N	1	2
+20	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	重置密码	F	1		\N	0	0	\N	system:user:resetPwd	\N	\N	1	2
+21	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	角色查询	F	1		\N	0	0	\N	system:role:query	\N	\N	1	3
+22	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	角色新增	F	1		\N	0	0	\N	system:role:add	\N	\N	1	3
+23	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	角色修改	F	1		\N	0	0	\N	system:role:edit	\N	\N	1	3
+24	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	角色删除	F	1		\N	0	0	\N	system:role:remove	\N	\N	1	3
+25	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	角色导出	F	1		\N	0	0	\N	system:role:export	\N	\N	1	3
+26	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	菜单查询	F	1		\N	0	0	\N	system:menu:query	\N	\N	1	4
+27	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	菜单新增	F	1		\N	0	0	\N	system:menu:add	\N	\N	1	4
+28	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	菜单修改	F	1		\N	0	0	\N	system:menu:edit	\N	\N	1	4
+29	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	菜单删除	F	1		\N	0	0	\N	system:menu:remove	\N	\N	1	4
+30	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	部门查询	F	1		\N	0	0	\N	system:dept:query	\N	\N	1	5
+31	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	部门新增	F	1		\N	0	0	\N	system:dept:add	\N	\N	1	5
+32	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	部门修改	F	1		\N	0	0	\N	system:dept:edit	\N	\N	1	5
+33	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	部门删除	F	1		\N	0	0	\N	system:dept:remove	\N	\N	1	5
+34	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	岗位查询	F	1		\N	0	0	\N	system:post:query	\N	\N	1	6
+35	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	岗位新增	F	1		\N	0	0	\N	system:post:add	\N	\N	1	6
+36	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	岗位修改	F	1		\N	0	0	\N	system:post:edit	\N	\N	1	6
+37	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	岗位删除	F	1		\N	0	0	\N	system:post:remove	\N	\N	1	6
+42	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	字典删除	F	1		\N	0	0	\N	system:dict:remove	\N	\N	1	7
+43	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	字典导出	F	1		\N	0	0	\N	system:dict:export	\N	\N	1	7
+44	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	参数查询	F	1		\N	0	0	\N	system:config:query	\N	\N	1	8
+45	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	参数新增	F	1		\N	0	0	\N	system:config:add	\N	\N	1	8
+46	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	参数修改	F	1		\N	0	0	\N	system:config:edit	\N	\N	1	8
+47	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	参数删除	F	1		\N	0	0	\N	system:config:remove	\N	\N	1	8
 72	2022-08-09 14:21:17.211007+08	2022-08-09 14:51:35.483649+08	1	\N	0	4	\N	\N	\N	link	日志管理	C	1	log	ptms/log/index	0	0	\N	ptms:log:list	\N	\N	1	10
+48	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	参数导出	F	1		\N	0	0	\N	system:config:export	\N	\N	1	8
+49	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	公告查询	F	1		\N	0	0	\N	system:notice:query	\N	\N	1	9
+50	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	公告新增	F	1		\N	0	0	\N	system:notice:add	\N	\N	1	9
+51	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	公告新增	F	1		\N	0	0	\N	system:notice:add	\N	\N	1	9
+52	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	公告修改	F	1		\N	0	0	\N	system:notice:edit	\N	\N	1	9
+53	2022-08-03 15:25:20.020143+08	2022-08-03 15:25:20.020143+08	1	1	0	1	\N	\N	\N	#	公告删除	F	1		\N	0	0	\N	system:notice:remove	\N	\N	1	9
+54	2022-08-03 16:13:59.319+08	2022-08-03 16:13:59.319+08	1	1	0	1	\N	\N	\N	#	协议查询	F	1		\N	0	0	\N	ptms:protocol:query	\N	\N	1	11
+55	2022-08-03 16:14:52.624392+08	2022-08-03 16:14:52.624392+08	1	1	0	2	\N	\N	\N	#	协议新增	F	1		\N	0	0	\N	ptms:protocol:add	\N	\N	1	11
+56	2022-08-03 16:15:27.133495+08	2022-08-03 16:15:27.133495+08	1	1	0	3	\N	\N	\N	#	协议修改	F	1		\N	0	0	\N	ptms:protocol:edit	\N	\N	1	11
+57	2022-08-03 16:16:10.056048+08	2022-08-03 16:16:10.057046+08	1	1	0	4	\N	\N	\N	#	协议删除	F	1		\N	0	0	\N	ptms:protocol:remove	\N	\N	1	11
+60	2022-08-03 17:30:18.10733+08	2022-08-03 17:30:18.10733+08	1	\N	0	3	\N	\N	\N	#	用例修改	F	1		\N	0	0	\N	ptms:testcase:edit	\N	\N	1	12
+63	2022-08-03 17:33:05.206817+08	2022-08-03 17:33:05.206817+08	1	\N	0	6	\N	\N	\N	#	用例导出	F	1		\N	0	0	\N	ptms:testcase:export	\N	\N	1	12
+66	2022-08-03 17:35:49.240363+08	2022-08-03 17:35:49.240363+08	1	\N	0	3	\N	\N	\N	#	任务修改	F	1		\N	0	0	\N	ptms:job:edit	\N	\N	1	13
+76	2022-08-20 14:48:35.242109+08	2022-08-20 14:48:35.242109+08	1	\N	0	1	\N	\N	\N	online	在线用户	C	1	online	monitor/online/index	0	0		monitor:online:list	\N	\N	1	73
+77	2022-08-20 14:49:50.531413+08	2022-08-20 14:49:50.531413+08	1	\N	0	2	\N	\N	\N	druid	数据监控	C	1	druid	monitor/druid/index	0	0		monitor:druid:list	\N	\N	1	73
+78	2022-08-20 14:50:42.890699+08	2022-08-20 14:50:42.890699+08	1	\N	0	2	\N	\N	\N	server	服务监控	C	1	server	monitor/server/index	0	0		monitor:server:list	\N	\N	1	73
+79	2022-08-20 14:51:32.409832+08	2022-08-20 15:08:00.861897+08	1	\N	0	3	\N	\N	\N	redis	缓存监控	C	1	cache	monitor/cache/index	0	0		monitor:cache:list	\N	\N	1	73
+80	2022-08-20 14:52:32.339391+08	2022-08-20 15:08:10.842963+08	1	\N	0	4	\N	\N	\N	redis-list	缓存列表	C	1	cacheList	monitor/cache/list	0	0		monitor:cache:list	\N	\N	1	73
+73	2022-08-20 12:05:57.522662+08	2022-08-20 12:05:57.522662+08	1	\N	0	2	\N	\N	\N	monitor	系统监控	M	1	/monitor	Layout	0	0		\N	\N	\N	1	\N
+81	2022-08-20 17:15:30.779342+08	2022-08-20 17:15:30.779342+08	1	\N	0	1	\N	\N	\N	edit	日志管理	M	1	log	Layout	0	0	\N	\N	\N	\N	1	73
+82	2022-08-20 17:17:02.4132+08	2022-08-20 17:17:02.4132+08	1	\N	0	1	\N	\N	\N	form	操作日志	C	1	operlog	monitor/operlog/index	0	0	\N	monitor:operlog:list	\N	\N	1	81
+83	2022-08-20 17:17:51.846962+08	2022-08-20 17:17:51.846962+08	1	\N	0	2	\N	\N	\N	logininfor	登录日志	C	1	logininfor	monitor/logininfor/index	0	0	\N	monitor:logininfor:list	\N	\N	1	81
 \.
 
 
@@ -4663,7 +4698,9 @@ COPY public.api_system_menu (id, "createTime", "updateTime", modifier, dept_belo
 -- Data for Name: api_system_notice; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_notice (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, "noticeTitle", "noticeType", "noticeContent", creator_id) FROM stdin;
+COPY public.api_system_notice (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, title, type, content, creator_id) FROM stdin;
+1	2022-08-19 10:25:26.413789+08	2022-08-19 10:25:26.413789+08	1	\N	0	1	\N	\N	\N	sfsfds	1	sfsfdsdfs	1
+2	2022-08-19 10:25:38.904428+08	2022-08-19 10:25:43.209764+08	1	\N	1	1	\N	\N	\N	ccd	2	xcvxvxvxcv	1
 \.
 
 
@@ -5681,48 +5718,90 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 626	2022-08-04 17:26:58.992452+08	2022-08-04 17:26:59.026391+08	\N	2	True	1	\N	\N	\N	协议信息表	/ptms/protocol/type/	{'name': '329', 'type': '329', 'status': '0', 'remark': '329'}	POST	\N	127.0.0.1	Chrome 103.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	2
 1025	2022-08-09 15:49:52.148734+08	2022-08-09 15:49:52.148734+08	\N	\N	0	1	\N	\N	\N	定时任务表	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
 990	2022-08-08 14:32:21.549193+08	2022-08-08 14:32:21.617012+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/70/	{'id': 70, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 14:30:56', 'updateTime': '2022-08-08 14:30:56', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'nested', 'name': '协议管理', 'type': 'M', 'link': '1', 'path': '/protocol', 'component': None, 'cache': '0', 'visible': '0', 'query': None, 'perms': None, 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1267	2022-08-19 14:44:16.98325+08	2022-08-19 14:44:17.642234+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'vsze', 'id': 269}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 991	2022-08-08 14:34:07.387576+08	2022-08-08 14:34:07.433453+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/11/	{'id': 11, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:03:21', 'updateTime': '2022-08-02 20:06:19', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'edit', 'name': '协议管理', 'type': 'C', 'link': '1', 'path': 'protocol', 'component': 'ptms/protocol/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'ptms:protocol:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 70}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1268	2022-08-19 14:44:23.140169+08	2022-08-19 14:44:23.836291+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'xnpn', 'id': 270}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 992	2022-08-08 14:34:20.977946+08	2022-08-08 14:34:21.027178+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/68/	{'id': 68, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 13:49:02', 'updateTime': '2022-08-08 13:55:35', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'eye-open', 'name': '协议解析', 'type': 'C', 'link': '1', 'path': 'analysis', 'component': 'ptms/analysis/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'pmts:analysis:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 70}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1269	2022-08-19 14:47:11.246565+08	2022-08-19 14:53:55.585921+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 993	2022-08-08 14:34:34.674889+08	2022-08-08 14:34:34.724757+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/69/	{'id': 69, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 13:51:23', 'updateTime': '2022-08-08 13:55:40', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'shopping', 'name': '数据筛选', 'type': 'C', 'link': '1', 'path': 'filter', 'component': 'ptms/filter/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'pmts:filter:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 70}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1270	2022-08-19 14:56:11.638357+08	2022-08-19 14:56:12.48063+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wgjs', 'id': 280}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 994	2022-08-08 14:35:53.831417+08	2022-08-08 14:35:53.880225+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/70/	{'id': 70, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 14:30:56', 'updateTime': '2022-08-08 14:32:21', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'nested', 'name': '协议管理', 'type': 'M', 'link': '1', 'path': '/', 'component': None, 'cache': '0', 'visible': '0', 'query': None, 'perms': None, 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1271	2022-08-19 14:56:19.413208+08	2022-08-19 15:58:17.121623+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 996	2022-08-08 14:40:36.043081+08	2022-08-08 14:40:36.090653+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/70/	{'id': 70, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 14:30:56', 'updateTime': '2022-08-08 14:35:53', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'nested', 'name': '协议管理', 'type': 'M', 'link': '1', 'path': 'protocol', 'component': None, 'cache': '0', 'visible': '0', 'query': None, 'perms': None, 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1272	2022-08-19 16:00:15.671402+08	2022-08-19 16:00:16.391184+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'jieu', 'id': 290}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 997	2022-08-08 14:41:24.258177+08	2022-08-08 14:41:24.308162+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/11/	{'id': 11, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:03:21', 'updateTime': '2022-08-08 14:34:07', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'edit', 'name': '协议信息', 'type': 'C', 'link': '1', 'path': 'protocol', 'component': 'ptms/protocol/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'ptms:protocol:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 70}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1273	2022-08-19 16:00:20.875066+08	2022-08-19 16:00:21.654967+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'lprv', 'id': 291}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 998	2022-08-08 14:45:39.531578+08	2022-08-08 14:45:39.580406+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/11/	{'id': 11, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:03:21', 'updateTime': '2022-08-08 14:41:24', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'edit', 'name': '协议信息', 'type': 'C', 'link': '1', 'path': 'protocol', 'component': 'ptms/protocol/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'ptms:protocol:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1274	2022-08-19 16:02:53.148948+08	2022-08-19 16:11:24.251239+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 999	2022-08-08 14:45:59.144627+08	2022-08-08 14:45:59.197682+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/68/	{'id': 68, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 13:49:02', 'updateTime': '2022-08-08 14:34:21', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'eye-open', 'name': '协议解析', 'type': 'C', 'link': '1', 'path': 'analysis', 'component': 'ptms/analysis/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'pmts:analysis:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1275	2022-08-19 16:13:01.539337+08	2022-08-19 16:16:23.99387+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
 1000	2022-08-08 14:46:07.008846+08	2022-08-08 14:46:07.058062+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/69/	{'id': 69, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-08 13:51:23', 'updateTime': '2022-08-08 14:34:34', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'shopping', 'name': '数据筛选', 'type': 'C', 'link': '1', 'path': 'filter', 'component': 'ptms/filter/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'pmts:filter:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1276	2022-08-19 16:16:34.664636+08	2022-08-19 16:16:35.389279+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'qknh', 'id': 299}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1010	2022-08-09 09:51:57.877785+08	2022-08-09 09:51:57.964257+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/12/	{'id': 12, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:07:46', 'updateTime': '2022-08-08 13:55:50', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'tree-table', 'name': '用例管理', 'type': 'C', 'link': '1', 'path': 'testcase', 'component': 'ptms/testcase/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:testcase:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1277	2022-08-19 16:20:02.117993+08	2022-08-19 16:20:02.841172+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dsop', 'id': 301}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1011	2022-08-09 09:52:05.389808+08	2022-08-09 09:52:05.44264+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/13/	{'id': 13, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:08:57', 'updateTime': '2022-08-08 13:52:01', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'redis-list', 'name': '任务管理', 'type': 'C', 'link': '1', 'path': 'job', 'component': 'ptms/job/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:job:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1278	2022-08-20 09:37:21.487916+08	2022-08-20 09:37:21.487916+08	\N	\N	True	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 1012	2022-08-09 09:54:27.1578+08	2022-08-09 09:54:27.19568+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 10, 'name': '字段信息', 'icon': 'button', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'ptms/protocol/field', 'path': 'protocol', 'perms': 'ptms/protocol:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1279	2022-08-20 09:57:04.650873+08	2022-08-20 09:57:04.69276+08	\N	\N	False	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ujoj', 'id': 304}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '验证码过期'}	\N
 1013	2022-08-09 09:57:04.087758+08	2022-08-09 09:57:04.139667+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/71/	{'id': 71, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-09 09:54:27', 'updateTime': '2022-08-09 09:54:27', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'button', 'name': '字段信息', 'type': 'C', 'link': '1', 'path': 'field', 'component': 'ptms/field/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms/field:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1280	2022-08-20 09:57:12.607561+08	2022-08-20 09:57:13.482254+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'uhhx', 'id': 305}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1015	2022-08-09 10:04:03.033358+08	2022-08-09 10:04:03.078236+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/11/	{'id': 11, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 20:03:21', 'updateTime': '2022-08-08 14:45:39', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'edit', 'name': '协议管理', 'type': 'C', 'link': '1', 'path': 'protocol', 'component': 'ptms/protocol/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'ptms:protocol:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1281	2022-08-20 11:53:11.490621+08	2022-08-20 11:53:12.223727+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ndrj', 'id': 306}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1017	2022-08-09 10:55:53.404517+08	2022-08-09 10:55:53.711719+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ueev', 'id': 149}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1018	2022-08-09 13:48:02.574595+08	2022-08-09 13:48:02.574595+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1282	2022-08-20 12:00:05.032353+08	2022-08-20 12:00:05.059583+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': '系统监控', 'icon': 'monitor', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'monitor'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1019	2022-08-09 13:52:27.944922+08	2022-08-09 13:52:28.373778+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'caba', 'id': 158}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1283	2022-08-20 12:00:16.796692+08	2022-08-20 12:00:16.824685+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': '系统监控', 'icon': 'monitor', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'monitor'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1020	2022-08-09 14:21:17.187563+08	2022-08-09 14:21:17.222856+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 10, 'name': '日志管理', 'icon': 'link', 'type': 'C', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'log', 'component': 'ptms/log/index', 'perms': 'ptms:log:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1284	2022-08-20 12:00:21.362646+08	2022-08-20 12:00:21.39061+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': '系统监控', 'icon': 'monitor', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'monitor'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1021	2022-08-09 14:46:39.489597+08	2022-08-09 14:46:39.540176+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/72/	{'id': 72, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-09 14:21:17', 'updateTime': '2022-08-09 14:21:17', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 4, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'link', 'name': '日志管理', 'type': 'C', 'link': '1', 'path': 'log', 'component': 'ptms/log/job', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:log:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1285	2022-08-20 12:00:50.907821+08	2022-08-20 12:00:50.935709+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': '系统监控', 'icon': 'monitor', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'monitor'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1022	2022-08-09 14:51:35.447918+08	2022-08-09 14:51:35.499653+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/72/	{'id': 72, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-09 14:21:17', 'updateTime': '2022-08-09 14:46:39', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 4, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'link', 'name': '日志管理', 'type': 'C', 'link': '1', 'path': 'log', 'component': 'ptms/log/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:log:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 10}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1286	2022-08-20 12:00:56.012755+08	2022-08-20 12:00:56.044389+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': '系统监控', 'icon': 'monitor', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'monitor'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1023	2022-08-09 14:53:05.214806+08	2022-08-09 14:53:05.549129+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'oooh', 'id': 174}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1287	2022-08-20 12:05:57.487898+08	2022-08-20 14:24:09.502699+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 1024	2022-08-09 15:47:35.561255+08	2022-08-09 15:47:35.606138+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/run	{'data': 3}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='方法 “PUT” 不被允许。', code='method_not_allowed')}	1
+1288	2022-08-20 14:24:16.221234+08	2022-08-20 14:24:16.923648+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'jnri', 'id': 307}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1026	2022-08-09 15:52:45.344459+08	2022-08-09 15:52:45.408755+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'adsdss', 'group': '0', 'params': 'line_mode=Ture,', 'cases': 'AAA_BBB', 'env': "host='1.1.1.1'", 'status': '0', 'remark': '元数据测试'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1289	2022-08-20 14:24:58.974372+08	2022-08-20 14:24:59.007799+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': '', 'name': 'aa', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'ss'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1027	2022-08-09 15:52:49.645263+08	2022-08-09 15:52:49.678548+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'adsdss', 'group': '0', 'params': 'line_mode=Ture,', 'cases': 'AAA_BBB', 'env': "host='1.1.1.1'", 'status': '0', 'remark': '元数据测试'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1290	2022-08-20 14:25:04.011521+08	2022-08-20 14:25:04.055405+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/74/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 1028	2022-08-09 15:52:56.696389+08	2022-08-09 15:52:56.729301+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'adsdss', 'group': '0', 'params': 'line_mode=Ture,', 'cases': 'AAA_BBB', 'env': "host='1.1.1.1'", 'status': '0', 'remark': '元数据测试'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1291	2022-08-20 14:41:09.033961+08	2022-08-20 14:41:09.061593+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 0, 'name': 'ss', 'icon': 'textarea', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'sss'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'parent': [ErrorDetail(string='无效主键 “0” － 对象不存在。', code='does_not_exist')]}}	1
 1029	2022-08-09 15:53:00.842183+08	2022-08-09 15:53:00.888056+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'adsdss', 'group': '0', 'params': 'line_mode=Ture,', 'cases': 'AAA_BBB', 'env': "host='1.1.1.1'", 'status': '0', 'remark': '元数据测试'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1292	2022-08-20 14:45:15.077338+08	2022-08-20 14:45:15.115241+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': None, 'name': 'a', 'icon': 'cascader', 'type': 'M', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'a'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1030	2022-08-09 15:53:05.334338+08	2022-08-09 15:53:05.34631+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'adsdss', 'group': '0', 'params': 'line_mode=Ture,', 'cases': 'AAA_BBB', 'env': "host='1.1.1.1'", 'status': '0', 'remark': '元数据测试'}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string="Token 'exp' claim has expired", code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string="Token 'exp' claim has expired", code='token_not_valid')}]}}	\N
+1293	2022-08-20 14:45:22.777931+08	2022-08-20 14:45:22.817541+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/75/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 1031	2022-08-09 15:53:12.918495+08	2022-08-09 15:53:13.228582+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'iozx', 'id': 186}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1294	2022-08-20 14:48:35.21219+08	2022-08-20 14:48:35.266046+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 73, 'name': '在线用户', 'icon': 'online', 'type': 'C', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/online/index', 'path': 'online', 'perms': 'monitor:online:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1032	2022-08-09 15:53:37.784128+08	2022-08-09 15:53:37.820956+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'a', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'name': [ErrorDetail(string='具有 任务名称 的 定时任务表 已存在。', code='unique')], 'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1295	2022-08-20 14:49:50.465287+08	2022-08-20 14:49:50.543884+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 73, 'name': '数据监控', 'icon': 'druid', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/druid/index', 'path': 'druid', 'perms': 'monitor:druid:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1033	2022-08-09 15:53:44.253395+08	2022-08-09 15:53:44.289958+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'aaaaa', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'group': [ErrorDetail(string='具有 任务分组 的 定时任务表 已存在。', code='unique')]}}	1
+1296	2022-08-20 14:50:42.85679+08	2022-08-20 14:50:42.905659+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 73, 'name': '服务监控', 'icon': 'server', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/server/index', 'perms': 'monitor:server:list', 'path': 'server'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1034	2022-08-09 15:55:19.841144+08	2022-08-09 15:55:19.973076+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'aaaaa', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_ptms_job_group_7bb2d448_uniq"\\nDETAIL:  键值"("group")=(0)" 已经存在\\n'}	1
+1297	2022-08-20 14:51:32.383901+08	2022-08-20 14:51:32.420803+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': None, 'name': '缓存监控', 'icon': 'redis', 'type': 'C', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/cache/index', 'path': 'cache', 'perms': 'monitor:cache:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1035	2022-08-09 15:55:24.787957+08	2022-08-09 15:55:24.837242+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'aaaaa', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_ptms_job_group_7bb2d448_uniq"\\nDETAIL:  键值"("group")=(0)" 已经存在\\n'}	1
+1298	2022-08-20 14:52:32.312464+08	2022-08-20 14:52:32.374299+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': None, 'name': '缓存列表', 'icon': 'redis-list', 'type': 'C', 'sort': 4, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/cache/list', 'path': 'cacheList', 'perms': 'monitor:cache:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1036	2022-08-09 15:55:28.79826+08	2022-08-09 15:55:28.851122+08	\N	\N	False	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'aaaaa', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_ptms_job_group_7bb2d448_uniq"\\nDETAIL:  键值"("group")=(0)" 已经存在\\n'}	1
+1299	2022-08-20 14:55:16.486022+08	2022-08-20 14:55:16.602312+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/79/	{'id': 79, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-20 14:51:32', 'updateTime': '2022-08-20 14:51:32', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'redis', 'name': '缓存监控', 'type': 'C', 'link': '1', 'path': '/cache', 'component': 'monitor/cache/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'monitor:cache:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 73}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'query': [ErrorDetail(string='该字段不能为空。', code='blank')]}}	1
 1037	2022-08-09 15:55:50.784009+08	2022-08-09 15:55:50.817274+08	\N	\N	True	1	\N	\N	\N	定时任务表	/ptms/job/	{'name': 'aaaaa', 'group': '0', 'params': '11111', 'cases': '22222', 'env': '33333', 'status': '0', 'remark': '4444'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1300	2022-08-20 14:55:25.838594+08	2022-08-20 14:55:25.876535+08	\N	\N	False	1	\N	\N	\N	菜单表	/system/menu/79/	{'id': 79, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-20 14:51:32', 'updateTime': '2022-08-20 14:51:32', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'redis', 'name': '缓存监控', 'type': 'C', 'link': '1', 'path': '/cache', 'component': 'monitor/cache/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'monitor:cache:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 73}	PUT	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'query': [ErrorDetail(string='该字段不能为空。', code='blank')]}}	1
 1043	2022-08-09 16:41:39.007895+08	2022-08-09 16:41:39.048977+08	\N	\N	True	1	\N	\N	\N	字段信息表	/ptms/protocol/field/	{'protocol': 342, 'name': 'sfssfdsfd', 'sdx': 'sfsdfds', 'type': 'sfds', 'length': '334', 'tshark': 'ssfdds', 'desc': 'sfds', 'isjx': 'N', 'istl': 'N', 'issx': 'Y', 'sort': 0, 'status': '0', 'remark': 'sfsfds', 'demo': 'sfdsds'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1301	2022-08-20 15:08:00.830423+08	2022-08-20 15:08:00.878725+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/79/	{'id': 79, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-20 14:51:32', 'updateTime': '2022-08-20 14:51:32', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'redis', 'name': '缓存监控', 'type': 'C', 'link': '1', 'path': '/cache', 'component': 'monitor/cache/index', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'monitor:cache:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 73}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 1044	2022-08-09 16:51:52.398909+08	2022-08-09 16:51:52.434267+08	\N	\N	False	1	\N	\N	\N	用例信息表	/ptms/testcase/	{'number': 'a', 'field': 118, 'pcap': 'a', 'status': '0', 'remark': 'a', 'rule': 'a'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'number': [ErrorDetail(string='具有 用例编号 的 用例信息表 已存在。', code='unique')], 'expect': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
+1302	2022-08-20 15:08:10.810018+08	2022-08-20 15:08:10.854896+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/80/	{'id': 80, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-20 14:52:32', 'updateTime': '2022-08-20 14:52:32', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 4, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'redis-list', 'name': '缓存列表', 'type': 'C', 'link': '1', 'path': '/cacheList', 'component': 'monitor/cache/list', 'cache': '0', 'visible': '0', 'query': '', 'perms': 'monitor:cache:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 73}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 1045	2022-08-09 17:15:26.363752+08	2022-08-09 17:15:26.659792+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'iovd', 'id': 187}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1303	2022-08-20 16:16:32.677961+08	2022-08-20 16:16:32.677961+08	\N	\N	True	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 1046	2022-08-09 18:05:08.728414+08	2022-08-09 18:05:08.780561+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/8/	{'id': 8, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:44:31', 'updateTime': '2022-08-02 19:44:31', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': '未执行状态', 'type': 'sys_job_status', 'tagClass': None, 'default': True, 'label': '未执行', 'value': '0', 'isDefault': None, 'tagType': 'default', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1304	2022-08-20 16:16:39.252961+08	2022-08-20 17:13:12.38115+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'luue', 'id': 308}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1047	2022-08-09 18:05:34.208749+08	2022-08-09 18:05:34.264172+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/9/	{'id': 9, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:47:42', 'updateTime': '2022-08-02 19:47:42', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': '执行中状态', 'type': 'sys_job_status', 'tagClass': None, 'default': True, 'label': '执行中', 'value': '1', 'isDefault': None, 'tagType': 'primary', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1305	2022-08-20 17:13:42.627445+08	2022-08-20 17:13:49.233661+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wifw', 'id': 311}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1048	2022-08-09 18:16:23.615403+08	2022-08-09 18:16:23.911578+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'eplr', 'id': 188}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1306	2022-08-20 17:15:30.756439+08	2022-08-20 17:15:30.790276+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 73, 'name': '日志管理', 'icon': 'edit', 'type': 'M', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'Layout', 'path': 'log'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1049	2022-08-09 18:17:05.376544+08	2022-08-09 18:17:05.434713+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/10/	{'id': 10, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:48:24', 'updateTime': '2022-08-02 19:48:24', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 3, 'searchValue': None, 'params': None, 'remark': '完成状态', 'type': 'sys_job_status', 'tagClass': None, 'default': True, 'label': '完成', 'value': '2', 'isDefault': None, 'tagType': 'success', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
+1307	2022-08-20 17:17:02.385549+08	2022-08-20 17:17:02.425287+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 81, 'name': '操作日志', 'icon': 'form', 'type': 'C', 'sort': 1, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'operlog', 'perms': 'monitor:operlog:list', 'component': 'monitor/operlog/index'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1050	2022-08-09 18:17:46.266792+08	2022-08-09 18:17:46.297709+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '阻塞', 'value': '3', 'tagType': 'default', 'sort': 4, 'status': '0', 'remark': '阻塞状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1308	2022-08-20 17:17:51.822691+08	2022-08-20 17:17:51.858155+08	\N	\N	True	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 81, 'name': '登录日志', 'icon': 'logininfor', 'type': 'C', 'sort': 2, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'component': 'monitor/logininfor/index', 'perms': 'monitor:logininfor:list', 'path': 'logininfor'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1051	2022-08-09 18:17:56.982899+08	2022-08-09 18:17:57.040777+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/30/	{'id': 30, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-09 18:17:46', 'updateTime': '2022-08-09 18:17:46', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 4, 'searchValue': None, 'params': None, 'remark': '阻塞状态', 'type': 'sys_job_status', 'tagClass': None, 'default': True, 'label': '阻塞', 'value': '3', 'isDefault': None, 'tagType': 'warning', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 1052	2022-08-09 18:18:21.469687+08	2022-08-09 18:18:21.514565+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '失败', 'value': '4', 'tagType': 'danger', 'sort': 5, 'status': '0', 'remark': '失败状态', 'type': 'sys_job_status'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 1053	2022-08-09 18:22:12.599003+08	2022-08-09 18:22:12.653323+08	\N	\N	True	1	\N	\N	\N	字典表	/system/dict/data/11/	{'id': 11, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-08-02 19:50:15', 'updateTime': '2022-08-02 19:50:15', 'modifier': '1', 'dept_belong_id': None, 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': '解析测试', 'type': 'sys_job_group', 'tagClass': None, 'default': True, 'label': '解析测试', 'value': '0', 'isDefault': None, 'tagType': 'primary', 'creator': 1}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
@@ -5900,6 +5979,44 @@ COPY public.api_system_operation_log (id, "createTime", "updateTime", modifier, 
 1226	2022-08-18 17:21:16.52062+08	2022-08-18 17:21:17.205959+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cdtb', 'id': 225}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 1227	2022-08-18 17:44:48.536008+08	2022-08-18 19:18:36.01539+08	\N	\N	False	1	\N	\N	\N	用例执行日志表	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
 1228	2022-08-18 19:18:45.59608+08	2022-08-18 19:18:46.297512+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'uqai', 'id': 226}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1229	2022-08-19 09:29:20.634581+08	2022-08-19 09:29:20.634581+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1230	2022-08-19 09:29:32.277576+08	2022-08-19 09:29:33.056396+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'yhcq', 'id': 227}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1231	2022-08-19 10:25:26.393954+08	2022-08-19 10:25:26.435123+08	\N	\N	True	1	\N	\N	\N	系统公告表	/system/notice/	{'title': 'sfsfds', 'type': '1', 'content': 'sfsfdsdfs', 'status': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1232	2022-08-19 10:25:38.887767+08	2022-08-19 10:25:38.914636+08	\N	\N	True	1	\N	\N	\N	系统公告表	/system/notice/	{'title': 'ccd', 'type': '2', 'content': 'xcvxvxvxcv', 'status': '0'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+1233	2022-08-19 10:25:43.180846+08	2022-08-19 10:47:19.700171+08	\N	\N	False	1	\N	\N	\N	系统公告表	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1234	2022-08-19 11:03:32.310972+08	2022-08-19 11:03:39.872422+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	1
+1235	2022-08-19 11:03:44.402693+08	2022-08-19 11:03:45.065986+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'mshf', 'id': 230}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1236	2022-08-19 11:30:33.438247+08	2022-08-19 11:30:34.129871+08	\N	\N	False	1	\N	\N	\N		/system/login	{'username': 'test01', 'password': '***********', 'captcha': 'hgxt', 'id': 231}	POST	\N	127.0.0.1	Edge 104.0.1293	401	Windows 10	{'code': 401, 'msg': ErrorDetail(string='账号/密码不正确', code='no_active_account')}	\N
+1237	2022-08-19 11:30:57.151517+08	2022-08-19 11:54:57.14819+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1238	2022-08-19 11:55:45.406261+08	2022-08-19 13:36:29.742552+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1239	2022-08-19 13:45:43.309699+08	2022-08-19 13:45:43.309699+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1240	2022-08-19 13:45:44.414535+08	2022-08-19 13:45:44.414535+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1241	2022-08-19 13:46:15.0541+08	2022-08-19 13:46:15.0541+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1242	2022-08-19 13:46:18.778465+08	2022-08-19 13:46:18.778465+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1243	2022-08-19 13:46:21.902518+08	2022-08-19 13:46:21.902518+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1244	2022-08-19 13:46:25.241833+08	2022-08-19 13:46:25.24283+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1245	2022-08-19 13:46:46.116077+08	2022-08-19 13:46:46.116077+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1246	2022-08-19 13:46:52.657504+08	2022-08-19 13:46:52.658502+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1247	2022-08-19 13:46:55.88392+08	2022-08-19 13:46:55.88492+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1248	2022-08-19 13:46:58.590582+08	2022-08-19 13:46:58.590582+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1249	2022-08-19 13:47:01.982712+08	2022-08-19 13:47:01.982712+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1250	2022-08-19 13:47:06.591875+08	2022-08-19 13:47:06.591875+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
+1251	2022-08-19 13:48:07.846223+08	2022-08-19 13:48:07.846223+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1252	2022-08-19 13:48:14.605954+08	2022-08-19 13:48:15.369396+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'bfrj', 'id': 238}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1266	2022-08-19 14:40:33.529045+08	2022-08-19 14:42:57.348939+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
+1253	2022-08-19 13:48:28.775467+08	2022-08-19 13:58:10.297953+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1254	2022-08-19 13:58:50.895539+08	2022-08-19 14:02:12.02569+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1255	2022-08-19 14:02:19.866664+08	2022-08-19 14:02:20.580076+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'lbyt', 'id': 242}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1256	2022-08-19 14:02:33.233558+08	2022-08-19 14:04:04.282333+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1257	2022-08-19 14:10:25.322407+08	2022-08-19 14:10:25.322407+08	\N	\N	False	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1258	2022-08-19 14:16:08.764875+08	2022-08-19 14:16:09.494791+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'wixk', 'id': 255}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1259	2022-08-19 14:16:15.551124+08	2022-08-19 14:25:51.212619+08	\N	\N	False	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	500	Windows 10	{'code': 500, 'msg': ErrorDetail(string='身份认证信息未提供。', code='not_authenticated')}	\N
+1260	2022-08-19 14:25:56.66354+08	2022-08-19 14:25:57.338797+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'rrss', 'id': 258}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1261	2022-08-19 14:26:14.650488+08	2022-08-19 14:26:54.999901+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	1
+1262	2022-08-19 14:27:03.612386+08	2022-08-19 14:27:09.55893+08	\N	\N	True	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	1
+1263	2022-08-19 14:27:14.959736+08	2022-08-19 14:27:15.694392+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'dvyb', 'id': 261}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
+1264	2022-08-19 14:40:20.768263+08	2022-08-19 14:40:20.768263+08	\N	\N	True	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Edge 104.0.1293	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
+1265	2022-08-19 14:40:23.788427+08	2022-08-19 14:40:24.480306+08	\N	\N	True	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'umup', 'id': 262}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 \.
 
 
@@ -6026,7 +6143,7 @@ COPY public.api_system_role_menu (id, role_id, menu_id) FROM stdin;
 
 COPY public.api_system_users (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, email, mobile, avatar, name, gender, creator_id, dept_id) FROM stdin;
 pbkdf2_sha256$390000$V1eUY2rDOlb1yNMgqSgSxJ$RRvBLatWmQuFdEY9Z43xcqz6h/FbI8V7QWuOFUCrc4I=	2022-08-17 20:42:27.93615+08	f			f	t	2022-08-03 09:25:22+08	2	2022-08-03 09:25:22.594755+08	2022-08-17 20:42:27.937148+08	1	1	0	1	\N	\N	\N	test01	\N	\N	\N	test01	2	1	2
-pbkdf2_sha256$390000$RFCn5C2xX2oneRbQbT7VhL$LI74cMRe25REcGfmx2g7/IzO9rn8n4oGrhEgnzDTm6I=	2022-08-18 19:18:46.284553+08	t	Z	Y	t	t	2022-07-07 17:38:19+08	1	\N	2022-08-18 19:18:46.28555+08	\N	1	0	0	\N	\N	超级管理员	superadmin	superadmin@vip.com	\N	\N	超级管理员	1	\N	\N
+pbkdf2_sha256$390000$RFCn5C2xX2oneRbQbT7VhL$LI74cMRe25REcGfmx2g7/IzO9rn8n4oGrhEgnzDTm6I=	2022-08-20 17:13:43.432124+08	t	Z	Y	t	t	2022-07-07 17:38:19+08	1	\N	2022-08-20 17:13:43.433119+08	\N	1	0	0	\N	\N	超级管理员	superadmin	superadmin@vip.com	\N	\N	超级管理员	1	\N	\N
 pbkdf2_sha256$320000$Gp0DifXbMygGqms3vZD0xD$aEK1dP1380YrJDM/Q8i3N0TEXw6y/n9U13MY46ASuNk=	\N	f			f	t	2022-08-05 11:25:01.416189+08	4	2022-08-05 11:25:01.417187+08	2022-08-05 11:25:01.726401+08	1	\N	0	1	\N	\N	\N	test03	\N		\N	test03	1	1	2
 pbkdf2_sha256$320000$prd6uV9QBjz3nW78vR0UMy$+1J4anHuQ77xianX5gh1vrV2tJSeOzTkFe4lXSW589Q=	2022-08-03 16:49:11.67438+08	f			f	t	2022-08-03 16:29:21.927701+08	3	2022-08-03 16:29:21.929696+08	2022-08-03 16:49:11.675381+08	1	1	0	1	\N	\N	\N	test02	\N	\N	\N	test02	0	1	2
 pbkdf2_sha256$320000$gUZO8WQm9LmSHmQrO49U2Q$3NdLHjSj4irRLpVC4tTg8MnFEeJ/TZJMPpjHqayVnBc=	\N	f			f	t	2022-08-05 11:27:55.642666+08	5	2022-08-05 11:27:55.644661+08	2022-08-05 11:27:56.531942+08	1	\N	0	1	\N	\N	\N	test04	\N	\N	\N	test04	0	1	2
@@ -6292,6 +6409,55 @@ COPY public.captcha_captchastore (id, challenge, response, hashkey, expiration) 
 202	FAEW	faew	600d2107943fae727b722e5b45a33967ba77d411	2022-08-15 13:51:54.307206+08
 204	UXKX	uxkx	dbd123d569b1f79fe0c0c2089e89d2cfd2a06c6e	2022-08-15 14:44:47.654915+08
 211	EZJF	ezjf	e1119adb790826290ce7274ced3cd9f8f7f02440	2022-08-16 20:47:14.72414+08
+228	DKTY	dkty	65edf25c486506defa0594809919e5ca3997a07a	2022-08-19 10:48:27.224715+08
+234	NPXH	npxh	4b29910804a8d5471d90a178d3b38e7204f0517e	2022-08-19 11:59:12.465933+08
+235	XIBP	xibp	8098952aad350e791fb9e3bf02341920321cea53	2022-08-19 13:37:03.929618+08
+236	AIJA	aija	ee09f18d28e5c3d98a13837450780bd7d3c8ba0f	2022-08-19 13:47:41.498091+08
+237	IYHF	iyhf	1dc7737675c22a8f59e16ce6b215302192d00a90	2022-08-19 13:49:06.514737+08
+241	YGOE	ygoe	c542758a87e3259fc49d54b57baf043fcf858470	2022-08-19 14:00:06.083395+08
+244	GTEQ	gteq	bf2b7b0e7ad3314a8f2c12d058e457b088a88bd3	2022-08-19 14:05:09.288717+08
+245	IMOR	imor	f0558a43760b2f08d2c961ea8e8f4ea821934d34	2022-08-19 14:11:27.514905+08
+246	PLOE	ploe	b96a0e38f0beb04b953587d546ed253cb0e2fb5d	2022-08-19 14:12:16.874176+08
+247	AGFW	agfw	efe73588be9f10f6df6f7b0a869106474403fd98	2022-08-19 14:12:18.947992+08
+248	VZPF	vzpf	84d2ff7e206d3891d5ca88b14ff3a88e9dc4eda9	2022-08-19 14:12:52.90547+08
+249	NVGC	nvgc	40733493314dc825c412697f31f60fa7d8a198c1	2022-08-19 14:14:34.936215+08
+250	XWFM	xwfm	92bde08d9243b23ec7b749ef0ec2b065128315ab	2022-08-19 14:14:36.789675+08
+251	NYRK	nyrk	760e1db6739b8d30715bd38846ef9c5db430c4f7	2022-08-19 14:15:40.98626+08
+252	EGKI	egki	b3db014b9fb51ee0aeb2d9765be18d3424a5815c	2022-08-19 14:15:42.676509+08
+253	WLZR	wlzr	9f01801b6d8e5c96e5fa4dc153b38c07eb9772a1	2022-08-19 14:16:13.11677+08
+254	KUCX	kucx	3f37a3227047681f7a280d00cc477a8afbc130c7	2022-08-19 14:16:15.017986+08
+303	INMN	inmn	39b8ea84c9fbc70fe78db22be91729814717d5f9	2022-08-20 09:38:18.478901+08
+257	JBUV	jbuv	a629d42522bf82345fa336d123d5af86c51a22c5	2022-08-19 14:22:58.079259+08
+309	TMEY	tmey	03bc25082faf3439dc172ce1dc7320bcc91023fc	2022-08-20 17:07:36.02128+08
+310	ENGI	engi	752cca8983a7874e0df98f399bd0661fea253cff	2022-08-20 17:14:12.360206+08
+264	GRZM	grzm	a849126626d3bdf5a8c81a2ab17f9cbeb23cff2a	2022-08-19 14:43:21.82558+08
+265	ACKJ	ackj	05b396bf25705832a40ad8088af1821140a30046	2022-08-19 14:43:57.407782+08
+266	JTMN	jtmn	2282e6a2477e520b8a03f4195dd98e873ed8577f	2022-08-19 14:43:58.043284+08
+267	OLYB	olyb	85c6bab694894128fe983d71a477499677b7d40e	2022-08-19 14:44:40.343788+08
+268	ULBR	ulbr	9f6c39d956e2396fecb7343456b18f9c1b8a0da7	2022-08-19 14:44:40.919949+08
+272	SQEE	sqee	ba5ed1af0fb12b3a1020043ceb7000a64b2a3044	2022-08-19 14:54:22.405979+08
+273	HOLH	holh	75904312b0ebf06127b24d342cd9294058c22d5f	2022-08-19 14:54:39.265794+08
+274	PLGZ	plgz	d651ae1c7f65acd2587d9f89c0d7d46c5dfdde71	2022-08-19 14:54:46.359013+08
+275	ORLH	orlh	afc076f759823c3e8c4c80a6ccbe77422c4ed6f7	2022-08-19 14:54:50.968086+08
+276	LSZJ	lszj	93b7abccdbb40c0b182121683fafeeaf1297ae30	2022-08-19 14:54:57.666388+08
+277	IDAJ	idaj	ad7f1eb6dd17c357a5896436f65d4d0ee18ee85e	2022-08-19 14:56:09.517981+08
+278	ZOYX	zoyx	596f00fbce97fd7a87af6b6cf07603e7948040bb	2022-08-19 14:56:48.517138+08
+279	VJJK	vjjk	d1f406ebad3a38ad0060d4b745b5b77d1dd24c6c	2022-08-19 14:56:49.466741+08
+282	GTHC	gthc	cd6252994583ec9db328bea6bd05f854fe378103	2022-08-19 15:58:26.235091+08
+283	GSVK	gsvk	a5f89d310e9d74390453bc314013a791432b9b58	2022-08-19 15:59:17.812739+08
+284	EEMR	eemr	5b76093fbdeb91a500a2a1a6f06a8fb13c73c343	2022-08-19 15:59:18.564153+08
+285	CQJM	cqjm	e4a469e7e4246b18c1ddebad850f1cffac2c91eb	2022-08-19 16:00:06.913855+08
+286	NKOQ	nkoq	862ba0513363d34924a75128170d5c138bd17465	2022-08-19 16:00:07.648776+08
+287	QYRN	qyrn	c6e6e1d888cce6e3f89e85cb7e043ad69b93e769	2022-08-19 16:00:37.016223+08
+288	JHUD	jhud	6bfaf626cd3848bc11396d45f7fe91b5770e2ae6	2022-08-19 16:00:37.869443+08
+289	HJOL	hjol	9f3dd3306244fcaf2c98539210b98241d2242afd	2022-08-19 16:00:51.23848+08
+293	VVUC	vvuc	d2ddc64dcbf14b23299f0a80eece4f071d55e015	2022-08-19 16:11:58.92954+08
+294	WABN	wabn	acecbafff6c050a84954614d7f7ba0889a476d16	2022-08-19 16:12:23.452423+08
+295	GNVI	gnvi	906cf7b0eb5c933843793147a297d8f60fa5bf4e	2022-08-19 16:12:24.996916+08
+297	IOSJ	iosj	4d91021d72553885b1248f2a1263489017be33f5	2022-08-19 16:16:46.325698+08
+298	EZXA	ezxa	fdaa21f5926130e23465d6d8c7a5e2072efbc2e1	2022-08-19 16:17:24.376245+08
+300	TDUH	tduh	299f17901ce452c482bda7f37d9dcc479c424ff6	2022-08-19 16:18:57.032142+08
+302	BUEN	buen	1768e7fb38d63f1f055732df1416280aa9cfbf64	2022-08-19 16:19:24.149502+08
 \.
 
 
@@ -6394,6 +6560,12 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 59	ptms	0008_alter_job_options_alter_joblog_options	2022-08-16 20:55:35.137478+08
 60	ptms	0009_rename_progress_job_percentage_alter_job_isdt_and_more	2022-08-17 17:40:55.770784+08
 61	ptms	0010_joblog_detail	2022-08-17 18:07:26.296095+08
+62	system	0002_alter_menu_icon	2022-08-19 10:04:58.588679+08
+63	system	0003_alter_menu_component_alter_menu_path_and_more	2022-08-19 10:15:51.278263+08
+64	system	0004_rename_noticecontent_notice_content_and_more	2022-08-19 10:23:32.000755+08
+65	system	0005_remove_dept_ancestors	2022-08-19 16:52:16.661169+08
+66	system	0006_alter_menu_visible	2022-08-20 11:30:44.62202+08
+67	system	0007_alter_menu_query	2022-08-20 15:06:35.246029+08
 \.
 
 
@@ -6494,28 +6666,28 @@ SELECT pg_catalog.setval('public.api_system_file_list_id_seq', 1, false);
 -- Name: api_system_login_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 136, true);
+SELECT pg_catalog.setval('public.api_system_login_log_id_seq', 170, true);
 
 
 --
 -- Name: api_system_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_menu_id_seq', 72, true);
+SELECT pg_catalog.setval('public.api_system_menu_id_seq', 83, true);
 
 
 --
 -- Name: api_system_notice_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_notice_id_seq', 1, false);
+SELECT pg_catalog.setval('public.api_system_notice_id_seq', 2, true);
 
 
 --
 -- Name: api_system_operation_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 1228, true);
+SELECT pg_catalog.setval('public.api_system_operation_log_id_seq', 1308, true);
 
 
 --
@@ -6613,7 +6785,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 104, true);
 -- Name: captcha_captchastore_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 226, true);
+SELECT pg_catalog.setval('public.captcha_captchastore_id_seq', 311, true);
 
 
 --
@@ -6627,7 +6799,7 @@ SELECT pg_catalog.setval('public.django_content_type_id_seq', 25, true);
 -- Name: django_migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 61, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 67, true);
 
 
 --

@@ -4,7 +4,7 @@ Request工具类
 import json
 
 import requests
-from django.conf import settings
+from django.core.cache import cache
 from django.contrib.auth.models import AbstractBaseUser
 from django.contrib.auth.models import AnonymousUser
 from django.urls.resolvers import ResolverMatch
@@ -144,6 +144,35 @@ def get_os(request, ):
     ua_string = request.META['HTTP_USER_AGENT']
     user_agent = parse(ua_string)
     return user_agent.get_os()
+
+def get_login_location(request, *args, **kwargs):
+    """
+    获取ip 登录位置
+    :param request:
+    :param args:
+    :param kwargs:
+    :return:
+    """
+    import requests
+    import eventlet  # 导入eventlet这个模块
+    request_ip = get_request_ip(request)
+    # 从缓存中获取
+    location = cache.get(request_ip)
+    if location:
+        return location
+    # 通过api 获取，再缓存redis
+    try:
+        eventlet.monkey_patch(thread=False)  # 必须加这条代码
+        with eventlet.Timeout(2, False):  # 设置超时时间为2秒
+            apiurl = "http://whois.pconline.com.cn/ip.jsp?ip=%s" % request_ip
+            r = requests.get(apiurl)
+            content = r.content.decode('GBK')
+            location = str(content).replace('\r', '').replace('\n', '')[:64]
+            cache.set(request_ip, location, 86400)
+            return location
+    except Exception as e:
+        pass
+    return ""
 
 
 def get_verbose_name(queryset=None, view=None, model=None):
