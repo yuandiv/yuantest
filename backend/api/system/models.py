@@ -45,7 +45,7 @@ class Menu(CoreModel):
     path = models.CharField(max_length=128, default="", verbose_name="路由地址", help_text="路由地址")
     component = models.CharField(max_length=128, default="", verbose_name="组件地址", null=True, help_text="组件地址")
     cache = models.CharField(max_length=32, default="0", verbose_name="缓存状态", help_text="缓存状态")
-    visible = models.CharField(max_length=64, default="0", verbose_name="显示状态", help_text="显示状态")
+    visible = models.CharField(max_length=32, default="0", verbose_name="显示状态", help_text="显示状态")
     query = models.CharField(max_length=64, default="", verbose_name="查询",null=True, help_text="查询")  
     perms = models.CharField(max_length=128, verbose_name="权限标识", null=True, blank=True, help_text="权限标识")
     nesting = models.BooleanField(blank=True, null=True, verbose_name="是否嵌套", help_text="是否嵌套") 
@@ -87,7 +87,6 @@ class Dept(CoreModel):
     owner = models.CharField(max_length=32, verbose_name="负责人", null=True, blank=True, help_text="负责人")
     phone = models.CharField(max_length=32, verbose_name="联系电话", null=True, blank=True, help_text="联系电话")
     email = models.EmailField(max_length=32, verbose_name="邮箱", null=True, blank=True, help_text="邮箱")
-    ancestors = models.CharField(max_length=100, verbose_name="参数", blank=True,null=True, help_text="参数")
     parent = models.ForeignKey(to='Dept', on_delete=models.CASCADE, default=None, verbose_name="上级部门",db_constraint=False, null=True, blank=True, help_text="上级部门")
 
     class Meta:
@@ -120,6 +119,18 @@ class Role(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
+class Config(CoreModel):
+    name = models.CharField(default="", max_length=100, verbose_name="参数名称", help_text="参数名称")
+    key = models.CharField(default="", max_length=100, verbose_name="参数键名", help_text="参数键名")
+    value = models.CharField(default="", max_length=50, verbose_name="参数键值", help_text="参数键值")
+    type = models.CharField(default="", max_length=50, verbose_name="系统内置", help_text="系统内置")
+
+    class Meta:
+        db_table = table_prefix + "system_config"
+        verbose_name = '系统配置表'
+        verbose_name_plural = verbose_name
+        ordering = ('id',)
+
 class WhiteList(CoreModel):
     url = models.CharField(max_length=200, help_text="url地址", verbose_name="url")
     METHOD_CHOICES = (
@@ -136,18 +147,6 @@ class WhiteList(CoreModel):
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
-
-class Config(CoreModel):
-    name = models.CharField(default="", max_length=100, verbose_name="参数名称", help_text="参数名称")
-    key = models.CharField(default="", max_length=100, verbose_name="参数键名", help_text="参数键名")
-    value = models.CharField(default="", max_length=50, verbose_name="参数键值", help_text="参数键值")
-    type = models.CharField(default="", max_length=50, verbose_name="系统内置", help_text="系统内置")
-
-    class Meta:
-        db_table = table_prefix + "system_config"
-        verbose_name = '系统配置表'
-        verbose_name_plural = verbose_name
-        ordering = ('id',)
 
 class LoginLog(CoreModel):
     LOGIN_TYPE_CHOICES = (

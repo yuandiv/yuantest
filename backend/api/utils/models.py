@@ -20,6 +20,7 @@ class CoreModel(models.Model):
     createTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="创建时间",verbose_name="创建时间")
     updateTime = models.DateTimeField(auto_now=True, null=True, blank=True, help_text="修改时间", verbose_name="修改时间")
     modifier = models.CharField(max_length=256, null=True, blank=True, help_text="修改人", verbose_name="修改人")
+    # modifier = models.ForeignKey(to=settings.AUTH_USER_MODEL, null=True, blank=True, help_text="修改人", verbose_name="修改人",on_delete=models.SET_NULL, db_constraint=False)
     dept_belong_id = models.CharField(max_length=255, help_text="数据归属部门", null=True, blank=True, verbose_name="数据归属部门")
     status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
