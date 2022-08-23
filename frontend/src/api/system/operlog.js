@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询操作日志列表
 export function list(query) {
   return request({
-    url: '/monitor/operlog/',
+    url: '/system/operlog/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function list(query) {
 // 删除操作日志
 export function delOperlog(id) {
   return request({
-    url: `/monitor/operlog/${id}`,
+    url: `/system/operlog/${id}`,
     method: 'delete'
   })
 }
@@ -20,7 +20,7 @@ export function delOperlog(id) {
 // 清空操作日志
 export function cleanOperlog() {
   return request({
-    url: '/monitor/operlog/clean',
+    url: '/system/operlog/clean',
     method: 'delete'
   })
 }

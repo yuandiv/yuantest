@@ -52,7 +52,6 @@ INSTALLED_APPS = [
     'drf_yasg',  # Swagger 生成器
     'captcha',  # 验证码获取
     'api.system',
-    'api.monitor',
     'api.ptms',
 ]
 

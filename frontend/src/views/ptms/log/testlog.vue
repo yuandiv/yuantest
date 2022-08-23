@@ -211,7 +211,7 @@
             type="text"
             icon="View"
             @click="handleView(scope.row)"
-            v-hasPermi="['monitor:log:detail']"
+            v-hasPermi="['ptms:log:detail']"
             >详细</el-button
           >
         </template>

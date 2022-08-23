@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询登录日志列表
 export function list(query) {
   return request({
-    url: '/monitor/logininfor/',
+    url: '/system/logininfor/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function list(query) {
 // 删除登录日志
 export function delLogininfor(id) {
   return request({
-    url: `/monitor/logininfor/${id}`,
+    url: `/system/logininfor/${id}`,
     method: 'delete'
   })
 }
@@ -20,7 +20,7 @@ export function delLogininfor(id) {
 // 解锁用户登录状态
 export function unlockLogininfor(username) {
   return request({
-    url: `/monitor/logininfor/unlock/${username}`,
+    url: `/system/logininfor/unlock/${username}`,
     method: 'get'
   })
 }
@@ -28,7 +28,7 @@ export function unlockLogininfor(username) {
 // 清空登录日志
 export function cleanLogininfor() {
   return request({
-    url: '/monitor/logininfor/clean',
+    url: '/system/logininfor/clean',
     method: 'delete'
   })
 }
