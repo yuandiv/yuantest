@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
 from api.system.models import WhiteList
-from api.system.white_list.serializers import *
+from api.system.whitelist.serializers import *
 
 class WhiteListViewSet(CustomModelViewSet):
     """

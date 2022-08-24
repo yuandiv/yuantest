@@ -1,7 +1,8 @@
 <template>
    <div class="app-container">
+      <!-- 查询条件 -->
       <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-         <el-form-item label="登录地址" prop="ipaddr">
+         <el-form-item label="登录地址" prop="ip">
             <el-input
                v-model="queryParams.ipaddr"
                placeholder="请输入登录地址"
@@ -50,6 +51,7 @@
          </el-form-item>
       </el-form>
 
+      <!-- 对象操作 -->
       <el-row :gutter="10" class="mb8">
          <el-col :span="1.5">
             <el-button
@@ -58,7 +60,7 @@
                icon="Delete"
                :disabled="multiple"
                @click="handleDelete"
-               v-hasPermi="['system:logininfor:remove']"
+               v-hasPermi="['system:loginlog:remove']"
             >删除</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -67,7 +69,7 @@
                plain
                icon="Delete"
                @click="handleClean"
-               v-hasPermi="['system:logininfor:remove']"
+               v-hasPermi="['system:loginlog:remove']"
             >清空</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -77,7 +79,7 @@
                icon="Unlock"
                :disabled="single"
                @click="handleUnlock"
-               v-hasPermi="['system:logininfor:unlock']"
+               v-hasPermi="['system:loginlog:unlock']"
             >解锁</el-button>
          </el-col>
          <el-col :span="1.5">
@@ -86,29 +88,23 @@
                plain
                icon="Download"
                @click="handleExport"
-               v-hasPermi="['system:logininfor:export']"
+               v-hasPermi="['system:loginlog:export']"
             >导出</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
-      <el-table ref="logininforRef" v-loading="loading" :data="logininforList" @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
+      <!-- 列表展示 -->
+      <el-table ref="loginLogRef" v-loading="loading" :data="loginLogList" @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
          <el-table-column type="selection" width="55" align="center" />
          <el-table-column label="访问编号" align="center" prop="id" />
          <el-table-column label="用户名称" align="center" prop="username" :show-overflow-tooltip="true" sortable="custom" :sort-orders="['descending', 'ascending']" />
-         <el-table-column label="地址" align="center" prop="ipaddr" :show-overflow-tooltip="true" />
-         <el-table-column label="登录地点" align="center" prop="loginLocation" :show-overflow-tooltip="true" />
+         <el-table-column label="登录IP" align="center" prop="ip" :show-overflow-tooltip="true" />
          <el-table-column label="操作系统" align="center" prop="os" :show-overflow-tooltip="true" />
          <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true" />
-         <el-table-column label="登录状态" align="center" prop="status">
+         <el-table-column label="访问时间" align="center" prop="createTime" sortable="custom" :sort-orders="['descending', 'ascending']" width="180">
             <template #default="scope">
-               <dict-tag :options="sys_common_status" :value="scope.row.status" />
-            </template>
-         </el-table-column>
-         <el-table-column label="描述" align="center" prop="msg" />
-         <el-table-column label="访问时间" align="center" prop="loginTime" sortable="custom" :sort-orders="['descending', 'ascending']" width="180">
-            <template #default="scope">
-               <span>{{ parseTime(scope.row.loginTime) }}</span>
+               <span>{{ parseTime(scope.row.createTime) }}</span>
             </template>
          </el-table-column>
       </el-table>
@@ -123,13 +119,13 @@
    </div>
 </template>
 
-<script setup name="Logininfor">
-import { list, delLogininfor, cleanLogininfor, unlockLogininfor } from "@/api/system/logininfor";
+<script setup name="LoginLog">
+import { list, delLoginLog, cleanLoginLog, unlockLoginLog } from "@/api/system/loginlog";
 
 const { proxy } = getCurrentInstance();
 const { sys_common_status } = proxy.useDict("sys_common_status");
 
-const logininforList = ref([]);
+const loginLogList = ref([]);
 const loading = ref(true);
 const showSearch = ref(true);
 const ids = ref([]);
@@ -155,8 +151,8 @@ const queryParams = ref({
 function getList() {
   loading.value = true;
   list(proxy.addDateRange(queryParams.value, dateRange.value)).then(response => {
-    logininforList.value = response.rows;
-    total.value = response.total;
+    loginLogList.value = response.data.rows;
+    total.value = response.data.total;
     loading.value = false;
   });
 }
@@ -169,7 +165,7 @@ function handleQuery() {
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
-  proxy.$refs["logininforRef"].sort(defaultSort.value.prop, defaultSort.value.order);
+  proxy.$refs["loginLogRef"].sort(defaultSort.value.prop, defaultSort.value.order);
   handleQuery();
 }
 /** 多选框选中数据 */
@@ -189,7 +185,7 @@ function handleSortChange(column, prop, order) {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal.confirm('是否确认删除访问编号为"' + ids + '"的数据项?').then(function () {
-    return delLogininfor(ids);
+    return delLoginLog(ids);
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("删除成功");
@@ -198,7 +194,7 @@ function handleDelete(row) {
 /** 清空按钮操作 */
 function handleClean() {
   proxy.$modal.confirm("是否确认清空所有登录日志数据项?").then(function () {
-    return cleanLogininfor();
+    return cleanLoginLog();
   }).then(() => {
     getList();
     proxy.$modal.msgSuccess("清空成功");
@@ -208,16 +204,16 @@ function handleClean() {
 function handleUnlock() {
   const username = selectName.value;
   proxy.$modal.confirm('是否确认解锁用户"' + username + '"数据项?').then(function () {
-    return unlockLogininfor(username);
+    return unlockLoginLog(username);
   }).then(() => {
     proxy.$modal.msgSuccess("用户" + username + "解锁成功");
   }).catch(() => {});
 }
 /** 导出按钮操作 */
 function handleExport() {
-  proxy.download("system/logininfor/export", {
+  proxy.download("system/loginlog/export", {
     ...queryParams.value,
-  }, `config_${new Date().getTime()}.xlsx`);
+  }, `loginlog_${new Date().getTime()}.xlsx`);
 }
 
 getList();

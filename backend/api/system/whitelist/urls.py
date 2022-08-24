@@ -1,0 +1,12 @@
+# -*- coding: utf-8 -*-
+
+from rest_framework import routers
+from api.system.router.views import *
+from api.system.whitelist.views import WhiteListViewSet
+
+router = routers.SimpleRouter()
+router.register(r'', WhiteListViewSet)
+
+urlpatterns = [
+]
+urlpatterns += router.urls

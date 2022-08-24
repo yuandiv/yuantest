@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from api.system.models import LoginLog
-from api.system.login_log.serializers import LoginLogSerializer
+from api.system.models import OperLog
+from api.system.operlog.serializers import OperLogSerializer
 from api.utils.viewset import CustomModelViewSet
 
-class LoginLogViewSet(CustomModelViewSet):
+class OperLogViewSet(CustomModelViewSet):
     """
     登录日志接口
     list:查询
@@ -13,6 +13,6 @@ class LoginLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = LoginLog.objects.all()
-    serializer_class = LoginLogSerializer
+    queryset = OperLog.objects.all()
+    serializer_class = OperLogSerializer
     extra_filter_backends = []

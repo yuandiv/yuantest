@@ -401,3 +401,5 @@ ALL_MODELS_OBJECTS = []  # 所有app models 对象
 REGISTER_PLUGINS = (
     # ""
 )
+
+ENABLE_LOGIN_ANALYSIS_LOG = True

@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework import routers
-from api.system.router.views import *
-from api.system.white_list.views import WhiteListViewSet
+from django.urls import path
+from api.system.loginlog.views import LoginLogViewSet
 
 router = routers.SimpleRouter()
-router.register(r'', WhiteListViewSet)
-
+router.register(r'', LoginLogViewSet)
 urlpatterns = [
 ]
 urlpatterns += router.urls

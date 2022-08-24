@@ -4,6 +4,7 @@ Request工具类
 import json
 
 import requests
+from django.conf import settings
 from django.core.cache import cache
 from django.contrib.auth.models import AbstractBaseUser
 from django.contrib.auth.models import AnonymousUser
@@ -217,14 +218,14 @@ def get_ip_analysis(ip):
         "longitude": "",
         "latitude": ""
     }
-    # if ip != 'unknown' and ip:
-    #     if getattr(settings, 'ENABLE_LOGIN_ANALYSIS_LOG', True):
-    #         res = requests.post(url='https://ip.django-vue-admin.com/ip/analysis', data=json.dumps({"ip": ip}))
-    #         if res.status_code == 200:
-    #             res_data = res.json()
-    #             if res_data.get('code') == 0:
-    #                 data = res_data.get('data')
-    #         return data
+    if ip != 'unknown' and ip:
+        if getattr(settings, 'ENABLE_LOGIN_ANALYSIS_LOG', True):
+            res = requests.post(url='https://ip.django-vue-admin.com/ip/analysis', data=json.dumps({"ip": ip}))
+            if res.status_code == 200:
+                res_data = res.json()
+                if res_data.get('code') == 0:
+                    data = res_data.get('data')
+            return data
     return data
 
 

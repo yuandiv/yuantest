@@ -3,32 +3,32 @@ import request from '@/utils/request'
 // 查询登录日志列表
 export function list(query) {
   return request({
-    url: '/system/logininfor/',
+    url: '/system/loginlog/',
     method: 'get',
     params: query
   })
 }
 
 // 删除登录日志
-export function delLogininfor(id) {
+export function delLoginLog(id) {
   return request({
-    url: `/system/logininfor/${id}`,
+    url: `/system/loginlog/${id}`,
     method: 'delete'
   })
 }
 
 // 解锁用户登录状态
-export function unlockLogininfor(username) {
+export function unlockLoginLog(username) {
   return request({
-    url: `/system/logininfor/unlock/${username}`,
+    url: `/system/loginlog/unlock/${username}`,
     method: 'get'
   })
 }
 
 // 清空登录日志
-export function cleanLogininfor() {
+export function cleanLoginLog() {
   return request({
-    url: '/system/logininfor/clean',
+    url: '/system/loginlog/clean',
     method: 'delete'
   })
 }

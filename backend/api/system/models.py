@@ -62,7 +62,7 @@ class DictType(CoreModel):
     type = models.CharField(max_length=100, verbose_name="类型", help_text="类型")
 
     class Meta:
-        db_table = table_prefix + 'system_dict_type'
+        db_table = table_prefix + 'system_dicttype'
         verbose_name = "字典类型表"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -77,7 +77,7 @@ class DictData(CoreModel):
     tagType = models.CharField(max_length=100, blank=True,null=True, verbose_name="类列表", help_text="类列表")
 
     class Meta:
-        db_table = table_prefix + 'system_dict_data'
+        db_table = table_prefix + 'system_dictdata'
         verbose_name = "字典表"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -143,7 +143,7 @@ class WhiteList(CoreModel):
     enable_datasource = models.BooleanField(default=True, verbose_name="激活数据权限", help_text="激活数据权限", blank=True)
 
     class Meta:
-        db_table = table_prefix + "system_white_list"
+        db_table = table_prefix + "system_whitelist"
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
@@ -171,25 +171,25 @@ class LoginLog(CoreModel):
     login_type = models.IntegerField(default=1, choices=LOGIN_TYPE_CHOICES, verbose_name="登录类型", help_text="登录类型")
 
     class Meta:
-        db_table = table_prefix + 'system_login_log'
+        db_table = table_prefix + 'system_loginlog'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-class OperationLog(CoreModel):
-    request_modular = models.CharField(max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
-    request_path = models.CharField(max_length=400, verbose_name="请求地址", null=True, blank=True, help_text="请求地址")
-    request_body = models.TextField(verbose_name="请求参数", null=True, blank=True, help_text="请求参数")
-    request_method = models.CharField(max_length=8, verbose_name="请求方式", null=True, blank=True, help_text="请求方式")
-    request_msg = models.TextField(verbose_name="操作说明", null=True, blank=True, help_text="操作说明")
-    request_ip = models.CharField(max_length=32, verbose_name="请求ip地址", null=True, blank=True, help_text="请求ip地址")
-    request_browser = models.CharField(max_length=64, verbose_name="请求浏览器", null=True, blank=True, help_text="请求浏览器")
-    response_code = models.CharField(max_length=32, verbose_name="响应状态码", null=True, blank=True, help_text="响应状态码")
-    request_os = models.CharField(max_length=64, verbose_name="操作系统", null=True, blank=True, help_text="操作系统")
-    json_result = models.TextField(verbose_name="返回信息", null=True, blank=True, help_text="返回信息")
+class OperLog(CoreModel):
+    modular = models.CharField(max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
+    path = models.CharField(max_length=400, verbose_name="请求地址", null=True, blank=True, help_text="请求地址")
+    body = models.TextField(verbose_name="请求参数", null=True, blank=True, help_text="请求参数")
+    method = models.CharField(max_length=8, verbose_name="请求方式", null=True, blank=True, help_text="请求方式")
+    msg = models.TextField(verbose_name="操作说明", null=True, blank=True, help_text="操作说明")
+    ip = models.CharField(max_length=32, verbose_name="请求ip地址", null=True, blank=True, help_text="请求ip地址")
+    browser = models.CharField(max_length=64, verbose_name="请求浏览器", null=True, blank=True, help_text="请求浏览器")
+    code = models.CharField(max_length=32, verbose_name="响应状态码", null=True, blank=True, help_text="响应状态码")
+    os = models.CharField(max_length=64, verbose_name="操作系统", null=True, blank=True, help_text="操作系统")
+    result = models.TextField(verbose_name="返回信息", null=True, blank=True, help_text="返回信息")
 
     class Meta:
-        db_table = table_prefix + 'system_operation_log'
+        db_table = table_prefix + 'system_operlog'
         verbose_name = '操作日志'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
@@ -213,7 +213,7 @@ class FileList(CoreModel):
         super(FileList, self).save(*args, **kwargs)
 
     class Meta:
-        db_table = table_prefix + 'system_file_list'
+        db_table = table_prefix + 'system_filelist'
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
