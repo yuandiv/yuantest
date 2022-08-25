@@ -18,6 +18,6 @@ class TestLogViewSet(CustomModelViewSet):
     """
     queryset = TestLog.objects.all()
     serializer_class = TestLogSerializer
-    export_field_label = ['用例编号', '协议名称', '字段名称', '期望值', '实际值',
+    export_field_label = ['用例编号', '协议名称', '字段名称', 'SDX别名', 'Pcap路径', '规则文件路径', '期望值', '实际值',
                           '执行结果', '初始化时间', '开始时间', '结束时间', '备注']
     export_serializer_class = TestLogExportSerializer

@@ -27,9 +27,12 @@ class TestLogExportSerializer(CustomModelSerializer):
     tcNumber = serializers.CharField(source='testcase.number')
     protoName = serializers.CharField(source='testcase.field.protocol.name')
     fieldName = serializers.CharField(source='testcase.field.name')
+    sdx = serializers.CharField(source='testcase.field.sdx')
+    pcap = serializers.CharField(source='testcase.pcap')
+    rule = serializers.CharField(source='testcase.rule')
     expect = serializers.CharField(source='testcase.expect')
 
     class Meta:
         model = TestLog
-        fields = ('tcNumber', 'protoName', 'fieldName', 'expect', 'actual',
+        fields = ('tcNumber', 'protoName', 'fieldName', 'sdx', 'pcap', 'rule', 'expect', 'actual',
                   'status', 'createTime', 'startTime', 'endTime', 'remark')
