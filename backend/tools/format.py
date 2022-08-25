@@ -1,8 +1,15 @@
 import base64
-from datetime import datetime
 import socket
 import struct
 import time
+import json
+import re
+import ipaddress
+import netaddr
+from binascii import *
+import pandas as pd
+import numpy as np  
+from datetime import datetime
 
 
 def hex2oct(k:str):
@@ -53,4 +60,75 @@ def format_localtime(k:str, format='%b %d, %Y:%M:%S'):
     """时间戳转标准时间"""
     return time.strftime(format,time.localtime(int(k)))
 
-    
+def format_ascii(k:str):
+    """格式化处理ascii字符"""
+    strs = ['\x00','\x01','\x02','\x03','\x1b','\x14','\x0f','\u202c']
+    if(isinstance(k,str)):
+        for item in strs:
+            k = k.replace(item,'')
+        k = re.compile(r'\\(?![/u]")').sub(r"\\\\",k)
+        k = k.replace("\\u0000",'').replace("u'","'").replace("\'",'"').replace("\\",r"\\").replace('\\"','')
+    return k
+
+def is_ipv6(k:str):
+    """判断字符串是否为IPv6地址"""
+    try:
+        socket.inet_pton(socket.AF_INET6,k)
+    except socket.error:
+        return False
+    return True
+
+def is_mac(k:str):
+    """判断字符串是否为MAC地址"""
+    if(re.match(r'^\w+:\w+:\w+:\w+:\w+:\w+$'),k):
+        return True
+    return False
+
+def format_mac(k:str):
+    """格式化MAC地址"""
+    if(is_mac):
+        k = k.replace(':','')
+    return k
+
+def format_ipv6(k:str):
+    """格式化IPv6地址"""
+    if(is_ipv6(k)):
+        k = ipaddress.IPv6Address(k)
+    return k
+
+def format_scientific(k:str):
+    """将科学计数字符串转换为整型"""
+    if(re.match(r'^\d+\.\d+e\+\d+$',k,re.I)):
+        k = int(float(k))
+    return k
+
+def format_digit(k:str,isint=False):
+    """格式化整型及浮点型字符串"""
+    if(k.strip().isdigit()):
+        if(isint):
+            k = int(k)
+    else:
+        if(k.replace('.','').replace('-','').isdigit()):
+            d = k.split('.')
+            if(len(d)==2):
+                k = float(k)
+    return k
+
+def format_common(k:str,lower=False,upper=False):
+    """对某类型字符串格式化"""
+    if(isinstance(k,np.float64)):
+        if(k==0):
+            k = int(k)
+        d = np.fmod(k,int(k))
+        if(not np.isnan(d)):
+            if(d==0):
+                k = int(k)
+    else:
+        k = k.strip()
+        k = format_ascii(k)
+        k = format_ipv6(k)
+        k = format_scientific(k)
+        k = format_digit()
+        k = k.lower() if(lower) else k
+        k = k.upper() if(upper) else k
+    return k

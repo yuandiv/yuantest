@@ -5,7 +5,7 @@ from api.utils.viewset import CustomModelViewSet
 from api.ptms.models import Job, TestCase
 from api.ptms.job.serializers import *
 from api.ptms.testcase.serializers import TestCaseSerializer
-from api.ptms.job.operate import RunJob    
+from api.ptms.job.utils.run import RunJob    
 from api.utils.json_response import JsonResponse
 
 class JobViewSet(CustomModelViewSet):

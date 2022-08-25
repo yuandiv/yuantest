@@ -50,6 +50,13 @@ class SSH:
                 content +=line
         return content
             
+    def send_pcap(self,pcap):
+        res = self.cmd(f'tcpreplay -i enp61s0f0 -t -l 1 {pcap}')
+        search_obj = re.search('Successful packets:\s+(\d*)',res)
+        if(search_obj and int(search_obj.group(1))>0):
+            return True
+        else:
+            raise FileNotFoundError(f"Send {pcap} failed!")
 
     def ll(self, dir):
         self.cmd('cd %s' % (dir))
