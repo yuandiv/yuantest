@@ -96,10 +96,17 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
+      row-key="id"
       :data="testlogList"
       height="560"
       @selection-change="handleSelectionChange"
     >
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
       <el-table-column
         label="用例编号"
         align="center"
@@ -285,7 +292,7 @@ const data = reactive({
     page: 1,
     limit: 10,
     joblog: route.query.joblog,
-    testcase:route.query.testcase,
+    testcase: route.query.testcase,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
@@ -341,7 +348,7 @@ function handleExport() {
   proxy.download(
     "ptms/testlog/export",
     {
-      ...queryParams.value,
+      ids,
     },
     `testlog_${new Date().getTime()}.xlsx`
   );

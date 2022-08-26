@@ -88,9 +88,11 @@ service.interceptors.response.use(res => {
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          useUserStore().logOut().then(() => {
-            location.href = '/index';
-          })
+          // useUserStore().logOut().then(() => {
+          //   location.href = '/index';
+          // })
+          removeToken(tokenKey.access)
+          removeToken(tokenKey.refresh)
         }).catch(() => {
           isRelogin.show = false;
         });
@@ -144,9 +146,10 @@ export function download(url, params, filename) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     responseType: 'blob'
   }).then(async (data) => {
+    console.log(data)
     const isLogin = await blobValidate(data);
     if (isLogin) {
-      const blob = new Blob([data])
+      const blob = new Blob([data]) 
       saveAs(blob, filename)
     } else {
       const resText = await data.text();

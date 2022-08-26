@@ -150,10 +150,16 @@
         <!--对象列表-->
         <el-table
           v-loading="loading"
+          row-key="id"
           :data="testcaseList"
           @selection-change="handleSelectionChange"
         >
-          <el-table-column type="selection" width="50" align="center" />
+          <el-table-column
+            type="selection"
+            width="50"
+            align="center"
+            reserve-selection
+          />
           <el-table-column
             label="用例编号"
             align="center"
@@ -533,7 +539,7 @@ function handleExport() {
   proxy.download(
     "ptms/testcase/export",
     {
-      ...queryParams.value,
+      ids,
     },
     `testcase_${new Date().getTime()}.xlsx`
   );

@@ -123,14 +123,21 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
+      row-key="id"
       :data="typeList"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
+
       <el-table-column
         label="协议名称"
         align="center"
-        prop= "name"
+        prop="name"
         v-if="columns[0].visible"
         :show-overflow-tooltip="true"
         sortable
@@ -167,7 +174,7 @@
         :show-overflow-tooltip="true"
         sortable
       />
-      
+
       <el-table-column
         label="状态"
         align="center"
@@ -332,7 +339,10 @@ import {
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
-const { sys_job_group, sys_job_status } = proxy.useDict("sys_job_group", "sys_job_status");
+const { sys_job_group, sys_job_status } = proxy.useDict(
+  "sys_job_group",
+  "sys_job_status"
+);
 
 const typeList = ref([]);
 const open = ref(false);
@@ -527,7 +537,7 @@ function handleExport() {
   proxy.download(
     "/ptms/protocol/type/export",
     {
-      ...queryParams.value,
+      ids,
     },
     `protocol_${new Date().getTime()}.xlsx`
   );

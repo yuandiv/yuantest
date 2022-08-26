@@ -118,12 +118,18 @@
     <el-table
       ref="operlogRef"
       v-loading="loading"
+      row-key="id"
       :data="operlogList"
       @selection-change="handleSelectionChange"
       :default-sort="defaultSort"
       @sort-change="handleSortChange"
     >
-      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
       <el-table-column
         label="日志编号"
         align="center"
@@ -430,7 +436,7 @@ function handleExport() {
   proxy.download(
     "system/operlog/export",
     {
-      ...queryParams.value,
+      ids,
     },
     `config_${new Date().getTime()}.xlsx`
   );

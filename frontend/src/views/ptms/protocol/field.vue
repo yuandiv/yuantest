@@ -43,11 +43,7 @@
         />
       </el-form-item>
       <el-form-item label="是否解析" prop="isjx">
-        <el-select
-          v-model="queryParams.isjx"
-          placeholder="是否解析"
-          clearable
-        >
+        <el-select v-model="queryParams.isjx" placeholder="是否解析" clearable>
           <el-option
             v-for="dict in sys_yes_no"
             :key="dict.value"
@@ -57,11 +53,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="是否通联" prop="istl">
-        <el-select
-          v-model="queryParams.istl"
-          placeholder="是否通联"
-          clearable
-        >
+        <el-select v-model="queryParams.istl" placeholder="是否通联" clearable>
           <el-option
             v-for="dict in sys_yes_no"
             :key="dict.value"
@@ -71,11 +63,7 @@
         </el-select>
       </el-form-item>
       <el-form-item label="是否筛选" prop="issx">
-        <el-select
-          v-model="queryParams.issx"
-          placeholder="字段状态"
-          clearable
-        >
+        <el-select v-model="queryParams.issx" placeholder="字段状态" clearable>
           <el-option
             v-for="dict in sys_yes_no"
             :key="dict.value"
@@ -175,10 +163,16 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
+      row-key="id"
       :data="dataList"
       @selection-change="handleSelectionChange"
     >
-      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
       <el-table-column
         label="字段名称"
         align="center"
@@ -762,7 +756,7 @@ function handleExport() {
   proxy.download(
     "ptms/protocol/field/export",
     {
-      ...queryParams.value,
+      ids,
     },
     `field_data_${new Date().getTime()}.xlsx`
   );
