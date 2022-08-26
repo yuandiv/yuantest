@@ -99,8 +99,7 @@ class ExportSerializerMixin:
                 "'%s' 请配置对应的导出模板字段。"
                 % self.__class__.__name__
         )
-        ids = list(map(int,request._full_data['ids[_value]'].split(',')))
-        queryset = self.filter_queryset(self.get_queryset().filter(id__in=ids))
+        queryset = self.filter_queryset(self.get_queryset().filter(id__in=list(map(int,request.data['ids[_value]'].split(',')))))
         data = self.export_serializer_class(queryset, many=True).data
         # 导出excel 表
         response = HttpResponse(content_type='application/msexcel')
