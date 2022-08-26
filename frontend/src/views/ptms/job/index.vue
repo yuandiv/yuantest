@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="任务类型" prop="group">
+      <el-form-item label="任务分组" prop="group">
         <el-select
           v-model="queryParams.group"
           placeholder="请选择任务类型"
@@ -127,7 +127,7 @@
         sortable
       />
       <el-table-column
-        label="任务类型"
+        label="任务分组"
         align="center"
         prop="group"
         v-if="columns[2].visible"
@@ -258,7 +258,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="任务类型" prop="group">
+            <el-form-item label="任务分组" prop="group">
               <el-select
                 @change="jobGroupSelectChange"
                 v-model="form.group"
@@ -277,14 +277,14 @@
 
         <el-row v-if="analysis">
           <el-col :span="12">
-            <el-form-item label="按行匹配" prop="isline">
+            <el-form-item label="任务类型" prop="type">
               <el-select
-                v-model="form.isline"
-                placeholder="是否按行匹配"
+                v-model="form.type"
+                placeholder="请选择任务类型"
                 clearable
               >
                 <el-option
-                  v-for="dict in sys_yes_no"
+                  v-for="dict in sys_job_type"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -470,26 +470,6 @@
               form.createTime
             }}</el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="任务状态：">
-              <div v-if="form.status == 0">正常</div>
-              <div v-else-if="form.status == 1">失败</div>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="是否并发：">
-              <div v-if="form.concurrent == 0">允许</div>
-              <div v-else-if="form.concurrent == 1">禁止</div>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="执行策略：">
-              <div v-if="form.misfirePolicy == 0">默认策略</div>
-              <div v-else-if="form.misfirePolicy == 1">立即执行</div>
-              <div v-else-if="form.misfirePolicy == 2">执行一次</div>
-              <div v-else-if="form.misfirePolicy == 3">放弃执行</div>
-            </el-form-item>
-          </el-col>
         </el-row>
       </el-form>
       <template #footer>
@@ -513,10 +493,11 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status, sys_yes_no } = proxy.useDict(
+const { sys_job_group, sys_job_status, sys_yes_no,sys_job_type } = proxy.useDict(
   "sys_job_group",
   "sys_job_status",
-  "sys_yes_no"
+  "sys_yes_no",
+  "sys_job_type"
 );
 
 const jobList = ref([]);
@@ -536,7 +517,7 @@ const analysis = ref(false);
 const columns = ref([
   { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
-  { key: 2, label: `任务类型`, visible: true },
+  { key: 2, label: `任务分组`, visible: true },
   { key: 3, label: `状态`, visible: true },
   { key: 4, label: `执行参数`, visible: false },
   { key: 5, label: `进度`, visible: true },
@@ -596,7 +577,7 @@ function reset() {
     id: undefined,
     name: undefined,
     group: undefined,
-    isline: "Y",
+    type: "0",
     isdt: "N",
     params: undefined,
     cases: undefined,

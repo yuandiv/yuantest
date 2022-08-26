@@ -122,7 +122,7 @@
     <!-- 对象列表 -->
     <el-table
       v-loading="loading"
-      data-row="id"
+      row-key="id"
       :data="typeList"
       @selection-change="handleSelectionChange"
     >

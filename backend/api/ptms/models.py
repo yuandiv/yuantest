@@ -16,8 +16,8 @@ class Job(CoreModel):
         max_length=256, null=True, blank=True, verbose_name="产品参数", help_text="产品参数")
     params = models.CharField(
         max_length=256, null=True, blank=True, verbose_name="比对参数", help_text="比对参数")
-    isline = models.CharField(
-        max_length=256, default="Y", verbose_name="是否按行匹配", help_text="是否按行匹配")
+    type = models.CharField(
+        max_length=256, default="0", verbose_name="任务类型", help_text="任务类型")
     isdt = models.CharField(max_length=256, default="N",
                             verbose_name="是否动态比对", help_text="是否动态比对")
     desc = models.CharField(max_length=256, null=True,

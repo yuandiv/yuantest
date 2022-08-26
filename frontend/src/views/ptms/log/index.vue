@@ -87,7 +87,7 @@
         sortable
       />
       <el-table-column
-        label="任务类型"
+        label="任务分组"
         align="center"
         prop="jobGroup"
         :show-overflow-tooltip="true"
@@ -191,7 +191,7 @@ const jobOptions = ref([]);
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `任务名称`, visible: true },
-  { key: 1, label: `任务类型`, visible: true },
+  { key: 1, label: `任务分组`, visible: true },
   { key: 2, label: `执行状态`, visible: true },
   { key: 3, label: `执行时间`, visible: true },
   { key: 4, label: `结束时间`, visible: true },
