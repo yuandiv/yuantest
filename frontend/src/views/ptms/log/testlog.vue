@@ -216,10 +216,10 @@
         <template #default="scope">
           <el-button
             type="text"
-            icon="View"
+            icon="Operation"
             @click="handleView(scope.row)"
-            v-hasPermi="['ptms:log:detail']"
-            >详细</el-button
+            v-hasPermi="['ptms:log:query']"
+            >日志</el-button
           >
         </template>
       </el-table-column>

@@ -99,7 +99,9 @@ class ExportSerializerMixin:
                 "'%s' 请配置对应的导出模板字段。"
                 % self.__class__.__name__
         )
-        queryset = self.filter_queryset(self.get_queryset().filter(id__in=list(map(int,request.data['ids[_value]'].split(',')))))
+        # 如果el-table存在筛选项,则只导出筛选项,否则导出所有内容
+        ids = request.data['ids[_value]'].split(',')
+        queryset = self.filter_queryset(self.get_queryset().filter(id__in=list(map(int,ids)))) if(ids==['']) else self.filter_queryset(self.get_queryset())
         data = self.export_serializer_class(queryset, many=True).data
         # 导出excel 表
         response = HttpResponse(content_type='application/msexcel')

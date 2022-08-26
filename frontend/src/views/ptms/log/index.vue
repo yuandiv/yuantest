@@ -152,7 +152,7 @@
               type="text"
               icon="View"
               @click="handleTestLog(scope.row)"
-              v-hasPermi="['ptms:log:detail']"
+              v-hasPermi="['ptms:log:query']"
             ></el-button>
           </el-tooltip>
         </template>
