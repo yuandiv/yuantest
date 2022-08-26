@@ -39,7 +39,7 @@ class Job(CoreModel):
 
 
 class JobLog(CoreModel):
-    job = models.ForeignKey(to='Job', on_delete=models.PROTECT,
+    job = models.ForeignKey(to='Job', on_delete=models.CASCADE,
                             db_constraint=False, verbose_name="定时任务", help_text="定时任务")
     endTime = models.DateTimeField(
         null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
@@ -119,9 +119,9 @@ class TestCase(CoreModel):
 
 
 class TestLog(CoreModel):
-    joblog = models.ForeignKey(to='JobLog', on_delete=models.PROTECT,
+    joblog = models.ForeignKey(to='JobLog', on_delete=models.CASCADE,
                                db_constraint=False, verbose_name="任务日志", help_text="任务日志")
-    testcase = models.ForeignKey(to='TestCase', on_delete=models.PROTECT,
+    testcase = models.ForeignKey(to='TestCase', on_delete=models.CASCADE,
                                  db_constraint=False, verbose_name="测试用例", help_text="测试用例")
     actual = models.TextField(null=True, blank=True,
                               verbose_name="实际值", help_text="实际值")
