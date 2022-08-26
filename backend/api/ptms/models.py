@@ -5,6 +5,8 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class Job(CoreModel):
+    parent = models.ForeignKey(to='Job', on_delete=models.CASCADE, verbose_name="父任务",
+                               null=True, blank=True, db_constraint=False, help_text="父任务")
     name = models.CharField(unique=True, max_length=128,
                             verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(
