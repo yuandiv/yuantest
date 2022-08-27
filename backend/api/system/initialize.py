@@ -22,9 +22,7 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dictType_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -34,9 +32,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_user_sex",
                 "remark":"用户性别列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -46,9 +42,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_show_hide",
                 "remark":"菜单状态列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -58,9 +52,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_normal_disable",
                 "remark":"系统开关列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -70,9 +62,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_job_status",
                 "remark":"任务状态列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -82,9 +72,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_job_group",
                 "remark":"任务分组列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -94,9 +82,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_yes_no",
                 "remark":"系统是否列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -106,9 +92,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_notice_type",
                 "remark":"通知类型列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -118,9 +102,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_notice_status",
                 "remark":"通知状态列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -130,9 +112,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_oper_type",
                 "remark":"操作类型列表"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -142,6 +122,16 @@ class Initialize(CoreInitialize):
                 "type": "sys_common_status",
                 "remark":"系统状态列表"
             },
+{
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 11,
+                "name": "任务类型",
+                "type": "sys_job_type",
+                "remark":"任务类型列表"
+            },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -150,9 +140,7 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dictData_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -167,9 +155,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "性别男"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -184,9 +170,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "性别女"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -201,9 +185,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "未知"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -218,9 +200,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "显示菜单"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -235,9 +215,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "显示菜单"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -252,9 +230,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "正常状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -269,9 +245,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "停用状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -286,9 +260,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "未执行状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -303,9 +275,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "初始化状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -320,9 +290,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "执行中状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -337,9 +305,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "成功状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -354,9 +320,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "阻塞状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -371,9 +335,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "失败状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -388,9 +350,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统默认是"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -405,9 +365,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统默认否"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -422,9 +380,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统通知"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -439,9 +395,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统公告"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -456,9 +410,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "正常状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -473,9 +425,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "关闭状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -490,9 +440,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "新增操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -507,9 +455,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "修改操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -524,9 +470,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "删除操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -541,9 +485,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "授权操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -558,9 +500,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "导入操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -575,9 +515,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "导出操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -592,9 +530,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "强退操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -609,9 +545,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "生成代码操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -626,9 +560,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "清空数据操作"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -643,9 +575,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "成功状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -660,9 +590,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "失败状态"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -677,9 +605,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "解析测试"
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -694,6 +620,51 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "解析测试"
             },
+{
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default":True,
+                "id": 34,
+                "type":"sys_job_type",
+                "sort": 1,
+                "label": "主线任务",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "主线任务"
+            },
+{
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default":True,
+                "id": 35,
+                "type":"sys_job_type",
+                "sort": 2,
+                "label": "支线任务",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "支线任务"
+            },
+{
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default":True,
+                "id": 36,
+                "type":"sys_job_type",
+                "sort": 3,
+                "label": "情景任务",
+                "value": "2",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "情景任务"
+            },
         ]
         self.save(DictData, self.dictData_data, "字典数据")
 
@@ -702,9 +673,7 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dept_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -715,9 +684,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": None
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -728,9 +695,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": 1
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -741,9 +706,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": 1
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -762,9 +725,7 @@ class Initialize(CoreInitialize):
         初始化岗位信息
         """
         self.post_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -773,9 +734,7 @@ class Initialize(CoreInitialize):
                 "name": "测试工程师",
                 "code": "tester",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -784,9 +743,7 @@ class Initialize(CoreInitialize):
                 "name": "运维工程师",
                 "code": "linux",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -803,9 +760,7 @@ class Initialize(CoreInitialize):
         初始化配置信息
         """
         self.config_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -817,9 +772,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -831,9 +784,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "初始化密码 123456",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -845,9 +796,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "深色主题theme-dark，浅色主题theme-light",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -859,9 +808,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "是否开启验证码功能（true开启，false关闭）",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -884,9 +831,7 @@ class Initialize(CoreInitialize):
         初始化菜单表-系统管理
         """
         self.menu_data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -903,9 +848,7 @@ class Initialize(CoreInitialize):
                 "parent_id": None,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -920,9 +863,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -935,9 +876,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -950,9 +889,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -965,9 +902,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -980,9 +915,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -995,9 +928,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1010,9 +941,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 6,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1025,9 +954,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 7,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1042,9 +969,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1057,9 +982,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1072,9 +995,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1087,9 +1008,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1102,9 +1021,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1117,9 +1034,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1134,9 +1049,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1149,9 +1062,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1164,9 +1075,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1179,9 +1088,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1194,9 +1101,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1211,9 +1116,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1226,9 +1129,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1241,9 +1142,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1256,9 +1155,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1271,9 +1168,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1288,9 +1183,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1303,9 +1196,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1318,9 +1209,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1333,9 +1222,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1348,9 +1235,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1363,9 +1248,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1380,9 +1263,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 6,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1395,9 +1276,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1410,9 +1289,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1425,9 +1302,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1440,9 +1315,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1455,9 +1328,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1472,9 +1343,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 7,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1487,9 +1356,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1502,9 +1369,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1517,9 +1382,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1532,9 +1395,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1547,9 +1408,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 5,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1564,9 +1423,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 8,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1579,9 +1436,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1594,9 +1449,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 2,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1609,9 +1462,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 3,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1624,9 +1475,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 4,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1641,11 +1490,9 @@ class Initialize(CoreInitialize):
                 "nesting": True,
                 "redirect": "",
                 "parent_id": 1,
-                "sort": 1,
+                "sort": 9,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1660,9 +1507,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 49,
                 "sort": 1,
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1685,9 +1530,7 @@ class Initialize(CoreInitialize):
         初始化角色表
         """
         data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1700,9 +1543,7 @@ class Initialize(CoreInitialize):
                 "menu": [ele.get("id") for ele in self.menu_data],
                 "remark": "超级管理员",
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1723,9 +1564,7 @@ class Initialize(CoreInitialize):
         初始化用户表
         """
         data = [
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1744,9 +1583,7 @@ class Initialize(CoreInitialize):
                 "gender": 1,
                 "dept_id": 1
             },
-            {
-                "creator": 1,
-                "modifier": 1,
+{
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
