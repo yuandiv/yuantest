@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# --- 业务处理逻辑 ---
 
 import os
 import re
@@ -12,7 +13,7 @@ from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from tools.ssh import SSH
-from api.ptms.job.utils.operate import Operate
+from api.ptms.job.utils.operdb import OperaDB
 
 status = {
     'norun': '0',
@@ -30,9 +31,19 @@ def flatten(items: list):
         else:
             yield x
 
-class Analysis():
-    def __init__(self, data, *args, **kwargs) -> None:
+class Env():
+    def __init__(self,data,*args, **kwargs) -> None:
         self.data = data
+        self.product = kwargs['product']
+        self.type = kwargs['type']
+        self.host = kwargs['host']
+        self.username = kwargs['username']
+        self.password = kwargs['password']
+        self.port = kwargs['port']
+        
+class Analysis(Env):
+    def __init__(self, data, *args, **kwargs) -> None:
+        super().__init__(data, *args, **kwargs)
 
     def get_actual(self, case):
         return case
@@ -54,10 +65,9 @@ class Analysis():
             case['detail'] += traceback.format_exc()
         return case
 
-class Filtering():
+class Filtering(Env):
     def __init__(self, data, *args, **kwargs) -> None:
-        self.data = data
-        self.kwargs = kwargs
+        super().__init__(data, *args, **kwargs)
 
     def get_actual(self, case):
         return case

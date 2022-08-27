@@ -260,7 +260,6 @@
           <el-col :span="12">
             <el-form-item label="任务分组" prop="group">
               <el-select
-                @change="jobGroupSelectChange"
                 v-model="form.group"
                 placeholder="请选择"
               >
@@ -275,7 +274,7 @@
           </el-col>
         </el-row>
 
-        <el-row v-if="analysis">
+        <el-row>
           <el-col :span="12">
             <el-form-item label="任务类型" prop="type">
               <el-select
@@ -387,7 +386,7 @@
           </el-col>
         </el-row>
 
-        <el-row v-if="analysis">
+        <el-row>
           <el-col :span="24">
             <el-form-item prop="params">
               <template #label>
@@ -413,7 +412,7 @@
           </el-col>
         </el-row>
 
-        <el-row v-if="analysis">
+        <el-row>
           <el-col :span="24">
             <el-form-item prop="target">
               <template #label>
@@ -511,7 +510,6 @@ const total = ref(0);
 const dateRange = ref([]);
 const title = ref("");
 const openView = ref(false);
-const analysis = ref(false);
 
 // 列显隐信息
 const columns = ref([
@@ -717,14 +715,6 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => {});
-}
-/** 任务分组选中值发生变化时触发事件 */
-function jobGroupSelectChange(value) {
-  if (value == "0") {
-    analysis.value = true;
-  } else {
-    analysis.value = false;
-  }
 }
 
 getList();

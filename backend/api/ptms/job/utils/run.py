@@ -3,10 +3,9 @@
 import json
 from datetime import datetime
 from api.ptms.job.utils.product import Analysis, Filtering, status
-from api.ptms.job.utils.operate import Operate
-import time
+from api.ptms.job.utils.operdb import OperaDB
 
-class RunJob(Operate):
+class RunJob(OperaDB):
     def __init__(self, data) -> None:
         super().__init__(data)
         self.data = data
@@ -40,5 +39,4 @@ class RunJob(Operate):
             self.update_job(status=status['block'])
             self.update_joblog(status=status['block'])
         self.update_job(status=status['success'])
-        time.sleep(2);
         self.update_joblog(endTime=datetime.now(), status=status['success'])

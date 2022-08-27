@@ -88,17 +88,12 @@ service.interceptors.response.use(res => {
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          // useUserStore().logOut().then(() => {
-          //   location.href = '/index';
-          // })
-          removeToken(tokenKey.access)
-          removeToken(tokenKey.refresh)
+          relogin()
         }).catch(() => {
           isRelogin.show = false;
         });
       } else {
-        removeToken(tokenKey.access)
-        removeToken(tokenKey.refresh)
+        relogin()
       };
       return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
     case 500:
@@ -149,7 +144,7 @@ export function download(url, params, filename) {
     console.log(data)
     const isLogin = await blobValidate(data);
     if (isLogin) {
-      const blob = new Blob([data]) 
+      const blob = new Blob([data])
       saveAs(blob, filename)
     } else {
       const resText = await data.text();
@@ -165,4 +160,12 @@ export function download(url, params, filename) {
   })
 }
 
+function relogin() {
+  // useUserStore().logOut().then(() => {
+  //   location.href = '/index';
+  // })
+  removeToken(tokenKey.access)
+  removeToken(tokenKey.refresh)
+  location.href = '/index';
+}
 export default service

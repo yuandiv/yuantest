@@ -2,7 +2,8 @@
 
 from api.ptms.models import Job, JobLog, TestLog, ProtocolField
 
-class Operate():
+
+class OperaDB():
     def __init__(self, data) -> None:
         self.cases = data['cases']
         self.job_id = data['id']
@@ -42,7 +43,7 @@ class Operate():
     def update_testlog(self, case, *args, **kwargs):
         """更新用例日志"""
         return TestLog.objects.filter(joblog=self.joblog_id).filter(testcase=case['id']).update(**kwargs)
-
-    def get_field_type(self, case, *args, **kwargs):
+   
+def get_field_type(case, *args, **kwargs):
         """获取字段类型"""
         return ProtocolField.objects.filter(id=case['field']).values_list('type',flat=True)
