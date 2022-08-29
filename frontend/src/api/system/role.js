@@ -14,7 +14,7 @@ export function listRole(query) {
 // 查询角色详细
 export function getRole(id) {
   return request({
-    url: rolePrefix + id,
+    url: rolePrefix + id +'/',
     method: 'get'
   })
 }

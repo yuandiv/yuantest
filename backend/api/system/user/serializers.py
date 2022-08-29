@@ -36,6 +36,16 @@ class UserSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
+class UserProfileSerializer(CustomModelSerializer):
+    """个人中心序列化器"""
+    class Meta:
+        model = Users
+        read_only_fields = ["id"]
+        exclude = ['password']
+        extra_kwargs = {
+            'post': {'required': False},
+        }
+
 class UserCreateSerializer(CustomModelSerializer):
     """
     用户新增-序列化器
@@ -57,7 +67,6 @@ class UserCreateSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
-
 class UserUpdateSerializer(CustomModelSerializer):
     """
     用户修改-序列化器
@@ -78,7 +87,6 @@ class UserUpdateSerializer(CustomModelSerializer):
             'post': {'required': False, 'read_only': True},
         }
 
-
 class ExportUserProfileSerializer(CustomModelSerializer):
     """
     用户导出 序列化器
@@ -93,7 +101,6 @@ class ExportUserProfileSerializer(CustomModelSerializer):
         model = Users
         fields = ('username', 'name', 'email', 'mobile', 'gender', 'is_active', 'last_login', 'dept__deptName',
                   'dept__owner')
-
 
 class UserProfileImportSerializer(CustomModelSerializer):
 

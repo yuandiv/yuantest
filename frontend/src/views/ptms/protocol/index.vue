@@ -410,10 +410,7 @@ function getList() {
     }
   );
 }
-/** 任务组名字典翻译 */
-function jobGroupFormat(row, column) {
-  return proxy.selectDictLabel(sys_job_group.value, row.group);
-}
+
 /** 取消按钮 */
 function cancel() {
   open.value = false;

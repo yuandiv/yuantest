@@ -4,11 +4,12 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
-from api.system.models import Users,Menu,Role
+from api.system.models import Users, Menu, Role
 from api.system.user.serializers import *
 from api.system.role.serializers import RoleSerializer
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
+
 
 class UserViewSet(CustomModelViewSet):
     """
@@ -23,7 +24,7 @@ class UserViewSet(CustomModelViewSet):
     serializer_class = UserSerializer
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
-    filter_fields = ['name', 'username', 'gender', 'is_active', 'dept',]
+    filter_fields = ['name', 'username', 'gender', 'is_active', 'dept', ]
     # filter_fields = {
     #     'name': ['icontains'],
     #     'username': ['icontains'],
@@ -59,10 +60,11 @@ class UserViewSet(CustomModelViewSet):
                 'username': user.username,
             }
         }
-        if(not user.is_superuser):
+        if (not user.is_superuser):
             permissions_list = user.role.values_list('menu__id', flat=True)
-            permissions = Menu.objects.filter(id__in=permissions_list).exclude(perms=None).values_list('perms', flat=True)
-            roles = user.role.values_list('key',flat=True)
+            permissions = Menu.objects.filter(id__in=permissions_list).exclude(
+                perms=None).values_list('perms', flat=True)
+            roles = user.role.values_list('key', flat=True)
             data['permissions'] = permissions
             data['roles'] = roles
             data['user'] = UserSerializer(user, request=request).data
@@ -102,7 +104,7 @@ class UserViewSet(CustomModelViewSet):
         if instance:
             instance.status = request.data['status']
             instance.save()
-            return JsonResponse(data={'status':instance.status}, msg="修改成功")
+            return JsonResponse(data={'status': instance.status}, msg="修改成功")
         else:
             return JsonResponse(msg="修改失败")
 
@@ -123,6 +125,30 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
+
+class UserProfileViewSet(CustomModelViewSet):
+    """
+    用户接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = Users.objects.all()
+    serializer_class = UserProfileSerializer
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def updatePwd(self, request, *args, **kwargs):
+        """UserProfile更新用户密码"""
+        return JsonResponse(msg="批量取消授权成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def avatar(self, request, *args, **kwargs):
+        """UserProfile上传用户图像"""
+        return JsonResponse(msg="批量取消授权成功")
+
+
 class AuthUserViewSet(CustomModelViewSet):
     """
     用户接口
@@ -138,14 +164,16 @@ class AuthUserViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=False, permission_classes=[])
     def allocated(self, request, *args, **kwargs):
         """通过角色id获取该授权用户列表"""
-        queryset = Users.objects.filter(role__id__contains=request.query_params['roleId'],is_superuser = False)
+        queryset = Users.objects.filter(
+            role__id__contains=request.query_params['roleId'], is_superuser=False)
         serializer = UserSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def unallocated(self, request, *args, **kwargs):
         """通过角色id获取未授权用户列表"""
-        queryset = Users.objects.exclude(role__id__contains=request.query_params['roleId']).exclude(is_superuser = True)
+        queryset = Users.objects.exclude(
+            role__id__contains=request.query_params['roleId']).exclude(is_superuser=True)
         serializer = UserSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
@@ -153,8 +181,8 @@ class AuthUserViewSet(CustomModelViewSet):
     def cancel(self, request, *args, **kwargs):
         """通过角色id取消当前用户授权"""
         current_role = Role(id=request.data['roleId'])
-        selected_user = Users(id=request.data['userId'])        
-        selected_user.role.remove(current_role)  
+        selected_user = Users(id=request.data['userId'])
+        selected_user.role.remove(current_role)
         return JsonResponse(msg="取消授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
@@ -163,7 +191,7 @@ class AuthUserViewSet(CustomModelViewSet):
         current_role = Role(id=request.GET.get("roleId"))
         selected_users = Users(id=request.GET.get("userIds"))
         selected_users_list = map(int, selected_users.id.split(','))
-        current_role.users.remove(*selected_users_list)      
+        current_role.users.remove(*selected_users_list)
         return JsonResponse(msg="批量取消授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
@@ -172,5 +200,5 @@ class AuthUserViewSet(CustomModelViewSet):
         current_role = Role(id=request.GET.get("roleId"))
         selected_users = Users(id=request.GET.get("userIds"))
         selected_users_list = map(int, selected_users.id.split(','))
-        current_role.users.add(*selected_users_list)            
+        current_role.users.add(*selected_users_list)
         return JsonResponse(msg="批量添加授权成功")

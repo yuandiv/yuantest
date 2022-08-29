@@ -270,7 +270,6 @@
             class="tree-border"
             :data="menuOptions"
             show-checkbox
-            default-expand-all
             ref="menuRef"
             node-key="id"
             :check-strictly="!form.menu_check_strictly"
@@ -383,7 +382,7 @@ const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
 const menuOptions = ref([]);
-const menuExpand = ref(true);
+const menuExpand = ref(false);
 const menuNodeAll = ref(false);
 const deptExpand = ref(true);
 const deptNodeAll = ref(false);
@@ -395,11 +394,11 @@ const deptRef = ref(null);
 
 /** 数据范围选项*/
 const dataScopeOptions = ref([
-  { value: "0", label: "仅本人数据权限" },
-  { value: "1", label: "本部门及以下数据权限" },
-  { value: "2", label: "本部门数据权限" },
-  { value: "3", label: "全部数据权限" },
-  { value: "4", label: "自定数据权限" },
+  { value: 0, label: "仅本人数据权限" },
+  { value: 1, label: "本部门及以下数据权限" },
+  { value: 2, label: "本部门数据权限" },
+  { value: 3, label: "全部数据权限" },
+  { value: 4, label: "自定数据权限" },
 ]);
 
 const data = reactive({
@@ -524,7 +523,7 @@ function reset() {
   if (menuRef.value != undefined) {
     menuRef.value.setCheckedKeys([]);
   }
-  menuExpand.value = true;
+  menuExpand.value = false;
   menuNodeAll.value = false;
   deptExpand.value = true;
   deptNodeAll.value = false;
@@ -553,12 +552,12 @@ function handleAdd() {
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  const roleMenus = getRoleMenuTreeselect(id);
   getRole(id).then((response) => {
     form.value = response.data;
     form.value.sort = Number(form.value.sort);
     openMenuScope.value = true;
     nextTick(() => {
+      const roleMenus = getRoleMenuTreeselect(id);
       roleMenus.then((response) => {
         let checkedKeys = response.data[0].menu;
         checkedKeys.forEach((v) => {

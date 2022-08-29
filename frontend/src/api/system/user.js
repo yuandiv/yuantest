@@ -1,6 +1,7 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi";
 export const userPrefix = '/system/user/'
+export const userProfilePrefix = '/system/user/profile/'
 export const authRolePrefix = '/system/role/authRole/'
 
 // 查询用户列表
@@ -67,7 +68,7 @@ export function changeUserStatus(id, status) {
 // 查询用户个人信息
 export function getUserProfile() {
   return request({
-    url: userPrefix + 'profile/',
+    url: userProfilePrefix,
     method: 'get'
   })
 }
@@ -75,7 +76,7 @@ export function getUserProfile() {
 // 修改用户个人信息
 export function updateUserProfile(data) {
   return request({
-    url: userPrefix + 'profile/',
+    url: userProfilePrefix,
     method: 'put',
     data: data
   })
@@ -88,7 +89,7 @@ export function updateUserPwd(oldPassword, newPassword) {
     newPassword
   }
   return request({
-    url: userPrefix + 'profile/updatePwd/',
+    url: userProfilePrefix + 'updatePwd/',
     method: 'put',
     params: data
   })
@@ -97,7 +98,7 @@ export function updateUserPwd(oldPassword, newPassword) {
 // 用户头像上传
 export function uploadAvatar(data) {
   return request({
-    url: userPrefix + 'profile/avatar',
+    url: userProfilePrefix + 'avatar/',
     method: 'post',
     data: data
   })
