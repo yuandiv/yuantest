@@ -5,7 +5,7 @@ from django.urls import path
 from api.system.menu.views import MenuViewSet
 
 router = routers.SimpleRouter()
-router.register(r'', MenuViewSet)
+router.register(r'menu', MenuViewSet)
 
 urlpatterns = [ 
     path('treeselect',MenuViewSet.as_view({'get':'treeselect'})),

@@ -154,7 +154,7 @@
 </template>
 
 <script setup name="Dept">
-import { listDept, getDept, delDept, addDept, updateDept, listDeptExcludeChild } from "@/api/system/dept";
+import { listDept, getDept, delDept, addDept, updateDept} from "@/api/system/dept";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -244,9 +244,10 @@ function toggleExpandAll() {
 /** 修改按钮操作 */
 async function handleUpdate(row) {
   reset();
-  await listDeptExcludeChild(row.id).then(response => {
-    deptOptions.value = proxy.handleTree(response.data, "id");
+  await listDept().then(response => {
+    deptOptions.value = proxy.handleTree(response.data.rows, "id");
   });
+
   getDept(row.id).then(response => {
     form.value = response.data;
     open.value = true;

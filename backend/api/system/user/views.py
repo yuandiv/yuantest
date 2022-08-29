@@ -123,6 +123,18 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
+class AuthUserViewSet(CustomModelViewSet):
+    """
+    用户接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = Users.objects.exclude(is_superuser=1).all()
+    serializer_class = UserSerializer
+
     @action(methods=['GET'], detail=False, permission_classes=[])
     def allocated(self, request, *args, **kwargs):
         """通过角色id获取该授权用户列表"""

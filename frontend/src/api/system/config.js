@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+export const urlPrefix = '/system/config/'
 
 // 查询参数列表
 export function listConfig(query) {
   return request({
-    url: '/system/config/',
+    url: urlPrefix,
     method: 'get',
     params: query
   })
@@ -12,15 +13,7 @@ export function listConfig(query) {
 // 查询参数详细
 export function getConfig(id) {
   return request({
-    url: `/system/config/${id}/`,
-    method: 'get'
-  })
-}
-
-// 根据参数键名查询参数值
-export function getConfigKey(key) {
-  return request({
-    url: '/system/config/configKey/' + key,
+    url: urlPrefix + id + '/',
     method: 'get'
   })
 }
@@ -28,7 +21,7 @@ export function getConfigKey(key) {
 // 新增参数配置
 export function addConfig(data) {
   return request({
-    url: '/system/config/',
+    url: urlPrefix,
     method: 'post',
     data: data
   })
@@ -37,7 +30,7 @@ export function addConfig(data) {
 // 修改参数配置
 export function updateConfig(data) {
   return request({
-    url: `/system/config/${data.id}/`,
+    url: urlPrefix + data.id + '/',
     method: 'put',
     data: data
   })
@@ -46,7 +39,7 @@ export function updateConfig(data) {
 // 删除参数配置
 export function delConfig(id) {
   return request({
-    url: `/system/config/${id}/`,
+    url: urlPrefix + id + '/',
     method: 'delete'
   })
 }
@@ -54,7 +47,7 @@ export function delConfig(id) {
 // 刷新参数缓存
 export function refreshCache() {
   return request({
-    url: '/system/config/refreshCache',
+    url: urlPrefix + 'refreshCache/',
     method: 'delete'
   })
 }

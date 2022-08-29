@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+export const urlPrefix = '/system/loginlog/'
 
 // 查询登录日志列表
 export function list(query) {
   return request({
-    url: '/system/loginlog/',
+    url: urlPrefix,
     method: 'get',
     params: query
   })
@@ -12,7 +13,7 @@ export function list(query) {
 // 删除登录日志
 export function delLoginLog(id) {
   return request({
-    url: `/system/loginlog/${id}`,
+    url: urlPrefix + id,
     method: 'delete'
   })
 }
@@ -20,7 +21,7 @@ export function delLoginLog(id) {
 // 解锁用户登录状态
 export function unlockLoginLog(username) {
   return request({
-    url: `/system/loginlog/unlock/${username}`,
+    url: urlPrefix + `unlock/${username}/`,
     method: 'get'
   })
 }
@@ -28,7 +29,7 @@ export function unlockLoginLog(username) {
 // 清空登录日志
 export function cleanLoginLog() {
   return request({
-    url: '/system/loginlog/clean',
+    url: urlPrefix + 'clean/',
     method: 'delete'
   })
 }

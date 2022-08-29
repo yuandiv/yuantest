@@ -5,7 +5,7 @@ from rest_framework import routers
 from api.system.config.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', ConfigViewSet)
+router.register(r'config', ConfigViewSet)
 
 urlpatterns = [
 ]

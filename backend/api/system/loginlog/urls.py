@@ -5,7 +5,7 @@ from django.urls import path
 from api.system.loginlog.views import LoginLogViewSet
 
 router = routers.SimpleRouter()
-router.register(r'', LoginLogViewSet)
+router.register(r'loginlog', LoginLogViewSet)
 urlpatterns = [
 ]
 urlpatterns += router.urls

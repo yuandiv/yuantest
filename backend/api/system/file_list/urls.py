@@ -5,7 +5,7 @@ from django.urls import path
 from api.system.file_list.views import FileViewSet
 
 router = routers.SimpleRouter()
-router.register(r'', FileViewSet)
+router.register(r'file', FileViewSet)
 urlpatterns = [ 
     
 ]

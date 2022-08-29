@@ -1,26 +1,19 @@
 import request from '@/utils/request'
+export const urlPrefix = '/system/dept/'
 
 // 查询部门列表
 export function listDept(query) {
   return request({
-    url: '/system/dept/',
+    url: urlPrefix,
     method: 'get',
     params: query
-  })
-}
-
-// 查询部门列表（排除节点）
-export function listDeptExcludeChild(id) {
-  return request({
-    url: `/system/dept/exclude/${id}`,
-    method: 'get'
   })
 }
 
 // 查询部门详细
 export function getDept(id) {
   return request({
-    url: `/system/dept/${id}/`,
+    url: urlPrefix + id + '/',
     method: 'get'
   })
 }
@@ -28,7 +21,7 @@ export function getDept(id) {
 // 查询部门下拉树结构
 export function treeselect() {
   return request({
-    url: '/system/dept/treeselect',
+    url: urlPrefix + 'treeselect/',
     method: 'get'
   })
 }
@@ -36,7 +29,7 @@ export function treeselect() {
 // 新增部门
 export function addDept(data) {
   return request({
-    url: '/system/dept/',
+    url: urlPrefix,
     method: 'post',
     data: data
   })
@@ -45,7 +38,7 @@ export function addDept(data) {
 // 修改部门
 export function updateDept(data) {
   return request({
-    url: `/system/dept/${data.id}/`,
+    url: urlPrefix + data.id + '/',
     method: 'put',
     data: data
   })
@@ -54,7 +47,7 @@ export function updateDept(data) {
 // 删除部门
 export function delDept(id) {
   return request({
-    url: `/system/dept/${id}/`,
+    url: urlPrefix + id + '/',
     method: 'delete'
   })
 }

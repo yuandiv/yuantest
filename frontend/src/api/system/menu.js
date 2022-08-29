@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+export const urlPrefix = '/system/menu/'
 
 // 查询菜单列表
 export function listMenu(query) {
   return request({
-    url: '/system/menu/?page=1&limit=10000',
+    url: urlPrefix + '?page=1&limit=10000',
     method: 'get',
     params: query
   })
@@ -12,7 +13,7 @@ export function listMenu(query) {
 // 查询菜单详细
 export function getMenu(id) {
   return request({
-    url:`/system/menu/${id}/`,
+    url: urlPrefix + id + '/',
     method: 'get'
   })
 }
@@ -20,7 +21,7 @@ export function getMenu(id) {
 // 查询菜单下拉树结构
 export function treeselect() {
   return request({
-    url: '/system/menu/treeselect',
+    url: urlPrefix + 'treeselect/',
     method: 'get'
   })
 }
@@ -28,7 +29,7 @@ export function treeselect() {
 // 新增菜单
 export function addMenu(data) {
   return request({
-    url: '/system/menu/',
+    url: urlPrefix,
     method: 'post',
     data: data
   })
@@ -37,7 +38,7 @@ export function addMenu(data) {
 // 修改菜单
 export function updateMenu(data) {
   return request({
-    url: `/system/menu/${data.id}/`,
+    url: urlPrefix + data.id + '/',
     method: 'put',
     data: data
   })
@@ -46,7 +47,7 @@ export function updateMenu(data) {
 // 删除菜单
 export function delMenu(id) {
   return request({
-    url: `/system/menu/${id}/`,
+    url: urlPrefix + id + '/',
     method: 'delete'
   })
 }

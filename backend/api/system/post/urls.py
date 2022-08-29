@@ -4,7 +4,7 @@ from rest_framework import routers
 from api.system.post.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', PostViewSet)
+router.register(r'post', PostViewSet)
 
 urlpatterns = [ 
     

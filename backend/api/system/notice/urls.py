@@ -4,7 +4,7 @@ from rest_framework import routers
 from api.system.notice.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', NoticeViewSet)
+router.register(r'notice', NoticeViewSet)
 
 urlpatterns = [ 
     

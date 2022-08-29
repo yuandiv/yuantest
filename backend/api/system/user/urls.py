@@ -5,7 +5,8 @@ from django.urls import path
 from api.system.user.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', UserViewSet)
+router.register(r'user', UserViewSet)
+router.register(r'user/authUser',AuthUserViewSet)
 
 urlpatterns = [ 
     path('get_info',UserViewSet.as_view({'get': 'get_info'})),
@@ -15,10 +16,10 @@ urlpatterns = [
     path('<int:pk>/change_password',UserViewSet.as_view({'put': 'change_password'})),
     path('<int:pk>/change_status',UserViewSet.as_view({'put': 'change_status'})),
     path('<int:pk>/reset_password',UserViewSet.as_view({'put': 'reset_password'})),
-    path('authUser/allocated',UserViewSet.as_view({'get': 'allocated'})),
-    path('authUser/unallocated',UserViewSet.as_view({'get': 'unallocated'})),
-    path('authUser/cancel',UserViewSet.as_view({'put': 'cancel'})),
-    path('authUser/cancel_all',UserViewSet.as_view({'put': 'cancel_all'})),
-    path('authUser/select_all',UserViewSet.as_view({'put': 'select_all'})),   
+    path('allocated',AuthUserViewSet.as_view({'get': 'allocated'})),
+    path('unallocated',AuthUserViewSet.as_view({'get': 'unallocated'})),
+    path('cancel',AuthUserViewSet.as_view({'put': 'cancel'})),
+    path('cancel_all',AuthUserViewSet.as_view({'put': 'cancel_all'})),
+    path('select_all',AuthUserViewSet.as_view({'put': 'select_all'})),   
 ]
 urlpatterns += router.urls

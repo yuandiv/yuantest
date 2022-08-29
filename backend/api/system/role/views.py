@@ -34,6 +34,18 @@ class RoleViewSet(CustomModelViewSet):
         serializer = RoleDeptTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
+class AuthRoleViewSet(CustomModelViewSet):
+    """
+    角色管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = Role.objects.all()
+    serializer_class = RoleSerializer
+
     @action(methods=['GET'], detail=False, permission_classes=[])
     def allocated(self, request, *args, **kwargs):
         """通过用户id获取授权角色列表"""

@@ -1,10 +1,12 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi";
+export const userPrefix = '/system/user/'
+export const authRolePrefix = '/system/role/authRole/'
 
 // 查询用户列表
 export function listUser(query) {
   return request({
-    url: '/system/user/',
+    url: userPrefix,
     method: 'get',
     params: query
   })
@@ -13,7 +15,7 @@ export function listUser(query) {
 // 查询用户详细
 export function getUser(id) {
   return request({
-    url: `/system/user/${parseStrEmpty(id)}/`,
+    url: userPrefix + parseStrEmpty(id) + '/',
     method: 'get'
   })
 }
@@ -21,7 +23,7 @@ export function getUser(id) {
 // 新增用户
 export function addUser(data) {
   return request({
-    url: '/system/user/',
+    url: userPrefix,
     method: 'post',
     data: data
   })
@@ -30,7 +32,7 @@ export function addUser(data) {
 // 修改用户
 export function updateUser(id, data) {
   return request({
-    url: `/system/user/${id}/`,
+    url: userPrefix + id + '/',
     method: 'put',
     data: data
   })
@@ -39,7 +41,7 @@ export function updateUser(id, data) {
 // 删除用户
 export function delUser(id) {
   return request({
-    url: `/system/user/${id}/`,
+    url: userPrefix + id + '/',
     method: 'delete'
   })
 }
@@ -47,16 +49,16 @@ export function delUser(id) {
 // 用户密码重置
 export function resetUserPwd(data) {
   return request({
-    url: `/system/user/${data.id}/reset_password`,
+    url: userPrefix + `${data.id}/reset_password/`,
     method: 'put',
     data: data
   })
 }
 
 // 用户状态修改
-export function changeUserStatus(id,status) {
+export function changeUserStatus(id, status) {
   return request({
-    url: `/system/user/${id}/change_status`,
+    url: userPrefix + `${id}/change_status/`,
     method: 'put',
     data: status
   })
@@ -65,7 +67,7 @@ export function changeUserStatus(id,status) {
 // 查询用户个人信息
 export function getUserProfile() {
   return request({
-    url: '/system/user/profile',
+    url: userPrefix + 'profile/',
     method: 'get'
   })
 }
@@ -73,7 +75,7 @@ export function getUserProfile() {
 // 修改用户个人信息
 export function updateUserProfile(data) {
   return request({
-    url: '/system/user/profile',
+    url: userPrefix + 'profile/',
     method: 'put',
     data: data
   })
@@ -86,7 +88,7 @@ export function updateUserPwd(oldPassword, newPassword) {
     newPassword
   }
   return request({
-    url: '/system/user/profile/updatePwd',
+    url: userPrefix + 'profile/updatePwd/',
     method: 'put',
     params: data
   })
@@ -95,7 +97,7 @@ export function updateUserPwd(oldPassword, newPassword) {
 // 用户头像上传
 export function uploadAvatar(data) {
   return request({
-    url: '/system/user/profile/avatar',
+    url: userPrefix + 'profile/avatar',
     method: 'post',
     data: data
   })
@@ -104,7 +106,7 @@ export function uploadAvatar(data) {
 // 查询用户已授权角色列表
 export function allocatedRoleList(query) {
   return request({
-    url: '/system/role/authRole/allocated',
+    url: authRolePrefix + 'allocated/',
     method: 'get',
     params: query
   })
@@ -113,7 +115,7 @@ export function allocatedRoleList(query) {
 // 查询用户未授权角色列表
 export function unallocatedRoleList(query) {
   return request({
-    url: '/system/role/authRole/unallocated',
+    url: authRolePrefix + 'unallocated/',
     method: 'get',
     params: query
   })
@@ -122,7 +124,7 @@ export function unallocatedRoleList(query) {
 // 取消用户对应角色的授权
 export function authRoleCancel(data) {
   return request({
-    url: '/system/role/authRole/cancel',
+    url: authRolePrefix + 'cancel/',
     method: 'put',
     data: data
   })
@@ -131,7 +133,7 @@ export function authRoleCancel(data) {
 // 批量取消用户对应角色的授权
 export function authRoleCancelAll(data) {
   return request({
-    url: '/system/role/authRole/cancel_all',
+    url: authRolePrefix + 'cancel_all/',
     method: 'put',
     params: data
   })
@@ -140,7 +142,7 @@ export function authRoleCancelAll(data) {
 // 批量添加用户对应角色的授权
 export function authRoleSelectAll(data) {
   return request({
-    url: '/system/role/authRole/select_all',
+    url: authRolePrefix + 'select_all/',
     method: 'put',
     params: data
   })

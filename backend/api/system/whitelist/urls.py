@@ -5,7 +5,7 @@ from api.system.router.views import *
 from api.system.whitelist.views import WhiteListViewSet
 
 router = routers.SimpleRouter()
-router.register(r'', WhiteListViewSet)
+router.register(r'whitelist', WhiteListViewSet)
 
 urlpatterns = [
 ]
