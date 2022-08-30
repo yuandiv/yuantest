@@ -82,18 +82,20 @@ service.interceptors.response.use(res => {
     case 401:
       if (!isRelogin.show) {
         isRelogin.show = true;
-        ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', {
+        ElMessageBox.confirm('用户名、密码错误，或登录状态已过期，请重新登录', '系统提示', {
           confirmButtonText: '重新登录',
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          relogin()
+          removeTokens().then(() => {
+            location.href = '/index';
+          })
         }).catch(() => {
           isRelogin.show = false;
         });
       } else {
-        relogin()
+        removeTokens()
       };
       return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
     case 500:
@@ -123,7 +125,6 @@ service.interceptors.response.use(res => {
     else if (message.includes("Request failed with status code")) {
       message = "系统接口" + message.substr(message.length - 3) + "异常";
     }
-    console.log('error')
     ElMessage({
       message: message,
       type: 'error',
@@ -132,6 +133,12 @@ service.interceptors.response.use(res => {
     return Promise.reject(error)
   }
 )
+
+export function removeTokens() {
+  removeToken(tokenKey.access)
+  removeToken(tokenKey.refresh)
+}
+export default service
 
 // 通用下载方法
 export function download(url, params, filename) {
@@ -159,13 +166,3 @@ export function download(url, params, filename) {
     downloadLoadingInstance.close();
   })
 }
-
-function relogin() {
-  // useUserStore().logOut().then(() => {
-  //   location.href = '/index';
-  // })
-  removeToken(tokenKey.access)
-  removeToken(tokenKey.refresh)
-  location.href = '/index';
-}
-export default service

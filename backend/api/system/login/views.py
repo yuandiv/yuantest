@@ -51,15 +51,6 @@ class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
     permission_classes = []
 
-
-class LoginTokenView(TokenObtainPairView):
-    """
-    登录获取token接口
-    """
-    serializer_class = LoginTokenSerializer
-    permission_classes = []
-
-
 class LogoutView(APIView):
     """退出接口"""
     permission_classes = [AllowAny]

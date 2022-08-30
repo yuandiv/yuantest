@@ -57,38 +57,6 @@ class LoginSerializer(TokenObtainPairSerializer):
             "data": data
         }
 
-
-class LoginTokenSerializer(TokenObtainPairSerializer):
-    """
-    登录的序列化器:
-    """
-
-    class Meta:
-        model = Users
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-    default_error_messages = {
-        'no_active_account': _('账号/密码不正确')
-    }
-
-    def validate(self, attrs):
-        if not getattr(settings, 'LOGIN_NO_CAPTCHA_AUTH', False):
-            return {
-                "code": 500,
-                "msg": "该接口暂未开通!",
-                "data": None
-            }
-        data = super().validate(attrs)
-        data['name'] = self.user.name
-        data['userId'] = self.user.id
-        return {
-            "code": 200,
-            "msg": "请求成功",
-            "data": data
-        }
-
-
 class ApiLoginSerializer(CustomModelSerializer):
     """接口文档登录-序列化器"""
     username = serializers.CharField()

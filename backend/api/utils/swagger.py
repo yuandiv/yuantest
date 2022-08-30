@@ -17,7 +17,7 @@ class CustomSwaggerAutoSchema(SwaggerAutoSchema):
         tags = super().get_tags(operation_keys)
         if "system" in tags and operation_keys:  
             tags[0] = operation_keys[SWAGGER_SETTINGS.get('AUTO_SCHEMA_TYPE', 2)]
-            if(set(['login','logout','captcha','api_login'])).issuperset(set(tags)):
+            if(set(['login','logout','captcha','apiLogin'])).issuperset(set(tags)):
                 tags[0] = "login" 
         return tags
 
