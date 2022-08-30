@@ -3,6 +3,37 @@
 from django.db import models
 from api.utils.models import CoreModel, table_prefix
 
+class Product(CoreModel):
+    parent = models.ForeignKey(to='Product', on_delete=models.CASCADE, null=True, blank=True, db_constraint=False, verbose_name="父产品", help_text="父产品")
+    name = models.CharField(unique=True, max_length=128,verbose_name="产品名称", help_text="产品名称")
+    type = models.CharField(max_length=128, default="0", verbose_name="产品类型", help_text="产品类型")
+
+class Version(CoreModel):
+    product = models.ForeignKey(to='Product', on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    parent = models.ForeignKey(to='Version', on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
+    name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
+
+class Iterate(CoreModel):
+    version = models.ManyToManyField(to='Version', verbose_name='关联版本', db_constraint=False, help_text="关联版本")
+    name = models.CharField(unique=True, max_length=128, verbose_name="迭代名称", help_text="迭代名称")
+    finishTime = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
+
+
+class Feature(CoreModel):
+    version = models.ForeignKey(to='Version', on_delete=models.CASCADE,db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
+    parent = models.ForeignKey(to='Feature', on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
+
+class Requirement(CoreModel):
+    version = models.ForeignKey(to='Version', on_delete=models.CASCADE,db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
+    parent = models.ForeignKey(to='Requirement', on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
+    name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
+    content = models.TextField(verbose_name="需求内容", help_text="需求内容")
+    priority = models.CharField(max_length=128, default="0", verbose_name="优先级", help_text="优先级")
+
+
+
+
 
 class Job(CoreModel):
     parent = models.ForeignKey(to='Job', on_delete=models.CASCADE, verbose_name="父任务",
