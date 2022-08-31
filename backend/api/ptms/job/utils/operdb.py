@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from api.ptms.models import Job, JobLog, TestLog, ProtocolField
+from api.ptms.models import Job, JobLog, TestLog, PField
 
 
 class OperaDB():
@@ -46,4 +46,4 @@ class OperaDB():
    
 def get_field_type(case, *args, **kwargs):
         """获取字段类型"""
-        return ProtocolField.objects.filter(id=case['field']).values_list('type',flat=True)
+        return PField.objects.filter(id=case['field']).values_list('type',flat=True)

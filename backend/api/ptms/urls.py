@@ -6,7 +6,12 @@ from rest_framework import routers
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('protocol/',include('api.ptms.protocol.urls')),
+    path('product/',include('api.ptms.product.urls')),
+    path('version/',include('api.ptms.version.urls')),
+    path('iterate/',include('api.ptms.iterate.urls')),
+    path('feature/',include('api.ptms.feature.urls')),
+    path('requirement/',include('api.ptms.requirement.urls')),
+    path('testenv/',include('api.ptms.testenv.urls')),
     path('testcase/',include('api.ptms.testcase.urls')),
     path('testlog/',include('api.ptms.testlog.urls')),
     path('job/',include('api.ptms.job.urls')),

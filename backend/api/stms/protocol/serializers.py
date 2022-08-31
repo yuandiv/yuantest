@@ -1,33 +1,33 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.ptms.models import ProtocolType,ProtocolField,TestCase
+from api.ptms.models import Protocol,PField,TestCase
 from rest_framework import serializers
 
-class ProtocolTypeSerializer(CustomModelSerializer):
+class ProtocolSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
     fieldCount = serializers.SerializerMethodField(read_only=True)
     
     def get_fieldCount(self,instance):
-        return len(ProtocolField.objects.filter(protocol=instance.id))
+        return len(PField.objects.filter(protocol=instance.id))
         
     class Meta:
-        model = ProtocolType
+        model = Protocol
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolTypeCreateUpdateSerializer(CustomModelSerializer):
+class ProtocolCreateUpdateSerializer(CustomModelSerializer):
     """
     网络协议新增修改-序列化器
     """
     class Meta:
-        model = ProtocolType
+        model = Protocol
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolFieldSerializer(CustomModelSerializer):
+class PFieldSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """
@@ -37,26 +37,26 @@ class ProtocolFieldSerializer(CustomModelSerializer):
         return len(TestCase.objects.filter(field=instance.id))
 
     class Meta:
-        model = ProtocolField
+        model = PField
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolFieldCreateUpdateSerializer(CustomModelSerializer):
+class PFieldCreateUpdateSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """
     class Meta:
-        model = ProtocolField
+        model = PField
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
+class PFieldTreeSelectSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """
     label = serializers.CharField(source='name')
     class Meta:
-        model = ProtocolField
+        model = PField
         fields = ('id','label')
         read_only_fields = ["id"]
     
@@ -68,15 +68,15 @@ class ProtocolTreeSelectSerializer(CustomModelSerializer):
     label = serializers.CharField(source='name')
 
     def get_children(self,instance):
-        queryset = ProtocolField.objects.filter(protocol=instance.id)
-        return ProtocolFieldTreeSelectSerializer(queryset, many=True, request=self.request).data
+        queryset = PField.objects.filter(protocol=instance.id)
+        return PFieldTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
-        model = ProtocolType
+        model = Protocol
         fields =('id','label','children')
         read_only_fields = ["id"]
 
-class ProtocolTypeImportSerializer(CustomModelSerializer):
+class ProtocolImportSerializer(CustomModelSerializer):
     """
     协议导入序列化器
     """
@@ -88,19 +88,19 @@ class ProtocolTypeImportSerializer(CustomModelSerializer):
         return super().run_validation(data)
 
     class Meta:
-        model = ProtocolType
+        model = Protocol
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolTypeExportSerializer(CustomModelSerializer):
+class ProtocolExportSerializer(CustomModelSerializer):
     """
     协议表导出序列化器
     """
     class Meta:
-        model = ProtocolType
+        model = Protocol
         fields = ('name', 'type', 'desc', 'status', 'remark')
 
-class ProtocolFieldImportSerializer(CustomModelSerializer):
+class PFieldImportSerializer(CustomModelSerializer):
     """
     字段导入序列化器
     """
@@ -111,19 +111,19 @@ class ProtocolFieldImportSerializer(CustomModelSerializer):
         # 把excel 数据进行格式转换
         if type(data) is dict:
             data['length'] = data['length'] if data['length']!="" else None
-            data['protocol'] = ProtocolType.objects.filter(name=data['protocol']).values_list('id', flat=True)[0]
+            data['protocol'] = Protocol.objects.filter(name=data['protocol']).values_list('id', flat=True)[0]
         return super().run_validation(data)
 
     class Meta:
-        model = ProtocolField
+        model = PField
         fields = "__all__"
         read_only_fields = ["id"]
 
-class ProtocolFieldExportSerializer(CustomModelSerializer):
+class PFieldExportSerializer(CustomModelSerializer):
     """
     字段导出序列化器
     """
     protoName = serializers.CharField(source='protocol.name')
     class Meta:
-        model = ProtocolField
+        model = PField
         fields = ('protoName','name', 'sdx', 'type', 'length', 'desc', 'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')

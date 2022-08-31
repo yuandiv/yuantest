@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.ptms.models import TestCase,ProtocolField,ProtocolType
+from api.ptms.models import TestCase,PField,Protocol
 from rest_framework import serializers
 
 
@@ -36,8 +36,8 @@ class TestCaseImportSerializer(CustomModelSerializer):
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
         if type(data) is dict:
-            protocol = ProtocolType.objects.filter(name=data['protoName']).values_list('id', flat=True)[0]
-            data['field'] = ProtocolField.objects.filter(protocol=protocol).filter(name=data['fieldName']).first().id
+            protocol = Protocol.objects.filter(name=data['protoName']).values_list('id', flat=True)[0]
+            data['field'] = PField.objects.filter(protocol=protocol).filter(name=data['fieldName']).first().id
         return super().run_validation(data)
 
     class Meta:
