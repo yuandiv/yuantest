@@ -6,6 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.ptms.models import TestCase
 from api.ptms.testcase.serializers import *
 
+
 class TestCaseViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -19,9 +20,9 @@ class TestCaseViewSet(CustomModelViewSet):
     serializer_class = TestCaseSerializer
     create_serializer_class = TestCaseCreateUpdateSerializer
     update_serializer_class = TestCaseCreateUpdateSerializer
-    export_field_label = ['用例编号', '协议名称', '字段名称', 'Pcap路径', 'Rule路径',
-                          '期望值', '备注']
+    export_field_label = ['用例编号', '用例名称', '预置条件', '组网环境', '用例级别', '操作步骤', '期望结果', '是否可自动化', '自动化参数',
+                          '用例描述', '备注']
     export_serializer_class = TestCaseExportSerializer
     import_serializer_class = TestCaseImportSerializer
-    import_field_dict = {'number': '用例编号', 'protoName': '协议名称', 'fieldName': '字段名称', 'pcap': 'Pcap路径', 'rule': 'Rule路径',
-                         'expect': '期望值', 'remark': '备注'}
+    import_field_dict = {'number': '用例编号', 'name': '用例名称', 'precondition': '预置条件', 'net': '组网环境', 'level': '用例级别',
+                         'steps': '操作步骤', 'expect': '期望结果', 'automation': '是否可自动化', 'autoparams': '自动化参数', 'desc': '用例描述', 'remark': '备注'}

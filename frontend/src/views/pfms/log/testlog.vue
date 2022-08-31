@@ -1,0 +1,357 @@
+<template>
+  <div class="app-container">
+    <!--对象搜索树型列表-->
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
+      <el-form-item label="用例编号" prop="tcNumber">
+        <el-input
+          v-model="queryParams.tcNumber"
+          placeholder="请输入用例编号"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="协议名称" prop="protoName">
+        <el-input
+          v-model="queryParams.protoName"
+          placeholder="请输入协议名称"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="字段名称" prop="fieldName">
+        <el-input
+          v-model="queryParams.fieldName"
+          placeholder="请输入字段名称"
+          clearable
+          style="width: 240px"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="执行结果" prop="status">
+        <el-select
+          v-model="queryParams.status"
+          placeholder="请选择执行结果"
+          clearable
+          style="width: 240px"
+        >
+          <el-option
+            v-for="dict in sys_job_status"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="执行时间" style="width: 308px">
+        <el-date-picker
+          v-model="dateRange"
+          value-format="YYYY-MM-DD"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+      </el-form-item>
+    </el-form>
+
+    <!--对象操作-->
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button
+          type="warning"
+          plain
+          icon="Download"
+          @click="handleExport"
+          v-hasPermi="['pfms:log:export']"
+          >导出</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="Close" @click="handleClose"
+          >关闭</el-button
+        >
+      </el-col>
+      <right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      >
+      </right-toolbar>
+    </el-row>
+
+    <!--对象列表-->
+    <el-table
+      v-loading="loading"
+      row-key="id"
+      :data="testlogList"
+      height="560"
+      @selection-change="handleSelectionChange"
+    >
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
+      <el-table-column
+        label="用例编号"
+        align="center"
+        key="tcNumber"
+        prop="tcNumber"
+        :show-overflow-tooltip="true"
+        v-if="columns[0].visible"
+        sortable
+      />
+      <el-table-column
+        label="协议名称"
+        align="center"
+        key="protoName"
+        prop="protoName"
+        :show-overflow-tooltip="true"
+        v-if="columns[1].visible"
+        sortable
+      />
+      <el-table-column
+        label="字段名称"
+        align="center"
+        key="fieldName"
+        prop="fieldName"
+        :show-overflow-tooltip="true"
+        v-if="columns[2].visible"
+        sortable
+      />
+      <el-table-column
+        label="期望值"
+        align="center"
+        key="expect"
+        prop="expect"
+        :show-overflow-tooltip="true"
+        v-if="columns[3].visible"
+        sortable
+      />
+      <el-table-column
+        label="实际值"
+        align="center"
+        key="actual"
+        prop="actual"
+        :show-overflow-tooltip="true"
+        v-if="columns[4].visible"
+        sortable
+      />
+      <el-table-column
+        label="执行结果"
+        align="center"
+        prop="status"
+        v-if="columns[5].visible"
+        sortable
+      >
+        <template #default="scope">
+          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="初始化时间"
+        align="center"
+        prop="createTime"
+        v-if="columns[6].visible"
+        sortable
+        width="160"
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="开始时间"
+        align="center"
+        prop="startTime"
+        v-if="columns[7].visible"
+        sortable
+        width="160"
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.startTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="结束时间"
+        align="center"
+        prop="endTime"
+        v-if="columns[8].visible"
+        sortable
+        width="160"
+      >
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.endTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="备注"
+        align="center"
+        prop="remark"
+        v-if="columns[9].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+
+      <el-table-column
+        label="操作"
+        align="center"
+        class-name="small-padding fixed-width"
+      >
+        <template #default="scope">
+          <el-button
+            type="text"
+            icon="Operation"
+            @click="handleView(scope.row)"
+            v-hasPermi="['pfms:log:query']"
+            >日志</el-button
+          >
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <!--列表分页-->
+    <pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page="queryParams.page"
+      v-model:limit="queryParams.limit"
+      @pagination="getList"
+    />
+
+    <!-- 用例日志详情展示 -->
+    <el-dialog title="用例执行详细" v-model="open" width="700px" append-to-body>
+      <el-form :model="form" label-width="100px">
+        <el-input
+          :rows="8"
+          readonly="readonly"
+          prop="detail"
+          label-width="100px"
+          v-model="form.detail"
+          type="textarea"
+        />
+      </el-form>
+
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="open = false">关 闭</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup name="TestLog">
+import { listTestLog } from "@/api/pfms/log/testlog";
+
+const route = useRoute();
+const { proxy } = getCurrentInstance();
+const { sys_job_status } = proxy.useDict("sys_job_status");
+
+const testlogList = ref([]);
+const open = ref(false);
+const loading = ref(true);
+const showSearch = ref(true);
+const ids = ref([]);
+const multiple = ref(true);
+const total = ref(0);
+const dateRange = ref([]);
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `用例编号`, visible: true },
+  { key: 1, label: `协议名称`, visible: true },
+  { key: 2, label: `字段名称`, visible: true },
+  { key: 3, label: `期望值`, visible: true },
+  { key: 4, label: `实际值`, visible: true },
+  { key: 5, label: `执行结果`, visible: true },
+  { key: 6, label: `初始化时间`, visible: false },
+  { key: 7, label: `开始时间`, visible: true },
+  { key: 8, label: `结束时间`, visible: true },
+  { key: 9, label: `备注`, visible: false },
+]);
+
+const data = reactive({
+  form: {},
+  queryParams: {
+    page: 1,
+    limit: 10,
+    joblog: route.query.joblog,
+    testcase: route.query.testcase,
+    tcNumber: undefined,
+    protoName: undefined,
+    fieldName: undefined,
+    type: undefined,
+    status: undefined,
+  },
+});
+
+const { queryParams, form, rules } = toRefs(data);
+
+/** 查询执行日志列表 */
+function getList() {
+  loading.value = true;
+  listTestLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      testlogList.value = response.data.rows;
+      total.value = response.data.total;
+      loading.value = false;
+    }
+  );
+}
+
+// 返回按钮
+function handleClose() {
+  const obj = { path: "/pfms/log" };
+  proxy.$tab.closeOpenPage(obj);
+}
+/** 搜索按钮操作 */
+function handleQuery() {
+  queryParams.value.page = 1;
+  getList();
+}
+/** 重置按钮操作 */
+function resetQuery() {
+  dateRange.value = [];
+  proxy.resetForm("queryRef");
+  handleQuery();
+}
+// 多选框选中数据
+function handleSelectionChange(selection) {
+  ids.value = selection.map((item) => item.id);
+  multiple.value = !selection.length;
+}
+
+/** 详细按钮操作 */
+function handleView(row) {
+  open.value = true;
+  form.value = row;
+}
+
+/** 导出按钮操作 */
+function handleExport() {
+  proxy.download(
+    "pfms/testlog/export",
+    {
+      ids,
+    },
+    `testlog_${new Date().getTime()}.xlsx`
+  );
+}
+getList();
+</script>

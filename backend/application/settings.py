@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'captcha',  # 验证码获取
     'api.system',
     'api.ptms',
+    'api.pfms',
 ]
 
 MIDDLEWARE = [

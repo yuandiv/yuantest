@@ -131,30 +131,30 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/ptms/protocol-field',
+    path: '/pfms/protocol-field',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:protocol:list'],
+    permissions: ['pfms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/protocol/field'),
+        component: () => import('@/views/pfms/protocol/field'),
         name: 'Field',
-        meta: { title: '协议字段', activeMenu: '/ptms/protocol' }
+        meta: { title: '协议字段', activeMenu: '/pfms/protocol' }
       }
     ]
   },
   {
-    path: '/ptms/log-testlog',
+    path: '/pfms/log-testlog',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:log:list'],
+    permissions: ['pfms:log:list'],
     children: [
       {
         path: 'index',
-        component: () => import('@/views/ptms/log/testlog'),
+        component: () => import('@/views/pfms/log/testlog'),
         name: 'TestLog',
-        meta: { cache: false, title: '日志详情', activeMenu: '/ptms/log' }
+        meta: { cache: false, title: '日志详情', activeMenu: '/pfms/log' }
       }
     ]
   },
