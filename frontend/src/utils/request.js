@@ -88,9 +88,8 @@ service.interceptors.response.use(res => {
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
-          removeTokens().then(() => {
-            location.href = '/index';
-          })
+          removeTokens();
+          location.href = '/index';
         }).catch(() => {
           isRelogin.show = false;
         });

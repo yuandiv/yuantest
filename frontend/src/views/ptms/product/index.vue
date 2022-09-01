@@ -16,19 +16,14 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+
       <el-form-item label="产品类型" prop="type">
-        <el-select
-          v-model="queryParams.group"
-          placeholder="请选择产品类型"
+        <el-input
+          v-model="queryParams.type"
+          placeholder="请输入产品类型"
           clearable
-        >
-          <el-option
-            v-for="dict in sys_job_group"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
-        </el-select>
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="产品状态" prop="status">
         <el-select
@@ -37,7 +32,7 @@
           clearable
         >
           <el-option
-            v-for="dict in sys_job_status"
+            v-for="dict in sys_normal_disable"
             :key="dict.value"
             :label="dict.label"
             :value="dict.value"
@@ -70,7 +65,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['ptms:job:add']"
+          v-hasPermi="['ptms:product:add']"
           >新增</el-button
         >
       </el-col>
@@ -81,7 +76,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleUpdate"
-          v-hasPermi="['ptms:job:edit']"
+          v-hasPermi="['ptms:product:edit']"
           >修改</el-button
         >
       </el-col>
@@ -92,7 +87,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['ptms:job:remove']"
+          v-hasPermi="['ptms:product:remove']"
           >删除</el-button
         >
       </el-col>
@@ -106,7 +101,7 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
-      :data="jobList"
+      :data="productList"
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55" align="center" />
@@ -134,43 +129,81 @@
         sortable
       >
         <template #default="scope">
-          <dict-tag :options="sys_job_group" :value="scope.row.group" />
+          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column
-        label="状态"
+        label="版本统计"
         align="center"
-        prop="status"
         v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
         sortable
       >
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+          <router-link
+            :to="'/pfms/product-version/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
         </template>
       </el-table-column>
       <el-table-column
-        label="执行参数"
+        label="迭代统计"
         align="center"
-        prop="params"
         v-if="columns[4].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-iterate/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="缺陷统计"
+        align="center"
+        v-if="columns[5].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-bug/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="产品描述"
+        align="center"
+        prop="desc"
+        v-if="columns[6].visible"
         :show-overflow-tooltip="true"
         sortable
       />
       <el-table-column
-        label="进度"
+        label="状态"
         align="center"
-        v-if="columns[5].visible"
+        prop="status"
+        v-if="columns[7].visible"
         sortable
       >
         <template #default="scope">
-          <el-progress :percentage="scope.row.percentage" />
+          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[6].visible"
+        v-if="columns[8].visible"
         sortable
         width="160"
       >
@@ -183,7 +216,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[7].visible"
+        v-if="columns[9].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -200,7 +233,7 @@
               type="text"
               icon="Edit"
               @click="handleUpdate(scope.row)"
-              v-hasPermi="['ptms:job:edit']"
+              v-hasPermi="['ptms:product:edit']"
             ></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -208,31 +241,7 @@
               type="text"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:job:remove']"
-            ></el-button>
-          </el-tooltip>
-          <el-tooltip content="执行" placement="top">
-            <el-button
-              type="text"
-              icon="CaretRight"
-              @click="handleRun(scope.row)"
-              v-hasPermi="['ptms:job:run']"
-            ></el-button>
-          </el-tooltip>
-          <el-tooltip content="详情" placement="top">
-            <el-button
-              type="text"
-              icon="View"
-              @click="handleView(scope.row)"
-              v-hasPermi="['ptms:job:detail']"
-            ></el-button>
-          </el-tooltip>
-          <el-tooltip content="日志" placement="top">
-            <el-button
-              type="text"
-              icon="Operation"
-              @click="handleJobLog(scope.row)"
-              v-hasPermi="['ptms:job:log']"
+              v-hasPermi="['ptms:product:remove']"
             ></el-button>
           </el-tooltip>
         </template>
@@ -250,31 +259,18 @@
 
     <!-- 添加或修改定时产品对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form ref="jobRef" :model="form" :rules="rules" label-width="120px">
+      <el-form
+        ref="productRef"
+        :model="form"
+        :rules="rules"
+        label-width="120px"
+      >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="产品名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入产品名称" />
+            <el-form-item label="产品编号" prop="number">
+              <el-input v-model="form.number" placeholder="请输入产品名称" />
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="产品分组" prop="group">
-              <el-select
-                v-model="form.group"
-                placeholder="请选择"
-              >
-                <el-option
-                  v-for="dict in sys_job_group"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
           <el-col :span="12">
             <el-form-item label="产品类型" prop="type">
               <el-select
@@ -283,23 +279,7 @@
                 clearable
               >
                 <el-option
-                  v-for="dict in sys_job_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="动态匹配" prop="isdt">
-              <el-select
-                v-model="form.isdt"
-                placeholder="是否动态匹配"
-                clearable
-              >
-                <el-option
-                  v-for="dict in sys_yes_no"
+                  v-for="dict in ptms_product_type"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -311,131 +291,19 @@
 
         <el-row>
           <el-col :span="24">
-            <el-form-item prop="cases">
-              <template #label>
-                <span>
-                  执行用例
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        测试用例示例：AAA_BBB_CCC_001,AAA_BBB_DDD_001
-                        <br />参数说明：多个参数用英文“,”隔开
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.cases"
-                type="textarea"
-                placeholder="请输入测试用例，如：AAA_BBB_CCC_001,AAA_BBB_DDD_001"
-              />
+            <el-form-item label="产品名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入产品名称" />
             </el-form-item>
           </el-col>
         </el-row>
 
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="env">
-              <template #label>
-                <span>
-                  执行环境
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        执行环境示例：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.env"
-                placeholder='请输入执行环境，如：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}'
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="product">
-              <template #label>
-                <span>
-                  产品参数
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        产品参数示例：{"ppath":"XXXX"}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.product"
-                type="textarea"
-                placeholder='请输入产品参数，如：{"ppath":"XXXX"}'
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="params">
-              <template #label>
-                <span>
-                  比对参数
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        比对参数示例：{"ignore_string_case":False,"ignore_order":False}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.params"
-                type="textarea"
-                placeholder='请输入执行参数，如：{"ignore_string_case":False,"ignore_order":False}'
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="target">
-              <template #label>
-                <span>
-                  目标路径
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        目标路径示例：C:/school/logs/
-                        <br />参数说明：仅在离线模式下使用
-                      </div>
-                    </template>
-                    <el-icon><question-filled /></el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input
-                v-model="form.target"
-                placeholder="请输入目标路径，如：C:/school/logs/"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <el-form-item label="产品描述" prop="desc">
+          <el-input
+            v-model="form.desc"
+            type="textarea"
+            placeholder="请输入产品描述"
+          ></el-input>
+        </el-form-item>
 
         <el-form-item label="备注" prop="remark">
           <el-input
@@ -452,54 +320,27 @@
         </div>
       </template>
     </el-dialog>
-
-    <!-- 产品日志详细 -->
-    <el-dialog title="产品详细" v-model="openView" width="700px" append-to-body>
-      <el-form :model="form" label-width="120px">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="产品编号：">{{ form.id }}</el-form-item>
-            <el-form-item label="产品名称：">{{ form.name }}</el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="产品类型：">{{
-              jobGroupFormat(form)
-            }}</el-form-item>
-            <el-form-item label="创建时间：">{{
-              form.createTime
-            }}</el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="openView = false">关 闭</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
-<script setup name="Job">
+<script setup name="Product">
 import {
-  listJob,
-  getJob,
-  delJob,
-  addJob,
-  updateJob,
-  runJob,
-} from "@/api/ptms/job";
+  listProduct,
+  getProduct,
+  delProduct,
+  addProduct,
+  updateProduct,
+} from "@/api/ptms/product";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status, sys_yes_no,sys_job_type } = proxy.useDict(
-  "sys_job_group",
-  "sys_job_status",
-  "sys_yes_no",
-  "sys_job_type"
-);
+const { ptms_product_type,sys_normal_disable} =
+  proxy.useDict(
+    "ptms_product_type",
+    "sys_normal_disable"
+  );
 
-const jobList = ref([]);
+const productList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -509,18 +350,19 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const title = ref("");
-const openView = ref(false);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `产品编号`, visible: false },
+  { key: 0, label: `产品编号`, visible: true },
   { key: 1, label: `产品名称`, visible: true },
-  { key: 2, label: `产品分组`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `执行参数`, visible: false },
-  { key: 5, label: `进度`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
-  { key: 7, label: `备注`, visible: false },
+  { key: 2, label: `产品类型`, visible: true },
+  { key: 3, label: `版本统计`, visible: true },
+  { key: 4, label: `迭代统计`, visible: true },
+  { key: 5, label: `缺陷统计`, visible: true },
+  { key: 6, label: `产品描述`, visible: false },
+  { key: 7, label: `状态`, visible: true },
+  { key: 8, label: `创建时间`, visible: true },
+  { key: 9, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -529,14 +371,13 @@ const data = reactive({
     page: 1,
     limit: 10,
     name: undefined,
-    group: undefined,
+    number: undefined,
     status: undefined,
   },
   rules: {
     name: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-    group: [{ required: true, message: "产品类型不能为空", trigger: "blur" }],
-    cases: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    env: [{ required: true, message: "执行环境不能为空", trigger: "blur" }],
+    number: [{ required: true, message: "产品编号不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "产品类型不能为空", trigger: "blur" }],
   },
 });
 
@@ -545,24 +386,18 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询定时产品列表 */
 function getList() {
   loading.value = true;
-  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
-    jobList.value = response.data.rows;
-    total.value = response.data.total;
-    loading.value = false;
-  });
-}
-
-/** 查询定时产品列表 */
-function refreshList() {
-  listJob(queryParams.value).then((response) => {
-    jobList.value = response.data.rows;
-    total.value = response.data.total;
-  });
+  listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      productList.value = response.data.rows;
+      total.value = response.data.total;
+      loading.value = false;
+    }
+  );
 }
 
 /** 产品类型字典翻译 */
-function jobGroupFormat(row, column) {
-  return proxy.selectDictLabel(sys_job_group.value, row.group);
+function productTypeFormat(row, column) {
+  return proxy.selectDictLabel(ptms_product_type.value, row.type);
 }
 /** 取消按钮 */
 function cancel() {
@@ -573,30 +408,13 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
+    number: undefined,
     name: undefined,
-    group: undefined,
-    type: "0",
-    isdt: "N",
-    params: undefined,
-    cases: undefined,
-    env: undefined,
-    product: undefined,
-    target: undefined,
+    type: undefined,
+    desc: undefined,
     remark: undefined,
   };
-  proxy.resetForm("jobRef");
-}
-/** 开始定时更新表格数据 ，间隔3秒*/
-let nIntervId;
-function refreshTable() {
-  if (!nIntervId) {
-    nIntervId = setInterval(refreshList, 2000);
-  }
-}
-/** 取消定时更新表格数据*/
-function stopRefreshTable() {
-  clearInterval(nIntervId);
-  nIntervId = null;
+  proxy.resetForm("productRef");
 }
 
 /** 搜索按钮操作 */
@@ -619,64 +437,39 @@ function handleSelectionChange(selection) {
 // 更多操作触发
 function handleCommand(command, row) {
   switch (command) {
-    case "handleRun":
-      handleRun(row);
+    case "handleAdd":
+      handleAdd(row)
       break;
-    case "handleView":
-      handleView(row);
+    case "handleUpdate":
+      handleUpdate(row)
       break;
-    case "handleJobLog":
-      handleJobLog(row);
+    case "handleDelete":
+      handleDelete(row);
       break;
     default:
       break;
   }
 }
 
-/* 立即执行一次 */
-function handleRun(row) {
-  proxy.$modal
-    .confirm('确认要立即执行一次"' + row.name + '"产品吗?')
-    .then(function () {
-      refreshTable();
-      runJob(row).then(() => {
-        setTimeout(function () {
-          stopRefreshTable();
-        }, 2000);
-      });
-    })
-    .then(() => {
-      proxy.$modal.msgSuccess("执行成功");
-    })
-    .catch((err) => {
-      proxy.$modal.msgError(`执行失败：${err}`);
-    });
-}
-/** 产品详细信息 */
-function handleView(row) {
-  getJob(row.id).then((response) => {
-    form.value = response.data;
-    openView.value = true;
-  });
-}
-
 /** 产品日志列表查询 */
-function handleJobLog(row) {
+function handleProductLog(row) {
   if (row.id) {
     router.push({ path: "/ptms/log", query: { job: row.id } });
   }
 }
+
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加产品";
 }
+
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  getJob(id).then((response) => {
+  getProduct(id).then((response) => {
     form.value = response.data;
     open.value = true;
     title.value = "修改产品";
@@ -684,16 +477,16 @@ function handleUpdate(row) {
 }
 /** 提交按钮 */
 function submitForm() {
-  proxy.$refs["jobRef"].validate((valid) => {
+  proxy.$refs["productRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateJob(form.value).then((response) => {
+        updateProduct(form.value).then((response) => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addJob(form.value).then((response) => {
+        addProduct(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -708,7 +501,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
     .then(function () {
-      return delJob(ids);
+      return delProduct(ids);
     })
     .then(() => {
       getList();
@@ -719,14 +512,3 @@ function handleDelete(row) {
 
 getList();
 </script>
-
-<style scoped>
-.progress-container .el-progress--line {
-  margin-bottom: 15px;
-  width: 10px;
-}
-.progress-container .el-progress--circle {
-  margin-right: 15px;
-  width: 1200px;
-}
-</style>

@@ -5,7 +5,6 @@ from api.utils.models import CoreModel, table_prefix
 
 """产品对象"""
 class Product(CoreModel):
-    parent = models.ForeignKey(to='Product', related_name="ptms_product", on_delete=models.CASCADE, null=True, blank=True, db_constraint=False, verbose_name="父产品", help_text="父产品")
     name = models.CharField(max_length=128,verbose_name="产品名称", help_text="产品名称")
     number = models.CharField(unique=True, max_length=128,verbose_name="产品编号", help_text="产品编号")
     type = models.CharField(max_length=128, default="0", verbose_name="产品类型", help_text="产品类型")
@@ -22,7 +21,7 @@ class Version(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     parent = models.ForeignKey(to='Version', related_name="ptms_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
-    type = models.CharField(max_length=128, default="0", verbose_name="版本类型", help_text="版本类型")
+    type = models.CharField(max_length=128, default="B", verbose_name="版本类型", help_text="版本类型")
     desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="版本描述", help_text="版本描述")
 
     class Meta:
@@ -33,9 +32,12 @@ class Version(CoreModel):
 
 """产品迭代对象"""
 class Iterate(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="ptms_iterate", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     version = models.ManyToManyField(to='Version', related_name="ptms_iterate", db_constraint=False, verbose_name='关联版本', help_text="关联版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="迭代名称", help_text="迭代名称")
-    closed_time = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
+    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="迭代描述", help_text="迭代描述")
+    start_time  = models.DateTimeField(blank=True, null=True, help_text="启动时间", verbose_name="启动时间")
+    end_time = models.DateTimeField(blank=True, null=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "ptms_iterate"
