@@ -73,8 +73,8 @@ class Requirement(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-"""测试环境对象"""
-class TestEnv(CoreModel):
+"""测试设备对象"""
+class Device(CoreModel):
     ip = models.CharField(max_length=32, null=True, blank=True, verbose_name="设备IP", help_text="设备IP")
     username = models.CharField(max_length=32, null=True, blank=True, verbose_name="用户名", help_text="用户名")
     password = models.CharField(max_length=128, null=True, blank=True, verbose_name="密码", help_text="密码")
@@ -82,7 +82,7 @@ class TestEnv(CoreModel):
     login_type = models.CharField(max_length=50, default='0', verbose_name="登录类型", help_text="登录类型")
 
     class Meta:
-        db_table = table_prefix + "ptms_testenv"
+        db_table = table_prefix + "ptms_device"
         verbose_name = '测试环境信息表'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
@@ -96,7 +96,7 @@ class Bug(CoreModel):
     requirement = models.ForeignKey(to='Requirement', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     testcases = models.ManyToManyField(to='TestCase', related_name="ptms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
-    principal = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
+    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
     type = models.CharField(max_length=128, verbose_name="缺陷类型", help_text="缺陷类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性", help_text="严重性")
@@ -133,7 +133,7 @@ class TestCase(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-"""用例执行结果管理"""
+"""测试日志管理"""
 class TestLog(CoreModel):
     joblog = models.ForeignKey(to='JobLog', related_name="ptms_testlog", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
     testcase = models.ForeignKey(to='TestCase', related_name="ptms_testlog", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
@@ -148,7 +148,6 @@ class TestLog(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-
 """测试场景管理"""
 class Scene(CoreModel):
     testcases = models.ManyToManyField(to='TestCase',related_name="ptms_scene", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
@@ -162,22 +161,39 @@ class Scene(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)   
 
-"""任务管理"""
+"""测试计划管理"""
+class Plan(CoreModel):
+    parent = models.ForeignKey(to='Plan', related_name="ptms_plan", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
+    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="计划描述", help_text="计划描述")
+    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_plan", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    percentage = models.IntegerField(default=0, verbose_name="完成进度", help_text="完成进度")
+    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
+
+    class Meta:
+        db_table = table_prefix + "ptms_plan"
+        verbose_name = '测试计划管理表'
+        verbose_name_plural = verbose_name
+        ordering = ('-createTime',)
+
+"""测试任务管理"""
 class Job(CoreModel):
-    parent = models.ForeignKey(to='Job', related_name="ptms_job", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    parent = models.ForeignKey(to='Job', related_name="ptms_task", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    version = models.ForeignKey(to='Version', related_name="ptms_task", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
+    feature = models.ForeignKey(to='Feature', related_name="ptms_task", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")
-    cases = models.TextField(verbose_name="执行用例", help_text="执行用例")
     env = models.CharField(max_length=256, verbose_name="执行环境", help_text="执行环境")
-    product = models.CharField(max_length=256, null=True, blank=True, verbose_name="产品参数", help_text="产品参数")
-    params = models.CharField(max_length=256, null=True, blank=True, verbose_name="比对参数", help_text="比对参数")
+    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
     type = models.CharField(max_length=256, default="0", verbose_name="任务类型", help_text="任务类型")
-    isdt = models.CharField(max_length=256, default="N", verbose_name="是否动态比对", help_text="是否动态比对")
-    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="任务描述", help_text="任务描述")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
-    percentage = models.IntegerField(default=0, verbose_name="执行进度", help_text="执行进度")
-    target = models.CharField(max_length=256, null=True, blank=True, verbose_name="目标路径", help_text="目标路径")
-    validTime = models.DateTimeField(auto_now_add=True, null=True, blank=True, help_text="生效时间", verbose_name="生效时间")
+    percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
+    target = models.CharField(max_length=256, null=True, blank=True, verbose_name="目标信息", help_text="目标信息")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+    tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
+    desc = models.TextField(verbose_name="任务描述", help_text="任务描述")
+    closed_time = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"
@@ -185,9 +201,9 @@ class Job(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-"""任务日志管理"""
+"""执行日志管理"""
 class JobLog(CoreModel):
-    job = models.ForeignKey(to='Job', related_name="ptms_joblog", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    job = models.ForeignKey(to='Job', related_name="ptms_tasklog", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
     endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
     detail = models.TextField(default="", verbose_name="详细日志", help_text="详细日志")
 

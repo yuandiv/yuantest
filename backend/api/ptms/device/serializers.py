@@ -2,15 +2,15 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from api.ptms.models import TestEnv
+from api.ptms.models import Device
 
-class TestEnvSerializer(CustomModelSerializer):
+class DeviceSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
 
     class Meta:
-        model = TestEnv
+        model = Device
         fields = "__all__"
         read_only_fields = ["id"]
     

@@ -133,6 +133,22 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="特性统计"
+        align="center"
+        v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-version/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
         label="版本统计"
         align="center"
         v-if="columns[3].visible"

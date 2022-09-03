@@ -3,10 +3,10 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.ptms.models import TestEnv
-from api.ptms.testenv.serializers import *
+from api.ptms.models import Device
+from api.ptms.device.serializers import *
 
-class TestEnvViewSet(CustomModelViewSet):
+class DeviceViewSet(CustomModelViewSet):
     """
     协议管理接口
     list:查询
@@ -15,6 +15,6 @@ class TestEnvViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = TestEnv.objects.all()
-    serializer_class = TestEnvSerializer
+    queryset = Device.objects.all()
+    serializer_class = DeviceSerializer
 

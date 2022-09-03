@@ -125,6 +125,38 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="迭代统计"
+        align="center"
+        v-if="columns[4].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-iterate/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="缺陷统计"
+        align="center"
+        v-if="columns[5].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-bug/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
         label="版本描述"
         align="center"
         prop="desc"
@@ -270,11 +302,10 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_version_type,sys_normal_disable} =
-  proxy.useDict(
-    "ptms_version_type",
-    "sys_normal_disable"
-  );
+const { ptms_version_type, sys_normal_disable } = proxy.useDict(
+  "ptms_version_type",
+  "sys_normal_disable"
+);
 
 const versionList = ref([]);
 const open = ref(false);
@@ -373,10 +404,10 @@ function handleSelectionChange(selection) {
 function handleCommand(command, row) {
   switch (command) {
     case "handleAdd":
-      handleAdd(row)
+      handleAdd(row);
       break;
     case "handleUpdate":
-      handleUpdate(row)
+      handleUpdate(row);
       break;
     case "handleDelete":
       handleDelete(row);

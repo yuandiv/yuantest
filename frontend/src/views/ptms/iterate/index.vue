@@ -105,6 +105,38 @@
         sortable
       />
       <el-table-column
+        label="版本统计"
+        align="center"
+        v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-version/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="缺陷统计"
+        align="center"
+        v-if="columns[5].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-bug/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column
         label="迭代描述"
         align="center"
         prop="desc"
@@ -220,7 +252,6 @@
             </el-form-item>
           </el-col>
         </el-row>
-
         <el-form-item label="迭代描述" prop="desc">
           <el-input
             v-model="form.desc"
@@ -258,11 +289,10 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_product_type,sys_normal_disable} =
-  proxy.useDict(
-    "ptms_product_type",
-    "sys_normal_disable"
-  );
+const { ptms_product_type, sys_normal_disable } = proxy.useDict(
+  "ptms_product_type",
+  "sys_normal_disable"
+);
 
 const productList = ref([]);
 const open = ref(false);
@@ -362,10 +392,10 @@ function handleSelectionChange(selection) {
 function handleCommand(command, row) {
   switch (command) {
     case "handleAdd":
-      handleAdd(row)
+      handleAdd(row);
       break;
     case "handleUpdate":
-      handleUpdate(row)
+      handleUpdate(row);
       break;
     case "handleDelete":
       handleDelete(row);

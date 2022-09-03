@@ -2,10 +2,10 @@
 
 from rest_framework import routers
 from django.urls import path
-from api.ptms.testenv.views import *
+from api.ptms.device.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', TestEnvViewSet)
+router.register(r'', DeviceViewSet)
 
 urlpatterns = [ 
  
