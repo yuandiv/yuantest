@@ -133,7 +133,7 @@
       >
         <template #default="scope">
           <router-link
-            :to="'/pfms/product-iterate/index/' + scope.row.id"
+            :to="'/ptms/product-iterate/index/' + scope.row.id"
             class="link-type"
           >
             <span>{{ scope.row.fieldCount }}</span>
@@ -149,7 +149,7 @@
       >
         <template #default="scope">
           <router-link
-            :to="'/pfms/product-bug/index/' + scope.row.id"
+            :to="'/ptms/product-bug/index/' + scope.row.id"
             class="link-type"
           >
             <span>{{ scope.row.fieldCount }}</span>

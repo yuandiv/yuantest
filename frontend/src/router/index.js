@@ -131,6 +131,34 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/ptms/product-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:product:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/product/info'),
+        name: 'Info',
+        meta: { title: '产品详情', activeMenu: '/ptms/product' }
+      }
+    ]
+  },
+  {
+    path: '/ptms/log-testlog',
+    component: Layout,
+    hidden: true,
+    permissions: ['pfms:log:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/pfms/log/testlog'),
+        name: 'TestLog',
+        meta: { cache: false, title: '日志详情', activeMenu: '/pfms/log' }
+      }
+    ]
+  },
+  {
     path: '/pfms/protocol-field',
     component: Layout,
     hidden: true,
@@ -141,20 +169,6 @@ export const dynamicRoutes = [
         component: () => import('@/views/pfms/protocol/field'),
         name: 'Field',
         meta: { title: '协议字段', activeMenu: '/pfms/protocol' }
-      }
-    ]
-  },
-  {
-    path: '/pfms/log-testlog',
-    component: Layout,
-    hidden: true,
-    permissions: ['pfms:log:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/pfms/log/testlog'),
-        name: 'TestLog',
-        meta: { cache: false, title: '日志详情', activeMenu: '/pfms/log' }
       }
     ]
   },

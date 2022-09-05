@@ -48,10 +48,10 @@ class Iterate(CoreModel):
 """产品特性对象"""
 class Feature(CoreModel):
     version = models.ManyToManyField(to='Version', related_name="ptms_feature", db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
-    parent = models.ForeignKey(to='Feature', related_name="ptms_feature", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    parent = models.ForeignKey(to='Feature', related_name="ptms_feature", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
     name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
     type = models.CharField(max_length=128, default="0", verbose_name="特性类型", help_text="特性类型")
-    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="特性描述", help_text="特性描述")
+    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="特性描述", help_text="特性描述")
 
     class Meta:
         db_table = table_prefix + "ptms_feature"
@@ -193,7 +193,7 @@ class Job(CoreModel):
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     desc = models.TextField(verbose_name="任务描述", help_text="任务描述")
-    closed_time = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
+    closed_time = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"
