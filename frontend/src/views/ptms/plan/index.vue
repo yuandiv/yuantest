@@ -35,10 +35,10 @@
           v-show="showSearch"
           label-width="68px"
         >
-          <el-form-item label="用例编号" prop="number">
+          <el-form-item label="计划编号" prop="number">
             <el-input
               v-model="queryParams.number"
-              placeholder="请输入用例编号"
+              placeholder="请输入计划编号"
               clearable
               style="width: 240px"
               @keyup.enter="handleQuery"
@@ -56,7 +56,7 @@
           <el-form-item label="状态" prop="status">
             <el-select
               v-model="queryParams.status"
-              placeholder="用例状态"
+              placeholder="计划状态"
               clearable
               style="width: 240px"
             >
@@ -161,7 +161,7 @@
             reserve-selection
           />
           <el-table-column
-            label="用例编号"
+            label="计划编号"
             align="center"
             key="number"
             prop="number"
@@ -268,7 +268,7 @@
       </el-col>
     </el-row>
 
-    <!-- 添加或修改用例配置对话框 -->
+    <!-- 添加或修改计划配置对话框 -->
     <el-dialog :title="title" v-model="open" width="600px" append-to-body>
       <el-form
         :model="form"
@@ -304,8 +304,8 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="用例编号" prop="number">
-              <el-input v-model="form.number" placeholder="请输入用例编号" />
+            <el-form-item label="计划编号" prop="number">
+              <el-input v-model="form.number" placeholder="请输入计划编号" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -380,7 +380,7 @@
             <div class="el-upload__tip">
               <el-checkbox
                 v-model="upload.updateSupport"
-              />是否更新已经存在的用例数据
+              />是否更新已经存在的计划数据
             </div>
             <span>仅允许导入xls、xlsx格式文件。</span>
             <el-link
@@ -431,15 +431,15 @@ const dateRange = ref([]);
 const fieldName = ref("");
 const fieldOptions = ref(undefined);
 
-/*** 用例导入参数 */
+/*** 计划导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（用例导入）
+  // 是否显示弹出层（计划导入）
   open: false,
-  // 弹出层标题（用例导入）
+  // 弹出层标题（计划导入）
   title: "",
   // 是否禁用上传
   isUploading: false,
-  // 是否更新已经存在的用例数据
+  // 是否更新已经存在的计划数据
   updateSupport: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
@@ -449,7 +449,7 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `用例编号`, visible: true },
+  { key: 0, label: `计划编号`, visible: true },
   { key: 1, label: `协议名称`, visible: true },
   { key: 2, label: `字段名称`, visible: true },
   { key: 3, label: `期望值`, visible: true },
@@ -469,7 +469,7 @@ const data = reactive({
   },
   rules: {
     field: [
-      { required: true, message: "用例字段名称不能为空", trigger: "blur" },
+      { required: true, message: "计划字段名称不能为空", trigger: "blur" },
     ],
   },
 });
@@ -491,7 +491,7 @@ function getTreeselect() {
     fieldOptions.value = response.data;
   });
 }
-/** 查询用例列表 */
+/** 查询计划列表 */
 function getList() {
   loading.value = true;
   listTestcase(proxy.addDateRange(queryParams.value, dateRange.value)).then(
@@ -524,7 +524,7 @@ function resetQuery() {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除用例编号为"' + ids + '"的数据项？')
+    .confirm('是否确认删除计划编号为"' + ids + '"的数据项？')
     .then(function () {
       return delTestcase(ids);
     })
@@ -547,7 +547,7 @@ function handleExport() {
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
   proxy.$modal
-    .confirm('确认要"' + text + '""' + row.field + '"用例吗?')
+    .confirm('确认要"' + text + '""' + row.field + '"计划吗?')
     .then(function () {
       return changeTestcaseStatus(row.id, row.status);
     })
@@ -578,7 +578,7 @@ function handleCommand(command, row) {
   }
 }
 
-/** 用例日志列表查询 */
+/** 计划日志列表查询 */
 function handleTestLog(row) {
   if (row.id) {
     router.push({
@@ -596,7 +596,7 @@ function handleSelectionChange(selection) {
 }
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "用例导入";
+  upload.title = "计划导入";
   upload.open = true;
 }
 /** 下载模板操作 */
@@ -662,7 +662,7 @@ function handleAdd() {
   initTreeData();
   getTestcase().then((response) => {
     open.value = true;
-    title.value = "添加用例";
+    title.value = "添加计划";
   });
 }
 /** 修改按钮操作 */
@@ -673,7 +673,7 @@ function handleUpdate(row) {
   getTestcase(id).then((response) => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改用例";
+    title.value = "修改计划";
   });
 }
 /** 提交按钮 */

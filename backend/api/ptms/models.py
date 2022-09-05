@@ -178,10 +178,10 @@ class Plan(CoreModel):
 
 """测试任务管理"""
 class Job(CoreModel):
-    parent = models.ForeignKey(to='Job', related_name="ptms_task", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
-    version = models.ForeignKey(to='Version', related_name="ptms_task", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
-    feature = models.ForeignKey(to='Feature', related_name="ptms_task", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
-    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    parent = models.ForeignKey(to='Job', related_name="ptms_job", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    version = models.ForeignKey(to='Version', related_name="ptms_job", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
+    feature = models.ForeignKey(to='Feature', related_name="ptms_job", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_job", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")
     env = models.CharField(max_length=256, verbose_name="执行环境", help_text="执行环境")
@@ -203,7 +203,7 @@ class Job(CoreModel):
 
 """执行日志管理"""
 class JobLog(CoreModel):
-    job = models.ForeignKey(to='Job', related_name="ptms_tasklog", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    job = models.ForeignKey(to='Job', related_name="ptms_joblog", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
     endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
     detail = models.TextField(default="", verbose_name="详细日志", help_text="详细日志")
 
