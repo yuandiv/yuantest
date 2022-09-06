@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div>
     <!--对象搜索树型列表-->
     <el-form
       :model="queryParams"

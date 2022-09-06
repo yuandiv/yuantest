@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div>
     <!--对象搜索树型列表-->
     <el-form
       :model="queryParams"
@@ -8,27 +8,27 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="版本名称" prop="name">
+      <el-form-item label="需求名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入版本名称"
+          placeholder="请输入需求名称"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
 
-      <el-form-item label="版本类型" prop="type">
+      <el-form-item label="需求类型" prop="type">
         <el-input
           v-model="queryParams.type"
-          placeholder="请输入版本类型"
+          placeholder="请输入需求类型"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="版本状态" prop="status">
+      <el-form-item label="需求状态" prop="status">
         <el-select
           v-model="queryParams.status"
-          placeholder="请选择版本状态"
+          placeholder="请选择需求状态"
           clearable
         >
           <el-option
@@ -65,7 +65,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['ptms:version:add']"
+          v-hasPermi="['ptms:product:add']"
           >新增</el-button
         >
       </el-col>
@@ -76,7 +76,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleUpdate"
-          v-hasPermi="['ptms:version:edit']"
+          v-hasPermi="['ptms:product:edit']"
           >修改</el-button
         >
       </el-col>
@@ -87,7 +87,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['ptms:version:remove']"
+          v-hasPermi="['ptms:product:remove']"
           >删除</el-button
         >
       </el-col>
@@ -101,12 +101,20 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
-      :data="versionList"
+      :data="productList"
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column
-        label="版本名称"
+        label="需求编号"
+        width="100"
+        align="center"
+        prop="number"
+        v-if="columns[0].visible"
+        sortable
+      />
+      <el-table-column
+        label="需求名称"
         align="center"
         prop="name"
         v-if="columns[1].visible"
@@ -114,14 +122,30 @@
         sortable
       />
       <el-table-column
-        label="版本类型"
+        label="需求类型"
         align="center"
         prop="type"
         v-if="columns[2].visible"
         sortable
       >
         <template #default="scope">
-          <dict-tag :options="ptms_version_type" :value="scope.row.type" />
+          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="版本统计"
+        align="center"
+        v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <router-link
+            :to="'/pfms/product-version/index/' + scope.row.id"
+            class="link-type"
+          >
+            <span>{{ scope.row.fieldCount }}</span>
+          </router-link>
         </template>
       </el-table-column>
       <el-table-column
@@ -133,7 +157,7 @@
       >
         <template #default="scope">
           <router-link
-            :to="'/ptms/product-iterate/index/' + scope.row.id"
+            :to="'/pfms/product-iterate/index/' + scope.row.id"
             class="link-type"
           >
             <span>{{ scope.row.fieldCount }}</span>
@@ -149,7 +173,7 @@
       >
         <template #default="scope">
           <router-link
-            :to="'/ptms/product-bug/index/' + scope.row.id"
+            :to="'/pfms/product-bug/index/' + scope.row.id"
             class="link-type"
           >
             <span>{{ scope.row.fieldCount }}</span>
@@ -157,7 +181,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="版本描述"
+        label="需求描述"
         align="center"
         prop="desc"
         v-if="columns[6].visible"
@@ -209,7 +233,7 @@
               type="text"
               icon="Edit"
               @click="handleUpdate(scope.row)"
-              v-hasPermi="['ptms:version:edit']"
+              v-hasPermi="['ptms:product:edit']"
             ></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -217,7 +241,7 @@
               type="text"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:version:remove']"
+              v-hasPermi="['ptms:product:remove']"
             ></el-button>
           </el-tooltip>
         </template>
@@ -233,29 +257,29 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改定时版本对话框 -->
+    <!-- 添加或修改定时需求对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
-        ref="versionRef"
+        ref="productRef"
         :model="form"
         :rules="rules"
         label-width="120px"
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="版本名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入版本名称" />
+            <el-form-item label="需求编号" prop="number">
+              <el-input v-model="form.number" placeholder="请输入需求名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="版本类型" prop="type">
+            <el-form-item label="需求类型" prop="type">
               <el-select
                 v-model="form.type"
-                placeholder="请选择版本类型"
+                placeholder="请选择需求类型"
                 clearable
               >
                 <el-option
-                  v-for="dict in ptms_version_type"
+                  v-for="dict in ptms_product_type"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -265,11 +289,19 @@
           </el-col>
         </el-row>
 
-        <el-form-item label="版本描述" prop="desc">
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="需求名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入需求名称" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-form-item label="需求描述" prop="desc">
           <el-input
             v-model="form.desc"
             type="textarea"
-            placeholder="请输入版本描述"
+            placeholder="请输入需求描述"
           ></el-input>
         </el-form-item>
 
@@ -291,23 +323,24 @@
   </div>
 </template>
 
-<script setup name="Version">
+<script setup name="Product">
 import {
-  listVersion,
-  getVersion,
-  delVersion,
-  addVersion,
-  updateVersion,
-} from "@/api/ptms/version";
+  listProduct,
+  getProduct,
+  delProduct,
+  addProduct,
+  updateProduct,
+} from "@/api/ptms/product";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_version_type, sys_normal_disable } = proxy.useDict(
-  "ptms_version_type",
-  "sys_normal_disable"
-);
+const { ptms_product_type,sys_normal_disable} =
+  proxy.useDict(
+    "ptms_product_type",
+    "sys_normal_disable"
+  );
 
-const versionList = ref([]);
+const productList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -320,13 +353,13 @@ const title = ref("");
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `版本编号`, visible: true },
-  { key: 1, label: `版本名称`, visible: true },
-  { key: 2, label: `版本类型`, visible: true },
+  { key: 0, label: `需求编号`, visible: true },
+  { key: 1, label: `需求名称`, visible: true },
+  { key: 2, label: `需求类型`, visible: true },
   { key: 3, label: `版本统计`, visible: true },
   { key: 4, label: `迭代统计`, visible: true },
   { key: 5, label: `缺陷统计`, visible: true },
-  { key: 6, label: `版本描述`, visible: false },
+  { key: 6, label: `需求描述`, visible: false },
   { key: 7, label: `状态`, visible: true },
   { key: 8, label: `创建时间`, visible: true },
   { key: 9, label: `备注`, visible: false },
@@ -342,29 +375,29 @@ const data = reactive({
     status: undefined,
   },
   rules: {
-    name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
-    number: [{ required: true, message: "版本编号不能为空", trigger: "blur" }],
-    type: [{ required: true, message: "版本类型不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+    number: [{ required: true, message: "需求编号不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "需求类型不能为空", trigger: "blur" }],
   },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询定时版本列表 */
+/** 查询定时需求列表 */
 function getList() {
   loading.value = true;
-  listVersion(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      versionList.value = response.data.rows;
+      productList.value = response.data.rows;
       total.value = response.data.total;
       loading.value = false;
     }
   );
 }
 
-/** 版本类型字典翻译 */
-function versionTypeFormat(row, column) {
-  return proxy.selectDictLabel(ptms_version_type.value, row.type);
+/** 需求类型字典翻译 */
+function productTypeFormat(row, column) {
+  return proxy.selectDictLabel(ptms_product_type.value, row.type);
 }
 /** 取消按钮 */
 function cancel() {
@@ -375,12 +408,13 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
+    number: undefined,
     name: undefined,
     type: undefined,
     desc: undefined,
     remark: undefined,
   };
-  proxy.resetForm("versionRef");
+  proxy.resetForm("productRef");
 }
 
 /** 搜索按钮操作 */
@@ -404,10 +438,10 @@ function handleSelectionChange(selection) {
 function handleCommand(command, row) {
   switch (command) {
     case "handleAdd":
-      handleAdd(row);
+      handleAdd(row)
       break;
     case "handleUpdate":
-      handleUpdate(row);
+      handleUpdate(row)
       break;
     case "handleDelete":
       handleDelete(row);
@@ -417,8 +451,8 @@ function handleCommand(command, row) {
   }
 }
 
-/** 版本日志列表查询 */
-function handleVersionLog(row) {
+/** 需求日志列表查询 */
+function handleProductLog(row) {
   if (row.id) {
     router.push({ path: "/ptms/log", query: { job: row.id } });
   }
@@ -428,31 +462,31 @@ function handleVersionLog(row) {
 function handleAdd() {
   reset();
   open.value = true;
-  title.value = "添加版本";
+  title.value = "添加需求";
 }
 
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  getVersion(id).then((response) => {
+  getProduct(id).then((response) => {
     form.value = response.data;
     open.value = true;
-    title.value = "修改版本";
+    title.value = "修改需求";
   });
 }
 /** 提交按钮 */
 function submitForm() {
-  proxy.$refs["versionRef"].validate((valid) => {
+  proxy.$refs["productRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateVersion(form.value).then((response) => {
+        updateProduct(form.value).then((response) => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addVersion(form.value).then((response) => {
+        addProduct(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -465,9 +499,9 @@ function submitForm() {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除定时版本编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除定时需求编号为"' + ids + '"的数据项?')
     .then(function () {
-      return delVersion(ids);
+      return delProduct(ids);
     })
     .then(() => {
       getList();
