@@ -25,6 +25,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+
       <el-form-item label="特性状态" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -39,6 +40,7 @@
           />
         </el-select>
       </el-form-item>
+
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker
           v-model="dateRange"
@@ -49,6 +51,7 @@
           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
+      
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >搜索</el-button
@@ -334,11 +337,10 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_product_type,sys_normal_disable} =
-  proxy.useDict(
-    "ptms_product_type",
-    "sys_normal_disable"
-  );
+const { ptms_product_type, sys_normal_disable } = proxy.useDict(
+  "ptms_product_type",
+  "sys_normal_disable"
+);
 
 const productList = ref([]);
 const open = ref(false);
@@ -438,10 +440,10 @@ function handleSelectionChange(selection) {
 function handleCommand(command, row) {
   switch (command) {
     case "handleAdd":
-      handleAdd(row)
+      handleAdd(row);
       break;
     case "handleUpdate":
-      handleUpdate(row)
+      handleUpdate(row);
       break;
     case "handleDelete":
       handleDelete(row);
