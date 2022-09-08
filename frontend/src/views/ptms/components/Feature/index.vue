@@ -204,17 +204,17 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="所属产品" prop="name">
+            <el-form-item label="所属产品" prop="products.name">
               <el-select
-                v-model="form.type"
+                v-model="products"
                 placeholder="请选择所属产品"
                 clearable
               >
                 <el-option
-                  v-for="dict in ptms_feature_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
+                  v-for="item in products"
+                  :key="item.value"
+                  :label="item.name"
+                  :value="item.value"
                 />
               </el-select>
             </el-form-item>
@@ -289,6 +289,7 @@ import {
   addFeature,
   updateFeature,
 } from "@/api/ptms/feature";
+import { listProduct } from "@/api/ptms/product";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -305,6 +306,7 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const title = ref("");
+const products = ref([])
 
 // 列显隐信息
 const columns = ref([
@@ -394,12 +396,20 @@ function handleCommand(command, row) {
       break;
   }
 }
+
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加特性";
+  listProduct().then(
+    (response) => {
+      products.value = response.data.rows;
+    }
+  );
 }
+
+
 
 /** 修改按钮操作 */
 function handleUpdate(row) {
