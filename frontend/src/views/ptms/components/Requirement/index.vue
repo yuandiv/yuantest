@@ -16,16 +16,6 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-
-      <el-form-item label="需求类型" prop="type">
-        <el-input
-          v-model="queryParams.type"
-          placeholder="请输入需求类型"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-
       <el-form-item label="需求状态" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -40,7 +30,6 @@
           />
         </el-select>
       </el-form-item>
-
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker
           v-model="dateRange"
@@ -51,7 +40,6 @@
           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
-
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >搜索</el-button
@@ -125,22 +113,10 @@
         sortable
       />
       <el-table-column
-        label="需求类型"
-        align="center"
-        prop="type"
-        v-if="columns[2].visible"
-        sortable
-      >
-        <template #default="scope">
-          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-
-      <el-table-column
         label="需求描述"
         align="center"
         prop="desc"
-        v-if="columns[3].visible"
+        v-if="columns[2].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -148,7 +124,7 @@
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[4].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -159,7 +135,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[5].visible"
+        v-if="columns[4].visible"
         sortable
         width="160"
       >
@@ -172,7 +148,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[6].visible"
+        v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -212,14 +188,100 @@
       v-model:limit="queryParams.limit"
       @pagination="getList"
     />
-    <add-dialog :title = title v-model=open>
 
-    </add-dialog>
+    <!-- 添加或修改需求对话框 -->
+    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+      <el-form
+        ref="requirementRef"
+        :model="form"
+        :rules="rules"
+        label-width="120px"
+      >
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入名称" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="所属产品" prop="name">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择所属产品"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_product_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="责任人" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择责任人"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_product_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="优先级" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择优先级"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_product_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+
+        <el-form-item label="描述" prop="desc">
+          <el-input
+            v-model="form.desc"
+            type="textarea"
+            placeholder="请输入描述"
+          ></el-input>
+        </el-form-item>
+
+        <el-form-item label="备注" prop="remark">
+          <el-input
+            v-model="form.remark"
+            type="textarea"
+            placeholder="请输入内容"
+          ></el-input>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup name="Requirement" >
-import AddDialog from "../AddDialog"
 import {
   listRequirement,
   getRequirement,
@@ -230,8 +292,7 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_product_type, sys_normal_disable } = proxy.useDict(
-  "ptms_product_type",
+const {sys_normal_disable } = proxy.useDict(
   "sys_normal_disable"
 );
 
@@ -250,11 +311,10 @@ const title = ref("");
 const columns = ref([
   { key: 0, label: `需求编号`, visible: true },
   { key: 1, label: `需求名称`, visible: true },
-  { key: 2, label: `需求类型`, visible: true },
-  { key: 3, label: `需求描述`, visible: false },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
-  { key: 6, label: `备注`, visible: false },
+  { key: 2, label: `需求描述`, visible: false },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
+  { key: 5, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -283,11 +343,6 @@ function getList() {
       loading.value = false;
     }
   );
-}
-
-/** 需求类型字典翻译 */
-function productTypeFormat(row, column) {
-  return proxy.selectDictLabel(ptms_product_type.value, row.type);
 }
 /** 取消按钮 */
 function cancel() {

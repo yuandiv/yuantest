@@ -16,15 +16,6 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-
-      <el-form-item label="版本类型" prop="type">
-        <el-input
-          v-model="queryParams.type"
-          placeholder="请输入版本类型"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="版本状态" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -106,6 +97,14 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column
+        label="版本编号"
+        width="100"
+        align="center"
+        prop="number"
+        v-if="columns[0].visible"
+        sortable
+      />
+      <el-table-column
         label="版本名称"
         align="center"
         prop="name"
@@ -114,53 +113,10 @@
         sortable
       />
       <el-table-column
-        label="版本类型"
-        align="center"
-        prop="type"
-        v-if="columns[2].visible"
-        sortable
-      >
-        <template #default="scope">
-          <dict-tag :options="ptms_version_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="迭代统计"
-        align="center"
-        v-if="columns[4].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
-        <template #default="scope">
-          <router-link
-            :to="'/ptms/product-iterate/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.fieldCount }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="缺陷统计"
-        align="center"
-        v-if="columns[5].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
-        <template #default="scope">
-          <router-link
-            :to="'/ptms/product-bug/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.fieldCount }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column
         label="版本描述"
         align="center"
         prop="desc"
-        v-if="columns[6].visible"
+        v-if="columns[2].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -168,7 +124,7 @@
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[7].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -179,7 +135,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[8].visible"
+        v-if="columns[4].visible"
         sortable
         width="160"
       >
@@ -192,7 +148,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[9].visible"
+        v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -233,25 +189,59 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改定时版本对话框 -->
+    <!-- 添加或修改版本对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
-        ref="versionRef"
+        ref="requirementRef"
         :model="form"
         :rules="rules"
         label-width="120px"
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="版本名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入版本名称" />
+            <el-form-item label="名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="版本类型" prop="type">
+            <el-form-item label="所属产品" prop="name">
               <el-select
                 v-model="form.type"
-                placeholder="请选择版本类型"
+                placeholder="请选择所属产品"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_version_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="责任人" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择责任人"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_version_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="优先级" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择优先级"
                 clearable
               >
                 <el-option
@@ -265,11 +255,11 @@
           </el-col>
         </el-row>
 
-        <el-form-item label="版本描述" prop="desc">
+        <el-form-item label="描述" prop="desc">
           <el-input
             v-model="form.desc"
             type="textarea"
-            placeholder="请输入版本描述"
+            placeholder="请输入描述"
           ></el-input>
         </el-form-item>
 
@@ -302,8 +292,7 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_version_type, sys_normal_disable } = proxy.useDict(
-  "ptms_version_type",
+const {sys_normal_disable } = proxy.useDict(
   "sys_normal_disable"
 );
 
@@ -319,17 +308,14 @@ const dateRange = ref([]);
 const title = ref("");
 
 // 列显隐信息
+// 列显隐信息
 const columns = ref([
   { key: 0, label: `版本编号`, visible: true },
   { key: 1, label: `版本名称`, visible: true },
-  { key: 2, label: `版本类型`, visible: true },
-  { key: 3, label: `版本统计`, visible: true },
-  { key: 4, label: `迭代统计`, visible: true },
-  { key: 5, label: `缺陷统计`, visible: true },
-  { key: 6, label: `版本描述`, visible: false },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
+  { key: 2, label: `版本描述`, visible: false },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
+  { key: 5, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -338,19 +324,17 @@ const data = reactive({
     page: 1,
     limit: 10,
     name: undefined,
-    number: undefined,
     status: undefined,
   },
   rules: {
     name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
-    number: [{ required: true, message: "版本编号不能为空", trigger: "blur" }],
     type: [{ required: true, message: "版本类型不能为空", trigger: "blur" }],
   },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询定时版本列表 */
+/** 查询版本列表 */
 function getList() {
   loading.value = true;
   listVersion(proxy.addDateRange(queryParams.value, dateRange.value)).then(
@@ -362,10 +346,6 @@ function getList() {
   );
 }
 
-/** 版本类型字典翻译 */
-function versionTypeFormat(row, column) {
-  return proxy.selectDictLabel(ptms_version_type.value, row.type);
-}
 /** 取消按钮 */
 function cancel() {
   open.value = false;
@@ -416,14 +396,6 @@ function handleCommand(command, row) {
       break;
   }
 }
-
-/** 版本日志列表查询 */
-function handleVersionLog(row) {
-  if (row.id) {
-    router.push({ path: "/ptms/log", query: { job: row.id } });
-  }
-}
-
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
@@ -440,6 +412,20 @@ function handleUpdate(row) {
     open.value = true;
     title.value = "修改版本";
   });
+}
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除版本编号为"' + ids + '"的数据项?')
+    .then(function () {
+      return delVersion(ids);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => {});
 }
 /** 提交按钮 */
 function submitForm() {
@@ -461,20 +447,5 @@ function submitForm() {
     }
   });
 }
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除定时版本编号为"' + ids + '"的数据项?')
-    .then(function () {
-      return delVersion(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => {});
-}
-
 getList();
 </script>

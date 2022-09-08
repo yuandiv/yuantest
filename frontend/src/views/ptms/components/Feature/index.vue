@@ -16,16 +16,6 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-
-      <el-form-item label="特性类型" prop="type">
-        <el-input
-          v-model="queryParams.type"
-          placeholder="请输入特性类型"
-          clearable
-          @keyup.enter="handleQuery"
-        />
-      </el-form-item>
-
       <el-form-item label="特性状态" prop="status">
         <el-select
           v-model="queryParams.status"
@@ -40,7 +30,6 @@
           />
         </el-select>
       </el-form-item>
-
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker
           v-model="dateRange"
@@ -51,7 +40,6 @@
           end-placeholder="结束日期"
         ></el-date-picker>
       </el-form-item>
-      
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery"
           >搜索</el-button
@@ -68,7 +56,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['ptms:product:add']"
+          v-hasPermi="['ptms:feature:add']"
           >新增</el-button
         >
       </el-col>
@@ -79,7 +67,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleUpdate"
-          v-hasPermi="['ptms:product:edit']"
+          v-hasPermi="['ptms:feature:edit']"
           >修改</el-button
         >
       </el-col>
@@ -90,7 +78,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['ptms:product:remove']"
+          v-hasPermi="['ptms:feature:remove']"
           >删除</el-button
         >
       </el-col>
@@ -104,7 +92,7 @@
     <!--对象列表-->
     <el-table
       v-loading="loading"
-      :data="productList"
+      :data="featureList"
       @selection-change="handleSelectionChange"
     >
       <el-table-column type="selection" width="55" align="center" />
@@ -125,69 +113,10 @@
         sortable
       />
       <el-table-column
-        label="特性类型"
-        align="center"
-        prop="type"
-        v-if="columns[2].visible"
-        sortable
-      >
-        <template #default="scope">
-          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="版本统计"
-        align="center"
-        v-if="columns[3].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
-        <template #default="scope">
-          <router-link
-            :to="'/pfms/product-version/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.fieldCount }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="迭代统计"
-        align="center"
-        v-if="columns[4].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
-        <template #default="scope">
-          <router-link
-            :to="'/pfms/product-iterate/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.fieldCount }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column
-        label="缺陷统计"
-        align="center"
-        v-if="columns[5].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
-        <template #default="scope">
-          <router-link
-            :to="'/pfms/product-bug/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.fieldCount }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column
         label="特性描述"
         align="center"
         prop="desc"
-        v-if="columns[6].visible"
+        v-if="columns[2].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -195,7 +124,7 @@
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[7].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -206,7 +135,7 @@
         label="创建时间"
         align="center"
         prop="createTime"
-        v-if="columns[8].visible"
+        v-if="columns[4].visible"
         sortable
         width="160"
       >
@@ -219,7 +148,7 @@
         label="备注"
         align="center"
         prop="remark"
-        v-if="columns[9].visible"
+        v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -236,7 +165,7 @@
               type="text"
               icon="Edit"
               @click="handleUpdate(scope.row)"
-              v-hasPermi="['ptms:product:edit']"
+              v-hasPermi="['ptms:feature:edit']"
             ></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -244,7 +173,7 @@
               type="text"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:product:remove']"
+              v-hasPermi="['ptms:feature:remove']"
             ></el-button>
           </el-tooltip>
         </template>
@@ -260,29 +189,63 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改定时特性对话框 -->
+    <!-- 添加或修改特性对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
-        ref="productRef"
+        ref="requirementRef"
         :model="form"
         :rules="rules"
         label-width="120px"
       >
         <el-row>
           <el-col :span="12">
-            <el-form-item label="特性编号" prop="number">
-              <el-input v-model="form.number" placeholder="请输入特性名称" />
+            <el-form-item label="名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="特性类型" prop="type">
+            <el-form-item label="所属产品" prop="name">
               <el-select
                 v-model="form.type"
-                placeholder="请选择特性类型"
+                placeholder="请选择所属产品"
                 clearable
               >
                 <el-option
-                  v-for="dict in ptms_product_type"
+                  v-for="dict in ptms_feature_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="责任人" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择责任人"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_feature_type"
+                  :key="dict.value"
+                  :label="dict.label"
+                  :value="dict.value"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="优先级" prop="type">
+              <el-select
+                v-model="form.type"
+                placeholder="请选择优先级"
+                clearable
+              >
+                <el-option
+                  v-for="dict in ptms_feature_type"
                   :key="dict.value"
                   :label="dict.label"
                   :value="dict.value"
@@ -292,19 +255,11 @@
           </el-col>
         </el-row>
 
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="特性名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入特性名称" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-form-item label="特性描述" prop="desc">
+        <el-form-item label="描述" prop="desc">
           <el-input
             v-model="form.desc"
             type="textarea"
-            placeholder="请输入特性描述"
+            placeholder="请输入描述"
           ></el-input>
         </el-form-item>
 
@@ -326,23 +281,21 @@
   </div>
 </template>
 
-<script setup name="Product">
+<script setup name="Feature">
 import {
-  listProduct,
-  getProduct,
-  delProduct,
-  addProduct,
-  updateProduct,
-} from "@/api/ptms/product";
+  listFeature,
+  getFeature,
+  delFeature,
+  addFeature,
+  updateFeature,
+} from "@/api/ptms/feature";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { ptms_product_type, sys_normal_disable } = proxy.useDict(
-  "ptms_product_type",
+const {sys_normal_disable } = proxy.useDict(
   "sys_normal_disable"
 );
-
-const productList = ref([]);
+const featureList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -357,14 +310,10 @@ const title = ref("");
 const columns = ref([
   { key: 0, label: `特性编号`, visible: true },
   { key: 1, label: `特性名称`, visible: true },
-  { key: 2, label: `特性类型`, visible: true },
-  { key: 3, label: `版本统计`, visible: true },
-  { key: 4, label: `迭代统计`, visible: true },
-  { key: 5, label: `缺陷统计`, visible: true },
-  { key: 6, label: `特性描述`, visible: false },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
+  { key: 2, label: `特性描述`, visible: false },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
+  { key: 5, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -373,34 +322,28 @@ const data = reactive({
     page: 1,
     limit: 10,
     name: undefined,
-    number: undefined,
     status: undefined,
   },
   rules: {
     name: [{ required: true, message: "特性名称不能为空", trigger: "blur" }],
-    number: [{ required: true, message: "特性编号不能为空", trigger: "blur" }],
     type: [{ required: true, message: "特性类型不能为空", trigger: "blur" }],
   },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询定时特性列表 */
+/** 查询特性列表 */
 function getList() {
   loading.value = true;
-  listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listFeature(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      productList.value = response.data.rows;
+      featureList.value = response.data.rows;
       total.value = response.data.total;
       loading.value = false;
     }
   );
 }
 
-/** 特性类型字典翻译 */
-function productTypeFormat(row, column) {
-  return proxy.selectDictLabel(ptms_product_type.value, row.type);
-}
 /** 取消按钮 */
 function cancel() {
   open.value = false;
@@ -410,13 +353,12 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    number: undefined,
     name: undefined,
     type: undefined,
     desc: undefined,
     remark: undefined,
   };
-  proxy.resetForm("productRef");
+  proxy.resetForm("featureRef");
 }
 
 /** 搜索按钮操作 */
@@ -452,14 +394,6 @@ function handleCommand(command, row) {
       break;
   }
 }
-
-/** 特性日志列表查询 */
-function handleProductLog(row) {
-  if (row.id) {
-    router.push({ path: "/ptms/log", query: { job: row.id } });
-  }
-}
-
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
@@ -471,24 +405,38 @@ function handleAdd() {
 function handleUpdate(row) {
   reset();
   const id = row.id || ids.value;
-  getProduct(id).then((response) => {
+  getFeature(id).then((response) => {
     form.value = response.data;
     open.value = true;
     title.value = "修改特性";
   });
 }
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除特性编号为"' + ids + '"的数据项?')
+    .then(function () {
+      return delFeature(ids);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => {});
+}
 /** 提交按钮 */
 function submitForm() {
-  proxy.$refs["productRef"].validate((valid) => {
+  proxy.$refs["featureRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateProduct(form.value).then((response) => {
+        updateFeature(form.value).then((response) => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();
         });
       } else {
-        addProduct(form.value).then((response) => {
+        addFeature(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;
           getList();
@@ -497,20 +445,5 @@ function submitForm() {
     }
   });
 }
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除定时特性编号为"' + ids + '"的数据项?')
-    .then(function () {
-      return delProduct(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => {});
-}
-
 getList();
 </script>
