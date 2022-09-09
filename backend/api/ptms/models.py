@@ -47,25 +47,27 @@ class Iterate(CoreModel):
 
 """产品特性对象"""
 class Feature(CoreModel):
-    version = models.ManyToManyField(to='Version', related_name="ptms_feature", db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
+    product = models.ForeignKey(to='Product', related_name="ptms_feature", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    version = models.ManyToManyField(to='Version', related_name="ptms_feature", blank=True, db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
     parent = models.ForeignKey(to='Feature', related_name="ptms_feature", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
     name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
-    type = models.CharField(max_length=128, default="0", verbose_name="特性类型", help_text="特性类型")
-    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="特性描述", help_text="特性描述")
+    desc = models.TextField(verbose_name="特性描述", help_text="特性描述")
 
     class Meta:
         db_table = table_prefix + "ptms_feature"
-        verbose_name = '测试环境信息表'
+        verbose_name = '产品特性信息表'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
 """产品需求对象"""
 class Requirement(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="ptms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     version = models.ForeignKey(to='Version', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE,db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
     parent = models.ForeignKey(to='Requirement', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
-    content = models.TextField(verbose_name="需求内容", help_text="需求内容")
-    priority = models.CharField(max_length=128, default="0", verbose_name="优先级", help_text="优先级")
+    desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
 
     class Meta:
         db_table = table_prefix + "ptms_requirement"
