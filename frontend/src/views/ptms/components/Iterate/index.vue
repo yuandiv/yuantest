@@ -1,49 +1,21 @@
 <template>
   <div>
     <!--对象搜索树型列表-->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="迭代名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入迭代名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入迭代名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="迭代状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择迭代状态"
-          clearable
-        >
-          <el-option
-            v-for="dict in sys_normal_disable"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.status" placeholder="请选择迭代状态" clearable>
+          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -51,152 +23,62 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['ptms:iterate:add']"
-          >新增</el-button
-        >
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:iterate:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['ptms:iterate:edit']"
-          >修改</el-button
-        >
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['ptms:iterate:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['ptms:iterate:remove']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['ptms:iterate:remove']">删除</el-button>
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      ></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table
-      v-loading="loading"
-      :data="iterateList"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table v-loading="loading" :data="iterateList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column
-        label="迭代编号"
-        width="100"
-        align="center"
-        prop="number"
-        v-if="columns[0].visible"
-        sortable
-      />
-      <el-table-column
-        label="迭代名称"
-        align="center"
-        prop="name"
-        v-if="columns[1].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="迭代描述"
-        align="center"
-        prop="desc"
-        v-if="columns[2].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="状态"
-        align="center"
-        prop="status"
-        v-if="columns[3].visible"
-        sortable
-      >
+      <el-table-column label="迭代编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="迭代名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="迭代描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        v-if="columns[4].visible"
-        sortable
-        width="160"
-      >
+      <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[4].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[5].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
+        sortable />
 
-      <el-table-column
-        label="操作"
-        align="center"
-        width="200"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button
-              type="text"
-              icon="Edit"
-              @click="handleUpdate(scope.row)"
-              v-hasPermi="['ptms:iterate:edit']"
-            ></el-button>
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:iterate:edit']">
+            </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button
-              type="text"
-              icon="Delete"
-              @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:iterate:remove']"
-            ></el-button>
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:iterate:remove']">
+            </el-button>
           </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
 
     <!--列表分页-->
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改定时迭代对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form
-        ref="requirementRef"
-        :model="form"
-        :rules="rules"
-        label-width="120px"
-      >
+      <el-form ref="iterateRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :span="12">
             <el-form-item label="名称" prop="name">
@@ -204,71 +86,37 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="所属产品" prop="name">
-              <el-select
-                v-model="form.type"
-                placeholder="请选择所属产品"
-                clearable
-              >
-                <el-option
-                  v-for="dict in ptms_iterate_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+            <el-form-item label="所属产品" prop="product">
+              <el-select v-model="form.product" placeholder="请选择所属产品" clearable>
+                <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="责任人" prop="type">
-              <el-select
-                v-model="form.type"
-                placeholder="请选择责任人"
-                clearable
-              >
-                <el-option
-                  v-for="dict in ptms_iterate_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+            <el-form-item label="责任人" prop="owner">
+              <el-select v-model="form.owner" placeholder="请选择责任人" clearable>
+                <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.username" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="优先级" prop="type">
-              <el-select
-                v-model="form.type"
-                placeholder="请选择优先级"
-                clearable
-              >
-                <el-option
-                  v-for="dict in ptms_iterate_type"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+              <el-select v-model="form.type" placeholder="请选择优先级" clearable>
+                <el-option v-for="dict in sys_priority_level" :key="dict.value" :label="dict.label"
+                  :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
 
         <el-form-item label="描述" prop="desc">
-          <el-input
-            v-model="form.desc"
-            type="textarea"
-            placeholder="请输入描述"
-          ></el-input>
+          <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
         </el-form-item>
 
         <el-form-item label="备注" prop="remark">
-          <el-input
-            v-model="form.remark"
-            type="textarea"
-            placeholder="请输入内容"
-          ></el-input>
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -282,19 +130,14 @@
 </template>
 
 <script setup name="Iterate">
-import {
-  listIterate,
-  getIterate,
-  delIterate,
-  addIterate,
-  updateIterate,
-} from "@/api/ptms/iterate";
+import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
+import { listProduct } from "@/api/ptms/product";
+import { listUser } from "@/api/system/user";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const {sys_normal_disable } = proxy.useDict(
-  "sys_normal_disable"
-);
+const { sys_normal_disable, sys_priority_level } = proxy.useDict(
+  "sys_normal_disable", "sys_priority_level")
 
 const iterateList = ref([]);
 const open = ref(false);
@@ -306,6 +149,8 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const title = ref("");
+const product = ref([])
+const owner = ref([])
 
 // 列显隐信息
 const columns = ref([
@@ -401,6 +246,16 @@ function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加迭代";
+  listProduct().then(
+    (response) => {
+      product.value = response.data.rows;
+    }
+  );
+  listUser().then(
+    (response) => {
+      owner.value = response.data.rows;
+    }
+  );
 }
 
 /** 修改按钮操作 */
@@ -425,7 +280,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 /** 提交按钮 */
 function submitForm() {
@@ -447,5 +302,5 @@ function submitForm() {
     }
   });
 }
-getList();
+getList()
 </script>

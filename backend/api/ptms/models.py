@@ -19,7 +19,7 @@ class Product(CoreModel):
 """产品版本对象"""
 class Version(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    parent = models.ForeignKey(to='Version', related_name="ptms_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
+    parent = models.ForeignKey(to='Version', related_name="ptms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
     type = models.CharField(max_length=128, default="B", verbose_name="版本类型", help_text="版本类型")
     desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="版本描述", help_text="版本描述")
@@ -33,9 +33,9 @@ class Version(CoreModel):
 """产品迭代对象"""
 class Iterate(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_iterate", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    version = models.ManyToManyField(to='Version', related_name="ptms_iterate", db_constraint=False, verbose_name='关联版本', help_text="关联版本")
+    version = models.ManyToManyField(to='Version', related_name="ptms_iterate", blank=True, db_constraint=False, verbose_name='关联版本', help_text="关联版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="迭代名称", help_text="迭代名称")
-    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="迭代描述", help_text="迭代描述")
+    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="迭代描述", help_text="迭代描述")
     start_time  = models.DateTimeField(blank=True, null=True, help_text="启动时间", verbose_name="启动时间")
     end_time = models.DateTimeField(blank=True, null=True, help_text="完成时间", verbose_name="完成时间")
 

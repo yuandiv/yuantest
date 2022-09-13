@@ -129,192 +129,187 @@
   </div>
 </template>
 
-<script>
+<script setup name="Feature">
 import { listFeature, getFeature, delFeature, addFeature, updateFeature } from "@/api/ptms/feature";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 
-export default {
-  name: "Feature",
-  components: {},
-  data() {
-    const { sys_normal_disable, sys_priority_level } = this.useDict(
-      "sys_normal_disable",
-      "sys_priority_level"
-    );
-    return {
-      form: {},
-      open: false,
-      title: "",
-      loading: false,
-      showSearch: true,
-      single: true,
-      multiple: true,
-      total: 0,
-      ids: [],
-      dateRange: [],
-      queryParams: {
-        page: 1,
-        limit: 10,
-        name: undefined,
-        status: undefined,
-      },
-      rules: {
-        name: [{ required: true, message: "特性名称不能为空", trigger: "blur" }],
-        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-      },
-      columns: [
-        { key: 0, label: `特性编号`, visible: true },
-        { key: 1, label: `特性名称`, visible: true },
-        { key: 2, label: `特性描述`, visible: false },
-        { key: 3, label: `状态`, visible: true },
-        { key: 4, label: `创建时间`, visible: true },
-        { key: 5, label: `备注`, visible: false },
-      ],
-      featureList: [],
-      product: [],
-      users: [],
-      sys_priority_level: sys_priority_level,
-      sys_normal_disable: sys_normal_disable,
-    };
+const router = useRouter();
+const { proxy } = getCurrentInstance();
+const { sys_normal_disable, sys_priority_level } = proxy.useDict(
+  "sys_normal_disable",
+  "sys_priority_level"
+);
+const featureList = ref([]);
+const open = ref(false);
+const loading = ref(true);
+const showSearch = ref(true);
+const ids = ref([]);
+const single = ref(true);
+const multiple = ref(true);
+const total = ref(0);
+const dateRange = ref([]);
+const title = ref("");
+const product = ref([]);
+const users = ref([]);
+
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `特性编号`, visible: true },
+  { key: 1, label: `特性名称`, visible: true },
+  { key: 2, label: `特性描述`, visible: false },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
+  { key: 5, label: `备注`, visible: false },
+]);
+
+const data = reactive({
+  form: {},
+  queryParams: {
+    page: 1,
+    limit: 10,
+    name: undefined,
+    status: undefined,
   },
-  watch: {},
-  created() {
-    this.getList();
+  rules: {
+    name: [{ required: true, message: "特性名称不能为空", trigger: "blur" }],
+    product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
   },
-  mounted() { },
-  destroyed() { },
-  methods: {
-    /** 查询列表 */
-    getList() {
-      this.loading = true;
-      listFeature(this.addDateRange(this.queryParams, this.dateRange)).then(
-        (response) => {
-          this.featureList = response.data.rows;
-          this.total = response.data.total;
-          this.loading = false;
-        }
-      );
-    },
+});
 
-    /** 搜索按钮操作 */
-    handleQuery() {
-      this.queryParams.page = 1;
-      this.getList();
-    },
+const { queryParams, form, rules } = toRefs(data);
 
-    /** 重置按钮操作 */
-    resetQuery() {
-      this.dateRange = [];
-      this.resetForm("queryRef");
-      handleQuery();
-    },
 
-    /** 多选框选中数据 */
-    handleSelectionChange(selection) {
-      this.ids = selection.map((item) => item.id);
-      this.single = selection.length != 1;
-      this.multiple = !selection.length;
-    },
+/** 表单重置 */
+function reset() {
+  form.value = {
+    id: undefined,
+    name: undefined,
+    type: undefined,
+    desc: undefined,
+    remark: undefined,
+  };
+  proxy.resetForm("featureRef");
+}
 
-    /** 更多操作触发 */
-    handleCommand(command, row) {
-      switch (command) {
-        case "handleAdd":
-          handleAdd(row);
-          break;
-        case "handleUpdate":
-          handleUpdate(row);
-          break;
-        case "handleDelete":
-          handleDelete(row);
-          break;
-        default:
-          break;
+/** 查询列表 */
+function getList() {
+  loading.value = true;
+  listFeature(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      featureList.value = response.data.rows;
+      total.value = response.data.total;
+      loading.value = false;
+    }
+  );
+}
+
+/** 搜索按钮操作 */
+function handleQuery() {
+  queryParams.value.page = 1;
+  getList();
+}
+
+/** 重置按钮操作 */
+function resetQuery() {
+  dateRange.value = [];
+  proxy.resetForm("queryRef");
+  handleQuery();
+}
+
+/** 多选框选中数据 */
+function handleSelectionChange(selection) {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+}
+
+/** 更多操作触发 */
+function handleCommand(command, row) {
+  switch (command) {
+    case "handleAdd":
+      handleAdd(row);
+      break;
+    case "handleUpdate":
+      handleUpdate(row);
+      break;
+    case "handleDelete":
+      handleDelete(row);
+      break;
+    default:
+      break;
+  }
+}
+
+/** 新增按钮操作 */
+function handleAdd() {
+  reset();
+  open.value = true;
+  title.value = "添加特性";
+  listProduct().then(
+    (response) => {
+      product.value = response.data.rows;
+    }
+  );
+  listUser().then(
+    (response) => {
+      users.value = response.data.rows;
+    }
+  );
+}
+
+/** 取消按钮 */
+function cancel() {
+  open.value = false;
+  reset();
+}
+
+/** 修改按钮操作 */
+function handleUpdate(row) {
+  reset();
+  const id = row.id || ids.value;
+  getFeature(id).then((response) => {
+    form.value = response.data;
+    open.value = true;
+    title.value = "修改特性";
+  });
+}
+
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除定时特性编号为"' + ids + '"的数据项?')
+    .then(function () {
+      return delFeature(ids);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => { });
+}
+
+/** 提交按钮 */
+function submitForm() {
+  proxy.$refs["featureRef"].validate((valid) => {
+    if (valid) {
+      if (form.value.id != undefined) {
+        updateFeature(form.value).then((response) => {
+          proxy.$modal.msgSuccess("修改成功");
+          open.value = false;
+          getList();
+        });
+      } else {
+        addFeature(form.value).then((response) => {
+          proxy.$modal.msgSuccess("新增成功");
+          open.value = false;
+          getList();
+        });
       }
-    },
-
-    /** 新增按钮操作 */
-    handleAdd() {
-      this.reset();
-      this.open = true;
-      this.title = "添加特性";
-      listProduct().then(
-        (response) => {
-          this.product = response.data.rows;
-        }
-      );
-      listUser().then(
-        (response) => {
-          this.users = response.data.rows;
-        }
-      );
-    },
-
-    /** 修改按钮操作 */
-    handleUpdate(row) {
-      this.reset();
-      const id = row.id || ids.value;
-      getFeature(id).then((response) => {
-        this.form = response.data;
-        this.open = true;
-        this.title = "修改特性";
-      });
-    },
-
-    /** 删除按钮操作 */
-    handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$modal
-        .confirm('是否确认删除定时特性编号为"' + ids + '"的数据项?')
-        .then(function () {
-          return delFeature(ids);
-        })
-        .then(() => {
-          this.getList();
-          this.$modal.msgSuccess("删除成功");
-        })
-        .catch(() => { });
-    },
-
-    /** 提交按钮 */
-    submitForm() {
-      this.$refs["featureRef"].validate((valid) => {
-        if (valid) {
-          if (this.form.id != undefined) {
-            updateFeature(this.form).then((response) => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addFeature(this.form).then((response) => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
-        }
-      });
-    },
-
-    /** 取消按钮 */
-    cancel() {
-      this.open = false;
-      this.reset();
-    },
-
-    /** 表单重置 */
-    reset() {
-      this.form = {
-        id: undefined,
-        name: undefined,
-        type: undefined,
-        desc: undefined,
-        remark: undefined,
-      };
-      this.resetForm("featureRef");
-    },
-  },
-};
+    }
+  });
+}
+getList()
 </script>

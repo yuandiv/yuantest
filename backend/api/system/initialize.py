@@ -22,115 +22,145 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dictType_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 1,
-                "name": "用户性别",
-                "type": "sys_user_sex",
-                "remark":"用户性别列表"
+                "name": "系统状态",
+                "type": "sys_common_status",
+                "remark": "系统状态列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 2,
-                "name": "菜单状态",
-                "type": "sys_show_hide",
-                "remark":"菜单状态列表"
+                "name": "系统开关",
+                "type": "sys_normal_disable",
+                "remark": "系统开关列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 3,
-                "name": "系统开关",
-                "type": "sys_normal_disable",
-                "remark":"系统开关列表"
+                "name": "系统是否",
+                "type": "sys_yes_no",
+                "remark": "系统是否列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 4,
-                "name": "任务状态",
-                "type": "sys_job_status",
-                "remark":"任务状态列表"
+                "name": "用户性别",
+                "type": "sys_user_sex",
+                "remark": "用户性别列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 5,
-                "name": "任务分组",
-                "type": "sys_job_group",
-                "remark":"任务分组列表"
+                "name": "菜单状态",
+                "type": "sys_show_hide",
+                "remark": "菜单状态列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 6,
-                "name": "系统是否",
-                "type": "sys_yes_no",
-                "remark":"系统是否列表"
+                "name": "任务状态",
+                "type": "sys_job_status",
+                "remark": "任务状态列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 7,
-                "name": "通知类型",
-                "type": "sys_notice_type",
-                "remark":"通知类型列表"
+                "name": "任务分组",
+                "type": "sys_job_group",
+                "remark": "任务分组列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 8,
-                "name": "通知状态",
-                "type": "sys_notice_status",
-                "remark":"通知状态列表"
+                "name": "任务类型",
+                "type": "sys_job_type",
+                "remark": "任务类型列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 9,
-                "name": "操作类型",
-                "type": "sys_oper_type",
-                "remark":"操作类型列表"
+                "name": "通知类型",
+                "type": "sys_notice_type",
+                "remark": "通知类型列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 10,
-                "name": "系统状态",
-                "type": "sys_common_status",
-                "remark":"系统状态列表"
+                "name": "通知状态",
+                "type": "sys_notice_status",
+                "remark": "通知状态列表"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
                 "id": 11,
-                "name": "任务类型",
-                "type": "sys_job_type",
-                "remark":"任务类型列表"
+                "name": "操作类型",
+                "type": "sys_oper_type",
+                "remark": "操作类型列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 12,
+                "name": "优先级",
+                "type": "sys_priority_level",
+                "remark": "优先级列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 13,
+                "name": "版本类型",
+                "type": "ptms_version_type",
+                "remark": "版本类型列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 14,
+                "name": "产品类型",
+                "type": "ptms_product_type",
+                "remark": "产品类型列表"
             },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
@@ -140,89 +170,44 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dictData_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
+                "default": True,
                 "id": 1,
-                "type":"sys_user_sex",
+                "type": "sys_common_status",
                 "sort": 1,
-                "label": "男",
-                "value": "0",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "性别男"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 2,
-                "type":"sys_user_sex",
-                "sort": 2,
-                "label": "女",
-                "value": "1",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "性别女"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 3,
-                "type":"sys_user_sex",
-                "sort": 3,
-                "label": "未知",
-                "value": "2",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "未知"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 4,
-                "type":"sys_show_hide",
-                "sort": 1,
-                "label": "显示",
+                "label": "成功",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "显示菜单"
+                "remark": "成功状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 5,
-                "type":"sys_show_hide",
+                "default": True,
+                "id": 2,
+                "type": "sys_common_status",
                 "sort": 2,
-                "label": "隐藏",
+                "label": "失败",
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "显示菜单"
+                "remark": "失败状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 6,
-                "type":"sys_normal_disable",
+                "default": True,
+                "id": 3,
+                "type": "sys_normal_disable",
                 "sort": 1,
                 "label": "正常",
                 "value": "0",
@@ -230,14 +215,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "正常状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 7,
-                "type":"sys_normal_disable",
+                "default": True,
+                "id": 4,
+                "type": "sys_normal_disable",
                 "sort": 2,
                 "label": "停用",
                 "value": "1",
@@ -245,104 +230,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "停用状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 8,
-                "type":"sys_job_status",
-                "sort": 1,
-                "label": "未执行",
-                "value": "0",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "未执行状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 9,
-                "type":"sys_job_status",
-                "sort": 2,
-                "label": "初始化",
-                "value": "1",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "初始化状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 10,
-                "type":"sys_job_status",
-                "sort": 3,
-                "label": "执行中",
-                "value": "2",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "执行中状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 11,
-                "type":"sys_job_status",
-                "sort": 4,
-                "label": "成功",
-                "value": "3",
-                "tagType": "success",
-                "tagClass": "",
-                "remark": "成功状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 12,
-                "type":"sys_job_status",
-                "sort": 5,
-                "label": "阻塞",
-                "value": "4",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "阻塞状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 13,
-                "type":"sys_job_status",
-                "sort": 6,
-                "label": "失败",
-                "value": "5",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "失败状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 14,
-                "type":"sys_yes_no",
+                "default": True,
+                "id": 5,
+                "type": "sys_yes_no",
                 "sort": 1,
                 "label": "是",
                 "value": "Y",
@@ -350,14 +245,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统默认是"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 15,
-                "type":"sys_yes_no",
+                "default": True,
+                "id": 6,
+                "type": "sys_yes_no",
                 "sort": 2,
                 "label": "否",
                 "value": "N",
@@ -365,14 +260,181 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统默认否"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
+                "default": True,
+                "id": 7,
+                "type": "sys_user_sex",
+                "sort": 1,
+                "label": "男",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "性别男"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 8,
+                "type": "sys_user_sex",
+                "sort": 2,
+                "label": "女",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "性别女"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 9,
+                "type": "sys_user_sex",
+                "sort": 3,
+                "label": "未知",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "未知"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 10,
+                "type": "sys_show_hide",
+                "sort": 1,
+                "label": "显示",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "显示菜单"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 11,
+                "type": "sys_show_hide",
+                "sort": 2,
+                "label": "隐藏",
+                "value": "1",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "显示菜单"
+            },
+            
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 12,
+                "type": "sys_job_status",
+                "sort": 1,
+                "label": "未执行",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "未执行状态"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 13,
+                "type": "sys_job_status",
+                "sort": 2,
+                "label": "初始化",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "初始化状态"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 14,
+                "type": "sys_job_status",
+                "sort": 3,
+                "label": "执行中",
+                "value": "2",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "执行中状态"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 15,
+                "type": "sys_job_status",
+                "sort": 4,
+                "label": "成功",
+                "value": "3",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "成功状态"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
                 "id": 16,
-                "type":"sys_notice_type",
+                "type": "sys_job_status",
+                "sort": 5,
+                "label": "阻塞",
+                "value": "4",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "阻塞状态"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 17,
+                "type": "sys_job_status",
+                "sort": 6,
+                "label": "失败",
+                "value": "5",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "失败状态"
+            },
+            
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 18,
+                "type": "sys_notice_type",
                 "sort": 1,
                 "label": "通知",
                 "value": "0",
@@ -380,14 +442,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统通知"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 17,
-                "type":"sys_notice_type",
+                "default": True,
+                "id": 19,
+                "type": "sys_notice_type",
                 "sort": 2,
                 "label": "公告",
                 "value": "1",
@@ -395,14 +457,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "系统公告"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 18,
-                "type":"sys_notice_status",
+                "default": True,
+                "id": 20,
+                "type": "sys_notice_status",
                 "sort": 1,
                 "label": "正常",
                 "value": "0",
@@ -410,14 +472,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "正常状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 19,
-                "type":"sys_notice_status",
+                "default": True,
+                "id": 21,
+                "type": "sys_notice_status",
                 "sort": 2,
                 "label": "关闭",
                 "value": "1",
@@ -425,14 +487,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "关闭状态"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 20,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 22,
+                "type": "sys_oper_type",
                 "sort": 1,
                 "label": "新增",
                 "value": "0",
@@ -440,14 +502,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "新增操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 21,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 23,
+                "type": "sys_oper_type",
                 "sort": 2,
                 "label": "修改",
                 "value": "1",
@@ -455,14 +517,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "修改操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 22,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 24,
+                "type": "sys_oper_type",
                 "sort": 3,
                 "label": "删除",
                 "value": "2",
@@ -470,14 +532,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "删除操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 23,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 25,
+                "type": "sys_oper_type",
                 "sort": 4,
                 "label": "授权",
                 "value": "3",
@@ -485,14 +547,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "授权操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 24,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 26,
+                "type": "sys_oper_type",
                 "sort": 5,
                 "label": "导入",
                 "value": "4",
@@ -500,14 +562,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "导入操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 26,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 27,
+                "type": "sys_oper_type",
                 "sort": 6,
                 "label": "导出",
                 "value": "5",
@@ -515,14 +577,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "导出操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 27,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 28,
+                "type": "sys_oper_type",
                 "sort": 7,
                 "label": "强退",
                 "value": "6",
@@ -530,14 +592,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "强退操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 28,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 29,
+                "type": "sys_oper_type",
                 "sort": 8,
                 "label": "生成代码",
                 "value": "7",
@@ -545,14 +607,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "生成代码操作"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 29,
-                "type":"sys_oper_type",
+                "default": True,
+                "id": 30,
+                "type": "sys_oper_type",
                 "sort": 9,
                 "label": "清空数据",
                 "value": "8",
@@ -560,44 +622,15 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "清空数据操作"
             },
-{
+            
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 30,
-                "type":"sys_common_status",
-                "sort": 1,
-                "label": "成功",
-                "value": "0",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "成功状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
+                "default": True,
                 "id": 31,
-                "type":"sys_common_status",
-                "sort": 2,
-                "label": "失败",
-                "value": "1",
-                "tagType": "danger",
-                "tagClass": "",
-                "remark": "失败状态"
-            },
-{
-                "dept_belong_id": 1,
-                "updateTime": datetime.now(),
-                "createTime": datetime.now(),
-                "creator_id": 1,
-                "default":True,
-                "id": 32,
-                "type":"sys_job_group",
+                "type": "sys_job_group",
                 "sort": 1,
                 "label": "解析测试",
                 "value": "0",
@@ -605,14 +638,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "解析测试"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 33,
-                "type":"sys_job_group",
+                "default": True,
+                "id": 32,
+                "type": "sys_job_group",
                 "sort": 2,
                 "label": "规则测试",
                 "value": "1",
@@ -620,14 +653,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "解析测试"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 34,
-                "type":"sys_job_type",
+                "default": True,
+                "id": 33,
+                "type": "sys_job_type",
                 "sort": 1,
                 "label": "主线任务",
                 "value": "0",
@@ -635,14 +668,14 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "主线任务"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 35,
-                "type":"sys_job_type",
+                "default": True,
+                "id": 34,
+                "type": "sys_job_type",
                 "sort": 2,
                 "label": "支线任务",
                 "value": "1",
@@ -650,20 +683,140 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "支线任务"
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
                 "creator_id": 1,
-                "default":True,
-                "id": 36,
-                "type":"sys_job_type",
+                "default": True,
+                "id": 35,
+                "type": "sys_job_type",
                 "sort": 3,
                 "label": "情景任务",
                 "value": "2",
                 "tagType": "info",
                 "tagClass": "",
                 "remark": "情景任务"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 36,
+                "type": "sys_priority_level",
+                "sort": 1,
+                "label": "高",
+                "value": "0",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "高优先级"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 37,
+                "type": "sys_priority_level",
+                "sort": 2,
+                "label": "中",
+                "value": "1",
+                "tagType": "waring",
+                "tagClass": "",
+                "remark": "中优先级"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 38,
+                "type": "sys_priority_level",
+                "sort": 3,
+                "label": "低",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "低优先级"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 39,
+                "type": "ptms_version_type",
+                "sort": 1,
+                "label": "V版本",
+                "value": "V",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "V版本"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 40,
+                "type": "ptms_version_type",
+                "sort": 2,
+                "label": "R版本",
+                "value": "R",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "R版本"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 41,
+                "type": "ptms_version_type",
+                "sort": 3,
+                "label": "C版本",
+                "value": "C",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "C版本"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 42,
+                "type": "ptms_version_type",
+                "sort": 1,
+                "label": "B版本",
+                "value": "B",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "B版本"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 43,
+                "type": "ptms_product_type",
+                "sort": 1,
+                "label": "安防产品",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "安防产品"
             },
         ]
         self.save(DictData, self.dictData_data, "字典数据")
@@ -673,7 +826,7 @@ class Initialize(CoreInitialize):
         初始化部门信息
         """
         self.dept_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -684,7 +837,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": None
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -695,7 +848,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": 1
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -706,7 +859,7 @@ class Initialize(CoreInitialize):
                 "phone": "",
                 "parent_id": 1
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -725,7 +878,7 @@ class Initialize(CoreInitialize):
         初始化岗位信息
         """
         self.post_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -734,7 +887,7 @@ class Initialize(CoreInitialize):
                 "name": "测试工程师",
                 "code": "tester",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -743,7 +896,7 @@ class Initialize(CoreInitialize):
                 "name": "运维工程师",
                 "code": "linux",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -760,7 +913,7 @@ class Initialize(CoreInitialize):
         初始化配置信息
         """
         self.config_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -772,7 +925,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -784,7 +937,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "初始化密码 123456",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -796,7 +949,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "深色主题theme-dark，浅色主题theme-light",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -808,7 +961,7 @@ class Initialize(CoreInitialize):
                 "type": "Y",
                 "remark": "是否开启验证码功能（true开启，false关闭）",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -825,13 +978,14 @@ class Initialize(CoreInitialize):
 
     def init_menu(self):
         self.init_menu_system()
-        
+        self.init_menu_ptms()
+
     def init_menu_system(self):
         """
         初始化菜单表-系统管理
         """
         self.menu_data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -848,7 +1002,7 @@ class Initialize(CoreInitialize):
                 "parent_id": None,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -863,7 +1017,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -876,7 +1030,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -889,7 +1043,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -902,7 +1056,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -915,7 +1069,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -928,7 +1082,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -941,7 +1095,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 6,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -954,7 +1108,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 2,
                 "sort": 7,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -969,7 +1123,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -982,7 +1136,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -995,7 +1149,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1008,7 +1162,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1021,7 +1175,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1034,7 +1188,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 10,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1049,7 +1203,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1062,7 +1216,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1075,7 +1229,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1088,7 +1242,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1101,7 +1255,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 16,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1116,7 +1270,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1129,7 +1283,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1142,7 +1296,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1155,7 +1309,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1168,7 +1322,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 21,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1183,7 +1337,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1196,7 +1350,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1209,7 +1363,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1222,7 +1376,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1235,7 +1389,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1248,7 +1402,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 26,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1263,7 +1417,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 6,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1276,7 +1430,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1289,7 +1443,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1302,7 +1456,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1315,7 +1469,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1328,7 +1482,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 32,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1343,7 +1497,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 7,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1356,7 +1510,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1369,7 +1523,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1382,7 +1536,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1395,7 +1549,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1408,7 +1562,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 38,
                 "sort": 5,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1423,7 +1577,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 8,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1436,7 +1590,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1449,7 +1603,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 2,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1462,7 +1616,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 3,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1475,7 +1629,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 44,
                 "sort": 4,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1492,7 +1646,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 1,
                 "sort": 9,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1507,7 +1661,7 @@ class Initialize(CoreInitialize):
                 "parent_id": 49,
                 "sort": 1,
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1525,12 +1679,157 @@ class Initialize(CoreInitialize):
         ]
         self.save(Menu, self.menu_data, "菜单表")
 
+    def init_menu_ptms(self):
+        """
+        初始化菜单表-产品测试
+        """
+        self.menu_data = [
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 52,
+                "name": "测试管理",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/ptms",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 53,
+                "name": "产品管理",
+                "type": "C",
+                "icon": "redis",
+                "path": "product",
+                "component": "ptms/product/index",
+                "perms": "ptms:product:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 54,
+                "name": "计划管理",
+                "type": "C",
+                "icon": "guide",
+                "path": "plan",
+                "component": "ptms/plan/index",
+                "perms": "ptms:plan:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 55,
+                "name": "设备管理",
+                "type": "C",
+                "icon": "international",
+                "path": "device",
+                "component": "ptms/device/index",
+                "perms": "ptms:device:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 56,
+                "name": "场景管理",
+                "type": "C",
+                "icon": "dashboard",
+                "path": "scene",
+                "component": "ptms/scene/index",
+                "perms": "ptms:scene:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 57,
+                "name": "用例管理",
+                "type": "C",
+                "icon": "color",
+                "path": "testcase",
+                "component": "ptms/testcase/index",
+                "perms": "ptms:testcase:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 58,
+                "name": "任务管理",
+                "type": "C",
+                "icon": "job",
+                "path": "job",
+                "component": "ptms/job/index",
+                "perms": "ptms:job:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 59,
+                "name": "日志管理",
+                "type": "C",
+                "icon": "log",
+                "path": "log",
+                "component": "ptms/log/index",
+                "perms": "ptms:log:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 60,
+                "name": "缺陷管理",
+                "type": "C",
+                "icon": "textarea",
+                "path": "bug",
+                "component": "ptms/bug/index",
+                "perms": "ptms:bug:list",
+                "parent_id": 52,
+                "sort": 1,
+            },
+        ]
+        self.save(Menu, self.menu_data, "菜单表")
+
     def init_role(self):
         """
         初始化角色表
         """
         data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1543,7 +1842,7 @@ class Initialize(CoreInitialize):
                 "menu": [ele.get("id") for ele in self.menu_data],
                 "remark": "超级管理员",
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1564,7 +1863,7 @@ class Initialize(CoreInitialize):
         初始化用户表
         """
         data = [
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1583,7 +1882,7 @@ class Initialize(CoreInitialize):
                 "gender": 1,
                 "dept_id": 1
             },
-{
+            {
                 "dept_belong_id": 1,
                 "updateTime": datetime.now(),
                 "createTime": datetime.now(),
@@ -1601,7 +1900,7 @@ class Initialize(CoreInitialize):
                 "name": "管理员",
                 "gender": 1,
                 "dept_id": 1,
-                "role":[1],
+                "role": [1],
             },
         ]
         self.save(Users, data, "用户表", no_reset=True)
@@ -1616,6 +1915,8 @@ class Initialize(CoreInitialize):
         self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
+
+
 def main(reset=False):
     Initialize(reset).run()
     pass
