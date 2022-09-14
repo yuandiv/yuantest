@@ -7,7 +7,8 @@
       </el-form-item>
       <el-form-item label="迭代状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择迭代状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
@@ -33,7 +34,7 @@
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['ptms:iterate:remove']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar :showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
@@ -46,7 +47,7 @@
         sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[4].visible" sortable width="160">
@@ -73,234 +74,203 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <pagination v-show="total > 0" :total="total" :page="queryParams.page" :limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改定时迭代对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form ref="iterateRef" :model="form" :rules="rules" label-width="120px">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="所属产品" prop="product">
-              <el-select v-model="form.product" placeholder="请选择所属产品" clearable>
-                <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="责任人" prop="owner">
-              <el-select v-model="form.owner" placeholder="请选择责任人" clearable>
-                <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.username" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="优先级" prop="type">
-              <el-select v-model="form.type" placeholder="请选择优先级" clearable>
-                <el-option v-for="dict in sys_priority_level" :key="dict.value" :label="dict.label"
-                  :value="dict.value" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-form-item label="描述" prop="desc">
-          <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
-        </el-form-item>
-
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <!-- 添加或修改对话框 -->
+    <add-item ref="iterateRef" :open="open" :title="title" :product="product" :owner="owner" @submit="submit"
+      @cancel="cancel" />
   </div>
 </template>
 
-<script setup name="Iterate">
+<script>
 import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
+import AddItem from "../AddItem"
 
-const router = useRouter();
-const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_priority_level } = proxy.useDict(
-  "sys_normal_disable", "sys_priority_level")
+export default {
+  name: "Iterate",
+  components: { AddItem },
+  data() {
+    const dicts = this.useDict(
+      "sys_normal_disable"
+    );
+    const queryParams = ref({
+      page: 1,
+      limit: 10,
+      name: undefined,
+      status: undefined,
+    });
+    const rules = ref({
+      name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
+      type: [{ required: true, message: "迭代类型不能为空", trigger: "blur" }],
+    })
+    const columns = ref([
+      { key: 0, label: `迭代编号`, visible: true },
+      { key: 1, label: `迭代名称`, visible: true },
+      { key: 2, label: `迭代描述`, visible: false },
+      { key: 3, label: `状态`, visible: true },
+      { key: 4, label: `创建时间`, visible: true },
+      { key: 5, label: `备注`, visible: false },
+    ]);
 
-const iterateList = ref([]);
-const open = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
-const ids = ref([]);
-const single = ref(true);
-const multiple = ref(true);
-const total = ref(0);
-const dateRange = ref([]);
-const title = ref("");
-const product = ref([])
-const owner = ref([])
-
-// 列显隐信息
-const columns = ref([
-  { key: 0, label: `迭代编号`, visible: true },
-  { key: 1, label: `迭代名称`, visible: true },
-  { key: 2, label: `迭代描述`, visible: false },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `创建时间`, visible: true },
-  { key: 5, label: `备注`, visible: false },
-]);
-
-const data = reactive({
-  form: {},
-  queryParams: {
-    page: 1,
-    limit: 10,
-    name: undefined,
-    status: undefined,
-  },
-  rules: {
-    name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
-    type: [{ required: true, message: "迭代类型不能为空", trigger: "blur" }],
-  },
-});
-
-const { queryParams, form, rules } = toRefs(data);
-
-/** 查询定时迭代列表 */
-function getList() {
-  loading.value = true;
-  listIterate(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      iterateList.value = response.data.rows;
-      total.value = response.data.total;
-      loading.value = false;
+    return {
+      ids: [],
+      open: false,
+      title: "",
+      total: 0,
+      rules: rules,
+      dicts: dicts,
+      single: true,
+      columns: columns,
+      loading: true,
+      multiple: true,
+      dateRange: [],
+      showSearch: true,
+      queryParams: queryParams,
+      iterateList: [],
+      product: [],
+      owner: [],
     }
-  );
-}
+  },
+  emits: ['getList'],
+  methods: {
+    /** 表单重置 */
+    reset() {
+      this.form = {
+        id: undefined,
+        name: undefined,
+        type: undefined,
+        desc: undefined,
+        remark: undefined,
+      };
+      this.resetForm("addRef");
+    },
 
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-/** 表单重置 */
-function reset() {
-  form.value = {
-    id: undefined,
-    name: undefined,
-    type: undefined,
-    desc: undefined,
-    remark: undefined,
-  };
-  proxy.resetForm("iterateRef");
-}
+    /** 查询列表 */
+    getList() {
+      this.loading = true;
+      listIterate(this.addDateRange(this.queryParams, this.dateRange)).then(
+        (response) => {
+          this.iterateList = response.data.rows;
+          this.total = response.data.total;
+          this.loading = false;
+        }
+      );
+    },
 
-/** 搜索按钮操作 */
-function handleQuery() {
-  queryParams.value.page = 1;
-  getList();
-}
-/** 重置按钮操作 */
-function resetQuery() {
-  dateRange.value = [];
-  proxy.resetForm("queryRef");
-  handleQuery();
-}
-// 多选框选中数据
-function handleSelectionChange(selection) {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-}
-// 更多操作触发
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleAdd":
-      handleAdd(row);
-      break;
-    case "handleUpdate":
-      handleUpdate(row);
-      break;
-    case "handleDelete":
-      handleDelete(row);
-      break;
-    default:
-      break;
+    /** 搜索按钮操作 */
+    handleQuery() {
+      this.queryParams.page = 1;
+      getList();
+    },
+
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.dateRange = [];
+      this.resetForm("queryRef");
+      handleQuery();
+    },
+
+    /** 多选框选中数据 */
+    handleSelectionChange(selection) {
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length != 1;
+      this.multiple = !selection.length;
+    },
+
+    /** 更多操作触发 */
+    handleCommand(command, row) {
+      switch (command) {
+        case "handleAdd":
+          handleAdd(row);
+          break;
+        case "handleUpdate":
+          handleUpdate(row);
+          break;
+        case "handleDelete":
+          handleDelete(row);
+          break;
+        default:
+          break;
+      }
+    },
+
+    /** 新增按钮操作 */
+    handleAdd() {
+      this.reset();
+      this.open = true;
+      this.title = "添加迭代";
+      listProduct().then(
+        (response) => {
+          this.product = response.data.rows;
+        }
+      );
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+        }
+      );
+    },
+
+    /** 取消按钮 */
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+
+    /** 修改按钮操作 */
+    handleUpdate(row) {
+      this.reset();
+      const id = row.id || this.ids;
+      getIterate(id).then((response) => {
+        this.form = response.data;
+        this.open = true;
+        this.title = "修改迭代";
+      });
+    },
+
+    /** 删除按钮操作 */
+    handleDelete(row) {
+      const ids = row.id || this.ids;
+      this.$modal
+        .confirm('是否确认删除定时迭代编号为"' + ids + '"的数据项?')
+        .then(() => {
+          return delIterate(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => { });
+    },
+
+    /** 提交按钮 */
+    submit() {
+      this.form = this.$refs.iterateRef.form
+      this.$refs.iterateRef.validate((valid) => {
+        if (valid) {
+          console.log(this)
+          if (this.form.id != undefined) {
+            updateIterate(this.form).then((response) => {
+              this.$modal.msgSuccess("修改成功");
+              this.open = false;
+              this.getList();
+            });
+          } else {
+            addIterate(this.form).then((response) => {
+              this.$modal.msgSuccess("新增成功");
+              this.open = false;
+              this.getList();
+            });
+          }
+        };
+      })
+    }
+  },
+  activated() {
+    this.getList()
   }
 }
-
-/** 新增按钮操作 */
-function handleAdd() {
-  reset();
-  open.value = true;
-  title.value = "添加迭代";
-  listProduct().then(
-    (response) => {
-      product.value = response.data.rows;
-    }
-  );
-  listUser().then(
-    (response) => {
-      owner.value = response.data.rows;
-    }
-  );
-}
-
-/** 修改按钮操作 */
-function handleUpdate(row) {
-  reset();
-  const id = row.id || ids.value;
-  getIterate(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改迭代";
-  });
-}
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除定时迭代编号为"' + ids + '"的数据项?')
-    .then(function () {
-      return delIterate(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
-}
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["iterateRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        updateIterate(form.value).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addIterate(form.value).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
-      }
-    }
-  });
-}
-getList()
 </script>

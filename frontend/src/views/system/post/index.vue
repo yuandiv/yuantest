@@ -91,7 +91,7 @@
         >
       </el-col>
       <right-toolbar
-        v-model:showSearch="showSearch"
+        :showSearch="showSearch"
         @queryTable="getList"
       ></right-toolbar>
     </el-row>
@@ -155,8 +155,8 @@
     <pagination
       v-show="total > 0"
       :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
+      :page="queryParams.page"
+      :limit="queryParams.limit"
       @pagination="getList"
     />
 

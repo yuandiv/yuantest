@@ -53,7 +53,7 @@
         >
       </el-col>
       <right-toolbar
-        v-model:showSearch="showSearch"
+        :showSearch="showSearch"
         @queryTable="getList"
       ></right-toolbar>
     </el-row>
@@ -160,7 +160,7 @@
               <el-popover
                 placement="bottom-start"
                 :width="540"
-                v-model:visible="showChooseIcon"
+                :visible="showChooseIcon"
                 trigger="click"
                 @show="showSelectIcon"
               >

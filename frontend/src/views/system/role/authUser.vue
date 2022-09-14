@@ -53,7 +53,7 @@
                @click="handleClose"
             >关闭</el-button>
          </el-col>
-         <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+         <right-toolbar :showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
       <el-table v-loading="loading" :data="userList" ref="userRef" @selection-change="handleSelectionChange">
@@ -87,8 +87,8 @@
       <pagination
          v-show="total > 0"
          :total="total"
-         v-model:page="queryParams.page"
-         v-model:limit="queryParams.limit"
+         :page="queryParams.page"
+         :limit="queryParams.limit"
          @pagination="getList"
       />
       <select-user ref="selectRef" :roleId="queryParams.roleId" @ok="handleQuery" />
