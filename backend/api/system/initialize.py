@@ -162,6 +162,16 @@ class Initialize(CoreInitialize):
                 "type": "ptms_product_type",
                 "remark": "产品类型列表"
             },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 15,
+                "name": "工作项类型",
+                "type": "ptms_work_item",
+                "remark": "工作项类型列表"
+            },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -817,6 +827,96 @@ class Initialize(CoreInitialize):
                 "tagType": "default",
                 "tagClass": "",
                 "remark": "安防产品"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 44,
+                "type": "ptms_work_item",
+                "sort": 1,
+                "label": "需求",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "需求"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 45,
+                "type": "ptms_work_item",
+                "sort": 2,
+                "label": "特性",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "特性"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 46,
+                "type": "ptms_work_item",
+                "sort": 3,
+                "label": "迭代",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "迭代"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 47,
+                "type": "ptms_work_item",
+                "sort": 4,
+                "label": "版本",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "版本"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 48,
+                "type": "ptms_work_item",
+                "sort": 5,
+                "label": "缺陷",
+                "value": "4",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "缺陷"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 49,
+                "type": "ptms_work_item",
+                "sort": 6,
+                "label": "任务",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "任务"
             },
         ]
         self.save(DictData, self.dictData_data, "字典数据")
