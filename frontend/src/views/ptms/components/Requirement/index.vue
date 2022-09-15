@@ -80,8 +80,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner" @submit="submit"
-      @cancel="cancel" />
+    <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner"
+      @submit="submit" @cancel="cancel"></component>
+
   </div>
 </template>
 
@@ -90,6 +91,7 @@ import { listRequirement, getRequirement, delRequirement, addRequirement, update
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 import AddItem from "../AddItem"
+
 
 export default {
   name: "Requirement",
@@ -136,9 +138,9 @@ export default {
       requirementList: [],
       product: [],
       owner: [],
+      activeName: {},
     }
   },
-  emits: ['getList'],
   methods: {
     /** 表单重置 */
     reset() {
@@ -206,6 +208,7 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加需求";
+      this.activeName = AddItem
       listProduct().then(
         (response) => {
           this.product = response.data.rows;
@@ -273,7 +276,7 @@ export default {
       })
     }
   },
-  activated() {
+  mounted() {
     this.getList()
   }
 }

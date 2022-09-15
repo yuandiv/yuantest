@@ -87,18 +87,18 @@ export default {
       default: []
     },
   },
-  emits: ['submit','cancel'],
+  emits: ['submit', 'cancel'],
   methods: {
-    
+
     /** 表单验证 */
-    validate(callback){
+    validate(callback) {
       this.$refs.addRef.validate((valid) => {
         callback(valid);
       });
     },
 
     /** 表单重置 */
-    openDialog(){
+    openDialog() {
       this.form = {
         id: undefined,
         name: undefined,

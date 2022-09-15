@@ -134,7 +134,6 @@ export default {
       owner: [],
     }
   },
-  emits: ['getList'],
   methods: {
     /** 表单重置 */
     reset() {
@@ -269,7 +268,7 @@ export default {
       })
     }
   },
-  activated() {
+  mounted() {
     this.getList()
   }
 }

@@ -7,7 +7,8 @@
       </el-form-item>
       <el-form-item label="版本状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择版本状态" clearable>
-          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
@@ -83,193 +84,192 @@
 </template>
 
 <script>
-  import { listVersion, getVersion, delVersion, addVersion, updateVersion } from "@/api/ptms/version";
-  import { listProduct } from "@/api/ptms/product";
-  import { listUser } from "@/api/system/user";
-  import AddItem from "../AddItem"
-  
-  export default {
-    name: "Version",
-    components: { AddItem },
-    data() {
-      const dicts = this.useDict(
-        "sys_normal_disable",
-      );
-      const queryParams = ref({
-        page: 1,
-        limit: 10,
-        name: undefined,
-        status: undefined,
-      });
-      const rules = ref({
-        name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
-    type: [{ required: true, message: "版本类型不能为空", trigger: "blur" }],
-      })
-      const columns = ref([
+import { listVersion, getVersion, delVersion, addVersion, updateVersion } from "@/api/ptms/version";
+import { listProduct } from "@/api/ptms/product";
+import { listUser } from "@/api/system/user";
+import AddItem from "../AddItem"
+
+export default {
+  name: "Version",
+  components: { AddItem },
+  data() {
+    const dicts = this.useDict(
+      "sys_normal_disable",
+    );
+    const queryParams = ref({
+      page: 1,
+      limit: 10,
+      name: undefined,
+      status: undefined,
+    });
+    const rules = ref({
+      name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
+      type: [{ required: true, message: "版本类型不能为空", trigger: "blur" }],
+    })
+    const columns = ref([
       { key: 0, label: `版本编号`, visible: true },
-  { key: 1, label: `版本名称`, visible: true },
-  { key: 2, label: `版本描述`, visible: false },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `创建时间`, visible: true },
-  { key: 5, label: `备注`, visible: false },
-      ]);
-  
-      return {
-        ids: [],
-        open: false,
-        title: "",
-        total: 0,
-        rules: rules,
-        dicts: dicts,
-        single: true,
-        columns: columns,
-        loading: true,
-        multiple: true,
-        dateRange: [],
-        showSearch: true,
-        queryParams: queryParams,
-        versionList: [],
-        product: [],
-        owner: [],
-      }
-    },
-    emits: ['getList'],
-    methods: {
-      /** 表单重置 */
-      reset() {
-        this.form = {
-          id: undefined,
-          name: undefined,
-          type: undefined,
-          desc: undefined,
-          remark: undefined,
-        };
-        this.resetForm("addRef");
-      },
-  
-      /** 查询列表 */
-      getList() {
-        this.loading = true;
-        listVersion(this.addDateRange(this.queryParams, this.dateRange)).then(
-          (response) => {
-            this.versionList = response.data.rows;
-            this.total = response.data.total;
-            this.loading = false;
-          }
-        );
-      },
-  
-      /** 搜索按钮操作 */
-      handleQuery() {
-        this.queryParams.page = 1;
-        getList();
-      },
-  
-      /** 重置按钮操作 */
-      resetQuery() {
-        this.dateRange = [];
-        this.resetForm("queryRef");
-        handleQuery();
-      },
-  
-      /** 多选框选中数据 */
-      handleSelectionChange(selection) {
-        this.ids = selection.map((item) => item.id);
-        this.single = selection.length != 1;
-        this.multiple = !selection.length;
-      },
-  
-      /** 更多操作触发 */
-      handleCommand(command, row) {
-        switch (command) {
-          case "handleAdd":
-            handleAdd(row);
-            break;
-          case "handleUpdate":
-            handleUpdate(row);
-            break;
-          case "handleDelete":
-            handleDelete(row);
-            break;
-          default:
-            break;
-        }
-      },
-  
-      /** 新增按钮操作 */
-      handleAdd() {
-        this.reset();
-        this.open = true;
-        this.title = "添加版本";
-        listProduct().then(
-          (response) => {
-            this.product = response.data.rows;
-          }
-        );
-        listUser().then(
-          (response) => {
-            this.owner = response.data.rows;
-          }
-        );
-      },
-  
-      /** 取消按钮 */
-      cancel() {
-        this.open = false;
-        this.reset();
-      },
-  
-      /** 修改按钮操作 */
-      handleUpdate(row) {
-        this.reset();
-        const id = row.id || this.ids;
-        getVersion(id).then((response) => {
-          this.form = response.data;
-          this.open = true;
-          this.title = "修改版本";
-        });
-      },
-  
-      /** 删除按钮操作 */
-      handleDelete(row) {
-        const ids = row.id || this.ids;
-        this.$modal
-          .confirm('是否确认删除定时版本编号为"' + ids + '"的数据项?')
-          .then(() => {
-            return delVersion(ids);
-          })
-          .then(() => {
-            this.getList();
-            this.$modal.msgSuccess("删除成功");
-          })
-          .catch(() => { });
-      },
-  
-      /** 提交按钮 */
-      submit() {
-        this.form = this.$refs.versionRef.form
-        this.$refs.versionRef.validate((valid) => {
-          if (valid) {
-            console.log(this)
-            if (this.form.id != undefined) {
-              updateVersion(this.form).then((response) => {
-                this.$modal.msgSuccess("修改成功");
-                this.open = false;
-                this.getList();
-              });
-            } else {
-              addVersion(this.form).then((response) => {
-                this.$modal.msgSuccess("新增成功");
-                this.open = false;
-                this.getList();
-              });
-            }
-          };
-        })
-      }
-    },
-    activated() {
-      this.getList()
+      { key: 1, label: `版本名称`, visible: true },
+      { key: 2, label: `版本描述`, visible: false },
+      { key: 3, label: `状态`, visible: true },
+      { key: 4, label: `创建时间`, visible: true },
+      { key: 5, label: `备注`, visible: false },
+    ]);
+
+    return {
+      ids: [],
+      open: false,
+      title: "",
+      total: 0,
+      rules: rules,
+      dicts: dicts,
+      single: true,
+      columns: columns,
+      loading: true,
+      multiple: true,
+      dateRange: [],
+      showSearch: true,
+      queryParams: queryParams,
+      versionList: [],
+      product: [],
+      owner: [],
     }
+  },
+  methods: {
+    /** 表单重置 */
+    reset() {
+      this.form = {
+        id: undefined,
+        name: undefined,
+        type: undefined,
+        desc: undefined,
+        remark: undefined,
+      };
+      this.resetForm("addRef");
+    },
+
+    /** 查询列表 */
+    getList() {
+      this.loading = true;
+      listVersion(this.addDateRange(this.queryParams, this.dateRange)).then(
+        (response) => {
+          this.versionList = response.data.rows;
+          this.total = response.data.total;
+          this.loading = false;
+        }
+      );
+    },
+
+    /** 搜索按钮操作 */
+    handleQuery() {
+      this.queryParams.page = 1;
+      getList();
+    },
+
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.dateRange = [];
+      this.resetForm("queryRef");
+      handleQuery();
+    },
+
+    /** 多选框选中数据 */
+    handleSelectionChange(selection) {
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length != 1;
+      this.multiple = !selection.length;
+    },
+
+    /** 更多操作触发 */
+    handleCommand(command, row) {
+      switch (command) {
+        case "handleAdd":
+          handleAdd(row);
+          break;
+        case "handleUpdate":
+          handleUpdate(row);
+          break;
+        case "handleDelete":
+          handleDelete(row);
+          break;
+        default:
+          break;
+      }
+    },
+
+    /** 新增按钮操作 */
+    handleAdd() {
+      this.reset();
+      this.open = true;
+      this.title = "添加版本";
+      listProduct().then(
+        (response) => {
+          this.product = response.data.rows;
+        }
+      );
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+        }
+      );
+    },
+
+    /** 取消按钮 */
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+
+    /** 修改按钮操作 */
+    handleUpdate(row) {
+      this.reset();
+      const id = row.id || this.ids;
+      getVersion(id).then((response) => {
+        this.form = response.data;
+        this.open = true;
+        this.title = "修改版本";
+      });
+    },
+
+    /** 删除按钮操作 */
+    handleDelete(row) {
+      const ids = row.id || this.ids;
+      this.$modal
+        .confirm('是否确认删除定时版本编号为"' + ids + '"的数据项?')
+        .then(() => {
+          return delVersion(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => { });
+    },
+
+    /** 提交按钮 */
+    submit() {
+      this.form = this.$refs.versionRef.form
+      this.$refs.versionRef.validate((valid) => {
+        if (valid) {
+          console.log(this)
+          if (this.form.id != undefined) {
+            updateVersion(this.form).then((response) => {
+              this.$modal.msgSuccess("修改成功");
+              this.open = false;
+              this.getList();
+            });
+          } else {
+            addVersion(this.form).then((response) => {
+              this.$modal.msgSuccess("新增成功");
+              this.open = false;
+              this.getList();
+            });
+          }
+        };
+      })
+    }
+  },
+  mounted() {
+    this.getList()
   }
-  </script>
+}
+</script>
