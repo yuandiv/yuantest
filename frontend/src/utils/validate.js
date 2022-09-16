@@ -17,15 +17,7 @@
 }
 
 /**
- * @param {string} str
- * @returns {Boolean}
- */
-export function validUsername(str) {
-  const valid_map = ['admin', 'editor']
-  return valid_map.indexOf(str.trim()) >= 0
-}
-
-/**
+ * 判断url是否为正确
  * @param {string} url
  * @returns {Boolean}
  */
@@ -35,6 +27,7 @@ export function validURL(url) {
 }
 
 /**
+ * 判断str是否为小写字符
  * @param {string} str
  * @returns {Boolean}
  */
@@ -44,6 +37,7 @@ export function validLowerCase(str) {
 }
 
 /**
+ * 判断str是否为大写字符
  * @param {string} str
  * @returns {Boolean}
  */
@@ -53,6 +47,7 @@ export function validUpperCase(str) {
 }
 
 /**
+ * 判断str是否为英文字符
  * @param {string} str
  * @returns {Boolean}
  */
@@ -62,6 +57,7 @@ export function validAlphabets(str) {
 }
 
 /**
+ * 判断邮箱格式是否正确
  * @param {string} email
  * @returns {Boolean}
  */
@@ -71,23 +67,12 @@ export function validEmail(email) {
 }
 
 /**
- * @param {string} str
+ * 判断IP地址格式是否正确
+ * @param {string} ip
  * @returns {Boolean}
  */
-export function isString(str) {
-  if (typeof str === 'string' || str instanceof String) {
-    return true
-  }
-  return false
-}
+export function isIpAddress(ip){
+  const reg = /^((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3}$/
+  return reg.test(ip)
 
-/**
- * @param {Array} arg
- * @returns {Boolean}
- */
-export function isArray(arg) {
-  if (typeof Array.isArray === 'undefined') {
-    return Object.prototype.toString.call(arg) === '[object Array]'
-  }
-  return Array.isArray(arg)
 }

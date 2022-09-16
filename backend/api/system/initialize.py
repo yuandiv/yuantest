@@ -172,6 +172,26 @@ class Initialize(CoreInitialize):
                 "type": "ptms_work_item",
                 "remark": "工作项类型列表"
             },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 16,
+                "name": "设备登录类型",
+                "type": "ptms_device_login",
+                "remark": "设备登录类型列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "id": 17,
+                "name": "操作系统类型",
+                "type": "ptms_oper_system",
+                "remark": "操作系统类型列表"
+            },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -917,6 +937,66 @@ class Initialize(CoreInitialize):
                 "tagType": "default",
                 "tagClass": "",
                 "remark": "任务"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 50,
+                "type": "ptms_device_login",
+                "sort": 1,
+                "label": "SSH",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "SSH"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 51,
+                "type": "ptms_device_login",
+                "sort": 2,
+                "label": "Telent",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Telent"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 52,
+                "type": "ptms_oper_system",
+                "sort": 1,
+                "label": "Linux",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Linux"
+            },
+            {
+                "dept_belong_id": 1,
+                "updateTime": datetime.now(),
+                "createTime": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 53,
+                "type": "ptms_oper_system",
+                "sort": 2,
+                "label": "Windows",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Windwos"
             },
         ]
         self.save(DictData, self.dictData_data, "字典数据")

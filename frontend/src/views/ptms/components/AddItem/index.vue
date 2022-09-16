@@ -24,7 +24,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="工作项类型" prop="product">
-                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
+                <el-select v-model="form.type" style="width:100%" placeholder="请选择工作项类型" clearable>
                   <el-option v-for="dict in dicts['ptms_work_item']" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
@@ -43,8 +43,8 @@
               <span class="text-gray-500" />
             </el-col>
             <el-col :span="11">
-              <el-form-item label="优先级" prop="type">
-                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
+              <el-form-item label="优先级" prop="priory">
+                <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
                   <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
