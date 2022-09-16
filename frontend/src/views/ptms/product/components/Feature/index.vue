@@ -78,7 +78,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item ref="featureRef" :open="open" :title="title" :product="product" :owner="owner" @submit="submit"
+    <add-item ref="featureRef" :open="open" :title="title" :product="product" :owner="owner" @submitForm="submitForm"
       @cancel="cancel" />
   </div>
 </template>
@@ -246,11 +246,10 @@ export default {
     },
 
     /** 提交按钮 */
-    submit() {
+    submitForm() {
       this.form = this.$refs.featureRef.form
       this.$refs.featureRef.validate((valid) => {
         if (valid) {
-          console.log(this)
           if (this.form.id != undefined) {
             updateFeature(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");

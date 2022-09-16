@@ -11,7 +11,8 @@
       </el-form-item>
       <el-form-item label="产品状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择产品状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
@@ -54,25 +55,23 @@
       </el-table-column>
       <el-table-column label="产品类型" align="center" prop="type" v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
+          <dict-tag :options="dicts['ptms_product_type']" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="产品描述" align="center" prop="desc" v-if="columns[6].visible" :show-overflow-tooltip="true"
+      <el-table-column label="产品描述" align="center" prop="desc" v-if="columns[3].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.createTime) }}</span>
         </template>
       </el-table-column>
-
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
-        sortable />
-
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
@@ -103,7 +102,7 @@
           <el-col :span="12">
             <el-form-item label="产品类型" prop="type">
               <el-select v-model="form.type" style="width:100%" placeholder="请选择产品类型" clearable>
-                <el-option v-for="dict in ptms_product_type" :key="dict.value" :label="dict.label"
+                <el-option v-for="dict in dicts['ptms_product_type']" :key="dict.value" :label="dict.label"
                   :value="dict.value" />
               </el-select>
             </el-form-item>
@@ -136,183 +135,183 @@
   </div>
 </template>
 
-<script setup name="Product">
+<script>
 import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/ptms/product";
 
-const { proxy } = getCurrentInstance();
-const { ptms_product_type, sys_normal_disable } = proxy.useDict(
-  "ptms_product_type",
-  "sys_normal_disable"
-);
+export default {
+  name: "Product",
+  components: {},
+  data() {
+    const dicts = this.useDict(
+      "ptms_product_type",
+      "sys_normal_disable"
+    );
+    const queryParams = ref({
+      page: 1,
+      limit: 10,
+      name: undefined,
+      number: undefined,
+      status: undefined,
+    });
+    const rules = ref({
+      number: [{ required: true, message: "产品编号不能为空", trigger: "blur" },],
+      name: [{ required: true, message: "产品名称不能为空", trigger: "blur" },],
+      type: [{ required: true, message: "产品类型不能为空", trigger: "blur" },],
+    })
+    const columns = ref([
+      { key: 0, label: `产品编号`, visible: true },
+      { key: 1, label: `产品名称`, visible: true },
+      { key: 2, label: `产品类型`, visible: true },
+      { key: 3, label: `产品描述`, visible: false },
+      { key: 4, label: `备注`, visible: false },
+      { key: 5, label: `状态`, visible: true },
+      { key: 6, label: `创建时间`, visible: true },
+      
+    ]);
 
-const productList = ref([]);
-const open = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
-const ids = ref([]);
-const single = ref(true);
-const multiple = ref(true);
-const total = ref(0);
-const title = ref("");
-const dateRange = ref([]);
-
-// 列显隐信息
-const columns = ref([
-  { key: 0, label: `产品编号`, visible: true },
-  { key: 1, label: `产品名称`, visible: true },
-  { key: 2, label: `产品类型`, visible: true },
-  { key: 3, label: `版本统计`, visible: true },
-  { key: 4, label: `迭代统计`, visible: true },
-  { key: 5, label: `缺陷统计`, visible: true },
-  { key: 6, label: `产品描述`, visible: false },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
-]);
-
-const data = reactive({
-  form: {},
-  queryParams: {
-    page: 1,
-    limit: 10,
-    name: undefined,
-    number: undefined,
-    status: undefined,
-  },
-  rules: {
-    name: [
-      { required: true, message: "产品名称不能为空", trigger: "blur" },
-    ],
-    number: [
-      { required: true, message: "产品编号不能为空", trigger: "blur" },
-    ],
-    type: [
-      { required: true, message: "产品类型不能为空", trigger: "blur" },
-    ],
-  },
-});
-
-const { queryParams, form, rules } = toRefs(data);
-
-/** 查询定时产品列表 */
-function getList() {
-  loading.value = true;
-  listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      productList.value = response.data.rows;
-      total.value = response.data.total;
-      loading.value = false;
+    return {
+      ids: [],
+      form: {},
+      open: false,
+      title: "",
+      total: 0,
+      rules: rules,
+      dicts: dicts,
+      single: true,
+      columns: columns,
+      loading: true,
+      multiple: true,
+      dateRange: [],
+      showSearch: true,
+      queryParams: queryParams,
+      productList: [],
     }
-  );
-}
+  },
+  methods: {
+    /** 表单重置 */
+    reset() {
+      this.form = {
+        id: undefined,
+        number: undefined,
+        name: undefined,
+        type: undefined,
+        desc: undefined,
+        remark: undefined,
+      };
+      this.resetForm("productRef");
+    },
 
-/** 搜索按钮操作 */
-function handleQuery() {
-  queryParams.value.page = 1;
-  getList();
-}
+    /** 查询列表 */
+    getList() {
+      this.loading = true;
+      listProduct(this.addDateRange(this.queryParams, this.dateRange)).then(
+        (response) => {
+          this.productList = response.data.rows;
+          this.total = response.data.total;
+          this.loading = false;
+        }
+      );
+    },
 
-/** 表单重置 */
-function reset() {
-  form.value = {
-    id: undefined,
-    number: undefined,
-    name: undefined,
-    type: undefined,
-    desc: undefined,
-    remark: undefined,
-  };
-  proxy.resetForm("productRef");
-}
+    /** 搜索按钮操作 */
+    handleQuery() {
+      this.queryParams.page = 1;
+      getList();
+    },
 
-/** 重置按钮操作 */
-function resetQuery() {
-  dateRange.value = [];
-  proxy.resetForm("queryRef");
-  handleQuery();
-}
-/** 多选框选中数据 */
-function handleSelectionChange(selection) {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-}
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.dateRange = [];
+      this.resetForm("queryRef");
+      handleQuery();
+    },
 
-/** 更多操作触发 */
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleAdd":
-      handleAdd(row);
-      break;
-    case "handleUpdate":
-      handleUpdate(row);
-      break;
-    case "handleDelete":
-      handleDelete(row);
-      break;
-    default:
-      break;
+    /** 多选框选中数据 */
+    handleSelectionChange(selection) {
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length != 1;
+      this.multiple = !selection.length;
+    },
+
+    /** 更多操作触发 */
+    handleCommand(command, row) {
+      switch (command) {
+        case "handleAdd":
+          handleAdd(row);
+          break;
+        case "handleUpdate":
+          handleUpdate(row);
+          break;
+        case "handleDelete":
+          handleDelete(row);
+          break;
+        default:
+          break;
+      }
+    },
+
+    /** 新增按钮操作 */
+    handleAdd() {
+      this.reset();
+      this.open = true;
+      this.title = "添加产品";
+    },
+
+    /** 取消按钮 */
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+
+    /** 修改按钮操作 */
+    handleUpdate(row) {
+      this.reset();
+      const id = row.id || this.ids;
+      getProduct(id).then((response) => {
+        this.form = response.data;
+        this.open = true;
+        this.title = "修改产品";
+      });
+    },
+
+    /** 删除按钮操作 */
+    handleDelete(row) {
+      const ids = row.id || this.ids;
+      this.$modal
+        .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
+        .then(() => {
+          return delProduct(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => { });
+    },
+
+    /** 提交按钮 */
+    submitForm() {
+      this.$refs.productRef.validate((valid) => {
+        if (valid) {
+          if (this.form.id != undefined) {
+            updateProduct(this.form).then((response) => {
+              this.$modal.msgSuccess("修改成功");
+              this.open = false;
+              this.getList();
+            });
+          } else {
+            addProduct(this.form).then((response) => {
+              this.$modal.msgSuccess("新增成功");
+              this.open = false;
+              this.getList();
+            });
+          }
+        };
+      })
+    }
+  },
+  mounted() {
+    this.getList()
   }
 }
-
-/** 新增按钮操作 */
-function handleAdd() {
-  reset();
-  open.value = true;
-  title.value = "添加产品";
-}
-
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-
-/** 修改按钮操作 */
-function handleUpdate(row) {
-  reset();
-  const id = row.id || ids.value;
-  getProduct(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改产品";
-  });
-}
-
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
-    .then(function () {
-      return delProduct(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
-}
-
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["productRef"].validate((valid) => {
-    if (valid) {
-      if (form.id != undefined) {
-        updateProduct(form).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addProduct(form).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
-      }
-    }
-  });
-}
-getList()
 </script>

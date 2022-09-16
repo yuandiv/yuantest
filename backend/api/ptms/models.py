@@ -77,6 +77,7 @@ class Requirement(CoreModel):
 
 """测试设备对象"""
 class Device(CoreModel):
+    name = models.CharField(max_length=128, verbose_name="设备名称", help_text="设备名称")
     ip = models.CharField(max_length=32, null=True, blank=True, verbose_name="设备IP", help_text="设备IP")
     username = models.CharField(max_length=32, null=True, blank=True, verbose_name="用户名", help_text="用户名")
     password = models.CharField(max_length=128, null=True, blank=True, verbose_name="密码", help_text="密码")

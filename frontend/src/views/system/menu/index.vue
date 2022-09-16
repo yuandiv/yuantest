@@ -525,7 +525,6 @@ function submitForm() {
           getList();
         });
       } else {
-        console.log(form.value);
         addMenu(form.value).then((response) => {
           proxy.$modal.msgSuccess("新增成功");
           open.value = false;

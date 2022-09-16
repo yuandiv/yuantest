@@ -81,7 +81,7 @@
 
     <!-- 添加或修改对话框 -->
     <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner"
-      @submit="submit" @cancel="cancel"></component>
+      @submitForm="submitForm" @cancel="cancel"></component>
 
   </div>
 </template>
@@ -254,11 +254,10 @@ export default {
     },
 
     /** 提交按钮 */
-    submit() {
+    submitForm() {
       this.form = this.$refs.requirementRef.form
       this.$refs.requirementRef.validate((valid) => {
         if (valid) {
-          console.log(this)
           if (this.form.id != undefined) {
             updateRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
