@@ -2,11 +2,11 @@
   <div>
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="需求名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="迭代名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入迭代名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="需求状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择需求状态" clearable>
+      <el-form-item label="迭代状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择迭代状态" clearable>
           <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
             :value="dict.value" />
         </el-select>
@@ -24,27 +24,26 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:requirement:add']">新增
-        </el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:iterate:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['ptms:requirement:edit']">修改</el-button>
+          v-hasPermi="['ptms:iterate:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['ptms:requirement:remove']">删除</el-button>
+          v-hasPermi="['ptms:iterate:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="iterateList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="需求编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="迭代编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="迭代名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="需求描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+      <el-table-column label="迭代描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -63,12 +62,11 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:requirement:edit']">
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:iterate:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:requirement:remove']">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:iterate:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -80,25 +78,23 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner"
-      @submit="submit" @cancel="cancel"></component>
-
+    <add-item ref="iterateRef" :open="open" :title="title" :product="product" :owner="owner" @submit="submit"
+      @cancel="cancel" />
   </div>
 </template>
 
 <script>
-import { listRequirement, getRequirement, delRequirement, addRequirement, updateRequirement } from "@/api/ptms/requirement";
+import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
-import AddItem from "../AddItem"
-
+import AddItem from "@/views/ptms/components/AddItem"
 
 export default {
-  name: "Requirement",
+  name: "Iterate",
   components: { AddItem },
   data() {
     const dicts = this.useDict(
-      "sys_normal_disable",
+      "sys_normal_disable"
     );
     const queryParams = ref({
       page: 1,
@@ -107,15 +103,13 @@ export default {
       status: undefined,
     });
     const rules = ref({
-      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-      product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-      priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+      name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
+      type: [{ required: true, message: "迭代类型不能为空", trigger: "blur" }],
     })
     const columns = ref([
-      { key: 0, label: `需求编号`, visible: true },
-      { key: 1, label: `需求名称`, visible: true },
-      { key: 2, label: `需求描述`, visible: false },
+      { key: 0, label: `迭代编号`, visible: true },
+      { key: 1, label: `迭代名称`, visible: true },
+      { key: 2, label: `迭代描述`, visible: false },
       { key: 3, label: `状态`, visible: true },
       { key: 4, label: `创建时间`, visible: true },
       { key: 5, label: `备注`, visible: false },
@@ -135,10 +129,9 @@ export default {
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
-      requirementList: [],
+      iterateList: [],
       product: [],
       owner: [],
-      activeName: {},
     }
   },
   methods: {
@@ -157,9 +150,9 @@ export default {
     /** 查询列表 */
     getList() {
       this.loading = true;
-      listRequirement(this.addDateRange(this.queryParams, this.dateRange)).then(
+      listIterate(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.requirementList = response.data.rows;
+          this.iterateList = response.data.rows;
           this.total = response.data.total;
           this.loading = false;
         }
@@ -207,8 +200,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加需求";
-      this.activeName = AddItem
+      this.title = "添加迭代";
       listProduct().then(
         (response) => {
           this.product = response.data.rows;
@@ -231,10 +223,10 @@ export default {
     handleUpdate(row) {
       this.reset();
       const id = row.id || this.ids;
-      getRequirement(id).then((response) => {
+      getIterate(id).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改需求";
+        this.title = "修改迭代";
       });
     },
 
@@ -242,9 +234,9 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时需求编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除定时迭代编号为"' + ids + '"的数据项?')
         .then(() => {
-          return delRequirement(ids);
+          return delIterate(ids);
         })
         .then(() => {
           this.getList();
@@ -255,18 +247,18 @@ export default {
 
     /** 提交按钮 */
     submit() {
-      this.form = this.$refs.requirementRef.form
-      this.$refs.requirementRef.validate((valid) => {
+      this.form = this.$refs.iterateRef.form
+      this.$refs.iterateRef.validate((valid) => {
         if (valid) {
           console.log(this)
           if (this.form.id != undefined) {
-            updateRequirement(this.form).then((response) => {
+            updateIterate(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addRequirement(this.form).then((response) => {
+            addIterate(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();

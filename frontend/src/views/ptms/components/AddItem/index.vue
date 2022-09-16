@@ -14,7 +14,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="所属产品" prop="product">
-                <el-select v-model="form.product" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -24,7 +24,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="工作项类型" prop="product">
-                <el-select v-model="form.type" class="el-select-width" placeholder="请选择优先级" clearable>
+                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
                   <el-option v-for="dict in dicts['ptms_work_item']" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
@@ -34,7 +34,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="责任人" prop="owner">
-                <el-select v-model="form.owner" class="el-select-width" placeholder="请选择责任人" clearable>
+                <el-select v-model="form.owner" style="width:100%" placeholder="请选择责任人" clearable>
                   <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.username" />
                 </el-select>
               </el-form-item>
@@ -44,7 +44,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="优先级" prop="type">
-                <el-select v-model="form.type" class="el-select-width" placeholder="请选择优先级" clearable>
+                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
                   <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
@@ -71,7 +71,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="开始时间" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -81,7 +81,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="结束时间" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -90,7 +90,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="严重程度" prop="type">
-                <el-select v-model="form.type" class="el-select-width" placeholder="请选择优先级" clearable>
+                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
                   <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                     :value="dict.value" />
                 </el-select>
@@ -101,7 +101,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="缺陷类型" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择缺陷类型" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择缺陷类型" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -110,7 +110,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="是否线上缺陷" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择严重程度" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择严重程度" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -125,7 +125,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="关联版本" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -135,7 +135,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="关联迭代" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -144,7 +144,7 @@
           <el-row>
             <el-col :span="11">
               <el-form-item label="关联用例" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -154,7 +154,7 @@
             </el-col>
             <el-col :span="11">
               <el-form-item label="关联特性" prop="product">
-                <el-select v-model="form.product" class="el-select-width" placeholder="请选择所属产品" clearable>
+                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>
               </el-form-item>
@@ -196,7 +196,7 @@ export default {
       rules: rules,
       dicts: dicts,
       labelPosition: 'top',
-      activeNames: 1,
+      activeNames: '1',
     }
   },
   props: {
@@ -241,9 +241,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.el-select-width {
-  width: 100%;
-}
-</style>

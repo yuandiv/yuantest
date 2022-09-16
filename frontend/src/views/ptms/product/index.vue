@@ -102,7 +102,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="产品类型" prop="type">
-              <el-select v-model="form.type" placeholder="请选择产品类型" clearable>
+              <el-select v-model="form.type" style="width:100%" placeholder="请选择产品类型" clearable>
                 <el-option v-for="dict in ptms_product_type" :key="dict.value" :label="dict.label"
                   :value="dict.value" />
               </el-select>

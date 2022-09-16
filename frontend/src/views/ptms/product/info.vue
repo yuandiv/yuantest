@@ -11,10 +11,10 @@
 </template>
 
 <script>
-import Feature from "@/views/ptms/components/Feature";
-import Iterate from "@/views/ptms/components/Iterate";
-import Requirement from "@/views/ptms/components/Requirement";
-import Version from "@/views/ptms/components/Version";
+import Feature from "./components/Feature";
+import Iterate from "./components/Iterate";
+import Requirement from "./components/Requirement";
+import Version from "./components/Version";
 
 
 export default {
