@@ -44,8 +44,8 @@
          <pagination
             v-show="total > 0"
             :total="total"
-            :page="queryParams.page"
-            :limit="queryParams.limit"
+            v-model:page="queryParams.page"
+            v-model:limit="queryParams.limit"
             @pagination="getList"
          />
       </el-row>

@@ -43,7 +43,7 @@
                @click="toggleExpandAll"
             >展开/折叠</el-button>
          </el-col>
-         <right-toolbar :showSearch="showSearch" @queryTable="getList"></right-toolbar>
+         <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
 
       <el-table
@@ -98,7 +98,7 @@
                <el-col :span="24" v-if="form.parent !== 0">
                   <el-form-item label="上级部门" prop="parent">
                      <tree-select
-                        :value="form.parent"
+                        v-model:value="form.parent"
                         :options="deptOptions"
                         :objMap="{ value: 'id', label: 'name', children: 'children' }"
                         placeholder="选择上级部门"
