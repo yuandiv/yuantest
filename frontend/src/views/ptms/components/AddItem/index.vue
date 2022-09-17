@@ -33,9 +33,9 @@
           </el-row>
           <el-row>
             <el-col :span="11">
-              <el-form-item label="责任人" prop="owner">
-                <el-select v-model="form.owner" style="width:100%" placeholder="请选择责任人" clearable>
-                  <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.username" />
+              <el-form-item label="负责人" prop="owner">
+                <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
+                  <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
                 </el-select>
               </el-form-item>
             </el-col>
@@ -188,7 +188,7 @@ export default {
       "ptms_work_item"
     );
     const rules = ref({
-      name: [{ required: true, message: "特性名称不能为空", trigger: "blur" }],
+      name: [{ required: true, message: "名称不能为空", trigger: "blur" }],
       product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     })
     return {

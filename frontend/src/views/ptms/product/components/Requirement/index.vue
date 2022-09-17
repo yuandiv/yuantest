@@ -90,7 +90,7 @@
 import { listRequirement, getRequirement, delRequirement, addRequirement, updateRequirement } from "@/api/ptms/requirement";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
-import AddItem from "@/views/ptms/components/AddItem"
+import AddItem from "@/views/ptms/components/AddItem";
 
 
 export default {

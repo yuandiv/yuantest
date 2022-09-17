@@ -95,10 +95,17 @@
       <el-form ref="productRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :span="12">
+            <el-form-item label="产品名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入产品名称" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
             <el-form-item label="产品编号" prop="number">
               <el-input v-model="form.number" placeholder="请输入产品名称" />
             </el-form-item>
           </el-col>
+        </el-row>
+        <el-row>
           <el-col :span="12">
             <el-form-item label="产品类型" prop="type">
               <el-select v-model="form.type" style="width:100%" placeholder="请选择产品类型" clearable>
@@ -107,23 +114,28 @@
               </el-select>
             </el-form-item>
           </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="产品名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入产品名称" />
+          <el-col :span="12">
+            <el-form-item label="负责人" prop="owner">
+              <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
+                <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
-
-        <el-form-item label="产品描述" prop="desc">
-          <el-input v-model="form.desc" type="textarea" placeholder="请输入产品描述"></el-input>
-        </el-form-item>
-
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-        </el-form-item>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="产品描述" prop="desc">
+              <el-input v-model="form.desc" type="textarea" placeholder="请输入产品描述"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="备注" prop="remark">
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -137,6 +149,7 @@
 
 <script>
 import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/ptms/product";
+import { listUser } from "@/api/system/user";
 
 export default {
   name: "Product",
@@ -166,7 +179,7 @@ export default {
       { key: 4, label: `备注`, visible: false },
       { key: 5, label: `状态`, visible: true },
       { key: 6, label: `创建时间`, visible: true },
-      
+
     ]);
 
     return {
@@ -185,6 +198,7 @@ export default {
       showSearch: true,
       queryParams: queryParams,
       productList: [],
+      owner: [],
     }
   },
   methods: {
@@ -255,6 +269,12 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加产品";
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+          console.log(this.owner)
+        }
+      );
     },
 
     /** 取消按钮 */

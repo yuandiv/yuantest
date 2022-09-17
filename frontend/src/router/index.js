@@ -139,8 +139,22 @@ export const dynamicRoutes = [
       {
         path: 'index/:id(\\d+)',
         component: () => import('@/views/ptms/product/info'),
-        name: 'Info',
+        name: 'ProductInfo',
         meta: { title: '产品详情', activeMenu: '/ptms/product' }
+      }
+    ]
+  },
+  {
+    path: '/ptms/plan-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:plan:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/plan/info'),
+        name: 'PlanInfo',
+        meta: { title: '计划详情', activeMenu: '/ptms/plan' }
       }
     ]
   },

@@ -5,6 +5,7 @@ from api.utils.models import CoreModel, table_prefix
 
 """产品对象"""
 class Product(CoreModel):
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_product", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
     name = models.CharField(max_length=128,verbose_name="产品名称", help_text="产品名称")
     number = models.CharField(unique=True, max_length=128,verbose_name="产品编号", help_text="产品编号")
     type = models.CharField(max_length=128, default="0", verbose_name="产品类型", help_text="产品类型")
@@ -18,7 +19,8 @@ class Product(CoreModel):
 
 """产品版本对象"""
 class Version(CoreModel):
-    product = models.ForeignKey(to='Product', related_name="ptms_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    product = models.ForeignKey(to='Product', related_name="ptms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_version", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
     parent = models.ForeignKey(to='Version', related_name="ptms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
     type = models.CharField(max_length=128, default="B", verbose_name="版本类型", help_text="版本类型")
@@ -33,6 +35,7 @@ class Version(CoreModel):
 """产品迭代对象"""
 class Iterate(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_iterate", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_iterate", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")        
     version = models.ManyToManyField(to='Version', related_name="ptms_iterate", blank=True, db_constraint=False, verbose_name='关联版本', help_text="关联版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="迭代名称", help_text="迭代名称")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="迭代描述", help_text="迭代描述")
@@ -48,6 +51,7 @@ class Iterate(CoreModel):
 """产品特性对象"""
 class Feature(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_feature", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_feature", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
     version = models.ManyToManyField(to='Version', related_name="ptms_feature", blank=True, db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
     parent = models.ForeignKey(to='Feature', related_name="ptms_feature", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
     name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
@@ -63,11 +67,12 @@ class Feature(CoreModel):
 class Requirement(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     version = models.ForeignKey(to='Version', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE,db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_requirement", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
     parent = models.ForeignKey(to='Requirement', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
-    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
+
 
     class Meta:
         db_table = table_prefix + "ptms_requirement"
@@ -77,6 +82,7 @@ class Requirement(CoreModel):
 
 """测试设备对象"""
 class Device(CoreModel):
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_device", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     name = models.CharField(max_length=128, verbose_name="设备名称", help_text="设备名称")
     number = models.CharField(max_length=128, null=True, blank=True, verbose_name="设备型号", help_text="设备型号")
     ip = models.CharField(max_length=32, verbose_name="设备IP", help_text="设备IP")
@@ -98,9 +104,9 @@ class Bug(CoreModel):
     version_actual = models.ForeignKey(to='Version', related_name="ptms_actual", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
     feature = models.ForeignKey(to='Feature', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
     requirement = models.ForeignKey(to='Requirement', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_bug", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     testcases = models.ManyToManyField(to='TestCase', related_name="ptms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
-    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
     type = models.CharField(max_length=128, verbose_name="缺陷类型", help_text="缺陷类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性", help_text="严重性")
@@ -167,12 +173,11 @@ class Scene(CoreModel):
 
 """测试计划管理"""
 class Plan(CoreModel):
-    parent = models.ForeignKey(to='Plan', related_name="ptms_plan", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_plan", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="计划描述", help_text="计划描述")
-    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_plan", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_plan", null=True, blank=True, db_constraint=False, verbose_name='关联用例', help_text="关联用例")
     percentage = models.IntegerField(default=0, verbose_name="完成进度", help_text="完成进度")
-    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
 
     class Meta:
         db_table = table_prefix + "ptms_plan"
@@ -189,7 +194,7 @@ class Job(CoreModel):
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")
     env = models.CharField(max_length=256, verbose_name="执行环境", help_text="执行环境")
-    owner = models.CharField(max_length=256, help_text="负责人", verbose_name="负责人")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_job", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     type = models.CharField(max_length=256, default="0", verbose_name="任务类型", help_text="任务类型")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")

@@ -87,7 +87,7 @@
 import { listVersion, getVersion, delVersion, addVersion, updateVersion } from "@/api/ptms/version";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
-import AddItem from "@/views/ptms/components/AddItem"
+import AddItem from "@/views/ptms/components/AddItem";
 
 export default {
   name: "Version",

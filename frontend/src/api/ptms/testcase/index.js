@@ -2,7 +2,7 @@ import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi";
 
 // 查询用例列表
-export function listTestcase(query) {
+export function listTestCase(query) {
   return request({
     url: '/ptms/testcase/',
     method: 'get',
@@ -11,7 +11,7 @@ export function listTestcase(query) {
 }
 
 // 查询用例详细
-export function getTestcase(id) {
+export function getTestCase(id) {
   return request({
     url: `/ptms/testcase/${parseStrEmpty(id)}/`,
     method: 'get'
@@ -19,7 +19,7 @@ export function getTestcase(id) {
 }
 
 // 新增用例
-export function addTestcase(data) {
+export function addTestCase(data) {
   return request({
     url: '/ptms/testcase/',
     method: 'post',
@@ -28,7 +28,7 @@ export function addTestcase(data) {
 }
 
 // 修改用例
-export function updateTestcase(data) {
+export function updateTestCase(data) {
   return request({
     url: `/ptms/testcase/${data.id}/`,
     method: 'put',
@@ -37,7 +37,7 @@ export function updateTestcase(data) {
 }
 
 // 删除用例
-export function delTestcase(id) {
+export function delTestCase(id) {
   return request({
     url: `/ptms/testcase/${id}/`,
     method: 'delete'

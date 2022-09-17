@@ -11,6 +11,7 @@ urlpatterns = [
     path('iterate/',include('api.ptms.iterate.urls')),
     path('feature/',include('api.ptms.feature.urls')),
     path('requirement/',include('api.ptms.requirement.urls')),
+    path('plan/',include('api.ptms.plan.urls')),
     path('device/',include('api.ptms.device.urls')),
     path('testcase/',include('api.ptms.testcase.urls')),
     path('testlog/',include('api.ptms.testlog.urls')),

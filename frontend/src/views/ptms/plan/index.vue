@@ -1,347 +1,121 @@
 <template>
   <div class="app-container">
-    <el-row :gutter="20">
-      <!--对象搜索树型列表-->
-      <el-col :span="4" :xs="24">
-        <div class="head-container">
-          <el-input
-            v-model="fieldName"
-            placeholder="请输入字段名称"
-            clearable
-            prefix-icon="Search"
-            style="margin-bottom: 20px"
-          />
-        </div>
-        <div class="tree-container">
-          <el-tree
-            :data="fieldOptions"
-            :props="{ value: 'id', label: 'label', children: 'children' }"
-            :filter-node-method="filterNode"
-            ref="fieldTreeRef"
-            highlight-current
-            accordion
-            empty-text="加载中，请稍候"
-            @node-click="handleNodeClick"
-          />
-        </div>
+    <!--对象搜索树型列表-->
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="计划名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入计划名称" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="负责人" prop="owner">
+        <el-select v-model="queryParams.owner" style="width:100%" placeholder="请选择负责人" clearable>
+          <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="创建时间" style="width: 308px">
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+      </el-form-item>
+    </el-form>
+
+    <!--对象操作-->
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:plan:add']">新增</el-button>
       </el-col>
-
-      <el-col :span="20" :xs="24">
-        <!--对象搜索-->
-        <el-form
-          :model="queryParams"
-          ref="queryRef"
-          :inline="true"
-          v-show="showSearch"
-          label-width="68px"
-        >
-          <el-form-item label="计划编号" prop="number">
-            <el-input
-              v-model="queryParams.number"
-              placeholder="请输入计划编号"
-              clearable
-              style="width: 240px"
-              @keyup.enter="handleQuery"
-            />
-          </el-form-item>
-          <el-form-item label="目标pcap" prop="pcap">
-            <el-input
-              v-model="queryParams.pcap"
-              placeholder="请输入目标pcap路径"
-              clearable
-              style="width: 240px"
-              @keyup.enter="handleQuery"
-            />
-          </el-form-item>
-          <el-form-item label="状态" prop="status">
-            <el-select
-              v-model="queryParams.status"
-              placeholder="计划状态"
-              clearable
-              style="width: 240px"
-            >
-              <el-option
-                v-for="dict in sys_normal_disable"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item label="创建时间" style="width: 308px">
-            <el-date-picker
-              v-model="dateRange"
-              value-format="YYYY-MM-DD"
-              type="daterange"
-              range-separator="-"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-            ></el-date-picker>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery"
-              >搜索</el-button
-            >
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-          </el-form-item>
-        </el-form>
-
-        <!--对象操作-->
-        <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5">
-            <el-button
-              type="primary"
-              plain
-              icon="Plus"
-              @click="handleAdd"
-              v-hasPermi="['pfms:testcase:add']"
-              >新增</el-button
-            >
-          </el-col>
-          <el-col :span="1.5">
-            <el-button
-              type="success"
-              plain
-              icon="Edit"
-              :disabled="single"
-              @click="handleUpdate"
-              v-hasPermi="['pfms:testcase:edit']"
-              >修改</el-button
-            >
-          </el-col>
-          <el-col :span="1.5">
-            <el-button
-              type="danger"
-              plain
-              icon="Delete"
-              :disabled="multiple"
-              @click="handleDelete"
-              v-hasPermi="['pfms:testcase:remove']"
-              >删除</el-button
-            >
-          </el-col>
-          <el-col :span="1.5">
-            <el-button
-              type="info"
-              plain
-              icon="Download"
-              @click="handleImport"
-              v-hasPermi="['pfms:testcase:import']"
-              >导入</el-button
-            >
-          </el-col>
-          <el-col :span="1.5">
-            <el-button
-              type="warning"
-              plain
-              icon="Upload"
-              @click="handleExport"
-              v-hasPermi="['pfms:testcase:export']"
-              >导出</el-button
-            >
-          </el-col>
-          <right-toolbar
-            v-model:showSearch="showSearch"
-            @queryTable="getList"
-            :columns="columns"
-          ></right-toolbar>
-        </el-row>
-
-        <!--对象列表-->
-        <el-table
-          v-loading="loading"
-          row-key="id"
-          :data="testcaseList"
-          @selection-change="handleSelectionChange"
-        >
-          <el-table-column
-            type="selection"
-            width="50"
-            align="center"
-            reserve-selection
-          />
-          <el-table-column
-            label="计划编号"
-            align="center"
-            key="number"
-            prop="number"
-            v-if="columns[0].visible"
-            :show-overflow-tooltip="true"
-            sortable
-          />
-          <el-table-column
-            label="协议名称"
-            align="center"
-            key="protoName"
-            prop="protoName"
-            v-if="columns[1].visible"
-            :show-overflow-tooltip="true"
-            sortable
-          />
-          <el-table-column
-            label="字段名称"
-            align="center"
-            key="fieldName"
-            prop="fieldName"
-            v-if="columns[2].visible"
-            :show-overflow-tooltip="true"
-            sortable
-          />
-          <el-table-column
-            label="期望值"
-            align="center"
-            key="expect"
-            prop="expect"
-            v-if="columns[3].visible"
-            :show-overflow-tooltip="true"
-            sortable
-          />
-          <el-table-column
-            label="状态"
-            align="center"
-            key="status"
-            v-if="columns[4].visible"
-            sortable
-          >
-            <template #default="scope">
-              <dict-tag
-                :options="sys_normal_disable"
-                :value="scope.row.status"
-              />
-            </template>
-          </el-table-column>
-          <el-table-column
-            label="创建时间"
-            align="center"
-            prop="createTime"
-            v-if="columns[5].visible"
-            sortable
-            width="160"
-          >
-            <template #default="scope">
-              <span>{{ parseTime(scope.row.createTime) }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column
-            label="操作"
-            align="center"
-            width="150"
-            class-name="small-padding fixed-width"
-          >
-            <template #default="scope">
-              <el-tooltip content="修改" placement="top">
-                <el-button
-                  type="text"
-                  icon="Edit"
-                  @click="handleUpdate(scope.row)"
-                  v-hasPermi="['pfms:testcase:edit']"
-                ></el-button>
-              </el-tooltip>
-              <el-tooltip content="删除" placement="top">
-                <el-button
-                  type="text"
-                  icon="Delete"
-                  @click="handleDelete(scope.row)"
-                  v-hasPermi="['pfms:testcase:remove']"
-                ></el-button>
-              </el-tooltip>
-              <el-tooltip content="历史记录" placement="top">
-                <el-button
-                  type="text"
-                  icon="Operation"
-                  @click="handleTestLog(scope.row)"
-                  v-hasPermi="['pfms:testcase:query']"
-                ></el-button>
-              </el-tooltip>
-            </template>
-          </el-table-column>
-        </el-table>
-
-        <!--列表分页-->
-        <pagination
-          v-show="total > 0"
-          :total="total"
-          v-model:page="queryParams.page"
-          v-model:limit="queryParams.limit"
-          @pagination="getList"
-        />
+      <el-col :span="1.5">
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['ptms:plan:edit']">修改</el-button>
       </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['ptms:plan:remove']">删除</el-button>
+      </el-col>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
-    <!-- 添加或修改计划配置对话框 -->
-    <el-dialog :title="title" v-model="open" width="600px" append-to-body>
-      <el-form
-        :model="form"
-        :rules="rules"
-        ref="testcaseRef"
-        label-width="80px"
-      >
+    <!--对象列表-->
+    <el-table v-loading="loading" :data="planList" @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="计划编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="计划名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable>
+        <template #default="scope">
+          <router-link :to="'/ptms/plan-info/index/' + scope.row.id" class="link-type">
+            <span>{{ scope.row.name }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column label="负责人" align="center" prop="owner" v-if="columns[2].visible" sortable>
+      </el-table-column>
+      <el-table-column label="计划描述" align="center" prop="desc" v-if="columns[3].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[6].visible" sortable width="160">
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.createTime) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+        <template #default="scope">
+          <el-tooltip content="修改" placement="top">
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:plan:edit']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:plan:remove']">
+            </el-button>
+          </el-tooltip>
+        </template>
+      </el-table-column>
+    </el-table>
+
+    <!--列表分页-->
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
+
+    <!-- 添加或修改定时计划对话框 -->
+    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+      <el-form ref="planRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="字段名称" prop="field">
-              <el-tree-select
-                v-model="form.field"
-                :data="fieldOptions"
-                :props="{ value: 'id', label: 'label', children: 'children' }"
-                value-key="id"
-                placeholder="请选择字段名称"
-                check-strictly
-              />
+            <el-form-item label="计划名称" prop="name">
+              <el-input v-model="form.name" placeholder="请输入计划名称" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="状态">
-              <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in sys_normal_disable"
-                  :key="dict.value"
-                  :label="dict.value"
-                  >{{ dict.label }}</el-radio
-                >
-              </el-radio-group>
+            <el-form-item label="负责人" prop="owner">
+              <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
+                <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="计划编号" prop="number">
-              <el-input v-model="form.number" placeholder="请输入计划编号" />
+            <el-form-item label="计划描述" prop="desc">
+              <el-input v-model="form.desc" type="textarea" placeholder="请输入计划描述"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item label="目标PCAP" prop="pcap">
-              <el-input v-model="form.pcap" placeholder="请输入目标pcap路径" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="目标Rule" prop="rule">
-              <el-input v-model="form.rule" placeholder="请输入目标rule路径" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="期望值">
-              <el-input
-                v-model="form.expect"
-                type="textarea"
-                placeholder="请输入期望值"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="备注">
-              <el-input
-                v-model="form.remark"
-                type="textarea"
-                placeholder="请输入内容"
-              ></el-input>
+            <el-form-item label="备注" prop="remark">
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -353,357 +127,191 @@
         </div>
       </template>
     </el-dialog>
-
-    <!-- 导入对话框 -->
-    <el-dialog
-      :title="upload.title"
-      v-model="upload.open"
-      width="400px"
-      append-to-body
-    >
-      <el-upload
-        ref="uploadRef"
-        :limit="1"
-        accept=".xlsx, .xls"
-        :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport"
-        :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress"
-        :on-success="handleFileSuccess"
-        :auto-upload="false"
-        drag
-      >
-        <el-icon class="el-icon--upload"><upload-filled /></el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <template #tip>
-          <div class="el-upload__tip text-center">
-            <div class="el-upload__tip">
-              <el-checkbox
-                v-model="upload.updateSupport"
-              />是否更新已经存在的计划数据
-            </div>
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link
-              type="primary"
-              :underline="false"
-              style="font-size: 12px; vertical-align: baseline"
-              @click="importTemplate"
-              >下载模板</el-link
-            >
-          </div>
-        </template>
-      </el-upload>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
-          <el-button @click="upload.open = false">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
-<script setup name="Testcase">
-import { getToken, tokenKey } from "@/utils/auth";
-import { treeselect } from "@/api/pfms/protocol/type";
-import {
-  listTestcase,
-  delTestcase,
-  getTestcase,
-  updateTestcase,
-  addTestcase,
-} from "@/api/pfms/testcase";
+<script>
+import { listPlan, getPlan, delPlan, addPlan, updatePlan } from "@/api/ptms/plan";
+import { listUser } from "@/api/system/user"
 
-const router = useRouter();
-const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+export default {
+  name: "Plan",
+  components: {},
+  data() {
+    const dicts = this.useDict(
+      "ptms_plan_type",
+      "sys_normal_disable"
+    );
+    const queryParams = ref({
+      page: 1,
+      limit: 10,
+      name: undefined,
+      owner: undefined,
+      status: undefined,
+    });
+    const rules = ref({
+      name: [{ required: true, message: "计划名称不能为空", trigger: "blur" },],
+      owner: [{ required: true, message: "计划负责人不能为空", trigger: "blur" },],
+    })
+    const columns = ref([
+      { key: 0, label: `计划编号`, visible: true },
+      { key: 1, label: `计划名称`, visible: true },
+      { key: 2, label: `计划类型`, visible: true },
+      { key: 3, label: `计划描述`, visible: false },
+      { key: 4, label: `备注`, visible: false },
+      { key: 5, label: `状态`, visible: true },
+      { key: 6, label: `创建时间`, visible: true },
 
-const testcaseList = ref([]);
-const open = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
-const ids = ref([]);
-const single = ref(true);
-const multiple = ref(true);
-const total = ref(0);
-const title = ref("");
-const dateRange = ref([]);
-const fieldName = ref("");
-const fieldOptions = ref(undefined);
+    ]);
 
-/*** 计划导入参数 */
-const upload = reactive({
-  // 是否显示弹出层（计划导入）
-  open: false,
-  // 弹出层标题（计划导入）
-  title: "",
-  // 是否禁用上传
-  isUploading: false,
-  // 是否更新已经存在的计划数据
-  updateSupport: 0,
-  // 设置上传的请求头部
-  headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
-  // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/pfms/testcase/import",
-});
-
-// 列显隐信息
-const columns = ref([
-  { key: 0, label: `计划编号`, visible: true },
-  { key: 1, label: `协议名称`, visible: true },
-  { key: 2, label: `字段名称`, visible: true },
-  { key: 3, label: `期望值`, visible: true },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
-]);
-
-const data = reactive({
-  form: {},
-  queryParams: {
-    number: undefined,
-    field: undefined,
-    pcap: undefined,
-    status: undefined,
-    page: 1,
-    limit: 10,
-  },
-  rules: {
-    field: [
-      { required: true, message: "计划字段名称不能为空", trigger: "blur" },
-    ],
-  },
-});
-
-const { queryParams, form, rules } = toRefs(data);
-
-/** 通过条件过滤节点  */
-const filterNode = (value, data) => {
-  if (!value) return true;
-  return data.label.indexOf(value) !== -1;
-};
-/** 根据名称筛选字段树 */
-watch(fieldName, (val) => {
-  proxy.$refs["fieldTreeRef"].filter(val);
-});
-/** 查询字段下拉树结构 */
-function getTreeselect() {
-  treeselect().then((response) => {
-    fieldOptions.value = response.data;
-  });
-}
-/** 查询计划列表 */
-function getList() {
-  loading.value = true;
-  listTestcase(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      loading.value = false;
-      testcaseList.value = response.data.rows;
-      total.value = response.data.total;
+    return {
+      ids: [],
+      form: {},
+      open: false,
+      title: "",
+      total: 0,
+      rules: rules,
+      dicts: dicts,
+      single: true,
+      columns: columns,
+      loading: true,
+      multiple: true,
+      dateRange: [],
+      showSearch: true,
+      queryParams: queryParams,
+      planList: [],
+      owner: [],
     }
-  );
-}
-/** 节点单击事件 */
-function handleNodeClick(data) {
-  if (!data.children) {
-    queryParams.value.field = data.id;
-    handleQuery();
-  }
-}
-/** 搜索按钮操作 */
-function handleQuery() {
-  queryParams.value.page = 1;
-  getList();
-}
-/** 重置按钮操作 */
-function resetQuery() {
-  dateRange.value = [];
-  proxy.resetForm("queryRef");
-  handleQuery();
-}
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除计划编号为"' + ids + '"的数据项？')
-    .then(function () {
-      return delTestcase(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => {});
-}
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "pfms/testcase/export",
-    {
-      ids,
+  },
+  methods: {
+    /** 表单重置 */
+    reset() {
+      this.form = {
+        id: undefined,
+        name: undefined,
+        owner: undefined,
+        desc: undefined,
+        remark: undefined,
+      };
+      this.resetForm("planRef");
     },
-    `testcase_${new Date().getTime()}.xlsx`
-  );
-}
-function handleStatusChange(row) {
-  let text = row.status === "0" ? "启用" : "停用";
-  proxy.$modal
-    .confirm('确认要"' + text + '""' + row.field + '"计划吗?')
-    .then(function () {
-      return changeTestcaseStatus(row.id, row.status);
-    })
-    .then(() => {
-      proxy.$modal.msgSuccess(text + "成功");
-    })
-    .catch(function () {
-      row.status = row.status === "0" ? "1" : "0";
-    });
-}
-/** 更多操作 */
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleAdd":
-      handleAdd(row);
-      break;
-    case "handleUpdate":
-      handleUpdate(row);
-      break;
-    case "handleDelete":
-      handleDelete(row);
-      break;
-    case "handleTestLog":
-      handleTestLog(row);
-      break;
-    default:
-      break;
-  }
-}
 
-/** 计划日志列表查询 */
-function handleTestLog(row) {
-  if (row.id) {
-    router.push({
-      path: "/pfms/log-testlog/index",
-      query: { testcase: row.id },
-    });
-  }
-}
+    /** 查询列表 */
+    getList() {
+      this.loading = true;
+      listPlan(this.addDateRange(this.queryParams, this.dateRange)).then(
+        (response) => {
+          this.planList = response.data.rows;
+          this.total = response.data.total;
+          this.loading = false;
+        }
+      );
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+        }
+      );
+    },
 
-/** 选择条数  */
-function handleSelectionChange(selection) {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-}
-/** 导入按钮操作 */
-function handleImport() {
-  upload.title = "计划导入";
-  upload.open = true;
-}
-/** 下载模板操作 */
-function importTemplate() {
-  proxy.download(
-    "pfms/testcase/importTemplate",
-    {},
-    `testcase_template_${new Date().getTime()}.xlsx`
-  );
-}
-/**文件上传中处理 */
-const handleFileUploadProgress = (event, file, fileList) => {
-  upload.isUploading = true;
-};
-/** 文件上传成功处理 */
-const handleFileSuccess = (response, file, fileList) => {
-  upload.open = false;
-  upload.isUploading = false;
-  proxy.$refs["uploadRef"].handleRemove(file);
-  proxy.$alert(
-    "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-      response.msg +
-      "</div>",
-    "导入结果",
-    { dangerouslyUseHTMLString: true }
-  );
-  getList();
-};
-/** 提交上传文件 */
-function submitFileForm() {
-  proxy.$refs["uploadRef"].submit();
-}
-/** 初始化部门数据 */
-function initTreeData() {
-  // 判断字段的数据是否存在，存在不获取，不存在则获取
-  if (fieldOptions.value === undefined) {
-    treeselect().then((response) => {
-      fieldOptions.value = response.data;
-    });
-  }
-}
-/** 重置操作表单 */
-function reset() {
-  form.value = {
-    id: undefined,
-    number: undefined,
-    field: undefined,
-    pcap: undefined,
-    expect: undefined,
-    status: "0",
-    remark: undefined,
-  };
-  proxy.resetForm("testcaseRef");
-}
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-/** 新增按钮操作 */
-function handleAdd() {
-  reset();
-  initTreeData();
-  getTestcase().then((response) => {
-    open.value = true;
-    title.value = "添加计划";
-  });
-}
-/** 修改按钮操作 */
-function handleUpdate(row) {
-  reset();
-  initTreeData();
-  const id = row.id || ids.value;
-  getTestcase(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改计划";
-  });
-}
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["testcaseRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        updateTestcase(form.value).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addTestcase(form.value).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
+    /** 搜索按钮操作 */
+    handleQuery() {
+      this.queryParams.page = 1;
+      this.getList();
+    },
+
+    /** 重置按钮操作 */
+    resetQuery() {
+      this.dateRange = [];
+      this.resetForm("queryRef");
+      handleQuery();
+    },
+
+    /** 多选框选中数据 */
+    handleSelectionChange(selection) {
+      this.ids = selection.map((item) => item.id);
+      this.single = selection.length != 1;
+      this.multiple = !selection.length;
+    },
+
+    /** 更多操作触发 */
+    handleCommand(command, row) {
+      switch (command) {
+        case "handleAdd":
+          handleAdd(row);
+          break;
+        case "handleUpdate":
+          handleUpdate(row);
+          break;
+        case "handleDelete":
+          handleDelete(row);
+          break;
+        default:
+          break;
       }
-    }
-  });
-}
+    },
 
-getTreeselect();
-getList();
-</script>
-<style scoped>
-.tree-container {
-  height: 750px;
-  display: block;
-  overflow-y: scroll;
+    /** 新增按钮操作 */
+    handleAdd() {
+      this.reset();
+      this.open = true;
+      this.title = "添加计划";
+    },
+
+    /** 取消按钮 */
+    cancel() {
+      this.open = false;
+      this.reset();
+    },
+
+    /** 修改按钮操作 */
+    handleUpdate(row) {
+      this.reset();
+      const id = row.id || this.ids;
+      getPlan(id).then((response) => {
+        this.form = response.data;
+        this.open = true;
+        this.title = "修改计划";
+      });
+    },
+
+    /** 删除按钮操作 */
+    handleDelete(row) {
+      const ids = row.id || this.ids;
+      this.$modal
+        .confirm('是否确认删除定时计划编号为"' + ids + '"的数据项?')
+        .then(() => {
+          return delPlan(ids);
+        })
+        .then(() => {
+          this.getList();
+          this.$modal.msgSuccess("删除成功");
+        })
+        .catch(() => { });
+    },
+
+    /** 提交按钮 */
+    submitForm() {
+      this.$refs.planRef.validate((valid) => {
+        if (valid) {
+          if (this.form.id != undefined) {
+            updatePlan(this.form).then((response) => {
+              this.$modal.msgSuccess("修改成功");
+              this.open = false;
+              this.getList();
+            });
+          } else {
+            addPlan(this.form).then((response) => {
+              this.$modal.msgSuccess("新增成功");
+              this.open = false;
+              this.getList();
+            });
+          }
+        };
+      })
+    }
+  },
+  mounted() {
+    this.getList()
+  }
 }
-</style>
+</script>
