@@ -17,3 +17,5 @@ class PlanViewSet(CustomModelViewSet):
     """
     queryset = Plan.objects.all()
     serializer_class = PlanSerializer
+    create_serializer_class=PlanCreateUpdateSerializer
+    update_serializer_class=PlanCreateUpdateSerializer

@@ -15,8 +15,15 @@ class PlanSerializer(CustomModelSerializer):
 
     # 使用目标上的字段来表示关系的目标
     owner = serializers.SlugRelatedField(slug_field="username", read_only=True)
-    
+    class Meta:
+        model = Plan
+        fields = "__all__"
+        read_only_fields = ["id"]
 
+class PlanCreateUpdateSerializer(CustomModelSerializer):
+    """
+    测试计划-序列化器
+    """
     class Meta:
         model = Plan
         fields = "__all__"

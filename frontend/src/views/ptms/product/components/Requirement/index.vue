@@ -80,8 +80,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner"
-      @submitForm="submitForm" @cancel="cancel"></component>
+    <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner" :rules="rules" :dicts="dicts" :visibles="visibles" @submitForm="submitForm" @cancel="cancel"></component>
 
   </div>
 </template>
@@ -99,6 +98,8 @@ export default {
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
+      "sys_priority_level",
+      "ptms_work_item"
     );
     const queryParams = ref({
       page: 1,
@@ -111,7 +112,12 @@ export default {
       product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
       owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
       priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-    })
+    });
+     const visibles = ref({
+      base: true,
+      extends: false,
+      related: true,
+     });
     const columns = ref([
       { key: 0, label: `需求编号`, visible: true },
       { key: 1, label: `需求名称`, visible: true },
@@ -131,6 +137,7 @@ export default {
       single: true,
       columns: columns,
       loading: true,
+      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,

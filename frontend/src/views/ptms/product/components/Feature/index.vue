@@ -78,7 +78,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item ref="featureRef" :open="open" :title="title" :product="product" :owner="owner" @submitForm="submitForm"
+    <add-item ref="featureRef" :open="open" :title="title" :product="product" :owner="owner" :rules="rules" :dicts="dicts" @submitForm="submitForm"
       @cancel="cancel" />
   </div>
 </template>
@@ -95,6 +95,8 @@ export default {
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
+      "sys_priority_level",
+      "ptms_work_item"
     );
     const queryParams = ref({
       page: 1,

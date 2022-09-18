@@ -112,6 +112,7 @@ class Bug(CoreModel):
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性", help_text="严重性")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     closed_time = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
+    online = models.BooleanField(default=False, verbose_name="是否线上缺陷", help_text="是否线上缺陷")
     desc = models.TextField(verbose_name="缺陷描述", help_text="缺陷描述")
 
     class Meta:
@@ -176,7 +177,7 @@ class Plan(CoreModel):
     owner = models.ForeignKey(to='system.Users', related_name="ptms_plan", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="计划描述", help_text="计划描述")
-    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_plan", null=True, blank=True, db_constraint=False, verbose_name='关联用例', help_text="关联用例")
+    testcases = models.ManyToManyField(to='TestCase', related_name="ptms_plan", blank=True, db_constraint=False, verbose_name='关联用例', help_text="关联用例")
     percentage = models.IntegerField(default=0, verbose_name="完成进度", help_text="完成进度")
 
     class Meta:
