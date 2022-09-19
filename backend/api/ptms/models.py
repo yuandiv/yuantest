@@ -52,7 +52,6 @@ class Iterate(CoreModel):
 class Feature(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_feature", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     owner = models.ForeignKey(to='system.Users', related_name="ptms_feature", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    version = models.ManyToManyField(to='Version', related_name="ptms_feature", blank=True, db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
     parent = models.ForeignKey(to='Feature', related_name="ptms_feature", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
     name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
     desc = models.TextField(verbose_name="特性描述", help_text="特性描述")

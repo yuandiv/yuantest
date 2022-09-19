@@ -80,8 +80,113 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <component :is="activeName" ref="requirementRef" :open="open" :title="title" :product="product" :owner="owner" :rules="rules" :dicts="dicts" :visibles="visibles" @submitForm="submitForm" @cancel="cancel"></component>
-
+    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+      <el-form ref="requirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+        label-width="120px">
+        <el-collapse v-model="activeNames" accordion>
+          <el-collapse-item title="基础信息" name="1">
+            <el-row>
+              <el-col :span="11">
+                <el-form-item label="名称" prop="name">
+                  <el-input v-model="form.name" placeholder="请输入名称" />
+                </el-form-item>
+              </el-col>
+              <el-col :span="2" class="text-center">
+                <span class="text-gray-500" />
+              </el-col>
+              <el-col :span="11">
+                <el-form-item label="负责人" prop="owner">
+                  <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
+                    <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="11">
+                <el-form-item label="优先级" prop="priory">
+                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
+                    <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
+                      :value="dict.value" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="2" class="text-center">
+                <span class="text-gray-500" />
+              </el-col>
+              <el-col :span="11">
+                <el-form-item label="父需求" prop="priory">
+                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择父需求" clearable>
+                    <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
+                      :value="dict.value" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="描述" prop="desc">
+                  <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="备注" prop="remark">
+                  <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-collapse-item>
+          <el-collapse-item title="关联信息" name="2">
+            <el-row>
+              <el-col :span="11">
+                <el-form-item label="关联版本" prop="version">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="2" class="text-center">
+                <span class="text-gray-500" />
+              </el-col>
+              <el-col :span="11">
+                <el-form-item label="关联迭代" prop="interate">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="11">
+                <el-form-item label="关联用例" prop="testcases">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="2" class="text-center">
+                <span class="text-gray-500" />
+              </el-col>
+              <el-col :span="11">
+                <el-form-item label="关联特性" prop="feature">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-collapse-item>
+        </el-collapse>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -89,12 +194,10 @@
 import { listRequirement, getRequirement, delRequirement, addRequirement, updateRequirement } from "@/api/ptms/requirement";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
-import AddItem from "@/views/ptms/components/AddItem";
-
 
 export default {
   name: "Requirement",
-  components: { AddItem },
+  components: {},
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
@@ -113,11 +216,6 @@ export default {
       owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
       priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
     });
-     const visibles = ref({
-      base: true,
-      extends: false,
-      related: true,
-     });
     const columns = ref([
       { key: 0, label: `需求编号`, visible: true },
       { key: 1, label: `需求名称`, visible: true },
@@ -129,6 +227,7 @@ export default {
 
     return {
       ids: [],
+      form: {},
       open: false,
       title: "",
       total: 0,
@@ -137,15 +236,15 @@ export default {
       single: true,
       columns: columns,
       loading: true,
-      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
+      labelPosition: 'top',
+      activeNames: '1',
       requirementList: [],
       product: [],
       owner: [],
-      activeName: {},
     }
   },
   methods: {
@@ -158,7 +257,7 @@ export default {
         desc: undefined,
         remark: undefined,
       };
-      this.resetForm("addRef");
+      this.resetForm("requirementRef");
     },
 
     /** 查询列表 */
@@ -215,7 +314,6 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加需求";
-      this.activeName = AddItem
       listProduct().then(
         (response) => {
           this.product = response.data.rows;
@@ -262,7 +360,6 @@ export default {
 
     /** 提交按钮 */
     submitForm() {
-      this.form = this.$refs.requirementRef.form
       this.$refs.requirementRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
