@@ -189,7 +189,7 @@
 </template>
 
 <script>
-import { listFeature, getFeature, delFeature, addFeature, updateFeature } from "@/api/ptms/module";
+import { listModule, getModule, delModule, addModule, updateModule } from "@/api/ptms/module";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 
@@ -259,7 +259,7 @@ export default {
     /** 查询列表 */
     getList() {
       this.loading = true;
-      listFeature(this.addDateRange(this.queryParams, this.dateRange)).then(
+      listModule(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
           this.featureList = response.data.rows;
           this.total = response.data.total;
@@ -332,7 +332,7 @@ export default {
     handleUpdate(row) {
       this.reset();
       const id = row.id || this.ids;
-      getFeature(id).then((response) => {
+      getModule(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改模块";
@@ -345,7 +345,7 @@ export default {
       this.$modal
         .confirm('是否确认删除定时模块编号为"' + ids + '"的数据项?')
         .then(() => {
-          return delFeature(ids);
+          return delModule(ids);
         })
         .then(() => {
           this.getList();
@@ -359,13 +359,13 @@ export default {
       this.$refs.featureRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
-            updateFeature(this.form).then((response) => {
+            updateModule(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
-            addFeature(this.form).then((response) => {
+            addModule(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
