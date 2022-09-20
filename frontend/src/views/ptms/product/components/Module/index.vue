@@ -2,11 +2,11 @@
   <div>
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="特性名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入特性名称" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="模块名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入模块名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="特性状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择特性状态" clearable>
+      <el-form-item label="模块状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择模块状态" clearable>
           <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
             :value="dict.value" />
         </el-select>
@@ -24,15 +24,15 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:feature:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:module:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['ptms:feature:edit']">修改</el-button>
+          v-hasPermi="['ptms:module:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['ptms:feature:remove']">删除</el-button>
+          v-hasPermi="['ptms:module:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -40,10 +40,10 @@
     <!--对象列表-->
     <el-table v-loading="loading" :data="featureList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="特性编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="特性名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="模块编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="特性描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+      <el-table-column label="模块描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -62,11 +62,11 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:feature:edit']">
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:module:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:feature:remove']">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:module:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -113,8 +113,8 @@
                 <span class="text-gray-500" />
               </el-col>
               <el-col :span="11">
-                <el-form-item label="父特性" prop="priory">
-                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择父特性" clearable>
+                <el-form-item label="父模块" prop="priory">
+                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择父模块" clearable>
                     <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                       :value="dict.value" />
                   </el-select>
@@ -189,12 +189,12 @@
 </template>
 
 <script>
-import { listFeature, getFeature, delFeature, addFeature, updateFeature } from "@/api/ptms/feature";
+import { listFeature, getFeature, delFeature, addFeature, updateFeature } from "@/api/ptms/module";
 import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 
 export default {
-  name: "Feature",
+  name: "Module",
   components: {},
   data() {
     const dicts = this.useDict(
@@ -209,13 +209,13 @@ export default {
       status: undefined,
     });
     const rules = ref({
-      name: [{ required: true, message: "特性名称不能为空", trigger: "blur" }],
+      name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
       product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     })
     const columns = ref([
-      { key: 0, label: `特性编号`, visible: true },
-      { key: 1, label: `特性名称`, visible: true },
-      { key: 2, label: `特性描述`, visible: false },
+      { key: 0, label: `模块编号`, visible: true },
+      { key: 1, label: `模块名称`, visible: true },
+      { key: 2, label: `模块描述`, visible: false },
       { key: 3, label: `状态`, visible: true },
       { key: 4, label: `创建时间`, visible: true },
       { key: 5, label: `备注`, visible: false },
@@ -309,7 +309,7 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加特性";
+      this.title = "添加模块";
       listProduct().then(
         (response) => {
           this.product = response.data.rows;
@@ -335,7 +335,7 @@ export default {
       getFeature(id).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改特性";
+        this.title = "修改模块";
       });
     },
 
@@ -343,7 +343,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时特性编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除定时模块编号为"' + ids + '"的数据项?')
         .then(() => {
           return delFeature(ids);
         })

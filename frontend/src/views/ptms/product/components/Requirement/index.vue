@@ -170,9 +170,9 @@
                 <span class="text-gray-500" />
               </el-col>
               <el-col :span="11">
-                <el-form-item label="关联特性" prop="feature">
-                  <el-select v-model="form.feature" style="width:100%" placeholder="请选择关联特性" clearable>
-                    <el-option v-for="item in feature" :key="item.id" :label="item.name" :value="item.id" />
+                <el-form-item label="关联模块" prop="module">
+                  <el-select v-model="form.module" style="width:100%" placeholder="请选择关联模块" clearable>
+                    <el-option v-for="item in module" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>

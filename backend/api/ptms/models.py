@@ -48,17 +48,17 @@ class Iterate(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
-"""产品特性对象"""
-class Feature(CoreModel):
-    product = models.ForeignKey(to='Product', related_name="ptms_feature", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    owner = models.ForeignKey(to='system.Users', related_name="ptms_feature", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    parent = models.ForeignKey(to='Feature', related_name="ptms_feature", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
-    name = models.CharField(unique=True, max_length=128, verbose_name="特性名称", help_text="特性名称")
-    desc = models.TextField(verbose_name="特性描述", help_text="特性描述")
+"""产品模块对象"""
+class Module(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="ptms_module", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="ptms_module", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    parent = models.ForeignKey(to='Module', related_name="ptms_module", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    name = models.CharField(unique=True, max_length=128, verbose_name="模块名称", help_text="模块名称")
+    desc = models.TextField(verbose_name="模块描述", help_text="模块描述")
 
     class Meta:
-        db_table = table_prefix + "ptms_feature"
-        verbose_name = '产品特性信息表'
+        db_table = table_prefix + "ptms_module"
+        verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
         ordering = ('-createTime',)
 
@@ -101,7 +101,7 @@ class Bug(CoreModel):
     version_occur = models.ForeignKey(to='Version', related_name="ptms_occur", on_delete=models.CASCADE, db_constraint=False,  verbose_name="影响版本", help_text="影响版本")
     version_resolve = models.ForeignKey(to='Version', related_name="ptms_resolve",  on_delete=models.CASCADE, db_constraint=False,  verbose_name="计划修复的版本", help_text="计划修复的版本")
     version_actual = models.ForeignKey(to='Version', related_name="ptms_actual", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
-    feature = models.ForeignKey(to='Feature', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    module = models.ForeignKey(to='Module', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
     requirement = models.ForeignKey(to='Requirement', related_name="ptms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     owner = models.ForeignKey(to='system.Users', related_name="ptms_bug", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     testcases = models.ManyToManyField(to='TestCase', related_name="ptms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
@@ -122,7 +122,7 @@ class Bug(CoreModel):
 
 """测试用例管理"""
 class TestCase(CoreModel):
-    feature = models.ForeignKey(to='Feature', related_name="ptms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联特性", help_text="关联特性")
+    module = models.ForeignKey(to='Module', related_name="ptms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联模块", help_text="关联模块")
     version = models.ForeignKey(to='Version', related_name="ptms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联版本", help_text="关联版本")
     bugs = models.ManyToManyField(to='Bug', related_name="ptms_testcase", verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
     testcases = models.ManyToManyField(to='TestCase', related_name="ptms_testcase", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
@@ -189,7 +189,7 @@ class Plan(CoreModel):
 class Job(CoreModel):
     parent = models.ForeignKey(to='Job', related_name="ptms_job", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
     version = models.ForeignKey(to='Version', related_name="ptms_job", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
-    feature = models.ForeignKey(to='Feature', related_name="ptms_job", on_delete=models.CASCADE, db_constraint=False, verbose_name="父特性", help_text="父特性")
+    module = models.ForeignKey(to='Module', related_name="ptms_job", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
     testcases = models.ManyToManyField(to='TestCase', related_name="ptms_job", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")

@@ -1275,7 +1275,7 @@ COMMENT ON COLUMN public.api_ptms_bug.creator_id IS '创建人';
 -- Name: COLUMN api_ptms_bug.feature_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_bug.feature_id IS '父特性';
+COMMENT ON COLUMN public.api_ptms_bug.feature_id IS '父模块';
 
 
 --
@@ -1521,7 +1521,7 @@ ALTER TABLE public.api_ptms_feature OWNER TO postgres;
 -- Name: TABLE api_ptms_feature; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.api_ptms_feature IS '产品特性信息表';
+COMMENT ON TABLE public.api_ptms_feature IS '产品模块信息表';
 
 
 --
@@ -1598,14 +1598,14 @@ COMMENT ON COLUMN public.api_ptms_feature.remark IS '备注信息';
 -- Name: COLUMN api_ptms_feature.name; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_feature.name IS '特性名称';
+COMMENT ON COLUMN public.api_ptms_feature.name IS '模块名称';
 
 
 --
 -- Name: COLUMN api_ptms_feature."desc"; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_feature."desc" IS '特性描述';
+COMMENT ON COLUMN public.api_ptms_feature."desc" IS '模块描述';
 
 
 --
@@ -1619,7 +1619,7 @@ COMMENT ON COLUMN public.api_ptms_feature.creator_id IS '创建人';
 -- Name: COLUMN api_ptms_feature.parent_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_feature.parent_id IS '父特性';
+COMMENT ON COLUMN public.api_ptms_feature.parent_id IS '父模块';
 
 
 --
@@ -2027,7 +2027,7 @@ COMMENT ON COLUMN public.api_ptms_job.closed_time IS '完成时间';
 -- Name: COLUMN api_ptms_job.feature_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_job.feature_id IS '父特性';
+COMMENT ON COLUMN public.api_ptms_job.feature_id IS '父模块';
 
 
 --
@@ -3115,7 +3115,7 @@ COMMENT ON COLUMN public.api_ptms_testcase.creator_id IS '创建人';
 -- Name: COLUMN api_ptms_testcase.feature_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_testcase.feature_id IS '关联特性';
+COMMENT ON COLUMN public.api_ptms_testcase.feature_id IS '关联模块';
 
 
 --
@@ -6684,53 +6684,53 @@ COPY public.api_system_operlog (id, "createTime", "updateTime", modifier, dept_b
 150	2022-09-05 08:31:38.590659+08	2022-09-05 08:31:38.62756+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '任务管理', 'icon': 'checkbox', 'type': 'C', 'sort': 10, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'job', 'perms': 'ptms:job:list', 'component': 'ptms/job/index'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 169	2022-09-06 13:41:09.43171+08	2022-09-06 13:41:10.152618+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'shcn', 'id': 43}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 188	2022-09-08 18:00:00.429576+08	2022-09-08 18:00:00.491376+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'aasdf', 'name': 'a', 'type': '0', 'desc': 'a', 'remark': 'adfd'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
-207	2022-09-09 16:41:03.85116+08	2022-09-09 16:41:03.877749+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
+207	2022-09-09 16:41:03.85116+08	2022-09-09 16:41:03.877749+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
 76	2022-09-01 10:19:20.370791+08	2022-09-01 10:19:20.408907+08	\N	1	1	1	\N	\N	\N	字典类型表	/system/dict/type/	{'name': '产品类型', 'type': 'ptms_product_type', 'status': '0', 'remark': '产品类型'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dicttype_pkey"\\nDETAIL:  键值"(id)=(9)" 已经存在\\n'}	1
 132	2022-09-03 09:33:08.015757+08	2022-09-03 09:33:08.731461+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'zdwu', 'id': 25}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 217	2022-09-09 17:28:49.576809+08	2022-09-09 17:28:49.634653+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/requirement/1/	{'id': 1, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-09-09 17:28:40', 'updateTime': '2022-09-09 17:28:40', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'name': 'a', 'desc': 'a', 'priority': '0', 'owner': 'admin', 'creator': 1, 'product': 5, 'version': None, 'parent': None, 'type': '1'}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 151	2022-09-05 08:32:41.062952+08	2022-09-05 08:32:41.09965+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '日志管理', 'icon': 'log', 'type': 'C', 'sort': 11, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'log', 'component': 'ptms/log/index', 'perms': 'ptms:log:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 170	2022-09-06 15:51:52.767236+08	2022-09-06 16:51:59.440969+08	\N	\N	0	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 189	2022-09-08 18:00:15.658904+08	2022-09-08 18:00:15.695806+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'c', 'name': 'c', 'type': '0', 'desc': 'c', 'remark': 'c'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
-208	2022-09-09 16:41:09.035085+08	2022-09-09 16:41:09.061012+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
+208	2022-09-09 16:41:09.035085+08	2022-09-09 16:41:09.061012+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
 77	2022-09-01 10:19:22.3448+08	2022-09-01 10:19:22.387685+08	\N	1	1	1	\N	\N	\N	字典类型表	/system/dict/type/	{'name': '产品类型', 'type': 'ptms_product_type', 'status': '0', 'remark': '产品类型'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dicttype_pkey"\\nDETAIL:  键值"(id)=(10)" 已经存在\\n'}	1
 218	2022-09-09 17:29:35.62697+08	2022-09-09 17:29:35.689176+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/requirement/1/	{'id': 1, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-09-09 17:28:40', 'updateTime': '2022-09-09 17:28:49', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 1, 'searchValue': None, 'params': None, 'remark': 'a', 'name': 'a', 'desc': 'a', 'priority': '0', 'owner': 'admin', 'creator': 1, 'product': 4, 'version': None, 'parent': None, 'type': '1'}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 133	2022-09-03 10:59:44.891111+08	2022-09-03 14:03:00.856615+08	\N	\N	0	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 152	2022-09-05 08:44:33.220111+08	2022-09-05 08:44:33.262552+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '计划管理', 'icon': 'guide', 'type': 'C', 'sort': 12, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'plan', 'component': 'ptms/plan/index', 'perms': 'ptms:plan:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 171	2022-09-06 16:54:35.639017+08	2022-09-06 16:54:36.347303+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'phhm', 'id': 45}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 190	2022-09-08 18:10:16.309088+08	2022-09-08 18:10:16.558111+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/9/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-209	2022-09-09 16:41:10.475023+08	2022-09-09 16:41:10.514209+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
+209	2022-09-09 16:41:10.475023+08	2022-09-09 16:41:10.514209+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
 78	2022-09-01 10:19:23.7581+08	2022-09-01 10:19:23.800988+08	\N	1	1	1	\N	\N	\N	字典类型表	/system/dict/type/	{'name': '产品类型', 'type': 'ptms_product_type', 'status': '0', 'remark': '产品类型'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dicttype_pkey"\\nDETAIL:  键值"(id)=(11)" 已经存在\\n'}	1
 134	2022-09-03 14:03:05.851391+08	2022-09-03 14:03:06.520429+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'sxhg', 'id': 28}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 219	2022-09-09 17:29:46.712702+08	2022-09-09 17:29:46.7885+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/requirement/1/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 153	2022-09-05 10:25:06.230798+08	2022-09-05 10:25:06.906696+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'pvjb', 'id': 32}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 172	2022-09-06 17:08:50.756895+08	2022-09-06 17:08:50.816736+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/54/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 191	2022-09-08 18:10:22.210041+08	2022-09-08 18:10:22.278857+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/9/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-210	2022-09-09 16:41:36.229972+08	2022-09-09 16:41:36.422008+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  关系 "api_ptms_feature" 的 "product_id" 字段不存在\\nLINE 1: ...atus", "sort", "searchValue", "params", "remark", "product_i...\\n                                                             ^\\n'}	1
+210	2022-09-09 16:41:36.229972+08	2022-09-09 16:41:36.422008+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  关系 "api_ptms_feature" 的 "product_id" 字段不存在\\nLINE 1: ...atus", "sort", "searchValue", "params", "remark", "product_i...\\n                                                             ^\\n'}	1
 79	2022-09-01 10:19:26.510306+08	2022-09-01 10:19:26.539967+08	\N	1	0	1	\N	\N	\N	字典类型表	/system/dict/type/	{'name': '产品类型', 'type': 'ptms_product_type', 'status': '0', 'remark': '产品类型'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 135	2022-09-03 15:10:04.540419+08	2022-09-03 15:10:05.270869+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'hias', 'id': 29}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 220	2022-09-09 18:03:21.507134+08	2022-09-09 18:03:21.550305+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/requirement/	{'name': 'a', 'type': '0', 'desc': 'a', 'remark': 'a', 'owner': 'admin', 'product': 9}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 154	2022-09-05 13:57:30.731105+08	2022-09-05 13:57:31.432311+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'nfea', 'id': 33}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 173	2022-09-06 17:08:54.914123+08	2022-09-06 17:08:54.951025+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/56/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 192	2022-09-08 18:10:39.674548+08	2022-09-08 18:10:39.745357+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/9/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-211	2022-09-09 16:43:17.05731+08	2022-09-09 16:43:17.121266+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+211	2022-09-09 16:43:17.05731+08	2022-09-09 16:43:17.121266+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 80	2022-09-01 10:22:21.338536+08	2022-09-01 10:22:21.380663+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(1)" 已经存在\\n'}	1
 136	2022-09-03 15:14:46.436896+08	2022-09-03 15:14:46.531325+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'a', 'name': 'a', 'type': '0', 'desc': 'a', 'remark': 'a'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 155	2022-09-05 13:58:01.760894+08	2022-09-05 13:58:01.806416+08	\N	1	1	1	\N	\N	\N	产品版本信息表	/ptms/version/	{'name': 'a', 'type': 'R', 'desc': 'a', 'remark': 'a'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='该字段是必填项。', code='required')], 'parent': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 174	2022-09-06 17:08:58.03134+08	2022-09-06 17:08:58.076217+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/55/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 193	2022-09-08 18:12:07.378164+08	2022-09-08 18:12:07.438005+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/7/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-212	2022-09-09 16:44:16.21213+08	2022-09-09 16:44:16.262502+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/feature/	{'name': 'aaa', 'type': '1', 'desc': 'aa', 'remark': 'aaaaa', 'users': 'admin', 'product': 8}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+212	2022-09-09 16:44:16.21213+08	2022-09-09 16:44:16.262502+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/module/	{'name': 'aaa', 'type': '1', 'desc': 'aa', 'remark': 'aaaaa', 'users': 'admin', 'product': 8}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 81	2022-09-01 10:22:22.484082+08	2022-09-01 10:22:22.52474+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(2)" 已经存在\\n'}	1
 137	2022-09-03 15:24:43.493671+08	2022-09-03 15:24:43.79574+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/2/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
 156	2022-09-05 14:10:31.250269+08	2022-09-05 14:10:31.290878+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'b', 'name': 'ab', 'type': '0', 'desc': 'sds', 'remark': 'sdvsf'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 175	2022-09-06 17:09:01.648346+08	2022-09-06 17:09:01.696219+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/57/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 194	2022-09-08 18:13:09.446966+08	2022-09-08 18:13:09.511099+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/6/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-213	2022-09-09 17:09:20.639183+08	2022-09-09 17:09:20.743791+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/feature/2/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
+213	2022-09-09 17:09:20.639183+08	2022-09-09 17:09:20.743791+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/module/2/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '删除成功'}	1
 82	2022-09-01 10:22:24.105024+08	2022-09-01 10:22:24.154896+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(3)" 已经存在\\n'}	1
-138	2022-09-03 15:53:55.527985+08	2022-09-03 15:53:55.574651+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '特性管理', 'icon': 'documentation', 'type': 'C', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'feature', 'component': 'ptms/feature/index', 'perms': 'ptms:feature:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+138	2022-09-03 15:53:55.527985+08	2022-09-03 15:53:55.574651+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '模块管理', 'icon': 'documentation', 'type': 'C', 'sort': 3, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'module', 'component': 'ptms/module/index', 'perms': 'ptms:module:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 157	2022-09-05 15:24:26.644438+08	2022-09-05 16:31:36.752916+08	\N	\N	0	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 176	2022-09-06 17:09:21.217463+08	2022-09-06 17:09:21.269326+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/64/	{'id': 64, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-09-05 08:44:33', 'updateTime': '2022-09-05 08:44:33', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 2, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'guide', 'name': '计划管理', 'type': 'C', 'link': '1', 'path': 'plan', 'component': 'ptms/plan/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:plan:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 52}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 195	2022-09-08 18:13:31.031413+08	2022-09-08 18:13:31.102223+08	\N	1	1	1	\N	\N	\N	产品对象信息表	/ptms/product/7/	{}	DELETE	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  字段 api_ptms_iterate.product_id 不存在\\nLINE 1: ..._ptms_iterate"."id" FROM "api_ptms_iterate" WHERE "api_ptms_...\\n                                                             ^\\n'}	1
-214	2022-09-09 17:10:58.115919+08	2022-09-09 17:10:58.165494+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/feature/	{'name': 'aaa', 'type': '0', 'desc': 'asa', 'remark': 'sdfsd', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
+214	2022-09-09 17:10:58.115919+08	2022-09-09 17:10:58.165494+08	\N	1	0	1	\N	\N	\N	测试环境信息表	/ptms/module/	{'name': 'aaa', 'type': '0', 'desc': 'asa', 'remark': 'sdfsd', 'product': 6, 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 83	2022-09-01 10:22:25.221548+08	2022-09-01 10:22:25.265105+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(4)" 已经存在\\n'}	1
 139	2022-09-03 15:54:14.841468+08	2022-09-03 15:54:14.896297+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/55/	{'id': 55, 'modifier_name': None, 'creator_name': '超级管理员', 'createTime': '2022-09-01 20:14:31', 'updateTime': '2022-09-01 20:14:31', 'modifier': '1', 'dept_belong_id': '1', 'status': '0', 'sort': 4, 'searchValue': None, 'params': None, 'remark': None, 'icon': 'fullscreen', 'name': '迭代管理', 'type': 'C', 'link': '1', 'path': 'iterate', 'component': 'ptms/iterate/index', 'cache': '0', 'visible': '0', 'query': None, 'perms': 'ptms:iterate:list', 'nesting': None, 'redirect': None, 'creator': 1, 'parent': 52}	PUT	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '更新成功'}	1
 158	2022-09-05 16:31:41.14675+08	2022-09-05 17:53:19.272875+08	\N	\N	0	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
@@ -6771,17 +6771,17 @@ COPY public.api_system_operlog (id, "createTime", "updateTime", modifier, dept_b
 146	2022-09-03 16:28:18.371783+08	2022-09-03 16:28:18.409648+08	\N	1	0	1	\N	\N	\N	菜单表	/system/menu/	{'parent': 52, 'name': '场景管理', 'icon': 'dashboard', 'type': 'C', 'sort': 9, 'link': '1', 'cache': '0', 'visible': '0', 'status': '0', 'path': 'scene', 'component': 'ptms/scene/index', 'perms': 'ptms:scene:list'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 165	2022-09-06 09:33:05.063798+08	2022-09-06 09:33:05.09763+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'dsfsf', 'name': 'sdfs', 'type': '0', 'desc': 'sdfs', 'remark': 'sfdds'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 184	2022-09-06 20:52:12.291886+08	2022-09-07 09:06:53.687428+08	\N	\N	0	1	\N	\N	\N		/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
-203	2022-09-09 16:32:48.404486+08	2022-09-09 16:32:48.430229+08	\N	1	1	1	\N	\N	\N	测试环境信息表	/ptms/feature/	{'name': '啊啊', 'type': '0', 'desc': 'aaaa', 'remark': '啊', 'products': 'c', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'version': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
+203	2022-09-09 16:32:48.404486+08	2022-09-09 16:32:48.430229+08	\N	1	1	1	\N	\N	\N	测试环境信息表	/ptms/module/	{'name': '啊啊', 'type': '0', 'desc': 'aaaa', 'remark': '啊', 'products': 'c', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'version': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 91	2022-09-01 10:22:40.292738+08	2022-09-01 10:22:40.337649+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(12)" 已经存在\\n'}	1
 147	2022-09-05 08:28:20.623715+08	2022-09-05 08:28:20.623715+08	\N	\N	1	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	401	Windows 10	{'code': 401, 'msg': {'detail': ErrorDetail(string='Given token not valid for any token type', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}, {'token_class': ErrorDetail(string='SlidingToken', code='token_not_valid'), 'token_type': ErrorDetail(string='sliding', code='token_not_valid'), 'message': ErrorDetail(string='Token is invalid or expired', code='token_not_valid')}]}}	\N
 166	2022-09-06 09:33:12.600981+08	2022-09-06 09:33:12.634889+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'fsfdsfs', 'name': 'sdfs', 'type': '0', 'desc': 'sfs', 'remark': 'sfs'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 185	2022-09-07 09:26:21.596619+08	2022-09-07 09:26:22.330046+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'cupr', 'id': 49}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
-204	2022-09-09 16:35:32.087969+08	2022-09-09 16:35:32.117187+08	\N	1	1	1	\N	\N	\N	测试环境信息表	/ptms/feature/	{'name': 'aaa', 'type': '0', 'desc': 'aa', 'remark': 'aa', 'products': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'version': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
+204	2022-09-09 16:35:32.087969+08	2022-09-09 16:35:32.117187+08	\N	1	1	1	\N	\N	\N	测试环境信息表	/ptms/module/	{'name': 'aaa', 'type': '0', 'desc': 'aa', 'remark': 'aa', 'products': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'version': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 92	2022-09-01 10:22:42.067583+08	2022-09-01 10:22:42.114006+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(13)" 已经存在\\n'}	1
 148	2022-09-05 08:28:27.865528+08	2022-09-05 08:28:27.865528+08	\N	\N	0	1	\N	\N	\N	\N	/system/logout	{}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '注销成功'}	\N
 167	2022-09-06 09:33:20.544619+08	2022-09-06 09:33:20.579501+08	\N	1	0	1	\N	\N	\N	产品对象信息表	/ptms/product/	{'number': 'ererew', 'name': 'ws', 'type': '0', 'desc': 'sdfs', 'remark': 'ds'}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '新增成功'}	1
 186	2022-09-07 10:51:49.728975+08	2022-09-07 10:51:50.509195+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'ktbz', 'id': 51}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
-205	2022-09-09 16:38:27.62752+08	2022-09-09 16:38:27.69933+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aaa', 'type': '0', 'desc': 'aa', 'remark': 'aa', 'products': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
+205	2022-09-09 16:38:27.62752+08	2022-09-09 16:38:27.69933+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aaa', 'type': '0', 'desc': 'aa', 'remark': 'aa', 'products': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='该字段是必填项。', code='required')]}}	1
 93	2022-09-01 10:22:43.557958+08	2022-09-01 10:22:43.600608+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(14)" 已经存在\\n'}	1
 94	2022-09-01 10:22:44.592544+08	2022-09-01 10:22:44.639269+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(15)" 已经存在\\n'}	1
 95	2022-09-01 10:22:46.771942+08	2022-09-01 10:22:46.821809+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': '安防产品', 'value': '0', 'tagType': 'default', 'sort': 0, 'status': '0', 'type': 'ptms_product_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(16)" 已经存在\\n'}	1
@@ -6810,7 +6810,7 @@ COPY public.api_system_operlog (id, "createTime", "updateTime", modifier, dept_b
 116	2022-09-01 20:08:13.579693+08	2022-09-01 20:08:13.623074+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': 'V版本', 'value': 'V', 'tagType': 'default', 'sort': 1, 'status': '0', 'remark': 'V版本', 'type': 'ptms_version_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(29)" 已经存在\\n'}	1
 187	2022-09-08 11:22:48.899088+08	2022-09-08 11:22:49.736834+08	\N	1	0	1	\N	\N	\N		/system/login	{'username': 'superadmin', 'password': '***********', 'captcha': 'vsmy', 'id': 52}	POST	\N	127.0.0.1	Chrome 104.0.0	200	Windows 10	{'code': 200, 'msg': '操作成功'}	1
 117	2022-09-01 20:08:14.624827+08	2022-09-01 20:08:14.669439+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': 'V版本', 'value': 'V', 'tagType': 'default', 'sort': 1, 'status': '0', 'remark': 'V版本', 'type': 'ptms_version_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(30)" 已经存在\\n'}	1
-206	2022-09-09 16:40:42.918977+08	2022-09-09 16:40:42.946411+08	\N	1	1	1	\N	\N	\N		/ptms/feature/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
+206	2022-09-09 16:40:42.918977+08	2022-09-09 16:40:42.946411+08	\N	1	1	1	\N	\N	\N		/ptms/module/	{'name': 'aa', 'type': '0', 'desc': 'a', 'remark': 'a', 'product': 'ws', 'users': 'admin'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': {'product': [ErrorDetail(string='类型错误。期望为主键，获得的类型为 str。', code='incorrect_type')]}}	1
 118	2022-09-01 20:08:17.026471+08	2022-09-01 20:08:17.070354+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': 'V版本', 'value': 'V', 'tagType': 'default', 'sort': 1, 'status': '0', 'remark': 'V版本', 'type': 'ptms_version_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(31)" 已经存在\\n'}	1
 119	2022-09-01 20:08:18.308801+08	2022-09-01 20:08:18.353683+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': 'V版本', 'value': 'V', 'tagType': 'default', 'sort': 1, 'status': '0', 'remark': 'V版本', 'type': 'ptms_version_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(32)" 已经存在\\n'}	1
 120	2022-09-01 20:08:20.267618+08	2022-09-01 20:08:20.313507+08	\N	1	1	1	\N	\N	\N	字典表	/system/dict/data/	{'label': 'V版本', 'value': 'V', 'tagType': 'default', 'sort': 1, 'status': '0', 'remark': 'V版本', 'type': 'ptms_version_type'}	POST	\N	127.0.0.1	Chrome 104.0.0	500	Windows 10	{'code': 500, 'msg': '错误:  重复键违反唯一约束"api_system_dictdata_pkey"\\nDETAIL:  键值"(id)=(33)" 已经存在\\n'}	1
@@ -7189,7 +7189,7 @@ COPY public.django_content_type (id, app_label, model) FROM stdin;
 17	system	dictdata
 18	system	config
 19	ptms	bug
-20	ptms	feature
+20	ptms	module
 21	ptms	iterate
 22	ptms	job
 23	ptms	joblog

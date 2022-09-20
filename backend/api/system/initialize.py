@@ -872,11 +872,11 @@ class Initialize(CoreInitialize):
                 "id": 45,
                 "type": "ptms_work_item",
                 "sort": 2,
-                "label": "特性",
+                "label": "模块",
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "特性"
+                "remark": "模块"
             },
             {
                 "dept_belong_id": 1,

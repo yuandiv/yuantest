@@ -149,7 +149,7 @@
               <span class="text-gray-500" />
             </el-col>
             <el-col :span="11">
-              <el-form-item label="关联特性" prop="feature" v-if="visibles.related.feature">
+              <el-form-item label="关联模块" prop="module" v-if="visibles.related.module">
                 <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
                   <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                 </el-select>

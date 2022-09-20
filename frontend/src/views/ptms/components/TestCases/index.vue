@@ -1,7 +1,7 @@
 <template>
   <splitpanes class="default-theme">
     <pane size="20" min-size="20">
-      <el-card header="特性模块" show="always">
+      <el-card header="模块模块" show="always">
         <div title="" class="tree-container">
           <el-tree :data="featureOptions" :props="{ value: 'id', label: 'label', children: 'children' }"
             :filter-node-method="filterNode" ref="featureTreeRef" highlight-current accordion empty-text="加载中，请稍候"

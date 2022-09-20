@@ -11,7 +11,7 @@
 </template>
 
 <script>
-import Feature from "./components/Feature";
+import Module from "./components/Module";
 import Iterate from "./components/Iterate";
 import Requirement from "./components/Requirement";
 import Version from "./components/Version";
@@ -21,7 +21,7 @@ export default {
   name: "ProductInfo",
   components: {
     Requirement,
-    Feature,
+    Module,
     Iterate,
     Version,
   },
@@ -34,8 +34,8 @@ export default {
         name: 'requirement',
       },
       {
-        label: '特性',
-        name: 'feature',
+        label: '模块',
+        name: 'module',
       },
       {
         label: '迭代',
