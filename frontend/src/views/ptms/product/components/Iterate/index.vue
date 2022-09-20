@@ -103,8 +103,8 @@
             
             <el-row>
               <el-col :span="11">
-                <el-form-item label="优先级" prop="priory">
-                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
+                <el-form-item label="优先级" prop="priority">
+                  <el-select v-model="form.priority" style="width:100%" placeholder="请选择优先级" clearable>
                     <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                       :value="dict.value" />
                   </el-select>
@@ -139,8 +139,8 @@
             <el-row>
               <el-col :span="11">
                 <el-form-item label="关联版本" prop="version">
-                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-select v-model="form.version" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in version" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -149,17 +149,17 @@
               </el-col>
               <el-col :span="11">
                 <el-form-item label="关联需求" prop="requirement">
-                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-select v-model="form.requirement" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in requirement" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
             <el-row>
               <el-col :span="11">
-                <el-form-item label="关联用例" prop="testcases">
-                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                <el-form-item label="关联用例" prop="testcase">
+                  <el-select v-model="form.testcase" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in testcase" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -168,8 +168,8 @@
               </el-col>
               <el-col :span="11">
                 <el-form-item label="关联模块" prop="module">
-                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-select v-model="form.module" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in module" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -189,7 +189,6 @@
 
 <script>
 import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
-import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 
 export default {
@@ -199,7 +198,6 @@ export default {
     const dicts = this.useDict(
       "sys_normal_disable",
       "sys_priority_level",
-      "ptms_work_item"
     );
     const queryParams = ref({
       page: 1,
@@ -209,7 +207,6 @@ export default {
     });
     const rules = ref({
       name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
-      type: [{ required: true, message: "迭代类型不能为空", trigger: "blur" }],
     })
     const columns = ref([
       { key: 0, label: `迭代编号`, visible: true },
@@ -238,7 +235,6 @@ export default {
       labelPosition: 'top',
       activeNames: '1',
       iterateList: [],
-      product: [],
       owner: [],
     }
   },
@@ -266,7 +262,14 @@ export default {
         }
       );
     },
-
+    /** 获取用户列表 */
+    getOwner(){
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+        }
+      );
+    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
@@ -309,14 +312,10 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加迭代";
-      listProduct().then(
+      this.getOwner()
+      listIterate().then(
         (response) => {
-          this.product = response.data.rows;
-        }
-      );
-      listUser().then(
-        (response) => {
-          this.owner = response.data.rows;
+          this.iterateList = response.data.rows;
         }
       );
     },
@@ -330,6 +329,7 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
+      this.getOwner()
       const id = row.id || this.ids;
       getIterate(id).then((response) => {
         this.form = response.data;
@@ -364,6 +364,7 @@ export default {
               this.getList();
             });
           } else {
+            this.form.product = this.$route.params.id
             addIterate(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;

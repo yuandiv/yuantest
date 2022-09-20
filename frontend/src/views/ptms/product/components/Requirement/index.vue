@@ -104,8 +104,8 @@
             </el-row>
             <el-row>
               <el-col :span="11">
-                <el-form-item label="优先级" prop="priory">
-                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
+                <el-form-item label="优先级" prop="priority">
+                  <el-select v-model="form.priority" style="width:100%" placeholder="请选择优先级" clearable>
                     <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                       :value="dict.value" />
                   </el-select>
@@ -117,8 +117,8 @@
               <el-col :span="11">
                 <el-form-item label="父需求" prop="parent">
                   <el-select v-model="form.parent" style="width:100%" placeholder="请选择父需求" clearable>
-                    <el-option v-for="dict in requirementList" :key="dict.id" :label="dict.name"
-                      :value="dict.id" />
+                    <el-option v-for="k in requirementList" :key="k.id" :label="k.name"
+                      :value="k.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -126,7 +126,8 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="描述" prop="desc">
-                  <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
+                  <!-- <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input> -->
+                  <BasicEditor v-model="form.desc"></BasicEditor>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -193,15 +194,15 @@
 <script>
 import { listRequirement, getRequirement, delRequirement, addRequirement, updateRequirement } from "@/api/ptms/requirement";
 import { listUser } from "@/api/system/user";
+import { BasicEditor } from "@/components/BasicEditor"
 
 export default {
   name: "Requirement",
-  components: {},
+  components: { BasicEditor },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
       "sys_priority_level",
-      "ptms_work_item"
     );
     const queryParams = ref({
       page: 1,
@@ -320,6 +321,11 @@ export default {
       this.open = true;
       this.title = "添加需求";
       this.getOwner()
+      listRequirement().then(
+        (response) => {
+          this.requirementList = response.data.rows;
+        }
+      );
     },
 
     /** 取消按钮 */

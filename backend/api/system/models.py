@@ -168,7 +168,7 @@ class LoginLog(CoreModel):
     country_code = models.CharField(max_length=50, verbose_name="简称", null=True, blank=True, help_text="简称")
     longitude = models.CharField(max_length=50, verbose_name="经度", null=True, blank=True, help_text="经度")
     latitude = models.CharField(max_length=50, verbose_name="纬度", null=True, blank=True, help_text="纬度")
-    login_type = models.IntegerField(default=1, choices=LOGIN_TYPE_CHOICES, verbose_name="登录类型", help_text="登录类型")
+    loginType = models.IntegerField(default=1, choices=LOGIN_TYPE_CHOICES, verbose_name="登录类型", help_text="登录类型")
 
     class Meta:
         db_table = table_prefix + 'system_loginlog'

@@ -1118,7 +1118,7 @@ CREATE TABLE public.api_ptms_bug (
     priority character varying(50) NOT NULL,
     gravity character varying(50) NOT NULL,
     tag character varying(50) NOT NULL,
-    closed_time timestamp with time zone NOT NULL,
+    closedTime timestamp with time zone NOT NULL,
     "desc" text NOT NULL,
     creator_id bigint,
     feature_id bigint NOT NULL,
@@ -1251,10 +1251,10 @@ COMMENT ON COLUMN public.api_ptms_bug.tag IS '标签';
 
 
 --
--- Name: COLUMN api_ptms_bug.closed_time; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_ptms_bug.closedTime; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_bug.closed_time IS '完成时间';
+COMMENT ON COLUMN public.api_ptms_bug.closedTime IS '完成时间';
 
 
 --
@@ -1366,7 +1366,7 @@ CREATE TABLE public.api_ptms_device (
     username character varying(32),
     password character varying(128),
     os character varying(200),
-    login_type character varying(50) NOT NULL,
+    loginType character varying(50) NOT NULL,
     creator_id bigint
 );
 
@@ -1479,10 +1479,10 @@ COMMENT ON COLUMN public.api_ptms_device.os IS '操作系统';
 
 
 --
--- Name: COLUMN api_ptms_device.login_type; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_ptms_device.loginType; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_device.login_type IS '登录类型';
+COMMENT ON COLUMN public.api_ptms_device.loginType IS '登录类型';
 
 
 --
@@ -1686,7 +1686,7 @@ CREATE TABLE public.api_ptms_iterate (
     params character varying(256),
     remark text,
     name character varying(128) NOT NULL,
-    closed_time timestamp with time zone NOT NULL,
+    closedTime timestamp with time zone NOT NULL,
     creator_id bigint,
     "desc" character varying(256)
 );
@@ -1779,10 +1779,10 @@ COMMENT ON COLUMN public.api_ptms_iterate.name IS '迭代名称';
 
 
 --
--- Name: COLUMN api_ptms_iterate.closed_time; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_ptms_iterate.closedTime; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_iterate.closed_time IS '完成时间';
+COMMENT ON COLUMN public.api_ptms_iterate.closedTime IS '完成时间';
 
 
 --
@@ -1858,7 +1858,7 @@ CREATE TABLE public.api_ptms_job (
     target character varying(256),
     creator_id bigint,
     parent_id bigint,
-    closed_time timestamp with time zone,
+    closedTime timestamp with time zone,
     feature_id bigint NOT NULL,
     owner character varying(256) NOT NULL,
     priority character varying(50) NOT NULL,
@@ -2017,10 +2017,10 @@ COMMENT ON COLUMN public.api_ptms_job.parent_id IS '父任务';
 
 
 --
--- Name: COLUMN api_ptms_job.closed_time; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_ptms_job.closedTime; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_job.closed_time IS '完成时间';
+COMMENT ON COLUMN public.api_ptms_job.closedTime IS '完成时间';
 
 
 --
@@ -4320,7 +4320,7 @@ CREATE TABLE public.api_system_loginlog (
     country_code character varying(50),
     longitude character varying(50),
     latitude character varying(50),
-    login_type integer NOT NULL,
+    loginType integer NOT NULL,
     creator_id bigint
 );
 
@@ -4517,10 +4517,10 @@ COMMENT ON COLUMN public.api_system_loginlog.latitude IS '纬度';
 
 
 --
--- Name: COLUMN api_system_loginlog.login_type; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_loginlog.loginType; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_loginlog.login_type IS '登录类型';
+COMMENT ON COLUMN public.api_system_loginlog.loginType IS '登录类型';
 
 
 --
@@ -6201,7 +6201,7 @@ COPY public.api_pfms_testlog (id, "createTime", "updateTime", modifier, dept_bel
 -- Data for Name: api_ptms_bug; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_bug (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, owner, type, priority, gravity, tag, closed_time, "desc", creator_id, feature_id, requirement_id, version_actual_id, version_occur_id, version_resolve_id) FROM stdin;
+COPY public.api_ptms_bug (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, owner, type, priority, gravity, tag, closedTime, "desc", creator_id, feature_id, requirement_id, version_actual_id, version_occur_id, version_resolve_id) FROM stdin;
 \.
 
 
@@ -6217,7 +6217,7 @@ COPY public.api_ptms_bug_testcases (id, bug_id, testcase_id) FROM stdin;
 -- Data for Name: api_ptms_device; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_device (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, ip, username, password, os, login_type, creator_id) FROM stdin;
+COPY public.api_ptms_device (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, ip, username, password, os, loginType, creator_id) FROM stdin;
 \.
 
 
@@ -6243,7 +6243,7 @@ COPY public.api_ptms_feature_version (id, feature_id, version_id) FROM stdin;
 -- Data for Name: api_ptms_iterate; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_iterate (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, closed_time, creator_id, "desc") FROM stdin;
+COPY public.api_ptms_iterate (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, name, closedTime, creator_id, "desc") FROM stdin;
 \.
 
 
@@ -6259,7 +6259,7 @@ COPY public.api_ptms_iterate_version (id, iterate_id, version_id) FROM stdin;
 -- Data for Name: api_ptms_job; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_job (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", remark, name, "group", env, params, type, "desc", policy, percentage, target, creator_id, parent_id, closed_time, feature_id, owner, priority, tag, version_id) FROM stdin;
+COPY public.api_ptms_job (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", remark, name, "group", env, params, type, "desc", policy, percentage, target, creator_id, parent_id, closedTime, feature_id, owner, priority, tag, version_id) FROM stdin;
 \.
 
 
@@ -6485,7 +6485,7 @@ COPY public.api_system_filelist (id, "createTime", "updateTime", modifier, dept_
 -- Data for Name: api_system_loginlog; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_loginlog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, creator_id) FROM stdin;
+COPY public.api_system_loginlog (id, "createTime", "updateTime", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, loginType, creator_id) FROM stdin;
 1	2022-08-31 20:28:38.432673+08	2022-08-31 20:28:38.432673+08	\N	1	0	1	\N	\N	\N	admin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	2
 2	2022-08-31 20:48:14.702412+08	2022-08-31 20:48:14.702412+08	\N	1	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 3	2022-09-01 09:15:31.756723+08	2022-09-01 09:15:31.756723+08	\N	1	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1

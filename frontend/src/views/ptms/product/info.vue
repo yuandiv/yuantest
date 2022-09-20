@@ -11,25 +11,32 @@
 </template>
 
 <script>
+  import Summary from "./components/Summary";
 import Module from "./components/Module";
 import Iterate from "./components/Iterate";
 import Requirement from "./components/Requirement";
 import Version from "./components/Version";
-
+import Setting from "./components/Setting";
 
 export default {
   name: "ProductInfo",
   components: {
+    Summary,
     Requirement,
     Module,
     Iterate,
     Version,
+    Setting,
   },
   data() {
     return {
-      fristTab: 'requirement', // 默认打开第一个
-      activeName: 'requirement',
+      fristTab: 'summary', // 默认打开第一个
+      activeName: 'summary',
       tabs: [{
+        label: '概览',
+        name: 'summary',
+      },
+      {
         label: '需求',
         name: 'requirement',
       },
@@ -44,10 +51,6 @@ export default {
       {
         label: '版本',
         name: 'version',
-      },
-      {
-        label: '概览',
-        name: 'summary',
       },
       {
         label: '设置',

@@ -125,8 +125,8 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="登录类型" prop="login_type">
-              <el-select v-model="form.login_type" style="width:100%" placeholder="请选择登录类型" clearable>
+            <el-form-item label="登录类型" prop="loginType">
+              <el-select v-model="form.loginType" style="width:100%" placeholder="请选择登录类型" clearable>
                 <el-option v-for="dict in dicts['ptms_device_login']" :key="dict.value" :label="dict.label"
                   :value="dict.value" />
               </el-select>

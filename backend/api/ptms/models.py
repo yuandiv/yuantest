@@ -39,8 +39,9 @@ class Iterate(CoreModel):
     version = models.ManyToManyField(to='Version', related_name="ptms_iterate", blank=True, db_constraint=False, verbose_name='关联版本', help_text="关联版本")
     name = models.CharField(unique=True, max_length=128, verbose_name="迭代名称", help_text="迭代名称")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="迭代描述", help_text="迭代描述")
-    start_time  = models.DateTimeField(blank=True, null=True, help_text="启动时间", verbose_name="启动时间")
-    end_time = models.DateTimeField(blank=True, null=True, help_text="完成时间", verbose_name="完成时间")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+    startTime  = models.DateTimeField(blank=True, null=True, help_text="启动时间", verbose_name="启动时间")
+    endTime = models.DateTimeField(blank=True, null=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "ptms_iterate"
@@ -55,6 +56,7 @@ class Module(CoreModel):
     parent = models.ForeignKey(to='Module', related_name="ptms_module", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
     name = models.CharField(unique=True, max_length=128, verbose_name="模块名称", help_text="模块名称")
     desc = models.TextField(verbose_name="模块描述", help_text="模块描述")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
 
     class Meta:
         db_table = table_prefix + "ptms_module"
@@ -88,7 +90,7 @@ class Device(CoreModel):
     username = models.CharField(max_length=128, null=True, blank=True, verbose_name="用户名", help_text="用户名")
     password = models.CharField(max_length=128, null=True, blank=True, verbose_name="密码", help_text="密码")
     os = models.CharField(max_length=200, verbose_name="操作系统", help_text="操作系统")
-    login_type = models.CharField(max_length=50, default='0', verbose_name="登录类型", help_text="登录类型")
+    loginType = models.CharField(max_length=50, default='0', verbose_name="登录类型", help_text="登录类型")
 
     class Meta:
         db_table = table_prefix + "ptms_device"
@@ -110,7 +112,7 @@ class Bug(CoreModel):
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性", help_text="严重性")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
-    closed_time = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
+    closedTime = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
     online = models.BooleanField(default=False, verbose_name="是否线上缺陷", help_text="是否线上缺陷")
     desc = models.TextField(verbose_name="缺陷描述", help_text="缺陷描述")
 
@@ -202,7 +204,7 @@ class Job(CoreModel):
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     desc = models.TextField(verbose_name="任务描述", help_text="任务描述")
-    closed_time = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
+    closedTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "ptms_job"

@@ -38,7 +38,7 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="featureList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="moduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="模块编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
@@ -79,7 +79,7 @@
 
     <!-- 添加或修改对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form ref="featureRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      <el-form ref="moduleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
         label-width="120px">
         <el-collapse v-model="activeNames" accordion>
           <el-collapse-item title="基础信息" name="1">
@@ -102,8 +102,8 @@
             </el-row>
             <el-row>
               <el-col :span="11">
-                <el-form-item label="优先级" prop="priory">
-                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
+                <el-form-item label="优先级" prop="priority">
+                  <el-select v-model="form.priority" style="width:100%" placeholder="请选择优先级" clearable>
                     <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
                       :value="dict.value" />
                   </el-select>
@@ -113,10 +113,10 @@
                 <span class="text-gray-500" />
               </el-col>
               <el-col :span="11">
-                <el-form-item label="父模块" prop="priory">
-                  <el-select v-model="form.priory" style="width:100%" placeholder="请选择父模块" clearable>
-                    <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
-                      :value="dict.value" />
+                <el-form-item label="父模块" prop="parent">
+                  <el-select v-model="form.parent" style="width:100%" placeholder="请选择父模块" clearable>
+                    <el-option v-for="k in moduleList" :key="k.id" :label="k.name"
+                      :value="k.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -190,7 +190,6 @@
 
 <script>
 import { listModule, getModule, delModule, addModule, updateModule } from "@/api/ptms/module";
-import { listProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
 
 export default {
@@ -200,7 +199,6 @@ export default {
     const dicts = this.useDict(
       "sys_normal_disable",
       "sys_priority_level",
-      "ptms_work_item"
     );
     const queryParams = ref({
       page: 1,
@@ -210,7 +208,6 @@ export default {
     });
     const rules = ref({
       name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
-      product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     })
     const columns = ref([
       { key: 0, label: `模块编号`, visible: true },
@@ -238,8 +235,7 @@ export default {
       queryParams: queryParams,
       labelPosition: 'top',
       activeNames: '1',
-      featureList: [],
-      product: [],
+      moduleList: [],
       owner: [],
     }
   },
@@ -253,7 +249,7 @@ export default {
         desc: undefined,
         remark: undefined,
       };
-      this.resetForm("featureRef");
+      this.resetForm("moduleRef");
     },
 
     /** 查询列表 */
@@ -261,13 +257,20 @@ export default {
       this.loading = true;
       listModule(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.featureList = response.data.rows;
+          this.moduleList = response.data.rows;
           this.total = response.data.total;
           this.loading = false;
         }
       );
     },
-
+    /** 获取用户列表 */
+    getOwner(){
+      listUser().then(
+        (response) => {
+          this.owner = response.data.rows;
+        }
+      );
+    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
@@ -310,14 +313,10 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加模块";
-      listProduct().then(
+      this.getOwner()
+      listModule().then(
         (response) => {
-          this.product = response.data.rows;
-        }
-      );
-      listUser().then(
-        (response) => {
-          this.owner = response.data.rows;
+          this.moduleList = response.data.rows;
         }
       );
     },
@@ -331,6 +330,7 @@ export default {
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
+      this.getOwner()
       const id = row.id || this.ids;
       getModule(id).then((response) => {
         this.form = response.data;
@@ -356,7 +356,7 @@ export default {
 
     /** 提交按钮 */
     submitForm() {
-      this.$refs.featureRef.validate((valid) => {
+      this.$refs.moduleRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
             updateModule(this.form).then((response) => {
@@ -365,6 +365,7 @@ export default {
               this.getList();
             });
           } else {
+            this.form.product = this.$route.params.id
             addModule(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;

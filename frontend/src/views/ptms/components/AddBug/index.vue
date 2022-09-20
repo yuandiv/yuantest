@@ -24,10 +24,6 @@
             </el-col>
             <el-col :span="11">
               <el-form-item @change="selectModeChange" label="工作项类型" prop="mode" v-if="visibles.base.mode">
-                <el-select v-model="form.mode" style="width:100%" placeholder="请选择工作项类型" clearable>
-                  <el-option v-for="dict in dicts['ptms_work_item']" :key="dict.value" :label="dict.label"
-                    :value="dict.value" />
-                </el-select>
               </el-form-item>
             </el-col>
           </el-row>
