@@ -127,7 +127,7 @@
               <el-col :span="24">
                 <el-form-item label="描述" prop="desc">
                   <!-- <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input> -->
-                  <BasicEditor v-model="form.desc"></BasicEditor>
+                  <basic-editor v-model="form.desc"></basic-editor>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -194,11 +194,10 @@
 <script>
 import { listRequirement, getRequirement, delRequirement, addRequirement, updateRequirement } from "@/api/ptms/requirement";
 import { listUser } from "@/api/system/user";
-import { BasicEditor } from "@/components/BasicEditor"
 
 export default {
   name: "Requirement",
-  components: { BasicEditor },
+  components: { },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
