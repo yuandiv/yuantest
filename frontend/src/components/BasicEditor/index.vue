@@ -1,10 +1,5 @@
 <template>
   <div>
-    <div>
-      <button @click="insertText">insert text</button>
-      <button @click="printHtml">print html</button>
-      <button @click="disable">disable</button>
-    </div>
     <div style="border: 1px solid #ccc; margin-top: 10px">
       <Toolbar :editor="editorRef" :defaultConfig="toolbarConfig" :mode="mode" style="border-bottom: 1px solid #ccc" />
       <Editor :defaultConfig="editorConfig" :mode="mode" v-model="valueHtml" style="height: 400px; overflow-y: hidden"
@@ -101,7 +96,7 @@ export default {
 
     return {
       editorRef,
-      mode: 'default',
+      mode: 'simple', // 或 'default'
       valueHtml,
       toolbarConfig,
       editorConfig,
