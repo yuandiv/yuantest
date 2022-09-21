@@ -229,11 +229,11 @@ function handleQuery() {
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
+  queryParams.value.page = 1;
   proxy.$refs["loginLogRef"].sort(
     defaultSort.value.prop,
     defaultSort.value.order
   );
-  handleQuery();
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {

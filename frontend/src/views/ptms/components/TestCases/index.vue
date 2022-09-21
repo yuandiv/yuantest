@@ -221,7 +221,6 @@ export default {
       listUser().then(
         (response) => {
           this.owner = response.data.rows;
-          console.log(this.owner)
         }
       );
     },

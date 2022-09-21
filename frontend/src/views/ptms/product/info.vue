@@ -11,12 +11,12 @@
 </template>
 
 <script>
-  import Summary from "./components/Summary";
-import Module from "./components/Module";
-import Iterate from "./components/Iterate";
-import Requirement from "./components/Requirement";
-import Version from "./components/Version";
-import Setting from "./components/Setting";
+import Summary from "../summary";
+import Module from "../module";
+import Iterate from "../iterate";
+import Requirement from "../requirement";
+import Version from "../version";
+import Setting from "../setting";
 
 export default {
   name: "ProductInfo",

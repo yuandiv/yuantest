@@ -145,6 +145,62 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/ptms/requirement-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:requirement:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/requirement/info'),
+        name: 'RequirementInfo',
+        meta: { title: '需求详情', activeMenu: '/ptms/requirement' }
+      }
+    ]
+  },
+  {
+    path: '/ptms/module-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:module:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/module/info'),
+        name: 'ModuleInfo',
+        meta: { title: '模块详情', activeMenu: '/ptms/module' }
+      }
+    ]
+  },
+  {
+    path: '/ptms/itreate-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:itreate:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/itreate/info'),
+        name: 'ItreateInfo',
+        meta: { title: '迭代详情', activeMenu: '/ptms/itreate' }
+      }
+    ]
+  },
+  {
+    path: '/ptms/version-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:version:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/version/info'),
+        name: 'VersionInfo',
+        meta: { title: '版本详情', activeMenu: '/ptms/version' }
+      }
+    ]
+  },
+  {
     path: '/ptms/plan-info',
     component: Layout,
     hidden: true,

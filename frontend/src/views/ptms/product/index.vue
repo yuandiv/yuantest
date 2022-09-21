@@ -30,14 +30,14 @@
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:product:add']">新增</el-button>
       </el-col>
-      <el-col :span="1.5">
+      <!-- <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
           v-hasPermi="['ptms:product:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['ptms:product:remove']">删除</el-button>
-      </el-col>
+      </el-col> -->
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
@@ -78,10 +78,10 @@
             <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:product:edit']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="删除" placement="top">
+          <!-- <el-tooltip content="删除" placement="top">
             <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:product:remove']">
             </el-button>
-          </el-tooltip>
+          </el-tooltip> -->
         </template>
       </el-table-column>
     </el-table>
@@ -272,7 +272,6 @@ export default {
       listUser().then(
         (response) => {
           this.owner = response.data.rows;
-          console.log(this.owner)
         }
       );
     },

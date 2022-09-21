@@ -317,7 +317,6 @@ export default {
 
     /** 提交按钮 */
     submitForm() {
-      console.log(this.form)
       this.$refs.deviceRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {

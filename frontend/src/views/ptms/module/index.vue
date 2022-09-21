@@ -2,11 +2,11 @@
   <div>
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="迭代名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入迭代名称" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="模块名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入模块名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="迭代状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择迭代状态" clearable>
+      <el-form-item label="模块状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择模块状态" clearable>
           <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
             :value="dict.value" />
         </el-select>
@@ -24,26 +24,32 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:iterate:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:module:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['ptms:iterate:edit']">修改</el-button>
+          v-hasPermi="['ptms:module:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['ptms:iterate:remove']">删除</el-button>
+          v-hasPermi="['ptms:module:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="iterateList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="moduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="迭代编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="迭代名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
-        sortable />
-      <el-table-column label="迭代描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+      <el-table-column label="模块编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable >
+        <template #default="scope">
+          <router-link :to="'/ptms/module-info/index/' + scope.row.id" class="link-type">
+            <span>{{ scope.row.name }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column label="模块描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -62,11 +68,11 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:iterate:edit']">
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['ptms:module:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:iterate:remove']">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['ptms:module:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -79,7 +85,7 @@
 
     <!-- 添加或修改对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form ref="iterateRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      <el-form ref="moduleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
         label-width="120px">
         <el-collapse v-model="activeNames" accordion>
           <el-collapse-item title="基础信息" name="1">
@@ -100,7 +106,6 @@
                 </el-form-item>
               </el-col>
             </el-row>
-            
             <el-row>
               <el-col :span="11">
                 <el-form-item label="优先级" prop="priority">
@@ -114,9 +119,11 @@
                 <span class="text-gray-500" />
               </el-col>
               <el-col :span="11">
-                <el-form-item label="迭代周期" style="width:100%">
-                  <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
-                    start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+                <el-form-item label="父模块" prop="parent">
+                  <el-select v-model="form.parent" style="width:100%" placeholder="请选择父模块" clearable>
+                    <el-option v-for="k in moduleList" :key="k.id" :label="k.name"
+                      :value="k.id" />
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -139,8 +146,27 @@
             <el-row>
               <el-col :span="11">
                 <el-form-item label="关联版本" prop="version">
-                  <el-select v-model="form.version" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in version" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="2" class="text-center">
+                <span class="text-gray-500" />
+              </el-col>
+              <el-col :span="11">
+                <el-form-item label="关联迭代" prop="interate">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+            <el-row>
+              <el-col :span="11">
+                <el-form-item label="关联用例" prop="testcases">
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -149,27 +175,8 @@
               </el-col>
               <el-col :span="11">
                 <el-form-item label="关联需求" prop="requirement">
-                  <el-select v-model="form.requirement" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in requirement" :key="item.id" :label="item.name" :value="item.id" />
-                  </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col :span="11">
-                <el-form-item label="关联用例" prop="testcase">
-                  <el-select v-model="form.testcase" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in testcase" :key="item.id" :label="item.name" :value="item.id" />
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <el-col :span="2" class="text-center">
-                <span class="text-gray-500" />
-              </el-col>
-              <el-col :span="11">
-                <el-form-item label="关联模块" prop="module">
-                  <el-select v-model="form.module" style="width:100%" placeholder="请选择所属产品" clearable>
-                    <el-option v-for="item in module" :key="item.id" :label="item.name" :value="item.id" />
+                  <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
+                    <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -188,11 +195,14 @@
 </template>
 
 <script>
-import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
+import { listModule, getModule, delModule, addModule, updateModule } from "@/api/ptms/module";
 import { listUser } from "@/api/system/user";
+import { listVersion } from "@/api/ptms/version";
+import { listIterate } from "@/api/ptms/iterate";
+import { listRequirement } from "@/api/ptms/requirement";
 
 export default {
-  name: "Iterate",
+  name: "Module",
   components: {},
   data() {
     const dicts = this.useDict(
@@ -206,12 +216,12 @@ export default {
       status: undefined,
     });
     const rules = ref({
-      name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
+      name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
     })
     const columns = ref([
-      { key: 0, label: `迭代编号`, visible: true },
-      { key: 1, label: `迭代名称`, visible: true },
-      { key: 2, label: `迭代描述`, visible: false },
+      { key: 0, label: `模块编号`, visible: true },
+      { key: 1, label: `模块名称`, visible: true },
+      { key: 2, label: `模块描述`, visible: false },
       { key: 3, label: `状态`, visible: true },
       { key: 4, label: `创建时间`, visible: true },
       { key: 5, label: `备注`, visible: false },
@@ -234,8 +244,12 @@ export default {
       queryParams: queryParams,
       labelPosition: 'top',
       activeNames: '1',
+      ownerList: [],
+      moduleList: [],
+      versionList: [],
       iterateList: [],
-      owner: [],
+      testcaseList: [],
+      requirementList: [],
     }
   },
   methods: {
@@ -248,15 +262,15 @@ export default {
         desc: undefined,
         remark: undefined,
       };
-      this.resetForm("iterateRef");
+      this.resetForm("moduleRef");
     },
 
     /** 查询列表 */
     getList() {
       this.loading = true;
-      listIterate(this.addDateRange(this.queryParams, this.dateRange)).then(
+      listModule(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.iterateList = response.data.rows;
+          this.moduleList = response.data.rows;
           this.total = response.data.total;
           this.loading = false;
         }
@@ -311,11 +325,11 @@ export default {
     handleAdd() {
       this.reset();
       this.open = true;
-      this.title = "添加迭代";
+      this.title = "添加模块";
       this.getOwner()
-      listIterate().then(
+      listModule().then(
         (response) => {
-          this.iterateList = response.data.rows;
+          this.moduleList = response.data.rows;
         }
       );
     },
@@ -331,10 +345,10 @@ export default {
       this.reset();
       this.getOwner()
       const id = row.id || this.ids;
-      getIterate(id).then((response) => {
+      getModule(id).then((response) => {
         this.form = response.data;
         this.open = true;
-        this.title = "修改迭代";
+        this.title = "修改模块";
       });
     },
 
@@ -342,9 +356,9 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时迭代编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除定时模块编号为"' + ids + '"的数据项?')
         .then(() => {
-          return delIterate(ids);
+          return delModule(ids);
         })
         .then(() => {
           this.getList();
@@ -355,17 +369,17 @@ export default {
 
     /** 提交按钮 */
     submitForm() {
-      this.$refs.iterateRef.validate((valid) => {
+      this.$refs.moduleRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
-            updateIterate(this.form).then((response) => {
+            updateModule(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
               this.getList();
             });
           } else {
             this.form.product = this.$route.params.id
-            addIterate(this.form).then((response) => {
+            addModule(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
               this.getList();
@@ -373,8 +387,54 @@ export default {
           }
         };
       })
-    }
+    },
+  
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then(
+        (response) => {
+          this.ownerList = response.data.rows;
+        }
+      );
+    },
+
+    /** 获取需求列表 */
+    getRequirementList() {
+      listRequirement().then(
+        (response) => {
+          this.requirementList = response.data.rows;
+        }
+      );
+    },
+
+    /** 获取模块列表 */
+    getModuleList() {
+      listModule().then(
+        (response) => {
+          this.moduleList = response.data.rows;
+        }
+      );
+    },
+
+    /** 获取版本列表 */
+    getVersionList() {
+      listVersion().then(
+        (response) => {
+          this.versionList = response.data.rows;
+        }
+      );
+    },
+
+    /** 获取迭代列表 */
+    getIterateList() {
+      listIterate().then(
+        (response) => {
+          this.iterateList = response.data.rows;
+        }
+      );
+    },
   },
+  
   mounted() {
     this.getList()
   }

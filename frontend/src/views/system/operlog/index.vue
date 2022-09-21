@@ -381,12 +381,12 @@ function handleQuery() {
 /** 重置按钮操作 */
 function resetQuery() {
   dateRange.value = [];
+  queryParams.value.page = 1;
   proxy.resetForm("queryRef");
   proxy.$refs["operlogRef"].sort(
     defaultSort.value.prop,
     defaultSort.value.order
   );
-  handleQuery();
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
