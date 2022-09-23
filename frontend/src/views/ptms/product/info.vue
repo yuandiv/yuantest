@@ -12,10 +12,10 @@
 
 <script>
 import Summary from "./summary";
-import Module from "./module";
-import Iterate from "./iterate";
-import Requirement from "./requirement";
-import Version from "./version";
+import Module from "../module";
+import Iterate from "../iterate";
+import Requirement from "../requirement";
+import Version from "../version";
 import Setting from "./setting";
 
 export default {

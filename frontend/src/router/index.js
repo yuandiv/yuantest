@@ -173,16 +173,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/ptms/itreate-info',
+    path: '/ptms/iterate-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:itreate:list'],
+    permissions: ['ptms:iterate:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/itreate/info'),
-        name: 'ItreateInfo',
-        meta: { title: '迭代详情', activeMenu: '/ptms/itreate' }
+        component: () => import('@/views/ptms/iterate/info'),
+        name: 'IterateInfo',
+        meta: { title: '迭代详情', activeMenu: '/ptms/iterate' }
       }
     ]
   },

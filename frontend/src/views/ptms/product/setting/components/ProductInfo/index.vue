@@ -29,8 +29,8 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="负责人" prop="owner" style="width:30%">
-            <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
-              <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
+            <el-select @focus="getOwnerList" v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
+              <el-option v-for="item in ownerList" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -54,7 +54,8 @@
           <el-form-item label="删除产品" prop="remark">
             <el-card style="width:100%">
               <el-label>如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label>
-              <el-button type="danger">删除</el-button>
+              <el-button type="danger" style="float:right;" @click="handleDelete" v-hasPermi="['ptms:product:remove']">
+                删除</el-button>
             </el-card>
           </el-form-item>
         </el-col>
@@ -64,16 +65,8 @@
   </div>
 </template>
 <script>
-import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/ptms/product";
+import { getProduct, delProduct, updateProduct } from "@/api/ptms/product";
 import { listUser } from "@/api/system/user";
-import {
-  Check,
-  Delete,
-  Edit,
-  Message,
-  Search,
-  Star,
-} from '@element-plus/icons-vue'
 export default {
   name: "ProductInfo",
   components: {},
@@ -88,33 +81,25 @@ export default {
       type: [{ required: true, message: "产品类型不能为空", trigger: "blur" },],
     });
     return {
+      id: this.$route.params.id,
       form: {},
       rules: rules,
       dicts: dicts,
       labelPosition: 'top',
       productList: [],
-      owner: [],
+      ownerList: [],
     }
   },
   methods: {
-    /** 修改按钮操作 */
-    handleUpdate(row) {
-      listUser().then(
-        (response) => {
-          this.owner = response.data.rows;
-        }
-      );
-      const id = row.id || this.ids;
-      getProduct(id).then((response) => {
+    /** 获取产品信息 */
+    getObject() {
+      getProduct(this.id).then((response) => {
         this.form = response.data;
-        this.open = true;
-        this.title = "修改产品";
       });
     },
-
     /** 删除按钮操作 */
-    handleDelete(row) {
-      const ids = row.id || this.ids;
+    handleDelete() {
+      console.log(this.form)
       this.$modal
         .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
         .then(() => {
@@ -128,25 +113,30 @@ export default {
     },
 
     /** 提交按钮 */
-    submitForm() {
+    handleUpdate() {
       this.$refs.productRef.validate((valid) => {
         if (valid) {
-          if (this.form.id != undefined) {
-            updateProduct(this.form).then((response) => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addProduct(this.form).then((response) => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
+          updateProduct(this.form).then((response) => {
+            this.$modal.msgSuccess("修改成功");
+            this.open = false;
+            this.getList();
+          });
         };
       })
-    }
+    },
+
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then(
+        (response) => {
+          this.ownerList = response.data.rows;
+        }
+      );
+    },
   },
+  mounted() {
+    this.getOwnerList()
+    this.getObject()
+  }
 }
 </script>
