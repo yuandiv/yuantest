@@ -1,10 +1,10 @@
 <template>
   <splitpanes class="default-theme">
     <pane size="20" min-size="20">
-      <el-card header="模块模块" show="always">
+      <el-card header="功能模块" show="always">
         <div title="" class="tree-container">
-          <el-tree :data="featureOptions" :props="{ value: 'id', label: 'label', children: 'children' }"
-            :filter-node-method="filterNode" ref="featureTreeRef" highlight-current accordion empty-text="加载中，请稍候"
+          <el-tree :data="moduleOptions" :props="{ value: 'id', label: 'label', children: 'children' }"
+            :filter-node-method="filterNode" ref="moduleTreeRef" highlight-current accordion empty-text="加载中，请稍候"
             @node-click="handleNodeClick" />
         </div>
       </el-card>
@@ -97,6 +97,7 @@
 <script>
 import { listTestCase, getTestCase, delTestCase, addTestCase, updateTestCase } from "@/api/ptms/testcase";
 import { listUser } from "@/api/system/user";
+import { getModuleTree } from "@/api/ptms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 

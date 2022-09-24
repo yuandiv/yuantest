@@ -8,7 +8,7 @@ export default {
   components:{ TestCases },
   data(){
     return{
-
+      
     }
   },
   methods: {
