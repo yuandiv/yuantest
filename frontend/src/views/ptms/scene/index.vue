@@ -257,7 +257,7 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改定时场景对话框 -->
+    <!-- 添加或修改场景对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
         ref="productRef"
@@ -383,7 +383,7 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询定时场景列表 */
+/** 查询场景列表 */
 function getList() {
   loading.value = true;
   listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
@@ -499,7 +499,7 @@ function submitForm() {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除定时场景编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除场景编号为"' + ids + '"的数据项?')
     .then(function () {
       return delProduct(ids);
     })

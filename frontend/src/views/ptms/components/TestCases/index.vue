@@ -3,16 +3,24 @@
     <pane size="20" min-size="20">
       <el-card show="always">
         <template #header>
-          <div class="left-nav-section-header">
+          <div>
             <span>功能模块</span>
-            <div style="float:right;">
-              <svg-icon icon-class="add" />
-            </div> 
+            <svg-icon
+              icon-class="sort"
+              @click="handleSortModule"
+              class="handle-module"
+            />
+            <svg-icon
+              icon-class="add"
+              @click="handleAddModule"
+              class="handle-module"
+            />
           </div>
         </template>
         <div title="" class="tree-container">
           <el-tree
             :data="moduleOptions"
+            node-key="id"
             :props="{ value: 'id', label: 'label', children: 'children' }"
             :filter-node-method="filterNode"
             ref="moduleTreeRef"
@@ -20,7 +28,15 @@
             accordion
             empty-text="加载中，请稍候"
             @node-click="handleNodeClick"
-          />
+            @node-contextmenu="folderOptions"
+          >
+            <template #default="scope">
+              <div class="custom-node">
+                <svg-icon icon-class="folder" />
+                <span>{{ scope.node.label }}</span>
+              </div>
+            </template>
+          </el-tree>
         </div>
       </el-card>
     </pane>
@@ -314,6 +330,7 @@ export default {
     getTreeNodes() {
       getModuleTree().then((response) => {
         this.moduleOptions = response.data;
+        console.log("00000")
       });
     },
 
@@ -329,6 +346,11 @@ export default {
       return data.label.indexOf(value) !== -1;
     },
 
+    folderOptions(event,data,node,tree) {
+      console.log(data)
+      console.log(node)
+      console.log(tree)
+    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
@@ -366,6 +388,11 @@ export default {
       }
     },
 
+    /**添加模块 */
+    handleAddModule() {
+      console.log("点击");
+    },
+
     /** 新增按钮操作 */
     handleAdd() {
       this.reset();
@@ -397,7 +424,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时用例编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除用例编号为"' + ids + '"的数据项?')
         .then(() => {
           return delTestCase(ids);
         })
@@ -430,16 +457,18 @@ export default {
     },
   },
   mounted() {
+    console.log("00000")
     this.getTreeNodes();
     this.getList();
   },
 };
 </script>
 
-<style scoped>
-.left-nav-section-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
+<style lang='scss' scoped>
+.handle-module {
+  float: right;
+  &:hover {
+    color: #409eff;
+  }
 }
 </style>

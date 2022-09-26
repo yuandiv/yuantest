@@ -215,6 +215,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/ptms/library-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['ptms:library:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/ptms/library/info'),
+        name: 'LibraryInfo',
+        meta: { title: '用例库详情', activeMenu: '/ptms/library' }
+      }
+    ]
+  },
+  {
     path: '/ptms/log-testlog',
     component: Layout,
     hidden: true,

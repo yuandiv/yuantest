@@ -88,7 +88,7 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改定时计划对话框 -->
+    <!-- 添加或修改计划对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form ref="planRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
@@ -278,7 +278,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时计划编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除计划编号为"' + ids + '"的数据项?')
         .then(() => {
           return delPlan(ids);
         })

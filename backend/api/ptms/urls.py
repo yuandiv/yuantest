@@ -17,5 +17,6 @@ urlpatterns = [
     path('testlog/',include('api.ptms.testlog.urls')),
     path('job/',include('api.ptms.job.urls')),
     path('joblog/',include('api.ptms.joblog.urls')),
+    path('library/',include('api.ptms.library.urls')),
 ]
 urlpatterns += router.urls

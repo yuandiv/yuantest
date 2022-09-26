@@ -70,7 +70,7 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改定时产品对话框 -->
+    <!-- 添加或修改产品对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form ref="productRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
@@ -277,7 +277,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除产品编号为"' + ids + '"的数据项?')
         .then(() => {
           return delProduct(ids);
         })

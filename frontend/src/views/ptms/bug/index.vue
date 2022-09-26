@@ -257,7 +257,7 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改定时缺陷对话框 -->
+    <!-- 添加或修改缺陷对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
         ref="productRef"
@@ -383,7 +383,7 @@ const data = reactive({
 
 const { queryParams, form, rules } = toRefs(data);
 
-/** 查询定时缺陷列表 */
+/** 查询缺陷列表 */
 function getList() {
   loading.value = true;
   listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
@@ -499,7 +499,7 @@ function submitForm() {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除定时缺陷编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除缺陷编号为"' + ids + '"的数据项?')
     .then(function () {
       return delProduct(ids);
     })
