@@ -1,164 +1,126 @@
 <template>
-  <el-dialog :title="title" v-model="open" @open="openDialog" width="800px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
-      label-width="120px">
-      <el-collapse v-model="activeNames" accordion>
-        <el-collapse-item v-if="visibles.base" title="基础信息" name="1">
-          <el-row>
-            <el-col :span="24">
-              <el-form-item label="名称" prop="name" v-if="visibles.base.name">
-                <el-input v-model="form.name" placeholder="请输入名称" />
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="所属产品" prop="product" v-if="visibles.base.product">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item @change="selectModeChange" label="工作项类型" prop="mode" v-if="visibles.base.mode">
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="负责人" prop="owner" v-if="visibles.base.owner">
-                <el-select v-model="form.owner" style="width:100%" placeholder="请选择负责人" clearable>
-                  <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item label="优先级" prop="priory" v-if="visibles.base.priory">
-                <el-select v-model="form.priory" style="width:100%" placeholder="请选择优先级" clearable>
-                  <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
-                    :value="dict.value" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="24">
-              <el-form-item label="描述" prop="desc" v-if="visibles.base.desc">
-                <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="24">
-              <el-form-item label="备注" prop="remark" v-if="visibles.base.remark">
-                <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </el-collapse-item>
-
-        <el-collapse-item v-if="visibles.extend" title="扩展信息" name="2">
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="开始时间" prop="startTime" v-if="visibles.extend.startTime">
-                
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item label="结束时间" prop="endTime" v-if="visibles.extend.endTime">
-                
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="严重程度" prop="gravity" v-if="visibles.extend.gravity">
-                <el-select v-model="form.type" style="width:100%" placeholder="请选择优先级" clearable>
-                  <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
-                    :value="dict.value" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item label="缺陷类型" prop="type" v-if="visibles.extend.type">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择缺陷类型" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="是否线上缺陷" prop="online" v-if="visibles.extend.online">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择严重程度" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-          </el-row>
-        </el-collapse-item>
-
-        <el-collapse-item v-if="visibles.related" title="关联信息" name="3">
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="关联版本" prop="version" v-if="visibles.related.version">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item label="关联迭代" prop="interate" v-if="visibles.related.interate">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row>
-            <el-col :span="11">
-              <el-form-item label="关联用例" prop="testcases" v-if="visibles.related.testcases">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="2" class="text-center">
-              <span class="text-gray-500" />
-            </el-col>
-            <el-col :span="11">
-              <el-form-item label="关联模块" prop="module" v-if="visibles.related.module">
-                <el-select v-model="form.product" style="width:100%" placeholder="请选择所属产品" clearable>
-                  <el-option v-for="item in product" :key="item.id" :label="item.name" :value="item.id" />
-                </el-select>
-              </el-form-item>
-            </el-col>
-          </el-row>
-        </el-collapse-item>
-
-        <el-collapse-item title="附件信息" name="4">
-
-        </el-collapse-item>
-
-      </el-collapse>
+  <el-dialog
+    :title="title"
+    v-model="open"
+    @open="openDialog"
+    width="800px"
+    append-to-body
+  >
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      :label-position="labelPosition"
+      size="default"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="名称" prop="name" v-if="visibles.base.name">
+            <el-input v-model="form.name" placeholder="请输入名称" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="11">
+          <el-form-item
+            label="所属产品"
+            prop="product"
+            v-if="visibles.base.product"
+          >
+            <el-select
+              v-model="form.product"
+              style="width: 100%"
+              placeholder="请选择所属产品"
+              clearable
+            >
+              <el-option
+                v-for="item in product"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="2" class="text-center">
+          <span class="text-gray-500" />
+        </el-col>
+        <el-col :span="11">
+          <el-form-item
+            @change="selectModeChange"
+            label="工作项类型"
+            prop="mode"
+            v-if="visibles.base.mode"
+          >
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="11">
+          <el-form-item label="负责人" prop="owner" v-if="visibles.base.owner">
+            <el-select
+              v-model="form.owner"
+              style="width: 100%"
+              placeholder="请选择负责人"
+              clearable
+            >
+              <el-option
+                v-for="item in owner"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="2" class="text-center">
+          <span class="text-gray-500" />
+        </el-col>
+        <el-col :span="11">
+          <el-form-item
+            label="优先级"
+            prop="priory"
+            v-if="visibles.base.priory"
+          >
+            <el-select
+              v-model="form.priory"
+              style="width: 100%"
+              placeholder="请选择优先级"
+              clearable
+            >
+              <el-option
+                v-for="dict in dicts['sys_priority_level']"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="描述" prop="desc" v-if="visibles.base.desc">
+            <el-input
+              v-model="form.desc"
+              type="textarea"
+              placeholder="请输入描述"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark" v-if="visibles.base.remark">
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              placeholder="请输入内容"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -171,45 +133,42 @@
 
 <script>
 export default {
-  name: "AddBug",
+  name: "AddItem",
   components: {},
   data() {
     return {
       form: {},
-      labelPosition: 'top',
-      activeNames: '1',
-      
-    }
+      labelPosition: "top",
+    };
   },
   props: {
     open: {
       type: Boolean,
-      default: false
+      default: false,
     },
     title: {
       type: String,
-      default: ""
+      default: "",
     },
     product: {
       type: Array,
-      default: []
+      default: [],
     },
     owner: {
       type: Array,
-      default: []
+      default: [],
     },
     rules: {
       type: Object,
-      default: {}
+      default: {},
     },
     dicts: {
       type: Object,
-      default: {}
+      default: {},
     },
   },
-  emits: ['submitForm', 'cancel'],
+  emits: ["submitForm", "cancel"],
   methods: {
-
     /** 表单验证 */
     validate(callback) {
       this.$refs.addRef.validate((valid) => {
@@ -226,9 +185,8 @@ export default {
         remark: undefined,
       };
       this.resetForm("addRef");
-    }
+    },
   },
-  mounted() {
-  },
-}
+  mounted() {},
+};
 </script>

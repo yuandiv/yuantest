@@ -86,7 +86,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+    <!-- <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form ref="requirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
         label-width="120px">
         <el-row>
@@ -148,7 +148,9 @@
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
-    </el-dialog>
+    </el-dialog> -->
+    <!-- <component ></component> -->
+    <add-item :v-model="open" :title="title" :product="product" :owner="owner" :rules="rules" :dicts="dicts"></add-item>
   </div>
 </template>
 
@@ -158,10 +160,11 @@ import { listUser } from "@/api/system/user";
 import { listVersion } from "@/api/ptms/version";
 import { listIterate } from "@/api/ptms/iterate";
 import { listModule } from "@/api/ptms/module";
+import AddItem  from "../components/AddItem";
 
 export default {
   name: "Requirement",
-  components: {},
+  components: {AddItem},
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
