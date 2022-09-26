@@ -37,13 +37,3 @@ class MenuTreeSelectSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-class MenuTreeSelectSerializer(CustomModelSerializer):
-    """
-    树型菜单表的序列化器
-    """
-    label = serializers.CharField(source='name')
-
-    class Meta:
-        model = Menu
-        fields = "__all__"
-        read_only_fields = ["id"]

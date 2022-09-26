@@ -14,3 +14,13 @@ class ModuleSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
     
+class ModuleTreeSelectSerializer(CustomModelSerializer):
+    """
+    树型菜单表的序列化器
+    """
+    label = serializers.CharField(source='name')
+
+    class Meta:
+        model = Module
+        fields = "__all__"
+        read_only_fields = ["id"]

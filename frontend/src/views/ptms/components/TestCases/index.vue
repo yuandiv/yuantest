@@ -1,11 +1,26 @@
 <template>
   <splitpanes class="default-theme">
     <pane size="20" min-size="20">
-      <el-card header="功能模块" show="always">
+      <el-card show="always">
+        <template #header>
+          <div class="left-nav-section-header">
+            <span>功能模块</span>
+            <div style="float:right;">
+              <svg-icon icon-class="add" />
+            </div> 
+          </div>
+        </template>
         <div title="" class="tree-container">
-          <el-tree :data="moduleOptions" :props="{ value: 'id', label: 'label', children: 'children' }"
-            :filter-node-method="filterNode" ref="moduleTreeRef" highlight-current accordion empty-text="加载中，请稍候"
-            @node-click="handleNodeClick" />
+          <el-tree
+            :data="moduleOptions"
+            :props="{ value: 'id', label: 'label', children: 'children' }"
+            :filter-node-method="filterNode"
+            ref="moduleTreeRef"
+            highlight-current
+            accordion
+            empty-text="加载中，请稍候"
+            @node-click="handleNodeClick"
+          />
         </div>
       </el-card>
     </pane>
@@ -15,78 +30,190 @@
           <el-header height="30px">
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5">
-                <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:testcase:add']">新增用例
+                <el-button
+                  type="primary"
+                  plain
+                  icon="Plus"
+                  @click="handleAdd"
+                  v-hasPermi="['ptms:testcase:add']"
+                  >新增用例
                 </el-button>
               </el-col>
-              <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+              <right-toolbar
+                v-model:showSearch="showSearch"
+                @queryTable="getList"
+                :columns="columns"
+              ></right-toolbar>
             </el-row>
           </el-header>
           <el-main>
-            <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+            <el-form
+              :model="queryParams"
+              ref="queryRef"
+              :inline="true"
+              v-show="showSearch"
+              label-width="68px"
+            >
               <el-form-item label="用例名称" prop="name">
-                <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
+                <el-input
+                  v-model="queryParams.name"
+                  placeholder="请输入用例名称"
+                  clearable
+                  @keyup.enter="handleQuery"
+                />
               </el-form-item>
 
               <el-form-item label="负责人" prop="owner">
-                <el-input v-model="queryParams.owner" placeholder="请输入用例类型" clearable @keyup.enter="handleQuery" />
+                <el-input
+                  v-model="queryParams.owner"
+                  placeholder="请输入用例类型"
+                  clearable
+                  @keyup.enter="handleQuery"
+                />
               </el-form-item>
               <el-form-item label="用例状态" prop="status">
-                <el-select v-model="queryParams.status" placeholder="请选择用例状态" clearable>
-                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label"
-                    :value="dict.value" />
+                <el-select
+                  v-model="queryParams.status"
+                  placeholder="请选择用例状态"
+                  clearable
+                >
+                  <el-option
+                    v-for="dict in sys_normal_disable"
+                    :key="dict.value"
+                    :label="dict.label"
+                    :value="dict.value"
+                  />
                 </el-select>
               </el-form-item>
               <el-form-item label="创建时间" style="width: 308px">
-                <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
-                  start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+                <el-date-picker
+                  v-model="dateRange"
+                  value-format="YYYY-MM-DD"
+                  type="daterange"
+                  range-separator="-"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                ></el-date-picker>
               </el-form-item>
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery"
+                  >搜索</el-button
+                >
                 <el-button icon="Refresh" @click="resetQuery">重置</el-button>
               </el-form-item>
             </el-form>
-            <el-table v-loading="loading" :data="testcaseList" @selection-change="handleSelectionChange">
+            <el-table
+              v-loading="loading"
+              :data="testcaseList"
+              @selection-change="handleSelectionChange"
+            >
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column label="用例编号" width="100" align="center" prop="number" v-if="columns[0].visible"
-                sortable />
-              <el-table-column label="用例名称" align="center" prop="name" v-if="columns[1].visible"
-                :show-overflow-tooltip="true" sortable />
-              <el-table-column label="用例类型" align="center" prop="type" v-if="columns[2].visible" sortable>
+              <el-table-column
+                label="用例编号"
+                width="100"
+                align="center"
+                prop="number"
+                v-if="columns[0].visible"
+                sortable
+              />
+              <el-table-column
+                label="用例名称"
+                align="center"
+                prop="name"
+                v-if="columns[1].visible"
+                :show-overflow-tooltip="true"
+                sortable
+              />
+              <el-table-column
+                label="用例类型"
+                align="center"
+                prop="type"
+                v-if="columns[2].visible"
+                sortable
+              >
                 <template #default="scope">
-                  <dict-tag :options="ptms_testcase_type" :value="scope.row.type" />
+                  <dict-tag
+                    :options="ptms_testcase_type"
+                    :value="scope.row.type"
+                  />
                 </template>
               </el-table-column>
 
-              <el-table-column label="用例描述" align="center" prop="desc" v-if="columns[3].visible"
-                :show-overflow-tooltip="true" sortable />
-                <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible"
-                :show-overflow-tooltip="true" sortable />
-              <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
+              <el-table-column
+                label="用例描述"
+                align="center"
+                prop="desc"
+                v-if="columns[3].visible"
+                :show-overflow-tooltip="true"
+                sortable
+              />
+              <el-table-column
+                label="备注"
+                align="center"
+                prop="remark"
+                v-if="columns[4].visible"
+                :show-overflow-tooltip="true"
+                sortable
+              />
+              <el-table-column
+                label="状态"
+                align="center"
+                prop="status"
+                v-if="columns[5].visible"
+                sortable
+              >
                 <template #default="scope">
-                  <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+                  <dict-tag
+                    :options="sys_normal_disable"
+                    :value="scope.row.status"
+                  />
                 </template>
               </el-table-column>
-              <el-table-column label="创建时间" align="center" prop="createTime" v-if="columns[6].visible" sortable
-                width="160">
+              <el-table-column
+                label="创建时间"
+                align="center"
+                prop="createTime"
+                v-if="columns[6].visible"
+                sortable
+                width="160"
+              >
                 <template #default="scope">
                   <span>{{ parseTime(scope.row.createTime) }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+              <el-table-column
+                label="操作"
+                align="center"
+                width="200"
+                class-name="small-padding fixed-width"
+              >
                 <template #default="scope">
                   <el-tooltip content="修改" placement="top">
-                    <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)"
-                      v-hasPermi="['ptms:testcase:edit']"></el-button>
+                    <el-button
+                      type="text"
+                      icon="Edit"
+                      @click="handleUpdate(scope.row)"
+                      v-hasPermi="['ptms:testcase:edit']"
+                    ></el-button>
                   </el-tooltip>
                   <el-tooltip content="删除" placement="top">
-                    <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
-                      v-hasPermi="['ptms:testcase:remove']"></el-button>
+                    <el-button
+                      type="text"
+                      icon="Delete"
+                      @click="handleDelete(scope.row)"
+                      v-hasPermi="['ptms:testcase:remove']"
+                    ></el-button>
                   </el-tooltip>
                 </template>
               </el-table-column>
             </el-table>
-            <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page"
-              v-model:limit="queryParams.limit" @pagination="getList" />
+            <pagination
+              v-show="total > 0"
+              :total="total"
+              v-model:page="queryParams.page"
+              v-model:limit="queryParams.limit"
+              @pagination="getList"
+            />
           </el-main>
         </el-container>
       </el-card>
@@ -95,9 +222,15 @@
 </template>
 
 <script>
-import { listTestCase, getTestCase, delTestCase, addTestCase, updateTestCase } from "@/api/ptms/testcase";
+import {
+  listTestCase,
+  getTestCase,
+  delTestCase,
+  addTestCase,
+  updateTestCase,
+} from "@/api/ptms/testcase";
 import { listUser } from "@/api/system/user";
-import { getModuleTree } from "@/api/ptms/module";
+import { treeselect as getModuleTree } from "@/api/ptms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 
@@ -105,22 +238,22 @@ export default {
   name: "TestCases",
   components: { Splitpanes, Pane },
   data() {
-    const dicts = this.useDict(
-      "ptms_testcase_type",
-      "sys_normal_disable"
-    );
+    const dicts = this.useDict("ptms_testcase_type", "sys_normal_disable");
     const queryParams = ref({
       page: 1,
       limit: 10,
       name: undefined,
       number: undefined,
+      module: undefined,
       status: undefined,
     });
     const rules = ref({
-      number: [{ required: true, message: "用例编号不能为空", trigger: "blur" },],
-      name: [{ required: true, message: "用例名称不能为空", trigger: "blur" },],
-      type: [{ required: true, message: "用例类型不能为空", trigger: "blur" },],
-    })
+      number: [
+        { required: true, message: "用例编号不能为空", trigger: "blur" },
+      ],
+      name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
+      type: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
+    });
     const columns = ref([
       { key: 0, label: `用例编号`, visible: true },
       { key: 1, label: `用例名称`, visible: true },
@@ -129,7 +262,6 @@ export default {
       { key: 4, label: `备注`, visible: false },
       { key: 5, label: `状态`, visible: true },
       { key: 6, label: `创建时间`, visible: true },
-
     ]);
 
     return {
@@ -149,7 +281,8 @@ export default {
       queryParams: queryParams,
       testcaseList: [],
       owner: [],
-    }
+      moduleOptions: {},
+    };
   },
   methods: {
     /** 表单重置 */
@@ -175,6 +308,25 @@ export default {
           this.loading = false;
         }
       );
+    },
+
+    /**获取树节点信息 */
+    getTreeNodes() {
+      getModuleTree().then((response) => {
+        this.moduleOptions = response.data;
+      });
+    },
+
+    /** 树节点单击事件 */
+    handleNodeClick(data) {
+      this.queryParams.module = data.id;
+      this.handleQuery();
+    },
+
+    /** 通过条件过滤节点  */
+    filterNode(value, data) {
+      if (!value) return true;
+      return data.label.indexOf(value) !== -1;
     },
 
     /** 搜索按钮操作 */
@@ -219,11 +371,9 @@ export default {
       this.reset();
       this.open = true;
       this.title = "添加用例";
-      listUser().then(
-        (response) => {
-          this.owner = response.data.rows;
-        }
-      );
+      listUser().then((response) => {
+        this.owner = response.data.rows;
+      });
     },
 
     /** 取消按钮 */
@@ -255,7 +405,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => { });
+        .catch(() => {});
     },
 
     /** 提交按钮 */
@@ -275,12 +425,21 @@ export default {
               this.getList();
             });
           }
-        };
-      })
-    }
+        }
+      });
+    },
   },
   mounted() {
-    this.getList()
-  }
-}
+    this.getTreeNodes();
+    this.getList();
+  },
+};
 </script>
+
+<style scoped>
+.left-nav-section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+</style>

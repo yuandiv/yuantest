@@ -48,12 +48,12 @@ export default {
     ]};
   },
   methods:{
+    /** 通过条件过滤节点  */
     filterNode(value,data){
       if(!value) return true;
       return data.label.indexOf(value) !==-1;
     },
     handleNodeClick(data) {
-      console.log(data)
       switch(data.label){
         case '基础信息':
           this.currentSetting=ProductInfo;

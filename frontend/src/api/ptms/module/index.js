@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+export const urlPrefix = '/ptms/module/'
 
 // 查询模块信息列表
 export function listModule(query) {
   return request({
-    url: '/ptms/module/',
+    url: urlPrefix,
     method: 'get',
     params: query
   })
@@ -12,7 +13,7 @@ export function listModule(query) {
 // 查询模块信息详细
 export function getModule(id) {
   return request({
-    url: `/ptms/module/${id}/`,
+    url: `${urlPrefix}${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +21,7 @@ export function getModule(id) {
 // 新增模块信息
 export function addModule(data) {
   return request({
-    url: '/ptms/module/',
+    url: urlPrefix,
     method: 'post',
     data: data
   })
@@ -29,7 +30,7 @@ export function addModule(data) {
 // 修改模块信息
 export function updateModule(data) {
   return request({
-    url: `/ptms/module/${data.id}/`,
+    url: `${urlPrefix}${data.id}/`,
     method: 'put',
     data: data
   })
@@ -38,7 +39,15 @@ export function updateModule(data) {
 // 删除模块信息
 export function delModule(id) {
   return request({
-    url: `/ptms/module/${id}/`,
+    url: `${urlPrefix}${id}/`,
     method: 'delete'
+  })
+}
+
+// 查询模块树结构
+export function treeselect() {
+  return request({
+    url: `${urlPrefix}treeselect/`,
+    method: 'get'
   })
 }
