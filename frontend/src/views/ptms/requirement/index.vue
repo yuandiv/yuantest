@@ -84,7 +84,7 @@
       </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
-        @queryTable="getList"
+        @queryTable="getRequirementList"
         :columns="columns"
       ></right-toolbar>
     </el-row>
@@ -200,17 +200,19 @@
       :total="total"
       v-model:page="queryParams.page"
       v-model:limit="queryParams.limit"
-      @pagination="getList"
+      @pagination="getRequirementList"
     />
 
     <!-- 添加或修改对话框 -->
     <add-item
       ref="requirementRef"
-      :open="open"
+      v-model="open"
+      :form="form"
       :title="title"
       :rules="rules"
       :dicts="dicts"
       :visibles="visibles"
+      :ownerList="ownerList"
       :parentList="parentList"
       @submitForm="submitForm"
       @cancel="cancel"
@@ -227,9 +229,6 @@ import {
   updateRequirement,
 } from "@/api/ptms/requirement";
 import { listUser } from "@/api/system/user";
-import { listVersion } from "@/api/ptms/version";
-import { listIterate } from "@/api/ptms/iterate";
-import { listModule } from "@/api/ptms/module";
 import AddItem from "../components/AddItem";
 
 export default {
@@ -257,6 +256,7 @@ export default {
       priority: [
         { required: true, message: "优先级不能为空", trigger: "blur" },
       ],
+      desc: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
     });
     const columns = ref([
       { key: 0, label: `需求编号`, visible: true },
@@ -268,8 +268,8 @@ export default {
     ]);
 
     return {
-      ids: [],
       form: {},
+      ids: [],
       open: false,
       title: "",
       total: 0,
@@ -284,28 +284,14 @@ export default {
       showSearch: true,
       queryParams: queryParams,
       labelPosition: "top",
-      parentList:[],
-      moduleList: [],
-      versionList: [],
-      iterateList: [],
-      testcaseList: [],
+      ownerList: [],
+      parentList: [],
       requirementList: [],
     };
   },
   methods: {
-    /** 表单重置 */
-    reset() {
-      this.form = {
-        id: undefined,
-        name: undefined,
-        desc: undefined,
-        remark: undefined,
-      };
-      this.resetForm("addRef");
-    },
-
     /** 查询列表 */
-    getList() {
+    getRequirementList() {
       this.loading = true;
       listRequirement(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
@@ -316,10 +302,23 @@ export default {
       );
     },
 
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then((response) => {
+        this.ownerList = response.data.rows;
+      });
+    },
+
+    /** 获取需求列表 */
+    getParentList() {
+      listRequirement().then((response) => {
+        this.parentList = response.data.rows;
+      });
+    },
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
-      this.getList();
+      this.getRequirementList();
     },
 
     /** 重置按钮操作 */
@@ -336,46 +335,23 @@ export default {
       this.multiple = !selection.length;
     },
 
-    /** 更多操作触发 */
-    handleCommand(command, row) {
-      switch (command) {
-        case "handleAdd":
-          handleAdd(row);
-          break;
-        case "handleUpdate":
-          handleUpdate(row);
-          break;
-        case "handleDelete":
-          handleDelete(row);
-          break;
-        default:
-          break;
-      }
-    },
-
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
       this.open = true;
       this.title = "添加需求";
+      this.getOwnerList();
       this.getParentList();
-    },
-
-    /** 取消按钮 */
-    cancel() {
-      this.open = false;
-      this.reset();
     },
 
     /** 修改按钮操作 */
     handleUpdate(row) {
-      this.reset();
-      this.getOwnerList();
       const id = row.id || this.ids;
       getRequirement(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改需求";
+        this.getOwnerList();
+        this.getParentList();
       });
     },
 
@@ -388,7 +364,7 @@ export default {
           return delRequirement(ids);
         })
         .then(() => {
-          this.getList();
+          this.getRequirementList();
           this.$modal.msgSuccess("删除成功");
         })
         .catch(() => {});
@@ -396,59 +372,34 @@ export default {
 
     /** 提交按钮 */
     submitForm() {
-      this.form = this.$refs.requirementRef.form;
       this.$refs.requirementRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
             updateRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
-              this.getList();
+              this.getRequirementList();
             });
           } else {
-            this.form.product = this.$route.params.id;
             addRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
-              this.getList();
+              this.getRequirementList();
             });
           }
         }
       });
     },
 
-
-
-    /** 获取需求列表 */
-    getParentList() {
-      listRequirement().then((response) => {
-        this.parentList = response.data.rows;
-      });
-    },
-
-    /** 获取模块列表 */
-    getModuleList() {
-      listModule().then((response) => {
-        this.moduleList = response.data.rows;
-      });
-    },
-
-    /** 获取版本列表 */
-    getVersionList() {
-      listVersion().then((response) => {
-        this.versionList = response.data.rows;
-      });
-    },
-
-    /** 获取迭代列表 */
-    getIterateList() {
-      listIterate().then((response) => {
-        this.iterateList = response.data.rows;
-      });
+    /** 取消新增按钮 */
+    cancel() {
+      this.open = false;
     },
   },
   mounted() {
-    this.getList();
+    this.form.product = this.$route.params.id;
+    this.getOwnerList();
+    this.getRequirementList();
   },
 };
 </script>

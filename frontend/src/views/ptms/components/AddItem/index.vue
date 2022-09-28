@@ -1,7 +1,6 @@
 <template>
   <el-dialog
     :title="title"
-    v-model="open"
     @open="openDialog"
     width="800px"
     append-to-body
@@ -26,7 +25,6 @@
         <el-col :span="11">
           <el-form-item label="负责人" prop="owner" v-if="visibles.owner">
             <el-select
-              @focus="getOwnerList"
               v-model="form.owner"
               style="width: 100%"
               placeholder="请选择负责人"
@@ -114,21 +112,18 @@
 </template>
 
 <script>
-import { listUser } from "@/api/system/user";
 export default {
-  name: "AddBug",
+  name: "AddItem",
   components: {},
   data() {
     return {
-      form: {},
-      ownerList:[],
       labelPosition: "top",
     };
   },
   props: {
-    open: {
-      type: Boolean,
-      default: false,
+    form: {
+      type: Object,
+      default: {},
     },
     title: {
       type: String,
@@ -146,19 +141,17 @@ export default {
       type: Object,
       default: {},
     },
+    ownerList: {
+      type: Array,
+      default: [],
+    },
     parentList: {
       type: Array,
       default: [],
     },
   },
   emits: ["submitForm", "cancel"],
-  methods: {
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then((response) => {
-        this.ownerList = response.data.rows;
-      });
-    },
+  methods: { 
     /** 表单验证 */
     validate(callback) {
       this.$refs.addRef.validate((valid) => {
