@@ -203,7 +203,7 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改对话框 -->
+    <!-- 添加或修改对话框
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form
         ref="moduleRef"
@@ -392,7 +392,21 @@
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
-    </el-dialog>
+    </el-dialog> -->
+    <!-- 添加或修改对话框 -->
+    <add-item
+      ref="moduleRef"
+      v-model="open"
+      :form="form"
+      :title="title"
+      :rules="rules"
+      :dicts="dicts"
+      :visibles="visibles"
+      :ownerList="ownerList"
+      :parentList="parentList"
+      @submitForm="submitForm"
+      @cancel="cancel"
+    ></add-item>
   </div>
 </template>
 
@@ -405,13 +419,11 @@ import {
   updateModule,
 } from "@/api/ptms/module";
 import { listUser } from "@/api/system/user";
-import { listVersion } from "@/api/ptms/version";
-import { listIterate } from "@/api/ptms/iterate";
-import { listRequirement } from "@/api/ptms/requirement";
+import AddItem from "../components/AddItem";
 
 export default {
   name: "Module",
-  components: {},
+  components: { AddItem },
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const queryParams = ref({
@@ -419,6 +431,14 @@ export default {
       limit: 10,
       name: undefined,
       status: undefined,
+    });
+    const visibles = ref({
+      name: true,
+      owner: true,
+      priority: true,
+      parent: true,
+      desc: true,
+      remark: true,
     });
     const rules = ref({
       name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
@@ -443,6 +463,7 @@ export default {
       single: true,
       columns: columns,
       loading: true,
+      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
@@ -450,11 +471,8 @@ export default {
       labelPosition: "top",
       activeNames: "1",
       ownerList: [],
+      parentList: [],
       moduleList: [],
-      versionList: [],
-      iterateList: [],
-      testcaseList: [],
-      requirementList: [],
     };
   },
   methods: {
@@ -467,7 +485,7 @@ export default {
         desc: undefined,
         remark: undefined,
       };
-      this.resetForm("moduleRef");
+      this.resetForm("addRef");
     },
 
     /** 查询列表 */
@@ -481,12 +499,21 @@ export default {
         }
       );
     },
+
     /** 获取用户列表 */
     getOwner() {
       listUser().then((response) => {
         this.owner = response.data.rows;
       });
     },
+
+    /** 获取需求列表 */
+    getParentList() {
+      listModule().then((response) => {
+        this.parentList = response.data.rows;
+      });
+    },
+
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
@@ -526,13 +553,11 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
+      // this.reset();
       this.open = true;
       this.title = "添加模块";
-      this.getOwner();
-      listModule().then((response) => {
-        this.moduleList = response.data.rows;
-      });
+      this.getOwnerList();
+      this.getParentList();
     },
 
     /** 取消按钮 */
@@ -596,38 +621,10 @@ export default {
         this.ownerList = response.data.rows;
       });
     },
-
-    /** 获取需求列表 */
-    getRequirementList() {
-      listRequirement().then((response) => {
-        this.requirementList = response.data.rows;
-      });
-    },
-
-    /** 获取模块列表 */
-    getModuleList() {
-      listModule().then((response) => {
-        this.moduleList = response.data.rows;
-      });
-    },
-
-    /** 获取版本列表 */
-    getVersionList() {
-      listVersion().then((response) => {
-        this.versionList = response.data.rows;
-      });
-    },
-
-    /** 获取迭代列表 */
-    getIterateList() {
-      listIterate().then((response) => {
-        this.iterateList = response.data.rows;
-      });
-    },
   },
 
   mounted() {
-    this.getOwnerList()
+    this.getOwnerList();
     this.getList();
   },
 };

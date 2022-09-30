@@ -1,7 +1,7 @@
 <template>
-  <div >
+  <div>
     <el-form
-      ref="addRef"
+      ref="baseInfoRef"
       :model="form"
       :rules="rules"
       :label-position="labelPosition"
@@ -97,9 +97,8 @@
         </el-col>
       </el-row>
     </el-form>
-    <div style="display: flex; justify-content: center; align-items: center;">
-      <el-button type="primary" @click="$emit('submitForm')">确 定</el-button>
-      <el-button @click="$emit('cancel')">取 消</el-button>
+    <div style="display: flex; justify-content: center; align-items: center">
+      <el-button type="primary" @click="$emit('submitForm')">保 存</el-button>
     </div>
   </div>
 </template>
@@ -109,7 +108,6 @@ export default {
   components: {},
   data() {
     return {
-      form: {},
       labelPosition: "top",
     };
   },
@@ -143,17 +141,13 @@ export default {
       default: [],
     },
   },
-  emits: ["submitForm", "cancel"],
+  emits: ["submitForm"],
   methods: {
     /** 表单验证 */
     validate(callback) {
-      this.$refs.addRef.validate((valid) => {
+      this.$refs.baseInfoRef.validate((valid) => {
         callback(valid);
       });
-    },
-    /** 表单重置 */
-    openDialog() {
-      this.resetForm("addRef");
     },
   },
 };

@@ -68,13 +68,17 @@ class Module(CoreModel):
 """产品需求对象"""
 class Requirement(CoreModel):
     product = models.ForeignKey(to='Product', related_name="ptms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    version = models.ForeignKey(to='Version', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE,db_constraint=False,  verbose_name="产品版本信息", help_text="产品版本信息")
+    version = models.ManyToManyField(to='Version', related_name="ptms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联版本", help_text="关联版本")
+    requirement = models.ManyToManyField(to='Requirement', related_name="ptms_related_requirement", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
+    module = models.ManyToManyField(to='Module', related_name="ptms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联模块", help_text="关联模块")
+    iterate = models.ManyToManyField(to='Iterate', related_name="ptms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联迭代", help_text="关联迭代")
+    testcase = models.ManyToManyField(to='TestCase', related_name="ptms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
+    bug = models.ManyToManyField(to='Bug', related_name="ptms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
     owner = models.ForeignKey(to='system.Users', related_name="ptms_requirement", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
     parent = models.ForeignKey(to='Requirement', related_name="ptms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
-
 
     class Meta:
         db_table = table_prefix + "ptms_requirement"

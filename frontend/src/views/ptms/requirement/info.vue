@@ -13,7 +13,19 @@
         :name="item.name"
       >
         <keep-alive>
-          <component :is="item.name" v-if="item.name == activeName" :visibles="visibles"></component>
+          <component
+            :is="item.name"
+            :form="form"
+            :rules="rules"
+            :dicts="dicts"
+            v-loading="loading"
+            :visibles="visibles"
+            :ownerList="ownerList"
+            :parentList="parentList"
+            ref="requirementRef"
+            @submitForm="submitForm"
+            v-if="item.name == activeName"
+          ></component>
         </keep-alive>
       </el-tab-pane>
     </el-tabs>
@@ -21,20 +33,23 @@
 </template>
   
   <script>
+import {
+  listRequirement,
+  getRequirement,
+  updateRequirement,
+} from "@/api/ptms/requirement";
+import { listUser } from "@/api/system/user";
 import BaseInfo from "../components/BaseInfo";
-import ExtendInfo from "../components/ExtendInfo";
 import RelatedInfo from "../components/RelatedInfo";
-import AttachmentInfo from "../components/AttachmentInfo";
 
 export default {
   name: "ProductInfo",
   components: {
     BaseInfo,
-    ExtendInfo,
     RelatedInfo,
-    AttachmentInfo,
   },
   data() {
+    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const visibles = ref({
       name: true,
       owner: true,
@@ -43,7 +58,22 @@ export default {
       desc: true,
       remark: true,
     });
+    const rules = ref({
+      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+      priority: [
+        { required: true, message: "优先级不能为空", trigger: "blur" },
+      ],
+      desc: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+    });
     return {
+      form: {},
+      rules: rules,
+      dicts: dicts,
+      loading: true,
+      visibles: visibles,
+      ownerList: [],
+      parentList: [],
       fristTab: "baseInfo", // 默认打开第一个
       activeName: "baseInfo",
       tabs: [
@@ -51,27 +81,55 @@ export default {
           label: "基础信息",
           name: "baseInfo",
         },
-        // {
-        //   label: "扩展信息",
-        //   name: "extendInfo",
-        // },
         {
           label: "关联信息",
           name: "relatedInfo",
         },
-        {
-          label: "附件信息",
-          name: "attachmentInfo",
-        },
       ],
-      visibles: visibles,
     };
   },
   methods: {
+    /** tab切换事件 */
     handleClick(tab, event) {
       this.activeName = tab.paneName;
     },
+
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then((response) => {
+        this.ownerList = response.data.rows;
+      });
+    },
+
+    /** 获取需求列表 */
+    getParentList() {
+      listRequirement().then((response) => {
+        this.parentList = response.data.rows;
+      });
+    },
+
+    /** 提交按钮 */
+    submitForm() {
+      updateRequirement(this.form).then((response) => {
+        this.$modal.msgSuccess("修改成功");
+      });
+    },
+
+    /** 获取需求详情 */
+    getRequirementInfo() {
+      this.loading = true;
+      const id = this.$route.params.id;
+      getRequirement(id).then((response) => {
+        this.form = response.data;
+        this.getOwnerList();
+        this.getParentList();
+        this.loading = false;
+      });
+    },
   },
+  mounted(){
+    this.getRequirementInfo();
+  }
 };
 </script>
   

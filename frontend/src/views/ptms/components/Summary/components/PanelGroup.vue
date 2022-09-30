@@ -6,10 +6,8 @@
           <svg-icon icon-class="requirement" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
-          <div class="card-panel-text">
-            需求统计
-          </div>
-          <count-to :start-val="0" :end-val="102400" :duration="2600" class="card-panel-num" />
+          <div class="card-panel-text">需求统计</div>
+          <label class="card-panel-num">{{requirementCount}}</label>
         </div>
       </div>
     </el-col>
@@ -19,10 +17,8 @@
           <svg-icon icon-class="module" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
-          <div class="card-panel-text">
-            模块统计
-          </div>
-          <count-to :start-val="0" :end-val="81212" :duration="3000" class="card-panel-num" />
+          <div class="card-panel-text">模块统计</div>
+          <label class="card-panel-num">{{moduleCount}}</label>
         </div>
       </div>
     </el-col>
@@ -32,10 +28,8 @@
           <svg-icon icon-class="iterate" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
-          <div class="card-panel-text">
-            迭代统计
-          </div>
-          <count-to :start-val="0" :end-val="9280" :duration="3200" class="card-panel-num" />
+          <div class="card-panel-text">迭代统计</div>
+          <label class="card-panel-num">{{iterateCount}}</label>
         </div>
       </div>
     </el-col>
@@ -45,10 +39,8 @@
           <svg-icon icon-class="version" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
-          <div class="card-panel-text">
-            版本统计
-          </div>
-          <count-to :start-val="0" :end-val="13600" :duration="3600" class="card-panel-num" />
+          <div class="card-panel-text">版本统计</div>
+          <label class="card-panel-num">{{versionCount}}</label>
         </div>
       </div>
     </el-col>
@@ -56,18 +48,34 @@
 </template>
 
 <script>
-import CountTo from 'vue3-count-to'
 
 export default {
   components: {
-    CountTo
+  },
+  props:{
+    requirementCount:{
+      type:Object,
+      default:0
+    },
+    moduleCount:{
+      type:Object,
+      default:0
+    },
+    iterateCount:{
+      type:Object,
+      default:0
+    },
+    versionCount:{
+      type:Object,
+      default:0
+    }
   },
   methods: {
     handleSetLineChartData(type) {
-      this.$emit('handleSetLineChartData', type)
-    }
-  }
-}
+      this.$emit("handleSetLineChartData", type);
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -86,8 +94,8 @@ export default {
     overflow: hidden;
     color: #666;
     background: #fff;
-    box-shadow: 4px 4px 40px rgba(0, 0, 0, .1);
-    border-color: rgba(0, 0, 0, .1);
+    box-shadow: 4px 4px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.1);
 
     &:hover {
       .card-panel-icon-wrapper {
@@ -107,7 +115,7 @@ export default {
       }
 
       .icon-shopping {
-        background: #34bfa3
+        background: #34bfa3;
       }
     }
 
@@ -124,7 +132,7 @@ export default {
     }
 
     .icon-shopping {
-      color: #34bfa3
+      color: #34bfa3;
     }
 
     .card-panel-icon-wrapper {
@@ -160,7 +168,7 @@ export default {
   }
 }
 
-@media (max-width:550px) {
+@media (max-width: 550px) {
   .card-panel-description {
     display: none;
   }

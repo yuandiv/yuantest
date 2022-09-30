@@ -268,8 +268,8 @@ export default {
     ]);
 
     return {
-      form: {},
       ids: [],
+      form: {},
       open: false,
       title: "",
       total: 0,
@@ -315,6 +315,7 @@ export default {
         this.parentList = response.data.rows;
       });
     },
+    
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;

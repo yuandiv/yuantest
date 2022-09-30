@@ -2,7 +2,7 @@
   <div class="app-container">
     <el-form
       v-loading="loading"
-      ref="requirementRef"
+      ref="moduleRef"
       :model="form"
       :label-position="labelPosition"
       size="default"
@@ -59,16 +59,16 @@
               <span class="text-gray-500" />
             </el-col>
             <el-col :span="11">
-              <el-form-item label="父需求" prop="parent">
+              <el-form-item label="父模块" prop="parent">
                 <el-select
-                  @focus="getRequirementList"
+                  @focus="getModuleList"
                   v-model="form.parent"
                   style="width: 100%"
-                  placeholder="请选择父需求"
+                  placeholder="请选择父模块"
                   clearable
                 >
                   <el-option
-                    v-for="k in requirementList"
+                    v-for="k in moduleList"
                     :key="k.id"
                     :label="k.name"
                     :value="k.id"
@@ -108,7 +108,7 @@
                   @focus="getRequirementList"
                   v-model="form.parent"
                   style="width: 100%"
-                  placeholder="请选择关联需求"
+                  placeholder="请选择关联模块"
                   clearable
                 >
                   <el-option
@@ -209,18 +209,14 @@
 </template>
 
 <script>
-import {
-  listRequirement,
-  getRequirement,
-  updateRequirement,
-} from "@/api/ptms/requirement";
+import { listModule, getModule, updateModule } from "@/api/ptms/module";
 import { listUser } from "@/api/system/user";
 import { listVersion } from "@/api/ptms/version";
 import { listIterate } from "@/api/ptms/iterate";
-import { listModule } from "@/api/ptms/module";
+import { listRequirement } from "@/api/ptms/requirement";
 
 export default {
-  name: "RequirementInfo",
+  name: "ModuleInfo",
   components: {},
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
@@ -235,14 +231,14 @@ export default {
       versionList: [],
       iterateList: [],
       testcaseList: [],
-      requirementList: [],
+      moduleList: [],
     };
   },
   methods: {
     /** 查询列表 */
     getObject() {
       this.loading = true;
-      getRequirement(this.$route.params.id).then((response) => {
+      getModule(this.$route.params.id).then((response) => {
         this.form = response.data;
         this.loading = false;
       });
@@ -250,9 +246,9 @@ export default {
 
     /** 提交按钮 */
     updateObject() {
-      this.$refs.requirementRef.validate((valid) => {
+      this.$refs.moduleRef.validate((valid) => {
         if (valid) {
-          updateRequirement(this.form).then((response) => {
+          updateModule(this.form).then((response) => {
             this.$modal.msgSuccess("修改成功");
             this.getObject();
           });
@@ -297,7 +293,7 @@ export default {
   },
   mounted() {
     this.getOwnerList();
-    this.getRequirementList();
+    this.getModuleList();
     this.getObject();
   },
 };
