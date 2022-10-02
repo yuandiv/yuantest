@@ -83,7 +83,7 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改对话框 -->
+    <!-- 添加或修改对话框
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form ref="iterateRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
         label-width="120px">
@@ -189,20 +189,32 @@
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
-    </el-dialog>
+    </el-dialog> -->
+    <!-- 添加或修改对话框 -->
+    <add-item
+      ref="iterateRef"
+      v-model="open"
+      :form="form"
+      :title="title"
+      :rules="rules"
+      :dicts="dicts"
+      :visibles="visibles"
+      :ownerList="ownerList"
+      :parentList="parentList"
+      @submitForm="submitForm"
+      @cancel="cancel"
+    ></add-item>
   </div>
 </template>
 
 <script>
 import { listIterate, getIterate, delIterate, addIterate, updateIterate } from "@/api/ptms/iterate";
 import { listUser } from "@/api/system/user";
-import { listVersion } from "@/api/ptms/version";
-import { listRequirement } from "@/api/ptms/requirement";
-import { listModule } from "@/api/ptms/module";
+import AddItem from "../components/AddItem";
 
 export default {
   name: "Iterate",
-  components: {},
+  components: { AddItem },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
@@ -213,6 +225,15 @@ export default {
       limit: 10,
       name: undefined,
       status: undefined,
+    });
+    const visibles = ref({
+      name: true,
+      owner: true,
+      priority: true,
+      parent:false,
+      dateRange: true,
+      desc: true,
+      remark: true,
     });
     const rules = ref({
       name: [{ required: true, message: "迭代名称不能为空", trigger: "blur" }],
@@ -237,6 +258,7 @@ export default {
       single: true,
       columns: columns,
       loading: true,
+      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
@@ -244,11 +266,8 @@ export default {
       labelPosition: 'top',
       activeNames: '1',
       ownerList: [],
-      moduleList: [],
-      versionList: [],
+      parentList: [],
       iterateList: [],
-      testcaseList: [],
-      requirementList: [],
     }
   },
   methods: {
@@ -274,6 +293,20 @@ export default {
           this.loading = false;
         }
       );
+    },
+
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then((response) => {
+        this.ownerList = response.data.rows;
+      });
+    },
+
+    /** 获取需求列表 */
+    getParentList() {
+      listIterate().then((response) => {
+        this.parentList = response.data.rows;
+      });
     },
 
     /** 搜索按钮操作 */
@@ -315,21 +348,24 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
+      // this.reset();
       this.open = true;
       this.title = "添加迭代";
+      this.getOwnerList();
+      this.getParentList();
     },
 
     /** 取消按钮 */
     cancel() {
       this.open = false;
-      this.reset();
+      // this.reset();
     },
 
     /** 修改按钮操作 */
     handleUpdate(row) {
-      this.reset();
-      this.getOwner()
+      // this.reset();
+      this.getOwnerList();
+      this.getParentList();
       const id = row.id || this.ids;
       getIterate(id).then((response) => {
         this.form = response.data;
@@ -364,7 +400,6 @@ export default {
               this.getList();
             });
           } else {
-            this.form.product = this.$route.params.id
             addIterate(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
@@ -374,54 +409,11 @@ export default {
         };
       })
     },
-
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then(
-        (response) => {
-          this.ownerList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取需求列表 */
-    getRequirementList() {
-      listRequirement().then(
-        (response) => {
-          this.requirementList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取模块列表 */
-    getModuleList() {
-      listModule().then(
-        (response) => {
-          this.moduleList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取版本列表 */
-    getVersionList() {
-      listVersion().then(
-        (response) => {
-          this.versionList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取迭代列表 */
-    getIterateList() {
-      listIterate().then(
-        (response) => {
-          this.iterateList = response.data.rows;
-        }
-      );
-    },
   },
   mounted() {
-    this.getList()
+    this.form.product = this.$route.params.id;
+    this.getOwnerList();
+    this.getList();
   }
 }
 </script>

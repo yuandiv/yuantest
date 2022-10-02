@@ -34,7 +34,7 @@
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['ptms:version:remove']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getVersionList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
@@ -81,10 +81,10 @@
 
     <!--列表分页-->
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
+      @pagination="getVersionList" />
 
     <!-- 添加或修改对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+    <!-- <el-dialog :title="title" v-model="open" width="800px" append-to-body>
       <el-form ref="versionRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
         label-width="120px">
         <el-collapse v-model="activeNames" accordion>
@@ -190,30 +190,48 @@
           <el-button @click="cancel">取 消</el-button>
         </div>
       </template>
-    </el-dialog>
+    </el-dialog> -->
+
+    <!-- 添加或修改对话框 -->
+    <add-item
+      ref="versionRef"
+      v-model="open"
+      :form="form"
+      :title="title"
+      :rules="rules"
+      :dicts="dicts"
+      :visibles="visibles"
+      :ownerList="ownerList"
+      :parentList="parentList"
+      @submitForm="submitForm"
+      @cancel="cancel"
+    ></add-item>
   </div>
 </template>
 
 <script>
 import { listVersion, getVersion, delVersion, addVersion, updateVersion } from "@/api/ptms/version";
 import { listUser } from "@/api/system/user";
-import { listRequirement } from "@/api/ptms/requirement";
-import { listIterate } from "@/api/ptms/iterate";
-import { listModule } from "@/api/ptms/module";
+import AddItem from "../components/AddItem";
 
 export default {
   name: "Version",
-  components: {},
+  components: { AddItem },
   data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-      "ptms_version_type",
-    );
+    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const queryParams = ref({
       page: 1,
       limit: 10,
       name: undefined,
       status: undefined,
+    });
+    const visibles = ref({
+      name: true,
+      owner: true,
+      priority: true,
+      parent: true,
+      desc: true,
+      remark: true,
     });
     const rules = ref({
       name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
@@ -238,6 +256,7 @@ export default {
       single: true,
       columns: columns,
       loading: true,
+      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
@@ -246,27 +265,25 @@ export default {
       activeNames: '1',
       ownerList: [],
       moduleList: [],
+      parentList: [],
       versionList: [],
-      iterateList: [],
-      testcaseList: [],
-      requirementList: [],
     }
   },
   methods: {
     /** 表单重置 */
-    reset() {
-      this.form = {
-        id: undefined,
-        name: undefined,
-        type: undefined,
-        desc: undefined,
-        remark: undefined,
-      };
-      this.resetForm("versionRef");
-    },
+    // reset() {
+    //   this.form = {
+    //     id: undefined,
+    //     name: undefined,
+    //     type: undefined,
+    //     desc: undefined,
+    //     remark: undefined,
+    //   };
+    //   this.resetForm("versionRef");
+    // },
 
     /** 查询列表 */
-    getList() {
+    getVersionList() {
       this.loading = true;
       listVersion(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
@@ -276,24 +293,30 @@ export default {
         }
       );
     },
-    /** 获取用户列表 */
-    getOwner(){
-      listUser().then(
-        (response) => {
-          this.owner = response.data.rows;
-        }
-      );
+    /** 获取负责人列表 */
+    getOwnerList() {
+      listUser().then((response) => {
+        this.ownerList = response.data.rows;
+      });
     },
+
+    /** 获取需求列表 */
+    getParentList() {
+      listVersion().then((response) => {
+        this.parentList = response.data.rows;
+      });
+    },
+
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
-      this.getList();
+      this.getVersionList();
     },
 
     /** 重置按钮操作 */
     resetQuery() {
       this.dateRange = [];
-      this.resetForm("queryRef");
+      // this.resetForm("queryRef");
       handleQuery();
     },
 
@@ -323,15 +346,11 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
+      // this.reset();
       this.open = true;
       this.title = "添加版本";
-      this.getOwner();
-      listVersion().then(
-        (response) => {
-          this.versionList = response.data.rows;
-        }
-      );
+      this.getOwnerList();
+      this.getParentList();
     },
 
     /** 取消按钮 */
@@ -342,13 +361,15 @@ export default {
 
     /** 修改按钮操作 */
     handleUpdate(row) {
-      this.reset();
-      this.getOwner();
+      // this.reset();
+      // this.getOwner();
       const id = row.id || this.ids;
       getVersion(id).then((response) => {
         this.form = response.data;
         this.open = true;
         this.title = "修改版本";
+        this.getOwnerList();
+        this.getParentList();
       });
     },
 
@@ -361,7 +382,7 @@ export default {
           return delVersion(ids);
         })
         .then(() => {
-          this.getList();
+          this.getVersionList();
           this.$modal.msgSuccess("删除成功");
         })
         .catch(() => { });
@@ -375,67 +396,25 @@ export default {
             updateVersion(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
-              this.getList();
+              this.getVersionList();
             });
           } else {
             this.form.product = this.$route.params.id
             addVersion(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
-              this.getList();
+              this.getVersionList();
             });
           }
         };
       })
     },
         
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then(
-        (response) => {
-          this.ownerList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取需求列表 */
-    getRequirementList() {
-      listRequirement().then(
-        (response) => {
-          this.requirementList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取模块列表 */
-    getModuleList() {
-      listModule().then(
-        (response) => {
-          this.moduleList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取版本列表 */
-    getVersionList() {
-      listVersion().then(
-        (response) => {
-          this.versionList = response.data.rows;
-        }
-      );
-    },
-
-    /** 获取迭代列表 */
-    getIterateList() {
-      listIterate().then(
-        (response) => {
-          this.iterateList = response.data.rows;
-        }
-      );
-    },
   },
   mounted() {
-    this.getList()
+    this.form.product = this.$route.params.id;
+    this.getOwnerList();
+    this.getVersionList();
   }
 }
 </script>

@@ -14,16 +14,16 @@
       label-width="120px"
     >
       <el-row>
-        <el-col :span="11">
-          <el-form-item label="名称" prop="name" v-if="visibles.name">
+        <el-col :span="11" v-if="visibles.name">
+          <el-form-item label="名称" prop="name">
             <el-input v-model="form.name" placeholder="请输入名称" />
           </el-form-item>
         </el-col>
         <el-col :span="2" class="text-center">
           <span class="text-gray-500" />
         </el-col>
-        <el-col :span="11">
-          <el-form-item label="负责人" prop="owner" v-if="visibles.owner">
+        <el-col :span="11" v-if="visibles.owner">
+          <el-form-item label="负责人" prop="owner">
             <el-select
               v-model="form.owner"
               style="width: 100%"
@@ -41,8 +41,8 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col :span="11">
-          <el-form-item label="优先级" prop="priority" v-if="visibles.priority">
+        <el-col :span="11" v-if="visibles.priority">
+          <el-form-item label="优先级" prop="priority">
             <el-select
               v-model="form.priority"
               style="width: 100%"
@@ -61,8 +61,8 @@
         <el-col :span="2" class="text-center">
           <span class="text-gray-500" />
         </el-col>
-        <el-col :span="11">
-          <el-form-item label="父节点" prop="parent" v-if="visibles.parent">
+        <el-col :span="11" v-if="visibles.parent">
+          <el-form-item label="父节点" prop="parent" >
             <el-select
               v-model="form.parent"
               style="width: 100%"
@@ -78,10 +78,16 @@
             </el-select>
           </el-form-item>
         </el-col>
+        <el-col :span="11" v-if="visibles.dateRange">
+                <el-form-item label="迭代周期" style="width:100%" >
+                  <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+                    start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+                </el-form-item>
+              </el-col>
       </el-row>
-      <el-row>
+      <el-row v-if="visibles.desc">
         <el-col :span="24">
-          <el-form-item label="描述" prop="desc" v-if="visibles.desc">
+          <el-form-item label="描述" prop="desc" >
             <el-input
               v-model="form.desc"
               type="textarea"
@@ -90,9 +96,9 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
+      <el-row v-if="visibles.remark">
         <el-col :span="24">
-          <el-form-item label="备注" prop="remark" v-if="visibles.remark">
+          <el-form-item label="备注" prop="remark" >
             <el-input
               v-model="form.remark"
               type="textarea"

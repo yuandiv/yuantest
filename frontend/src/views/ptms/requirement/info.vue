@@ -43,7 +43,7 @@ import BaseInfo from "../components/BaseInfo";
 import RelatedInfo from "../components/RelatedInfo";
 
 export default {
-  name: "ProductInfo",
+  name: "RequirementInfo",
   components: {
     BaseInfo,
     RelatedInfo,
