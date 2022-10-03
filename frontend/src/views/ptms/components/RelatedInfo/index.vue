@@ -73,27 +73,6 @@
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="关联迭代" prop="interate">
-            <el-select
-              @focus="getInterateList"
-              v-model="form.iterate"
-              style="width: 100%"
-              placeholder="请选择关联迭代"
-              clearable
-              multiple
-            >
-              <el-option
-                v-for="item in iterateList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="24">
           <el-form-item label="关联用例" prop="testcase">
             <el-select
               @focus="getTestCaseList"
@@ -122,7 +101,6 @@
   <script>
 import { listRequirement } from "@/api/ptms/requirement";
 import { listVersion } from "@/api/ptms/version";
-import { listIterate } from "@/api/ptms/iterate";
 import { listModule } from "@/api/ptms/module";
 export default {
   name: "BaseInfo",
@@ -131,7 +109,6 @@ export default {
     return {
       moduleList: [],
       versionList: [],
-      iterateList: [],
       testcaseList: [],
       requirementList: [],
       labelPosition: "top",
@@ -178,13 +155,6 @@ export default {
     getVersionList() {
       listVersion().then((response) => {
         this.versionList = response.data.rows;
-      });
-    },
-
-    /** 获取迭代列表 */
-    getIterateList() {
-      listIterate().then((response) => {
-        this.iterateList = response.data.rows;
       });
     },
   },

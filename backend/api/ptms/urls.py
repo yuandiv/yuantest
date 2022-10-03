@@ -8,7 +8,6 @@ router = routers.SimpleRouter()
 urlpatterns = [
     path('product/',include('api.ptms.product.urls')),
     path('version/',include('api.ptms.version.urls')),
-    path('iterate/',include('api.ptms.iterate.urls')),
     path('module/',include('api.ptms.module.urls')),
     path('requirement/',include('api.ptms.requirement.urls')),
     path('plan/',include('api.ptms.plan.urls')),

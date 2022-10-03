@@ -12,20 +12,12 @@
 
 <script>
 import Summary from "../components/Summary";
-import Module from "../module";
-import Iterate from "../iterate";
-import Requirement from "../requirement";
-import Version from "../version";
 import Setting from "../components/Setting";
 
 export default {
   name: "ProductInfo",
   components: {
     Summary,
-    Requirement,
-    Module,
-    Iterate,
-    Version,
     Setting,
   },
   data() {
@@ -35,22 +27,6 @@ export default {
       tabs: [{
         label: '概览',
         name: 'summary',
-      },
-      {
-        label: '需求',
-        name: 'requirement',
-      },
-      {
-        label: '模块',
-        name: 'module',
-      },
-      {
-        label: '迭代',
-        name: 'iterate',
-      },
-      {
-        label: '版本',
-        name: 'version',
       },
       {
         label: '设置',

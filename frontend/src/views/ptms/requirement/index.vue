@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form
       :model="queryParams"
@@ -204,7 +204,7 @@
     />
 
     <!-- 添加或修改对话框 -->
-    <add-item
+    <add-requirement
       ref="requirementRef"
       v-model="open"
       :form="form"
@@ -216,7 +216,7 @@
       :parentList="parentList"
       @submitForm="submitForm"
       @cancel="cancel"
-    ></add-item>
+    ></add-requirement>
   </div>
 </template>
 
@@ -229,11 +229,11 @@ import {
   updateRequirement,
 } from "@/api/ptms/requirement";
 import { listUser } from "@/api/system/user";
-import AddItem from "../components/AddItem";
+import AddRequirement from "./components/AddRequirement";
 
 export default {
   name: "Requirement",
-  components: { AddItem },
+  components: { AddRequirement },
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const queryParams = ref({
