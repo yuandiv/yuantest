@@ -8,6 +8,20 @@
       v-show="showSearch"
       label-width="68px"
     >
+      <el-form-item label="产品名称" prop="product">
+        <el-select
+          v-model="queryParams.product"
+          placeholder="请选择产品名称"
+          clearable
+        >
+          <el-option
+            v-for="dict in dicts['sys_normal_disable']"
+            :key="dict.value"
+            :label="dict.label"
+            :value="dict.value"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="需求名称" prop="name">
         <el-input
           v-model="queryParams.name"
@@ -97,7 +111,7 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column
-        label="需求编号"
+        label="ID"
         width="100"
         align="center"
         prop="id"
@@ -209,12 +223,7 @@
       v-model="open"
       :form="form"
       :title="title"
-      :rules="rules"
-      :dicts="dicts"
-      :visibles="visibles"
-      :ownerList="ownerList"
-      :parentList="parentList"
-      @submitForm="submitForm"
+      @submit="submit"
       @cancel="cancel"
     ></add-requirement>
   </div>
@@ -228,35 +237,19 @@ import {
   addRequirement,
   updateRequirement,
 } from "@/api/ptms/requirement";
-import { listUser } from "@/api/system/user";
 import AddRequirement from "./components/AddRequirement";
 
 export default {
   name: "Requirement",
   components: { AddRequirement },
   data() {
-    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
+    const dicts = this.useDict("sys_normal_disable");
     const queryParams = ref({
       page: 1,
       limit: 10,
+      product: undefined,
       name: undefined,
       status: undefined,
-    });
-    const visibles = ref({
-      name: true,
-      owner: true,
-      priority: true,
-      parent: true,
-      desc: true,
-      remark: true,
-    });
-    const rules = ref({
-      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-      priority: [
-        { required: true, message: "优先级不能为空", trigger: "blur" },
-      ],
-      desc: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
     });
     const columns = ref([
       { key: 0, label: `需求编号`, visible: true },
@@ -273,12 +266,10 @@ export default {
       open: false,
       title: "",
       total: 0,
-      rules: rules,
       dicts: dicts,
       single: true,
       columns: columns,
       loading: true,
-      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
@@ -302,20 +293,6 @@ export default {
       );
     },
 
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then((response) => {
-        this.ownerList = response.data.rows;
-      });
-    },
-
-    /** 获取需求列表 */
-    getParentList() {
-      listRequirement().then((response) => {
-        this.parentList = response.data.rows;
-      });
-    },
-    
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
@@ -340,8 +317,6 @@ export default {
     handleAdd() {
       this.open = true;
       this.title = "添加需求";
-      this.getOwnerList();
-      this.getParentList();
     },
 
     /** 修改按钮操作 */
@@ -351,8 +326,6 @@ export default {
         this.form = response.data;
         this.open = true;
         this.title = "修改需求";
-        this.getOwnerList();
-        this.getParentList();
       });
     },
 
@@ -372,7 +345,7 @@ export default {
     },
 
     /** 提交按钮 */
-    submitForm() {
+    submit() {
       this.$refs.requirementRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
@@ -398,8 +371,6 @@ export default {
     },
   },
   mounted() {
-    this.form.product = this.$route.params.id;
-    this.getOwnerList();
     this.getRequirementList();
   },
 };
