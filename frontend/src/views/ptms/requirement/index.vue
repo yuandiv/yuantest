@@ -10,15 +10,16 @@
     >
       <el-form-item label="产品名称" prop="product">
         <el-select
+          @focus="getProductList"
           v-model="queryParams.product"
           placeholder="请选择产品名称"
           clearable
         >
           <el-option
-            v-for="dict in dicts['sys_normal_disable']"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
+            v-for="item in productList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
           />
         </el-select>
       </el-form-item>
@@ -65,6 +66,21 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
+        <el-select
+          @focus="getProductList"
+          v-model="queryParams.product"
+          placeholder="请选择产品名称"
+          clearable
+        >
+          <el-option
+            v-for="item in productList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
+      </el-col>
+      <el-col :span="1.5">
         <el-button
           type="primary"
           plain
@@ -98,7 +114,7 @@
       </el-col>
       <right-toolbar
         v-model:showSearch="showSearch"
-        @queryTable="getRequirementList"
+        @queryTable="getList"
         :columns="columns"
       ></right-toolbar>
     </el-row>
@@ -214,7 +230,7 @@
       :total="total"
       v-model:page="queryParams.page"
       v-model:limit="queryParams.limit"
-      @pagination="getRequirementList"
+      @pagination="getList"
     />
 
     <!-- 添加或修改对话框 -->
@@ -237,6 +253,7 @@ import {
   addRequirement,
   updateRequirement,
 } from "@/api/ptms/requirement";
+import { listProduct } from "@/api/ptms/product";
 import AddRequirement from "./components/AddRequirement";
 
 export default {
@@ -277,12 +294,13 @@ export default {
       labelPosition: "top",
       ownerList: [],
       parentList: [],
+      productList: [],
       requirementList: [],
     };
   },
   methods: {
     /** 查询列表 */
-    getRequirementList() {
+    getList() {
       this.loading = true;
       listRequirement(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
@@ -293,10 +311,17 @@ export default {
       );
     },
 
+    /** 获取产品列表 */
+    getProductList() {
+      listProduct().then((response) => {
+        this.productList = response.data.rows;
+      });
+    },
+
     /** 搜索按钮操作 */
     handleQuery() {
       this.queryParams.page = 1;
-      this.getRequirementList();
+      this.getList();
     },
 
     /** 重置按钮操作 */
@@ -338,7 +363,7 @@ export default {
           return delRequirement(ids);
         })
         .then(() => {
-          this.getRequirementList();
+          this.getList();
           this.$modal.msgSuccess("删除成功");
         })
         .catch(() => {});
@@ -352,13 +377,13 @@ export default {
             updateRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
               this.open = false;
-              this.getRequirementList();
+              this.getList();
             });
           } else {
             addRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
-              this.getRequirementList();
+              this.getList();
             });
           }
         }
@@ -371,7 +396,7 @@ export default {
     },
   },
   mounted() {
-    this.getRequirementList();
+    this.getList();
   },
 };
 </script>
