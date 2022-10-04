@@ -52,8 +52,8 @@ INSTALLED_APPS = [
     'drf_yasg',  # Swagger 生成器
     'captcha',  # 验证码获取
     'api.system',
-    'api.ptms',
-    'api.pfms',
+    'api.pms',
+    'api.tms',
 ]
 
 MIDDLEWARE = [

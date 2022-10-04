@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+
+from pickle import TRUE
+from django.db import models
+from api.utils.models import CoreModel, table_prefix
+
+"""产品对象"""
+class Product(CoreModel):
+    owner = models.ForeignKey(to='system.Users', related_name="pms_product", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
+    name = models.CharField(max_length=128,verbose_name="产品名称", help_text="产品名称")
+    number = models.CharField(unique=True, max_length=128,verbose_name="产品编号", help_text="产品编号")
+    type = models.CharField(max_length=128, default="0", verbose_name="产品类型", help_text="产品类型")
+    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="产品描述", help_text="产品描述")
+
+    class Meta:
+        db_table = table_prefix + "pms_product"
+        verbose_name = '产品对象信息表'
+        verbose_name_plural = verbose_name
+        ordering = ('-createTime',)
+
+"""产品版本对象"""
+class Version(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="pms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="pms_version", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
+    parent = models.ForeignKey(to='Version', related_name="pms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
+    name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
+    type = models.CharField(max_length=128, default="B", verbose_name="版本类型", help_text="版本类型")
+    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="版本描述", help_text="版本描述")
+
+    class Meta:
+        db_table = table_prefix + "pms_version"
+        verbose_name = '产品版本信息表'
+        verbose_name_plural = verbose_name
+        ordering = ('-createTime',)
+
+"""产品模块对象"""
+class Module(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="pms_module", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="pms_module", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    parent = models.ForeignKey(to='Module', related_name="pms_module", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    name = models.CharField(unique=True, max_length=128, verbose_name="模块名称", help_text="模块名称")
+    desc = models.TextField(verbose_name="模块描述", help_text="模块描述")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+
+    class Meta:
+        db_table = table_prefix + "pms_module"
+        verbose_name = '产品模块信息表'
+        verbose_name_plural = verbose_name
+        ordering = ('-createTime',)
+
+"""产品需求对象"""
+class Requirement(CoreModel):
+    product = models.ForeignKey(to='Product', related_name="pms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    version = models.ManyToManyField(to='Version', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联版本", help_text="关联版本")
+    requirement = models.ManyToManyField(to='Requirement', related_name="pms_related_requirement", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
+    module = models.ManyToManyField(to='Module', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联模块", help_text="关联模块")
+    testcase = models.ManyToManyField(to='TestCase', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
+    bug = models.ManyToManyField(to='Bug', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
+    owner = models.ForeignKey(to='system.Users', related_name="pms_requirement", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    parent = models.ForeignKey(to='Requirement', related_name="pms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
+    name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
+    desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+
+    class Meta:
+        db_table = table_prefix + "pms_requirement"
+        verbose_name = '测试环境信息表'
+        verbose_name_plural = verbose_name
+        ordering = ('-createTime',)
