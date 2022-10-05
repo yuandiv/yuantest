@@ -8,6 +8,21 @@
       v-show="showSearch"
       label-width="68px"
     >
+      <el-form-item label="产品名称" prop="product">
+        <el-select
+          @focus="getProductList"
+          v-model="queryParams.product"
+          placeholder="请选择产品名称"
+          clearable
+        >
+          <el-option
+            v-for="item in productList"
+            :key="item.id"
+            :label="item.name"
+            :value="item.id"
+          />
+        </el-select>
+      </el-form-item>
       <el-form-item label="模块名称" prop="name">
         <el-input
           v-model="queryParams.name"
@@ -97,7 +112,7 @@
     >
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column
-        label="模块编号"
+        label="ID"
         width="100"
         align="center"
         prop="id"
@@ -209,12 +224,7 @@
       v-model="open"
       :form="form"
       :title="title"
-      :rules="rules"
-      :dicts="dicts"
-      :visibles="visibles"
-      :ownerList="ownerList"
-      :parentList="parentList"
-      @submitForm="submitForm"
+      @submit="submit"
       @cancel="cancel"
     ></add-module>
   </div>
@@ -228,30 +238,20 @@ import {
   addModule,
   updateModule,
 } from "@/api/pms/module";
-import { listUser } from "@/api/system/user";
+import { listProduct } from "@/api/pms/product";
 import AddModule from "./components/AddModule";
 
 export default {
   name: "Module",
   components: { AddModule },
   data() {
-    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
+    const dicts = this.useDict("sys_normal_disable");
     const queryParams = ref({
       page: 1,
       limit: 10,
+      product: undefined,
       name: undefined,
       status: undefined,
-    });
-    const visibles = ref({
-      name: true,
-      owner: true,
-      priority: true,
-      parent: true,
-      desc: true,
-      remark: true,
-    });
-    const rules = ref({
-      name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
     });
     const columns = ref([
       { key: 0, label: `模块编号`, visible: true },
@@ -268,36 +268,22 @@ export default {
       open: false,
       title: "",
       total: 0,
-      rules: rules,
       dicts: dicts,
       single: true,
       columns: columns,
       loading: true,
-      visibles: visibles,
       multiple: true,
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
       labelPosition: "top",
-      activeNames: "1",
       ownerList: [],
       parentList: [],
+      productList: [],
       moduleList: [],
     };
   },
   methods: {
-    /** 表单重置 */
-    reset() {
-      this.form = {
-        id: undefined,
-        name: undefined,
-        type: undefined,
-        desc: undefined,
-        remark: undefined,
-      };
-      this.resetForm("addRef");
-    },
-
     /** 查询列表 */
     getList() {
       this.loading = true;
@@ -310,17 +296,10 @@ export default {
       );
     },
 
-    /** 获取用户列表 */
-    getOwner() {
-      listUser().then((response) => {
-        this.owner = response.data.rows;
-      });
-    },
-
-    /** 获取需求列表 */
-    getParentList() {
-      listModule().then((response) => {
-        this.parentList = response.data.rows;
+    /** 获取产品列表 */
+    getProductList() {
+      listProduct().then((response) => {
+        this.productList = response.data.rows;
       });
     },
 
@@ -344,42 +323,14 @@ export default {
       this.multiple = !selection.length;
     },
 
-    /** 更多操作触发 */
-    handleCommand(command, row) {
-      switch (command) {
-        case "handleAdd":
-          handleAdd(row);
-          break;
-        case "handleUpdate":
-          handleUpdate(row);
-          break;
-        case "handleDelete":
-          handleDelete(row);
-          break;
-        default:
-          break;
-      }
-    },
-
     /** 新增按钮操作 */
     handleAdd() {
-      // this.reset();
       this.open = true;
       this.title = "添加模块";
-      this.getOwnerList();
-      this.getParentList();
-    },
-
-    /** 取消按钮 */
-    cancel() {
-      this.open = false;
-      this.reset();
     },
 
     /** 修改按钮操作 */
     handleUpdate(row) {
-      this.reset();
-      this.getOwner();
       const id = row.id || this.ids;
       getModule(id).then((response) => {
         this.form = response.data;
@@ -404,7 +355,7 @@ export default {
     },
 
     /** 提交按钮 */
-    submitForm() {
+    submit() {
       this.$refs.moduleRef.validate((valid) => {
         if (valid) {
           if (this.form.id != undefined) {
@@ -414,7 +365,6 @@ export default {
               this.getList();
             });
           } else {
-            this.form.product = this.$route.params.id;
             addModule(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
               this.open = false;
@@ -425,16 +375,13 @@ export default {
       });
     },
 
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then((response) => {
-        this.ownerList = response.data.rows;
-      });
+    /** 取消按钮 */
+    cancel() {
+      this.open = false;
     },
   },
 
   mounted() {
-    this.getOwnerList();
     this.getList();
   },
 };

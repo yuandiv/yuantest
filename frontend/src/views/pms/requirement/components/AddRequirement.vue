@@ -109,10 +109,10 @@
               clearable
             >
               <el-option
-                v-for="k in parentList"
-                :key="k.id"
-                :label="k.name"
-                :value="k.id"
+                v-for="item in parentList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
               />
             </el-select>
           </el-form-item>
@@ -170,6 +170,17 @@
       </el-row>
       <el-row>
         <el-col :span="24">
+          <el-form-item label="验收标准" prop="criteria">
+            <el-input
+              v-model="form.criteria"
+              type="textarea"
+              placeholder="请输入标准"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"
@@ -195,7 +206,7 @@ import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
 export default {
-  name: "AddItem",
+  name: "AddRequirement",
   components: {},
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
@@ -208,7 +219,10 @@ export default {
       priority: [
         { required: true, message: "优先级不能为空", trigger: "blur" },
       ],
-      desc: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+      desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
+      criteria: [
+        { required: true, message: "验收标准不能为空", trigger: "blur" },
+      ],
     });
     return {
       rules: rules,

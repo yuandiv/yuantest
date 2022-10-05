@@ -62,6 +62,7 @@ class Requirement(CoreModel):
     parent = models.ForeignKey(to='Requirement', related_name="pms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
+    criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
 
     class Meta:
