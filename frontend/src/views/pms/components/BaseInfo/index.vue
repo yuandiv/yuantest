@@ -1,0 +1,154 @@
+<template>
+  <div>
+    <el-form
+      ref="baseInfoRef"
+      :model="form"
+      :rules="rules"
+      :label-position="labelPosition"
+      size="default"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col :span="11">
+          <el-form-item label="名称" prop="name" v-if="visibles.name">
+            <el-input v-model="form.name" placeholder="请输入名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="2" class="text-center">
+          <span class="text-gray-500" />
+        </el-col>
+        <el-col :span="11">
+          <el-form-item label="负责人" prop="owner" v-if="visibles.owner">
+            <el-select
+              v-model="form.owner"
+              style="width: 100%"
+              placeholder="请选择负责人"
+              clearable
+            >
+              <el-option
+                v-for="item in ownerList"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="11">
+          <el-form-item label="优先级" prop="priority" v-if="visibles.priority">
+            <el-select
+              v-model="form.priority"
+              style="width: 100%"
+              placeholder="请选择优先级"
+              clearable
+            >
+              <el-option
+                v-for="dict in dicts['sys_priority_level']"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span="2" class="text-center">
+          <span class="text-gray-500" />
+        </el-col>
+        <el-col :span="11">
+          <el-form-item label="父节点" prop="parent" v-if="visibles.parent">
+            <el-select
+              v-model="form.parent"
+              style="width: 100%"
+              placeholder="请选择父节点"
+              clearable
+            >
+              <el-option
+                v-for="k in parentList"
+                :key="k.id"
+                :label="k.name"
+                :value="k.id"
+              />
+            </el-select>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="描述" prop="desc" v-if="visibles.desc">
+            <el-input
+              v-model="form.desc"
+              type="textarea"
+              placeholder="请输入描述"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark" v-if="visibles.remark">
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              placeholder="请输入内容"
+            ></el-input>
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-form>
+    <div style="display: flex; justify-content: center; align-items: center">
+      <el-button type="primary" @click="$emit('submitForm')">保 存</el-button>
+    </div>
+  </div>
+</template>
+<script>
+export default {
+  name: "BaseInfo",
+  components: {},
+  data() {
+    return {
+      labelPosition: "top",
+    };
+  },
+  props: {
+    form: {
+      type: Object,
+      default: {},
+    },
+    title: {
+      type: String,
+      default: "",
+    },
+    rules: {
+      type: Object,
+      default: {},
+    },
+    dicts: {
+      type: Object,
+      default: {},
+    },
+    visibles: {
+      type: Object,
+      default: {},
+    },
+    ownerList: {
+      type: Array,
+      default: [],
+    },
+    parentList: {
+      type: Array,
+      default: [],
+    },
+  },
+  emits: ["submitForm"],
+  methods: {
+    /** 表单验证 */
+    validate(callback) {
+      this.$refs.baseInfoRef.validate((valid) => {
+        callback(valid);
+      });
+    },
+  },
+};
+</script>

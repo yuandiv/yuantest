@@ -131,100 +131,100 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/ptms/product-info',
+    path: '/pms/product-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:product:list'],
+    permissions: ['pms:product:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/product/info'),
+        component: () => import('@/views/pms/product/info'),
         name: 'ProductInfo',
-        meta: { title: '产品详情', activeMenu: '/ptms/product' }
+        meta: { title: '产品详情', activeMenu: '/pms/product' }
       }
     ]
   },
   {
-    path: '/ptms/requirement-info',
+    path: '/pms/requirement-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:requirement:list'],
+    permissions: ['pms:requirement:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/requirement/info'),
+        component: () => import('@/views/pms/requirement/info'),
         name: 'RequirementInfo',
-        meta: { title: '需求详情', activeMenu: '/ptms/requirement' }
+        meta: { title: '需求详情', activeMenu: '/pms/requirement' }
       }
     ]
   },
   {
-    path: '/ptms/module-info',
+    path: '/pms/module-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:module:list'],
+    permissions: ['pms:module:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/module/info'),
+        component: () => import('@/views/pms/module/info'),
         name: 'ModuleInfo',
-        meta: { title: '模块详情', activeMenu: '/ptms/module' }
+        meta: { title: '模块详情', activeMenu: '/pms/module' }
       }
     ]
   },
   {
-    path: '/ptms/version-info',
+    path: '/pms/version-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:version:list'],
+    permissions: ['pms:version:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/version/info'),
+        component: () => import('@/views/pms/version/info'),
         name: 'VersionInfo',
-        meta: { title: '版本详情', activeMenu: '/ptms/version' }
+        meta: { title: '版本详情', activeMenu: '/pms/version' }
       }
     ]
   },
   {
-    path: '/ptms/plan-info',
+    path: '/tms/plan-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:plan:list'],
+    permissions: ['tms:plan:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/plan/info'),
+        component: () => import('@/views/tms/plan/info'),
         name: 'PlanInfo',
-        meta: { title: '计划详情', activeMenu: '/ptms/plan' }
+        meta: { title: '计划详情', activeMenu: '/tms/plan' }
       }
     ]
   },
   {
-    path: '/ptms/library-info',
+    path: '/tms/library-info',
     component: Layout,
     hidden: true,
-    permissions: ['ptms:library:list'],
+    permissions: ['tms:library:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/ptms/library/info'),
+        component: () => import('@/views/tms/library/info'),
         name: 'LibraryInfo',
-        meta: { title: '用例库详情', activeMenu: '/ptms/library' }
+        meta: { title: '用例库详情', activeMenu: '/tms/library' }
       }
     ]
   },
   {
-    path: '/ptms/log-testlog',
+    path: '/ems/log-testlog',
     component: Layout,
     hidden: true,
-    permissions: ['pfms:log:list'],
+    permissions: ['ems:log:list'],
     children: [
       {
         path: 'index',
-        component: () => import('@/views/pfms/log/testlog'),
+        component: () => import('@/views/ems/log/testlog'),
         name: 'TestLog',
-        meta: { cache: false, title: '日志详情', activeMenu: '/pfms/log' }
+        meta: { cache: false, title: '日志详情', activeMenu: '/ems/log' }
       }
     ]
   },

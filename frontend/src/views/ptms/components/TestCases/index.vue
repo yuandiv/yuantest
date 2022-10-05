@@ -51,7 +51,7 @@
                   plain
                   icon="Plus"
                   @click="handleAdd"
-                  v-hasPermi="['ptms:testcase:add']"
+                  v-hasPermi="['tms:testcase:add']"
                   >新增用例
                 </el-button>
               </el-col>
@@ -149,7 +149,7 @@
               >
                 <template #default="scope">
                   <dict-tag
-                    :options="ptms_testcase_type"
+                    :options="tms_testcase_type"
                     :value="scope.row.type"
                   />
                 </template>
@@ -209,7 +209,7 @@
                       type="text"
                       icon="Edit"
                       @click="handleUpdate(scope.row)"
-                      v-hasPermi="['ptms:testcase:edit']"
+                      v-hasPermi="['tms:testcase:edit']"
                     ></el-button>
                   </el-tooltip>
                   <el-tooltip content="删除" placement="top">
@@ -217,7 +217,7 @@
                       type="text"
                       icon="Delete"
                       @click="handleDelete(scope.row)"
-                      v-hasPermi="['ptms:testcase:remove']"
+                      v-hasPermi="['tms:testcase:remove']"
                     ></el-button>
                   </el-tooltip>
                 </template>
@@ -244,9 +244,9 @@ import {
   delTestCase,
   addTestCase,
   updateTestCase,
-} from "@/api/ptms/testcase";
+} from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
-import { treeselect as getModuleTree } from "@/api/ptms/module";
+import { treeselect as getModuleTree } from "@/api/tms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 
@@ -254,7 +254,7 @@ export default {
   name: "TestCases",
   components: { Splitpanes, Pane },
   data() {
-    const dicts = this.useDict("ptms_testcase_type", "sys_normal_disable");
+    const dicts = this.useDict("tms_testcase_type", "sys_normal_disable");
     const queryParams = ref({
       page: 1,
       limit: 10,

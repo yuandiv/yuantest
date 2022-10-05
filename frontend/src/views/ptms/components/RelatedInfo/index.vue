@@ -99,9 +99,9 @@
   </div>
 </template>
   <script>
-import { listRequirement } from "@/api/ptms/requirement";
-import { listVersion } from "@/api/ptms/version";
-import { listModule } from "@/api/ptms/module";
+import { listRequirement } from "@/api/pms/requirement";
+import { listVersion } from "@/api/pms/version";
+import { listModule } from "@/api/pms/module";
 export default {
   name: "BaseInfo",
   components: {},

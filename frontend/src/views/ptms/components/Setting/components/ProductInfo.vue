@@ -20,7 +20,7 @@
         <el-col :span="24">
           <el-form-item label="产品类型" prop="type" style="width:30%">
             <el-select v-model="form.type" style="width:100%" placeholder="请选择产品类型" clearable>
-              <el-option v-for="dict in dicts['ptms_product_type']" :key="dict.value" :label="dict.label"
+              <el-option v-for="dict in dicts['pms_product_type']" :key="dict.value" :label="dict.label"
                 :value="dict.value" />
             </el-select>
           </el-form-item>
@@ -54,7 +54,7 @@
           <el-form-item label="删除产品" prop="remark">
             <el-card style="width:100%">
               <el-label>如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label>
-              <el-button type="danger" style="float:right;" @click="handleDelete" v-hasPermi="['ptms:product:remove']">
+              <el-button type="danger" style="float:right;" @click="handleDelete" v-hasPermi="['pms:product:remove']">
                 删除</el-button>
             </el-card>
           </el-form-item>
@@ -65,14 +65,14 @@
   </div>
 </template>
 <script>
-import { getProduct, delProduct, updateProduct } from "@/api/ptms/product";
+import { getProduct, delProduct, updateProduct } from "@/api/pms/product";
 import { listUser } from "@/api/system/user";
 export default {
   name: "ProductInfo",
   components: {},
   data() {
     const dicts = this.useDict(
-      "ptms_product_type",
+      "pms_product_type",
       "sys_normal_disable"
     );
     const rules = ref({
