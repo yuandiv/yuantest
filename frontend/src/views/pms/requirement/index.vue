@@ -1,64 +1,27 @@
 <template>
   <div class="app-container">
     <!--对象搜索树型列表-->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <el-select
-          @focus="getProductList"
-          v-model="queryParams.product"
-          placeholder="请选择产品名称"
-          clearable
-        >
-          <el-option
-            v-for="item in productList"
-            :key="item.id"
-            :label="item.name"
-            :value="item.id"
-          />
+        <el-select @focus="getProductList" v-model="queryParams.product" placeholder="请选择产品名称" clearable>
+          <el-option v-for="item in productList" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="需求名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入需求名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="需求状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择需求状态"
-          clearable
-        >
-          <el-option
-            v-for="dict in dicts['sys_normal_disable']"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.status" placeholder="请选择需求状态" clearable>
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -66,143 +29,65 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['pms:requirement:add']"
-          >新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:requirement:add']">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['pms:requirement:edit']"
-          >修改</el-button
-        >
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['pms:requirement:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['pms:requirement:remove']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['pms:requirement:remove']">删除</el-button>
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      ></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table
-      v-loading="loading"
-      :data="requirementList"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column
-        label="ID"
-        width="100"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-        sortable
-      />
-      <el-table-column
-        label="需求名称"
-        align="center"
-        prop="name"
-        v-if="columns[1].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
+      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="优先级" width="100" align="center" prop="product" v-if="columns[1].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable>
         <template #default="scope">
-          <router-link
-            :to="'/pms/requirement-info/index/' + scope.row.id"
-            class="link-type"
-          >
+          <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column
-        label="需求描述"
-        align="center"
-        prop="desc"
-        v-if="columns[2].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="状态"
-        align="center"
-        prop="status"
-        v-if="columns[3].visible"
-        sortable
-      >
+      <el-table-column label="所属产品" width="100" align="center" prop="product" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="所属模块" align="center" prop="module" v-if="columns[4].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
-          <dict-tag
-            :options="dicts['sys_normal_disable']"
-            :value="scope.row.status"
-          />
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="createTime"
-        v-if="columns[4].visible"
-        sortable
-        width="160"
-      >
+      <el-table-column label="创建人" align="center" prop="creator" v-if="columns[7].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" sortable width="160">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[5].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
+        sortable />
 
-      <el-table-column
-        label="操作"
-        align="center"
-        width="200"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button
-              type="text"
-              icon="Edit"
-              @click="handleUpdate(scope.row)"
-              v-hasPermi="['pms:requirement:edit']"
-            >
+            <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['pms:requirement:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button
-              type="text"
-              icon="Delete"
-              @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:requirement:remove']"
-            >
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:requirement:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -210,23 +95,12 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-requirement
-      ref="requirementRef"
-      v-model="open"
-      :form="form"
-      :title="title"
-      @submit="submit"
-      @cancel="cancel"
-    ></add-requirement>
+    <add-requirement ref="requirementRef" v-model="open" :form="form" :title="title" @submit="submit" @cancel="cancel">
+    </add-requirement>
   </div>
 </template>
 
@@ -254,12 +128,16 @@ export default {
       status: undefined,
     });
     const columns = ref([
-      { key: 0, label: `需求编号`, visible: true },
-      { key: 1, label: `需求名称`, visible: true },
-      { key: 2, label: `需求描述`, visible: false },
-      { key: 3, label: `状态`, visible: true },
-      { key: 4, label: `创建时间`, visible: true },
-      { key: 5, label: `备注`, visible: false },
+      { key: 0, label: `ID`, visible: true },
+      { key: 1, label: `优先级`, visible: true },
+      { key: 2, label: `需求名称`, visible: true },
+      { key: 3, label: `所属产品`, visible: true },
+      { key: 4, label: `所属模块`, visible: true },
+      { key: 5, label: `类别`, visible: true },
+      { key: 6, label: `状态`, visible: true },
+      { key: 7, label: `创建人`, visible: true },
+      { key: 8, label: `创建时间`, visible: true },
+      { key: 9, label: `备注`, visible: false },
     ]);
 
     return {
@@ -351,7 +229,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => {});
+        .catch(() => { });
     },
 
     /** 提交按钮 */

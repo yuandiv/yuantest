@@ -217,13 +217,13 @@
       <el-table-column
         label="操作日期"
         align="center"
-        prop="createTime"
+        prop="create_time"
         width="180"
         v-if="columns[9].visible"
         sortable
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column

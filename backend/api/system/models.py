@@ -24,7 +24,7 @@ class Users(AbstractUser, CoreModel):
         db_table = table_prefix + "system_users"
         verbose_name = '用户表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 class Post(CoreModel):
     name = models.CharField(null=False, max_length=64,verbose_name="岗位名称", help_text="岗位名称")
@@ -146,7 +146,7 @@ class WhiteList(CoreModel):
         db_table = table_prefix + "system_whitelist"
         verbose_name = '接口白名单'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 class LoginLog(CoreModel):
     LOGIN_TYPE_CHOICES = (
@@ -174,7 +174,7 @@ class LoginLog(CoreModel):
         db_table = table_prefix + 'system_loginlog'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 class OperLog(CoreModel):
     modular = models.CharField(max_length=64, verbose_name="请求模块", null=True, blank=True, help_text="请求模块")
@@ -192,7 +192,7 @@ class OperLog(CoreModel):
         db_table = table_prefix + 'system_operlog'
         verbose_name = '操作日志'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 def media_file_name(instance, filename):
     h = instance.md5sum
@@ -216,7 +216,7 @@ class FileList(CoreModel):
         db_table = table_prefix + 'system_filelist'
         verbose_name = '文件管理'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 class Notice(CoreModel):
     title = models.CharField(max_length=64, verbose_name="公告标题", help_text="公告标题")

@@ -17,7 +17,7 @@ class TestLog(CoreModel):
         db_table = table_prefix + "ems_testlog"
         verbose_name = '用例执行结果表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """测试任务管理"""
 class Job(CoreModel):
@@ -42,7 +42,7 @@ class Job(CoreModel):
         db_table = table_prefix + "ems_job"
         verbose_name = '任务管理表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """执行日志管理"""
 class JobLog(CoreModel):
@@ -54,4 +54,4 @@ class JobLog(CoreModel):
         db_table = table_prefix + "ems_joblog"
         verbose_name = '执行日志表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)

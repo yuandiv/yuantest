@@ -146,11 +146,11 @@
       <el-table-column
         label="创建时间"
         align="center"
-        prop="createTime"
+        prop="create_time"
         width="180"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column

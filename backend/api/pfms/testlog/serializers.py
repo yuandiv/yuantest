@@ -35,4 +35,4 @@ class TestLogExportSerializer(CustomModelSerializer):
     class Meta:
         model = PFTestLog
         fields = ('tcNumber', 'protoName', 'fieldName', 'sdx', 'pcap', 'rule', 'expect', 'actual',
-                  'status', 'createTime', 'startTime', 'endTime', 'remark')
+                  'status', 'create_time', 'startTime', 'endTime', 'remark')

@@ -155,13 +155,13 @@
       <el-table-column
         label="访问时间"
         align="center"
-        prop="createTime"
+        prop="create_time"
         sortable="custom"
         :sort-orders="['descending', 'ascending']"
         width="180"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
     </el-table>

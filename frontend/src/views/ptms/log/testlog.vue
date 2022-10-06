@@ -166,13 +166,13 @@
       <el-table-column
         label="初始化时间"
         align="center"
-        prop="createTime"
+        prop="create_time"
         v-if="columns[6].visible"
         sortable
         width="160"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column

@@ -26,7 +26,7 @@ class Bug(CoreModel):
         db_table = table_prefix + "tms_bug"
         verbose_name = '产品缺陷信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """测试用例库管理"""
 class Library(CoreModel):
@@ -39,7 +39,7 @@ class Library(CoreModel):
         db_table = table_prefix + "tms_library"
         verbose_name = '测试用例库信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """测试用例管理"""
 class TestCase(CoreModel):
@@ -62,7 +62,7 @@ class TestCase(CoreModel):
         db_table = table_prefix + "tms_testcase"
         verbose_name = '测试用例信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 # """测试日志管理"""
 # class TestLog(CoreModel):
@@ -77,7 +77,7 @@ class TestCase(CoreModel):
 #         db_table = table_prefix + "tms_testlog"
 #         verbose_name = '用例执行结果表'
 #         verbose_name_plural = verbose_name
-#         ordering = ('-createTime',)
+#         ordering = ('-create_time',)
 
 # """测试场景管理"""
 # class Scene(CoreModel):
@@ -90,7 +90,7 @@ class TestCase(CoreModel):
 #         db_table = table_prefix + "tms_scene"
 #         verbose_name = '测试用例信息表'
 #         verbose_name_plural = verbose_name
-#         ordering = ('-createTime',)   
+#         ordering = ('-create_time',)   
 
 """测试计划管理"""
 class Plan(CoreModel):
@@ -104,4 +104,4 @@ class Plan(CoreModel):
         db_table = table_prefix + "tms_plan"
         verbose_name = '测试计划管理表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)

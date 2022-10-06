@@ -16,7 +16,7 @@ class Product(CoreModel):
         db_table = table_prefix + "pms_product"
         verbose_name = '产品对象信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """产品版本对象"""
 class Version(CoreModel):
@@ -31,7 +31,7 @@ class Version(CoreModel):
         db_table = table_prefix + "pms_version"
         verbose_name = '产品版本信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """产品模块对象"""
 class Module(CoreModel):
@@ -46,7 +46,7 @@ class Module(CoreModel):
         db_table = table_prefix + "pms_module"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """产品需求对象"""
 class Requirement(CoreModel):
@@ -69,4 +69,4 @@ class Requirement(CoreModel):
         db_table = table_prefix + "pms_requirement"
         verbose_name = '测试环境信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)

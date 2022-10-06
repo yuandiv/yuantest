@@ -169,13 +169,13 @@
       <el-table-column
         label="创建时间"
         align="center"
-        prop="createTime"
+        prop="create_time"
         v-if="columns[6].visible"
         sortable
         width="160"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
@@ -466,7 +466,7 @@
               jobGroupFormat(form)
             }}</el-form-item>
             <el-form-item label="创建时间：">{{
-              form.createTime
+              form.create_time
             }}</el-form-item>
           </el-col>
         </el-row>

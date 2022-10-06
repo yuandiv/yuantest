@@ -13,7 +13,7 @@ class Protocol(CoreModel):
         db_table = table_prefix + "pfms_protocol"
         verbose_name = '协议信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """协议字典"""
 class ProtocolField(CoreModel):
@@ -33,7 +33,7 @@ class ProtocolField(CoreModel):
         db_table = table_prefix + "pfms_protocol_field"
         verbose_name = '字段信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """任务管理"""
 class PFJob(CoreModel):
@@ -56,7 +56,7 @@ class PFJob(CoreModel):
         db_table = table_prefix + "pfms_job"
         verbose_name = '任务管理表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """任务日志管理"""
 class PFJobLog(CoreModel):
@@ -68,7 +68,7 @@ class PFJobLog(CoreModel):
         db_table = table_prefix + "pfms_joblog"
         verbose_name = '执行日志表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """测试用例管理"""
 class PFTestCase(CoreModel):
@@ -85,7 +85,7 @@ class PFTestCase(CoreModel):
         db_table = table_prefix + "pfms_testcase"
         verbose_name = '测试用例信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)
 
 """用例执行结果管理"""
 class PFTestLog(CoreModel):
@@ -100,4 +100,4 @@ class PFTestLog(CoreModel):
         db_table = table_prefix + "pfms_testlog"
         verbose_name = '用例执行结果表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)

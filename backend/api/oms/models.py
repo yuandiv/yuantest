@@ -19,4 +19,4 @@ class Device(CoreModel):
         db_table = table_prefix + "dms_device"
         verbose_name = '测试环境信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-createTime',)
+        ordering = ('-create_time',)

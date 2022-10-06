@@ -53,7 +53,7 @@ class UserViewSet(CustomModelViewSet):
             "user": {
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
-                'createTime': user.createTime,
+                'create_time': user.create_time,
                 'delFlag': '0',
                 'email': user.email,
                 'last_login': user.last_login,

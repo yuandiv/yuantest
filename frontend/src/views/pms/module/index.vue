@@ -127,14 +127,6 @@
         :show-overflow-tooltip="true"
         sortable
       >
-        <template #default="scope">
-          <router-link
-            :to="'/pms/module-info/index/' + scope.row.id"
-            class="link-type"
-          >
-            <span>{{ scope.row.name }}</span>
-          </router-link>
-        </template>
       </el-table-column>
       <el-table-column
         label="模块描述"
@@ -161,13 +153,13 @@
       <el-table-column
         label="创建时间"
         align="center"
-        prop="createTime"
+        prop="create_time"
         v-if="columns[4].visible"
         sortable
         width="160"
       >
         <template #default="scope">
-          <span>{{ parseTime(scope.row.createTime) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
