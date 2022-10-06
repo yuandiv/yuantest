@@ -15,3 +15,11 @@ class RequirementSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
     
+class RequirementCreateUpdateSerializer(CustomModelSerializer):
+    """
+    执行日志-序列化器
+    """
+    class Meta:
+        model = Requirement
+        fields = "__all__"
+        read_only_fields = ["id"]

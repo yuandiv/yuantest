@@ -57,9 +57,9 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="100" align="center" prop="product" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module" v-if="columns[4].visible" :show-overflow-tooltip="true"
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />

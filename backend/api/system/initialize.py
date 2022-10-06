@@ -28,16 +28,6 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": 1,
                 "id": 1,
-                "name": "系统状态",
-                "type": "sys_common_status",
-                "remark": "系统状态列表"
-            },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "id": 2,
                 "name": "系统开关",
                 "type": "sys_normal_disable",
                 "remark": "系统开关列表"
@@ -47,7 +37,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 3,
+                "id": 2,
                 "name": "系统是否",
                 "type": "sys_yes_no",
                 "remark": "系统是否列表"
@@ -57,7 +47,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 4,
+                "id": 3,
                 "name": "用户性别",
                 "type": "sys_user_sex",
                 "remark": "用户性别列表"
@@ -67,10 +57,20 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 5,
+                "id": 4,
                 "name": "菜单状态",
                 "type": "sys_show_hide",
-                "remark": "菜单状态列表"
+                "remark": "菜单显示与隐藏状态列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 5,
+                "name": "优先级",
+                "type": "sys_priority_level",
+                "remark": "优先级列表"
             },
             {
                 "dept_belong_id": 1,
@@ -78,6 +78,20 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": 1,
                 "id": 6,
+                "name": "系统状态",
+                "type": "sys_common_status",
+                "remark": "系统状态列表"
+            },
+            
+            
+            
+            
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 7,
                 "name": "任务状态",
                 "type": "sys_job_status",
                 "remark": "任务状态列表"
@@ -87,7 +101,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 7,
+                "id": 8,
                 "name": "任务分组",
                 "type": "sys_job_group",
                 "remark": "任务分组列表"
@@ -132,16 +146,7 @@ class Initialize(CoreInitialize):
                 "type": "sys_oper_type",
                 "remark": "操作类型列表"
             },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "id": 12,
-                "name": "优先级",
-                "type": "sys_priority_level",
-                "remark": "优先级列表"
-            },
+            
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -2008,11 +2013,9 @@ class Initialize(CoreInitialize):
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 
-
 def main(reset=False):
     Initialize(reset).run()
     pass
-
 
 if __name__ == '__main__':
     main()

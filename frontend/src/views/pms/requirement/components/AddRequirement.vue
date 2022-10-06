@@ -14,7 +14,7 @@
           <el-form-item label="所属产品" prop="product">
             <el-select
               @focus="getProductList"
-              v-model="form.product"
+              v-model="form.product_name"
               style="width: 100%"
               placeholder="请选择所属产品"
               clearable
@@ -35,7 +35,7 @@
           <el-form-item label="所属模块" prop="module">
             <el-select
               @focus="getModuleList"
-              v-model="form.module"
+              v-model="form.module_name"
               style="width: 100%"
               placeholder="请选择所属模块"
               clearable

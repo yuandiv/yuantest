@@ -53,10 +53,10 @@
             <el-tab-pane label="基本信息" name="first">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="所属产品">{{
-                this.requirementData.product
+                this.requirementData.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属模块">{{
-                this.requirementData.module
+                this.requirementData.module_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="优先级">{{
                 this.requirementData.priority
