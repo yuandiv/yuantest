@@ -52,19 +52,20 @@ class Module(CoreModel):
 class Requirement(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     module = models.ForeignKey(to='Module', related_name="pms_requirement", on_delete=models.CASCADE, db_constraint=False, verbose_name="模块信息", help_text="模块信息")
-    version = models.ManyToManyField(to='Version', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联版本", help_text="关联版本")
-    requirement = models.ManyToManyField(to='Requirement', related_name="pms_related_requirement", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
-    testcase = models.ManyToManyField(to='tms.TestCase', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
-    bug = models.ManyToManyField(to='tms.Bug', related_name="pms_related_requirement", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
-    # assignTo = models.ForeignKey(to='system.Users', related_name="pms_requirement_assignTo", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="分配给", help_text="分配给")    
-    # reviewer = models.ForeignKey(to='system.Users', related_name="pms_requirement_reviewer", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="评审人", help_text="评审人")   
-    # closer = models.ForeignKey(to='system.Users', related_name="pms_requirement_closer", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="关闭者", help_text="关闭者")    
+    versions = models.ManyToManyField(to='Version', related_name="pms_requirement", blank=True, db_constraint=False,  verbose_name="关联版本", help_text="关联版本")
+    requirements = models.ManyToManyField(to='Requirement', related_name="pms_requirement_requirements", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
+    testcases = models.ManyToManyField(to='tms.TestCase', related_name="pms_requirement", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
+    bugs = models.ManyToManyField(to='tms.Bug', related_name="pms_requirement", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
+    assigned = models.ForeignKey(to='system.Users', related_name="pms_requirement_assigned", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="分配给", help_text="分配给")    
+    reviewer = models.ForeignKey(to='system.Users', related_name="pms_requirement_reviewer", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="评审人", help_text="评审人")      
     parent = models.ForeignKey(to='Requirement', related_name="pms_requirement", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
+    cfrom = models.CharField(max_length=50, default="0", verbose_name="需求来源", help_text="需求来源")
+    type = models.CharField(max_length=50, default="0", verbose_name="需求类型", help_text="需求类型")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")
-    priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
-
+    
     class Meta:
         db_table = table_prefix + "pms_requirement"
         verbose_name = '测试环境信息表'

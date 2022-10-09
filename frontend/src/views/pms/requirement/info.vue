@@ -3,8 +3,12 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:requirement:add']">返回
+        <el-button type="primary" plain icon="Plus" @click="handleClose" v-hasPermi="['pms:requirement:add']">返回
         </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['pms:requirement:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
@@ -16,7 +20,15 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['pms:requirement:remove']">添加用例</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['pms:requirement:remove']">关闭</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['pms:requirement:remove']">删除</el-button>
       </el-col>
     </el-row>
 
@@ -117,8 +129,10 @@ export default {
   name: "RequirementInfo",
   components: {},
   data() {
+    const dicts = this.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
     return {
       form: {},
+      dicts: dicts,
       loading: true,
       activeNameA: "first",
       activeNameB: "first",
@@ -134,6 +148,12 @@ export default {
         this.requirementData = response.data;
         this.loading = false;
       });
+    },
+    
+    /** 返回按钮操作 */
+    handleClose() {
+      const obj = { path: "/pms/requirement" };
+      this.$tab.closeOpenPage(obj);
     },
   },
   mounted() {

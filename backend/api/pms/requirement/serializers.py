@@ -8,8 +8,8 @@ class RequirementSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
-    product_name = serializers.SlugRelatedField(slug_field="name", source="product", read_only=True)
-    module_name = serializers.SlugRelatedField(slug_field="name", source="module", read_only=True)
+    product_name = serializers.CharField(source="product.name", read_only=True)
+    module_name = serializers.CharField(source="module.name", read_only=True)
     class Meta:
         model = Requirement
         fields = "__all__"

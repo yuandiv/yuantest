@@ -32,14 +32,6 @@
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:requirement:add']">新增
         </el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['pms:requirement:edit']">修改</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['pms:requirement:remove']">删除</el-button>
-      </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
@@ -47,10 +39,15 @@
     <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="product" v-if="columns[1].visible"
-        :show-overflow-tooltip="true" sortable />
-      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true"
-        sortable>
+      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
+        </template>
+      </el-table-column>
+
+      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" sortable
+        :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
@@ -59,18 +56,23 @@
       </el-table-column>
       <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible" :show-overflow-tooltip="true"
-        sortable />
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+        :show-overflow-tooltip="true" sortable />
       <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
-        sortable />
+        sortable>
+        <template #default="scope">
+          <dict-tag :options="dicts['pms_req_type']" :value="scope.row.status" />
+        </template>
+      </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator" v-if="columns[7].visible" :show-overflow-tooltip="true"
-        sortable />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" width="160" sortable
+        :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -85,7 +87,17 @@
             <el-button type="text" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['pms:requirement:edit']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="删除" placement="top">
+          <el-tooltip content="变更" placement="top">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:requirement:remove']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="添加用例" placement="top">
+            <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:requirement:remove']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="关闭" placement="top">
             <el-button type="text" icon="Delete" @click="handleDelete(scope.row)"
               v-hasPermi="['pms:requirement:remove']">
             </el-button>
@@ -119,7 +131,7 @@ export default {
   name: "Requirement",
   components: { AddRequirement },
   data() {
-    const dicts = this.useDict("sys_normal_disable");
+    const dicts = this.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
     const queryParams = ref({
       page: 1,
       limit: 10,
@@ -155,8 +167,6 @@ export default {
       showSearch: true,
       queryParams: queryParams,
       labelPosition: "top",
-      ownerList: [],
-      parentList: [],
       productList: [],
       requirementList: [],
     };
