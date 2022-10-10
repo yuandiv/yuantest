@@ -1,7 +1,8 @@
 <template>
-  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
-    <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition"
-      :fullscreen="fullscreen" size="default" label-width="120px">
+  <Dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" :fullscreen="fullscreen"
+    width="800px" append-to-body>
+    <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      label-width="120px">
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
@@ -108,7 +109,7 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
-  </el-dialog>
+  </Dialog>
 </template>
 
 <script>
@@ -121,9 +122,10 @@ import {
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listUser } from "@/api/system/user";
+import Dialog from "@/components/Dialog"
 export default {
   name: "AddRequirement",
-  components: {},
+  components: { Dialog },
   data() {
     const dicts = this.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type");
     const rules = ref({
@@ -148,7 +150,7 @@ export default {
       rules: rules,
       dicts: dicts,
       labelPosition: "top",
-      fullscreen: true,
+      fullscreen: false,
       userList: [],
       moduleList: [],
       productList: [],
@@ -173,13 +175,13 @@ export default {
       default: 'add',
     },
   },
-  emits: ["afterSumbit",'beforeClose'],
+  emits: ["afterSumbit", 'beforeClose'],
   methods: {
-    afterSumbit(){
+    afterSumbit() {
       this.$emit('afterSumbit')
     },
 
-    beforeClose(){
+    beforeClose() {
       this.$emit('beforeClose')
     },
 
@@ -264,9 +266,9 @@ export default {
         }
       });
     },
-    
-     /** 关闭按钮事件 */
-    cancel(){
+
+    /** 关闭按钮事件 */
+    cancel() {
       this.beforeClose()
     },
   },
