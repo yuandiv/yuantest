@@ -61,7 +61,7 @@
       <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['pms_req_type']" :value="scope.row.status" />
+          <dict-tag :options="dicts['pms_req_type']" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
@@ -111,7 +111,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-requirement ref="requirementRef" v-model="open" :form="form" :title="title" @submit="submit" @cancel="cancel">
+    <add-requirement ref="requirementRef" :open="open" :title="title" :id="id" :operType="operType"
+      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-requirement>
   </div>
 </template>
@@ -119,10 +120,7 @@
 <script>
 import {
   listRequirement,
-  getRequirement,
   delRequirement,
-  addRequirement,
-  updateRequirement,
 } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AddRequirement from "./components/AddRequirement";
@@ -153,6 +151,7 @@ export default {
     ]);
 
     return {
+      id: null,
       ids: [],
       form: {},
       open: false,
@@ -163,6 +162,7 @@ export default {
       columns: columns,
       loading: true,
       multiple: true,
+      operType: 'add',
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
@@ -201,7 +201,7 @@ export default {
     resetQuery() {
       this.dateRange = [];
       this.resetForm("queryRef");
-      handleQuery();
+      this.handleQuery();
     },
 
     /** 多选框选中数据 */
@@ -213,18 +213,17 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
+      this.operType = 'add';
       this.open = true;
       this.title = "添加需求";
     },
 
     /** 修改按钮操作 */
     handleUpdate(row) {
-      const id = row.id || this.ids;
-      getRequirement(id).then((response) => {
-        this.form = response.data;
-        this.open = true;
-        this.title = "修改需求";
-      });
+      this.id = row.id || this.ids;
+      this.operType = 'update';
+      this.open = true;
+      this.title = "修改需求";
     },
 
     /** 删除按钮操作 */
@@ -242,32 +241,18 @@ export default {
         .catch(() => { });
     },
 
-    /** 提交按钮 */
-    submit() {
-      this.$refs.requirementRef.validate((valid) => {
-        if (valid) {
-          if (this.form.id != undefined) {
-            updateRequirement(this.form).then((response) => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addRequirement(this.form).then((response) => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
-        }
-      });
-    },
-
-    /** 取消新增按钮 */
-    cancel() {
+    /** 添加/修改对象后触发事件 */
+    afterSumbit() {
+      this.getList();
       this.open = false;
     },
+
+    /** 关闭添加/修改对话框前触发事件 */
+    beforeClose() {
+      this.open = false;
+    }
   },
+
   mounted() {
     this.getList();
   },

@@ -336,7 +336,6 @@ export default {
 
     /**添加模块 */
     handleAddModule() {
-      console.log("点击");
     },
 
     /** 新增按钮操作 */

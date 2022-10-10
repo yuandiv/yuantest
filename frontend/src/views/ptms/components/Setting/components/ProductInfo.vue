@@ -99,7 +99,6 @@ export default {
     },
     /** 删除按钮操作 */
     handleDelete() {
-      console.log(this.form)
       this.$modal
         .confirm('是否确认删除定时产品编号为"' + ids + '"的数据项?')
         .then(() => {

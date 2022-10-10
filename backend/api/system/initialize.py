@@ -432,7 +432,7 @@ class Initialize(CoreInitialize):
                 "sort": 2,
                 "label": "中",
                 "value": "1",
-                "tagType": "waring",
+                "tagType": "warning",
                 "tagClass": "",
                 "remark": "中优先级"
             },

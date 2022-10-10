@@ -10,21 +10,15 @@ class RequirementSerializer(CustomModelSerializer):
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
+    reviewer_name = serializers.CharField(source="reviewer.username", read_only=True)
+    parent_name = serializers.CharField(source="parent.name", read_only=True)
+    
     class Meta:
         model = Requirement
         fields = "__all__"
         read_only_fields = ["id"]
     
-class RequirementCreateSerializer(CustomModelSerializer):
-    """
-    执行日志-序列化器
-    """
-    class Meta:
-        model = Requirement
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-class RequirementUpdateSerializer(CustomModelSerializer):
+class RequirementCreateUpdateSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """

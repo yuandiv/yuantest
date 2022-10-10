@@ -330,7 +330,6 @@ export default {
     getTreeNodes() {
       getModuleTree().then((response) => {
         this.moduleOptions = response.data;
-        console.log("00000")
       });
     },
 
@@ -390,7 +389,6 @@ export default {
 
     /**添加模块 */
     handleAddModule() {
-      console.log("点击");
     },
 
     /** 新增按钮操作 */
@@ -457,7 +455,6 @@ export default {
     },
   },
   mounted() {
-    console.log("00000")
     this.getTreeNodes();
     this.getList();
   },

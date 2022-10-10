@@ -1,7 +1,7 @@
 <template>
-  <el-dialog :title="title" @open="openDialog" width="800px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" :fullscreen="fullscreen"
-      size="default" label-width="120px">
+  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition"
+      :fullscreen="fullscreen" size="default" label-width="120px">
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
@@ -104,29 +104,37 @@
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button type="primary" @click="$emit('submit')">确 定</el-button>
-        <el-button @click="$emit('cancel')">取 消</el-button>
+        <el-button type="primary" @click="submit">确 定</el-button>
+        <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script>
+import {
+  listRequirement,
+  getRequirement,
+  addRequirement,
+  updateRequirement,
+} from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
-import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
 export default {
   name: "AddRequirement",
   components: {},
   data() {
-    const dicts = this.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
+    const dicts = this.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type");
     const rules = ref({
       product: [
         { required: true, message: "产品名称不能为空", trigger: "blur" },
       ],
+      module: [
+        { required: true, message: "模块名称不能为空", trigger: "blur" },
+      ],
       name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+      reviewer: [{ required: true, message: "评审人不能为空", trigger: "blur" }],
       priority: [
         { required: true, message: "优先级不能为空", trigger: "blur" },
       ],
@@ -136,6 +144,7 @@ export default {
       ],
     });
     return {
+      form: {},
       rules: rules,
       dicts: dicts,
       labelPosition: "top",
@@ -147,26 +156,50 @@ export default {
     };
   },
   props: {
-    form: {
-      type: Object,
-      default: {},
+    id: {
+      type: Number,
+      default: null,
+    },
+    open: {
+      type: Boolean,
+      default: false,
     },
     title: {
       type: String,
       default: "",
     },
-  },
-  emits: ["submit", "cancel"],
-  methods: {
-    /** 表单验证 */
-    validate(callback) {
-      this.$refs.addRef.validate((valid) => {
-        callback(valid);
-      });
+    operType: {
+      type: String,
+      default: 'add',
     },
+  },
+  emits: ["afterSumbit",'beforeClose'],
+  methods: {
+    afterSumbit(){
+      this.$emit('afterSumbit')
+    },
+
+    beforeClose(){
+      this.$emit('beforeClose')
+    },
+
     /** 表单重置 */
-    openDialog() {
-      this.resetForm("addRef");
+    reset() {
+      this.form = {
+        id: undefined,
+        product: undefined,
+        module: undefined,
+        name: undefined,
+        reviewer: undefined,
+        priority: undefined,
+        parent: undefined,
+        cfrom: undefined,
+        type: undefined,
+        desc: undefined,
+        criteria: undefined,
+        remark: undefined,
+      };
+      this.resetForm("addRequirementRef");
     },
 
     /** 获取产品列表 */
@@ -195,6 +228,46 @@ export default {
       listRequirement().then((response) => {
         this.parentList = response.data.rows;
       });
+    },
+
+    /** 打开对话框事件 */
+    dialogOpen() {
+      switch (this.operType) {
+        case 'update':
+          getRequirement(this.id).then((response) => {
+            this.form = response.data;
+            this.productList = [{ id: this.form.product, name: this.form.product_name }]
+            this.moduleList = [{ id: this.form.module, name: this.form.module_name }]
+            this.userList = [{ id: this.form.reviewer, username: this.form.reviewer_name }]
+            this.parentList = [{ id: this.form.parent, name: this.form.parent_name }]
+          });
+        default:
+          this.reset()
+      }
+    },
+
+    /** 提交按钮事件 */
+    submit() {
+      this.$refs.addRequirementRef.validate((valid) => {
+        if (valid) {
+          if (this.form.id != undefined) {
+            updateRequirement(this.form).then((response) => {
+              this.$modal.msgSuccess("修改成功");
+              this.afterSumbit()
+            });
+          } else {
+            addRequirement(this.form).then((response) => {
+              this.$modal.msgSuccess("新增成功");
+              this.afterSumbit()
+            });
+          }
+        }
+      });
+    },
+    
+     /** 关闭按钮事件 */
+    cancel(){
+      this.beforeClose()
     },
   },
 };

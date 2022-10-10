@@ -348,7 +348,6 @@ export default {
     getTreeNodes() {
       getModuleTree().then((response) => {
         this.moduleOptions = response.data;
-        console.log("00000");
       });
     },
 
