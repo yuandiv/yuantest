@@ -1,5 +1,5 @@
 <template>
-  <Dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" :fullscreen="fullscreen"
+  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose"
     width="800px" append-to-body>
     <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
@@ -109,7 +109,7 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
-  </Dialog>
+  </el-dialog>
 </template>
 
 <script>
@@ -122,10 +122,10 @@ import {
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listUser } from "@/api/system/user";
-import Dialog from "@/components/Dialog"
+
 export default {
   name: "AddRequirement",
-  components: { Dialog },
+  components: {},
   data() {
     const dicts = this.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type");
     const rules = ref({
@@ -150,7 +150,6 @@ export default {
       rules: rules,
       dicts: dicts,
       labelPosition: "top",
-      fullscreen: false,
       userList: [],
       moduleList: [],
       productList: [],
@@ -247,7 +246,7 @@ export default {
           this.reset()
       }
     },
-
+    
     /** 提交按钮事件 */
     submit() {
       this.$refs.addRequirementRef.validate((valid) => {
