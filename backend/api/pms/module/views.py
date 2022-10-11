@@ -7,6 +7,7 @@ from api.pms.models import Module
 from api.pms.module.serializers import *
 from api.utils.tree_utils import list2tree
 
+
 class ModuleViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -18,11 +19,13 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
+    create_serializer_class = ModuleCreateUpdateSerializer
+    update_serializer_class = ModuleCreateUpdateSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = Module.objects.all()
-        serializer = ModuleTreeSelectSerializer(queryset, many=True, request=request)
-        data = list2tree(None,serializer.data)
+        serializer = ModuleTreeSelectSerializer(
+            queryset, many=True, request=request)
+        data = list2tree(None, serializer.data)
         return JsonResponse(data=data, msg="获取成功")
-

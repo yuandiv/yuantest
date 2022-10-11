@@ -1,14 +1,13 @@
 <template>
-  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose"
-    width="800px" append-to-body>
+  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
-            <el-select @focus="getProductList" v-model="form.product" style="width: 100%" placeholder="请选择所属产品"
-              clearable>
-              <el-option v-for="item in productList" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select :loading="loading" @focus="getProductOptions" :remote-method="getProductOptions" @change="changeProductOption"
+              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" remote-show-suffix filterable clearable remote>
+              <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -17,8 +16,9 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="所属模块" prop="module">
-            <el-select @focus="getModuleList" v-model="form.module" style="width: 100%" placeholder="请选择所属模块" clearable>
-              <el-option v-for="item in moduleList" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select :loading="loading"  @focus="getModuleOptions" :remote-method="getModuleOptions" v-model="form.module" style="width: 100%"
+              placeholder="请选择所属模块" remote-show-suffix filterable clearable remote>
+              <el-option v-for="item in moduleOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -34,7 +34,8 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="评审人" prop="reviewer">
-            <el-select @focus="getUserList" v-model="form.reviewer" style="width: 100%" placeholder="请选择评审人" clearable>
+            <el-select :loading="loading" @focus="getUserOptions" :remote-method="getUserOptions" v-model="form.reviewer" style="width: 100%"
+              placeholder="请选择评审人" remote-show-suffix filterable clearable remote>
               <el-option v-for="item in userList" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -54,7 +55,8 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="父需求" prop="parent">
-            <el-select @focus="getParentList" v-model="form.parent" style="width: 100%" placeholder="请选择父节点" clearable>
+            <el-select :loading="loading" @focus="getParentOptions" :remote-method="getParentOptions" v-model="form.parent" style="width: 100%"
+              placeholder="请选择父节点" remote-show-suffix filterable clearable remote>
               <el-option v-for="item in parentList" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -128,6 +130,11 @@ export default {
   components: {},
   data() {
     const dicts = this.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type");
+    const queryParams = ref({
+      nopaginate: true,
+      name: undefined,
+      product: undefined,
+    });
     const rules = ref({
       product: [
         { required: true, message: "产品名称不能为空", trigger: "blur" },
@@ -149,11 +156,13 @@ export default {
       form: {},
       rules: rules,
       dicts: dicts,
+      loading: false,
       labelPosition: "top",
       userList: [],
-      moduleList: [],
-      productList: [],
+      moduleOptions: [],
+      productOptions: [],
       parentList: [],
+      queryParams: queryParams,
     };
   },
   props: {
@@ -204,30 +213,53 @@ export default {
     },
 
     /** 获取产品列表 */
-    getProductList() {
-      listProduct().then((response) => {
-        this.productList = response.data.rows;
-      });
+    getProductOptions(query) {
+      if (query) {
+        this.loading = true
+        this.queryParams.name = query
+        listProduct(this.queryParams).then((response) => {
+          this.productOptions = response.data;
+          this.loading = false
+        });
+      }
+    },
+
+    /** 获取选中的产品对象信息 */
+    changeProductOption(val) {
+      console.log(val)
+      this.queryParams.product = val;
+      this.form.module = undefined;
+      this.form.parent = undefined;
     },
 
     /** 获取模块列表 */
-    getModuleList() {
-      listModule().then((response) => {
-        this.moduleList = response.data.rows;
-      });
+    getModuleOptions(query) {
+      if (query) {
+        this.loading = true
+        listModule(this.queryParams).then((response) => {
+          this.loading = false
+          this.moduleOptions = response.data;
+        });
+      }
     },
 
     /** 获取用户列表 */
-    getUserList() {
-      listUser().then((response) => {
-        this.userList = response.data.rows;
-      });
+    getUserOptions(query) {
+      if (query) {
+        this.loading = true
+        listUser(this.queryParams).then((response) => {
+          this.loading = false
+          this.userList = response.data;
+        });
+      }
     },
 
     /** 获取需求列表 */
-    getParentList() {
-      listRequirement().then((response) => {
-        this.parentList = response.data.rows;
+    getParentOptions() {
+      this.loading = true
+      listRequirement(this.queryParams).then((response) => {
+        this.loading = false
+        this.parentList = response.data;
       });
     },
 
@@ -237,8 +269,8 @@ export default {
         case 'update':
           getRequirement(this.id).then((response) => {
             this.form = response.data;
-            this.productList = [{ id: this.form.product, name: this.form.product_name }]
-            this.moduleList = [{ id: this.form.module, name: this.form.module_name }]
+            this.productOptions = [{ id: this.form.product, name: this.form.product_name }]
+            this.moduleOptions = [{ id: this.form.module, name: this.form.module_name }]
             this.userList = [{ id: this.form.reviewer, username: this.form.reviewer_name }]
             this.parentList = [{ id: this.form.parent, name: this.form.parent_name }]
           });
@@ -246,7 +278,7 @@ export default {
           this.reset()
       }
     },
-    
+
     /** 提交按钮事件 */
     submit() {
       this.$refs.addRequirementRef.validate((valid) => {

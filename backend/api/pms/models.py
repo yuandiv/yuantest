@@ -35,12 +35,12 @@ class Version(CoreModel):
 
 """产品模块对象"""
 class Module(CoreModel):
-    product = models.ForeignKey(to='Product', related_name="pms_module", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    owner = models.ForeignKey(to='system.Users', related_name="pms_module", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    parent = models.ForeignKey(to='Module', related_name="pms_module", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
-    name = models.CharField(unique=True, max_length=128, verbose_name="模块名称", help_text="模块名称")
-    desc = models.TextField(verbose_name="模块描述", help_text="模块描述")
+    product = models.ForeignKey(to='Product', related_name="pms_mod_product", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="pms_mod_owner", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    parent = models.ForeignKey(to='Module', related_name="pms_mod_parent", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    name = models.CharField(max_length=128, verbose_name="模块名称", help_text="模块名称")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
+    desc = models.TextField(null=True, blank=True, verbose_name="模块描述", help_text="模块描述")
 
     class Meta:
         db_table = table_prefix + "pms_module"

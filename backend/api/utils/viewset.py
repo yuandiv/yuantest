@@ -60,7 +60,7 @@ class CustomModelViewSet(ModelViewSet,ImportSerializerMixin,ExportSerializerMixi
         queryset = self.filter_queryset(self.get_queryset())
         serializer = self.get_serializer(queryset, many=True, request=request)
         page = self.paginate_queryset(queryset)
-        if page is not None:
+        if page and not request.query_params.get('nopaginate'):
             serializer = self.get_serializer(page, many=True, request=request)
             return self.get_paginated_response(serializer.data)
         return JsonResponse(data=serializer.data, msg="获取成功")
