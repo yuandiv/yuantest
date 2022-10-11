@@ -418,7 +418,7 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listMenu(queryParams.value).then((response) => {
-    menuList.value = proxy.handleTree(response.data.rows, "id");
+    menuList.value = proxy.handleTree(response.data, "id");
     loading.value = false;
   });
 }
@@ -427,7 +427,7 @@ function getTreeselect() {
   menuOptions.value = [];
   listMenu().then((response) => {
     const menu = { id: 0, name: "主类目", children: [] };
-    menu.children = proxy.handleTree(response.data.rows, "id");
+    menu.children = proxy.handleTree(response.data, "id");
     menuOptions.value.push(menu);
   });
 }

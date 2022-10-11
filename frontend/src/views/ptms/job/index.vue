@@ -259,10 +259,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="任务分组" prop="group">
-              <el-select
-                v-model="form.group"
-                placeholder="请选择"
-              >
+              <el-select v-model="form.group" placeholder="请选择">
                 <el-option
                   v-for="dict in sys_job_group"
                   :key="dict.value"
@@ -492,12 +489,13 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status, sys_yes_no,sys_job_type } = proxy.useDict(
-  "sys_job_group",
-  "sys_job_status",
-  "sys_yes_no",
-  "sys_job_type"
-);
+const { sys_job_group, sys_job_status, sys_yes_no, sys_job_type } =
+  proxy.useDict(
+    "sys_job_group",
+    "sys_job_status",
+    "sys_yes_no",
+    "sys_job_type"
+  );
 
 const jobList = ref([]);
 const open = ref(false);
@@ -545,18 +543,20 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询定时任务列表 */
 function getList() {
   loading.value = true;
-  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
-    jobList.value = response.data.rows;
-    total.value = response.data.total;
-    loading.value = false;
-  });
+  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      jobList.value = response.data;
+      total.value = response.total;
+      loading.value = false;
+    }
+  );
 }
 
 /** 查询定时任务列表 */
 function refreshList() {
   listJob(queryParams.value).then((response) => {
-    jobList.value = response.data.rows;
-    total.value = response.data.total;
+    jobList.value = response.data;
+    total.value = response.total;
   });
 }
 

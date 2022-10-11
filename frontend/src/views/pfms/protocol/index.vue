@@ -404,8 +404,8 @@ function getList() {
   loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      typeList.value = response.data.rows;
-      total.value = response.data.total;
+      typeList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );

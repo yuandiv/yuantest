@@ -140,21 +140,21 @@ export default {
     /** 获取需求列表 */
     getRequirementList() {
       listRequirement().then((response) => {
-        this.requirementList = response.data.rows;
+        this.requirementList = response.data;
       });
     },
 
     /** 获取模块列表 */
     getModuleList() {
       listModule().then((response) => {
-        this.moduleList = response.data.rows;
+        this.moduleList = response.data;
       });
     },
 
     /** 获取版本列表 */
     getVersionList() {
       listVersion().then((response) => {
-        this.versionList = response.data.rows;
+        this.versionList = response.data;
       });
     },
   },

@@ -363,8 +363,8 @@ function getList() {
   loading.value = true;
   list(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      operlogList.value = response.data.rows;
-      total.value = response.data.total;
+      operlogList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );

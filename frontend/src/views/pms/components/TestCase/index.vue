@@ -267,8 +267,8 @@ export default {
       this.loading = true;
       listTestCase(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.testcaseList = response.data.rows;
-          this.total = response.data.total;
+          this.testcaseList = response.data;
+          this.total = response.total;
           this.loading = false;
         }
       );
@@ -335,8 +335,7 @@ export default {
     },
 
     /**添加模块 */
-    handleAddModule() {
-    },
+    handleAddModule() {},
 
     /** 新增按钮操作 */
     handleAdd() {
@@ -344,7 +343,7 @@ export default {
       this.open = true;
       this.title = "添加用例";
       listUser().then((response) => {
-        this.owner = response.data.rows;
+        this.owner = response.data;
       });
     },
 

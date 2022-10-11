@@ -312,15 +312,15 @@ function getTypes(id) {
 /** 查询字典类型列表 */
 function getTypeList() {
   listType().then((response) => {
-    typeOptions.value = response.data.rows;
+    typeOptions.value = response.data;
   });
 }
 /** 查询字典数据列表 */
 function getList() {
   loading.value = true;
   listData(queryParams.value).then((response) => {
-    dataList.value = response.data.rows;
-    total.value = response.data.total;
+    dataList.value = response.data;
+    total.value = response.total;
     loading.value = false;
   });
 }

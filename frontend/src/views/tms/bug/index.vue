@@ -334,11 +334,10 @@ import {
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { tms_product_type,sys_normal_disable} =
-  proxy.useDict(
-    "tms_product_type",
-    "sys_normal_disable"
-  );
+const { tms_product_type, sys_normal_disable } = proxy.useDict(
+  "tms_product_type",
+  "sys_normal_disable"
+);
 
 const productList = ref([]);
 const open = ref(false);
@@ -388,8 +387,8 @@ function getList() {
   loading.value = true;
   listProduct(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      productList.value = response.data.rows;
-      total.value = response.data.total;
+      productList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );
@@ -438,10 +437,10 @@ function handleSelectionChange(selection) {
 function handleCommand(command, row) {
   switch (command) {
     case "handleAdd":
-      handleAdd(row)
+      handleAdd(row);
       break;
     case "handleUpdate":
-      handleUpdate(row)
+      handleUpdate(row);
       break;
     case "handleDelete":
       handleDelete(row);

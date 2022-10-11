@@ -14,7 +14,7 @@ export function useDict(...args) {
         res.value[dictType] = dicts;
       } else {
         getDatas(dictType).then(resp => {
-          res.value[dictType] = resp.data.rows.map(p => ({ label: p.label, value: p.value, elTagType: p.tagType, elTagClass: p.tagClass }))
+          res.value[dictType] = resp.data.map(p => ({ label: p.label, value: p.value, elTagType: p.tagType, elTagClass: p.tagClass }))
           useDictStore().setDict(dictType, res.value[dictType]);
         })
       }

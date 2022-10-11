@@ -33,11 +33,7 @@
 </template>
   
   <script>
-import {
-  listVersion,
-  getVersion,
-  updateVersion,
-} from "@/api/pms/version";
+import { listVersion, getVersion, updateVersion } from "@/api/pms/version";
 import { listUser } from "@/api/system/user";
 import BaseInfo from "../components/BaseInfo";
 import RelatedInfo from "../components/RelatedInfo";
@@ -97,14 +93,14 @@ export default {
     /** 获取负责人列表 */
     getOwnerList() {
       listUser().then((response) => {
-        this.ownerList = response.data.rows;
+        this.ownerList = response.data;
       });
     },
 
     /** 获取需求列表 */
     getParentList() {
       listVersion().then((response) => {
-        this.parentList = response.data.rows;
+        this.parentList = response.data;
       });
     },
 
@@ -127,9 +123,9 @@ export default {
       });
     },
   },
-  mounted(){
+  mounted() {
     this.getVersionInfo();
-  }
+  },
 };
 </script>
   

@@ -308,8 +308,8 @@ function getList() {
   loading.value = true;
   listTestLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      testlogList.value = response.data.rows;
-      total.value = response.data.total;
+      testlogList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );

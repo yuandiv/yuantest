@@ -288,8 +288,8 @@ export default {
       this.loading = true;
       listLibrary(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.libraryList = response.data.rows;
-          this.total = response.data.total;
+          this.libraryList = response.data;
+          this.total = response.total;
           this.loading = false;
         }
       );
@@ -338,7 +338,7 @@ export default {
       this.open = true;
       this.title = "添加用例库";
       listUser().then((response) => {
-        this.owner = response.data.rows;
+        this.owner = response.data;
       });
     },
 

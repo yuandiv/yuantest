@@ -8,13 +8,18 @@ class JsonResponse(Response):
     返回JSON格式，当`paging`为True时，采用分页形式返回
     """
 
-    def __init__(self, code=200, data=None, msg='操作成功', status=None, template_name=None, headers=None, exception=False,
-                 content_type=None, page=1, limit=1, total=1):
+    def __init__(self, code=200, paginate=False, data=[], msg='暂无数据', page=1, limit=10, total=0, status=None, template_name=None, headers=None, exception=False,
+                 content_type=None, ):
         data = {
             "code": code,
             "data": data,
             "msg": msg,
-            "total":len(data) if data else 0
+            "total":len(data)
         }
+        if(paginate):
+            data['msg'] = msg
+            data['page'] = page
+            data['limit'] = limit
+            data['total'] = total
         super().__init__(data=data, status=status, template_name=template_name,
                          headers=headers, exception=exception, content_type=content_type)

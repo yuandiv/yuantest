@@ -606,7 +606,7 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询所有可用角色 **/
 function getRoles() {
   return listRole().then((response) => {
-    roleOptions.value = response.data.rows;
+    roleOptions.value = response.data;
     return response;
   });
 }
@@ -614,7 +614,7 @@ function getRoles() {
 /** 查询所有可用岗位 **/
 function getPosts() {
   return listPost().then((response) => {
-    postOptions.value = response.data.rows;
+    postOptions.value = response.data;
     return response;
   });
 }
@@ -640,8 +640,8 @@ function getList() {
   listUser(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       loading.value = false;
-      userList.value = response.data.rows;
-      total.value = response.data.total;
+      userList.value = response.data;
+      total.value = response.total;
     }
   );
 }

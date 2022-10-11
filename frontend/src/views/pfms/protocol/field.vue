@@ -606,15 +606,15 @@ function getTypes(id) {
 /** 查询协议类型列表 */
 function getTypeList() {
   listType().then((response) => {
-    typeOptions.value = response.data.rows;
+    typeOptions.value = response.data;
   });
 }
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
   listField(queryParams.value).then((response) => {
-    dataList.value = response.data.rows;
-    total.value = response.data.total;
+    dataList.value = response.data;
+    total.value = response.total;
     loading.value = false;
   });
 }

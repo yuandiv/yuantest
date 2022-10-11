@@ -424,8 +424,8 @@ function getList() {
   loading.value = true;
   listRole(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      roleList.value = response.data.rows;
-      total.value = response.data.total;
+      roleList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );

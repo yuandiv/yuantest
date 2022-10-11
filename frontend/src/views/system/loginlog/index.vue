@@ -214,8 +214,8 @@ function getList() {
   loading.value = true;
   list(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      loginLogList.value = response.data.rows;
-      total.value = response.data.total;
+      loginLogList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );

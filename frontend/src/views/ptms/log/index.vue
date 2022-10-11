@@ -171,8 +171,8 @@
 </template>
 
 <script setup name="JobLog">
-import { listJob } from "@/api/pfms/job"
-import { listJobLog, delJobLog} from "@/api/pfms/log";
+import { listJob } from "@/api/pfms/job";
+import { listJobLog, delJobLog } from "@/api/pfms/log";
 
 const router = useRouter();
 const route = useRoute();
@@ -216,7 +216,7 @@ const { sys_job_status, sys_job_group } = proxy.useDict(
 /** 查询协议类型列表 */
 function getJobList() {
   listJob().then((response) => {
-    jobOptions.value = response.data.rows;
+    jobOptions.value = response.data;
   });
 }
 
@@ -225,8 +225,8 @@ function getList() {
   loading.value = true;
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      jobLogList.value = response.data.rows;
-      total.value = response.data.total;
+      jobLogList.value = response.data;
+      total.value = response.total;
       loading.value = false;
     }
   );
