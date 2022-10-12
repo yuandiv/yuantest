@@ -1,64 +1,27 @@
 <template>
   <div class="app-container">
     <!--对象搜索树型列表-->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="计划名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入计划名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入计划名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="负责人" prop="owner">
-        <el-select
-          v-model="queryParams.owner"
-          style="width: 100%"
-          placeholder="请选择负责人"
-          clearable
-        >
-          <el-option
-            v-for="item in owner"
-            :key="item.id"
-            :label="item.username"
-            :value="item.id"
-          />
+        <el-select v-model="queryParams.owner" style="width: 100%" placeholder="请选择负责人" clearable>
+          <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择状态"
-          clearable
-        >
-          <el-option
-            v-for="dict in dicts['sys_normal_disable']"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -66,149 +29,56 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['tms:plan:add']"
-          >新增</el-button
-        >
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:plan:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['tms:plan:edit']"
-          >修改</el-button
-        >
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['tms:plan:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['tms:plan:remove']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['tms:plan:remove']">删除</el-button>
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      ></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table
-      v-loading="loading"
-      :data="planList"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table v-loading="loading" :data="planList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column
-        label="计划编号"
-        width="100"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-        sortable
-      />
-      <el-table-column
-        label="计划名称"
-        align="center"
-        prop="name"
-        v-if="columns[1].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      >
+      <el-table-column label="计划编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="计划名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable>
         <template #default="scope">
-          <router-link
-            :to="'/tms/plan-info/index/' + scope.row.id"
-            class="link-type"
-          >
+          <router-link :to="'/tms/plan-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column
-        label="负责人"
-        align="center"
-        prop="owner"
-        v-if="columns[2].visible"
-        sortable
-      >
+      <el-table-column label="负责人" align="center" prop="owner" v-if="columns[2].visible" sortable>
       </el-table-column>
-      <el-table-column
-        label="计划描述"
-        align="center"
-        prop="desc"
-        v-if="columns[3].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[4].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="状态"
-        align="center"
-        prop="status"
-        v-if="columns[5].visible"
-        sortable
-      >
+      <el-table-column label="计划描述" align="center" prop="desc" v-if="columns[3].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
-          <dict-tag
-            :options="dicts['sys_normal_disable']"
-            :value="scope.row.status"
-          />
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="create_time"
-        v-if="columns[6].visible"
-        sortable
-        width="160"
-      >
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column
-        label="操作"
-        align="center"
-        width="200"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button
-              type="text"
-              icon="Edit"
-              @click="handleUpdate(scope.row)"
-              v-hasPermi="['tms:plan:edit']"
-            >
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:plan:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button
-              type="text"
-              icon="Delete"
-              @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:plan:remove']"
-            >
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['tms:plan:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -216,13 +86,8 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改计划对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
@@ -235,18 +100,8 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="负责人" prop="owner">
-              <el-select
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                clearable
-              >
-                <el-option
-                  v-for="item in owner"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
+              <el-select v-model="form.owner" style="width: 100%" placeholder="请选择负责人" clearable>
+                <el-option v-for="item in owner" :key="item.id" :label="item.username" :value="item.id" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -254,22 +109,14 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="计划描述" prop="desc">
-              <el-input
-                v-model="form.desc"
-                type="textarea"
-                placeholder="请输入计划描述"
-              ></el-input>
+              <el-input v-model="form.desc" type="textarea" placeholder="请输入计划描述"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="24">
             <el-form-item label="备注" prop="remark">
-              <el-input
-                v-model="form.remark"
-                type="textarea"
-                placeholder="请输入内容"
-              ></el-input>
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -442,7 +289,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => {});
+        .catch(() => { });
     },
 
     /** 提交按钮 */

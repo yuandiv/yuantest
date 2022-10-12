@@ -1,58 +1,26 @@
 <template>
   <div class="app-container">
     <!--对象搜索树型列表-->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="设备名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入设备名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入设备名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
 
       <el-form-item label="设备IP" prop="ip">
-        <el-input
-          v-model="queryParams.ip"
-          placeholder="请输入设备IP"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.ip" placeholder="请输入设备IP" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="设备状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="请选择设备状态"
-          clearable
-        >
-          <el-option
-            v-for="dict in dicts['sys_normal_disable']"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.status" placeholder="请选择设备状态" clearable>
+          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -60,147 +28,55 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['ptms:Device:add']"
-          >新增</el-button
-        >
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:Device:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['ptms:Device:edit']"
-          >修改</el-button
-        >
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['ptms:Device:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['ptms:Device:remove']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['ptms:Device:remove']">删除</el-button>
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      ></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table
-      v-loading="loading"
-      :data="deviceList"
-      @selection-change="handleSelectionChange"
-    >
+    <el-table v-loading="loading" :data="deviceList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column
-        label="设备编号"
-        width="100"
-        align="center"
-        prop="id"
-        v-if="columns[0].visible"
-        sortable
-      />
-      <el-table-column
-        label="设备名称"
-        align="center"
-        prop="name"
-        v-if="columns[1].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="设备IP"
-        align="center"
-        prop="ip"
-        v-if="columns[2].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="操作系统"
-        align="center"
-        prop="os"
-        v-if="columns[3].visible"
-        sortable
-      >
+      <el-table-column label="设备编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="设备名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="设备IP" align="center" prop="ip" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="操作系统" align="center" prop="os" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag
-            :options="dicts['ptms_oper_system']"
-            :value="scope.row.os"
-          />
+          <dict-tag :options="dicts['ptms_oper_system']" :value="scope.row.os" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[4].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
-      <el-table-column
-        label="状态"
-        align="center"
-        prop="status"
-        v-if="columns[5].visible"
-        sortable
-      >
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
-          <dict-tag
-            :options="dicts['sys_normal_disable']"
-            :value="scope.row.status"
-          />
+          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="create_time"
-        v-if="columns[6].visible"
-        sortable
-        width="160"
-      >
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column
-        label="操作"
-        align="center"
-        width="200"
-        class-name="small-padding fixed-width"
-      >
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button
-              type="text"
-              icon="Edit"
-              @click="handleUpdate(scope.row)"
-              v-hasPermi="['ptms:Device:edit']"
-            >
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+              v-hasPermi="['ptms:Device:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button
-              type="text"
-              icon="Delete"
-              @click="handleDelete(scope.row)"
-              v-hasPermi="['ptms:Device:remove']"
-            >
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['ptms:Device:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -208,13 +84,8 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改设备对话框 -->
     <el-dialog :title="title" v-model="open" width="800px" append-to-body>
@@ -227,18 +98,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="设备状态" prop="status">
-              <el-select
-                v-model="form.status"
-                style="width: 100%"
-                placeholder="请选择设备状态"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['sys_normal_disable']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+              <el-select v-model="form.status" style="width: 100%" placeholder="请选择设备状态" clearable>
+                <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
+                  :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -251,18 +113,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作系统" prop="os">
-              <el-select
-                v-model="form.os"
-                style="width: 100%"
-                placeholder="请选择操作系统"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['ptms_oper_system']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+              <el-select v-model="form.os" style="width: 100%" placeholder="请选择操作系统" clearable>
+                <el-option v-for="dict in dicts['ptms_oper_system']" :key="dict.value" :label="dict.label"
+                  :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -275,18 +128,9 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="登录类型" prop="loginType">
-              <el-select
-                v-model="form.loginType"
-                style="width: 100%"
-                placeholder="请选择登录类型"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['ptms_device_login']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
+              <el-select v-model="form.loginType" style="width: 100%" placeholder="请选择登录类型" clearable>
+                <el-option v-for="dict in dicts['ptms_device_login']" :key="dict.value" :label="dict.label"
+                  :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -294,10 +138,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="用户名" prop="username">
-              <el-input
-                v-model="form.username"
-                placeholder="请输入设备用户名"
-              />
+              <el-input v-model="form.username" placeholder="请输入设备用户名" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -309,11 +150,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="备注" prop="remark">
-              <el-input
-                v-model="form.remark"
-                type="textarea"
-                placeholder="请输入内容"
-              ></el-input>
+              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -491,7 +328,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => {});
+        .catch(() => { });
     },
 
     /** 提交按钮 */
