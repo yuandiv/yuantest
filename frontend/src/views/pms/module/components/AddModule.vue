@@ -1,36 +1,13 @@
 <template>
-  <el-dialog
-    v-model="open"
-    :title="title"
-    @open="dialogOpen"
-    :before-close="beforeClose"
-    width="800px"
-    append-to-body
-  >
-    <el-form
-      ref="addModuleRef"
-      :model="form"
-      :rules="rules"
-      :label-position="labelPosition"
-      size="default"
-      label-width="120px"
-    >
+  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <el-form ref="addModuleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      label-width="120px">
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
-            <el-select
-              @focus="getProductList"
-              v-model="form.product"
-              style="width: 100%"
-              placeholder="请选择所属产品"
-              clearable
-            >
-              <el-option
-                v-for="item in productList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
+            <el-select :loading="loadingPro" @visible-change="getProductOptions"
+              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
+              <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -46,18 +23,9 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="优先级" prop="priority">
-            <el-select
-              v-model="form.priority"
-              style="width: 100%"
-              placeholder="请选择优先级"
-              clearable
-            >
-              <el-option
-                v-for="dict in dicts['sys_priority_level']"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
+            <el-select v-model="form.priority" style="width: 100%" placeholder="请选择优先级" clearable>
+              <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
+                :value="dict.value" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -66,39 +34,19 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="父模块" prop="parent">
-            <el-select
-              @focus="getParentList"
-              v-model="form.parent"
-              style="width: 100%"
-              placeholder="请选择父节点"
-              clearable
-            >
-              <el-option
-                v-for="item in parentList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
+            <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent"
+              style="width: 100%" placeholder="请选择父节点" filterable clearable>
+              <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="11">
-          <el-form-item label="评审人" prop="owner">
-            <el-select
-              @focus="getUserList"
-              v-model="form.owner"
-              style="width: 100%"
-              placeholder="请选择评审人"
-              clearable
-            >
-              <el-option
-                v-for="item in userList"
-                :key="item.id"
-                :label="item.username"
-                :value="item.id"
-              />
+          <el-form-item label="负责人" prop="owner">
+            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner"
+              style="width: 100%" placeholder="请选择负责人" filterable clearable>
+              <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -108,11 +56,8 @@
         <el-col :span="11">
           <el-form-item label="状态" prop="status">
             <el-radio-group v-model="form.status">
-              <el-radio
-                v-for="dict in dicts['sys_normal_disable']"
-                :key="dict.value"
-                :label="dict.value"
-                >{{ dict.label }}
+              <el-radio v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.value">{{ dict.label
+              }}
               </el-radio>
             </el-radio-group>
           </el-form-item>
@@ -121,22 +66,14 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="模块描述" prop="desc">
-            <el-input
-              v-model="form.desc"
-              type="textarea"
-              placeholder="请输入描述"
-            ></el-input>
+            <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input
-              v-model="form.remark"
-              type="textarea"
-              placeholder="请输入内容"
-            ></el-input>
+            <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -165,6 +102,11 @@ export default {
   components: {},
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
+    const queryParams = ref({
+      nopaginate: true,
+      name: undefined,
+      product: undefined,
+    });
     const rules = ref({
       product: [
         { required: true, message: "产品名称不能为空", trigger: "blur" },
@@ -175,11 +117,15 @@ export default {
       form: {},
       rules: rules,
       dicts: dicts,
+      loadingPro: false,
+      loadingUser: false,
+      loadingPar: false,
       labelPosition: "top",
-      userList: [],
-      moduleList: [],
-      productList: [],
-      parentList: [],
+      userOptions: [],
+      moduleOptions: [],
+      productOptions: [],
+      parentOptions: [],
+      queryParams: queryParams,
     };
   },
   props: {
@@ -197,7 +143,7 @@ export default {
     },
     operType: {
       type: String,
-      default: "add",
+      default: 'add',
     },
   },
   emits: ["afterSumbit", "beforeClose"],
@@ -227,48 +173,58 @@ export default {
     },
 
     /** 获取产品列表 */
-    getProductList() {
-      listProduct().then((response) => {
-        this.productList = response.data;
-      });
+    getProductOptions(val) {
+      if (val) {
+        this.loadingPro = true
+        listProduct(this.queryParams).then((response) => {
+          this.productOptions = response.data;
+          this.loadingPro = false
+        });
+      }
     },
 
     /** 获取模块列表 */
-    getModuleList() {
-      listModule().then((response) => {
-        this.moduleList = response.data;
-      });
+    getModuleOptions(val) {
+      if (val) {
+        this.loadingMod = true
+        listModule(this.queryParams).then((response) => {
+          this.loadingMod = false
+          this.moduleOptions = response.data;
+        });
+      }
     },
 
     /** 获取用户列表 */
-    getUserList() {
-      listUser().then((response) => {
-        this.userList = response.data;
-      });
+    getUserOptions(val) {
+      if (val) {
+        this.loadingUser = true
+        listUser(this.queryParams).then((response) => {
+          this.loadingUser = false
+          this.userOptions = response.data;
+        });
+      }
     },
 
-    /** 获取模块列表 */
-    getParentList() {
-      listModule().then((response) => {
-        this.parentList = response.data;
-      });
+    /** 获取需求列表 */
+    getParentOptions(val) {
+      if (val) {
+        this.loadingPar = true
+        listModule(this.queryParams).then((response) => {
+          this.loadingPar = false
+          this.parentOptions = response.data;
+        });
+      }
     },
 
     /** 打开对话框事件 */
     dialogOpen() {
       switch (this.operType) {
-        case "update":
+        case 'update':
           getModule(this.id).then((response) => {
             this.form = response.data;
-            this.productList = [
-              { id: this.form.product, name: this.form.product_name },
-            ];
-            this.userList = [
-              { id: this.form.owner, username: this.form.owner_name },
-            ];
-            this.parentList = [
-              { id: this.form.parent, name: this.form.parent_name },
-            ];
+            this.productOptions = [{ id: this.form.product, name: this.form.product_name }];
+            this.userOptions = [{ id: this.form.owner, username: this.form.owner_name }];
+            this.parentOptions = [{ id: this.form.parent, name: this.form.parent_name }];
           });
         default:
           this.reset();

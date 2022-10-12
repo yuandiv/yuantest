@@ -3,8 +3,9 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <el-select @focus="getProductList" v-model="queryParams.product" placeholder="请选择产品名称" clearable>
-          <el-option v-for="item in productList" :key="item.id" :label="item.name" :value="item.id" />
+        <el-select :loading="loadingPro" @visible-change="getProductOptions" v-model="queryParams.product"
+          placeholder="请选择产品名称" filterable clearable>
+          <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="模块名称" prop="name">
@@ -29,14 +30,14 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:module:add']">新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:mod:add']">新增
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="moduleList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loadingMod" :data="moduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
@@ -76,13 +77,27 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-              v-hasPermi="['pms:module:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:mod:edit']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="变更" placement="top">
+            <el-button link type="primary" @click="handleChange(scope.row)" v-hasPermi="['pms:mod:change']">
+              <svg-icon icon-class="change" />
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="添加用例" placement="top">
+            <el-button link type="primary" @click="handleAddCase(scope.row)" v-hasPermi="['pms:mod:addcase']">
+              <svg-icon icon-class="addcase" />
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="关闭" placement="top">
+            <el-button link type="primary" icon="SwitchButton" @click="handleClose(scope.row)"
+              v-hasPermi="['pms:mod:close']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:module:delete']">
+              v-hasPermi="['pms:mod:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -94,8 +109,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-module ref="moduleRef" :open="open" :title="title" :id="id" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
+    <add-module ref="moduleRef" :open="open" :title="title" :id="id" :operType="operType"
+      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-module>
   </div>
 </template>
@@ -109,7 +124,10 @@ export default {
   name: "Module",
   components: { AddModule },
   data() {
-    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
+    const dicts = this.useDict(
+      "sys_normal_disable",
+      "sys_priority_level",
+    );
     const queryParams = ref({
       page: 1,
       limit: 10,
@@ -138,35 +156,39 @@ export default {
       dicts: dicts,
       single: true,
       columns: columns,
-      loading: true,
+      loadingMod: false,
       multiple: true,
       operType: "add",
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
       labelPosition: "top",
-      productList: [],
+      productOptions: [],
       moduleList: [],
     };
   },
   methods: {
     /** 查询列表 */
     getList() {
-      this.loading = true;
+      this.loadingMod = true;
       listModule(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
+          this.loadingMod = false;
           this.moduleList = response.data;
           this.total = response.total;
-          this.loading = false;
         }
       );
     },
 
     /** 获取产品列表 */
-    getProductList() {
-      listProduct(this.queryParams).then((response) => {
-        this.productList = response.data;
-      });
+    getProductOptions(val) {
+      if (val) {
+        this.loadingPro = true;
+        listProduct({ nopaginate: true }).then((response) => {
+          this.loadingPro = false;
+          this.productOptions = response.data;
+        });
+      }
     },
 
     /** 搜索按钮操作 */
@@ -197,7 +219,7 @@ export default {
     },
 
     /** 修改按钮操作 */
-    handleUpdate(row) {
+    handleEdit(row) {
       this.id = row.id || this.ids;
       this.operType = "update";
       this.open = true;

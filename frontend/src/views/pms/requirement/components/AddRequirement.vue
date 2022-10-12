@@ -5,8 +5,8 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
-            <el-select :loading="loading" @focus="getProductOptions" :remote-method="getProductOptions" @change="changeProductOption"
-              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" remote-show-suffix filterable clearable remote>
+            <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
+              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
               <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -16,8 +16,8 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="所属模块" prop="module">
-            <el-select :loading="loading"  @focus="getModuleOptions" :remote-method="getModuleOptions" v-model="form.module" style="width: 100%"
-              placeholder="请选择所属模块" remote-show-suffix filterable clearable remote>
+            <el-select :loading="loadingMod" @visible-change="getModuleOptions" v-model="form.module"
+              style="width: 100%" placeholder="请选择所属模块" filterable clearable>
               <el-option v-for="item in moduleOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -34,9 +34,9 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="评审人" prop="reviewer">
-            <el-select :loading="loading" @focus="getUserOptions" :remote-method="getUserOptions" v-model="form.reviewer" style="width: 100%"
-              placeholder="请选择评审人" remote-show-suffix filterable clearable remote>
-              <el-option v-for="item in userList" :key="item.id" :label="item.username" :value="item.id" />
+            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.reviewer"
+              style="width: 100%" placeholder="请选择评审人" filterable clearable>
+              <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -55,9 +55,9 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="父需求" prop="parent">
-            <el-select :loading="loading" @focus="getParentOptions" :remote-method="getParentOptions" v-model="form.parent" style="width: 100%"
-              placeholder="请选择父节点" remote-show-suffix filterable clearable remote>
-              <el-option v-for="item in parentList" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent"
+              style="width: 100%" placeholder="请选择父节点" filterable clearable>
+              <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -156,12 +156,15 @@ export default {
       form: {},
       rules: rules,
       dicts: dicts,
-      loading: false,
+      loadingPro: false,
+      loadingMod: false,
+      loadingUser: false,
+      loadingPar: false,
       labelPosition: "top",
-      userList: [],
+      userOptions: [],
       moduleOptions: [],
       productOptions: [],
-      parentList: [],
+      parentOptions: [],
       queryParams: queryParams,
     };
   },
@@ -213,54 +216,54 @@ export default {
     },
 
     /** 获取产品列表 */
-    getProductOptions(query) {
-      if (query) {
-        this.loading = true
-        this.queryParams.name = query
+    getProductOptions(val) {
+      if (val) {
+        this.loadingPro = true
         listProduct(this.queryParams).then((response) => {
           this.productOptions = response.data;
-          this.loading = false
+          this.loadingPro = false
         });
       }
     },
 
     /** 获取选中的产品对象信息 */
     changeProductOption(val) {
-      console.log(val)
       this.queryParams.product = val;
       this.form.module = undefined;
       this.form.parent = undefined;
     },
 
     /** 获取模块列表 */
-    getModuleOptions(query) {
-      if (query) {
-        this.loading = true
+    getModuleOptions(val) {
+      if (val) {
+        this.loadingMod = true
         listModule(this.queryParams).then((response) => {
-          this.loading = false
+          this.loadingMod = false
           this.moduleOptions = response.data;
         });
       }
     },
 
     /** 获取用户列表 */
-    getUserOptions(query) {
-      if (query) {
-        this.loading = true
+    getUserOptions(val) {
+      if (val) {
+        this.loadingUser = true
         listUser(this.queryParams).then((response) => {
-          this.loading = false
-          this.userList = response.data;
+          this.loadingUser = false
+          this.userOptions = response.data;
         });
       }
     },
 
     /** 获取需求列表 */
-    getParentOptions() {
-      this.loading = true
-      listRequirement(this.queryParams).then((response) => {
-        this.loading = false
-        this.parentList = response.data;
-      });
+    getParentOptions(val) {
+      if (val) {
+        this.loadingPar = true
+        listRequirement(this.queryParams).then((response) => {
+          this.loadingPar = false
+          this.parentOptions = response.data;
+        });
+      }
     },
 
     /** 打开对话框事件 */
@@ -271,8 +274,8 @@ export default {
             this.form = response.data;
             this.productOptions = [{ id: this.form.product, name: this.form.product_name }]
             this.moduleOptions = [{ id: this.form.module, name: this.form.module_name }]
-            this.userList = [{ id: this.form.reviewer, username: this.form.reviewer_name }]
-            this.parentList = [{ id: this.form.parent, name: this.form.parent_name }]
+            this.userOptions = [{ id: this.form.reviewer, username: this.form.reviewer_name }]
+            this.parentOptions = [{ id: this.form.parent, name: this.form.parent_name }]
           });
         default:
           this.reset()

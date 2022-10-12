@@ -3,8 +3,9 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <el-select @focus="getProductList" v-model="queryParams.product" placeholder="请选择产品名称" clearable>
-          <el-option v-for="item in productList" :key="item.id" :label="item.name" :value="item.id" />
+        <el-select :loading="loadingPro" @visible-change="getProductOptions" v-model="queryParams.product"
+          placeholder="请选择产品名称" filterable clearable>
+          <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="需求名称" prop="name">
@@ -29,14 +30,14 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:requirement:add']">新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:req:add']">新增
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loadingReq" :data="requirementList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
@@ -84,23 +85,27 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-              v-hasPermi="['pms:requirement:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="变更" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:requirement:remove']">
+            <el-button link type="primary" @click="handleChange(scope.row)" v-hasPermi="['pms:req:change']">
+              <svg-icon icon-class="change" />
             </el-button>
           </el-tooltip>
           <el-tooltip content="添加用例" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:requirement:remove']">
+            <el-button link type="primary" @click="handleAddCase(scope.row)" v-hasPermi="['pms:req:addcase']">
+              <svg-icon icon-class="addcase" />
             </el-button>
           </el-tooltip>
           <el-tooltip content="关闭" placement="top">
+            <el-button link type="primary" icon="SwitchButton" @click="handleClose(scope.row)"
+              v-hasPermi="['pms:req:close']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:requirement:remove']">
+              v-hasPermi="['pms:req:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -163,35 +168,40 @@ export default {
       dicts: dicts,
       single: true,
       columns: columns,
-      loading: true,
+      loadingReq: false,
+      loadingPro: false,
       multiple: true,
       operType: "add",
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
       labelPosition: "top",
-      productList: [],
+      productOptions: [],
       requirementList: [],
     };
   },
   methods: {
     /** 查询列表 */
     getList() {
-      this.loading = true;
+      this.loadingReq = true;
       listRequirement(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
+          this.loadingReq = false;
           this.requirementList = response.data;
           this.total = response.total;
-          this.loading = false;
         }
       );
     },
 
     /** 获取产品列表 */
-    getProductList() {
-      listProduct().then((response) => {
-        this.productList = response.data;
-      });
+    getProductOptions(val) {
+      if (val) {
+        this.loadingPro = true;
+        listProduct({ nopaginate: true }).then((response) => {
+          this.loadingPro = false;
+          this.productOptions = response.data;
+        });
+      }
     },
 
     /** 搜索按钮操作 */
@@ -222,7 +232,7 @@ export default {
     },
 
     /** 修改按钮操作 */
-    handleUpdate(row) {
+    handleEdit(row) {
       this.id = row.id || this.ids;
       this.operType = "update";
       this.open = true;
