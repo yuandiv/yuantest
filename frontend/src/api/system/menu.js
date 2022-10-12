@@ -4,7 +4,7 @@ export const urlPrefix = '/system/menu/'
 // 查询菜单列表
 export function listMenu(query) {
   return request({
-    url: urlPrefix + '?page=1&limit=10000',
+    url: urlPrefix,
     method: 'get',
     params: query
   })

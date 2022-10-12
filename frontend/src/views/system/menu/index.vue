@@ -283,6 +283,7 @@ const iconSelectRef = ref(null);
 const data = reactive({
   form: {},
   queryParams: {
+    nopaginate: true,
     name: undefined,
     visible: undefined,
   },
