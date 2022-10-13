@@ -78,7 +78,7 @@
 
     <!--对象列表-->
     <el-table
-      v-loading="loading"
+      v-loading="loadingPro"
       :data="productList"
       @selection-change="handleSelectionChange"
     >
@@ -175,108 +175,30 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改产品对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form
-        ref="productRef"
-        :model="form"
-        :rules="rules"
-        label-width="120px"
-      >
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="产品名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入产品名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="产品编号" prop="number">
-              <el-input v-model="form.number" placeholder="请输入产品编号" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="产品类型" prop="type">
-              <el-select
-                v-model="form.type"
-                style="width: 100%"
-                placeholder="请选择产品类型"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['pms_product_type']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="负责人" prop="owner">
-              <el-select
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                clearable
-              >
-                <el-option
-                  v-for="item in owner"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="产品描述" prop="desc">
-              <el-input
-                v-model="form.desc"
-                type="textarea"
-                placeholder="请输入产品描述"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
-              <el-input
-                v-model="form.remark"
-                type="textarea"
-                placeholder="请输入内容"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <!-- 添加或修改对话框 -->
+    <add-pro
+      ref="requirementRef"
+      :open="open"
+      :title="title"
+      :id="id"
+      :operType="operType"
+      @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose"
+    >
+    </add-pro>
+
   </div>
 </template>
 
 <script>
 import {
   listProduct,
-  getProduct,
-  delProduct,
-  addProduct,
-  updateProduct,
 } from "@/api/pms/product";
-import { listUser } from "@/api/system/user";
+import AddPro from "../components/AddPro"
 
 export default {
   name: "Product",
-  components: {},
+  components: { AddPro },
   data() {
     const dicts = this.useDict("pms_product_type", "sys_normal_disable");
     const queryParams = ref({
@@ -285,13 +207,6 @@ export default {
       name: undefined,
       number: undefined,
       status: undefined,
-    });
-    const rules = ref({
-      number: [
-        { required: true, message: "产品编号不能为空", trigger: "blur" },
-      ],
-      name: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-      type: [{ required: true, message: "产品类型不能为空", trigger: "blur" }],
     });
     const columns = ref([
       { key: 0, label: `产品编号`, visible: true },
@@ -304,46 +219,34 @@ export default {
     ]);
 
     return {
+      id: null,
       ids: [],
       form: {},
       open: false,
       title: "",
       total: 0,
-      rules: rules,
       dicts: dicts,
       single: true,
       columns: columns,
-      loading: true,
+      loadingPro: false,
       multiple: true,
+      operType: "add",
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
+      labelPosition: "top",
       productList: [],
-      owner: [],
     };
   },
   methods: {
-    /** 表单重置 */
-    reset() {
-      this.form = {
-        id: undefined,
-        number: undefined,
-        name: undefined,
-        type: undefined,
-        desc: undefined,
-        remark: undefined,
-      };
-      this.resetForm("productRef");
-    },
 
     /** 查询列表 */
     getList() {
-      this.loading = true;
+      this.loadingPro = true;
       listProduct(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
           this.productList = response.data;
-          this.total = response.total;
-          this.loading = false;
+          this.loadingPro = false;
         }
       );
     },
@@ -358,7 +261,7 @@ export default {
     resetQuery() {
       this.dateRange = [];
       this.resetForm("queryRef");
-      handleQuery();
+      this.handleQuery();
     },
 
     /** 多选框选中数据 */
@@ -368,48 +271,19 @@ export default {
       this.multiple = !selection.length;
     },
 
-    /** 更多操作触发 */
-    handleCommand(command, row) {
-      switch (command) {
-        case "handleAdd":
-          handleAdd(row);
-          break;
-        case "handleUpdate":
-          handleUpdate(row);
-          break;
-        case "handleDelete":
-          handleDelete(row);
-          break;
-        default:
-          break;
-      }
-    },
-
     /** 新增按钮操作 */
     handleAdd() {
-      this.reset();
+      this.operType = "add";
       this.open = true;
       this.title = "添加产品";
-      listUser().then((response) => {
-        this.owner = response.data;
-      });
-    },
-
-    /** 取消按钮 */
-    cancel() {
-      this.open = false;
-      this.reset();
     },
 
     /** 修改按钮操作 */
-    handleUpdate(row) {
-      this.reset();
-      const id = row.id || this.ids;
-      getProduct(id).then((response) => {
-        this.form = response.data;
-        this.open = true;
-        this.title = "修改产品";
-      });
+    handleEdit(row) {
+      this.id = row.id || this.ids;
+      this.operType = "update";
+      this.open = true;
+      this.title = "修改产品";
     },
 
     /** 删除按钮操作 */
@@ -418,7 +292,7 @@ export default {
       this.$modal
         .confirm('是否确认删除产品编号为"' + ids + '"的数据项?')
         .then(() => {
-          return delProduct(ids);
+          return delRequirement(ids);
         })
         .then(() => {
           this.getList();
@@ -427,27 +301,18 @@ export default {
         .catch(() => {});
     },
 
-    /** 提交按钮 */
-    submitForm() {
-      this.$refs.productRef.validate((valid) => {
-        if (valid) {
-          if (this.form.id != undefined) {
-            updateProduct(this.form).then((response) => {
-              this.$modal.msgSuccess("修改成功");
-              this.open = false;
-              this.getList();
-            });
-          } else {
-            addProduct(this.form).then((response) => {
-              this.$modal.msgSuccess("新增成功");
-              this.open = false;
-              this.getList();
-            });
-          }
-        }
-      });
+    /** 添加/修改对象后触发事件 */
+    afterSumbit() {
+      this.getList();
+      this.open = false;
+    },
+
+    /** 关闭添加/修改对话框前触发事件 */
+    beforeClose() {
+      this.open = false;
     },
   },
+
   mounted() {
     this.getList();
   },

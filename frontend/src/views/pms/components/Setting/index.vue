@@ -40,11 +40,11 @@ export default {
       checkDefault:[1],
       settingOptions:[
         {label:"基础信息"},
-        // {label:"功能设置"},
-        // {label:"成员管理"},
-        // {label:"权限管理"},
-        // {label:"产品状态"},
-        // {label:"产品工作流"},
+        {label:"功能设置"},
+        {label:"成员管理"},
+        {label:"权限管理"},
+        {label:"产品状态"},
+        {label:"产品工作流"},
     ]};
   },
   methods:{

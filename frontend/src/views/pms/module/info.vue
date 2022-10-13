@@ -3,65 +3,30 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain @click="handleReturn" v-hasPermi="['pms:mod:return']">
-          <svg-icon icon-class="return" />
+        <el-button type="primary" plain icon="Close" @click="handleReturn">
           返回
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEidt"
+        <el-button type="success" plain icon="Edit" @click="handleEidt"
           v-hasPermi="['pms:mod:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain :disabled="single" @click="handleChange" v-hasPermi="['pms:mod:addcase']">
-          <svg-icon icon-class="change" />
-          变更
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="warning" plain icon="Pointer" :disabled="multiple" @click="handleAssign"
-          v-hasPermi="['pms:mod:assign']">指派</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain :disabled="multiple" @click="handleAddCase" v-hasPermi="['pms:mod:remove']">
-          <svg-icon icon-class="addcase" />
-          添加用例
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="SwitchButton" :disabled="multiple" @click="handleClose"
-          v-hasPermi="['pms:mod:close']">关闭</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['pms:mod:remove']">删除</el-button>
+        <el-button type="danger" plain icon="Delete" @click="handleDelete"
+          v-hasPermi="['pms:mod:delete']">删除</el-button>
       </el-col>
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
       <el-col :lg="16" :xs="24">
-        <el-card>
-          <div class="card-header">
-            <h4><strong>模块描述</strong></h4>
-          </div>
-          <div class="card-body">
-            {{ this.content.desc }}
-          </div>
-        </el-card>
+        <req-card></req-card>
         <br />
-        <el-card>
-          <div class="card-header">
-            <h4><strong>历史记录</strong></h4>
-          </div>
-          <div class="card-body">
-            <span>1、模块描述</span>
-          </div>
-        </el-card>
+
       </el-col>
       <el-col :lg="8" :xs="8">
         <el-card>
-          <el-tabs v-model="activeNameA">
-            <el-tab-pane label="基本信息" name="first">
+          <el-tabs v-model="activeName">
+            <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="所属产品">{{
                 this.content.product_name
@@ -87,21 +52,7 @@
 
               </el-descriptions>
             </el-tab-pane>
-            <el-tab-pane label="生命周期" name="second">
-              <el-descriptions direction="vertical" :column="1" border>
-                <el-descriptions-item label="创建"></el-descriptions-item>
-                <el-descriptions-item label="指派"></el-descriptions-item>
-                <el-descriptions-item label="评审"></el-descriptions-item>
-                <el-descriptions-item label="关闭"></el-descriptions-item>
-                <el-descriptions-item label="修改"></el-descriptions-item>
-              </el-descriptions>
-            </el-tab-pane>
-          </el-tabs>
-        </el-card>
-        <br />
-        <el-card>
-          <el-tabs v-model="activeNameB">
-            <el-tab-pane label="相关信息" name="first">
+            <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联模块">{{
                 this.content.requirements
@@ -118,15 +69,25 @@
             </el-tab-pane>
           </el-tabs>
         </el-card>
+        <br />
+        <el-card>
+          <div class="card-header">
+            <h4><strong>历史记录</strong></h4>
+          </div>
+          <div class="card-body">
+            <span>1、模块描述</span>
+          </div>
+        </el-card>
       </el-col>
     </el-row>
   </div>
 </template>
 <script>
 import { getModule } from "@/api/pms/module";
+import ReqCard from '@/views/pms/components/ReqCard';
 export default {
   name: "ModuleInfo",
-  components: {},
+  components: { ReqCard },
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
     return {
@@ -134,8 +95,7 @@ export default {
       dicts: dicts,
       content: {},
       loading: true,
-      activeNameA: "first",
-      activeNameB: "first",
+      activeName: "1",
     };
   },
   methods: {
@@ -149,9 +109,15 @@ export default {
       });
     },
 
+    /**Card更多事件 */
+    handleMoreSelect() {
+      console.log("handleMore")
+
+    },
+
     /** 返回按钮操作 */
     handleReturn() {
-      const obj = { path: "/pms/requirement" };
+      const obj = { path: "/pms/module" };
       this.$tab.closeOpenPage(obj);
     },
   },

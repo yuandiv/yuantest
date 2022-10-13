@@ -80,24 +80,9 @@
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:mod:edit']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="变更" placement="top">
-            <el-button link type="primary" @click="handleChange(scope.row)" v-hasPermi="['pms:mod:change']">
-              <svg-icon icon-class="change" />
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="添加用例" placement="top">
-            <el-button link type="primary" @click="handleAddCase(scope.row)" v-hasPermi="['pms:mod:addcase']">
-              <svg-icon icon-class="addcase" />
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="关闭" placement="top">
-            <el-button link type="primary" icon="SwitchButton" @click="handleClose(scope.row)"
-              v-hasPermi="['pms:mod:close']">
-            </el-button>
-          </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:mod:remove']">
+              v-hasPermi="['pms:mod:delete']">
             </el-button>
           </el-tooltip>
         </template>
@@ -109,20 +94,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-module ref="moduleRef" :open="open" :title="title" :id="id" :operType="operType"
+    <add-mod ref="moduleRef" :open="open" :title="title" :id="id" :operType="operType"
       @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-module>
+    </add-mod>
   </div>
 </template>
 
 <script>
 import { listModule, delModule } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
-import AddModule from "./components/AddModule";
+import AddMod from "../components/AddMod";
 
 export default {
   name: "Module",
-  components: { AddModule },
+  components: { AddMod },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
@@ -156,6 +141,7 @@ export default {
       dicts: dicts,
       single: true,
       columns: columns,
+      loadingPro:false,
       loadingMod: false,
       multiple: true,
       operType: "add",

@@ -1,44 +1,41 @@
 <template>
-  <div class="app-container">
+  <div :loading="loading" class="app-container">
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button plain type="primary" @click="handleReturn" v-hasPermi="['pms:req:return']">
-          <svg-icon icon-class="return" />
+        <el-button type="primary" plain icon="Close" @click="handleReturn">
           返回
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Edit" :disabled="single" @click="handleEidt"
+        <el-button type="warning" plain icon="Edit" @click="handleEidt"
           v-hasPermi="['pms:req:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain :disabled="single" @click="handleChange" v-hasPermi="['pms:req:addcase']">
-          <svg-icon icon-class="change" />
+        <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:addcase']">
           变更
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Pointer" :disabled="multiple" @click="handleAssign"
+        <el-button type="success" plain icon="Pointer" @click="handleAssign"
           v-hasPermi="['pms:req:assign']">指派</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain :disabled="multiple" @click="handleAddCase" v-hasPermi="['pms:req:remove']">
-          <svg-icon icon-class="addcase" />
+        <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:remove']">
           添加用例
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="SwitchButton" :disabled="multiple" @click="handleClose"
+        <el-button type="danger" plain icon="SwitchButton" @click="handleClose"
           v-hasPermi="['pms:req:close']">关闭</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+        <el-button type="danger" plain icon="Delete" @click="handleDelete"
           v-hasPermi="['pms:req:remove']">删除</el-button>
       </el-col>
     </el-row>
 
-    <el-row :gutter="10" :loading="loading">
+    <el-row :gutter="10">
       <el-col :lg="16" :xs="24">
         <el-card>
           <div class="card-header">
@@ -56,19 +53,11 @@
           </div>
         </el-card>
         <br />
-        <el-card>
-          <div class="card-header">
-            <h4><strong>历史记录</strong></h4>
-          </div>
-          <div class="card-body">
-            <span>1、需求描述</span>
-          </div>
-        </el-card>
       </el-col>
       <el-col :lg="8" :xs="8">
         <el-card>
-          <el-tabs v-model="activeNameA">
-            <el-tab-pane label="基本信息" name="first">
+          <el-tabs v-model="activeName">
+            <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="所属产品">{{
                 this.content.product_name
@@ -94,7 +83,7 @@
 
               </el-descriptions>
             </el-tab-pane>
-            <el-tab-pane label="生命周期" name="second">
+            <el-tab-pane label="生命周期" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="创建"></el-descriptions-item>
                 <el-descriptions-item label="指派"></el-descriptions-item>
@@ -103,12 +92,7 @@
                 <el-descriptions-item label="修改"></el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
-          </el-tabs>
-        </el-card>
-        <br />
-        <el-card>
-          <el-tabs v-model="activeNameB">
-            <el-tab-pane label="相关信息" name="first">
+            <el-tab-pane label="相关信息" name="3">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联需求">{{
                 this.content.requirements
@@ -117,13 +101,22 @@
                 this.content.testcases
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                this.content.bugs
+                  this.content.bugs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联版本">{{ this.content.versions }}
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
           </el-tabs>
+        </el-card>
+        <br />
+        <el-card>
+          <div class="card-header">
+            <h4><strong>历史记录</strong></h4>
+          </div>
+          <div class="card-body">
+            <span>1、需求描述</span>
+          </div>
         </el-card>
       </el-col>
     </el-row>
@@ -140,9 +133,8 @@ export default {
       form: {},
       dicts: dicts,
       content: {},
-      loading: true,
-      activeNameA: "first",
-      activeNameB: "first", 
+      loading: false,
+      activeName: "1",
     };
   },
   methods: {

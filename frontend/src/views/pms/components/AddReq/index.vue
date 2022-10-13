@@ -1,13 +1,39 @@
 <template>
-  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
-    <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
-      label-width="120px">
+  <el-dialog
+    v-model="open"
+    :title="title"
+    @open="dialogOpen"
+    :before-close="beforeClose"
+    width="800px"
+    append-to-body
+  >
+    <el-form
+      ref="addRequirementRef"
+      :model="form"
+      :rules="rules"
+      :label-position="labelPosition"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
-            <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
-              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
-              <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select
+              :loading="loadingPro"
+              @visible-change="getProductOptions"
+              @change="changeProductOption"
+              v-model="form.product"
+              style="width: 100%"
+              placeholder="请选择所属产品"
+              filterable
+              clearable
+            >
+              <el-option
+                v-for="item in productOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -16,9 +42,21 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="所属模块" prop="module">
-            <el-select :loading="loadingMod" @visible-change="getModuleOptions" v-model="form.module"
-              style="width: 100%" placeholder="请选择所属模块" filterable clearable>
-              <el-option v-for="item in moduleOptions" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select
+              :loading="loadingMod"
+              @visible-change="getModuleOptions"
+              v-model="form.module"
+              style="width: 100%"
+              placeholder="请选择所属模块"
+              filterable
+              clearable
+            >
+              <el-option
+                v-for="item in moduleOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -34,9 +72,21 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="评审人" prop="reviewer">
-            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.reviewer"
-              style="width: 100%" placeholder="请选择评审人" filterable clearable>
-              <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
+            <el-select
+              :loading="loadingUser"
+              @visible-change="getUserOptions"
+              v-model="form.reviewer"
+              style="width: 100%"
+              placeholder="请选择评审人"
+              filterable
+              clearable
+            >
+              <el-option
+                v-for="item in userOptions"
+                :key="item.id"
+                :label="item.username"
+                :value="item.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -44,9 +94,18 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="优先级" prop="priority">
-            <el-select v-model="form.priority" style="width: 100%" placeholder="请选择优先级" clearable>
-              <el-option v-for="dict in dicts['sys_priority_level']" :key="dict.value" :label="dict.label"
-                :value="dict.value" />
+            <el-select
+              v-model="form.priority"
+              style="width: 100%"
+              placeholder="请选择优先级"
+              clearable
+            >
+              <el-option
+                v-for="dict in dicts['sys_priority_level']"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -55,9 +114,21 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="父需求" prop="parent">
-            <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent"
-              style="width: 100%" placeholder="请选择父节点" filterable clearable>
-              <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
+            <el-select
+              :loading="loadingPar"
+              @visible-change="getParentOptions"
+              v-model="form.parent"
+              style="width: 100%"
+              placeholder="请选择父节点"
+              filterable
+              clearable
+            >
+              <el-option
+                v-for="item in parentOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -65,9 +136,18 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="需求来源" prop="cfrom">
-            <el-select v-model="form.cfrom" style="width: 100%" placeholder="请选择需求来源" clearable>
-              <el-option v-for="dict in dicts['pms_req_cfrom']" :key="dict.value" :label="dict.label"
-                :value="dict.value" />
+            <el-select
+              v-model="form.cfrom"
+              style="width: 100%"
+              placeholder="请选择需求来源"
+              clearable
+            >
+              <el-option
+                v-for="dict in dicts['pms_req_cfrom']"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -76,9 +156,18 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="需求分类" prop="type">
-            <el-select v-model="form.type" style="width: 100%" placeholder="请选择需求分类" clearable>
-              <el-option v-for="dict in dicts['pms_req_type']" :key="dict.value" :label="dict.label"
-                :value="dict.value" />
+            <el-select
+              v-model="form.type"
+              style="width: 100%"
+              placeholder="请选择需求分类"
+              clearable
+            >
+              <el-option
+                v-for="dict in dicts['pms_req_type']"
+                :key="dict.value"
+                :label="dict.label"
+                :value="dict.value"
+              />
             </el-select>
           </el-form-item>
         </el-col>
@@ -86,21 +175,33 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="需求描述" prop="desc">
-            <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
+            <el-input
+              v-model="form.desc"
+              type="textarea"
+              placeholder="请输入描述"
+            ></el-input>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="验收标准" prop="criteria">
-            <el-input v-model="form.criteria" type="textarea" placeholder="请输入标准"></el-input>
+            <el-input
+              v-model="form.criteria"
+              type="textarea"
+              placeholder="请输入标准"
+            ></el-input>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              placeholder="请输入内容"
+            ></el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -129,7 +230,11 @@ export default {
   name: "AddRequirement",
   components: {},
   data() {
-    const dicts = this.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type");
+    const dicts = this.useDict(
+      "sys_priority_level",
+      "pms_req_cfrom",
+      "pms_req_type"
+    );
     const queryParams = ref({
       nopaginate: true,
       name: undefined,
@@ -143,7 +248,9 @@ export default {
         { required: true, message: "模块名称不能为空", trigger: "blur" },
       ],
       name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-      reviewer: [{ required: true, message: "评审人不能为空", trigger: "blur" }],
+      reviewer: [
+        { required: true, message: "评审人不能为空", trigger: "blur" },
+      ],
       priority: [
         { required: true, message: "优先级不能为空", trigger: "blur" },
       ],
@@ -183,17 +290,17 @@ export default {
     },
     operType: {
       type: String,
-      default: 'add',
+      default: "add",
     },
   },
-  emits: ["afterSumbit", 'beforeClose'],
+  emits: ["afterSumbit", "beforeClose"],
   methods: {
     afterSumbit() {
-      this.$emit('afterSumbit')
+      this.$emit("afterSumbit");
     },
 
     beforeClose() {
-      this.$emit('beforeClose')
+      this.$emit("beforeClose");
     },
 
     /** 表单重置 */
@@ -218,10 +325,10 @@ export default {
     /** 获取产品列表 */
     getProductOptions(val) {
       if (val) {
-        this.loadingPro = true
+        this.loadingPro = true;
         listProduct(this.queryParams).then((response) => {
           this.productOptions = response.data;
-          this.loadingPro = false
+          this.loadingPro = false;
         });
       }
     },
@@ -236,9 +343,9 @@ export default {
     /** 获取模块列表 */
     getModuleOptions(val) {
       if (val) {
-        this.loadingMod = true
+        this.loadingMod = true;
         listModule(this.queryParams).then((response) => {
-          this.loadingMod = false
+          this.loadingMod = false;
           this.moduleOptions = response.data;
         });
       }
@@ -247,9 +354,9 @@ export default {
     /** 获取用户列表 */
     getUserOptions(val) {
       if (val) {
-        this.loadingUser = true
+        this.loadingUser = true;
         listUser(this.queryParams).then((response) => {
-          this.loadingUser = false
+          this.loadingUser = false;
           this.userOptions = response.data;
         });
       }
@@ -258,9 +365,9 @@ export default {
     /** 获取需求列表 */
     getParentOptions(val) {
       if (val) {
-        this.loadingPar = true
+        this.loadingPar = true;
         listRequirement(this.queryParams).then((response) => {
-          this.loadingPar = false
+          this.loadingPar = false;
           this.parentOptions = response.data;
         });
       }
@@ -269,16 +376,24 @@ export default {
     /** 打开对话框事件 */
     dialogOpen() {
       switch (this.operType) {
-        case 'update':
+        case "update":
           getRequirement(this.id).then((response) => {
             this.form = response.data;
-            this.productOptions = [{ id: this.form.product, name: this.form.product_name }]
-            this.moduleOptions = [{ id: this.form.module, name: this.form.module_name }]
-            this.userOptions = [{ id: this.form.reviewer, username: this.form.reviewer_name }]
-            this.parentOptions = [{ id: this.form.parent, name: this.form.parent_name }]
+            this.productOptions = [
+              { id: this.form.product, name: this.form.product_name },
+            ];
+            this.moduleOptions = [
+              { id: this.form.module, name: this.form.module_name },
+            ];
+            this.userOptions = [
+              { id: this.form.reviewer, username: this.form.reviewer_name },
+            ];
+            this.parentOptions = [
+              { id: this.form.parent, name: this.form.parent_name },
+            ];
           });
         default:
-          this.reset()
+          this.reset();
       }
     },
 
@@ -289,12 +404,12 @@ export default {
           if (this.form.id != undefined) {
             updateRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("修改成功");
-              this.afterSumbit()
+              this.afterSumbit();
             });
           } else {
             addRequirement(this.form).then((response) => {
               this.$modal.msgSuccess("新增成功");
-              this.afterSumbit()
+              this.afterSumbit();
             });
           }
         }
@@ -303,7 +418,7 @@ export default {
 
     /** 关闭按钮事件 */
     cancel() {
-      this.beforeClose()
+      this.beforeClose();
     },
   },
 };

@@ -17,4 +17,6 @@ class VersionViewSet(CustomModelViewSet):
     """
     queryset = Version.objects.all()
     serializer_class = VersionSerializer
+    create_serializer_class = VersionCerateUpdateSerializer
+    update_serializer_class = VersionCerateUpdateSerializer
 

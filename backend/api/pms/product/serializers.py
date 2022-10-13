@@ -8,6 +8,16 @@ class ProductSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
+    owner_name = serializers.CharField(source="owner.username", read_only=True)
+    class Meta:
+        model = Product
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class ProductCreateUpdateSerializer(CustomModelSerializer):
+    """
+    执行日志-序列化器
+    """
 
     class Meta:
         model = Product
