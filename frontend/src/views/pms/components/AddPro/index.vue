@@ -8,7 +8,7 @@
     append-to-body
   >
     <el-form
-      ref="productRef"
+      ref="addProductRef"
       :model="form"
       :rules="rules"
       :label-position="labelPosition"

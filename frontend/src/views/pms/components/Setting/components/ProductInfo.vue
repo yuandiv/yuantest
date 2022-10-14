@@ -58,7 +58,7 @@
           type="danger"
           style="float: right"
           @click="handleDelete"
-          v-hasPermi="['pms:product:remove']"
+          v-hasPermi="['pms:pro:delete']"
         >
           删除</el-button
         >

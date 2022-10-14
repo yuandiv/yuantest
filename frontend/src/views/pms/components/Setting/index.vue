@@ -2,7 +2,8 @@
   <div>
     <el-row  :gutter="20">
       <el-col :span="4" :xs="24">
-        <div>
+        <el-card>
+          <div>
           <el-tree
             :data="settingOptions"
             :props="{ label: 'label', children: 'children' }"
@@ -14,6 +15,7 @@
             @node-click="handleNodeClick"
           />
         </div>
+        </el-card>
       </el-col>
       <el-col :span="20" :xs="24">
         <div>

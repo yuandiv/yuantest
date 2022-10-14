@@ -65,7 +65,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['pms:product:add']"
+          v-hasPermi="['pms:pro:add']"
           >新增</el-button
         >
       </el-col>
@@ -162,6 +162,25 @@
       >
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="操作"
+        align="center"
+        width="200"
+        class-name="small-padding fixed-width"
+      >
+        <template #default="scope">
+          <el-tooltip content="修改" placement="top">
+            <el-button
+              link
+              type="primary"
+              icon="Edit"
+              @click="handleEdit(scope.row)"
+              v-hasPermi="['pms:pro:edit']"
+            >
+            </el-button>
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -284,21 +303,6 @@ export default {
       this.operType = "update";
       this.open = true;
       this.title = "修改产品";
-    },
-
-    /** 删除按钮操作 */
-    handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$modal
-        .confirm('是否确认删除产品编号为"' + ids + '"的数据项?')
-        .then(() => {
-          return delRequirement(ids);
-        })
-        .then(() => {
-          this.getList();
-          this.$modal.msgSuccess("删除成功");
-        })
-        .catch(() => {});
     },
 
     /** 添加/修改对象后触发事件 */
