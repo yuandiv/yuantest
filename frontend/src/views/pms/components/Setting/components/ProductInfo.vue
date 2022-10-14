@@ -7,22 +7,28 @@
       <div class="card-body">
         <el-descriptions :column="2" border>
           <el-descriptions-item label="产品名称">{{
-            this.form.name
+          this.form.name
           }}</el-descriptions-item>
           <el-descriptions-item label="产品编号">{{
-            this.form.number
+          this.form.number
           }}</el-descriptions-item>
           <el-descriptions-item label="产品类型">{{
-            this.selectDictLabel(this.dicts["pms_product_type"], this.form.type)
+          this.selectDictLabel(this.dicts["pms_product_type"], this.form.type)
           }}</el-descriptions-item>
           <el-descriptions-item label="负责人">{{
-            this.form.owner_name
+          this.form.owner_name
+          }}</el-descriptions-item>
+          <el-descriptions-item label="创建人">{{
+          this.form.creator_name
+          }}</el-descriptions-item>
+          <el-descriptions-item label="创建时间">{{
+          this.form.create_time
           }}</el-descriptions-item>
           <el-descriptions-item label="状态">{{
-            this.selectDictLabel(
-              this.dicts["pms_product_type"],
-              this.form.status
-            )
+          this.selectDictLabel(
+          this.dicts["pms_product_type"],
+          this.form.status
+          )
           }}</el-descriptions-item>
         </el-descriptions>
       </div>
@@ -51,17 +57,9 @@
         <h4><strong>删除产品</strong></h4>
       </div>
       <div class="card-body">
-        <el-label
-          >如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label
-        >
-        <el-button
-          type="danger"
-          style="float: right"
-          @click="handleDelete"
-          v-hasPermi="['pms:pro:delete']"
-        >
-          删除</el-button
-        >
+        <el-label>如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label>
+        <el-button type="danger" style="float: right" @click="handleDelete" v-hasPermi="['pms:pro:delete']">
+          删除</el-button>
       </div>
     </el-card>
   </div>
@@ -102,7 +100,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => {});
+        .catch(() => { });
     },
   },
   mounted() {

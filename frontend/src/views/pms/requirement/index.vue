@@ -163,10 +163,25 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="需求来源"
+        align="center"
+        prop="cfrom"
+        v-if="columns[6].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      >
+        <template #default="scope">
+          <dict-tag
+            :options="dicts['pms_req_cfrom']"
+            :value="scope.row.cfrom"
+          />
+        </template>
+      </el-table-column>
+      <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[6].visible"
+        v-if="columns[7].visible"
         sortable
       >
         <template #default="scope">
@@ -180,7 +195,7 @@
         label="创建人"
         align="center"
         prop="creator_name"
-        v-if="columns[7].visible"
+        v-if="columns[8].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -188,7 +203,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[8].visible"
+        v-if="columns[9].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -197,15 +212,6 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[9].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
 
       <el-table-column
         label="操作"
@@ -279,10 +285,9 @@
 
     <!-- 添加或修改对话框 -->
     <add-req
-      ref="requirementRef"
+      :id="id"
       :open="open"
       :title="title"
-      :id="id"
       :operType="operType"
       @afterSumbit="afterSumbit"
       @beforeClose="beforeClose"
@@ -320,10 +325,10 @@ export default {
       { key: 3, label: `所属产品`, visible: true },
       { key: 4, label: `所属模块`, visible: true },
       { key: 5, label: `类别`, visible: true },
-      { key: 6, label: `状态`, visible: true },
-      { key: 7, label: `创建人`, visible: true },
-      { key: 8, label: `创建时间`, visible: true },
-      { key: 9, label: `备注`, visible: false },
+      { key: 6, label: `来源`, visible: true },
+      { key: 7, label: `状态`, visible: true },
+      { key: 8, label: `创建人`, visible: true },
+      { key: 9, label: `创建时间`, visible: true },
     ]);
 
     return {
@@ -343,7 +348,6 @@ export default {
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
-      labelPosition: "top",
       productOptions: [],
       requirementList: [],
     };
@@ -405,6 +409,27 @@ export default {
       this.operType = "update";
       this.open = true;
       this.title = "修改需求";
+    },
+
+    /** 变更操作 */
+    handleChange(row) {
+      this.id = row.id || this.ids;
+      this.open = true;
+      this.title = "变更需求";
+      this.operType = 'change'
+    },
+
+    /** 添加用例操作 */
+    handleAddCase(row){
+      this.id = row.id || this.ids;
+      this.open = true;
+      this.title = "添加用例";
+      this.operType = 'addcase'
+    },
+
+     /** 关闭操作 */
+    handleClose(row){
+      this.id = row.id || this.ids;
     },
 
     /** 删除按钮操作 */

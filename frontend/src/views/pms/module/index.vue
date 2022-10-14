@@ -94,8 +94,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-mod ref="moduleRef" :open="open" :title="title" :id="id" :operType="operType"
-      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-mod :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
     </add-mod>
   </div>
 </template>
@@ -109,10 +109,7 @@ export default {
   name: "Module",
   components: { AddMod },
   data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-      "sys_priority_level",
-    );
+    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const queryParams = ref({
       page: 1,
       limit: 10,
@@ -141,7 +138,7 @@ export default {
       dicts: dicts,
       single: true,
       columns: columns,
-      loadingPro:false,
+      loadingPro: false,
       loadingMod: false,
       multiple: true,
       operType: "add",
@@ -216,7 +213,7 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除模块编号为"' + ids + '"的数据项?')
+        .confirm('是否确认删除模块编号为"' + ids + '"的数据项? 若确认删除，该模块关联信息也将被删除！')
         .then(() => {
           return delModule(ids);
         })

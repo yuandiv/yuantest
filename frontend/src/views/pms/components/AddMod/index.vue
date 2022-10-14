@@ -21,6 +21,7 @@
             <el-select
               :loading="loadingPro"
               @visible-change="getProductOptions"
+              @change="changeProductOption"
               v-model="form.product"
               style="width: 100%"
               placeholder="请选择所属产品"
@@ -241,6 +242,28 @@ export default {
       this.resetForm("addModuleRef");
     },
 
+    /** 表单初始化更新 */
+    init() {
+      getModule(this.id).then((response) => {
+        this.form = response.data;
+        if (this.form.product) {
+          this.productOptions = [
+            { id: this.form.product, name: this.form.product_name },
+          ];
+        }
+        if (this.form.owner) {
+          this.userOptions = [
+            { id: this.form.owner, username: this.form.owner_name },
+          ];
+        }
+        if (this.form.parent) {
+          this.parentOptions = [
+            { id: this.form.parent, name: this.form.parent_name },
+          ];
+        }
+      });
+    },
+
     /** 获取产品列表 */
     getProductOptions(val) {
       if (val) {
@@ -250,6 +273,13 @@ export default {
           this.loadingPro = false;
         });
       }
+    },
+
+    /** 获取选中的产品对象信息 */
+    changeProductOption(val) {
+      this.queryParams.product = val;
+      this.form.module = undefined;
+      this.form.parent = undefined;
     },
 
     /** 获取模块列表 */
@@ -289,18 +319,7 @@ export default {
     dialogOpen() {
       switch (this.operType) {
         case "update":
-          getModule(this.id).then((response) => {
-            this.form = response.data;
-            this.productOptions = [
-              { id: this.form.product, name: this.form.product_name },
-            ];
-            this.userOptions = [
-              { id: this.form.owner, username: this.form.owner_name },
-            ];
-            this.parentOptions = [
-              { id: this.form.parent, name: this.form.parent_name },
-            ];
-          });
+          this.init();
         default:
           this.reset();
       }

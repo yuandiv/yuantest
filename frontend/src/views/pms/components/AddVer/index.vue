@@ -1,39 +1,13 @@
 <template>
-  <el-dialog
-    v-model="open"
-    :title="title"
-    @open="dialogOpen"
-    :before-close="beforeClose"
-    width="800px"
-    append-to-body
-  >
-    <el-form
-      ref="addVersionRef"
-      :model="form"
-      :rules="rules"
-      :label-position="labelPosition"
-      size="default"
-      label-width="120px"
-    >
+  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <el-form ref="addVersionRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      label-width="120px">
       <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
-            <el-select
-              :loading="loadingPro"
-              @visible-change="getProductOptions"
-              @change="changeProductOption"
-              v-model="form.product"
-              style="width: 100%"
-              placeholder="请选择所属产品"
-              filterable
-              clearable
-            >
-              <el-option
-                v-for="item in productOptions"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
+            <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
+              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
+              <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -49,21 +23,9 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="父版本" prop="parent">
-            <el-select
-              :loading="loadingPar"
-              @visible-change="getParentOptions"
-              v-model="form.parent"
-              style="width: 100%"
-              placeholder="请选择父节点"
-              filterable
-              clearable
-            >
-              <el-option
-                v-for="item in parentOptions"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"
-              />
+            <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent"
+              style="width: 100%" placeholder="请选择父节点" filterable clearable>
+              <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -72,21 +34,9 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="负责人" prop="owner">
-            <el-select
-              :loading="loadingUser"
-              @visible-change="getUserOptions"
-              v-model="form.owner"
-              style="width: 100%"
-              placeholder="请选择负责人"
-              filterable
-              clearable
-            >
-              <el-option
-                v-for="item in userOptions"
-                :key="item.id"
-                :label="item.username"
-                :value="item.id"
-              />
+            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner" style="width: 100%"
+              placeholder="请选择负责人" filterable clearable>
+              <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
         </el-col>
@@ -94,10 +44,7 @@
       <el-row>
         <el-col :span="11">
           <el-form-item label="源码地址" prop="source">
-            <el-input
-              v-model="form.source"
-              placeholder="请输入源代码库地址，如SVN、GIT仓库地址"
-            />
+            <el-input v-model="form.source" placeholder="请输入源代码库地址，如SVN、GIT仓库地址" />
           </el-form-item>
         </el-col>
         <el-col :span="2" class="text-center">
@@ -105,32 +52,21 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="下载地址" prop="download">
-            <el-input
-              v-model="form.download"
-              placeholder="请输入版本下载地址"
-            />
+            <el-input v-model="form.download" placeholder="请输入版本下载地址" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="版本描述" prop="desc">
-            <el-input
-              v-model="form.desc"
-              type="textarea"
-              placeholder="请输入描述"
-            ></el-input>
+            <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input
-              v-model="form.remark"
-              type="textarea"
-              placeholder="请输入内容"
-            ></el-input>
+            <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
           </el-form-item>
         </el-col>
       </el-row>
@@ -226,6 +162,22 @@ export default {
       this.resetForm("addVersionRef");
     },
 
+    /** 表单初始化更新 */
+    init() {
+      getVersion(this.id).then((response) => {
+        this.form = response.data;
+        if (this.form.product) {
+          this.productOptions = [{ id: this.form.product, name: this.form.product_name }];
+        };
+        if (this.form.owner) {
+          this.userOptions = [{ id: this.form.owner, username: this.form.owner_name }];
+        };
+        if (this.form.parent) {
+          this.parentOptions = [{ id: this.form.parent, name: this.form.parent_name }];
+        };
+      });
+    },
+
     /** 获取产品列表 */
     getProductOptions(val) {
       if (val) {
@@ -269,18 +221,7 @@ export default {
     dialogOpen() {
       switch (this.operType) {
         case "update":
-          getVersion(this.id).then((response) => {
-            this.form = response.data;
-            this.productOptions = [
-              { id: this.form.product, name: this.form.product_name },
-            ];
-            this.userOptions = [
-              { id: this.form.owner, username: this.form.owner_name },
-            ];
-            this.parentOptions = [
-              { id: this.form.parent, name: this.form.parent_name },
-            ];
-          });
+          this.init();
         default:
           this.reset();
       }

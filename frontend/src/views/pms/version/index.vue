@@ -222,10 +222,9 @@
 
     <!-- 添加或修改对话框 -->
     <add-ver
-      ref="versionRef"
+      :id="id"
       :open="open"
       :title="title"
-      :id="id"
       :operType="operType"
       @afterSumbit="afterSumbit"
       @beforeClose="beforeClose"

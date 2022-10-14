@@ -196,24 +196,20 @@
 
     <!-- 添加或修改对话框 -->
     <add-pro
-      ref="requirementRef"
+      :id="id"
       :open="open"
       :title="title"
-      :id="id"
       :operType="operType"
       @afterSumbit="afterSumbit"
       @beforeClose="beforeClose"
     >
     </add-pro>
-
   </div>
 </template>
 
 <script>
-import {
-  listProduct,
-} from "@/api/pms/product";
-import AddPro from "../components/AddPro"
+import { listProduct } from "@/api/pms/product";
+import AddPro from "../components/AddPro";
 
 export default {
   name: "Product",
@@ -238,7 +234,7 @@ export default {
     ]);
 
     return {
-      id: null,
+      id: undefined,
       ids: [],
       form: {},
       open: false,
@@ -253,19 +249,18 @@ export default {
       dateRange: [],
       showSearch: true,
       queryParams: queryParams,
-      labelPosition: "top",
       productList: [],
     };
   },
   methods: {
-
     /** 查询列表 */
     getList() {
       this.loadingPro = true;
       listProduct(this.addDateRange(this.queryParams, this.dateRange)).then(
         (response) => {
-          this.productList = response.data;
           this.loadingPro = false;
+          this.productList = response.data;
+          this.total = response.total;   
         }
       );
     },
@@ -292,7 +287,6 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      this.operType = "add";
       this.open = true;
       this.title = "添加产品";
     },

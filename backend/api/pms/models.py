@@ -16,7 +16,7 @@ class Product(CoreModel):
         db_table = table_prefix + "pms_product"
         verbose_name = '产品对象信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
 
 """产品版本对象"""
 class Version(CoreModel):
@@ -32,7 +32,7 @@ class Version(CoreModel):
         db_table = table_prefix + "pms_version"
         verbose_name = '产品版本信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
 
 """产品模块对象"""
 class Module(CoreModel):
@@ -47,7 +47,7 @@ class Module(CoreModel):
         db_table = table_prefix + "pms_module"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
 
 """产品需求对象"""
 class Requirement(CoreModel):
@@ -57,8 +57,7 @@ class Requirement(CoreModel):
     requirements = models.ManyToManyField(to='Requirement', related_name="pms_req_requirements", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
     testcases = models.ManyToManyField(to='tms.TestCase', related_name="pms_req_testcases", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
     bugs = models.ManyToManyField(to='tms.Bug', related_name="pms_req_bugs", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
-    assigned = models.ForeignKey(to='system.Users', related_name="pms_req_assigned", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="分配给", help_text="分配给")    
-    reviewer = models.ForeignKey(to='system.Users', related_name="pms_req_reviewer", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="评审人", help_text="评审人")      
+    owner = models.ForeignKey(to='system.Users', related_name="pms_req_reviewer", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")      
     parent = models.ForeignKey(to='Requirement', related_name="pms_req_parent", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
     name = models.CharField(unique=True, max_length=128, verbose_name="需求名称", help_text="需求名称")
     cfrom = models.CharField(max_length=50, default="0", verbose_name="需求来源", help_text="需求来源")
@@ -71,4 +70,4 @@ class Requirement(CoreModel):
         db_table = table_prefix + "pms_requirement"
         verbose_name = '测试环境信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('id',)
