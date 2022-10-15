@@ -145,7 +145,7 @@
 </template>
 
 <script setup name="Operlog">
-import { list, delOperlog, cleanOperlog } from "@/api/system/operlog";
+import { listOperlog, delOperlog, cleanOperlog } from "@/api/system/operlog";
 
 const { proxy } = getCurrentInstance();
 const { sys_oper_type, sys_common_status } = proxy.useDict(
@@ -197,7 +197,7 @@ const { queryParams, form } = toRefs(data);
 /** 查询登录日志 */
 function getList() {
   loading.value = true;
-  list(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listOperlog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       operlogList.value = response.data;
       total.value = response.total;

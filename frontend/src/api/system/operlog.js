@@ -1,10 +1,9 @@
 import request from '@/utils/request'
-export const urlPrefix = '/system/operlog/'
 
 // 查询操作日志列表
-export function list(query) {
+export function listOperlog(query) {
   return request({
-    url: urlPrefix,
+    url: '/system/operlog/',
     method: 'get',
     params: query
   })
@@ -13,7 +12,7 @@ export function list(query) {
 // 删除操作日志
 export function delOperlog(id) {
   return request({
-    url: urlPrefix + id +'/',
+    url: `/system/operlog/${id}/`,
     method: 'delete'
   })
 }
@@ -21,7 +20,7 @@ export function delOperlog(id) {
 // 清空操作日志
 export function cleanOperlog() {
   return request({
-    url: urlPrefix + 'clean/',
+    url: '/system/operlog/clean/',
     method: 'delete'
   })
 }
