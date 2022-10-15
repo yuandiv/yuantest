@@ -10,7 +10,7 @@ class Product(CoreModel):
     name = models.CharField(max_length=128,verbose_name="产品名称", help_text="产品名称")
     number = models.CharField(unique=True, max_length=128,verbose_name="产品编号", help_text="产品编号")
     type = models.CharField(max_length=128, default="0", verbose_name="产品类型", help_text="产品类型")
-    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="产品描述", help_text="产品描述")
+    desc = models.TextField(null=True, blank=True, verbose_name="产品描述", help_text="产品描述")
 
     class Meta:
         db_table = table_prefix + "pms_product"
