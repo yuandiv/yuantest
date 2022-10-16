@@ -41,14 +41,13 @@
 
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <el-card>
-          <div class="card-header">
-            <h4><strong>版本描述</strong></h4>
-          </div>
-          <div class="card-body">
-            {{ this.form.desc }}
-          </div>
-        </el-card>
+        <el-tabs v-model="fristTab" class="demo-tabs" type="border-card" @tab-click="handleClick">
+          <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.label" :name="item.name">
+            <keep-alive>
+              <component :is="item.name" v-if="item.name == activeName"></component>
+            </keep-alive>
+          </el-tab-pane>
+        </el-tabs>
         <br />
         <el-card>
           <div class="card-header">
@@ -149,10 +148,34 @@ export default {
       dicts: dicts,
       operType: "update",
       loading: false,
-      activeName: "1",
+      fristTab: "summary", // 默认打开第一个
+      activeName: "summary",
+      tabs: [
+        {
+          label: "完成的需求",
+          name: "summary",
+        },
+        {
+          label: "解决的BUG",
+          name: "setting",
+        },
+        {
+          label: "产生的BUG",
+          name: "setting",
+        },
+        {
+          label: "版本详情",
+          name: "setting",
+        },
+      ],
     };
   },
   methods: {
+
+     handleClick(tab, event) {
+      this.activeName = tab.paneName;
+    },
+
     /** 获取版本详情 */
     getInfo() {
       this.loading = true;

@@ -1,39 +1,38 @@
 <template>
   <div>
-    <add-card @cardRefresh="cardRefresh">
+    <el-card @cardRefresh="cardRefresh">
       <el-table v-loading="loadingReq" :data="requirementList">
-          <el-table-column label="ID" width="100" align="center" prop="id" sortable />
-          <el-table-column label="优先级" width="100" align="center" prop="priority" sortable
-            :show-overflow-tooltip="true">
-            <template #default="scope">
-              <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
-            </template>
-          </el-table-column>
+        <el-table-column label="ID" width="100" align="center" prop="id" sortable />
+        <el-table-column label="优先级" width="100" align="center" prop="priority" sortable :show-overflow-tooltip="true">
+          <template #default="scope">
+            <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
+          </template>
+        </el-table-column>
 
-          <el-table-column label="需求名称" align="center" prop="name" sortable :show-overflow-tooltip="true">
-            <template #default="scope">
-              <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
-                <span>{{ scope.row.name }}</span>
-              </router-link>
-            </template>
-          </el-table-column>
-          <el-table-column label="需求来源" align="center" prop="cfrom" :show-overflow-tooltip="true" sortable>
-            <template #default="scope">
-              <dict-tag :options="dicts['pms_req_cfrom']" :value="scope.row.cfrom" />
-            </template>
-          </el-table-column>
-          <el-table-column label="类别" align="center" prop="type" :show-overflow-tooltip="true" sortable>
-            <template #default="scope">
-              <dict-tag :options="dicts['pms_req_type']" :value="scope.row.type" />
-            </template>
-          </el-table-column>
-          <el-table-column label="状态" align="center" prop="status" sortable>
-            <template #default="scope">
-              <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
-            </template>
-          </el-table-column>
-        </el-table>
-    </add-card>
+        <el-table-column label="需求名称" align="center" prop="name" sortable :show-overflow-tooltip="true">
+          <template #default="scope">
+            <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
+              <span>{{ scope.row.name }}</span>
+            </router-link>
+          </template>
+        </el-table-column>
+        <el-table-column label="需求来源" align="center" prop="cfrom" :show-overflow-tooltip="true" sortable>
+          <template #default="scope">
+            <dict-tag :options="dicts['pms_req_cfrom']" :value="scope.row.cfrom" />
+          </template>
+        </el-table-column>
+        <el-table-column label="类别" align="center" prop="type" :show-overflow-tooltip="true" sortable>
+          <template #default="scope">
+            <dict-tag :options="dicts['pms_req_type']" :value="scope.row.type" />
+          </template>
+        </el-table-column>
+        <el-table-column label="状态" align="center" prop="status" sortable>
+          <template #default="scope">
+            <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
+          </template>
+        </el-table-column>
+      </el-table>
+    </el-card>
   </div>
 </template>
 
