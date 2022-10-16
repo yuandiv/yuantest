@@ -1,5 +1,5 @@
 <template>
-  <y-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addModuleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
       <el-row>
@@ -247,7 +247,7 @@ export default {
     },
 
     /** 打开对话框事件 */
-    dialogOpen() {
+    beforeOpen() {
       switch (this.operType) {
         case "update":
           this.init();

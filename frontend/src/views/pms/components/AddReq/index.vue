@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addRequirementRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
       <el-row>
@@ -34,8 +34,8 @@
         </el-col>
         <el-col :span="11">
           <el-form-item label="负责人" prop="owner">
-            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner"
-              style="width: 100%" placeholder="请选择负责人" filterable clearable>
+            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner" style="width: 100%"
+              placeholder="请选择负责人" filterable clearable>
               <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
             </el-select>
           </el-form-item>
@@ -111,7 +111,7 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
-  </el-dialog>
+  </y-dialog>
 </template>
 
 <script>
@@ -124,10 +124,11 @@ import {
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listUser } from "@/api/system/user";
+import YDialog from '@/components/YDialog'
 
 export default {
   name: "AddRequirement",
-  components: {},
+  components: { YDialog },
   data() {
     const dicts = this.useDict(
       "sys_priority_level",
@@ -300,7 +301,7 @@ export default {
     },
 
     /** 打开对话框事件 */
-    dialogOpen() {
+    beforeOpen() {
       switch (this.operType) {
         case "update":
           this.init();

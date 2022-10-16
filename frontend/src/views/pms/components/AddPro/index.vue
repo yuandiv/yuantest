@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="open" :title="title" @open="dialogOpen" :before-close="beforeClose" width="800px" append-to-body>
+  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addProductRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
       <el-row>
@@ -59,16 +59,17 @@
         <el-button @click="cancel">取 消</el-button>
       </div>
     </template>
-  </el-dialog>
+  </y-dialog>
 </template>
 
 <script>
 import { getProduct, addProduct, updateProduct } from "@/api/pms/product";
 import { listUser } from "@/api/system/user";
+import YDialog from '@/components/YDialog'
 
 export default {
   name: "AddProduct",
-  components: {},
+  components: { YDialog },
   data() {
     const dicts = this.useDict("pms_product_type");
     const queryParams = ref({
@@ -160,7 +161,7 @@ export default {
     },
 
     /** 打开对话框事件 */
-    dialogOpen() {
+    beforeOpen() {
       switch (this.operType) {
         case "update":
           this.init();
