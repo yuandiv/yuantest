@@ -13,24 +13,6 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:addcase']">
-          变更
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="success" plain icon="Pointer" @click="handleAssign" v-hasPermi="['pms:req:assign']">指派
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:remove']">
-          添加用例
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:req:close']">关闭
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
         </el-button>
       </el-col>
@@ -41,13 +23,7 @@
 
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <el-tabs v-model="fristTab" class="demo-tabs" type="border-card" @tab-click="handleClick">
-          <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.label" :name="item.name">
-            <keep-alive>
-              <component :is="item.name" v-if="item.name == activeName"></component>
-            </keep-alive>
-          </el-tab-pane>
-        </el-tabs>
+        <req-card></req-card>
         <br />
         <el-card>
           <div class="card-header">
@@ -121,18 +97,20 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <add-req :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+    <add-ver :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
       @beforeClose="beforeClose">
-    </add-req>
+    </add-ver>
   </div>
 </template>
 <script>
 import { getVersion, delVersion } from "@/api/pms/version";
-import AddReq from "../components/AddReq";
+import ReqCard from "../requirement/components/ReqCard";
+import AddVer from "./components/AddVer";
+
 
 export default {
   name: "VersionInfo",
-  components: { AddReq },
+  components: { AddVer, ReqCard },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
@@ -148,31 +126,12 @@ export default {
       dicts: dicts,
       operType: "update",
       loading: false,
-      fristTab: "summary", // 默认打开第一个
-      activeName: "summary",
-      tabs: [
-        {
-          label: "完成的需求",
-          name: "summary",
-        },
-        {
-          label: "解决的BUG",
-          name: "setting",
-        },
-        {
-          label: "产生的BUG",
-          name: "setting",
-        },
-        {
-          label: "版本详情",
-          name: "setting",
-        },
-      ],
+      activeName: "1",
     };
   },
   methods: {
 
-     handleClick(tab, event) {
+    handleClick(tab, event) {
       this.activeName = tab.paneName;
     },
 
@@ -197,35 +156,6 @@ export default {
       this.id = this.form.id
       this.open = true;
       this.title = "修改版本";
-    },
-
-    /** 变更操作 */
-    handleChange() {
-      this.id = this.form.id
-      this.open = true;
-      this.title = "变更版本";
-      this.operType = 'change'
-    },
-
-    /** 指派操作 */
-    handleAssign() {
-      this.id = this.form.id
-      this.open = true;
-      this.title = "指派版本给";
-      this.operType = 'assign'
-    },
-
-    /** 添加用例操作 */
-    handleAddCase() {
-      this.id = this.form.id
-      this.open = true;
-      this.title = "添加用例";
-      this.operType = 'addcase'
-    },
-
-    /** 关闭操作 */
-    handleClose() {
-      this.id = this.form.id
     },
 
     /** 删除按钮操作 */

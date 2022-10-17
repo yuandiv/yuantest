@@ -299,7 +299,7 @@
 <script>
 import { listRequirement, delRequirement } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
-import AddReq from "../components/AddReq";
+import AddReq from "./components/AddReq";
 
 export default {
   name: "Requirement",

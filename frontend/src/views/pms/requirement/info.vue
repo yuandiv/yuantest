@@ -147,7 +147,7 @@
 </template>
 <script>
 import { getRequirement,delRequirement} from "@/api/pms/requirement";
-import AddReq from "../components/AddReq";
+import AddReq from "./components/AddReq";
 
 export default {
   name: "RequirementInfo",

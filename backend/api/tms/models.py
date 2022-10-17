@@ -28,19 +28,6 @@ class Bug(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
-"""测试用例库管理"""
-class Library(CoreModel):
-    owner = models.ForeignKey(to='system.Users', related_name="tms_library", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
-    name = models.CharField(max_length=128,verbose_name="用例库名称", help_text="用例库名称")
-    tag = models.CharField(max_length=128, null=TRUE, blank=True, verbose_name="用例库标签", help_text="用例库标签")
-    desc = models.CharField(max_length=256, null=True,blank=True, verbose_name="用例库描述", help_text="用例库描述")
-
-    class Meta:
-        db_table = table_prefix + "tms_library"
-        verbose_name = '测试用例库信息表'
-        verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
-
 """测试用例管理"""
 class TestCase(CoreModel):
     module = models.ForeignKey(to='pms.Module', related_name="tms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联模块", help_text="关联模块")

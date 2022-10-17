@@ -236,7 +236,7 @@
 <script>
 import { listVersion, delVersion } from "@/api/pms/version";
 import { listProduct } from "@/api/pms/product";
-import AddVer from "../components/AddVer";
+import AddVer from "./components/AddVer";
 
 export default {
   name: "Version",

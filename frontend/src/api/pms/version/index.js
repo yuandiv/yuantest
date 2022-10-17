@@ -42,3 +42,12 @@ export function delVersion(id) {
     method: 'delete'
   })
 }
+
+// 查询部门下拉树结构
+export function treeselect(query) {
+  return request({
+    url: '/pms/version/treeselect/',
+    method: 'get',
+    params: query
+  })
+}

@@ -103,7 +103,7 @@
 <script>
 import { listModule, delModule } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
-import AddMod from "../components/AddMod";
+import AddMod from "./components/AddMod";
 
 export default {
   name: "Module",

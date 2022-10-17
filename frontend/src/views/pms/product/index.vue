@@ -209,7 +209,7 @@
 
 <script>
 import { listProduct } from "@/api/pms/product";
-import AddPro from "../components/AddPro";
+import AddPro from "./components/AddPro";
 
 export default {
   name: "Product",

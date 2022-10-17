@@ -201,16 +201,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/library-info',
+    path: '/tms/testcase-info',
     component: Layout,
     hidden: true,
-    permissions: ['tms:library:list'],
+    permissions: ['tms:testcase:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/tms/library/info'),
+        component: () => import('@/views/tms/testcase/info'),
         name: 'LibraryInfo',
-        meta: { title: '用例库详情', activeMenu: '/tms/library' }
+        meta: { title: '用例库详情', activeMenu: '/tms/testcase' }
       }
     ]
   },

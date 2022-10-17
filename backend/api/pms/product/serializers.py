@@ -23,4 +23,5 @@ class ProductCreateUpdateSerializer(CustomModelSerializer):
         model = Product
         fields = "__all__"
         read_only_fields = ["id"]
+
     
