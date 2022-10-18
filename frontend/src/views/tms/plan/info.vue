@@ -107,9 +107,9 @@
     </pane>
 
     <!-- 添加或修改对话框 -->
-    <add-test-case ref="versionRef" v-model="open" :form="form" :title="title" :rules="rules" :dicts="dicts"
+    <!-- <add-test-case ref="versionRef" v-model="open" :form="form" :title="title" :rules="rules" :dicts="dicts"
       :visibles="visibles" :ownerList="ownerList" :parentList="parentList" @submitForm="submitForm" @cancel="cancel">
-    </add-test-case>
+    </add-test-case> -->
   </splitpanes>
 </template>
 
@@ -122,14 +122,14 @@ import {
   updateTestCase,
 } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
-import { treeselect as getModuleTree } from "@/api/tms/module";
+import { treeselect as getModuleTree } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import AddTestCase from "../components/AddTestCase";
+// import AddTestCase from "../components/AddTestCase";
 
 export default {
   name: "TestCases",
-  components: { Splitpanes, Pane, AddTestCase },
+  components: { Splitpanes, Pane },
   data() {
     const dicts = this.useDict("tms_testcase_type", "sys_normal_disable");
     const queryParams = ref({

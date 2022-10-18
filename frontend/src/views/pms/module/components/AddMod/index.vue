@@ -1,8 +1,6 @@
 <template>
-  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
-    <el-form ref="addModuleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
-      label-width="120px">
-      <el-row>
+  <y-dialog-form v-model="open" :title="title">
+    <el-row>
         <el-col :span="11">
           <el-form-item label="所属产品" prop="product">
             <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
@@ -77,14 +75,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-    </el-form>
-    <template #footer>
-      <div class="dialog-footer">
-        <el-button type="primary" @click="submit">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
-      </div>
-    </template>
-  </y-dialog>
+  </y-dialog-form>
 </template>
 
 <script>
@@ -97,11 +88,11 @@ import {
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { listUser } from "@/api/system/user";
-import YDialog from '@/components/YDialog'
+import YDialogForm from '@/components/YDialogForm'
 
 export default {
   name: "AddModule",
-  components: { YDialog },
+  components: { YDialogForm },
   data() {
     const dicts = this.useDict("sys_normal_disable");
     const queryParams = ref({

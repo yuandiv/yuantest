@@ -196,7 +196,6 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
-      this.operType = "add";
       this.open = true;
       this.title = "添加模块";
     },

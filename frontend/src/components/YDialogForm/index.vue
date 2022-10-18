@@ -1,0 +1,237 @@
+<template>
+    <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+      <el-form ref="addModuleRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+        label-width="120px">
+        <slot></slot>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submit">确 定</el-button>
+          <el-button @click="cancel">取 消</el-button>
+        </div>
+      </template>
+    </y-dialog>
+  </template>
+  
+  <script>
+  import {
+    listModule,
+    getModule,
+    addModule,
+    updateModule,
+  } from "@/api/pms/module";
+  import { listProduct } from "@/api/pms/product";
+  import { listVersion } from "@/api/pms/version";
+  import { listUser } from "@/api/system/user";
+  import YDialog from '@/components/YDialog'
+  
+  export default {
+    name: "AddModule",
+    components: { YDialog },
+    data() {
+      const dicts = this.useDict("sys_normal_disable");
+      const queryParams = ref({
+        nopaginate: true,
+        name: undefined,
+        product: undefined,
+        version: undefined,
+      });
+      const rules = ref({
+        product: [
+          { required: true, message: "产品名称不能为空", trigger: "blur" },
+        ],
+        name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
+      });
+      return {
+        form: {},
+        rules: rules,
+        dicts: dicts,
+        loadingPro: false,
+        loadingUser: false,
+        loadingPar: false,
+        loadingVer: false,
+        labelPosition: "top",
+        userOptions: [],
+        moduleOptions: [],
+        productOptions: [],
+        parentOptions: [],
+        versionOptions: [],
+        queryParams: queryParams,
+      };
+    },
+    props: {
+      id: {
+        type: Number,
+        default: null,
+      },
+      open: {
+        type: Boolean,
+        default: false,
+      },
+      title: {
+        type: String,
+        default: "",
+      },
+      rules:{
+        type: Object,
+        default: {},
+      },
+      dicts:{
+        type: Object,
+        default: {},
+      },
+      operType: {
+        type: String,
+        default: "add",
+      },
+    },
+    emits: ["afterSumbit", "beforeClose"],
+    methods: {
+      afterSumbit() {
+        this.$emit("afterSumbit");
+      },
+  
+      beforeClose() {
+        this.$emit("beforeClose");
+      },
+  
+      /** 表单重置 */
+      reset() {
+        this.form = {
+          id: undefined,
+          product: undefined,
+          name: undefined,
+          owner: undefined,
+          status: "0",
+          parent: undefined,
+          desc: undefined,
+          remark: undefined,
+        };
+        this.resetForm("addModuleRef");
+      },
+  
+      /** 表单初始化更新 */
+      init() {
+        getModule(this.id).then((response) => {
+          this.form = response.data;
+          if (this.form.product) {
+            this.productOptions = [
+              { id: this.form.product, name: this.form.product_name },
+            ];
+          }
+          if (this.form.owner) {
+            this.userOptions = [
+              { id: this.form.owner, username: this.form.owner_name },
+            ];
+          }
+          if (this.form.parent) {
+            this.parentOptions = [
+              { id: this.form.parent, name: this.form.parent_name },
+            ];
+          }
+        });
+      },
+  
+      /** 获取产品列表 */
+      getProductOptions(val) {
+        if (val) {
+          this.loadingPro = true;
+          listProduct(this.queryParams).then((response) => {
+            this.productOptions = response.data;
+            this.loadingPro = false;
+          });
+        }
+      },
+  
+      /** 获取选中的产品对象信息 */
+      changeProductOption(val) {
+        this.queryParams.product = val;
+        this.form.parent = undefined;
+      },
+  
+      /** 获取版本列表 */
+      getVersionOptions(val) {
+        if (val) {
+          this.loadingVer = true;
+          listVersion(this.queryParams).then((response) => {
+            this.versionOptions = response.data;
+            this.loadingVer = false;
+          });
+        }
+      },
+  
+      /** 获取选中的版本对象信息 */
+      changeVersionOptions(val) {
+        this.queryParams.version = val;
+        this.form.parent = undefined;
+      },
+  
+      /** 获取模块列表 */
+      getModuleOptions(val) {
+        if (val) {
+          this.loadingMod = true;
+          listModule(this.queryParams).then((response) => {
+            this.loadingMod = false;
+            this.moduleOptions = response.data;
+          });
+        }
+      },
+  
+      /** 获取用户列表 */
+      getUserOptions(val) {
+        if (val) {
+          this.loadingUser = true;
+          listUser(this.queryParams).then((response) => {
+            this.loadingUser = false;
+            this.userOptions = response.data;
+          });
+        }
+      },
+  
+      /** 获取需求列表 */
+      getParentOptions(val) {
+        if (val) {
+          this.loadingPar = true;
+          listModule(this.queryParams).then((response) => {
+            this.loadingPar = false;
+            this.parentOptions = response.data;
+          });
+        }
+      },
+  
+      /** 打开对话框事件 */
+      beforeOpen() {
+        switch (this.operType) {
+          case "update":
+            this.init();
+          default:
+            this.reset();
+        }
+      },
+  
+      /** 提交按钮事件 */
+      submit() {
+        this.$refs.addModuleRef.validate((valid) => {
+          if (valid) {
+            if (this.form.id != undefined) {
+              updateModule(this.form).then((response) => {
+                this.$modal.msgSuccess("修改成功");
+                this.afterSumbit();
+              });
+            } else {
+              addModule(this.form).then((response) => {
+                this.$modal.msgSuccess("新增成功");
+                this.afterSumbit();
+              });
+            }
+          }
+        });
+      },
+  
+      /** 关闭按钮事件 */
+      cancel() {
+        this.beforeClose();
+      },
+    },
+  };
+  </script>
