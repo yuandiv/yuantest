@@ -1,80 +1,80 @@
 <template>
   <y-dialog-form v-model="open" :title="title">
     <el-row>
-        <el-col :span="11">
-          <el-form-item label="所属产品" prop="product">
-            <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
-              v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
-              <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="2" class="text-center">
-          <span class="text-gray-500" />
-        </el-col>
-        <el-col :span="11">
-          <el-form-item label="所属版本" prop="product">
-            <el-select :loading="loadingPro" @visible-change="getVersionOptions" @change="changeVersionOptions"
-              v-model="form.version" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
-              <el-option v-for="item in versionOptions" :key="item.id" :label="item.name" :value="item.id" />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="11">
-          <el-form-item label="模块名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="2" class="text-center">
-          <span class="text-gray-500" />
-        </el-col>
-        <el-col :span="11">
-          <el-form-item label="父模块" prop="parent">
-            <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent"
-              style="width: 100%" placeholder="请选择父节点" filterable clearable>
-              <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
-            </el-select>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="11">
-          <el-form-item label="负责人" prop="owner">
-            <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner" style="width: 100%"
-              placeholder="请选择负责人" filterable clearable>
-              <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="2" class="text-center">
-          <span class="text-gray-500" />
-        </el-col>
-        <el-col :span="11">
-          <el-form-item label="状态" prop="status">
-            <el-radio-group v-model="form.status">
-              <el-radio v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.value">
-                {{ dict.label }}
-              </el-radio>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="24">
-          <el-form-item label="模块描述" prop="desc">
-            <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-          </el-form-item>
-        </el-col>
-      </el-row>
+      <el-col :span="11">
+        <el-form-item label="所属产品" prop="product">
+          <el-select :loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOption"
+            v-model="form.product" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
+            <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+      <el-col :span="2" class="text-center">
+        <span class="text-gray-500" />
+      </el-col>
+      <el-col :span="11">
+        <el-form-item label="所属版本" prop="product">
+          <el-select :loading="loadingPro" @visible-change="getVersionOptions" @change="changeVersionOptions"
+            v-model="form.version" style="width: 100%" placeholder="请选择所属产品" filterable clearable>
+            <el-option v-for="item in versionOptions" :key="item.id" :label="item.name" :value="item.id" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+    </el-row>
+    <el-row>
+      <el-col :span="11">
+        <el-form-item label="模块名称" prop="name">
+          <el-input v-model="form.name" placeholder="请输入名称" />
+        </el-form-item>
+      </el-col>
+      <el-col :span="2" class="text-center">
+        <span class="text-gray-500" />
+      </el-col>
+      <el-col :span="11">
+        <el-form-item label="父模块" prop="parent">
+          <el-select :loading="loadingPar" @visible-change="getParentOptions" v-model="form.parent" style="width: 100%"
+            placeholder="请选择父节点" filterable clearable>
+            <el-option v-for="item in parentOptions" :key="item.id" :label="item.name" :value="item.id" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+    </el-row>
+    <el-row>
+      <el-col :span="11">
+        <el-form-item label="负责人" prop="owner">
+          <el-select :loading="loadingUser" @visible-change="getUserOptions" v-model="form.owner" style="width: 100%"
+            placeholder="请选择负责人" filterable clearable>
+            <el-option v-for="item in userOptions" :key="item.id" :label="item.username" :value="item.id" />
+          </el-select>
+        </el-form-item>
+      </el-col>
+      <el-col :span="2" class="text-center">
+        <span class="text-gray-500" />
+      </el-col>
+      <el-col :span="11">
+        <el-form-item label="状态" prop="status">
+          <el-radio-group v-model="form.status">
+            <el-radio v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.value">
+              {{ dict.label }}
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-col>
+    </el-row>
+    <el-row>
+      <el-col :span="24">
+        <el-form-item label="模块描述" prop="desc">
+          <el-input v-model="form.desc" type="textarea" placeholder="请输入描述"></el-input>
+        </el-form-item>
+      </el-col>
+    </el-row>
+    <el-row>
+      <el-col :span="24">
+        <el-form-item label="备注" prop="remark">
+          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+        </el-form-item>
+      </el-col>
+    </el-row>
   </y-dialog-form>
 </template>
 

@@ -19,7 +19,7 @@
 
 <script>
 export default {
-  name: "YDialog",
+  name: "Dialog",
   data() {
     return {
       fullscreen:false,
