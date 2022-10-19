@@ -10,6 +10,7 @@ class RequirementSerializer(CustomModelSerializer):
     产品需求-查询序列化器
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
+    version_name = serializers.CharField(source="version.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
     owner_name = serializers.CharField(
         source="owner.username", read_only=True)

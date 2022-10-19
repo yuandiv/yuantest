@@ -58,7 +58,7 @@
       </div>
       <div class="card-body">
         <el-label>如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label>
-        <el-button type="danger" style="float: right" @click="handleDelete" v-hasPermi="['pms:pro:delete']">
+        <el-button type="danger" style="float: right" @click="handleDelete" v-hasPermi="['pms:pro:remove']">
           删除</el-button>
       </div>
     </el-card>

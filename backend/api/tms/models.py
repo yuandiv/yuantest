@@ -30,18 +30,22 @@ class Bug(CoreModel):
 
 """测试用例管理"""
 class TestCase(CoreModel):
-    module = models.ForeignKey(to='pms.Module', related_name="tms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联模块", help_text="关联模块")
-    version = models.ForeignKey(to='pms.Version', related_name="tms_testcase", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="关联版本", help_text="关联版本")
-    bugs = models.ManyToManyField(to='Bug', related_name="tms_testcase", verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
-    testcases = models.ManyToManyField(to='TestCase', related_name="tms_testcase", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_tc_pro", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属产品", help_text="所属产品")
+    version = models.ForeignKey(to='pms.Version', related_name="tms_tc_ver", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属版本", help_text="所属版本")
+    module = models.ForeignKey(to='pms.Module', related_name="tms_tc_mod", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属模块", help_text="所属模块")
+    bugs = models.ManyToManyField(to='Bug', related_name="tms_tc_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
+    reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tc_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_tc_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
     name = models.CharField(max_length=256, null=True,blank=True, verbose_name="用例名称", help_text="用例名称")
+    level = models.CharField(max_length=50, default='0', verbose_name="用例级别", help_text="用例级别")
+    type = models.CharField(max_length=50, default='0', verbose_name="用例类型", help_text="用例类型")
+    stage = models.CharField(max_length=50, default='0', verbose_name="适用阶段", help_text="适用阶段")
     precondition = models.TextField(null=True, blank=True, verbose_name="预置条件", help_text="预置条件")
     net = models.TextField(verbose_name="组网环境", help_text="组网环境")
-    level = models.CharField(max_length=50, default='0', verbose_name="用例级别", help_text="用例级别")
     steps = models.TextField(verbose_name="操作步骤", help_text="操作步骤")
     expect = models.TextField(verbose_name="期望结果", help_text="期望结果")
-    automation = models.BooleanField(default=False, verbose_name="是否可自动化", help_text="是否可自动化")
+    isauto = models.BooleanField(default=False, verbose_name="是否可自动化", help_text="是否可自动化")
     autoparams = models.CharField(max_length=256, null=True, blank=True, verbose_name ="自动化参数", help_text="自动化参数")
     desc = models.TextField(verbose_name="用例描述", help_text="用例描述")
 

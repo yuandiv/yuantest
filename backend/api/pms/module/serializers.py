@@ -10,6 +10,7 @@ class ModuleSerializer(CustomModelSerializer):
     产品模块-查询序列化器
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
+    version_name = serializers.CharField(source="version.name", read_only=True)
     owner_name = serializers.CharField(source="owner.username", read_only=True)
     parent_name = serializers.CharField(source="parent.name", read_only=True)
 

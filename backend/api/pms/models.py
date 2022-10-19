@@ -52,8 +52,8 @@ class Module(CoreModel):
 """产品需求对象"""
 class Requirement(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_req_product", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    version = models.ForeignKey(to='Version', related_name="pms_req_version", on_delete=models.CASCADE, db_constraint=False, verbose_name="版本信息", help_text="版本信息")
     module = models.ForeignKey(to='Module', related_name="pms_req_module", on_delete=models.CASCADE, db_constraint=False, verbose_name="模块信息", help_text="模块信息")
-    close_ver = models.ForeignKey(to='Version', related_name="pms_req_close_ver", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="需求完成版本", help_text="需求完成版本")
     requirements = models.ManyToManyField(to='Requirement', related_name="pms_req_requirements", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
     testcases = models.ManyToManyField(to='tms.TestCase', related_name="pms_req_testcases", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
     bugs = models.ManyToManyField(to='tms.Bug', related_name="pms_req_bugs", blank=True, db_constraint=False,  verbose_name="关联缺陷", help_text="关联缺陷")
@@ -63,7 +63,9 @@ class Requirement(CoreModel):
     cfrom = models.CharField(max_length=50, default="0", verbose_name="需求来源", help_text="需求来源")
     type = models.CharField(max_length=50, default="0", verbose_name="需求类型", help_text="需求类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
-    closed_by = models.ForeignKey(to='system.Users', related_name="pms_req_closed_by", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")      
+    closed_by = models.ForeignKey(to='system.Users', related_name="pms_req_closed_by", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="关闭人", help_text="关闭人")
+    closed_ver = models.ForeignKey(to='Version', related_name="pms_req_close_ver", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="关闭版本", help_text="关闭版本")
+    
 
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")

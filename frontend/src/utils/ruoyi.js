@@ -247,3 +247,14 @@ export async function blobValidate(data) {
     return true;
   }
 }
+
+// 初始化Select对象为可见字符
+export function initOptions(x, y, t = "name") {
+  let r = []
+  if (x) {
+    r = [{}];
+    r[0]["id"] = x;
+    r[0][t] = y; 
+  }
+  return r;
+}

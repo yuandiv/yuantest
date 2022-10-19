@@ -40,14 +40,7 @@
     <el-table v-loading="loadingMod" :data="moduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
-        :show-overflow-tooltip="true">
-        <template #default="scope">
-          <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
-        </template>
-      </el-table-column>
-
-      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/module-info/index/' + scope.row.id" class="link-type">
@@ -55,23 +48,23 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[5].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[7].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[6].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
@@ -82,7 +75,7 @@
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:mod:delete']">
+              v-hasPermi="['pms:mod:remove']">
             </el-button>
           </el-tooltip>
         </template>
@@ -94,20 +87,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-mod :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
-    </add-mod>
+    <add-item :id="id" :open="open" type="module" :title="title" :operType="operType"
+      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    </add-item>
   </div>
 </template>
 
 <script>
 import { listModule, delModule } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
-import AddMod from "./components/AddMod";
+import AddItem from "@/views/components/AddItem";
 
 export default {
   name: "Module",
-  components: { AddMod },
+  components: { AddItem },
   data() {
     const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
     const queryParams = ref({
@@ -119,13 +112,12 @@ export default {
     });
     const columns = ref([
       { key: 0, label: `ID`, visible: true },
-      { key: 1, label: `优先级`, visible: true },
-      { key: 2, label: `模块名称`, visible: true },
-      { key: 3, label: `所属产品`, visible: true },
-      { key: 4, label: `状态`, visible: true },
-      { key: 5, label: `创建人`, visible: true },
-      { key: 6, label: `创建时间`, visible: true },
-      { key: 7, label: `备注`, visible: false },
+      { key: 1, label: `模块名称`, visible: true },
+      { key: 2, label: `所属产品`, visible: true },
+      { key: 3, label: `状态`, visible: true },
+      { key: 4, label: `创建人`, visible: true },
+      { key: 5, label: `创建时间`, visible: true },
+      { key: 6, label: `备注`, visible: false },
     ]);
 
     return {
@@ -196,6 +188,7 @@ export default {
 
     /** 新增按钮操作 */
     handleAdd() {
+      this.operType = "add";
       this.open = true;
       this.title = "添加模块";
     },

@@ -37,6 +37,7 @@
     "vuex": "^4.0.2"
   },
   "devDependencies": {
+    "@types/splitpanes": "^2.2.1",
     "@vitejs/plugin-vue": "3.1.2",
     "@vue/compiler-sfc": "3.2.40",
     "sass": "1.55.0",
