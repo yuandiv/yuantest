@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import { parseStrEmpty } from "@/utils/ruoyi";
+import { parseStrEmpty } from "@/utils/base";
 export const userPrefix = '/system/user/'
 export const userProfilePrefix = '/system/user/profile/'
 export const authRolePrefix = '/system/role/authRole/'
