@@ -25,7 +25,7 @@ import elementIcons from '@/components/SvgIcon/svgicon'
 import './permission' // permission control
 
 import { useDict } from '@/utils/dict'
-import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels,initOptions } from '@/utils/base'
+import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels, initOptions } from '@/utils/base'
 
 // 分页组件
 import Pagination from '@/components/Pagination'
