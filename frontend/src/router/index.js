@@ -209,8 +209,8 @@ export const dynamicRoutes = [
       {
         path: 'index/:id(\\d+)',
         component: () => import('@/views/tms/testcase/info'),
-        name: 'LibraryInfo',
-        meta: { title: '用例库详情', activeMenu: '/tms/testcase' }
+        name: 'TestCaseInfo',
+        meta: { title: '用例详情', activeMenu: '/tms/testcase' }
       }
     ]
   },

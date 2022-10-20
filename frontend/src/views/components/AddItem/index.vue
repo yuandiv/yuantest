@@ -579,7 +579,7 @@
         <el-row>
           <el-col :span="11">
             <el-form-item label="是否可自动化" prop="isauto">
-              <el-select
+              <!-- <el-select
                 v-model="form.isauto"
                 style="width: 100%"
                 placeholder="请选择用例级别"
@@ -589,9 +589,17 @@
                   v-for="dict in dicts['sys_yes_no']"
                   :key="dict.value"
                   :label="dict.label"
-                  :value="dict.value"
+                  :value="dict.label"
                 />
-              </el-select>
+              </el-select> -->
+              <el-radio-group v-model="form.isauto">
+                <el-radio
+                  v-for="dict in dicts['sys_yes_no']"
+                  :key="dict.value"
+                  :label="dict.value"
+                  >{{ dict.label }}</el-radio
+                >
+              </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="2" class="text-center">
@@ -850,7 +858,7 @@ export default {
       "pms_req_cfrom",
       "pms_req_type",
       "tms_tc_type",
-      "tms_tc_stage",
+      "tms_tc_stage"
     );
     const queryParams = ref({
       nopaginate: true,
@@ -1097,15 +1105,6 @@ export default {
       this.$emit("beforeClose");
     },
 
-    // initOptions(x, y, t = "name") {
-    //   if (x) {
-    //     let r = [{}];
-    //     r[0]["id"] = x;
-    //     r[0][t] = y;
-    //     return r;
-    //   }
-    // },
-
     /** 表单初始化更新 */
     init() {
       this.get(this.id).then((response) => {
@@ -1141,22 +1140,16 @@ export default {
     /** 表单重置 */
     reset() {
       this.form = {
-        id: undefined,
-        name: undefined,
-        product: undefined,
-        version: undefined,
-        module: undefined,
-        owner: undefined,
+        isauto: "Y",
         status: "0",
         priority: "0",
-        parent: undefined,
-        cfrom: undefined,
-        type: undefined,
-        criteria: undefined,
-        desc: undefined,
-        remark: undefined,
       };
       this.resetForm("addRef");
+    },
+
+    /**表单信息变更 */
+    change(){
+      this.init();
     },
 
     /** 获取产品列表 */
@@ -1250,6 +1243,8 @@ export default {
       switch (this.operType) {
         case "update":
           this.init();
+        case "change":
+          this.change();
         default:
           this.reset();
       }

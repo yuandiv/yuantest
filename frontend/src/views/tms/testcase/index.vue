@@ -6,7 +6,7 @@
           <template #header>
             <div>
               <el-select
-                :loading="loadingPro"
+                :v-loading="loadingPro"
                 @visible-change="getProductOptions"
                 @change="changeProductOptions"
                 v-model="queryParams.product"
@@ -29,25 +29,31 @@
               :offset="offset"
               @update:show="(update) => (show = update)"
             >
+              <div class="context-menu-item" @click="refreshTreeNodes">
+                <div>
+                  <el-icon><Refresh /></el-icon>
+                  刷新数据
+                </div>
+              </div>
               <div class="context-menu-item" @click="handleAddVersion">
-                <svg-icon icon-class="version" class="svg-icon" />
-                <span>添加版本</span>
+                <div>添加版本</div>
               </div>
               <div class="context-menu-item" @click="handleAddModule">
-                <svg-icon icon-class="module" class="svg-icon" />
-                <span>添加模块</span>
+                <div>添加模块</div>
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
             <el-tree
-              :loading="loadingTree"
-              :data="moduleOptions"
-              node-key="id"
-              :props="{ value: 'id', label: 'label', children: 'children' }"
-              :filter-node-method="handleFilterNode"
+              accordion
+              node-key="$treeNodeId"
               ref="moduleTreeRef"
               highlight-current
-              accordion
+              :empty-text="emptyText"
+              :v-loading="loadingTree"
+              :data="moduleOptions"
+              :props="{ value: 'id', label: 'label', children: 'children' }"
+              :filter-node-method="handleFilterNode"
+              :default-expanded-keys="defaultExpandedKeys"
               @node-click="handleNodeClick"
               @node-contextmenu="handleContextMenu"
             >
@@ -70,18 +76,16 @@
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <testcase></testcase>
+          <testcase ref="testcaseRef" :queryParams="queryParams"></testcase>
         </el-card>
       </pane>
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
     <add-item
-      :id="id"
       :open="open"
-      type="version"
+      :type="type"
       :title="title"
-      :operType="operType"
       @afterSumbit="afterSumbit"
       @beforeClose="beforeClose"
     >
@@ -107,6 +111,10 @@ export default {
       page: 1,
       limit: 10,
       product: undefined,
+      version: undefined,
+      module: undefined,
+      name: undefined,
+      status: undefined,
     });
 
     return {
@@ -121,7 +129,9 @@ export default {
       loadingTree: false,
       moduleOptions: [],
       productOptions: [],
+      defaultExpandedKeys: [],
       queryParams: queryParams,
+      emptyText: "暂无数据，请在产品管理模块添加相应数据",
     };
   },
   computed: {
@@ -137,7 +147,7 @@ export default {
     getProductOptions(val) {
       if (val) {
         this.loadingPro = true;
-        listProduct(this.queryParams).then((response) => {
+        listProduct({ nopaginate: true }).then((response) => {
           this.productOptions = response.data;
           this.loadingPro = false;
         });
@@ -151,12 +161,24 @@ export default {
     },
 
     /** 查询部门下拉树结构 */
-    getTreeNodes() {
-      this.refreshTreeNodes();
+    initTreeNodes() {
+      let proId = 1; // 默认展示第一个产品
+      this.defaultExpandedKeys = [proId];
+      this.loadingPro = true;
+      getProduct(proId)
+        .then((response) => {
+          this.productOptions = this.initOptions(proId, response.data.name);
+          this.queryParams.product = proId;
+          this.loadingPro = false;
+        })
+        .then(() => {
+          this.refreshTreeNodes();
+        });
     },
 
     /** 刷新树节点 */
     refreshTreeNodes() {
+      this.show = false;
       this.loadingTree = true;
       treeselect(this.queryParams).then((response) => {
         this.moduleOptions = response.data;
@@ -165,8 +187,15 @@ export default {
     },
 
     /** 树节点单击事件 */
-    handleNodeClick(data) {
-      this.queryParams.module = data.id;
+    handleNodeClick(e,d,n,t) {
+      console.log(d)
+      if(d.isLeaf){
+        this.queryParams.version = d.data.id;
+        if(d.data.ntype=='module'){
+          this.queryParams.module = d.data.id;
+          this.$refs.testcaseRef.handleQuery()
+        }
+      }
     },
 
     /** 通过条件过滤节点  */
@@ -175,23 +204,27 @@ export default {
       return data.label.indexOf(value) !== -1;
     },
 
+    /** 树节点右键事件 */
     handleContextMenu(e, d, n, t) {
       this.show = true;
       this.pointerX = e.x;
       this.pointerY = e.y;
     },
 
+    /** 添加版本 */
     handleAddVersion() {
       this.show = false;
       this.open = true;
+      this.type = "version";
       this.title = "添加版本";
     },
 
+    /** 添加模块 */
     handleAddModule() {
       this.show = false;
       this.open = true;
       this.type = "module";
-      this.titleAddMod = "添加模块";
+      this.title = "添加模块";
     },
 
     /** 添加/修改对象后触发事件 */
@@ -205,8 +238,9 @@ export default {
       this.open = false;
     },
   },
+
   mounted() {
-    this.getTreeNodes();
+    this.initTreeNodes();
   },
 };
 </script>

@@ -50,7 +50,7 @@
         <el-table-column label="用例编号" align="center" prop="number" v-if="columns[2].visible" sortable
           :show-overflow-tooltip="true">
           <template #default="scope">
-            <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
+            <router-link :to="'/tms/testcase-info/index/' + scope.row.id" class="link-type">
               <span>{{ scope.row.number }}</span>
             </router-link>
           </template>
@@ -123,14 +123,6 @@
         "sys_priority_level",
         "tms_tc_type",
       );
-      
-      const queryParams = ref({
-        page: 1,
-        limit: 10,
-        product: undefined,
-        name: undefined,
-        status: undefined,
-      });
       const columns = ref([
         { key: 0, label: `ID`, visible: true },
         { key: 1, label: `优先级`, visible: true },
@@ -160,9 +152,14 @@
         operType: "add",
         dateRange: [],
         showSearch: false,
-        queryParams: queryParams,
         testcaseList: [],
       };
+    },
+    props: {
+      queryParams : {
+        type: Object,
+        default: {},
+    },
     },
     methods: {
       /** 查询列表 */

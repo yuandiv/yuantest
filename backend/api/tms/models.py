@@ -45,7 +45,7 @@ class TestCase(CoreModel):
     net = models.TextField(verbose_name="组网环境", help_text="组网环境")
     steps = models.TextField(verbose_name="操作步骤", help_text="操作步骤")
     expect = models.TextField(verbose_name="期望结果", help_text="期望结果")
-    isauto = models.BooleanField(default=False, verbose_name="是否可自动化", help_text="是否可自动化")
+    isauto = models.CharField(max_length=50, default='0', verbose_name="是否可自动化", help_text="是否可自动化")
     autoparams = models.CharField(max_length=256, null=True, blank=True, verbose_name ="自动化参数", help_text="自动化参数")
     desc = models.TextField(verbose_name="用例描述", help_text="用例描述")
 

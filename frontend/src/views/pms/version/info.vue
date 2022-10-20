@@ -97,20 +97,20 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <add-ver :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+    <add-item :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
       @beforeClose="beforeClose">
-    </add-ver>
+    </add-item>
   </div>
 </template>
 <script>
 import { getVersion, delVersion } from "@/api/pms/version";
 import ReqCard from "../requirement/components/ReqCard";
-import AddVer from "./components/AddVer";
+import AddItem from "@/views/components/AddItem";
 
 
 export default {
   name: "VersionInfo",
-  components: { AddVer, ReqCard },
+  components: { AddItem, ReqCard },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

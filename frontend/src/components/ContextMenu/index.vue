@@ -74,7 +74,7 @@ export default {
   background-color: #fff;
   width: 120px;
   /*height: 106px;*/
-  font-size: 16px;
+  font-size: 13px;
   color: #444040;
   border-radius: 4px;
   -webkit-box-sizing: border-box;

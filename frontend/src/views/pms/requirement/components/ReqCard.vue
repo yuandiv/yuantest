@@ -5,18 +5,18 @@
         <h4><strong>需求完成情况</strong></h4>
       </div>
       <div class="card-body">
-        <list-req></list-req>
+        <req-list></req-list>
       </div>
     </el-card>
   </div>
 </template>
 
 <script>
-import ListReq from '../ListReq'
+import ReqList from '../ReqList'
 
 export default {
   name: "ReqCard",
-  components: { ListReq },
+  components: { ReqList },
 };
 </script>
 
