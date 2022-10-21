@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <y-form :rows="rows" />
-  </div>
+    <div>
+        <y-form :rows="rows" />
+    </div>
 </template>
 
 <script>
@@ -14,11 +14,12 @@ import { listData } from '@/api/system/dict/data'
 import YForm from "@/components/YForm";
 
 export default {
-  name: "AddReq",
+  name: "Requirement",
   components: { YForm },
   data() {
     const dicts = this.useDict(
-      "sys_normal_disable",
+        "sys_yes_no",
+        "sys_normal_disable",
     );
     const queryParams = ref({
       nopaginate: true,
@@ -28,6 +29,26 @@ export default {
       dicts: dicts,
       queryParams: queryParams,
       rows: [
+        [
+          {
+            label: "用例编号",
+            prop: "number",
+            component: {
+              com: "Input",
+              model: this.form.number,
+              placeholder: "请输入用例编号",
+            },
+          },
+          {
+            label: "用例名称",
+            prop: "name",
+            component: {
+              com: "Input",
+              model: this.form.name,
+              placeholder: "请输入用例名称",
+            },
+          },
+        ],
         [
           {
             label: "所属产品",
@@ -65,71 +86,49 @@ export default {
             },
           },
           {
-            label: "需求名称",
-            prop: "name",
-            component: {
-              com: "Input",
-              model: this.form.name,
-              placeholder: "请输入名称",
-            },
-          },
-        ],
-        [
-          {
-            label: "负责人",
-            prop: "owner",
-            component: {
-              com: "Select",
-              model: this.form.owner,
-              placeholder: "请选择负责人",
-              options: listUser,
-            },
-          },
-          {
-            label: "优先级",
-            prop: "priority",
-            component: {
-              com: "Select",
-              model: this.form.priority,
-              placeholder: "请选择优先级",
-              options: listData,
-              params:{type:"sys_priority_level"}
-            },
-          },
-        ],
-        [
-          {
-            label: "需求来源",
-            prop: "cfrom",
-            component: {
-              com: "Select",
-              model: this.form.cfrom,
-              placeholder: "请选择需求来源",
-              options: listData,
-              params:{type:"pms_req_cfrom"}
-            },
-          },
-          {
-            label: "需求分类",
+            label: "用例类型",
             prop: "type",
             component: {
               com: "Select",
               model: this.form.type,
-              placeholder: "请选择需求分类",
+              placeholder: "请选择用例类型",
               options: listData,
-              params:{type:"pms_req_type"}
+              params:{type:"tms_tc_type"}
             },
           },
         ],
         [
           {
-            label: "父需求",
-            prop: "parent",
+            label: "用例级别",
+            prop: "level",
             component: {
               com: "Select",
-              model: this.form.parent,
-              placeholder: "请选择父需求",
-              options: listRequirement,
+              model: this.form.level,
+              placeholder: "请选择用例级别",
+              options: listData,
+              params:{type:"sys_priority_level"}
+            },
+          },
+          {
+            label: "适用阶段",
+            prop: "stage",
+            component: {
+              com: "Select",
+              model: this.form.stage,
+              placeholder: "请选择适用阶段",
+              options: listData,
+              params:{type:"tms_tc_stage"}
+            },
+          },
+        ],
+        [
+          {
+            label: "是否可自动化",
+            prop: "status",
+            component: {
+              com: "Radio",
+              model: this.form.status,
+              options: dicts['sys_yes_no'],
             },
           },
           {
@@ -144,25 +143,86 @@ export default {
         ],
         [
           {
-            label: "需求描述",
+            label: "关联需求",
+            prop: "reqs",
+            component: {
+              com: "Select",
+              model: this.form.reqs,
+              placeholder: "请选择关联需求",
+              multiple:true,
+              options: listRequirement,
+            },
+          },
+        ],
+        [
+          {
+            label: "预置条件",
+            prop: "precondition",
+            component: {
+              com: "Input",
+              type: "textarea",
+              model: this.form.precondition,
+              placeholder: "请输入预置条件",
+            },
+          },
+        ],
+        [
+          {
+            label: "组网环境",
+            prop: "net",
+            component: {
+              com: "Input",
+              type: "textarea",
+              model: this.form.net,
+              placeholder: "请输入组网环境",
+            },
+          },
+        ],
+        [
+          {
+            label: "自动化参数",
+            prop: "autoparams",
+            component: {
+              com: "Input",
+              type: "textarea",
+              model: this.form.autoparams,
+              placeholder: "请输入自动化参数",
+            },
+          },
+        ],
+        [
+          {
+            label: "操作步骤",
+            prop: "steps",
+            component: {
+              com: "Input",
+              type: "textarea",
+              model: this.form.steps,
+              placeholder: "请输入操作步骤",
+            },
+          },
+        ],
+        [
+          {
+            label: "期望结果",
+            prop: "expect",
+            component: {
+              com: "Input",
+              type: "textarea",
+              model: this.form.expect,
+              placeholder: "请输入期望结果",
+            },
+          },
+        ],
+        [
+          {
+            label: "模块描述",
             prop: "desc",
             component: {
               com: "Input",
               type: "textarea",
               model: this.form.desc,
               placeholder: "请输入描述",
-            },
-          },
-        ],
-        [
-          {
-            label: "验收标准",
-            prop: "criteria",
-            component: {
-              com: "Input",
-              type: "textarea",
-              model: this.form.criteria,
-              placeholder: "请输入验收标准",
             },
           },
         ],

@@ -5,73 +5,55 @@
 </template>
 
 <script>
-import { listProduct } from "@/api/pms/product";
-import { listVersion } from "@/api/pms/version";
 import { listUser } from "@/api/system/user";
+import { listData } from '@/api/system/dict/data'
 import YForm from "@/components/YForm";
 
 export default {
-  name: "AddVer",
+  name: "Product",
   components: { YForm },
   data() {
+    const dicts = this.useDict(
+      "sys_normal_disable",
+    );
     const queryParams = ref({
       nopaginate: true,
       product: undefined,
     });
     return {
+      dicts: dicts,
       queryParams: queryParams,
       rows: [
         [
           {
-            label: "所属产品",
-            prop: "product",
-            component: {
-              com: "Select",
-              model: this.form.product,
-              placeholder: "请选择所属产品",
-              options: listProduct,
-              change: this.changeProductOptions,
-            },
-          },
-          {
-            label: "名称/编号",
+            label: "产品名称",
             prop: "name",
             component: {
               com: "Input",
               model: this.form.name,
-              placeholder: "请输入名称/编号",
+              placeholder: "请输入产品名称",
+            },
+          },
+          {
+            label: "产品编号",
+            prop: "number",
+            component: {
+              com: "Input",
+              model: this.form.number,
+              placeholder: "请输入产品编号",
             },
           },
         ],
         [
           {
-            label: "源码地址",
-            prop: "source",
-            component: {
-              com: "Input",
-              model: this.form.source,
-              placeholder: "请输入源代码库地址，如SVN、GIT仓库地址",
-            },
-          },
-          {
-            label: "下载地址",
-            prop: "download",
-            component: {
-              com: "Input",
-              model: this.form.download,
-              placeholder: "请输入版本下载地址",
-            },
-          },
-        ],
-        [
-          {
-            label: "父版本",
-            prop: "parent",
+            label: "产品类型",
+            prop: "type",
             component: {
               com: "Select",
-              model: this.form.parent,
-              placeholder: "请选择父版本",
-              options: listVersion,
+              model: this.form.type,
+              placeholder: "请选择产品类型",
+              options: listData,
+              params:{type:"pms_product_type"}
             },
           },
           {
@@ -87,13 +69,24 @@ export default {
         ],
         [
           {
-            label: "版本描述",
+            label: "状态",
+            prop: "status",
+            component: {
+              com: "Radio",
+              model: this.form.status,
+              options: dicts["sys_normal_disable"],
+            },
+          },
+        ],
+        [
+          {
+            label: "产品描述",
             prop: "desc",
             component: {
               com: "Input",
               type: "textarea",
               model: this.form.desc,
-              placeholder: "请输入描述",
+              placeholder: "请输入产品描述",
             },
           },
         ],
@@ -119,11 +112,6 @@ export default {
     },
   },
   methods: {
-    /** 获取选中的产品对象信息 */
-    changeProductOptions(val) {
-      this.queryParams.product = val;
-      this.form.parent = undefined;
-    },
   },
 };
 </script>

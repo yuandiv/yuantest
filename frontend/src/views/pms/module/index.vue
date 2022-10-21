@@ -87,8 +87,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="module" :title="title" :operType="operType"
-      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-item :id="id" :open="open" type="module" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>

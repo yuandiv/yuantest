@@ -1,355 +1,10 @@
 <template>
-  <y-dialog
-    v-model="open"
-    :title="title"
-    @open="beforeOpen"
-    :before-close="beforeClose"
-    width="800px"
-    append-to-body
-  >
-    <el-form
-      ref="addRef"
-      :model="form"
-      :rules="rules"
-      :label-position="labelPosition"
-      size="default"
-      label-width="120px"
-    >
+  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      label-width="120px">
       <keep-alive>
-        <component :is="item.name" v-if="item.name == activeName"></component>
+        <component :is="this.type" :form="form" :rules="rules"></component>
       </keep-alive>
-      <div v-if="this.type === 'version'">
-        <add-ver :form="form" />
-      </div>
-      <div v-else-if="this.type === 'module'">
-        <add-mod :form="form" />
-      </div>
-      <div v-else-if="this.type === 'requirement'">
-        <add-req :form="form" />
-      </div>
-      <!-- <div v-else-if="this.type === 'testcase'">
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="用例编号" prop="number">
-              <el-input v-model="form.number" placeholder="请输入名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="用例名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入名称" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属产品" prop="product">
-              <el-select
-                :loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="form.product"
-                style="width: 100%"
-                placeholder="请选择所属产品"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="所属版本" prop="version">
-              <el-select
-                :loading="loadingVer"
-                @visible-change="getVersionOptions"
-                @change="changeVersionOptions"
-                v-model="form.version"
-                style="width: 100%"
-                placeholder="请选择所属版本"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in versionOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属模块" prop="module">
-              <el-select
-                :loading="loadingMod"
-                @visible-change="getModuleOptions"
-                @change="changeModuleOptions"
-                v-model="form.module"
-                style="width: 100%"
-                placeholder="请选择所属模块"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in moduleOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="用例类型" prop="type">
-              <el-select
-                v-model="form.type"
-                style="width: 100%"
-                placeholder="请选择用例类型"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['tms_tc_type']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="用例级别" prop="level">
-              <el-select
-                v-model="form.level"
-                style="width: 100%"
-                placeholder="请选择用例级别"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['sys_priority_level']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="适用阶段" prop="stage">
-              <el-select
-                v-model="form.stage"
-                style="width: 100%"
-                placeholder="请选择适用阶段"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['tms_tc_stage']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="是否可自动化" prop="isauto">
-              <el-radio-group v-model="form.isauto">
-                <el-radio
-                  v-for="dict in dicts['sys_yes_no']"
-                  :key="dict.value"
-                  :label="dict.value"
-                  >{{ dict.label }}</el-radio
-                >
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="状态" prop="status">
-              <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in dicts['sys_normal_disable']"
-                  :key="dict.value"
-                  :label="dict.value"
-                >
-                  {{ dict.label }}
-                </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="关联需求" prop="reqs">
-              <el-select
-                :loading="loadingReq"
-                @visible-change="getReqsOptions"
-                v-model="form.reqs"
-                style="width: 100%"
-                placeholder="请选择关联需求"
-                filterable
-                clearable
-                multiple
-              >
-                <el-option
-                  v-for="item in reqsOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="预置条件" prop="precondition">
-              <el-input
-                v-model="form.precondition"
-                type="textarea"
-                placeholder="请输入预置条件"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="组网环境" prop="net">
-              <el-input
-                v-model="form.net"
-                type="textarea"
-                placeholder="请输入组网环境"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="自动化参数" prop="autoparams">
-              <el-input
-                v-model="form.autoparams"
-                type="textarea"
-                placeholder="请输入自动化参数"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="操作步骤" prop="steps">
-              <el-input
-                v-model="form.steps"
-                type="textarea"
-                placeholder="请输入操作步骤"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="期望结果" prop="expect">
-              <el-input
-                v-model="form.expect"
-                type="textarea"
-                placeholder="请输入期望结果"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div>
-      <div v-else>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="产品名称" prop="name">
-              <el-input
-                v-model="form.name"
-                placeholder="请输入产品名称"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="产品编号" prop="number">
-              <el-input
-                v-model="form.number"
-                placeholder="请输入产品编号"
-                clearable
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="产品类型" prop="type">
-              <el-select
-                v-model="form.type"
-                style="width: 100%"
-                placeholder="请选择产品类型"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['pms_product_type']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="负责人" prop="owner">
-              <el-select
-                :loading="loadingOwner"
-                @visible-change="getOwnerOptions"
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in ownerOptions"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div> -->
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -394,24 +49,26 @@ import {
 } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
 import YDialog from "@/components/YDialog";
-import AddVer from "./AddVer";
-import AddMod from "./AddMod";
-import AddReq from "./AddReq";
+import Version from "./Version";
+import Module from "./Module";
+import Requirement from "./Requirement";
+import Testcase from "./Testcase";
+import Product from "./Product";
 
 export default {
   name: "AddItem",
-  components: { YDialog, AddVer, AddMod, AddReq },
+  components: { YDialog, Version, Module, Requirement, Testcase, Product },
   data() {
-    const dicts = this.useDict(
-      "sys_yes_no",
-      "pms_product_type",
-      "sys_priority_level",
-      "sys_normal_disable",
-      "pms_req_cfrom",
-      "pms_req_type",
-      "tms_tc_type",
-      "tms_tc_stage"
-    );
+    // const dicts = this.useDict(
+    //   "sys_yes_no",
+    //   "pms_product_type",
+    //   "sys_priority_level",
+    //   "sys_normal_disable",
+    //   "pms_req_cfrom",
+    //   "pms_req_type",
+    //   "tms_tc_type",
+    //   "tms_tc_stage"
+    // );
     const queryParams = ref({
       nopaginate: true,
       name: undefined,
@@ -422,13 +79,13 @@ export default {
 
     return {
       form: {},
-      dicts: dicts,
-      loadingPro: false,
-      loadingVer: false,
-      loadingMod: false,
-      loadingReq: false,
-      loadingOwner: false,
-      loadingPar: false,
+      // dicts: dicts,
+      // loadingPro: false,
+      // loadingVer: false,
+      // loadingMod: false,
+      // loadingReq: false,
+      // loadingOwner: false,
+      // loadingPar: false,
       labelPosition: "top",
       reqsOptions: [],
       ownerOptions: [],
@@ -702,92 +359,6 @@ export default {
     /**表单信息变更 */
     change() {
       this.init();
-    },
-
-    /** 获取产品列表 */
-    getProductOptions(val) {
-      if (val) {
-        this.loadingPro = true;
-        listProduct(this.queryParams).then((response) => {
-          this.productOptions = response.data;
-          this.loadingPro = false;
-        });
-      }
-    },
-
-    /** 获取选中的产品对象信息 */
-    changeProductOptions(val) {
-      this.queryParams.product = val;
-      this.form.module = undefined;
-      this.form.parent = undefined;
-    },
-
-    /** 获取版本列表 */
-    getVersionOptions(val) {
-      if (val) {
-        this.loadingVer = true;
-        listVersion(this.queryParams).then((response) => {
-          this.versionOptions = response.data;
-          this.loadingVer = false;
-        });
-      }
-    },
-
-    /** 获取选中的版本对象信息 */
-    changeVersionOptions(val) {
-      this.queryParams.version = val;
-      this.form.module = undefined;
-      this.form.parent = undefined;
-    },
-
-    /** 获取模块列表 */
-    getModuleOptions(val) {
-      if (val) {
-        this.loadingMod = true;
-        listModule(this.queryParams).then((response) => {
-          this.loadingMod = false;
-          this.moduleOptions = response.data;
-        });
-      }
-    },
-
-    /** 获取选中的模块对象信息 */
-    changeModuleOptions(val) {
-      this.queryParams.module = val;
-      this.form.parent = undefined;
-    },
-
-    /** 获取需求列表 */
-    getReqsOptions(val) {
-      if (val) {
-        this.loadingReq = true;
-        listRequirement(this.queryParams).then((response) => {
-          this.loadingReq = false;
-          this.reqsOptions = response.data;
-        });
-      }
-    },
-
-    /** 获取用户列表 */
-    getOwnerOptions(val) {
-      if (val) {
-        this.loadingOwner = true;
-        listUser(this.queryParams).then((response) => {
-          this.loadingOwner = false;
-          this.ownerOptions = response.data;
-        });
-      }
-    },
-
-    /** 获取需求列表 */
-    getParentOptions(val) {
-      if (val) {
-        this.loadingPar = true;
-        this.list(this.queryParams).then((response) => {
-          this.loadingPar = false;
-          this.parentOptions = response.data;
-        });
-      }
     },
 
     /** 打开对话框事件 */
