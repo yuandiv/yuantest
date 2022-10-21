@@ -15,422 +15,19 @@
       size="default"
       label-width="120px"
     >
+      <keep-alive>
+        <component :is="item.name" v-if="item.name == activeName"></component>
+      </keep-alive>
       <div v-if="this.type === 'version'">
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属产品" prop="product">
-              <el-select
-                :loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="form.product"
-                style="width: 100%"
-                placeholder="请选择所属产品"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="名称/编号" prop="name">
-              <el-input v-model="form.name" placeholder="请输入名称/编号" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="源码地址" prop="source">
-              <el-input
-                v-model="form.source"
-                placeholder="请输入源代码库地址，如SVN、GIT仓库地址"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="下载地址" prop="download">
-              <el-input
-                v-model="form.download"
-                placeholder="请输入版本下载地址"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="父版本" prop="parent">
-              <el-select
-                :loading="loadingPar"
-                @visible-change="getParentOptions"
-                v-model="form.parent"
-                style="width: 100%"
-                placeholder="请选择父版本"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in parentOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="负责人" prop="owner">
-              <el-select
-                :loading="loadingOwner"
-                @visible-change="getOwnerOptions"
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in ownerOptions"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <add-ver :form="form" />
       </div>
       <div v-else-if="this.type === 'module'">
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属产品" prop="product">
-              <el-select
-                :loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="form.product"
-                style="width: 100%"
-                placeholder="请选择所属产品"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="所属版本" prop="version">
-              <el-select
-                :loading="loadingVer"
-                @visible-change="getVersionOptions"
-                @change="changeVersionOptions"
-                v-model="form.version"
-                style="width: 100%"
-                placeholder="请选择所属版本"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in versionOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="模块名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="父模块" prop="parent">
-              <el-select
-                :loading="loadingPar"
-                @visible-change="getParentOptions"
-                v-model="form.parent"
-                style="width: 100%"
-                placeholder="请选择父节点"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in parentOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="负责人" prop="owner">
-              <el-select
-                :loading="loadingOwner"
-                @visible-change="getOwnerOptions"
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in ownerOptions"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="状态" prop="status">
-              <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in dicts['sys_normal_disable']"
-                  :key="dict.value"
-                  :label="dict.value"
-                >
-                  {{ dict.label }}
-                </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <add-mod :form="form" />
       </div>
       <div v-else-if="this.type === 'requirement'">
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属产品" prop="product">
-              <el-select
-                :loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="form.product"
-                style="width: 100%"
-                placeholder="请选择所属产品"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="所属版本" prop="version">
-              <el-select
-                :loading="loadingVer"
-                @visible-change="getVersionOptions"
-                @change="changeVersionOptions"
-                v-model="form.version"
-                style="width: 100%"
-                placeholder="请选择所属版本"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in versionOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="所属模块" prop="module">
-              <el-select
-                :loading="loadingMod"
-                @visible-change="getModuleOptions"
-                @change="changeModuleOptions"
-                v-model="form.module"
-                style="width: 100%"
-                placeholder="请选择所属模块"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in moduleOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="需求名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入名称" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="负责人" prop="owner">
-              <el-select
-                :loading="loadingOwner"
-                @visible-change="getOwnerOptions"
-                v-model="form.owner"
-                style="width: 100%"
-                placeholder="请选择负责人"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in ownerOptions"
-                  :key="item.id"
-                  :label="item.username"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="优先级" prop="priority">
-              <el-select
-                v-model="form.priority"
-                style="width: 100%"
-                placeholder="请选择优先级"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['sys_priority_level']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="需求来源" prop="cfrom">
-              <el-select
-                v-model="form.cfrom"
-                style="width: 100%"
-                placeholder="请选择需求来源"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['pms_req_cfrom']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="需求分类" prop="type">
-              <el-select
-                v-model="form.type"
-                style="width: 100%"
-                placeholder="请选择需求分类"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['pms_req_type']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.value"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="11">
-            <el-form-item label="父需求" prop="parent">
-              <el-select
-                :loading="loadingPar"
-                @visible-change="getParentOptions"
-                v-model="form.parent"
-                style="width: 100%"
-                placeholder="请选择父节点"
-                filterable
-                clearable
-              >
-                <el-option
-                  v-for="item in parentOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="2" class="text-center">
-            <span class="text-gray-500" />
-          </el-col>
-          <el-col :span="11">
-            <el-form-item label="状态" prop="status">
-              <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in dicts['sys_normal_disable']"
-                  :key="dict.value"
-                  :label="dict.value"
-                >
-                  {{ dict.label }}
-                </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <add-req :form="form" />
       </div>
-      <div v-else-if="this.type === 'testcase'">
+      <!-- <div v-else-if="this.type === 'testcase'">
         <el-row>
           <el-col :span="11">
             <el-form-item label="用例编号" prop="number">
@@ -579,19 +176,6 @@
         <el-row>
           <el-col :span="11">
             <el-form-item label="是否可自动化" prop="isauto">
-              <!-- <el-select
-                v-model="form.isauto"
-                style="width: 100%"
-                placeholder="请选择用例级别"
-                clearable
-              >
-                <el-option
-                  v-for="dict in dicts['sys_yes_no']"
-                  :key="dict.value"
-                  :label="dict.label"
-                  :value="dict.label"
-                />
-              </el-select> -->
               <el-radio-group v-model="form.isauto">
                 <el-radio
                   v-for="dict in dicts['sys_yes_no']"
@@ -765,42 +349,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </div>
-      <div>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="描述" prop="desc">
-              <el-input
-                v-model="form.desc"
-                type="textarea"
-                placeholder="请输入描述"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row v-if="this.type === 'requirement'">
-          <el-col :span="24">
-            <el-form-item label="验收标准" prop="criteria">
-              <el-input
-                v-model="form.criteria"
-                type="textarea"
-                placeholder="请输入标准"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
-              <el-input
-                v-model="form.remark"
-                type="textarea"
-                placeholder="请输入内容"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </div>
+      </div> -->
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -845,10 +394,13 @@ import {
 } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
 import YDialog from "@/components/YDialog";
+import AddVer from "./AddVer";
+import AddMod from "./AddMod";
+import AddReq from "./AddReq";
 
 export default {
   name: "AddItem",
-  components: { YDialog },
+  components: { YDialog, AddVer, AddMod, AddReq },
   data() {
     const dicts = this.useDict(
       "sys_yes_no",
@@ -1148,7 +700,7 @@ export default {
     },
 
     /**表单信息变更 */
-    change(){
+    change() {
       this.init();
     },
 
