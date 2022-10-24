@@ -9,7 +9,13 @@
     <el-option
       v-for="item in items"
       :key="item.id"
-      :label="item.label ? item.label:(item.username ? item.name + `(${item.username})` : item.name)"
+      :label="
+        item.label
+          ? item.label
+          : item.username
+          ? item.name + `(${item.username})`
+          : item.name
+      "
       :value="item.id"
     />
   </el-select>
@@ -24,14 +30,8 @@ export default {
     };
   },
   props: {
-    options: {
-      type: Function,
-      default: undefined,
-    },
-    params: {
-      type: Object,
-      default: {nopaginate: true},
-    },
+    options: { type: Function, default: undefined },
+    params: { type: Object, default: { nopaginate: true } },
   },
   methods: {
     /** 获取选项列表 */
