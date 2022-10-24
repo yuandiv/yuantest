@@ -6,22 +6,28 @@
 
 <script>
 import { listUser } from "@/api/system/user";
-import { listData } from '@/api/system/dict/data'
+import { listData } from "@/api/system/dict/data";
 import YForm from "@/components/YForm";
 
 export default {
   name: "Product",
   components: { YForm },
   data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-    );
+    const dicts = this.useDict("sys_normal_disable");
+    const rules = {
+      number: [
+        { required: true, message: "产品编号不能为空", trigger: "blur" },
+      ],
+      name: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
+      type: [{ required: true, message: "产品类型不能为空", trigger: "blur" }],
+    };
     const queryParams = ref({
       nopaginate: true,
       product: undefined,
     });
     return {
       dicts: dicts,
+      rules: rules,
       queryParams: queryParams,
       rows: [
         [
@@ -53,7 +59,7 @@ export default {
               model: this.form.type,
               placeholder: "请选择产品类型",
               options: listData,
-              params:{type:"pms_product_type"}
+              params: { type: "pms_product_type" },
             },
           },
           {
@@ -111,7 +117,6 @@ export default {
       default: {},
     },
   },
-  methods: {
-  },
+  methods: {},
 };
 </script>

@@ -10,21 +10,40 @@ import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
-import { listData } from '@/api/system/dict/data'
+import { listData } from "@/api/system/dict/data";
 import YForm from "@/components/YForm";
 
 export default {
   name: "Requirement",
   components: { YForm },
   data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-    );
+    const dicts = this.useDict("sys_normal_disable");
+    const rules = {
+      product: [
+        { required: true, message: "产品名称不能为空", trigger: "blur" },
+      ],
+      version: [
+        { required: true, message: "版本名称不能为空", trigger: "blur" },
+      ],
+      module: [
+        { required: true, message: "模块名称不能为空", trigger: "blur" },
+      ],
+      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+      priority: [
+        { required: true, message: "优先级不能为空", trigger: "blur" },
+      ],
+      desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
+      criteria: [
+        { required: true, message: "验收标准不能为空", trigger: "blur" },
+      ],
+    };
     const queryParams = ref({
       nopaginate: true,
       product: undefined,
     });
     return {
+      rules: rules,
       dicts: dicts,
       queryParams: queryParams,
       rows: [
@@ -93,7 +112,7 @@ export default {
               model: this.form.priority,
               placeholder: "请选择优先级",
               options: listData,
-              params:{type:"sys_priority_level"}
+              params: { type: "sys_priority_level" },
             },
           },
         ],
@@ -106,7 +125,7 @@ export default {
               model: this.form.cfrom,
               placeholder: "请选择需求来源",
               options: listData,
-              params:{type:"pms_req_cfrom"}
+              params: { type: "pms_req_cfrom" },
             },
           },
           {
@@ -117,7 +136,7 @@ export default {
               model: this.form.type,
               placeholder: "请选择需求分类",
               options: listData,
-              params:{type:"pms_req_type"}
+              params: { type: "pms_req_type" },
             },
           },
         ],
@@ -138,7 +157,7 @@ export default {
             component: {
               com: "Radio",
               model: this.form.status,
-              options: dicts['sys_normal_disable'],
+              options: dicts["sys_normal_disable"],
             },
           },
         ],

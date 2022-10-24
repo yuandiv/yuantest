@@ -14,11 +14,18 @@ export default {
   name: "Version",
   components: { YForm },
   data() {
+    const rules = {
+      product: [
+        { required: true, message: "产品名称不能为空", trigger: "blur" },
+      ],
+      name: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
+    };
     const queryParams = ref({
       nopaginate: true,
       product: undefined,
     });
     return {
+      rules: rules,
       queryParams: queryParams,
       rows: [
         [

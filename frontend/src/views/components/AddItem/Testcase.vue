@@ -1,7 +1,7 @@
 <template>
-    <div>
-        <y-form :rows="rows" />
-    </div>
+  <div>
+    <y-form :rows="rows" />
+  </div>
 </template>
 
 <script>
@@ -10,23 +10,47 @@ import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
-import { listData } from '@/api/system/dict/data'
+import { listData } from "@/api/system/dict/data";
 import YForm from "@/components/YForm";
 
 export default {
   name: "Requirement",
   components: { YForm },
   data() {
-    const dicts = this.useDict(
-        "sys_yes_no",
-        "sys_normal_disable",
-    );
+    const dicts = this.useDict("sys_yes_no", "sys_normal_disable");
+    const rules = {
+      number: [
+        { required: true, message: "用例编号不能为空", trigger: "blur" },
+      ],
+      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+      product: [
+        { required: true, message: "产品名称不能为空", trigger: "blur" },
+      ],
+      version: [
+        { required: true, message: "版本名称不能为空", trigger: "blur" },
+      ],
+      module: [
+        { required: true, message: "模块名称不能为空", trigger: "blur" },
+      ],
+      level: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+      stage: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+      isauto: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+      status: [
+        { required: true, message: "需求描述不能为空", trigger: "blur" },
+      ],
+      reqs: [{ required: true, message: "验收标准不能为空", trigger: "blur" }],
+      steps: [{ required: true, message: "验收标准不能为空", trigger: "blur" }],
+      expect: [
+        { required: true, message: "验收标准不能为空", trigger: "blur" },
+      ],
+    };
     const queryParams = ref({
       nopaginate: true,
       product: undefined,
     });
     return {
       dicts: dicts,
+      rules: rules,
       queryParams: queryParams,
       rows: [
         [
@@ -93,7 +117,7 @@ export default {
               model: this.form.type,
               placeholder: "请选择用例类型",
               options: listData,
-              params:{type:"tms_tc_type"}
+              params: { type: "tms_tc_type" },
             },
           },
         ],
@@ -106,7 +130,7 @@ export default {
               model: this.form.level,
               placeholder: "请选择用例级别",
               options: listData,
-              params:{type:"sys_priority_level"}
+              params: { type: "sys_priority_level" },
             },
           },
           {
@@ -117,7 +141,7 @@ export default {
               model: this.form.stage,
               placeholder: "请选择适用阶段",
               options: listData,
-              params:{type:"tms_tc_stage"}
+              params: { type: "tms_tc_stage" },
             },
           },
         ],
@@ -128,7 +152,7 @@ export default {
             component: {
               com: "Radio",
               model: this.form.status,
-              options: dicts['sys_yes_no'],
+              options: dicts["sys_yes_no"],
             },
           },
           {
@@ -137,7 +161,7 @@ export default {
             component: {
               com: "Radio",
               model: this.form.status,
-              options: dicts['sys_normal_disable'],
+              options: dicts["sys_normal_disable"],
             },
           },
         ],
@@ -149,7 +173,7 @@ export default {
               com: "Select",
               model: this.form.reqs,
               placeholder: "请选择关联需求",
-              multiple:true,
+              multiple: true,
               options: listRequirement,
             },
           },
