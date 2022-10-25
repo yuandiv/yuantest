@@ -87,14 +87,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="module" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
+    <add-item :id="id" :open="open" type="module" :title="title" :operType="operType" :getMethod="getMethod"
+      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>
 
 <script>
-import { listModule, delModule } from "@/api/pms/module";
+import {
+  listModule,
+  getModule,
+  addModule,
+  updateModule,
+  delModule,
+} from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
 import AddItem from "@/views/components/AddItem";
 
@@ -123,7 +129,6 @@ export default {
     return {
       id: null,
       ids: [],
-      form: {},
       open: false,
       title: "",
       total: 0,
@@ -136,10 +141,12 @@ export default {
       operType: "add",
       dateRange: [],
       showSearch: true,
-      queryParams: queryParams,
-      labelPosition: "top",
       productOptions: [],
       moduleList: [],
+      queryParams: queryParams,
+      getMethod: getModule,
+      addMethod: addModule,
+      updateMethod: updateModule,
     };
   },
   methods: {
@@ -205,7 +212,11 @@ export default {
     handleDelete(row) {
       const ids = row.id || this.ids;
       this.$modal
-        .confirm('是否确认删除模块编号为"' + ids + '"的数据项? 若确认删除，该模块关联信息也将被删除！')
+        .confirm(
+          '是否确认删除模块编号为"' +
+          ids +
+          '"的数据项? 若确认删除，该模块关联信息也将被删除！'
+        )
         .then(() => {
           return delModule(ids);
         })

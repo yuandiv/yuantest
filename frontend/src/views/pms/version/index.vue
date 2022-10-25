@@ -92,14 +92,14 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="version" :title="title" :operType="operType"
-      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-item :id="id" :open="open" type="version" :title="title" :operType="operType" :getMethod="getMethod"
+      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>
 
 <script>
-import { listVersion, delVersion } from "@/api/pms/version";
+import { listVersion, getVersion, addVersion, updateVersion, delVersion } from "@/api/pms/version";
 import { listProduct } from "@/api/pms/product";
 import AddItem from "@/views/components/AddItem";
 
@@ -147,6 +147,9 @@ export default {
       labelPosition: "top",
       productOptions: [],
       versionList: [],
+      getMethod: getVersion,
+      addMethod: addVersion,
+      updateMethod: updateVersion,
     };
   },
   methods: {

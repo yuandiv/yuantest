@@ -79,14 +79,14 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="product" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
+    <add-item :id="id" :open="open" type="product" :title="title" :operType="operType" :getMethod="getMethod"
+      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>
 
 <script>
-import { listProduct } from "@/api/pms/product";
+import { listProduct, getProduct, addProduct, updateProduct } from "@/api/pms/product";
 import AddItem from "@/views/components/AddItem";
 
 export default {
@@ -128,6 +128,9 @@ export default {
       showSearch: true,
       queryParams: queryParams,
       productList: [],
+      getMethod: getProduct,
+      addMethod: addProduct,
+      updateMethod: updateProduct,
     };
   },
   methods: {
