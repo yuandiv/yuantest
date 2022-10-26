@@ -120,14 +120,14 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="bug" :title="title" :operType="operType"
-      @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-item :id="id" :open="open" type="bug" :title="title" :operType="operType" :getMethod="getMethod"
+      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>
 
 <script>
-import { listBug, delBug } from "@/api/tms/bug";
+import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
 import { listProduct } from "@/api/pms/product";
 import AddItem from "@/views/components/AddItem";
 
@@ -141,7 +141,7 @@ export default {
       "pms_req_cfrom",
       "pms_req_type"
     );
-    
+
     const queryParams = ref({
       page: 1,
       limit: 10,
@@ -181,6 +181,9 @@ export default {
       queryParams: queryParams,
       productOptions: [],
       bugList: [],
+      getMethod: getBug,
+      addMethod: addBug,
+      updateMethod: updateBug,
     };
   },
   methods: {

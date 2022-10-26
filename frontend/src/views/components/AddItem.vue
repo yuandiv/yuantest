@@ -519,7 +519,148 @@ export default {
             ],
             [
               {
-                label: "模块描述",
+                label: "其他描述",
+                prop: "desc",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入描述",
+              },
+            ],
+            [
+              {
+                label: "备注",
+                prop: "remark",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入内容",
+              },
+            ],
+          ];
+        case "bug":
+          return [
+            [
+              {
+                label: "标题",
+                prop: "name",
+                component: "Input",
+                placeholder: "请输入标题",
+              },
+            ],
+            [
+              {
+                label: "所属产品",
+                prop: "product",
+                component: "Select",
+                placeholder: "请选择所属产品",
+                options: this.initOptions(
+                  this.form.product,
+                  this.form.product_name
+                ),
+                getOptions: listProduct,
+                change: this.changeProductOptions,
+              },
+              {
+                label: "所属版本",
+                prop: "version",
+                component: "Select",
+                placeholder: "请选择所属版本",
+                options: this.initOptions(
+                  this.form.version,
+                  this.form.version_name
+                ),
+                getOptions: listVersion,
+                change: this.changeVersionOptions,
+              },
+            ],
+            [
+              {
+                label: "所属模块",
+                prop: "module",
+                component: "Select",
+                placeholder: "请选择所属模块",
+                options: this.initOptions(
+                  this.form.version,
+                  this.form.version_name
+                ),
+                getOptions: listModule,
+                change: this.changeModuleOptions,
+              },
+              {
+                label: "影响版本",
+                prop: "version",
+                component: "Select",
+                placeholder: "请选择所属版本",
+                options: this.initOptions(
+                  this.form.version,
+                  this.form.version_name
+                ),
+                getOptions: listVersion,
+                change: this.changeVersionOptions,
+              },
+            ],
+            [
+              {
+                label: "缺陷类型",
+                prop: "type",
+                component: "Select",
+                placeholder: "请选择缺陷类型",
+                options: this.dicts["tms_bug_type"],
+              },
+              {
+                label: "操作系统",
+                prop: "os",
+                component: "Select",
+                placeholder: "请选择适用阶段",
+                options: this.dicts["sys_oper_system"],
+              },
+            ],
+            [
+              {
+                label: "浏览器",
+                prop: "browser",
+                component: "Select",
+                placeholder: "请选择适用阶段",
+                options: this.dicts["sys_oper_system"],
+              },
+              {
+                label: "计划解决时间",
+                prop: "planedTime",
+                component: "Select",
+                placeholder: "请选择适用阶段",
+                options: this.dicts["sys_oper_system"],
+              },
+            ],
+            [
+              {
+                label: "关联需求",
+                prop: "reqs",
+                component: "Select",
+                placeholder: "请选择关联需求",
+                multiple: true,
+                getOptions: listRequirement,
+              },
+            ],
+            [
+              {
+                label: "组网环境",
+                prop: "net",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入组网环境",
+              },
+            ],
+            [
+              {
+                label: "复现步骤",
+                prop: "steps",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入操作步骤",
+              },
+            ],
+            [
+              {
+                label: "其他描述",
                 prop: "desc",
                 component: "Input",
                 type: "textarea",

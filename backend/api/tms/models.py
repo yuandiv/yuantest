@@ -1,25 +1,31 @@
 # -*- coding: utf-8 -*-
 
-from pickle import TRUE
 from django.db import models
 from api.utils.models import CoreModel, table_prefix
 
 """产品缺陷管理"""
 class Bug(CoreModel):
-    version_occur = models.ForeignKey(to='pms.Version', related_name="tms_occur", on_delete=models.CASCADE, db_constraint=False,  verbose_name="影响版本", help_text="影响版本")
-    version_resolve = models.ForeignKey(to='pms.Version', related_name="tms_resolve",  on_delete=models.CASCADE, db_constraint=False,  verbose_name="计划修复的版本", help_text="计划修复的版本")
-    version_actual = models.ForeignKey(to='pms.Version', related_name="tms_actual", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
-    module = models.ForeignKey(to='pms.Module', related_name="tms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
-    requirement = models.ForeignKey(to='pms.Requirement', related_name="tms_bug", on_delete=models.CASCADE, db_constraint=False, verbose_name="父需求", help_text="父需求")
-    owner = models.ForeignKey(to='system.Users', related_name="tms_bug", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
-    testcases = models.ManyToManyField(to='TestCase', related_name="tms_bug", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
-    name = models.CharField(unique=True, max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
-    type = models.CharField(max_length=128, verbose_name="缺陷类型", help_text="缺陷类型")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_bug_pro", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    version = models.ForeignKey(to='pms.Version', related_name="tms_bug_ver", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    module = models.ForeignKey(to='pms.Module', related_name="tms_bug_mod", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    occurVer = models.ForeignKey(to='pms.Version', related_name="tms_bug_occur", on_delete=models.CASCADE, db_constraint=False,  verbose_name="影响版本", help_text="影响版本")
+    resolVer = models.ForeignKey(to='pms.Version', blank=True, related_name="tms_bug_resolve",  on_delete=models.CASCADE, db_constraint=False,  verbose_name="计划修复的版本", help_text="计划修复的版本")
+    actualVer = models.ForeignKey(to='pms.Version', related_name="tms_bug_actual", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
+    reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_bug_reqs", db_constraint=False, verbose_name="关联需求", help_text="关联需求")
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_bug_tcs", db_constraint=False, verbose_name='关联用例', help_text="关联用例")
+    owner = models.ForeignKey(to='system.Users', related_name="tms_bug_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
+    browser = models.CharField(max_length=200, verbose_name="浏览器名", null=True, blank=True, help_text="浏览器名")
+    os = models.CharField(max_length=200, verbose_name="操作系统", null=True, blank=True, help_text="操作系统")
+    number = models.CharField(unique=True, max_length=128, verbose_name="缺陷编号", help_text="缺陷编号")
+    name = models.CharField(max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
+    type = models.CharField(max_length=50, default="0", verbose_name="缺陷类型", help_text="缺陷类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性", help_text="严重性")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
-    closedTime = models.DateTimeField(help_text="完成时间", verbose_name="完成时间")
-    online = models.BooleanField(default=False, verbose_name="是否线上缺陷", help_text="是否线上缺陷")
+    planedTime = models.DateTimeField(help_text="计划完成时间", null=True, blank=True, verbose_name="计划完成时间")
+    closedTime = models.DateTimeField(help_text="关闭时间", null=True, blank=True, verbose_name="关闭时间")
+    isOnline = models.CharField(max_length=50, default="1", verbose_name="是否线上缺陷", help_text="是否线上缺陷")
+    steps = models.TextField(verbose_name="操作步骤", help_text="操作步骤")    
     desc = models.TextField(verbose_name="缺陷描述", help_text="缺陷描述")
 
     class Meta:
@@ -37,7 +43,7 @@ class TestCase(CoreModel):
     reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tc_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_tc_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
-    name = models.CharField(max_length=256, null=True,blank=True, verbose_name="用例名称", help_text="用例名称")
+    name = models.CharField(max_length=256, null=True, blank=True, verbose_name="用例名称", help_text="用例名称")
     level = models.CharField(max_length=50, default='0', verbose_name="用例级别", help_text="用例级别")
     type = models.CharField(max_length=50, default='0', verbose_name="用例类型", help_text="用例类型")
     stage = models.CharField(max_length=50, default='0', verbose_name="适用阶段", help_text="适用阶段")
