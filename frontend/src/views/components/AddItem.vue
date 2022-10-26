@@ -32,7 +32,6 @@ import { listUser } from "@/api/system/user";
 import YDialog from "@/components/YDialog";
 import YSelect from "@/components/YSelect";
 import YRadio from "@/components/YRadio";
-import { listData } from "@/api/system/dict/data";
 
 export default {
   name: "AddItem",
@@ -75,7 +74,7 @@ export default {
   computed: {
     getDatas() {
       switch (this.type) {
-        case 'version':
+        case "version":
           return [
             [
               {
@@ -154,7 +153,7 @@ export default {
               },
             ],
           ];
-        case 'module':
+        case "module":
           return [
             [
               {
@@ -239,7 +238,7 @@ export default {
               },
             ],
           ];
-        case 'requirement':
+        case "requirement":
           return [
             [
               {
@@ -304,8 +303,7 @@ export default {
                 prop: "priority",
                 component: "Select",
                 placeholder: "请选择优先级",
-                getOptions: listData,
-                params: { type: "sys_priority_level" }
+                options: this.dicts["sys_priority_level"],
               },
             ],
             [
@@ -314,16 +312,14 @@ export default {
                 prop: "cfrom",
                 component: "Select",
                 placeholder: "请选择需求来源",
-                getOptions: listData,
-                params: { type: "pms_req_cfrom" }
+                options: this.dicts["pms_req_cfrom"],
               },
               {
                 label: "需求分类",
                 prop: "type",
                 component: "Select",
                 placeholder: "请选择需求分类",
-                getOptions: listData,
-                params: { type: "pms_req_type" }
+                options: this.dicts["pms_req_type"],
               },
             ],
             [
@@ -342,7 +338,7 @@ export default {
                 label: "状态",
                 prop: "status",
                 component: "Radio",
-                options: this.dicts['sys_normal_disable'],
+                options: this.dicts["sys_normal_disable"],
               },
             ],
             [
@@ -373,7 +369,7 @@ export default {
               },
             ],
           ];
-        case 'testcase':
+        case "testcase":
           return [
             [
               {
@@ -433,8 +429,7 @@ export default {
                 prop: "type",
                 component: "Select",
                 placeholder: "请选择用例类型",
-                getOptions: listData,
-                params: { type: "tms_tc_type" }
+                options: this.dicts["tms_tc_type"],
               },
             ],
             [
@@ -443,16 +438,14 @@ export default {
                 prop: "level",
                 component: "Select",
                 placeholder: "请选择用例级别",
-                getOptions: listData,
-                params: { type: "sys_priority_level" }
+                options: this.dicts["sys_priority_level"],
               },
               {
                 label: "适用阶段",
                 prop: "stage",
                 component: "Select",
                 placeholder: "请选择适用阶段",
-                getOptions: listData,
-                params: { type: "tms_tc_stage" }
+                options: this.dicts["tms_tc_stage"],
               },
             ],
             [
@@ -460,13 +453,13 @@ export default {
                 label: "是否可自动化",
                 prop: "isauto",
                 component: "Radio",
-                options: this.dicts['sys_yes_no'],
+                options: this.dicts["sys_yes_no"],
               },
               {
                 label: "状态",
                 prop: "status",
                 component: "Radio",
-                options: this.dicts['sys_normal_disable'],
+                options: this.dicts["sys_normal_disable"],
               },
             ],
             [
@@ -565,9 +558,7 @@ export default {
                 prop: "type",
                 component: "Select",
                 placeholder: "请选择产品类型",
-                options: this.useDict("pms_product_type"),
-                getOptions: listData,
-                params: { type: "pms_product_type" }
+                options: this.dicts["pms_product_type"],
               },
               {
                 label: "负责人",
