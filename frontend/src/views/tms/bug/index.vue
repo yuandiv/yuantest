@@ -40,7 +40,14 @@
     <el-table v-loading="loadingReq" :data="bugList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="缺陷编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable />
+      <el-table-column label="缺陷编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <router-link :to="'/tms/bug-info/index/' + scope.row.id" class="link-type">
+            <span>{{ scope.row.number }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
@@ -55,19 +62,13 @@
       </el-table-column>
 
       <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
-        :show-overflow-tooltip="true">
-        <template #default="scope">
-          <router-link :to="'/pms/bug-info/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.name }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
+        :show-overflow-tooltip="true" />
       <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="所属模块" width="100" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
-        sortable>
+      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[5].visible"
+        :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['tms_bug_type']" :value="scope.row.type" />
         </template>

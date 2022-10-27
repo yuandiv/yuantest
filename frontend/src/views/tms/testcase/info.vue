@@ -22,7 +22,6 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <br />
           <el-card>
             <div class="card-header">
               <h4><strong>用例描述</strong></h4>

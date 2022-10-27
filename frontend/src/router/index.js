@@ -215,6 +215,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/tms/bug-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:bug:list'],
+    children: [
+      {
+        path: 'index/:id(\\d+)',
+        component: () => import('@/views/tms/bug/info'),
+        name: 'BugInfo',
+        meta: { title: '缺陷详情', activeMenu: '/tms/bug' }
+      }
+    ]
+  },
+  {
     path: '/ems/log-testlog',
     component: Layout,
     hidden: true,

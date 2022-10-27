@@ -1,139 +1,216 @@
 <template>
-  <div class="app-container">
-    <el-tabs
-      v-model="fristTab"
-      class="demo-tabs"
-      type="border-card"
-      @tab-click="handleClick"
-    >
-      <el-tab-pane
-        v-for="(item, index) in tabs"
-        :key="index"
-        :label="item.label"
-        :name="item.name"
-      >
-        <keep-alive>
-          <component
-            :is="item.name"
-            :form="form"
-            :rules="rules"
-            :dicts="dicts"
-            v-loading="loading"
-            :visibles="visibles"
-            :ownerList="ownerList"
-            :parentList="parentList"
-            ref="versionRef"
-            @submitForm="submitForm"
-            v-if="item.name == activeName"
-          ></component>
-        </keep-alive>
-      </el-tab-pane>
-    </el-tabs>
+  <div>
+    <div :loading="loading" class="app-container">
+      <!--对象操作-->
+      <el-row :gutter="10" class="mb8">
+        <el-col :span="1.5">
+          <el-button type="primary" plain icon="Close" @click="handleReturn">
+            返回
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
+          </el-button>
+        </el-col>
+      </el-row>
+
+      <!-- 信息展示 -->
+      <el-row :gutter="10">
+        <!-- 左侧详情展示 -->
+        <el-col :lg="16" :xs="24">
+          <el-card>
+            <div class="card-header">
+              <h4><strong>缺陷描述</strong></h4>
+            </div>
+            <div class="card-body">
+              {{ this.form.desc }}
+            </div>
+          </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>备注信息</strong></h4>
+            </div>
+            <div class="card-body">
+              {{ this.form.remark }}
+            </div>
+          </el-card>
+        </el-col>
+
+        <!-- 右侧属性展示 -->
+        <el-col :lg="8" :xs="8">
+          <el-card>
+            <el-tabs v-model="activeName">
+              <el-tab-pane label="基本信息" name="1">
+                <el-descriptions direction="vertical" :column="1" border>
+                  <el-descriptions-item label="缺陷编号">{{
+                  this.form.number
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="缺陷名称">{{
+                  this.form.name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="所属产品">{{
+                  this.form.product_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="所属版本">{{
+                  this.form.version_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="所属模块">{{
+                  this.form.module_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="影响版本">{{
+                  this.form.impactVer_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="缺陷类型">{{
+                  this.selectDictLabel(dicts["tms_tc_type"], this.form.type)
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="严重性">{{
+                  this.selectDictLabel(
+                  dicts["sys_gravity_level"],
+                  this.form.gravity
+                  )
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="优先级">{{
+                  this.selectDictLabel(
+                  dicts["sys_priority_level"],
+                  this.form.priority
+                  )
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="期望解决时间">{{
+                  this.form.expClosedTime
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="是否线上缺陷">{{
+                  this.selectDictLabel(dicts["sys_yes_no"], this.form.isOnline)
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="创建人">{{
+                  this.form.creator_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="创建时间">{{
+                  this.form.create_time
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="状态">{{
+                  this.selectDictLabel(
+                  dicts["sys_normal_disable"],
+                  this.form.status
+                  )
+                  }}</el-descriptions-item>
+                </el-descriptions>
+              </el-tab-pane>
+              <el-tab-pane label="相关信息" name="2">
+                <el-descriptions direction="vertical" :column="1" border>
+                  <el-descriptions-item label="关联需求">{{
+                  this.form.reqs
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="关联用例">{{
+                  this.form.tcs
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="关联缺陷" :span="2">{{
+                  this.form.bugs
+                  }}</el-descriptions-item>
+                </el-descriptions>
+              </el-tab-pane>
+            </el-tabs>
+          </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>历史记录</strong></h4>
+            </div>
+            <div class="card-body">
+              <span>1、缺陷描述</span>
+            </div>
+          </el-card>
+        </el-col>
+      </el-row>
+    </div>
+
+    <!-- 添加或修改对话框 -->
+    <add-item :id="id" :open="open" type="bug" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
+    </add-item>
   </div>
 </template>
-  
-  <script>
-import { listVersion, getVersion, updateVersion } from "@/api/pms/version";
-import { listUser } from "@/api/system/user";
-import BaseInfo from "../components/BaseInfo";
-import RelatedInfo from "../components/RelatedInfo";
+<script>
+import { getBug, delBug } from "@/api/tms/bug";
+import AddItem from "@/views/components/AddItem";
 
 export default {
-  name: "VersionInfo",
-  components: {
-    BaseInfo,
-    RelatedInfo,
-  },
+  name: "BugInfo",
+  components: { AddItem },
   data() {
-    const dicts = this.useDict("sys_normal_disable", "sys_priority_level");
-    const visibles = ref({
-      name: true,
-      owner: true,
-      priority: true,
-      parent: true,
-      desc: true,
-      remark: true,
-    });
-    const rules = ref({
-      name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-      owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-      priority: [
-        { required: true, message: "优先级不能为空", trigger: "blur" },
-      ],
-      desc: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-    });
+    const dicts = this.useDict(
+      "tms_tc_type",
+      "tms_tc_stage",
+      "sys_yes_no",
+      "sys_priority_level",
+      "sys_normal_disable"
+    );
     return {
+      id: null,
       form: {},
-      rules: rules,
+      open: false,
+      title: "",
       dicts: dicts,
-      loading: true,
-      visibles: visibles,
-      ownerList: [],
-      parentList: [],
-      fristTab: "baseInfo", // 默认打开第一个
-      activeName: "baseInfo",
-      tabs: [
-        {
-          label: "基础信息",
-          name: "baseInfo",
-        },
-        {
-          label: "关联信息",
-          name: "relatedInfo",
-        },
-      ],
+      operType: "update",
+      loading: false,
+      activeName: "1",
     };
   },
   methods: {
-    /** tab切换事件 */
-    handleClick(tab, event) {
-      this.activeName = tab.paneName;
-    },
-
-    /** 获取负责人列表 */
-    getOwnerList() {
-      listUser().then((response) => {
-        this.ownerList = response.data;
-      });
-    },
-
-    /** 获取需求列表 */
-    getParentList() {
-      listVersion().then((response) => {
-        this.parentList = response.data;
-      });
-    },
-
-    /** 提交按钮 */
-    submitForm() {
-      updateVersion(this.form).then((response) => {
-        this.$modal.msgSuccess("修改成功");
-      });
-    },
-
-    /** 获取需求详情 */
-    getVersionInfo() {
+    /** 获取缺陷详情 */
+    getInfo() {
       this.loading = true;
       const id = this.$route.params.id;
-      getVersion(id).then((response) => {
+      getBug(id).then((response) => {
         this.form = response.data;
-        this.getOwnerList();
-        this.getParentList();
         this.loading = false;
       });
     },
+
+    /** 返回操作 */
+    handleReturn() {
+      const obj = { path: "/tms/bug" };
+      this.$tab.closeOpenPage(obj);
+    },
+
+    /** 修改操作 */
+    handleEdit() {
+      this.id = this.form.id;
+      this.open = true;
+      this.title = "修改缺陷";
+    },
+
+    /** 关闭操作 */
+    handleClose() {
+      this.id = this.form.id;
+    },
+
+    /** 删除按钮操作 */
+    handleDelete() {
+      this.$modal
+        .confirm('是否确认删除缺陷编号为"' + this.form.id + '"的数据项?')
+        .then(() => {
+          return delBug(this.form.id);
+        })
+        .then(() => {
+          this.$modal.msgSuccess("删除成功");
+          this.handleReturn();
+        })
+        .catch(() => { });
+    },
+
+    /** 添加/修改对象后触发事件 */
+    afterSumbit() {
+      this.getInfo();
+      this.open = false;
+    },
   },
   mounted() {
-    this.getVersionInfo();
+    this.getInfo();
   },
 };
 </script>
-  
-  <style>
-.demo-tabs > .el-tabs__comp {
-  /* padding: 32px; */
-  color: #6b778c;
-  /* font-size: 32px; */
-  /* font-weight: 600; */
-}
-</style>
