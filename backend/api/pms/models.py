@@ -23,7 +23,7 @@ class Version(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
     owner = models.ForeignKey(to='system.Users', related_name="pms_version", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")            
     parent = models.ForeignKey(to='Version', related_name="pms_version", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父版本", help_text="父版本")
-    name = models.CharField(unique=True, max_length=128, verbose_name="版本名称", help_text="版本名称")
+    name = models.CharField(max_length=128, verbose_name="版本名称", help_text="版本名称")
     source = models.CharField(max_length=256, null=True,blank=True, verbose_name="源码地址", help_text="源码地址")
     download = models.CharField(max_length=256, null=True,blank=True, verbose_name="下载地址", help_text="下载地址")
     desc = models.TextField(null=True, blank=True, verbose_name="版本描述", help_text="版本描述")

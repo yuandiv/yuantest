@@ -20,6 +20,7 @@ export default {
   },
   props: {
     options: {},
+    type: { type: String, default: "api" },
     getOptions: { type: Function, default: undefined },
     params: { type: Object, default: { nopaginate: true } },
   },
@@ -32,7 +33,7 @@ export default {
   methods: {
     /** 获取选项列表 */
     visibleChange(val) {
-      if (this.calculateItems.length < 1) {
+      if (this.type == 'api') {
         if (val) {
           this.loading = true;
           this.getOptions(this.params).then((response) => {

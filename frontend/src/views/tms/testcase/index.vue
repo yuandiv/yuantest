@@ -5,33 +5,20 @@
         <el-card>
           <template #header>
             <div>
-              <el-select
-                :v-loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="queryParams.product"
-                placeholder="请选择产品名称"
-                style="width: 100%"
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
+              <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
+                v-model="queryParams.product" placeholder="请选择产品名称" style="width: 100%">
+                <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
             </div>
           </template>
           <div title="" class="tree-container">
             <!-- 树右键菜单 -->
-            <context-menu
-              :show="show"
-              :offset="offset"
-              @update:show="(update) => (show = update)"
-            >
+            <context-menu :show="show" :offset="offset" @update:show="(update) => (show = update)">
               <div class="context-menu-item" @click="refreshTreeNodes">
                 <div>
-                  <el-icon><Refresh /></el-icon>
+                  <el-icon>
+                    <Refresh />
+                  </el-icon>
                   刷新数据
                 </div>
               </div>
@@ -43,30 +30,15 @@
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
-            <el-tree
-              accordion
-              node-key="$treeNodeId"
-              ref="moduleTreeRef"
-              highlight-current
-              :empty-text="emptyText"
-              :v-loading="loadingTree"
-              :data="moduleOptions"
-              :props="{ value: 'id', label: 'label', children: 'children' }"
-              :filter-node-method="handleFilterNode"
-              :default-expanded-keys="defaultExpandedKeys"
-              @node-click="handleNodeClick"
-              @node-contextmenu="handleContextMenu"
-            >
+            <el-tree accordion node-key="$treeNodeId" ref="moduleTreeRef" highlight-current :empty-text="emptyText"
+              :v-loading="loadingTree" :data="moduleOptions"
+              :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
+              :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"
+              @node-contextmenu="handleContextMenu">
               <template #default="scope">
                 <div>
-                  <svg-icon
-                    v-if="scope.data.ntype === 'version'"
-                    icon-class="version"
-                  />
-                  <svg-icon
-                    v-else-if="scope.data.ntype === 'module'"
-                    icon-class="module"
-                  />
+                  <svg-icon v-if="scope.data.ntype === 'version'" icon-class="version" />
+                  <svg-icon v-else-if="scope.data.ntype === 'module'" icon-class="module" />
                   <span>{{ scope.data.label }}</span>
                 </div>
               </template>
@@ -82,13 +54,7 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <add-item
-      :open="open"
-      :type="type"
-      :title="title"
-      @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose"
-    >
+    <add-item :open="open" :type="type" :title="title" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-item>
   </div>
 </template>
@@ -187,11 +153,10 @@ export default {
     },
 
     /** 树节点单击事件 */
-    handleNodeClick(e,d,n,t) {
-      console.log(d)
-      if(d.isLeaf){
+    handleNodeClick(e, d, n, t) {
+      if (d.isLeaf) {
         this.queryParams.version = d.data.id;
-        if(d.data.ntype=='module'){
+        if (d.data.ntype == 'module') {
           this.queryParams.module = d.data.id;
           this.$refs.testcaseRef.handleQuery()
         }

@@ -6,8 +6,11 @@
         <el-col :span="24 / row.length" v-for="col in row">
           <el-form-item :label="col.label" :prop="col.prop">
             <y-select v-if="col.component === 'Select'" v-model="form[col.prop]" :placeholder="col.placeholder"
-              :options="col.options" :getOptions="col.getOptions" :params="col.params" @change="col.change" />
+              :options="col.options" :type="col.type" :getOptions="col.getOptions" :params="this.queryParams"
+              @change="col.change" :multiple="col.multiple" />
             <y-radio v-else-if="col.component === 'Radio'" v-model="form[col.prop]" :options="col.options" />
+            <el-date-picker v-else-if="col.component === 'DatePicker'" v-model="form[col.prop]" :type="col.type"
+              :placeholder="col.placeholder" :default-time="col.defaultTime" style="width: 100%" />
             <el-input v-else="col.component === 'Input'" v-model="form[col.prop]" :type="col.type"
               :placeholder="col.placeholder" />
           </el-form-item>
@@ -28,6 +31,7 @@ import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
+import { listTestCase } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
 import YDialog from "@/components/YDialog";
 import YSelect from "@/components/YSelect";
@@ -39,20 +43,22 @@ export default {
   data() {
     const dicts = this.useDict(
       "sys_yes_no",
-      "pms_product_type",
+      "sys_gravity_level",
       "sys_priority_level",
       "sys_normal_disable",
+      "pms_product_type",
       "pms_req_cfrom",
       "pms_req_type",
       "tms_tc_type",
-      "tms_tc_stage"
+      "tms_tc_stage",
+      "tms_bug_type",
     );
     const queryParams = ref({
       nopaginate: true,
-      name: undefined,
       product: undefined,
       version: undefined,
       module: undefined,
+      name: undefined,
     });
     return {
       form: {},
@@ -428,6 +434,7 @@ export default {
                 label: "用例类型",
                 prop: "type",
                 component: "Select",
+                type: 'dict',
                 placeholder: "请选择用例类型",
                 options: this.dicts["tms_tc_type"],
               },
@@ -437,6 +444,7 @@ export default {
                 label: "用例级别",
                 prop: "level",
                 component: "Select",
+                type: 'dict',
                 placeholder: "请选择用例级别",
                 options: this.dicts["sys_priority_level"],
               },
@@ -444,6 +452,7 @@ export default {
                 label: "适用阶段",
                 prop: "stage",
                 component: "Select",
+                type: 'dict',
                 placeholder: "请选择适用阶段",
                 options: this.dicts["tms_tc_stage"],
               },
@@ -474,52 +483,7 @@ export default {
             ],
             [
               {
-                label: "预置条件",
-                prop: "precondition",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入预置条件",
-              },
-            ],
-            [
-              {
-                label: "组网环境",
-                prop: "net",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入组网环境",
-              },
-            ],
-            [
-              {
-                label: "自动化参数",
-                prop: "autoparams",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入自动化参数",
-              },
-            ],
-            [
-              {
-                label: "操作步骤",
-                prop: "steps",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入操作步骤",
-              },
-            ],
-            [
-              {
-                label: "期望结果",
-                prop: "expect",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入期望结果",
-              },
-            ],
-            [
-              {
-                label: "其他描述",
+                label: "用例描述",
                 prop: "desc",
                 component: "Input",
                 type: "textarea",
@@ -579,23 +543,22 @@ export default {
                 component: "Select",
                 placeholder: "请选择所属模块",
                 options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
+                  this.form.module,
+                  this.form.module_name
                 ),
                 getOptions: listModule,
                 change: this.changeModuleOptions,
               },
               {
                 label: "影响版本",
-                prop: "version",
+                prop: "impactVer",
                 component: "Select",
-                placeholder: "请选择所属版本",
+                placeholder: "请选择影响版本",
                 options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
+                  this.form.impactVer,
+                  this.form.impactVer_name
                 ),
                 getOptions: listVersion,
-                change: this.changeVersionOptions,
               },
             ],
             [
@@ -603,64 +566,69 @@ export default {
                 label: "缺陷类型",
                 prop: "type",
                 component: "Select",
+                type: 'dict',
                 placeholder: "请选择缺陷类型",
                 options: this.dicts["tms_bug_type"],
               },
               {
-                label: "操作系统",
-                prop: "os",
+                label: "严重性",
+                prop: "gravity",
                 component: "Select",
-                placeholder: "请选择适用阶段",
-                options: this.dicts["sys_oper_system"],
+                type: 'dict',
+                placeholder: "请选择严重性",
+                options: this.dicts["sys_gravity_level"],
               },
             ],
             [
               {
-                label: "浏览器",
-                prop: "browser",
+                label: "优先级",
+                prop: "priority",
                 component: "Select",
-                placeholder: "请选择适用阶段",
-                options: this.dicts["sys_oper_system"],
+                type: 'dict',
+                placeholder: "请选择优先级",
+                options: this.dicts["sys_priority_level"],
               },
               {
-                label: "计划解决时间",
-                prop: "planedTime",
-                component: "Select",
-                placeholder: "请选择适用阶段",
-                options: this.dicts["sys_oper_system"],
+                label: "期望解决时间",
+                prop: "expClosedTime",
+                component: "DatePicker",
+                placeholder: "请选择期望解决时间",
+                type: 'datetime',
+
               },
             ],
             [
               {
-                label: "关联需求",
-                prop: "reqs",
+                label: "负责人",
+                prop: "owner",
                 component: "Select",
-                placeholder: "请选择关联需求",
+                placeholder: "请选择负责人",
+                options: this.initOptions(
+                  this.form.owner,
+                  this.form.owner_name
+                ),
+                getOptions: listUser,
+              },
+              {
+                label: "是否线上问题",
+                prop: "isOnline",
+                component: "Radio",
+                options: this.dicts["sys_yes_no"],
+              },
+            ],
+            [
+              {
+                label: "关联用例",
+                prop: "tcs",
+                component: "Select",
+                placeholder: "请选择关联用例",
                 multiple: true,
-                getOptions: listRequirement,
+                getOptions: listTestCase,
               },
             ],
             [
               {
-                label: "组网环境",
-                prop: "net",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入组网环境",
-              },
-            ],
-            [
-              {
-                label: "复现步骤",
-                prop: "steps",
-                component: "Input",
-                type: "textarea",
-                placeholder: "请输入操作步骤",
-              },
-            ],
-            [
-              {
-                label: "其他描述",
+                label: "缺陷描述",
                 prop: "desc",
                 component: "Input",
                 type: "textarea",
@@ -698,6 +666,7 @@ export default {
                 label: "产品类型",
                 prop: "type",
                 component: "Select",
+                type: 'dict',
                 placeholder: "请选择产品类型",
                 options: this.dicts["pms_product_type"],
               },
@@ -753,7 +722,6 @@ export default {
               { required: true, message: "版本名称不能为空", trigger: "blur" },
             ],
           };
-          break;
         case "module":
           return {
             product: [
@@ -763,7 +731,6 @@ export default {
               { required: true, message: "模块名称不能为空", trigger: "blur" },
             ],
           };
-          break;
         case "requirement":
           return {
             product: [
@@ -791,12 +758,41 @@ export default {
               { required: true, message: "验收标准不能为空", trigger: "blur" },
             ],
           };
-          break;
         case "testcase":
           return {
             number: [
               { required: true, message: "用例编号不能为空", trigger: "blur" },
             ],
+            name: [
+              { required: true, message: "用例名称不能为空", trigger: "blur" },
+            ],
+            product: [
+              { required: true, message: "产品名称不能为空", trigger: "blur" },
+            ],
+            version: [
+              { required: true, message: "版本名称不能为空", trigger: "blur" },
+            ],
+            module: [
+              { required: true, message: "模块名称不能为空", trigger: "blur" },
+            ],
+            level: [
+              { required: true, message: "用例类型不能为空", trigger: "blur" },
+            ],
+            stage: [
+              { required: true, message: "适用阶段不能为空", trigger: "blur" },
+            ],
+            isauto: [
+              { required: true, message: "是否可自动化不能为空", trigger: "blur" },
+            ],
+            status: [
+              { required: true, message: "需求描述不能为空", trigger: "blur" },
+            ],
+            desc: [
+              { required: true, message: "用例描述不能为空", trigger: "blur" },
+            ],
+          };
+        case "bug":
+          return {
             name: [
               { required: true, message: "需求名称不能为空", trigger: "blur" },
             ],
@@ -809,29 +805,30 @@ export default {
             module: [
               { required: true, message: "模块名称不能为空", trigger: "blur" },
             ],
-            level: [
-              { required: true, message: "需求名称不能为空", trigger: "blur" },
+            impactVer: [
+              { required: true, message: "影响版本名称不能为空", trigger: "blur" },
             ],
-            stage: [
+            type: [
+              { required: true, message: "缺陷类型不能为空", trigger: "blur" },
+            ],
+            gravity: [{ required: true, message: "严重性不能为空", trigger: "blur" },],
+            priority: [{ required: true, message: "优先级不能为空", trigger: "blur" },],
+            expClosedTime: [
+              { required: true, message: "期望解决时间不能为空", trigger: "blur" },
+            ],
+            owner: [
               { required: true, message: "负责人不能为空", trigger: "blur" },
             ],
-            isauto: [
-              { required: true, message: "优先级不能为空", trigger: "blur" },
+            tcs: [
+              { required: true, message: "关联用例不能为空", trigger: "blur" },
             ],
-            status: [
-              { required: true, message: "需求描述不能为空", trigger: "blur" },
+            isOnline: [
+              { required: true, message: "是否线上缺陷不能为空", trigger: "blur" },
             ],
-            reqs: [
-              { required: true, message: "验收标准不能为空", trigger: "blur" },
-            ],
-            steps: [
-              { required: true, message: "验收标准不能为空", trigger: "blur" },
-            ],
-            expect: [
-              { required: true, message: "验收标准不能为空", trigger: "blur" },
+            desc: [
+              { required: true, message: "缺陷描述不能为空", trigger: "blur" },
             ],
           };
-          break;
         default:
           return {
             number: [
@@ -844,7 +841,6 @@ export default {
               { required: true, message: "产品类型不能为空", trigger: "blur" },
             ],
           };
-          break;
       }
     },
   },
@@ -876,10 +872,14 @@ export default {
         case "update":
           this.getMethod(this.id).then((res) => {
             this.form = res.data;
+            this.queryParams.product = this.form.product
+            this.queryParams.version = this.form.version
+            this.queryParams.module = this.form.model
           });
         default:
           this.form = {
             isauto: "Y",
+            isOnline: "N",
             status: "0",
             priority: "0",
           };

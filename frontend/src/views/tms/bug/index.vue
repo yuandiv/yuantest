@@ -40,14 +40,21 @@
     <el-table v-loading="loadingReq" :data="bugList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="缺陷编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable />
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
         </template>
       </el-table-column>
+      <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[1].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <dict-tag :options="dicts['sys_gravity_level']" :value="scope.row.gravity" />
+        </template>
+      </el-table-column>
 
-      <el-table-column label="缺陷名称" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/bug-info/index/' + scope.row.id" class="link-type">
@@ -57,26 +64,26 @@
       </el-table-column>
       <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="100" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['pms_req_type']" :value="scope.row.type" />
+          <dict-tag :options="dicts['tms_bug_type']" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="缺陷来源" align="center" prop="cfrom" v-if="columns[6].visible" :show-overflow-tooltip="true"
-        sortable>
+      <el-table-column label="是否线上问题" width="200" align="center" prop="isOnline" v-if="columns[6].visible"
+        :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['pms_req_cfrom']" :value="scope.row.cfrom" />
+          <dict-tag :options="dicts['sys_yes_no']" :value="scope.row.isOnline" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
         :show-overflow-tooltip="true">
@@ -136,10 +143,11 @@ export default {
   components: { AddItem },
   data() {
     const dicts = this.useDict(
+      "sys_yes_no",
       "sys_normal_disable",
+      "sys_gravity_level",
       "sys_priority_level",
-      "pms_req_cfrom",
-      "pms_req_type"
+      "tms_bug_type",
     );
 
     const queryParams = ref({
@@ -250,7 +258,7 @@ export default {
       this.id = row.id || this.ids;
       this.open = true;
       this.title = "变更缺陷";
-      this.operType = 'change'
+      this.operType = "change";
     },
 
     /** 添加用例操作 */
@@ -258,7 +266,7 @@ export default {
       this.id = row.id || this.ids;
       this.open = true;
       this.title = "添加用例";
-      this.operType = 'addcase'
+      this.operType = "addcase";
     },
 
     /** 关闭操作 */
