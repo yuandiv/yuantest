@@ -70,10 +70,10 @@
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联版本">{{
-                this.form.requirements
+                this.form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                this.form.testcases
+                this.form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
                 this.form.bugs

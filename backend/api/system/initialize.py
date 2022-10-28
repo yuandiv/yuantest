@@ -41,7 +41,7 @@ class Initialize(CoreInitialize):
                 "name": "系统状态",
                 "type": "sys_common_status",
                 "remark": "系统状态列表"
-            }, 
+            },
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -161,7 +161,7 @@ class Initialize(CoreInitialize):
                 "name": "操作系统类型",
                 "type": "sys_oper_system",
                 "remark": "操作系统类型列表"
-            },        
+            },
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -181,7 +181,7 @@ class Initialize(CoreInitialize):
                 "name": "需求分类",
                 "type": "pms_req_type",
                 "remark": "产品需求分类列表"
-            },  
+            },
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -252,7 +252,7 @@ class Initialize(CoreInitialize):
                 "type": "tms_tc_stage",
                 "remark": "测试适用阶段"
             },
-            
+
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -320,7 +320,7 @@ class Initialize(CoreInitialize):
                 "tagType": "danger",
                 "tagClass": "",
                 "remark": "失败状态"
-            },          
+            },
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -2865,7 +2865,7 @@ class Initialize(CoreInitialize):
 
     def init_menu_pms(self):
         """
-        初始化菜单表-产品
+        初始化菜单表-产品管理
         """
         self.menu_pms_data = [
             {
@@ -2929,7 +2929,7 @@ class Initialize(CoreInitialize):
                 "perms": "pms:module:list",
                 "parent_id": 52,
                 "sort": 3,
-            },     
+            },
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -2944,79 +2944,79 @@ class Initialize(CoreInitialize):
                 "perms": "pms:requirement:list",
                 "parent_id": 52,
                 "sort": 4,
-            }, 
+            },
         ]
         self.save(Menu, self.menu_pms_data, "菜单表")
 
     def init_menu_tms(self):
-            """
-            初始化菜单表-产品测试
-            """
-            self.menu_tms_data = [
-                {
-                    "dept_belong_id": 1,
-                    "update_time": datetime.now(),
-                    "create_time": datetime.now(),
-                    "creator_id": 1,
-                    "id": 57,
-                    "name": "测试管理",
-                    "type": "M",
-                    "icon": "monitor",
-                    "path": "/tms",
-                    "component": "Layout",
-                    "perms": None,
-                    "nesting": True,
-                    "redirect": "noRedirect",
-                    "parent_id": None,
-                    "sort": 3,
-                },
-                {
-                    "dept_belong_id": 1,
-                    "update_time": datetime.now(),
-                    "create_time": datetime.now(),
-                    "creator_id": 1,
-                    "id": 58,
-                    "name": "测试计划",
-                    "type": "C",
-                    "icon": "guide",
-                    "path": "plan",
-                    "component": "tms/plan/index",
-                    "perms": "tms:plan:list",
-                    "parent_id": 57,
-                    "sort": 1,
-                },
-                {
-                    "dept_belong_id": 1,
-                    "update_time": datetime.now(),
-                    "create_time": datetime.now(),
-                    "creator_id": 1,
-                    "id": 59,
-                    "name": "用例管理",
-                    "type": "C",
-                    "icon": "testcase",
-                    "path": "testcase",
-                    "component": "tms/testcase/index",
-                    "perms": "tms:testcase:list",
-                    "parent_id": 57,
-                    "sort": 1,
-                },
-                {
-                    "dept_belong_id": 1,
-                    "update_time": datetime.now(),
-                    "create_time": datetime.now(),
-                    "creator_id": 1,
-                    "id": 60,
-                    "name": "缺陷管理",
-                    "type": "C",
-                    "icon": "bug",
-                    "path": "bug",
-                    "component": "tms/bug/index",
-                    "perms": "tms:bug:list",
-                    "parent_id": 57,
-                    "sort": 1,
-                },            
-            ]
-            self.save(Menu, self.menu_tms_data, "菜单表")
+        """
+        初始化菜单表-测试管理
+        """
+        self.menu_tms_data = [
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 57,
+                "name": "测试管理",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/tms",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 3,
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 58,
+                "name": "测试计划",
+                "type": "C",
+                "icon": "guide",
+                "path": "plan",
+                "component": "tms/plan/index",
+                "perms": "tms:plan:list",
+                "parent_id": 57,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 59,
+                "name": "用例管理",
+                "type": "C",
+                "icon": "testcase",
+                "path": "testcase",
+                "component": "tms/testcase/index",
+                "perms": "tms:testcase:list",
+                "parent_id": 57,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 60,
+                "name": "缺陷管理",
+                "type": "C",
+                "icon": "bug",
+                "path": "bug",
+                "component": "tms/bug/index",
+                "perms": "tms:bug:list",
+                "parent_id": 57,
+                "sort": 1,
+            },
+        ]
+        self.save(Menu, self.menu_tms_data, "菜单表")
 
     def init_role(self):
         """
@@ -3111,9 +3111,11 @@ class Initialize(CoreInitialize):
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 
+
 def main(reset=False):
     Initialize(reset).run()
     pass
+
 
 if __name__ == '__main__':
     main()

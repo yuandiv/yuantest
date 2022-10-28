@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询字典类型列表
 export function listType(query) {
   return request({
-    url: '/pfms/protocol/type/',
+    url: '/stms/protocol/type/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listType(query) {
 // 查询字典类型详细
 export function getType(id) {
   return request({
-    url: `/pfms/protocol/type/${id}/`,
+    url: `/stms/protocol/type/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getType(id) {
 // 新增字典类型
 export function addType(data) {
   return request({
-    url: '/pfms/protocol/type/',
+    url: '/stms/protocol/type/',
     method: 'post',
     data: data
   })
@@ -29,7 +29,7 @@ export function addType(data) {
 // 修改字典类型
 export function updateType(data) {
   return request({
-    url: `/pfms/protocol/type/${data.id}/`,
+    url: `/stms/protocol/type/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -38,7 +38,7 @@ export function updateType(data) {
 // 删除字典类型
 export function delType(id) {
   return request({
-    url: `/pfms/protocol/type/${id}/`,
+    url: `/stms/protocol/type/${id}/`,
     method: 'delete'
   })
 }
@@ -46,7 +46,7 @@ export function delType(id) {
 // 刷新字典缓存
 export function refreshCache() {
   return request({
-    url: '/pfms/protocol/type/refreshCache',
+    url: '/stms/protocol/type/refreshCache',
     method: 'delete'
   })
 }
@@ -54,7 +54,7 @@ export function refreshCache() {
 // 获取字典选择框列表
 export function optionselect() {
   return request({
-    url: '/pfms/protocol/type/optionselect',
+    url: '/stms/protocol/type/optionselect',
     method: 'get'
   })
 }
@@ -62,7 +62,7 @@ export function optionselect() {
 // 查询字段下拉树结构
 export function treeselect() {
   return request({
-    url: '/pfms/protocol/type/treeselect',
+    url: '/stms/protocol/type/treeselect',
     method: 'get'
   })
 }

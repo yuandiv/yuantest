@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from pickle import TRUE
 from django.db import models
 from api.utils.models import CoreModel, table_prefix
 
@@ -24,7 +23,7 @@ class Job(CoreModel):
     parent = models.ForeignKey(to='Job', related_name="ems_job", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
     version = models.ForeignKey(to='Version', related_name="ems_job", on_delete=models.CASCADE, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")
     module = models.ForeignKey(to='Module', related_name="ems_job", on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
-    testcases = models.ManyToManyField(to='TestCase', related_name="ems_job", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    tcs = models.ManyToManyField(to='TestCase', related_name="ems_job_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     group = models.CharField(max_length=128, verbose_name="任务分组", help_text="任务分组")
     env = models.CharField(max_length=256, verbose_name="执行环境", help_text="执行环境")

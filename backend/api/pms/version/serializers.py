@@ -42,7 +42,7 @@ class VersionTreeSelectSerializer(CustomModelSerializer):
 
     def get_children(self, instance):
         queryset = Version.objects.filter(id=instance.id).first()
-        queryset_children = queryset.pms_mod_version.all()
+        queryset_children = queryset.pms_mod_ver.all()
         return ModuleTreeSelectSerializer(queryset_children, many=True, request=self.request).data
 
     def get_ntype(self, instance):
@@ -50,5 +50,5 @@ class VersionTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = Version
-        fields = fields = ['id', 'label', 'ntype','parent', 'children']
+        fields = fields = ['id', 'label', 'ntype', 'parent', 'children']
         read_only_fields = ["id"]

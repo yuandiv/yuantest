@@ -6,11 +6,15 @@ from api.utils.models import CoreModel, table_prefix
 
 """测试计划管理"""
 class Plan(CoreModel):
-    owner = models.ForeignKey(to='system.Users', related_name="tms_plan", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_plan_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    version = models.ForeignKey(to='pms.Version', related_name="tms_plan_ver", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    owner = models.ForeignKey(to='system.Users', related_name="tms_plan_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")
     desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="计划描述", help_text="计划描述")
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_plan_tcs", blank=True, db_constraint=False, verbose_name='关联用例', help_text="关联用例")
     percentage = models.IntegerField(default=0, verbose_name="完成进度", help_text="完成进度")
+    startTime = models.DateTimeField(null=True, blank=True, help_text="开始时间", verbose_name="开始时间")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
 
     class Meta:
         db_table = table_prefix + "tms_plan"

@@ -243,16 +243,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/pfms/protocol-field',
+    path: '/stms/protocol-field',
     component: Layout,
     hidden: true,
-    permissions: ['pfms:protocol:list'],
+    permissions: ['stms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\d+)',
-        component: () => import('@/views/pfms/protocol/field'),
+        component: () => import('@/views/stms/protocol/field'),
         name: 'Field',
-        meta: { title: '协议字段', activeMenu: '/pfms/protocol' }
+        meta: { title: '协议字段', activeMenu: '/stms/protocol' }
       }
     ]
   },

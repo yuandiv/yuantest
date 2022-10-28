@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+
+from rest_framework.decorators import action
+from api.utils.viewset import CustomModelViewSet
+from api.stms.models import PFJob, PFTestCase
+from api.stms.job.serializers import *
+from api.stms.testcase.serializers import TestCaseSerializer
+from api.stms.job.utils.run import RunJob
+from api.utils.json_response import JsonResponse
+
+
+class JobViewSet(CustomModelViewSet):
+    """
+    在线用户管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = PFJob.objects.all()
+    serializer_class = JobSerializer
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def run(self, request, *args, **kwargs):
+        data = request.data
+        cases = data['cases'].split(',')
+        queryset = PFTestCase.objects.filter(number__in=cases)
+        data['cases'] = TestCaseSerializer(
+            queryset, many=True, request=request).data
+        data = RunJob(data).main()
+        return JsonResponse(data=data)

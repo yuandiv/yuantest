@@ -48,68 +48,68 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="缺陷编号">{{
-                  this.form.number
+                      this.form.number
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷名称">{{
-                  this.form.name
+                      this.form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                  this.form.product_name
+                      this.form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属版本">{{
-                  this.form.version_name
+                      this.form.version_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                  this.form.module_name
+                      this.form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="影响版本">{{
-                  this.form.impactVer_name
+                      this.form.impactVer_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷类型">{{
-                  this.selectDictLabel(dicts["tms_tc_type"], this.form.type)
+                      this.selectDictLabel(dicts["tms_bug_type"], this.form.type)
                   }}</el-descriptions-item>
                   <el-descriptions-item label="严重性">{{
-                  this.selectDictLabel(
-                  dicts["sys_gravity_level"],
-                  this.form.gravity
-                  )
+                      this.selectDictLabel(
+                        dicts["sys_gravity_level"],
+                        this.form.gravity
+                      )
                   }}</el-descriptions-item>
                   <el-descriptions-item label="优先级">{{
-                  this.selectDictLabel(
-                  dicts["sys_priority_level"],
-                  this.form.priority
-                  )
+                      this.selectDictLabel(
+                        dicts["sys_priority_level"],
+                        this.form.priority
+                      )
                   }}</el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
-                  this.form.expClosedTime
+                      this.form.expClosedTime
                   }}</el-descriptions-item>
                   <el-descriptions-item label="是否线上缺陷">{{
-                  this.selectDictLabel(dicts["sys_yes_no"], this.form.isOnline)
+                      this.selectDictLabel(dicts["sys_yes_no"], this.form.isOnline)
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                  this.form.creator_name
+                      this.form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                  this.form.create_time
+                      this.form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">{{
-                  this.selectDictLabel(
-                  dicts["sys_normal_disable"],
-                  this.form.status
-                  )
+                      this.selectDictLabel(
+                        dicts["sys_normal_disable"],
+                        this.form.status
+                      )
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                  this.form.reqs
+                      this.form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                  this.form.tcs
+                      this.form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                  this.form.bugs
+                      this.form.bugs
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -143,9 +143,9 @@ export default {
   components: { AddItem },
   data() {
     const dicts = this.useDict(
-      "tms_tc_type",
-      "tms_tc_stage",
+      "tms_bug_type",
       "sys_yes_no",
+      "sys_gravity_level",
       "sys_priority_level",
       "sys_normal_disable"
     );

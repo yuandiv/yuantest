@@ -28,15 +28,15 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pfms:job:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:job:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['pfms:job:edit']">修改</el-button>
+          v-hasPermi="['stms:job:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['pfms:job:remove']">删除</el-button>
+          v-hasPermi="['stms:job:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -76,24 +76,24 @@
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['pfms:job:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['stms:job:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pfms:job:remove']"></el-button>
+              v-hasPermi="['stms:job:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)"
-              v-hasPermi="['pfms:job:run']"></el-button>
+              v-hasPermi="['stms:job:run']"></el-button>
           </el-tooltip>
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['pfms:job:detail']">
+            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['stms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
             <el-button link type="primary" icon="Operation" @click="handleJobLog(scope.row)"
-              v-hasPermi="['pfms:job:log']"></el-button>
+              v-hasPermi="['stms:job:log']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -283,10 +283,10 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="任务类型：">{{
-            jobGroupFormat(form)
+                jobGroupFormat(form)
             }}</el-form-item>
             <el-form-item label="创建时间：">{{
-            form.create_time
+                form.create_time
             }}</el-form-item>
           </el-col>
         </el-row>
@@ -308,7 +308,7 @@ import {
   addJob,
   updateJob,
   runJob,
-} from "@/api/pfms/job";
+} from "@/api/stms/job";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -486,7 +486,7 @@ function handleView(row) {
 /** 任务日志列表查询 */
 function handleJobLog(row) {
   if (row.id) {
-    router.push({ path: "/pfms/log", query: { job: row.id } });
+    router.push({ path: "/stms/log", query: { job: row.id } });
   }
 }
 /** 新增按钮操作 */

@@ -7199,12 +7199,12 @@ COPY public.django_content_type (id, app_label, model) FROM stdin;
 27	ptms	testcase
 29	ptms	testlog
 30	ptms	version
-31	pfms	pfjob
-32	pfms	pfjoblog
-33	pfms	pftestcase
-34	pfms	pftestlog
-35	pfms	protocol
-36	pfms	protocolfield
+31	stms	pfjob
+32	stms	pfjoblog
+33	stms	pftestcase
+34	stms	pftestlog
+35	stms	protocol
+36	stms	protocolfield
 28	ptms	device
 37	ptms	plan
 \.
@@ -7232,8 +7232,8 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 15	captcha	0001_initial	2022-08-31 19:32:55.392905+08
 16	captcha	0002_alter_captchastore_id	2022-08-31 19:32:55.397698+08
 17	system	0001_initial	2022-08-31 19:32:55.883614+08
-18	pfms	0001_initial	2022-08-31 19:32:55.973996+08
-19	pfms	0002_initial	2022-08-31 19:32:56.419998+08
+18	stms	0001_initial	2022-08-31 19:32:55.973996+08
+19	stms	0002_initial	2022-08-31 19:32:56.419998+08
 20	ptms	0001_initial	2022-08-31 19:32:56.606882+08
 21	ptms	0002_initial	2022-08-31 19:32:58.360673+08
 22	sessions	0001_initial	2022-08-31 19:32:58.382317+08

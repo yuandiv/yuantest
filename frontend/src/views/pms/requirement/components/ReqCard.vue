@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import ReqList from '../ReqList'
+import ReqList from './ReqList'
 
 export default {
   name: "ReqCard",
