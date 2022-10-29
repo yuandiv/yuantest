@@ -7,62 +7,64 @@
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="协议类型" prop="type">
-        <el-input v-model="query  Params.type" placeholder="请输入协议类型" clearable style="width: 240px"
+        <el-input v-model="queryParams.type" placeholder="请输入协议类型" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="qu  eryParams.status" placeholder="协议状态" clearable style="width: 240px">
-          <el-option v-for="dict in sy  s_normal_disabl  e" :key="dict.value" :label="dict.label" :value="dict.value" />
+        <el-select v-model="queryParams.status" placeholder="协议状态" clearable style="width: 240px">
+          <el-option v-for="dict in sys_normal_disabl  e" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker v-model="dateR  ange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="r  esetQuery">重置</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <!--对象操作-->
-    <el-row :gutter="10  " class="mb8">
-      <el-col :span="1  .5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="[  'stms:protocol:add']">新增</el-button>
-      </el-col>
-      <el-col :span="  1.5">
-        <el-button type="success" plain icon="Edit" :disabled="sin  gle" @click="handleUpdate"
-          v-hasPermi="[  'stms:pr  otocol:edit']">修改</el-button>
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增
+        </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="  multiple  " @click="handleDelete"
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['stms:pr  otocol:edit']">修改</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['stms:  protocol:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.  5">
-        <el-button type="info" plain icon="Upload" @click="handleImport" v-hasPermi="[  'stms:protoco  l:import']">导入
+        <el-button type="info" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protoco  l:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handle  Export" v-hasPermi="  ['stms:protocol:export']">导出
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['stms:protocol:export']">
+          导出
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSear  ch" @queryTable="get  List" :columns="co  lumns"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="co  lumns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="typeLi  st" @selection-change="  handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="typeLi  st" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
 
-      <el-table-column label="协议名称" align="center" prop="name" v-if="co  lumns[0].  visible" :show-overflow-tooltip="true"
+      <el-table-column label="协议名称" align="center" prop="name" v-if="co  lumns[0].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="字段统计" align="center" v-if="c  olumns[1].  visible" :show-overflow-tooltip="true" sortable>
+      <el-table-column label="字段统计" align="center" v-if="c  olumns[1].visible" :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <router-link :to="'/stms/protocol-  field/index/' + scope  .row.id" class="link-type">
+          <router-link :to="'/stms/protocol-  field/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="协议类型" align="center" prop="type" v-if="co  lumns[2].  visible" :show-overflow-tooltip="true"
+      <el-table-column label="协议类型" align="center" prop="type" v-if="co  lumns[2].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[3].visibl  e" :show-overflow-tooltip="true"
         sortable />
