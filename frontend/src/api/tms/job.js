@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询定时任务调度列表
 export function listJob(query) {
   return request({
-    url: '/ems/job/',
+    url: '/tms/job/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listJob(query) {
 // 查询定时任务调度详细
 export function getJob(id) {
   return request({
-    url: `/ems/job/${id}/`,
+    url: `/tms/job/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getJob(id) {
 // 新增定时任务调度
 export function addJob(data) {
   return request({
-    url: '/ems/job/',
+    url: '/tms/job/',
     method: 'post',
     data: data
   })
@@ -29,7 +29,7 @@ export function addJob(data) {
 // 修改定时任务调度
 export function updateJob(data) {
   return request({
-    url: `/ems/job/${data.id}/`,
+    url: `/tms/job/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -38,7 +38,7 @@ export function updateJob(data) {
 // 删除定时任务调度
 export function delJob(id) {
   return request({
-    url: `/ems/job/${id}/`,
+    url: `/tms/job/${id}/`,
     method: 'delete'
   })
 }
@@ -50,7 +50,7 @@ export function changeJobStatus(jobId, status) {
     status
   }
   return request({
-    url: '/ems/job/changeStatus',
+    url: '/tms/job/changeStatus',
     method: 'put',
     data: data
   })
@@ -59,7 +59,7 @@ export function changeJobStatus(jobId, status) {
 // 定时任务立即执行一次，设置接口超时时间为36000000毫秒，10小时
 export function runJob(data) {
   return request({
-    url: '/ems/job/run',
+    url: '/tms/job/run',
     method: 'put',
     data: data,
     timeout: 36000000

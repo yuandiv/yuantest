@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询执行日志列表
 export function listJobLog(query) {
   return request({
-    url: '/ems/joblog/',
+    url: '/tms/joblog/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listJobLog(query) {
 // 删除执行日志
 export function delJobLog(id) {
   return request({
-    url: `/ems/joblog/${id}/`,
+    url: `/tms/joblog/${id}/`,
     method: 'delete'
   })
 }
@@ -20,7 +20,7 @@ export function delJobLog(id) {
 // 清空执行日志
 export function cleanJobLog() {
   return request({
-    url: '/ems/joblog/clean',
+    url: '/tms/joblog/clean',
     method: 'delete'
   })
 }

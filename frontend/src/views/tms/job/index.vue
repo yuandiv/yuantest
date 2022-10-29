@@ -308,7 +308,7 @@ import {
   addJob,
   updateJob,
   runJob,
-} from "@/api/stms/job";
+} from "@/api/tms/job";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
