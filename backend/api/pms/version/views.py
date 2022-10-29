@@ -7,6 +7,7 @@ from api.pms.models import Version
 from api.utils.tree_utils import list2tree
 from api.pms.version.serializers import *
 
+
 class VersionViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -24,8 +25,10 @@ class VersionViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         data = []
-        if('product' in request.query_params):
-            queryset = Version.objects.filter(product = request.query_params['product']) 
-            serializer = VersionTreeSelectSerializer(queryset, many=True, request=request)
-            data = list2tree(None,serializer.data)
+        if ('product' in request.query_params):
+            queryset = Version.objects.filter(
+                product=request.query_params['product'])
+            serializer = VersionTreeSelectSerializer(
+                queryset, many=True, request=request)
+            data = list2tree(None, serializer.data)
         return JsonResponse(data=data, msg="获取成功")

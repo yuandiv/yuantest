@@ -35,12 +35,8 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
     产品模块-树型菜单表的序列化器
     """
     label = serializers.CharField(source='name')
-    ntype = serializers.SerializerMethodField(read_only=True)
-
-    def get_ntype(self, instance):
-        return 'module'
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'ntype')
+        fields = "__all__"
         read_only_fields = ["id"]

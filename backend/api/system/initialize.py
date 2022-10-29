@@ -2163,6 +2163,9 @@ class Initialize(CoreInitialize):
         self.init_menu_sys()
         self.init_menu_pms()
         self.init_menu_tms()
+        self.init_menu_stms()
+        self.init_menu_oms()
+        self.init_menu_ems()
 
     def init_menu_sys(self):
         """
@@ -3017,6 +3020,136 @@ class Initialize(CoreInitialize):
             },
         ]
         self.save(Menu, self.menu_tms_data, "菜单表")
+
+    def init_menu_stms(self):
+        """
+        初始化菜单表-专项测试
+        """
+        self.menu_stms_data = [
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 61,
+                "name": "专项测试",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/stms",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 62,
+                "name": "协议测试",
+                "type": "C",
+                "icon": "protocol",
+                "path": "protocol",
+                "component": "tms/protocol/index",
+                "perms": "stms:protocol:list",
+                "parent_id": 61,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 63,
+                "name": "接口测试",
+                "type": "C",
+                "icon": "interface",
+                "path": "interface",
+                "component": "stms/interface/index",
+                "perms": "stms:interface:list",
+                "parent_id": 61,
+                "sort": 1,
+            },
+        ]
+        self.save(Menu, self.menu_stms_data, "菜单表")
+
+    def init_menu_oms(self):
+        """
+        初始化菜单表-测试环境
+        """
+        self.menu_oms_data = [
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 64,
+                "name": "测试环境",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/oms",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 4,
+            },
+        ]
+        self.save(Menu, self.menu_oms_data, "菜单表")
+
+    def init_menu_ems(self):
+        """
+        初始化菜单表-测试执行
+        """
+        self.menu_ems_data = [
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 65,
+                "name": "测试执行",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/ems",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 4,
+            },
+        ]
+        self.save(Menu, self.menu_ems_data, "菜单表")
+
+    def init_menu_tools(self):
+        """
+        初始化菜单表-测试工具
+        """
+        self.menu_tools_data = [
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 66,
+                "name": "测试工具",
+                "type": "M",
+                "icon": "monitor",
+                "path": "/tools",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 4,
+            },
+        ]
+        self.save(Menu, self.menu_tools_data, "菜单表")
 
     def init_role(self):
         """

@@ -24,8 +24,11 @@ class ModuleViewSet(CustomModelViewSet):
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
-        queryset = Module.objects.all()
-        serializer = ModuleTreeSelectSerializer(
-            queryset, many=True, request=request)
-        data = list2tree(None, serializer.data)
+        data = []
+        if ('product' in request.query_params):
+            queryset = Module.objects.filter(
+                product=request.query_params['product'])
+            serializer = ModuleTreeSelectSerializer(
+                queryset, many=True, request=request)
+            data = list2tree(None, serializer.data)
         return JsonResponse(data=data, msg="获取成功")

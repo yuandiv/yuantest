@@ -19,14 +19,15 @@
                   <el-icon>
                     <Refresh />
                   </el-icon>
-                  刷新数据
+                  刷新
                 </div>
               </div>
               <div class="context-menu-item" @click="handleAddVersion">
-                <div>添加版本</div>
-              </div>
-              <div class="context-menu-item" @click="handleAddModule">
-                <div>添加模块</div>
+                <div>
+                  <el-icon>
+                    <Plus />
+                  </el-icon>新增
+                </div>
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
@@ -61,7 +62,7 @@
 
 <script>
 import { getProduct, listProduct } from "@/api/pms/product";
-import { treeselect } from "@/api/pms/version";
+import { treeselect } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import Testcase from "./components/Testcase";
@@ -130,16 +131,14 @@ export default {
     initTreeNodes() {
       let proId = 1; // 默认展示第一个产品
       this.defaultExpandedKeys = [proId];
+      this.queryParams.product = proId;
       this.loadingPro = true;
       getProduct(proId)
         .then((response) => {
           this.productOptions = this.initOptions(proId, response.data.name);
-          this.queryParams.product = proId;
           this.loadingPro = false;
         })
-        .then(() => {
-          this.refreshTreeNodes();
-        });
+      this.refreshTreeNodes();
     },
 
     /** 刷新树节点 */
@@ -174,14 +173,6 @@ export default {
       this.show = true;
       this.pointerX = e.x;
       this.pointerY = e.y;
-    },
-
-    /** 添加版本 */
-    handleAddVersion() {
-      this.show = false;
-      this.open = true;
-      this.type = "version";
-      this.title = "添加版本";
     },
 
     /** 添加模块 */

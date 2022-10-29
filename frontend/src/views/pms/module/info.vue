@@ -49,41 +49,38 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="模块名称">{{
-                this.form.name
+                    this.form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                this.form.product_name
+                    this.form.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父模块">{{
-                this.form.parent_name
-                }}</el-descriptions-item>
-                <el-descriptions-item label="负责人">{{
-                this.form.owner_name
+                    this.form.parent_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                this.form.creator_name
+                    this.form.creator_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                this.form.create_time
+                    this.form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">{{
-                this.selectDictLabel(
-                dicts["sys_normal_disable"],
-                this.form.status
-                )
+                    this.selectDictLabel(
+                      dicts["sys_normal_disable"],
+                      this.form.status
+                    )
                 }}</el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联模块">{{
-                this.form.reqs
+                    this.form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                this.form.tcs
+                    this.form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                this.form.bugs
+                    this.form.bugs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联版本">{{ this.form.versions }}
                 </el-descriptions-item>

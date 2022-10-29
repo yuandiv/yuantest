@@ -163,6 +163,14 @@ export default {
           return [
             [
               {
+                label: "模块名称",
+                prop: "name",
+                component: "Input",
+                placeholder: "请输入名称",
+              },
+            ],
+            [
+              {
                 label: "所属产品",
                 prop: "product",
                 component: "Select",
@@ -173,26 +181,6 @@ export default {
                 ),
                 getOptions: listProduct,
                 change: this.changeProductOptions,
-              },
-              {
-                label: "所属版本",
-                prop: "version",
-                component: "Select",
-                placeholder: "请选择所属版本",
-                options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
-                ),
-                getOptions: listVersion,
-                change: this.changeVersionOptions,
-              },
-            ],
-            [
-              {
-                label: "模块名称",
-                prop: "name",
-                component: "Input",
-                placeholder: "请输入名称",
               },
               {
                 label: "父模块",
@@ -248,6 +236,14 @@ export default {
           return [
             [
               {
+                label: "需求名称",
+                prop: "name",
+                component: "Input",
+                placeholder: "请输入名称",
+              },
+            ],
+            [
+              {
                 label: "所属产品",
                 prop: "product",
                 component: "Select",
@@ -260,20 +256,6 @@ export default {
                 change: this.changeProductOptions,
               },
               {
-                label: "所属版本",
-                prop: "version",
-                component: "Select",
-                placeholder: "请选择所属版本",
-                options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
-                ),
-                getOptions: listVersion,
-                change: this.changeVersionOptions,
-              },
-            ],
-            [
-              {
                 label: "所属模块",
                 prop: "module",
                 component: "Select",
@@ -284,12 +266,6 @@ export default {
                 ),
                 getOptions: listModule,
                 change: this.changeModuleOptions,
-              },
-              {
-                label: "需求名称",
-                prop: "name",
-                component: "Input",
-                placeholder: "请输入名称",
               },
             ],
             [
@@ -379,12 +355,6 @@ export default {
           return [
             [
               {
-                label: "用例编号",
-                prop: "number",
-                component: "Input",
-                placeholder: "请输入用例编号",
-              },
-              {
                 label: "用例名称",
                 prop: "name",
                 component: "Input",
@@ -392,6 +362,12 @@ export default {
               },
             ],
             [
+              {
+                label: "用例编号",
+                prop: "number",
+                component: "Input",
+                placeholder: "请输入用例编号",
+              },
               {
                 label: "所属产品",
                 prop: "product",
@@ -403,18 +379,6 @@ export default {
                 ),
                 getOptions: listProduct,
                 change: this.changeProductOptions,
-              },
-              {
-                label: "所属版本",
-                prop: "version",
-                component: "Select",
-                placeholder: "请选择所属版本",
-                options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
-                ),
-                getOptions: listVersion,
-                change: this.changeVersionOptions,
               },
             ],
             [
@@ -524,20 +488,6 @@ export default {
                 change: this.changeProductOptions,
               },
               {
-                label: "所属版本",
-                prop: "version",
-                component: "Select",
-                placeholder: "请选择所属版本",
-                options: this.initOptions(
-                  this.form.version,
-                  this.form.version_name
-                ),
-                getOptions: listVersion,
-                change: this.changeVersionOptions,
-              },
-            ],
-            [
-              {
                 label: "所属模块",
                 prop: "module",
                 component: "Select",
@@ -549,6 +499,9 @@ export default {
                 getOptions: listModule,
                 change: this.changeModuleOptions,
               },
+            ],
+            [
+
               {
                 label: "影响版本",
                 prop: "impactVer",
@@ -559,6 +512,14 @@ export default {
                   this.form.impactVer_name
                 ),
                 getOptions: listVersion,
+              },
+              {
+                label: "关联用例",
+                prop: "tcs",
+                component: "Select",
+                placeholder: "请选择关联用例",
+                multiple: true,
+                getOptions: listTestCase,
               },
             ],
             [
@@ -614,16 +575,6 @@ export default {
                 prop: "isOnline",
                 component: "Radio",
                 options: this.dicts["sys_yes_no"],
-              },
-            ],
-            [
-              {
-                label: "关联用例",
-                prop: "tcs",
-                component: "Select",
-                placeholder: "请选择关联用例",
-                multiple: true,
-                getOptions: listTestCase,
               },
             ],
             [
@@ -853,12 +804,12 @@ export default {
       this.form.parent = undefined;
     },
 
-    /** 获取选中的版本对象信息 */
-    changeVersionOptions(val) {
-      this.queryParams.version = val;
-      this.form.module = undefined;
-      this.form.parent = undefined;
-    },
+    // /** 获取选中的版本对象信息 */
+    // changeVersionOptions(val) {
+    //   this.queryParams.version = val;
+    //   this.form.module = undefined;
+    //   this.form.parent = undefined;
+    // },
 
     /** 获取选中的模块对象信息 */
     changeModuleOptions(val) {

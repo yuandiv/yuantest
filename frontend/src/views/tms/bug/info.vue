@@ -56,9 +56,6 @@
                   <el-descriptions-item label="所属产品">{{
                       this.form.product_name
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="所属版本">{{
-                      this.form.version_name
-                  }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
                       this.form.module_name
                   }}</el-descriptions-item>

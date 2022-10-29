@@ -43,10 +43,11 @@ export function delModule(id) {
   })
 }
 
-// 查询模块树结构
-export function treeselect() {
+// 查询部门下拉树结构
+export function treeselect(query) {
   return request({
-    url: `/pms/module/treeselect/`,
-    method: 'get'
+    url: '/pms/module/treeselect/',
+    method: 'get',
+    params: query
   })
 }

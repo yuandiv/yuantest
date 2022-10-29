@@ -37,18 +37,13 @@ class VersionTreeSelectSerializer(CustomModelSerializer):
     树型菜单表的序列化器
     """
     children = serializers.SerializerMethodField(read_only=True)
-    ntype = serializers.SerializerMethodField(read_only=True)
     label = serializers.CharField(source='name')
 
     def get_children(self, instance):
-        queryset = Version.objects.filter(id=instance.id).first()
-        queryset_children = queryset.pms_mod_ver.all()
-        return ModuleTreeSelectSerializer(queryset_children, many=True, request=self.request).data
-
-    def get_ntype(self, instance):
-        return 'version'
+        queryset = Version.objects.all()
+        return ModuleTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
         model = Version
-        fields = fields = ['id', 'label', 'ntype', 'parent', 'children']
+        fields = fields = ['id', 'label', 'parent', 'children']
         read_only_fields = ["id"]

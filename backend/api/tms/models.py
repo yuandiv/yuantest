@@ -25,7 +25,7 @@ class Plan(CoreModel):
 """测试用例管理"""
 class TestCase(CoreModel):
     product = models.ForeignKey(to='pms.Product', related_name="tms_tc_pro", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属产品", help_text="所属产品")
-    version = models.ForeignKey(to='pms.Version', related_name="tms_tc_ver", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属版本", help_text="所属版本")
+    # version = models.ForeignKey(to='pms.Version', related_name="tms_tc_ver", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属版本", help_text="所属版本")
     module = models.ForeignKey(to='pms.Module', related_name="tms_tc_mod", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="所属模块", help_text="所属模块")
     bugs = models.ManyToManyField(to='Bug', related_name="tms_tc_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
     reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tc_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
@@ -49,7 +49,7 @@ def gen_bug_number():
 """产品缺陷管理"""
 class Bug(CoreModel):
     product = models.ForeignKey(to='pms.Product', related_name="tms_bug_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
-    version = models.ForeignKey(to='pms.Version', related_name="tms_bug_ver", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
+    # version = models.ForeignKey(to='pms.Version', related_name="tms_bug_ver", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
     module = models.ForeignKey(to='pms.Module', related_name="tms_bug_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="父模块", help_text="父模块")
     impactVer = models.ForeignKey(to='pms.Version', related_name="tms_bug_occur", on_delete=models.DO_NOTHING, db_constraint=False,  verbose_name="影响版本", help_text="影响版本")
     expClosedVer = models.ForeignKey(to='pms.Version', null=True, blank=True, related_name="tms_bug_resolve", on_delete=models.DO_NOTHING, db_constraint=False,  verbose_name="计划修复的版本", help_text="计划修复的版本")
