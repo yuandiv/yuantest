@@ -3,8 +3,9 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.ems.models import JobLog
-from api.ems.joblog.serializers import *
+from api.tms.models import JobLog
+from api.tms.joblog.serializers import *
+
 
 class JobLogViewSet(CustomModelViewSet):
     """

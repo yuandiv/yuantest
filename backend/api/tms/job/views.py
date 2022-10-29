@@ -2,12 +2,13 @@
 
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
-from api.ems.models import Job
+from api.tms.models import Job
 from api.tms.models import TestCase
-from api.ems.job.serializers import *
+from api.tms.job.serializers import *
 from api.tms.testcase.serializers import TestCaseSerializer
-from api.ems.job.utils.run import RunJob    
+from api.tms.job.utils.run import RunJob
 from api.utils.json_response import JsonResponse
+
 
 class JobViewSet(CustomModelViewSet):
     """
@@ -26,6 +27,7 @@ class JobViewSet(CustomModelViewSet):
         data = request.data
         cases = data['cases'].split(',')
         queryset = TestCase.objects.filter(number__in=cases)
-        data['cases'] = TestCaseSerializer(queryset,many=True,request=request).data
+        data['cases'] = TestCaseSerializer(
+            queryset, many=True, request=request).data
         data = RunJob(data).main()
         return JsonResponse(data=data)

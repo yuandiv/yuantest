@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.ems.models import Job
+from api.tms.models import Job
 
 class JobSerializer(CustomModelSerializer):
     """任务序列化器"""

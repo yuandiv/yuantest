@@ -22,12 +22,34 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
+          <div v-if="this.form.precondition">
+            <el-card>
+              <div class="card-header">
+                <h4><strong>预置条件</strong></h4>
+              </div>
+              <div class="card-body">
+                {{ this.form.precondition }}
+              </div>
+            </el-card>
+            <br />
+          </div>
+          <div v-if="this.form.params">
+            <el-card>
+              <div class="card-header">
+                <h4><strong>自动化参数</strong></h4>
+              </div>
+              <div class="card-body">
+                {{ this.form.params }}
+              </div>
+            </el-card>
+            <br />
+          </div>
           <el-card>
             <div class="card-header">
-              <h4><strong>用例描述</strong></h4>
+              <h4><strong>用例步骤</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.desc }}
+              {{ this.form.steps }}
             </div>
           </el-card>
           <br />

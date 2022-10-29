@@ -13,7 +13,7 @@ from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from tools.ssh import SSH
-from api.ems.job.utils.operdb import OperaDB
+from api.tms.job.utils.operdb import OperaDB
 
 status = {
     'norun': '0',
@@ -23,6 +23,7 @@ status = {
     'failed': '4',
 }
 
+
 def flatten(items: list):
     """yield items from any nested iterable"""
     for x in items:
@@ -31,8 +32,9 @@ def flatten(items: list):
         else:
             yield x
 
+
 class Env():
-    def __init__(self,data,*args, **kwargs) -> None:
+    def __init__(self, data, *args, **kwargs) -> None:
         self.data = data
         self.product = kwargs['product']
         self.type = kwargs['type']
@@ -40,7 +42,8 @@ class Env():
         self.username = kwargs['username']
         self.password = kwargs['password']
         self.port = kwargs['port']
-        
+
+
 class Analysis(Env):
     def __init__(self, data, *args, **kwargs) -> None:
         super().__init__(data, *args, **kwargs)
@@ -54,8 +57,9 @@ class Analysis(Env):
         case['detail'] = ''
         try:
             case = self.get_actual(case)
-            params = json.loads(self.data['params']) if self.data['params'] else {}
-            if diff := DeepDiff(case['expect'], case['actual'], **params):          
+            params = json.loads(
+                self.data['params']) if self.data['params'] else {}
+            if diff := DeepDiff(case['expect'], case['actual'], **params):
                 case['status'] = status['failed']
                 case['detail'] += str(diff).replace('old_', 'expect_')
             else:
@@ -64,6 +68,7 @@ class Analysis(Env):
             case['status'] = status['block']
             case['detail'] += traceback.format_exc()
         return case
+
 
 class Filtering(Env):
     def __init__(self, data, *args, **kwargs) -> None:

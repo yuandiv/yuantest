@@ -2,12 +2,12 @@
 
 from rest_framework import routers
 from django.urls import path
-from api.ems.job.views import *
+from api.tms.job.views import *
 
 router = routers.SimpleRouter()
 router.register(r'', JobViewSet)
 
-urlpatterns = [ 
-    path('run', JobViewSet.as_view({'put':'run'})),
+urlpatterns = [
+    path('run', JobViewSet.as_view({'put': 'run'})),
 ]
 urlpatterns += router.urls

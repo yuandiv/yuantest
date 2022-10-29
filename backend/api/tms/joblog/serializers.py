@@ -2,7 +2,8 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from api.ems.models import JobLog
+from api.tms.models import JobLog
+
 
 class JobLogSerializer(CustomModelSerializer):
     """
@@ -16,4 +17,3 @@ class JobLogSerializer(CustomModelSerializer):
         model = JobLog
         fields = "__all__"
         read_only_fields = ["id"]
-    

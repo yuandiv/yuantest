@@ -447,11 +447,29 @@ export default {
             ],
             [
               {
-                label: "用例描述",
-                prop: "desc",
+                label: "预置条件",
+                prop: "precondition",
                 component: "Input",
                 type: "textarea",
-                placeholder: "请输入描述",
+                placeholder: "请输入预置条件",
+              },
+            ],
+            [
+              {
+                label: "自动化参数",
+                prop: "params",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入自动化参数",
+              },
+            ],
+            [
+              {
+                label: "用例步骤",
+                prop: "steps",
+                component: "Input",
+                type: "textarea",
+                placeholder: "请输入用例步骤",
               },
             ],
             [

@@ -2,8 +2,9 @@
 
 import json
 from datetime import datetime
-from api.ems.job.utils.product import Analysis, Filtering, status
-from api.ems.job.utils.operdb import OperaDB
+from api.tms.job.utils.product import Analysis, Filtering, status
+from api.tms.job.utils.operdb import OperaDB
+
 
 class RunJob(OperaDB):
     def __init__(self, data) -> None:
@@ -28,7 +29,8 @@ class RunJob(OperaDB):
             total_cases = len(self.cases)
             obj = self.get_obj(self.data)
             for case in self.cases:
-                self.update_testlog(case,status=status['runing'] ,startTime=datetime.now())
+                self.update_testlog(
+                    case, status=status['runing'], startTime=datetime.now())
                 case = obj.check(case)
                 i += 1
                 percentage = (i/total_cases)*100

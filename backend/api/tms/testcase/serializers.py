@@ -10,7 +10,6 @@ class TestCaseSerializer(CustomModelSerializer):
     测试用例-序列化器
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
-    version_name = serializers.CharField(source="version.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
     requirement_name = serializers.CharField(source="requirement.name", read_only=True)
     class Meta:
@@ -55,5 +54,5 @@ class TestCaseExportSerializer(CustomModelSerializer):
     """
     class Meta:
         model = TestCase
-        fields = ('number', 'name', 'precondition', 'net', 'level',
+        fields = ('number', 'name', 'precondition', 'level',
                   'steps', 'expect', 'automation', 'autoparams', 'desc', 'remark')

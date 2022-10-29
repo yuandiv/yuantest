@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from api.ems.models import Job, JobLog, TestLog
+from api.tms.models import Job, JobLog, TestLog
+
 
 class OperaDB():
     def __init__(self, data) -> None:
@@ -42,4 +43,3 @@ class OperaDB():
     def update_testlog(self, case, *args, **kwargs):
         """更新用例日志"""
         return TestLog.objects.filter(joblog=self.joblog_id).filter(testcase=case['id']).update(**kwargs)
-
