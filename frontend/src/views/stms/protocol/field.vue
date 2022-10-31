@@ -4,59 +4,59 @@
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="协议名称" prop="protocol">
         <el-select v-model="queryParams.protocol">
-          <el-option v-for="item in typeOp  tions" :key="item.id" :label="it  em.name" :value="item.id" />
+          <el-option v-for="item in typeOptions" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="字段名称" prop="name">
-        <el-input v-model="q  ueryParams.name  " placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="字段描述" prop="desc">
         <el-input v-model="queryParams.desc" placeholder="请输入字段描述" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="SDX别名" prop="sdx">
-        <el-input v-model="query  Params.sdx" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.sdx" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="是否解析" prop="isjx">
-        <el-select v-model="q  ueryParams.isjx" placeholder="是否解析" clearable>
-          <el-option v-for="di  ct in sy  s_yes_no" :key="d  ict.value" :label="dict.label" :value="  dict.value" />
+        <el-select v-model="queryParams.isjx" placeholder="是否解析" clearable>
+          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="是否通联" prop="istl">
-        <el-select v-model="que  ryParams.istl" placeholder="是否通联" clearable>
-          <el-option v-for="d  ict in sys_yes_no" :key="dict.value" :label="  dict.lab  el" :value="dict.va  lue" />
+        <el-select v-model="queryParams.istl" placeholder="是否通联" clearable>
+          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="是否筛选" prop="issx">
         <el-select v-model="queryParams.issx" placeholder="字段状态" clearable>
-          <el-option v-for="di  ct in sy  s_yes_no" :key="dict.value" :label="dict.l  abel" :value="  dict.value" />
+          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryP  arams.status" placeholder="字段状态" clearable>
-          <el-option v-for="dict in sys  _normal_disa  ble" :key="dic  t.value" :label="dict.l  abel" :value="dict.value" />
+        <el-select v-model="queryParams.status" placeholder="字段状态" clearable>
+          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="  handleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="re  setQuery">重置</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
-      <el-col :span="1  .5">
+      <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpda  te"
-          v-hasPermi="['  stms:prot  ocol:edit']">修改</el-button>
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['stms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['stms:protocol:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="info" plain icon="Upload" @click="handle  Import" v-hasPermi="['stms:protocol:import']">导入
+        <el-button type="info" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protocol:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">

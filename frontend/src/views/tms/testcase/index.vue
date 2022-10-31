@@ -65,8 +65,8 @@ import { getProduct, listProduct } from "@/api/pms/product";
 import { treeselect } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import Testcase from "./components/Testcase";
 import ContextMenu from "@/components/ContextMenu";
+import Testcase from "@/views/components/Testcase";
 import AddItem from "@/views/components/AddItem";
 
 export default {
@@ -98,7 +98,7 @@ export default {
       productOptions: [],
       defaultExpandedKeys: [],
       queryParams: queryParams,
-      emptyText: "暂无数据，请在产品管理模块添加相应数据",
+      emptyText: "数据加载中，请稍后",
     };
   },
   computed: {
@@ -129,14 +129,16 @@ export default {
 
     /** 查询部门下拉树结构 */
     initTreeNodes() {
+      // this.loadingPro = true;
       let proId = 1; // 默认展示第一个产品
-      this.defaultExpandedKeys = [proId];
-      this.queryParams.product = proId;
-      this.loadingPro = true;
       getProduct(proId)
         .then((response) => {
+          this.defaultExpandedKeys = [proId];
+          this.queryParams.product = proId;
           this.productOptions = this.initOptions(proId, response.data.name);
           this.loadingPro = false;
+        }).catch((r) => {
+          this.$modal.msgWarning("未查询到产品信息")
         })
       this.refreshTreeNodes();
     },

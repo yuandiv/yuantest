@@ -36,8 +36,6 @@ class Version(CoreModel):
 """产品模块对象"""
 class Module(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_mod_pro", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    # version = models.ForeignKey(to='Version', related_name="pms_mod_ver", on_delete=models.CASCADE, db_constraint=False, verbose_name="版本信息", help_text="版本信息")
-    # owner = models.ForeignKey(to='system.Users', related_name="pms_mod_owner", null=True, blank=True, on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
     parent = models.ForeignKey(to='Module', related_name="pms_mod_parent", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
     name = models.CharField(max_length=128, verbose_name="模块名称", help_text="模块名称")
     desc = models.TextField(null=True, blank=True, verbose_name="模块描述", help_text="模块描述")
@@ -51,7 +49,6 @@ class Module(CoreModel):
 """产品需求对象"""
 class Requirement(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_req_pro", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
-    # version = models.ForeignKey(to='Version', related_name="pms_req_ver", on_delete=models.CASCADE, db_constraint=False, verbose_name="版本信息", help_text="版本信息")
     module = models.ForeignKey(to='Module', related_name="pms_req_module", on_delete=models.CASCADE, db_constraint=False, verbose_name="模块信息", help_text="模块信息")
     reqs = models.ManyToManyField(to='Requirement', related_name="pms_req_reqs", blank=True, db_constraint=False, verbose_name='关联需求', help_text="关联需求")
     tcs = models.ManyToManyField(to='tms.TestCase', related_name="pms_req_tcs", blank=True, db_constraint=False,  verbose_name="关联用例", help_text="关联用例")
@@ -72,3 +69,22 @@ class Requirement(CoreModel):
         verbose_name = '产品需求信息表'
         verbose_name_plural = verbose_name
         ordering = ('id',)
+
+
+"""协议字典"""
+class FieldModule(CoreModel):
+    sdx = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段别名", help_text="字段别名")
+    type = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段类型", help_text="字段类型")
+    length = models.IntegerField(null=True, blank=True, verbose_name="字段长度", help_text="字段长度")
+    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段描述", help_text="字段描述")
+    tshark = models.CharField(max_length=256, null=True, blank=True, verbose_name="过滤条件", help_text="过滤条件")
+    demo = models.TextField(null=True, blank=True, verbose_name="字段示例", help_text="字段示例")
+    isjx = models.CharField(max_length=256, default="Y", verbose_name="是否解析", help_text="是否解析")
+    istl = models.CharField(max_length=256, default="N", verbose_name="是否通联", help_text="是否通联")
+    issx = models.CharField(max_length=256, default="N", verbose_name="是否筛选", help_text="是否筛选")
+
+    class Meta:
+        db_table = table_prefix + "pms_field_module"
+        verbose_name = '字段信息表'
+        verbose_name_plural = verbose_name
+        ordering = ('-create_time',)

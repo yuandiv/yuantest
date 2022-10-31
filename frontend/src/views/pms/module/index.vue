@@ -39,7 +39,7 @@
     <!--对象列表-->
     <el-table v-loading="loadingMod" :data="moduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="ID" width="150" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
@@ -48,8 +48,10 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
+      <el-table-column label="模块描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
@@ -57,7 +59,7 @@
       </el-table-column>
       <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>

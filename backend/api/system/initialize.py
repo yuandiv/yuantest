@@ -199,7 +199,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "id": 18,
                 "name": "任务状态",
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "remark": "任务状态列表"
             },
             {
@@ -252,7 +252,16 @@ class Initialize(CoreInitialize):
                 "type": "tms_tc_stage",
                 "remark": "测试适用阶段"
             },
-
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 24,
+                "name": "模块类型",
+                "type": "tms_mod_type",
+                "remark": "模块类型列表"
+            },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -1288,7 +1297,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 69,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 1,
                 "label": "未执行",
                 "value": "0",
@@ -1303,7 +1312,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 70,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 2,
                 "label": "初始化",
                 "value": "1",
@@ -1318,7 +1327,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 71,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 3,
                 "label": "执行中",
                 "value": "2",
@@ -1333,7 +1342,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 72,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 4,
                 "label": "成功",
                 "value": "3",
@@ -1348,7 +1357,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 73,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 5,
                 "label": "阻塞",
                 "value": "4",
@@ -1363,7 +1372,7 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 74,
-                "type": "ems_job_status",
+                "type": "tms_job_status",
                 "sort": 6,
                 "label": "失败",
                 "value": "5",
@@ -2001,6 +2010,66 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "版本验证阶段"
             },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 117,
+                "type": "tms_mod_type",
+                "sort": 1,
+                "label": "模块",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "模块"
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 118,
+                "type": "tms_mod_type",
+                "sort": 2,
+                "label": "特性",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "特性"
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 119,
+                "type": "tms_mod_type",
+                "sort": 3,
+                "label": "协议",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "协议"
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "default": True,
+                "id": 120,
+                "type": "tms_mod_type",
+                "sort": 4,
+                "label": "字段",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "字段"
+            },
         ]
         self.save(DictData, self.dictData_data, "字典数据")
 
@@ -2163,7 +2232,7 @@ class Initialize(CoreInitialize):
         self.init_menu_sys()
         self.init_menu_pms()
         self.init_menu_tms()
-        self.init_menu_stms()
+        self.init_menu_ims()
         self.init_menu_oms()
 
     def init_menu_sys(self):
@@ -3050,11 +3119,11 @@ class Initialize(CoreInitialize):
         ]
         self.save(Menu, self.menu_tms_data, "菜单表")
 
-    def init_menu_stms(self):
+    def init_menu_ims(self):
         """
         初始化菜单表-专项测试
         """
-        self.menu_stms_data = [
+        self.menu_ims_data = [
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -3087,23 +3156,8 @@ class Initialize(CoreInitialize):
                 "parent_id": 63,
                 "sort": 1,
             },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "id": 65,
-                "name": "接口测试",
-                "type": "C",
-                "icon": "interface",
-                "path": "interface",
-                "component": "stms/interface/index",
-                "perms": "stms:interface:list",
-                "parent_id": 63,
-                "sort": 2,
-            },
         ]
-        self.save(Menu, self.menu_stms_data, "菜单表")
+        self.save(Menu, self.menu_ims_data, "菜单表")
 
     def init_menu_oms(self):
         """
