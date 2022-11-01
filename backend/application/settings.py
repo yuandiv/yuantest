@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'api.system',
     'api.pms',
     'api.tms',
+    'api.stms',
 ]
 
 MIDDLEWARE = [

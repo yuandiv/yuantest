@@ -42,41 +42,41 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="版本名称">{{
-                this.form.name
+                    this.form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                this.form.product_name
+                    this.form.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父版本">{{
-                this.form.parent_name
+                    this.form.parent_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="负责人">{{
-                this.form.owner_name
+                    this.form.owner_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                this.form.creator_name
+                    this.form.creator_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                this.form.create_time
+                    this.form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">{{
-                this.selectDictLabel(
-                dicts["sys_normal_disable"],
-                this.form.status
-                )
+                    this.selectDictLabel(
+                      dicts["sys_normal_disable"],
+                      this.form.status
+                    )
                 }}</el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联版本">{{
-                this.form.reqs
+                    this.form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                this.form.tcs
+                    this.form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                this.form.bugs
+                    this.form.bugs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联版本">{{ this.form.versions }}
                 </el-descriptions-item>
@@ -97,20 +97,20 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+    <add-ver :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
       @beforeClose="beforeClose">
-    </add-item>
+    </add-ver>
   </div>
 </template>
 <script>
 import { getVersion, delVersion } from "@/api/pms/version";
 import ReqCard from "../requirement/components/ReqCard";
-import AddItem from "@/views/components/AddItem";
+import AddVer from "@/views/components/AddVer";
 
 
 export default {
   name: "VersionInfo",
-  components: { AddItem, ReqCard },
+  components: { AddVer, ReqCard },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

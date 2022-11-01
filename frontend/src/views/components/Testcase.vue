@@ -102,20 +102,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="testcase" :title="title" :operType="operType" :getMethod="getMethod"
+    <add-case :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" :getMethod="getMethod"
       :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-item>
+    </add-case>
   </div>
 </template>
   
 <script>
 import { listTestCase, getTestCase, addTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
 import { listProduct } from "@/api/pms/product";
-import AddItem from "@/views/components/AddItem";
+import AddCase from "@/views/components/AddCase";
 
 export default {
   name: "TestCase",
-  components: { AddItem },
+  components: { AddCase },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

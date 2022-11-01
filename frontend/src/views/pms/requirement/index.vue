@@ -120,20 +120,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="requirement" :title="title" :operType="operType" :getMethod="getMethod"
+    <add-req :id="id" :open="open" :title="title" :dicts="dicts" :operType="operType" :getMethod="getMethod"
       :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-item>
+    </add-req>
   </div>
 </template>
 
 <script>
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
-import AddItem from "@/views/components/AddItem";
+import AddReq from "@/views/components/AddReq";
 
 export default {
   name: "Requirement",
-  components: { AddItem },
+  components: { AddReq },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

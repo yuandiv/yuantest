@@ -55,8 +55,8 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <add-item :open="open" :type="type" :title="title" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-item>
+    <add-mod :open="open" :dicts="dicts" :title="title" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    </add-mod>
   </div>
 </template>
 
@@ -67,11 +67,11 @@ import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
 import Testcase from "@/views/components/Testcase";
-import AddItem from "@/views/components/AddItem";
+import AddMod from "@/views/components/AddMod";
 
 export default {
   name: "TestCases",
-  components: { Splitpanes, Pane, Testcase, ContextMenu, AddItem },
+  components: { Splitpanes, Pane, Testcase, ContextMenu, AddMod },
   data() {
     const dicts = this.useDict("tms_tc_type", "sys_normal_disable");
     const queryParams = ref({
@@ -87,7 +87,6 @@ export default {
     return {
       show: false,
       open: false,
-      type: "version",
       title: "",
       dicts: dicts,
       pointerX: 0,

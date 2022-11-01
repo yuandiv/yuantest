@@ -92,20 +92,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="version" :title="title" :operType="operType" :getMethod="getMethod"
+    <add-ver :id="id" :open="open" :title="title" :dicts="dicts" :operType="operType" :getMethod="getMethod"
       :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-item>
+    </add-ver>
   </div>
 </template>
 
 <script>
 import { listVersion, getVersion, addVersion, updateVersion, delVersion } from "@/api/pms/version";
 import { listProduct } from "@/api/pms/product";
-import AddItem from "@/views/components/AddItem";
+import AddVer from "@/views/components/AddVer";
 
 export default {
   name: "Version",
-  components: { AddItem },
+  components: { AddVer },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

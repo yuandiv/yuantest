@@ -139,18 +139,18 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="testcase" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+    <add-case :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
       @beforeClose="beforeClose">
-    </add-item>
+    </add-case>
   </div>
 </template>
 <script>
 import { getTestCase, delTestCase } from "@/api/tms/testcase";
-import AddItem from "@/views/components/AddItem";
+import AddCase from "@/views/components/AddCase";
 
 export default {
   name: "TestCaseInfo",
-  components: { AddItem },
+  components: { AddCase },
   data() {
     const dicts = this.useDict(
       "tms_tc_type",

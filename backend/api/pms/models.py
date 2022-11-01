@@ -69,22 +69,3 @@ class Requirement(CoreModel):
         verbose_name = '产品需求信息表'
         verbose_name_plural = verbose_name
         ordering = ('id',)
-
-
-"""协议字典"""
-class FieldModule(CoreModel):
-    sdx = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段别名", help_text="字段别名")
-    type = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段类型", help_text="字段类型")
-    length = models.IntegerField(null=True, blank=True, verbose_name="字段长度", help_text="字段长度")
-    desc = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段描述", help_text="字段描述")
-    tshark = models.CharField(max_length=256, null=True, blank=True, verbose_name="过滤条件", help_text="过滤条件")
-    demo = models.TextField(null=True, blank=True, verbose_name="字段示例", help_text="字段示例")
-    isjx = models.CharField(max_length=256, default="Y", verbose_name="是否解析", help_text="是否解析")
-    istl = models.CharField(max_length=256, default="N", verbose_name="是否通联", help_text="是否通联")
-    issx = models.CharField(max_length=256, default="N", verbose_name="是否筛选", help_text="是否筛选")
-
-    class Meta:
-        db_table = table_prefix + "pms_field_module"
-        verbose_name = '字段信息表'
-        verbose_name_plural = verbose_name
-        ordering = ('-create_time',)

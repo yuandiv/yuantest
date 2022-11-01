@@ -128,20 +128,20 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="bug" :title="title" :operType="operType" :getMethod="getMethod"
+    <add-bug :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" :getMethod="getMethod"
       :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-item>
+    </add-bug>
   </div>
 </template>
 
 <script>
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
 import { listProduct } from "@/api/pms/product";
-import AddItem from "@/views/components/AddItem";
+import AddBug from "@/views/components/AddBug";
 
 export default {
   name: "Bug",
-  components: { AddItem },
+  components: { AddBug },
   data() {
     const dicts = this.useDict(
       "sys_yes_no",

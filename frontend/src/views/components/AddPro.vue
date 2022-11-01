@@ -1,53 +1,18 @@
 <template>
-  <y-dialog
-    v-model="open"
-    :title="title"
-    @open="beforeOpen"
-    :before-close="beforeClose"
-    width="800px"
-    append-to-body
-  >
-    <el-form
-      ref="addProRef"
-      :model="form"
-      :rules="rules"
-      :label-position="labelPosition"
-      size="default"
-      label-width="120px"
-    >
+  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <el-form ref="addProRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
+      label-width="120px">
       <el-row :gutter="10" v-for="row in rows">
         <el-col :span="24 / row.length" v-for="col in row">
           <el-form-item :label="col.label" :prop="col.prop">
-            <y-select
-              v-if="col.component === 'Select'"
-              v-model="form[col.prop]"
-              :placeholder="col.placeholder"
-              :options="col.options"
-              :type="col.type"
-              :getOptions="col.getOptions"
-              :params="this.queryParams"
-              @change="col.change"
-              :multiple="col.multiple"
-            />
-            <y-radio
-              v-else-if="col.component === 'Radio'"
-              v-model="form[col.prop]"
-              :options="col.options"
-            />
-            <el-date-picker
-              v-else-if="col.component === 'DatePicker'"
-              v-model="form[col.prop]"
-              :type="col.type"
-              :placeholder="col.placeholder"
-              :default-time="col.defaultTime"
-              style="width: 100%"
-            />
-            <el-input
-              v-else="col.component === 'Input'"
-              v-model="form[col.prop]"
-              :type="col.type"
-              :placeholder="col.placeholder"
-            />
+            <y-select v-if="col.component === 'Select'" v-model="form[col.prop]" :placeholder="col.placeholder"
+              :options="col.options" :type="col.type" :getOptions="col.getOptions" :params="this.queryParams"
+              @change="col.change" :multiple="col.multiple" />
+            <y-radio v-else-if="col.component === 'Radio'" v-model="form[col.prop]" :options="col.options" />
+            <el-date-picker v-else-if="col.component === 'DatePicker'" v-model="form[col.prop]" :type="col.type"
+              :placeholder="col.placeholder" :default-time="col.defaultTime" style="width: 100%" />
+            <el-input v-else="col.component === 'Input'" v-model="form[col.prop]" :type="col.type"
+              :placeholder="col.placeholder" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -71,7 +36,6 @@ export default {
   name: "AddPro",
   components: { YDialog, YSelect, YRadio },
   data() {
-    // const dicts = this.useDict("sys_normal_disable", "pms_product_type");
     const rows = [
       [
         {
@@ -101,7 +65,7 @@ export default {
           prop: "owner",
           component: "Select",
           placeholder: "请选择负责人",
-          options: this.initOptions(this.form.owner, this.form.owner_name),
+          options: this.operType === "update" ? this.initOptions(this.form.owner, this.form.owner_name) : [],
           getOptions: listUser,
         },
       ],
@@ -150,7 +114,6 @@ export default {
       form: {},
       rows: rows,
       rules: rules,
-      //   dicts: dicts,
       labelPosition: "top",
       queryParams: queryParams,
     };
@@ -166,23 +129,6 @@ export default {
     updateMethod: { type: Function, default: undefined },
   },
   methods: {
-    /** 获取选中的产品对象信息 */
-    changeProductOptions(val) {
-      this.queryParams.product = val;
-      this.form.version = undefined;
-      this.form.module = undefined;
-      this.form.parent = undefined;
-    },
-
-    /** 获取选中的模块对象信息 */
-    changeModuleOptions(val) {
-      this.queryParams.module = val;
-      this.form.parent = undefined;
-    },
-
-    /** 获取选中的模块对象信息 */
-    changeModTypeOptions(val) {},
-
     /** 打开对话框事件 */
     beforeOpen() {
       switch (this.operType) {
@@ -195,10 +141,7 @@ export default {
           });
         default:
           this.form = {
-            isauto: "Y",
-            isOnline: "N",
             status: "0",
-            priority: "0",
           };
           this.resetForm("addProRef");
       }

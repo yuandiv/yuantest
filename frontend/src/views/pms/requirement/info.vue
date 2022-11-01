@@ -9,55 +9,25 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="warning"
-            plain
-            icon="Edit"
-            @click="handleEdit"
-            v-hasPermi="['pms:req:edit']"
-            >修改
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="warning"
-            plain
-            icon="Switch"
-            @click="handleChange"
-            v-hasPermi="['pms:req:addcase']"
-          >
+          <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:addcase']">
             变更
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="success"
-            plain
-            icon="Connection"
-            @click="handleAddCase"
-            v-hasPermi="['pms:req:remove']"
-          >
+          <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:remove']">
             添加用例
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="danger"
-            plain
-            icon="SwitchButton"
-            @click="handleClose"
-            v-hasPermi="['pms:req:close']"
-            >关闭
+          <el-button type="danger" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:req:close']">关闭
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="danger"
-            plain
-            icon="Delete"
-            @click="handleDelete"
-            v-hasPermi="['pms:req:remove']"
-            >删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
           </el-button>
         </el-col>
       </el-row>
@@ -99,62 +69,61 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="需求名称">{{
-                    this.form.name
+                      this.form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                    this.form.product_name
+                      this.form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                    this.form.module_name
+                      this.form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="优先级">{{
-                    this.selectDictLabel(
-                      dicts["sys_priority_level"],
-                      this.form.priority
-                    )
+                      this.selectDictLabel(
+                        dicts["sys_priority_level"],
+                        this.form.priority
+                      )
                   }}</el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
-                    this.form.parent_name
+                      this.form.parent_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">{{
-                    this.selectDictLabel(
-                      dicts["pms_req_cfrom"],
-                      this.form.cfrom
-                    )
+                      this.selectDictLabel(
+                        dicts["pms_req_cfrom"],
+                        this.form.cfrom
+                      )
                   }}</el-descriptions-item>
                   <el-descriptions-item label="类别">{{
-                    this.selectDictLabel(dicts["pms_req_type"], this.form.type)
+                      this.selectDictLabel(dicts["pms_req_type"], this.form.type)
                   }}</el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                    this.form.owner_name
+                      this.form.owner_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                    this.form.creator_name
+                      this.form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                    this.form.create_time
+                      this.form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">{{
-                    this.selectDictLabel(
-                      dicts["sys_normal_disable"],
-                      this.form.status
-                    )
+                      this.selectDictLabel(
+                        dicts["sys_normal_disable"],
+                        this.form.status
+                      )
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                    this.form.reqs
+                      this.form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                    this.form.tcs
+                      this.form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                    this.form.bugs
+                      this.form.bugs
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="关联版本"
-                    >{{ this.form.versions }}
+                  <el-descriptions-item label="关联版本">{{ this.form.versions }}
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -173,25 +142,18 @@
       </el-row>
     </div>
     <!-- 添加或修改对话框 -->
-    <add-item
-      :id="id"
-      :open="open"
-      type="requirement"
-      :title="title"
-      :operType="operType"
-      @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose"
-    >
-    </add-item>
+    <add-req :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
+    </add-req>
   </div>
 </template>
 <script>
 import { getRequirement, delRequirement } from "@/api/pms/requirement";
-import AddItem from "@/views/components/AddItem";
+import AddReq from "@/views/components/AddReq";
 
 export default {
   name: "RequirementInfo",
-  components: { AddItem },
+  components: { AddReq },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",
@@ -266,7 +228,7 @@ export default {
           this.$modal.msgSuccess("删除成功");
           this.handleReturn();
         })
-        .catch(() => {});
+        .catch(() => { });
     },
 
     /** 添加/修改对象后触发事件 */

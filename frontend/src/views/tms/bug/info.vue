@@ -126,18 +126,18 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <add-item :id="id" :open="open" type="bug" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+    <add-bug :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
       @beforeClose="beforeClose">
-    </add-item>
+    </add-bug>
   </div>
 </template>
 <script>
 import { getBug, delBug } from "@/api/tms/bug";
-import AddItem from "@/views/components/AddItem";
+import AddBug from "@/views/components/AddBug";
 
 export default {
   name: "BugInfo",
-  components: { AddItem },
+  components: { AddBug },
   data() {
     const dicts = this.useDict(
       "tms_bug_type",

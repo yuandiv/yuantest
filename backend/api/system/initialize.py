@@ -252,16 +252,6 @@ class Initialize(CoreInitialize):
                 "type": "tms_tc_stage",
                 "remark": "测试适用阶段"
             },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "id": 24,
-                "name": "模块类型",
-                "type": "tms_mod_type",
-                "remark": "模块类型列表"
-            },
         ]
         self.save(DictType, self.dictType_data, "字典类型信息")
 
@@ -2009,66 +1999,6 @@ class Initialize(CoreInitialize):
                 "tagType": "default",
                 "tagClass": "",
                 "remark": "版本验证阶段"
-            },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "default": True,
-                "id": 117,
-                "type": "tms_mod_type",
-                "sort": 1,
-                "label": "模块",
-                "value": "0",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "模块"
-            },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "default": True,
-                "id": 118,
-                "type": "tms_mod_type",
-                "sort": 2,
-                "label": "特性",
-                "value": "1",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "特性"
-            },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "default": True,
-                "id": 119,
-                "type": "tms_mod_type",
-                "sort": 3,
-                "label": "协议",
-                "value": "2",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "协议"
-            },
-            {
-                "dept_belong_id": 1,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": 1,
-                "default": True,
-                "id": 120,
-                "type": "tms_mod_type",
-                "sort": 4,
-                "label": "字段",
-                "value": "3",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "字段"
             },
         ]
         self.save(DictData, self.dictData_data, "字典数据")

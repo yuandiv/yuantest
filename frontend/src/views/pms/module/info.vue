@@ -100,9 +100,9 @@
       </el-col>
 
       <!-- 添加或修改对话框 -->
-      <add-item :id="id" :open="open" :title="title" :operType="operType" @afterSumbit="afterSumbit"
+      <add-mod :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
         @beforeClose="beforeClose">
-      </add-item>
+      </add-mod>
     </el-row>
   </div>
 </template>
@@ -110,11 +110,11 @@
 <script>
 import { getModule, delModule } from "@/api/pms/module";
 import ReqCard from "../requirement/components/ReqCard";
-import AddItem from "@/views/components/AddItem";
+import AddMod from "@/views/components/AddMod";
 
 export default {
   name: "ModuleInfo",
-  components: { AddItem, ReqCard },
+  components: { AddMod, ReqCard },
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

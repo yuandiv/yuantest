@@ -53,6 +53,7 @@ urlpatterns = [
     path('system/', include('api.system.urls')),
     path('pms/', include('api.pms.urls')),
     path('tms/', include('api.tms.urls')),
+    path('stms/', include('api.stms.urls')),
 ] + \
 static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
 static(settings.STATIC_URL,document_root=settings.STATIC_URL)
