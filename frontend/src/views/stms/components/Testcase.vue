@@ -54,20 +54,16 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="用例名称" width="100" align="center" prop="name" v-if="columns[3].visible"
-        :show-overflow-tooltip="true" sortable />
       <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
-        :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属版本" width="100" align="center" prop="version_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="类型" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
-        sortable>
-        <template #default="scope">
-          <dict-tag :options="dicts['tms_tc_type']" :value="scope.row.type" />
-        </template>
-      </el-table-column>
+      <el-table-column label="协议名称" width="100" align="center" prop="protocol_name" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="字段名称" width="100" align="center" prop="field_name" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="期望值" width="100" align="center" prop="expect" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
