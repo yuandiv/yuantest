@@ -4,9 +4,9 @@
       item.label
         ? item.label
         : item.username
-        ? item.name + `(${item.username})`
-        : item.name
-    " :value="item.id?item.id:item.value" />
+          ? item.name + `(${item.username})`
+          : item.name
+    " :value="item.id ? item.id : item.value" />
   </el-select>
 </template>
 <script>
@@ -20,7 +20,7 @@ export default {
   },
   props: {
     options: {},
-    type: { type: String, default: "api" },
+    type: { type: String, default: "" },
     getOptions: { type: Function, default: undefined },
     params: { type: Object, default: { nopaginate: true } },
   },

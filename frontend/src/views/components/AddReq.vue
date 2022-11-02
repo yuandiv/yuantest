@@ -2,20 +2,96 @@
     <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
             label-width="120px">
-            <el-row :gutter="10" v-for="row in rows">
-                <el-col :span="24 / row.length" v-for="col in row">
-                    <el-form-item :label="col.label" :prop="col.prop">
-                        <y-select v-if="col.component === 'Select'" v-model="form[col.prop]"
-                            :placeholder="col.placeholder" :options="col.options" :type="col.type"
-                            :getOptions="col.getOptions" :params="this.queryParams" @change="col.change"
-                            :multiple="col.multiple" />
-                        <y-radio v-else-if="col.component === 'Radio'" v-model="form[col.prop]"
-                            :options="col.options" />
-                        <el-date-picker v-else-if="col.component === 'DatePicker'" v-model="form[col.prop]"
-                            :type="col.type" :placeholder="col.placeholder" :default-time="col.defaultTime"
-                            style="width: 100%" />
-                        <el-input v-else="col.component === 'Input'" v-model="form[col.prop]" :type="col.type"
-                            :placeholder="col.placeholder" />
+            <el-row>
+                <el-col :span="24">
+                    <el-form-item label="需求名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入需求名称" clearable />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="10">
+                <el-col :span="12">
+                    <el-form-item label="所属产品" prop="product">
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :options="
+                            this.operType === 'update'
+                                ? this.initOptions(this.form.product, this.form.product_name)
+                                : []
+                        " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="所属模块" prop="module">
+                        <y-select v-model="form.module" placeholder="请选择所属模块" :options="
+                            this.operType === 'update'
+                                ? this.initOptions(this.form.module, this.form.module_name)
+                                : []
+                        " :getOptions="listModule" type="api" @change="changeModuleOptions" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="10">
+                <el-col :span="12">
+                    <el-form-item label="负责人" prop="owner">
+                        <y-select v-model="form.owner" placeholder="请选择所负责人" :options="
+                            this.operType === 'update'
+                                ? this.initOptions(this.form.owner, this.form.owner_name)
+                                : []
+                        " :getOptions="listUser" type="api" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="优先级" prop="priority">
+                        <y-select v-model="form.priority" placeholder="请选择优先级"
+                            :options="this.dicts['sys_priority_level']" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="10">
+                <el-col :span="12">
+                    <el-form-item label="需求来源" prop="cfrom">
+                        <y-select v-model="form.cfrom" placeholder="请选择需求来源" :options="this.dicts['pms_req_cfrom']" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="需求分类" prop="type">
+                        <y-select v-model="form.type" placeholder="请选择需求分类" :options="this.dicts['pms_req_type']" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="10">
+                <el-col :span="12">
+                    <el-form-item label="父需求" prop="parent">
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :options="
+                            this.operType === 'update'
+                                ? this.initOptions(this.form.parent, this.form.parent_name)
+                                : []
+                        " :getOptions="listRequirement" type="api" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="状态" prop="status">
+                        <y-radio v-model="form.status" :options="this.dicts['sys_normal_disable']" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="24">
+                    <el-form-item label="需求描述" prop="desc">
+                        <el-input v-model="form.desc" placeholder="请输入备注信息" type="textarea" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="24">
+                    <el-form-item label="验收标准" prop="criteria">
+                        <el-input v-model="form.criteria" placeholder="请输入备注信息" type="textarea" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="24">
+                    <el-form-item label="备注" prop="remark">
+                        <el-input v-model="form.remark" placeholder="请输入备注信息" type="textarea" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -31,137 +107,14 @@
 
 <script>
 import { listProduct } from "@/api/pms/product";
-import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
-import { listTestCase } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
-import YDialog from "@/components/YDialog";
-import YSelect from "@/components/YSelect";
-import YRadio from "@/components/YRadio";
 
 export default {
     name: "AddReq",
-    components: { YDialog, YSelect, YRadio },
+    components: {},
     data() {
-        const rows = [
-            [
-                {
-                    label: "需求名称",
-                    prop: "name",
-                    component: "Input",
-                    placeholder: "请输入名称",
-                },
-            ],
-            [
-                {
-                    label: "所属产品",
-                    prop: "product",
-                    component: "Select",
-                    placeholder: "请选择所属产品",
-                    options:
-                        this.operType === "update"
-                            ? this.initOptions(this.form.product, this.form.product_name)
-                            : [],
-                    getOptions: listProduct,
-                    change: this.changeProductOptions,
-                },
-                {
-                    label: "所属模块",
-                    prop: "module",
-                    component: "Select",
-                    placeholder: "请选择所属模块",
-                    options:
-                        this.operType === "update"
-                            ? this.initOptions(this.form.module, this.form.module_name)
-                            : [],
-                    getOptions: listModule,
-                    change: this.changeModuleOptions,
-                },
-            ],
-            [
-                {
-                    label: "负责人",
-                    prop: "owner",
-                    component: "Select",
-                    placeholder: "请选择负责人",
-                    options:
-                        this.operType === "update"
-                            ? this.initOptions(this.form.owner, this.form.owner_name)
-                            : [],
-                    getOptions: listUser,
-                },
-                {
-                    label: "优先级",
-                    prop: "priority",
-                    component: "Select",
-                    placeholder: "请选择优先级",
-                    options: this.dicts["sys_priority_level"],
-                },
-            ],
-            [
-                {
-                    label: "需求来源",
-                    prop: "cfrom",
-                    component: "Select",
-                    placeholder: "请选择需求来源",
-                    options: this.dicts["pms_req_cfrom"],
-                },
-                {
-                    label: "需求分类",
-                    prop: "type",
-                    component: "Select",
-                    placeholder: "请选择需求分类",
-                    options: this.dicts["pms_req_type"],
-                },
-            ],
-            [
-                {
-                    label: "父需求",
-                    prop: "parent",
-                    component: "Select",
-                    placeholder: "请选择父需求",
-                    options:
-                        this.operType === "update"
-                            ? this.initOptions(this.form.parent, this.form.parent_name)
-                            : [],
-                    getOptions: listRequirement,
-                },
-                {
-                    label: "状态",
-                    prop: "status",
-                    component: "Radio",
-                    options: this.dicts["sys_normal_disable"],
-                },
-            ],
-            [
-                {
-                    label: "需求描述",
-                    prop: "desc",
-                    component: "Input",
-                    type: "textarea",
-                    placeholder: "请输入描述",
-                },
-            ],
-            [
-                {
-                    label: "验收标准",
-                    prop: "criteria",
-                    component: "Input",
-                    type: "textarea",
-                    placeholder: "请输入验收标准",
-                },
-            ],
-            [
-                {
-                    label: "备注",
-                    prop: "remark",
-                    component: "Input",
-                    type: "textarea",
-                    placeholder: "请输入内容",
-                },
-            ],
-        ];
         const rules = {
             product: [
                 { required: true, message: "产品名称不能为空", trigger: "blur" },
@@ -191,10 +144,13 @@ export default {
         });
         return {
             form: {},
-            rows: rows,
             rules: rules,
             labelPosition: "top",
             queryParams: queryParams,
+            listUser: listUser,
+            listModule: listModule,
+            listProduct: listProduct,
+            listRequirement: listRequirement,
         };
     },
     props: {
@@ -221,9 +177,6 @@ export default {
             this.queryParams.module = val;
             this.form.parent = undefined;
         },
-
-        /** 获取选中的模块对象信息 */
-        changeModTypeOptions(val) { },
 
         /** 打开对话框事件 */
         beforeOpen() {

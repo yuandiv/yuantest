@@ -41,8 +41,14 @@ import ImagePreview from "@/components/ImagePreview"
 import TreeSelect from '@/components/TreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
-// 文本编辑器
+// 文本编辑器组件
 import BasicEditor from "@/components/BasicEditor"
+// 文本编辑器组件
+import YDialog from "@/components/YDialog"
+// 文本编辑器组件
+import YSelect from "@/components/YSelect"
+// 文本编辑器组件
+import YRadio from "@/components/YRadio"
 
 const app = createApp(App)
 
@@ -66,6 +72,9 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('BasicEditor', BasicEditor)
+app.component('YDialog', YDialog)
+app.component('YSelect', YSelect)
+app.component('YRadio', YRadio)
 
 app.use(router)
 app.use(store)

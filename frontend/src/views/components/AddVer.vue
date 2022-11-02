@@ -2,17 +2,72 @@
   <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
       label-width="120px">
-      <el-row :gutter="10" v-for="row in rows">
-        <el-col :span="24 / row.length" v-for="col in row">
-          <el-form-item :label="col.label" :prop="col.prop">
-            <y-select v-if="col.component === 'Select'" v-model="form[col.prop]" :placeholder="col.placeholder"
-              :options="col.options" :type="col.type" :getOptions="col.getOptions" :params="this.queryParams"
-              @change="col.change" :multiple="col.multiple" />
-            <y-radio v-else-if="col.component === 'Radio'" v-model="form[col.prop]" :options="col.options" />
-            <el-date-picker v-else-if="col.component === 'DatePicker'" v-model="form[col.prop]" :type="col.type"
-              :placeholder="col.placeholder" :default-time="col.defaultTime" style="width: 100%" />
-            <el-input v-else="col.component === 'Input'" v-model="form[col.prop]" :type="col.type"
-              :placeholder="col.placeholder" />
+      <el-row :gutter="10">
+        <el-col :span="12">
+          <el-form-item label="所属产品" prop="product">
+            <y-select v-model="form.product" placeholder="请选择所属产品" :options="
+              this.operType === 'update'
+                ? this.initOptions(this.form.product, this.form.product_name)
+                : []
+            " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="名称/编号" prop="name">
+            <el-input v-model="form.name" placeholder="请输入名称/编号" clearable />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="10">
+        <el-col :span="12">
+          <el-form-item label="源码地址" prop="source">
+            <el-input v-model="form.source" placeholder="请输入源代码库地址，如SVN、GIT仓库地址" clearable />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="下载地址" prop="download">
+            <el-input v-model="form.download" placeholder="请输入版本下载地址" clearable />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="10">
+        <el-col :span="12">
+          <el-form-item label="父版本" prop="parent">
+            <y-select v-model="form.parent" placeholder="请选择父版本" :options="
+              this.operType === 'update'
+                ? this.initOptions(this.form.parent, this.form.parent_name)
+                : []
+            " :getOptions="listVersion" type="api" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="负责人" prop="owner">
+            <y-select v-model="form.owner" placeholder="请选择所负责人" :options="
+              this.operType === 'update'
+                ? this.initOptions(this.form.owner, this.form.owner_name)
+                : []
+            " :getOptions="listUser" type="api" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="10">
+        <el-col :span="12">
+          <el-form-item label="状态" prop="status">
+            <y-radio v-model="form.status" :options="this.dicts['sys_normal_disable']" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="版本描述" prop="desc">
+            <el-input v-model="form.desc" placeholder="请输入版本描述" type="textarea" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="备注" prop="remark">
+            <el-input v-model="form.remark" placeholder="请输入备注信息" type="textarea" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -29,96 +84,12 @@
 <script>
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
-import { listModule } from "@/api/pms/module";
-import { listRequirement } from "@/api/pms/requirement";
-import { listTestCase } from "@/api/tms/testcase";
 import { listUser } from "@/api/system/user";
-import YDialog from "@/components/YDialog";
-import YSelect from "@/components/YSelect";
-import YRadio from "@/components/YRadio";
 
 export default {
   name: "AddVer",
-  components: { YDialog, YSelect, YRadio },
+  components: {},
   data() {
-    const rows = [
-      [
-        {
-          label: "所属产品",
-          prop: "product",
-          component: "Select",
-          placeholder: "请选择所属产品",
-          options:
-            this.operType === "update"
-              ? this.initOptions(this.form.product, this.form.product_name)
-              : [],
-          getOptions: listProduct,
-          change: this.changeProductOptions,
-        },
-        {
-          label: "名称/编号",
-          prop: "name",
-          component: "Input",
-          placeholder: "请输入名称/编号",
-        },
-      ],
-      [
-        {
-          label: "源码地址",
-          prop: "source",
-          component: "Input",
-          placeholder: "请输入源代码库地址，如SVN、GIT仓库地址",
-        },
-        {
-          label: "下载地址",
-          prop: "download",
-          component: "Input",
-          placeholder: "请输入版本下载地址",
-        },
-      ],
-      [
-        {
-          label: "父版本",
-          prop: "parent",
-          component: "Select",
-          placeholder: "请选择父版本",
-          options:
-            this.operType === "update"
-              ? this.initOptions(this.form.parent, this.form.parent_name)
-              : [],
-          getOptions: listVersion,
-        },
-        {
-          label: "负责人",
-          prop: "owner",
-          component: "Select",
-          placeholder: "请选择负责人",
-          options:
-            this.operType === "update"
-              ? this.initOptions(this.form.owner, this.form.owner_name)
-              : [],
-          getOptions: listUser,
-        },
-      ],
-      [
-        {
-          label: "版本描述",
-          prop: "desc",
-          component: "Input",
-          type: "textarea",
-          placeholder: "请输入描述",
-        },
-      ],
-      [
-        {
-          label: "备注",
-          prop: "remark",
-          component: "Input",
-          type: "textarea",
-          placeholder: "请输入内容",
-        },
-      ],
-    ];
     const rules = {
       product: [
         { required: true, message: "产品名称不能为空", trigger: "blur" },
@@ -134,10 +105,12 @@ export default {
     });
     return {
       form: {},
+      rules: rules,
       labelPosition: "top",
       queryParams: queryParams,
-      rows: rows,
-      rules: rules,
+      listUser: listUser,
+      listProduct: listProduct,
+      listVersion: listVersion,
     };
   },
   props: {
