@@ -1,53 +1,96 @@
 <template>
-  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
-    <el-form ref="addProRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
-      label-width="120px">
-      <el-row :gutter="10">
-        <el-col :span="12">
+  <y-dialog
+    v-model="open"
+    :title="title"
+    @open="beforeOpen"
+    :before-close="beforeClose"
+    width="800px"
+    append-to-body
+  >
+    <el-form
+      ref="addProRef"
+      :model="form"
+      :rules="rules"
+      :label-position="labelPosition"
+      size="default"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col :span="24">
           <el-form-item label="产品名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入产品名称" clearable />
+            <el-input
+              v-model="form.name"
+              placeholder="请输入产品名称"
+              clearable
+            />
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row :gutter="10">
         <el-col :span="12">
           <el-form-item label="产品编号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入产品编号" clearable />
+            <el-input
+              v-model="form.number"
+              placeholder="请输入产品编号"
+              clearable
+            />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row :gutter="10">
         <el-col :span="12">
           <el-form-item label="产品类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择产品类型" :options="this.dicts['pms_product_type']" type="dict" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择负责人" :options="
-              this.operType === 'update'
-                ? this.initOptions(this.form.owner, this.form.owner_name)
-                : []
-            " :getOptions="listUser" />
+            <y-select
+              v-model="form.type"
+              placeholder="请选择产品类型"
+              :options="this.dicts['pms_product_type']"
+              type="dict"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="10">
         <el-col :span="12">
+          <el-form-item label="负责人" prop="owner">
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择负责人"
+              :options="
+                this.operType === 'update'
+                  ? this.initOptions(this.form.owner, this.form.owner_name)
+                  : []
+              "
+              :getOptions="listUser"
+              type="api"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="状态" prop="status">
-            <y-radio v-model="form.status" :options="this.dicts['sys_normal_disable']" />
+            <y-radio
+              v-model="form.status"
+              :options="this.dicts['sys_normal_disable']"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="产品描述" prop="desc">
-            <el-input v-model="form.desc" placeholder="请输入产品名称" type="textarea" />
+            <el-input
+              v-model="form.desc"
+              placeholder="请输入产品名称"
+              type="textarea"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" placeholder="请输入备注信息" type="textarea" />
+            <el-input
+              v-model="form.remark"
+              placeholder="请输入备注信息"
+              type="textarea"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -150,9 +193,6 @@ export default {
     cancel() {
       this.beforeClose();
     },
-  },
-  mounted() {
-    console.log(this.dicts["pms_product_type"]);
   },
 };
 </script>

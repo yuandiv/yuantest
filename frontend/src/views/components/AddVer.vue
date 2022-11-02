@@ -1,73 +1,128 @@
 <template>
-  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" :label-position="labelPosition" size="default"
-      label-width="120px">
+  <y-dialog
+    v-model="open"
+    :title="title"
+    @open="beforeOpen"
+    :before-close="beforeClose"
+    width="800px"
+    append-to-body
+  >
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      :label-position="labelPosition"
+      size="default"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="名称/编号" prop="name">
+            <el-input
+              v-model="form.name"
+              placeholder="请输入名称/编号"
+              clearable
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
       <el-row :gutter="10">
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-              this.operType === 'update'
-                ? this.initOptions(this.form.product, this.form.product_name)
-                : []
-            " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :options="
+                this.operType === 'update'
+                  ? this.initOptions(this.form.product, this.form.product_name)
+                  : []
+              "
+              :getOptions="listProduct"
+              type="api"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="名称/编号" prop="name">
-            <el-input v-model="form.name" placeholder="请输入名称/编号" clearable />
+          <el-form-item label="父版本" prop="parent">
+            <y-select
+              v-model="form.parent"
+              placeholder="请选择父版本"
+              :options="
+                this.operType === 'update'
+                  ? this.initOptions(this.form.parent, this.form.parent_name)
+                  : []
+              "
+              :getOptions="listVersion"
+              type="api"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="10">
         <el-col :span="12">
           <el-form-item label="源码地址" prop="source">
-            <el-input v-model="form.source" placeholder="请输入源代码库地址，如SVN、GIT仓库地址" clearable />
+            <el-input
+              v-model="form.source"
+              placeholder="请输入源代码库地址，如SVN、GIT仓库地址"
+              clearable
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="下载地址" prop="download">
-            <el-input v-model="form.download" placeholder="请输入版本下载地址" clearable />
+            <el-input
+              v-model="form.download"
+              placeholder="请输入版本下载地址"
+              clearable
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row :gutter="10">
-        <el-col :span="12">
-          <el-form-item label="父版本" prop="parent">
-            <y-select v-model="form.parent" placeholder="请选择父版本" :options="
-              this.operType === 'update'
-                ? this.initOptions(this.form.parent, this.form.parent_name)
-                : []
-            " :getOptions="listVersion" type="api" />
-          </el-form-item>
-        </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择所负责人" :options="
-              this.operType === 'update'
-                ? this.initOptions(this.form.owner, this.form.owner_name)
-                : []
-            " :getOptions="listUser" type="api" />
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择所负责人"
+              :options="
+                this.operType === 'update'
+                  ? this.initOptions(this.form.owner, this.form.owner_name)
+                  : []
+              "
+              :getOptions="listUser"
+              type="api"
+            />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row :gutter="10">
         <el-col :span="12">
           <el-form-item label="状态" prop="status">
-            <y-radio v-model="form.status" :options="this.dicts['sys_normal_disable']" />
+            <y-radio
+              v-model="form.status"
+              :options="this.dicts['sys_normal_disable']"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="版本描述" prop="desc">
-            <el-input v-model="form.desc" placeholder="请输入版本描述" type="textarea" />
+            <el-input
+              v-model="form.desc"
+              placeholder="请输入版本描述"
+              type="textarea"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" placeholder="请输入备注信息" type="textarea" />
+            <el-input
+              v-model="form.remark"
+              placeholder="请输入备注信息"
+              type="textarea"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -139,7 +194,7 @@ export default {
     },
 
     /** 获取选中的模块对象信息 */
-    changeModTypeOptions(val) { },
+    changeModTypeOptions(val) {},
 
     /** 打开对话框事件 */
     beforeOpen() {

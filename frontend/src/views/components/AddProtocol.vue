@@ -111,9 +111,6 @@ export default {
             this.beforeClose();
         },
     },
-    mounted() {
-        console.log(this.dicts["pms_product_type"]);
-    },
 };
 </script>
   

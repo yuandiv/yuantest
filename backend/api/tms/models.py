@@ -37,7 +37,7 @@ class TestCase(CoreModel):
     isauto = models.CharField(max_length=50, default='N', verbose_name="是否可自动化", help_text="是否可自动化")
     precondition = models.TextField(null=True, blank=True, verbose_name="预置条件", help_text="预置条件")
     steps = models.TextField(verbose_name="操作步骤", help_text="操作步骤")
-    expects = models.TextField(verbose_name="预期值", help_text="预期值")
+    expect = models.TextField(verbose_name="预期值", help_text="预期值")
 
     class Meta:
         db_table = table_prefix + "tms_testcase"
@@ -57,7 +57,8 @@ class Bug(CoreModel):
     closedVer = models.ForeignKey(to='pms.Version', null=True, blank=True, related_name="tms_bug_actual", on_delete=models.DO_NOTHING, db_constraint=False,  verbose_name="实际修复的版本", help_text="实际修复的版本")   
     reqs = models.ManyToManyField(to='pms.Requirement', blank=True, related_name="tms_bug_reqs", db_constraint=False, verbose_name="关联需求", help_text="关联需求")
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_bug_tcs", db_constraint=False, verbose_name='关联用例', help_text="关联用例")
-    owner = models.ForeignKey(to='system.Users', related_name="tms_bug_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")
+    cowner = models.ForeignKey(to='system.Users', related_name="tms_bug_cowner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="测试负责人", help_text="测试负责人")
+    downer = models.ForeignKey(to='system.Users', related_name="tms_bug_downer", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="开发负责人", help_text="开发负责人")
     number = models.CharField(unique=True, default= gen_bug_number, max_length=128, verbose_name="缺陷编号", help_text="缺陷编号")
     isOnline = models.CharField(max_length=50, default="N", verbose_name="是否线上缺陷", help_text="是否线上缺陷") 
     name = models.CharField(max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
