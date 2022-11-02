@@ -172,7 +172,7 @@ import {
   delDevice,
   addDevice,
   updateDevice,
-} from "@/api/ptms/device";
+} from "@/api/oms/device";
 export default {
   name: "Device",
   components: {},

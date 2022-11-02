@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'captcha',  # 验证码获取
     'api.system',
     'api.pms',
+    'api.oms',
     'api.tms',
     'api.stms',
 ]

@@ -4,17 +4,21 @@
       <pane size="20" min-size="20">
         <el-card>
           <template #header>
-            <div>
+            <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              ">
               <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
-                v-model="queryParams.product" placeholder="请选择产品名称" style="width: 85%">
+                v-model="queryParams.product" placeholder="请选择产品名称" style="width: 100%">
                 <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
               <el-dropdown @command="handleCommand" trigger="click">
-                <el-button icon="MoreFilled" text></el-button>
+                <el-button icon="MoreFilled"></el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
-                    <el-dropdown-item command="refresh">协议类型</el-dropdown-item>
-                    <el-dropdown-item command="edit">协议字段</el-dropdown-item>
+                    <el-dropdown-item command="protocolType">协议类型</el-dropdown-item>
+                    <el-dropdown-item command="protocolField">协议字段</el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
               </el-dropdown>
@@ -133,6 +137,11 @@ export default {
     changeProductOptions(val) {
       this.queryParams.product = val;
       this.refreshTreeNodes();
+    },
+
+    /** 更多操作选项 */
+    handleCommand(command) {
+      this.$tab.openPage(command=='protocolField'?{ path: "/stms/protocol-field" }:{ path: "/stms/protocol-type" });
     },
 
     /** 查询部门下拉树结构 */

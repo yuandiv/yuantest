@@ -2162,7 +2162,7 @@ class Initialize(CoreInitialize):
         self.init_menu_sys()
         self.init_menu_pms()
         self.init_menu_tms()
-        self.init_menu_ims()
+        self.init_menu_stms()
         self.init_menu_oms()
 
     def init_menu_sys(self):
@@ -2962,7 +2962,7 @@ class Initialize(CoreInitialize):
                 "id": 57,
                 "name": "测试管理",
                 "type": "M",
-                "icon": "monitor",
+                "icon": "test",
                 "path": "/tms",
                 "component": "Layout",
                 "perms": None,
@@ -2999,7 +2999,7 @@ class Initialize(CoreInitialize):
                 "component": "tms/testcase/index",
                 "perms": "tms:testcase:list",
                 "parent_id": 57,
-                "sort": 1,
+                "sort": 2,
             },
             {
                 "dept_belong_id": 1,
@@ -3014,7 +3014,7 @@ class Initialize(CoreInitialize):
                 "component": "tms/bug/index",
                 "perms": "tms:bug:list",
                 "parent_id": 57,
-                "sort": 1,
+                "sort": 3,
             },
             {
                 "dept_belong_id": 1,
@@ -3029,7 +3029,7 @@ class Initialize(CoreInitialize):
                 "component": "tms/job/index",
                 "perms": "tms:job:list",
                 "parent_id": 57,
-                "sort": 1,
+                "sort": 4,
             },
             {
                 "dept_belong_id": 1,
@@ -3039,21 +3039,21 @@ class Initialize(CoreInitialize):
                 "id": 62,
                 "name": "测试日志",
                 "type": "C",
-                "icon": "job",
-                "path": "job",
-                "component": "tms/job/index",
+                "icon": "log",
+                "path": "log",
+                "component": "tms/log/index",
                 "perms": "tms:job:list",
                 "parent_id": 57,
-                "sort": 1,
+                "sort": 5,
             },
         ]
         self.save(Menu, self.menu_tms_data, "菜单表")
 
-    def init_menu_ims(self):
+    def init_menu_stms(self):
         """
         初始化菜单表-专项测试
         """
-        self.menu_ims_data = [
+        self.menu_stms_data = [
             {
                 "dept_belong_id": 1,
                 "update_time": datetime.now(),
@@ -3062,7 +3062,7 @@ class Initialize(CoreInitialize):
                 "id": 63,
                 "name": "专项测试",
                 "type": "M",
-                "icon": "monitor",
+                "icon": "special",
                 "path": "/stms",
                 "component": "Layout",
                 "perms": None,
@@ -3087,7 +3087,7 @@ class Initialize(CoreInitialize):
                 "sort": 1,
             },
         ]
-        self.save(Menu, self.menu_ims_data, "菜单表")
+        self.save(Menu, self.menu_stms_data, "菜单表")
 
     def init_menu_oms(self):
         """

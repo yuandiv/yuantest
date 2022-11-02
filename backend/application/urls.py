@@ -52,6 +52,7 @@ urlpatterns = [
     path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
     path('system/', include('api.system.urls')),
     path('pms/', include('api.pms.urls')),
+    path('oms/', include('api.oms.urls')),
     path('tms/', include('api.tms.urls')),
     path('stms/', include('api.stms.urls')),
 ] + \
