@@ -32,14 +32,28 @@
                   <el-icon>
                     <Refresh />
                   </el-icon>
-                  刷新
+                  刷新数据
                 </div>
               </div>
-              <div class="context-menu-item" @click="handleAddVersion">
+              <div class="context-menu-item" @click="handleAddModule">
                 <div>
                   <el-icon>
                     <Plus />
-                  </el-icon>新增
+                  </el-icon>新增模块
+                </div>
+              </div>
+              <div class="context-menu-item" @click="handleAddModule">
+                <div>
+                  <el-icon>
+                    <Plus />
+                  </el-icon>新增协议
+                </div>
+              </div>
+              <div class="context-menu-item" @click="handleAddModule">
+                <div>
+                  <el-icon>
+                    <Plus />
+                  </el-icon>新增字段
                 </div>
               </div>
             </context-menu>
@@ -141,24 +155,22 @@ export default {
 
     /** 更多操作选项 */
     handleCommand(command) {
-      this.$tab.openPage(command=='protocolField'?{ path: "/stms/protocol-field" }:{ path: "/stms/protocol-type" });
+      this.$tab.openPage(command == 'protocolField' ? { path: "/stms/protocol-field" } : { path: "/stms/protocol-type" });
     },
 
     /** 查询部门下拉树结构 */
     initTreeNodes() {
-      // this.loadingPro = true;
       let proId = 1; // 默认展示第一个产品
       getProduct(proId)
         .then((response) => {
           this.defaultExpandedKeys = [proId];
           this.queryParams.product = proId;
           this.productOptions = this.initOptions(proId, response.data.name);
-          this.loadingPro = false;
+          this.refreshTreeNodes();
         })
         .catch((r) => {
           this.$modal.msgWarning("未查询到产品信息");
         });
-      this.refreshTreeNodes();
     },
 
     /** 刷新树节点 */

@@ -4,68 +4,68 @@
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="任务名称" prop="job">
         <el-select v-model="queryParams.job">
-          <el-option v-for="item in jobOpt  ions" :key="item.id" :label="it  em.name" :value="item.id" />
+          <el-option v-for="item in jobOptions" :key="item.id" :label="item.name" :value="item.id" />
         </el-select>
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
-        <el-select v-model="q  ueryParams.stat  us" placeholder="请选择执行状态" clearable style="width: 240px">
-          <el-option v-for="dict in   sys_job_status" :key="dict.value" :label="dict.  label" :value="dict.value" />
+        <el-select v-model="queryParams.status" placeholder="请选择执行状态" clearable style="width: 240px">
+          <el-option v-for="dict in   sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
-        <el-date-picker v-model="d  ateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="ha  ndleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="r  esetQuery">重置</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <!--对象操作-->
-    <el-row :gutter="1  0" class="mb8">
+    <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="  multiple" @click="h  andleDel  ete"
-          v-hasPermi="['s  tms:log:remove'  ]">删除</el-button>
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['stms:log:remove']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="  getList" :columns="columns"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="jobLogL  ist" @selection-change="ha  ndleSelectionChan  ge">
+    <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true"
-        v-if="c  olumns[0].vis  ible" sortable />
-      <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="  true"
-        v-if="column  s[1].visible" sortable>
+        v-if="columns[0].visible" sortable />
+      <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_  group" :value="sc  ope.row.jobG  roup" />
+          <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
         </template>
       </el-table-column>
-      <el-table-column label="执行状态" align="center" prop="status" v-if="col  umns[2].visible" sortable>
+      <el-table-column label="执行状态" align="center" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="  scope.row.status" />
+          <dict-tag :options="sys_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行时间" align="center" prop="create_time" width="180" v-if="co  lumns[3].  visible" sortable>
+      <el-table-column label="执行时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <span>{{ parseTime(scope.  row.create_time) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <span>{{ par  seTime(scope.row.endT  ime) }}</span>
+          <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDele  te(scope.r  ow)"
-              v-hasPermi="['  stms:log:  remove']"></el-button>
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['stms:log:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleTestLog(sco  pe.row)"
-              v-hasPermi="['stms:log:query'  ]"></el-button>
+            <el-button link type="primary" icon="View" @click="handleTestLog(scope.row)"
+              v-hasPermi="['stms:log:query']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -73,13 +73,13 @@
 
     <!--列表分页-->
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getLis  t" />
+      @pagination="getList" />
   </div>
 </template>
 
 <script setup name="JobLog">
-import { listJob } from "@/api/stms/job";
-import { listJobLog, delJobLog } from "@/api/stms/log";
+import { listJob } from "@/api/tms/job";
+import { listJobLog, delJobLog } from "@/api/tms/log";
 
 const router = useRouter();
 const route = useRoute();
