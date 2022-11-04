@@ -38,7 +38,7 @@ class ProtocolFieldSerializer(CustomModelSerializer):
     caseCount = serializers.SerializerMethodField(read_only=True)
 
     def get_caseCount(self, instance):
-        return len(TestLog.objects.filter(field=instance.id))
+        return len(TestLog.objects.filter(id=instance.id))
 
     class Meta:
         model = ProtocolField

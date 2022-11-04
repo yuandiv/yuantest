@@ -152,13 +152,14 @@ const data = reactive({
     module: [
       { required: true, message: "模块名称不能为空", trigger: "blur" },
     ],
-    level: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
+    level: [{ required: true, message: "用例级别不能为空", trigger: "blur" }],
     stage: [{ required: true, message: "适用阶段不能为空", trigger: "blur" }],
     isauto: [
       { required: true, message: "是否可自动化不能为空", trigger: "blur" },
     ],
     status: [
-      { required: true, message: "需求描述不能为空", trigger: "blur" },
+      { required: true, message: "需求状态不能为空", trigger: "blur" },
     ],
     desc: [{ required: true, message: "用例描述不能为空", trigger: "blur" }],
   }

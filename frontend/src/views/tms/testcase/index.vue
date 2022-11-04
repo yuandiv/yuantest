@@ -180,7 +180,6 @@ export default {
 
     /** 添加模块 */
     handleAddModule() {
-      console.log("...");
       this.show = false;
       this.open = true;
       this.title = "添加模块";

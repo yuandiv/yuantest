@@ -2,16 +2,25 @@
   <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
     <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
-        <el-col>
+        <el-col :span="12">
           <el-form-item label="用例名称" prop="name">
             <el-input v-model="form.name" placeholder="请输入用例名称" clearable />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="用例编号" prop="number">
+            <el-input v-model="form.number" placeholder="请输入用例编号" clearable />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="用例编号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入用例编号" clearable />
+          <el-form-item label="所属字段" prop="field">
+            <y-select v-model="form.field" placeholder="请选择所属产品" :options="
+              props.operType === 'update'
+                ? proxy.initOptions(form.field, form.field_name)
+                : []
+            " :getOptions="listProtocolField" type="api" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -124,10 +133,10 @@
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
+import { listField as listProtocolField } from "@/api/stms/protocol/field"
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
-
 
 const data = reactive({
   form: {},
@@ -143,22 +152,25 @@ const data = reactive({
       { required: true, message: "用例编号不能为空", trigger: "blur" },
     ],
     name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
+    field: [
+      { required: true, message: "所属字段不能为空", trigger: "blur" },
+    ],
     product: [
       { required: true, message: "产品名称不能为空", trigger: "blur" },
-    ],
-    version: [
-      { required: true, message: "版本名称不能为空", trigger: "blur" },
     ],
     module: [
       { required: true, message: "模块名称不能为空", trigger: "blur" },
     ],
-    level: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
+    type: [
+      { required: true, message: "用例类型不能为空", trigger: "blur" },
+    ],
+    level: [{ required: true, message: "用例级别不能为空", trigger: "blur" }],
     stage: [{ required: true, message: "适用阶段不能为空", trigger: "blur" }],
     isauto: [
       { required: true, message: "是否可自动化不能为空", trigger: "blur" },
     ],
     status: [
-      { required: true, message: "需求描述不能为空", trigger: "blur" },
+      { required: true, message: "需求状态不能为空", trigger: "blur" },
     ],
     desc: [{ required: true, message: "用例描述不能为空", trigger: "blur" }],
   }
