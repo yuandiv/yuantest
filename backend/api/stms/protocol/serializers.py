@@ -6,10 +6,11 @@ from api.tms.models import TestLog
 from rest_framework import serializers
 
 
-class ProtocolSerializer(CustomModelSerializer):
+class ProtocolTypeSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
+    module_name = serializers.CharField(source="module.name", read_only=True)
     fieldCount = serializers.SerializerMethodField(read_only=True)
 
     def get_fieldCount(self, instance):
@@ -21,7 +22,7 @@ class ProtocolSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolCreateUpdateSerializer(CustomModelSerializer):
+class ProtocolTypeCreateUpdateSerializer(CustomModelSerializer):
     """
     网络协议新增修改-序列化器
     """
@@ -68,7 +69,7 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolTreeSelectSerializer(CustomModelSerializer):
+class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
     """
     树型协议字段表的序列化器
     """
@@ -85,7 +86,7 @@ class ProtocolTreeSelectSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolImportSerializer(CustomModelSerializer):
+class ProtocolTypeImportSerializer(CustomModelSerializer):
     """
     协议导入序列化器
     """
@@ -103,7 +104,7 @@ class ProtocolImportSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolExportSerializer(CustomModelSerializer):
+class ProtocolTypeExportSerializer(CustomModelSerializer):
     """
     协议表导出序列化器
     """

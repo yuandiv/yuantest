@@ -20,7 +20,7 @@ export function getField(id) {
 // 根据字典类型查询字典数据信息
 export function getFields(protocol) {
   return request({
-    url:`/stms/protocol/field/?protocol=${protocol}`,
+    url: `/stms/protocol/field/?protocol=${protocol}`,
     method: 'get'
   })
 }
