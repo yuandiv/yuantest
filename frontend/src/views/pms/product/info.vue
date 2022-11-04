@@ -1,17 +1,7 @@
 <template>
   <div class="app-container">
-    <el-tabs
-      v-model="fristTab"
-      class="demo-tabs"
-      type="border-card"
-      @tab-click="handleClick"
-    >
-      <el-tab-pane
-        v-for="(item, index) in tabs"
-        :key="index"
-        :label="item.label"
-        :name="item.name"
-      >
+    <el-tabs v-model="fristTab" class="demo-tabs" type="border-card" @tab-click="handleClick">
+      <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.label" :name="item.name">
         <keep-alive>
           <component :is="item.name" v-if="item.name == activeName"></component>
         </keep-alive>
@@ -55,7 +45,7 @@ export default {
 </script>
 
 <style>
-.demo-tabs > .el-tabs__comp {
+.demo-tabs>.el-tabs__comp {
   /* padding: 32px; */
   color: #6b778c;
   /* font-size: 32px; */

@@ -46,7 +46,7 @@
           v-hasPermi="['stms:protocol:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="info" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protocol:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protocol:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -54,7 +54,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Close" @click="handleClose">关闭</el-button>
+        <el-button type="primary" plain icon="Close" @click="handleClose">返回</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -242,11 +242,6 @@ function handleQuery() {
   queryParams.value.page = 1;
   getList();
 }
-/** 返回按钮操作 */
-function handleClose() {
-  const obj = { path: "/stms/protocol" };
-  proxy.$tab.closeOpenPage(obj);
-}
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
@@ -280,6 +275,11 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
+}
+/** 返回按钮操作 */
+function handleClose() {
+  const obj = { path: "/stms/protocol" };
+  proxy.$tab.closeOpenPage(obj);
 }
 /** 导入按钮操作 */
 function handleImport() {

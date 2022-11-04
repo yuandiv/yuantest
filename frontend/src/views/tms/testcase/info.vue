@@ -146,7 +146,7 @@
 </template>
 <script>
 import { getTestCase, delTestCase } from "@/api/tms/testcase";
-import AddCase from "@/views/components/AddCase";
+import AddCase from "./components/AddCase";
 
 export default {
   name: "TestCaseInfo",

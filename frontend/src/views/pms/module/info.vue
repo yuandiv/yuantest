@@ -109,8 +109,8 @@
 
 <script>
 import { getModule, delModule } from "@/api/pms/module";
-import ReqCard from "../requirement/components/ReqCard";
-import AddMod from "@/views/components/AddMod";
+import ReqCard from "@/views/pms/requirement/components/ReqCard";
+import AddMod from "./components/AddMod";
 
 export default {
   name: "ModuleInfo",

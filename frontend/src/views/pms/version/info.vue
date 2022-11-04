@@ -104,9 +104,8 @@
 </template>
 <script>
 import { getVersion, delVersion } from "@/api/pms/version";
-import ReqCard from "../requirement/components/ReqCard";
-import AddVer from "@/views/components/AddVer";
-
+import ReqCard from "@/views/pms/requirement/components/ReqCard";
+import AddVer from "./components/AddVer";
 
 export default {
   name: "VersionInfo",

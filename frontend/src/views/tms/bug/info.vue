@@ -133,7 +133,7 @@
 </template>
 <script>
 import { getBug, delBug } from "@/api/tms/bug";
-import AddBug from "@/views/components/AddBug";
+import AddBug from "./components/AddBug";
 
 export default {
   name: "BugInfo",
