@@ -1,11 +1,9 @@
 <template>
   <div class="app-container">
     <!--对象搜索-->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
       <el-form-item label="协议名称" prop="protocol">
-        <el-select v-model="queryParams.protocol">
-          <el-option v-for="item in typeOptions" :key="item.id" :label="item.name" :value="item.id" />
-        </el-select>
+        <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType" type="api" />
       </el-form-item>
       <el-form-item label="字段名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
@@ -14,27 +12,19 @@
         <el-input v-model="queryParams.desc" placeholder="请输入字段描述" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="SDX别名" prop="sdx">
-        <el-input v-model="queryParams.sdx" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.sdx" placeholder="请输入SDX别名" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="是否解析" prop="isjx">
-        <el-select v-model="queryParams.isjx" placeholder="是否解析" clearable>
-          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.isjx" placeholder="是否解析" :options="sys_yes_no" />
       </el-form-item>
       <el-form-item label="是否通联" prop="istl">
-        <el-select v-model="queryParams.istl" placeholder="是否通联" clearable>
-          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.istl" placeholder="是否通联" :options="sys_yes_no" />
       </el-form-item>
       <el-form-item label="是否筛选" prop="issx">
-        <el-select v-model="queryParams.issx" placeholder="字段状态" clearable>
-          <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.issx" placeholder="是否筛选" :options="sys_yes_no" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="字段状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="字段状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -48,7 +38,7 @@
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
           v-hasPermi="['stms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -70,7 +60,7 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="dataList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="fieldList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[0].visible" sortable />
       <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[1].visible" sortable />
@@ -106,8 +96,8 @@
       </el-table-column>
       <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-            v-hasPermi="['stms:protocol:edit']">修改</el-button>
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['stms:protocol:edit']">
+            修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
             v-hasPermi="['stms:protocol:remove']">删除</el-button>
         </template>
@@ -118,112 +108,11 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" v-model="open" width="680px" append-to-body>
-      <el-form ref="dataRef" :model="form" :rules="rules" label-width="100px">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="协议名称">
-              <el-input v-model="defaultProtocolName" :disabled="true" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="字段名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入字段名称" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="SDX别名" prop="sdx">
-              <el-input v-model="form.sdx" placeholder="请输入sdx别名" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="字段类型" prop="type">
-              <el-input v-model="form.type" placeholder="请输入字段类型" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="字段长度" prop="length">
-              <el-input v-model="form.length" placeholder="请输入字段长度" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="过滤条件" prop="tshark">
-              <el-input v-model="form.tshark" placeholder="请输入过滤条件" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="字段描述" prop="desc">
-              <el-input v-model="form.desc" placeholder="请输入字段描述" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="是否解析" prop="isjx">
-              <el-radio-group v-model="form.isjx">
-                <el-radio v-for="dict in sys_yes_no" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="是否通联" prop="istl">
-              <el-radio-group v-model="form.istl">
-                <el-radio v-for="dict in sys_yes_no" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="是否筛选" prop="issx">
-              <el-radio-group v-model="form.issx">
-                <el-radio v-for="dict in sys_yes_no" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="字段状态" prop="status">
-              <el-radio-group v-model="form.status">
-                <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">{{ dict.label }}
-                </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="字段示例" prop="demo">
-              <el-input v-model="form.demo" type="textarea" placeholder="请输入字段示例"></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="24">
-            <el-form-item label="备注" prop="remark">
-              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <!-- 添加或修改对话框 -->
+    <add-field :id="id" :open="open" :title="title" :operType="operType" :getMethod="getProtocolField"
+      :addMethod="addProtocolField" :updateMethod="updateProtocolField" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
+    </add-field>
 
     <!--导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -255,34 +144,36 @@
   </div>
 </template>
 
-<script setup name="Field">
+<script setup name="ProtocolField">
 import { getToken, tokenKey } from "@/utils/auth";
-import { listType, getType } from "@/api/stms/protocol/type";
+import { listType as listProtocolType } from "@/api/stms/protocol/type";
 import {
-  listField,
-  getField,
-  delField,
-  addField,
-  updateField,
+  listField as listProtocolField,
+  getField as getProtocolField,
+  delField as delProtocolField,
+  addField as addProtocolField,
+  updateField as updateProtocolField,
 } from "@/api/stms/protocol/field";
+import AddField from "./components/AddField"
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no } = proxy.useDict("sys_yes_no");
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_yes_no, sys_normal_disable } = proxy.useDict(
+  "sys_yes_no",
+  "sys_normal_disable"
+);
 
-const dataList = ref([]);
-const open = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
+const id = ref(null);
 const ids = ref([]);
+const open = ref(false);
+const title = ref("");
+const loading = ref(true);
+const operType = ref("add");
+const showSearch = ref(true);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const title = ref("");
-const defaultProtocol = ref(0);
-const defaultProtocolName = ref("");
-const typeOptions = ref([]);
-const route = useRoute();
+const fieldList = ref([]);
+const dateRange = ref([]);
 
 /*** 字段导入参数 */
 const upload = reactive({
@@ -316,18 +207,7 @@ const columns = ref([
   { key: 11, label: `创建时间`, visible: true },
 ]);
 
-// 字段标签回显样式
-const listClassOptions = ref([
-  { value: "default", label: "默认" },
-  { value: "primary", label: "主要" },
-  { value: "success", label: "成功" },
-  { value: "info", label: "信息" },
-  { value: "warning", label: "警告" },
-  { value: "danger", label: "危险" },
-]);
-
 const data = reactive({
-  form: {},
   queryParams: {
     protocol: undefined,
     name: undefined,
@@ -337,71 +217,25 @@ const data = reactive({
     page: 1,
     limit: 10,
   },
-  rules: {
-    name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
-    isjx: [
-      { required: true, message: "字段是否解析不能为空", trigger: "blur" },
-    ],
-    istl: [
-      { required: true, message: "字段是否通联不能为空", trigger: "blur" },
-    ],
-    issx: [
-      { required: true, message: "字段是否筛选不能为空", trigger: "blur" },
-    ],
-  },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams } = toRefs(data);
 
-/** 查询协议类型详细 */
-function getTypes(id) {
-  getType(id).then((response) => {
-    queryParams.value.protocol = response.data.id;
-    defaultProtocol.value = response.data.id;
-    defaultProtocolName.value = response.data.name;
-    getList();
-  });
-}
-
-/** 查询协议类型列表 */
-function getTypeList() {
-  listType().then((response) => {
-    typeOptions.value = response.data;
-  });
-}
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
-  listField(queryParams.value).then((response) => {
-    dataList.value = response.data;
+  listProtocolField(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
+    fieldList.value = response.data;
     total.value = response.total;
     loading.value = false;
   });
 }
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-/** 表单重置 */
-function reset() {
-  form.value = {
-    id: undefined,
-    protocol: undefined,
-    name: undefined,
-    sdx: undefined,
-    type: undefined,
-    length: undefined,
-    tshark: undefined,
-    desc: undefined,
-    isjx: "Y",
-    istl: "N",
-    issx: "N",
-    sort: 0,
-    status: "0",
-    remark: undefined,
-  };
-  proxy.resetForm("dataRef");
+
+/** 多选框选中字段 */
+function handleSelectionChange(selection) {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
 }
 /** 搜索按钮操作 */
 function handleQuery() {
@@ -416,59 +250,30 @@ function handleClose() {
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
-  queryParams.value.protocol = defaultProtocol;
   handleQuery();
 }
 /** 新增按钮操作 */
 function handleAdd() {
-  reset();
+  operType.value = "add";
   open.value = true;
   title.value = "添加协议字段";
-  form.value.protocol = queryParams.value.protocol;
 }
-/** 多选框选中字段 */
-function handleSelectionChange(selection) {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-}
+
 /** 修改按钮操作 */
-function handleUpdate(row) {
-  reset();
-  const id = row.id || ids.value;
-  getField(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改协议字段";
-  });
+function handleEdit(row) {
+  id.value = row.id || ids.value;
+  operType.value = "update";
+  open.value = true;
+  title.value = "修改协议字段";
 }
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["dataRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        updateField(form.value).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addField(form.value).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
-      }
-    }
-  });
-}
+
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  ids.value = row.id || ids.value;
   proxy.$modal
     .confirm('是否确认删除字段编号为"' + ids + '"的字段项？')
     .then(function () {
-      return delField(ids);
+      return delProtocolField(ids);
     })
     .then(() => {
       getList();
@@ -521,7 +326,14 @@ function handleExport() {
     `field_data_${new Date().getTime()}.xlsx`
   );
 }
-
-getTypes(route.params && route.params.id);
-getTypeList();
+/** 添加/修改对象后触发事件 */
+function afterSumbit() {
+  getList();
+  open.value = false;
+}
+/** 关闭添加/修改对话框前触发事件 */
+function beforeClose() {
+  open.value = false;
+}
+getList();
 </script>

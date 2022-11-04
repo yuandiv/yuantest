@@ -104,7 +104,7 @@ import {
   delModule,
 } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
-import AddMod from "@/views/components/AddMod";
+import AddMod from "./components/AddMod";
 
 export default {
   name: "Module",

@@ -32,7 +32,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
           v-hasPermi="['stms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -58,9 +58,7 @@
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <router-link :to="'/stms/protocol-field/index/' + scope.row.id" class="link-type">
-            <span>{{ `${scope.row.name}(${scope.row.fieldCount})` }}</span>
-          </router-link>
+          <span>{{ `${scope.row.name}(${scope.row.fieldCount})` }}</span>
         </template>
       </el-table-column>
       <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
@@ -80,8 +78,8 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-            v-hasPermi="['stms:protocol:edit']">修改</el-button>
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['stms:protocol:edit']">
+            修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
             v-hasPermi="['stms:protocol:remove']">删除</el-button>
         </template>
@@ -92,32 +90,10 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改参数配置对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <el-form ref="dictRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="协议名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入协议名称" />
-        </el-form-item>
-        <el-form-item label="协议描述" prop="desc">
-          <el-input v-model="form.desc" placeholder="请输入协议描述" />
-        </el-form-item>
-        <el-form-item label="状态" prop="status">
-          <el-radio-group v-model="form.status">
-            <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">{{ dict.label }}
-            </el-radio>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <!-- 添加或修改对话框 -->
+    <add-proto :id="id" :open="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
+      :updateMethod="updateType" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    </add-proto>
 
     <!-- 导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -149,7 +125,7 @@
   </div>
 </template>
 
-<script setup name="Dict">
+<script setup name="ProtocolType">
 import { getToken, tokenKey } from "@/utils/auth";
 import {
   listType,
@@ -159,23 +135,22 @@ import {
   updateType,
   refreshCache,
 } from "@/api/stms/protocol/type";
+import AddProto from "./components/AddProto";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
-const { sys_job_group, sys_job_status } = proxy.useDict(
-  "sys_job_group",
-  "sys_job_status"
-);
 
-const typeList = ref([]);
-const open = ref(false);
-const loading = ref(true);
-const showSearch = ref(true);
+const id = ref(null);
 const ids = ref([]);
+const open = ref(false);
+const title = ref("");
+const loading = ref(true);
+const operType = ref("add");
+const showSearch = ref(true);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const title = ref("");
+const typeList = ref([]);
 const dateRange = ref([]);
 
 /*** 协议导入参数 */
@@ -206,7 +181,6 @@ const columns = ref([
 ]);
 
 const data = reactive({
-  form: {},
   queryParams: {
     name: undefined,
     desc: undefined,
@@ -214,13 +188,9 @@ const data = reactive({
     page: 1,
     limit: 10,
   },
-  rules: {
-    name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
-    desc: [{ required: true, message: "协议类型不能为空", trigger: "blur" }],
-  },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams } = toRefs(data);
 
 /** 查询协议类型列表 */
 function getList() {
@@ -233,22 +203,11 @@ function getList() {
     }
   );
 }
-
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-/** 表单重置 */
-function reset() {
-  form.value = {
-    id: undefined,
-    name: undefined,
-    type: undefined,
-    status: "0",
-    remark: undefined,
-  };
-  proxy.resetForm("dictRef");
+/** 多选框选中数据 */
+function handleSelectionChange(selection) {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
 }
 /** 搜索按钮操作 */
 function handleQuery() {
@@ -263,45 +222,16 @@ function resetQuery() {
 }
 /** 新增按钮操作 */
 function handleAdd() {
-  reset();
+  operType.value = "add";
   open.value = true;
   title.value = "添加协议类型";
 }
-/** 多选框选中数据 */
-function handleSelectionChange(selection) {
-  ids.value = selection.map((item) => item.id);
-  single.value = selection.length != 1;
-  multiple.value = !selection.length;
-}
 /** 修改按钮操作 */
-function handleUpdate(row) {
-  reset();
-  const id = row.id || ids.value;
-  getType(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改协议类型";
-  });
-}
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["dictRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        updateType(form.value).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addType(form.value).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
-      }
-    }
-  });
+function handleEdit(row) {
+  id.value = row.id || ids.value;
+  operType.value = "update";
+  open.value = true;
+  title.value = "修改协议类型";
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
@@ -368,6 +298,14 @@ function handleRefreshCache() {
     proxy.$modal.msgSuccess("刷新成功");
   });
 }
-
+/** 添加/修改对象后触发事件 */
+function afterSumbit() {
+  getList();
+  open.value = false;
+}
+/** 关闭添加/修改对话框前触发事件 */
+function beforeClose() {
+  open.value = false;
+}
 getList();
 </script>

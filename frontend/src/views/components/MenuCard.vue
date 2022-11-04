@@ -58,56 +58,48 @@
   </div>
 </template>
 
-<script>
+<script setup name="MenuCard">
 import { ElMessage } from 'element-plus'
-import YDialog from '@/components/YDialog'
 
-export default {
-  name: "AddCard",
-  components: { YDialog },
-  data() {
-    return {
-      open: false,
-      title:"",
-      form:{}
-    }
-  },
-  emits: ['cardRefresh'],
-  methods: {
+const { proxy } = getCurrentInstance();
+const { } = proxy.useDict();
 
-    /** 刷新卡片操作 */
-    cardRefresh() {
-      this.$emit("cardRefresh");
-    },
+const open = ref(false)
+const title = ref("")
 
-    /** 新增卡片操作 */
-    handleAdd() {
-      this.open = true;
-      this.title = "添加卡片";
-    },
+const emits = defineEmits(['cardRefresh'])
 
-    /** 编辑卡片操作 */
-    handleEdit(){
+/** 刷新卡片操作 */
+function cardRefresh() {
+  proxy.$emit("cardRefresh");
+}
 
-    },
+/** 新增卡片操作 */
+function handleAdd() {
+  open.value = true;
+  title.value = "添加卡片";
+}
 
-    /** 隐藏卡片操作 */
-    handleHide(){
+/** 编辑卡片操作 */
+function handleEdit() {
 
-    },
+}
 
-    /** 卡片事件触发 */
-    handleCommand(command) {
-      ElMessage(`click on item ${command}`)
-      switch (command) {
-        case 'add':
-          this.handleAdd();
-        default:
-          this.cardRefresh();
-      }
-    }
-  },
-};
+/** 隐藏卡片操作 */
+function handleHide() {
+
+}
+
+/** 卡片事件触发 */
+function handleCommand(command) {
+  ElMessage(`click on item ${command}`)
+  switch (command) {
+    case 'add':
+      handleAdd();
+    default:
+      cardRefresh();
+  }
+}
 </script>
 
 <style scoped>

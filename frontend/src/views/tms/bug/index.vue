@@ -137,7 +137,7 @@
 <script>
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
 import { listProduct } from "@/api/pms/product";
-import AddBug from "@/views/components/AddBug";
+import AddBug from "./components/AddBug";
 
 export default {
   name: "Bug",

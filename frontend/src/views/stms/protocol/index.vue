@@ -42,20 +42,6 @@
                   </el-icon>新增模块
                 </div>
               </div>
-              <div class="context-menu-item" @click="handleAddModule">
-                <div>
-                  <el-icon>
-                    <Plus />
-                  </el-icon>新增协议
-                </div>
-              </div>
-              <div class="context-menu-item" @click="handleAddModule">
-                <div>
-                  <el-icon>
-                    <Plus />
-                  </el-icon>新增字段
-                </div>
-              </div>
             </context-menu>
             <!-- 模块树型菜单 -->
             <el-tree accordion node-key="$treeNodeId" ref="moduleTreeRef" highlight-current :empty-text="emptyText"
@@ -93,8 +79,8 @@ import { treeselect } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
-import Testcase from "../components/Testcase";
-import AddMod from "@/views/components/AddMod";
+import Testcase from "./components/Testcase";
+import AddMod from "@/views/pms/module/components/AddMod";
 
 export default {
   name: "Protocol",

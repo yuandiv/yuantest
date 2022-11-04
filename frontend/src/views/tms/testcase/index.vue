@@ -5,30 +5,15 @@
         <el-card>
           <template #header>
             <div>
-              <el-select
-                :v-loading="loadingPro"
-                @visible-change="getProductOptions"
-                @change="changeProductOptions"
-                v-model="queryParams.product"
-                placeholder="请选择产品名称"
-                style="width: 100%"
-              >
-                <el-option
-                  v-for="item in productOptions"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.id"
-                />
+              <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
+                v-model="queryParams.product" placeholder="请选择产品名称" style="width: 100%">
+                <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
               </el-select>
             </div>
           </template>
           <div title="" class="tree-container">
             <!-- 树右键菜单 -->
-            <context-menu
-              :show="show"
-              :offset="offset"
-              @update:show="(update) => (show = update)"
-            >
+            <context-menu :show="show" :offset="offset" @update:show="(update) => (show = update)">
               <div class="context-menu-item" @click="refreshTreeNodes">
                 <div>
                   <el-icon>
@@ -39,35 +24,22 @@
               </div>
               <div class="context-menu-item" @click="handleAddModule">
                 <div>
-                  <el-icon> <Plus /> </el-icon>新增模块
+                  <el-icon>
+                    <Plus />
+                  </el-icon>新增模块
                 </div>
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
-            <el-tree
-              accordion
-              node-key="$treeNodeId"
-              ref="moduleTreeRef"
-              highlight-current
-              :empty-text="emptyText"
-              :v-loading="loadingTree"
-              :data="moduleOptions"
-              :props="{ value: 'id', label: 'label', children: 'children' }"
-              :filter-node-method="handleFilterNode"
-              :default-expanded-keys="defaultExpandedKeys"
-              @node-click="handleNodeClick"
-              @node-contextmenu="handleContextMenu"
-            >
+            <el-tree accordion node-key="$treeNodeId" ref="moduleTreeRef" highlight-current :empty-text="emptyText"
+              :v-loading="loadingTree" :data="moduleOptions"
+              :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
+              :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"
+              @node-contextmenu="handleContextMenu">
               <template #default="scope">
                 <div>
-                  <svg-icon
-                    v-if="scope.data.ntype === 'version'"
-                    icon-class="version"
-                  />
-                  <svg-icon
-                    v-else-if="scope.data.ntype === 'module'"
-                    icon-class="module"
-                  />
+                  <svg-icon v-if="scope.data.ntype === 'version'" icon-class="version" />
+                  <svg-icon v-else-if="scope.data.ntype === 'module'" icon-class="module" />
                   <span>{{ scope.data.label }}</span>
                 </div>
               </template>
@@ -83,14 +55,8 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <add-mod
-      :open="open"
-      :title="title"
-      :dicts="dicts"
-      :addMethod="addMethod"
-      @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose"
-    >
+    <add-mod :open="open" :title="title" :dicts="dicts" :addMethod="addMethod" @afterSumbit="afterSumbit"
+      @beforeClose="beforeClose">
     </add-mod>
   </div>
 </template>
@@ -102,8 +68,8 @@ import { treeselect } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
-import Testcase from "@/views/components/Testcase";
-import AddMod from "@/views/components/AddMod";
+import Testcase from "./components/Testcase";
+import AddMod from "@/views/pms/module/components/AddMod";
 
 export default {
   name: "TestCases",
