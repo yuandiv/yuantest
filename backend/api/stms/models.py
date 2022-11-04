@@ -5,7 +5,7 @@ from api.utils.models import CoreModel, table_prefix
 
 """协议类型对象"""
 class ProtocolType(CoreModel):
-    module = models.ForeignKey(to='pms.Module', related_name="stms_protocol_type", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="模块信息", help_text="模块信息")
+    module = models.ForeignKey(to='pms.Module', related_name="stms_ptype_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="模块信息", help_text="模块信息")
     name = models.CharField(max_length=128, verbose_name="模块名称", help_text="模块名称")
     desc = models.TextField(null=True, blank=True, verbose_name="模块描述", help_text="模块描述")
 
@@ -17,7 +17,7 @@ class ProtocolType(CoreModel):
 
 """协议字段对象"""
 class ProtocolField(CoreModel):
-    protocol = models.ForeignKey(to='ProtocolType', on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="协议类型", help_text="协议类型")
+    protocol = models.ForeignKey(to='ProtocolType',related_name="stms_pfield_proto", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="协议类型", help_text="协议类型")
     name = models.CharField(max_length=256, verbose_name="字段名称", help_text="字段名称")
     sdx = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段别名", help_text="字段别名")
     type = models.CharField(max_length=256, null=True, blank=True, verbose_name="字段类型", help_text="字段类型")

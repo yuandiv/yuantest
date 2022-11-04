@@ -98,13 +98,14 @@ const emptyText = ref("数据加载中，请稍后")
 
 const data = reactive({
   queryParams: {
-    page: 1,
-    limit: 10,
+    protocol: true,
     product: undefined,
     version: undefined,
     module: undefined,
     name: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   }
 });
 
@@ -130,7 +131,7 @@ function getProductOptions(val) {
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-  queryParams.product = val;
+  queryParams.value.product = val;
   refreshTreeNodes();
 }
 
@@ -144,7 +145,7 @@ function initTreeNodes() {
   let proId = 1; // 默认展示第一个产品
   getProduct(proId)
     .then((response) => {
-      queryParams.product = proId;
+      queryParams.value.product = proId;
       defaultExpandedKeys.value = [proId];
       productOptions.value = proxy.initOptions(proId, response.data.name);
       refreshTreeNodes();
@@ -158,7 +159,7 @@ function initTreeNodes() {
 function refreshTreeNodes() {
   show.value = false;
   loadingTree.value = true;
-  treeselect(queryParams).then((response) => {
+  treeselect(queryParams.value).then((response) => {
     moduleOptions.value = response.data;
     loadingTree.value = false;
   });
@@ -167,9 +168,10 @@ function refreshTreeNodes() {
 /** 树节点单击事件 */
 function handleNodeClick(e, d, n, t) {
   if (d.isLeaf) {
-    queryParams.version = d.data.id;
+    console.log(d)
+    queryParams.value.field = d.data.id;
     if (d.data.ntype == "module") {
-      queryParams.module = d.data.id;
+      queryParams.value.module = d.data.id;
       proxy.$refs.testcaseRef.handleQuery();
     }
   }
