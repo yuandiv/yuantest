@@ -116,20 +116,32 @@ import {
 import AddCase from "./AddCase";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_priority_level, tms_tc_stage, tms_tc_type, sys_yes_no } = proxy.useDict("sys_normal_disable", "sys_priority_level", "tms_tc_stage", "tms_tc_type", "sys_yes_no");
+const {
+  sys_normal_disable,
+  sys_priority_level,
+  tms_tc_stage,
+  tms_tc_type,
+  sys_yes_no,
+} = proxy.useDict(
+  "sys_normal_disable",
+  "sys_priority_level",
+  "tms_tc_stage",
+  "tms_tc_type",
+  "sys_yes_no"
+);
 
-const id = ref(null)
-const ids = ref([])
-const open = ref(false)
-const title = ref("")
-const total = ref(0)
-const single = ref(true)
-const loading = ref(false)
-const multiple = ref(true)
-const operType = ref("add")
-const dateRange = ref([])
-const showSearch = ref(false)
-const testcaseList = ref([])
+const id = ref(null);
+const ids = ref([]);
+const open = ref(false);
+const title = ref("");
+const total = ref(0);
+const single = ref(true);
+const loading = ref(false);
+const multiple = ref(true);
+const operType = ref("add");
+const dateRange = ref([]);
+const showSearch = ref(false);
+const testcaseList = ref([]);
 
 const columns = ref([
   { key: 0, label: `ID`, visible: true },
@@ -145,7 +157,7 @@ const columns = ref([
 ]);
 
 const data = reactive({
-  queryParams: props.queryParams
+  queryParams: props.queryParams,
 });
 const { queryParams } = toRefs(data);
 
@@ -154,10 +166,10 @@ const props = defineProps({
     type: Object,
     default: {},
   },
-})
+});
 
 /** 查询列表 */
-function getList() {
+function getList () {
   loading.value = true;
   listTestCase(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
@@ -166,12 +178,11 @@ function getList() {
       total.value = response.total;
     }
   );
-}
+};
 
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
-  console.log(queryParams.value)
   getList();
 }
 
@@ -204,7 +215,6 @@ function handleEdit(row) {
   title.value = "修改用例";
 }
 
-
 /** 删除按钮操作 */
 function handleDelete(row) {
   const ids = row.id || ids.value;
@@ -217,7 +227,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */

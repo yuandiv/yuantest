@@ -84,17 +84,17 @@ import AddMod from "@/views/pms/module/components/AddMod";
 
 const { proxy } = getCurrentInstance();
 
-const show = ref(false)
-const open = ref(false)
-const title = ref("")
-const pointerX = ref(0)
-const pointerY = ref(0)
-const loadingPro = ref(false)
-const loadingTree = ref(false)
-const moduleOptions = ref([])
-const productOptions = ref([])
-const defaultExpandedKeys = ref([])
-const emptyText = ref("数据加载中，请稍后")
+const show = ref(false);
+const open = ref(false);
+const title = ref("");
+const pointerX = ref(0);
+const pointerY = ref(0);
+const loadingPro = ref(false);
+const loadingTree = ref(false);
+const moduleOptions = ref([]);
+const productOptions = ref([]);
+const defaultExpandedKeys = ref([]);
+const emptyText = ref("数据加载中，请稍后");
 
 const data = reactive({
   queryParams: {
@@ -106,7 +106,7 @@ const data = reactive({
     status: undefined,
     page: 1,
     limit: 10,
-  }
+  },
 });
 
 const { queryParams } = toRefs(data);
@@ -116,7 +116,7 @@ const offset = computed(() => {
     left: pointerX.value,
     top: pointerY.value,
   };
-})
+});
 
 /** 获取产品列表 */
 function getProductOptions(val) {
@@ -137,7 +137,11 @@ function changeProductOptions(val) {
 
 /** 更多操作选项 */
 function handleCommand(command) {
-  proxy.$tab.openPage(command == 'protocolField' ? { path: "/stms/protocol-field" } : { path: "/stms/protocol-type" });
+  proxy.$tab.openPage(
+    command == "protocolField"
+      ? { path: "/stms/protocol-field" }
+      : { path: "/stms/protocol-type" }
+  );
 }
 
 /** 查询部门下拉树结构 */
@@ -168,12 +172,8 @@ function refreshTreeNodes() {
 /** 树节点单击事件 */
 function handleNodeClick(e, d, n, t) {
   if (d.isLeaf) {
-    console.log(d)
     queryParams.value.field = d.data.id;
-    if (d.data.ntype == "module") {
-      queryParams.value.module = d.data.id;
-      proxy.$refs.testcaseRef.handleQuery();
-    }
+    proxy.$refs.testcaseRef.handleQuery();
   }
 }
 

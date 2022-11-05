@@ -172,14 +172,14 @@ function getList() {
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
-}
+};
 
 /** 重置按钮操作 */
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
-}
+};
 
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
@@ -215,7 +215,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */
@@ -228,5 +228,10 @@ function afterSumbit() {
 function beforeClose() {
   open.value = false;
 }
+
+defineExpose({
+  handleQuery,
+});
+
 getList();
 </script>

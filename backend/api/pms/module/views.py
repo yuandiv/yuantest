@@ -30,9 +30,10 @@ class ModuleViewSet(CustomModelViewSet):
                 product=request.query_params['product'])
             serializer = ModuleTreeSelectSerializer(
                 queryset, many=True, request=request)
-            data = list2tree(index=None, data=serializer.data)
             if ('protocol' in request.query_params):
-                if (request.query_params['protocol']):
-                    data = list2tree(
-                        index=None, data=serializer.data, deep=True)
+                data = list2tree(
+                    index=None, data=serializer.data,deep=True)
+            else:
+                data = list2tree(index=None, data=serializer.data)
         return JsonResponse(data=data, msg="获取成功")
+        
