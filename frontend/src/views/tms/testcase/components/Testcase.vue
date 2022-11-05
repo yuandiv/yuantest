@@ -240,5 +240,10 @@ function afterSumbit() {
 function beforeClose() {
   open.value = false;
 }
+
+defineExpose({
+  handleQuery,
+});
+
 getList();
 </script>

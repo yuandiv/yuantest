@@ -55,152 +55,134 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <add-mod :open="open" :title="title" :dicts="dicts" :addMethod="addMethod" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
+    <add-mod :open="open" :title="title" :addMethod="addModule" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-mod>
   </div>
 </template>
 
-<script>
+<script setup name="Protocol">
 import { getProduct, listProduct } from "@/api/pms/product";
-import { addModule } from "@/api/pms/module";
-import { treeselect } from "@/api/pms/module";
+import { treeselect, addModule } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
 import Testcase from "./components/Testcase";
 import AddMod from "@/views/pms/module/components/AddMod";
 
-export default {
-  name: "TestCases",
-  components: { Splitpanes, Pane, Testcase, ContextMenu, AddMod },
-  data() {
-    const dicts = this.useDict("tms_tc_type", "sys_normal_disable");
-    const queryParams = ref({
-      page: 1,
-      limit: 10,
-      product: undefined,
-      version: undefined,
-      module: undefined,
-      name: undefined,
-      status: undefined,
+const { proxy } = getCurrentInstance();
+
+const show = ref(false);
+const open = ref(false);
+const title = ref("");
+const pointerX = ref(0);
+const pointerY = ref(0);
+const loadingPro = ref(false);
+const loadingTree = ref(false);
+const moduleOptions = ref([]);
+const productOptions = ref([]);
+const defaultExpandedKeys = ref([]);
+const emptyText = ref("数据加载中，请稍后");
+
+const data = reactive({
+  queryParams: {
+    product: undefined,
+    version: undefined,
+    module: undefined,
+    name: undefined,
+    status: undefined,
+    page: 1,
+    limit: 10,
+  },
+});
+
+const { queryParams } = toRefs(data);
+
+const offset = computed(() => {
+  return {
+    left: pointerX.value,
+    top: pointerY.value,
+  };
+});
+
+/** 获取产品列表 */
+function getProductOptions(val) {
+  if (val) {
+    loadingPro.value = true;
+    listProduct({ nopaginate: true }).then((response) => {
+      productOptions.value = response.data;
+      loadingPro.value = false;
     });
+  }
+}
 
-    return {
-      show: false,
-      open: false,
-      title: "",
-      dicts: dicts,
-      pointerX: 0,
-      pointerY: 0,
-      loadingPro: false,
-      loadingTree: false,
-      moduleOptions: [],
-      productOptions: [],
-      defaultExpandedKeys: [],
-      queryParams: queryParams,
-      emptyText: "数据加载中，请稍后",
-      addMethod: addModule,
-    };
-  },
-  computed: {
-    offset() {
-      return {
-        left: this.pointerX,
-        top: this.pointerY,
-      };
-    },
-  },
-  methods: {
-    /** 获取产品列表 */
-    getProductOptions(val) {
-      if (val) {
-        this.loadingPro = true;
-        listProduct({ nopaginate: true }).then((response) => {
-          this.productOptions = response.data;
-          this.loadingPro = false;
-        });
-      }
-    },
+/** 获取选中的产品对象信息 */
+function changeProductOptions(val) {
+  queryParams.value.product = val;
+  refreshTreeNodes();
+}
 
-    /** 获取选中的产品对象信息 */
-    changeProductOptions(val) {
-      this.queryParams.product = val;
-      this.refreshTreeNodes();
-    },
+/** 查询部门下拉树结构 */
+function initTreeNodes() {
+  let proId = 1; // 默认展示第一个产品
+  getProduct(proId)
+    .then((response) => {
+      queryParams.value.product = proId;
+      defaultExpandedKeys.value = [proId];
+      productOptions.value = proxy.initOptions(proId, response.data.name);
+      refreshTreeNodes();
+    })
+    .catch((r) => {
+      proxy.$modal.msgWarning("未查询到产品信息");
+    });
+}
 
-    /** 查询部门下拉树结构 */
-    initTreeNodes() {
-      let proId = 1; // 默认展示第一个产品
-      getProduct(proId)
-        .then((response) => {
-          this.defaultExpandedKeys = [proId];
-          this.queryParams.product = proId;
-          this.productOptions = this.initOptions(proId, response.data.name);
-          this.refreshTreeNodes();
-        })
-        .catch((r) => {
-          this.$modal.msgWarning("未查询到产品信息");
-        });
-    },
+/** 刷新树节点 */
+function refreshTreeNodes() {
+  show.value = false;
+  loadingTree.value = true;
+  treeselect(queryParams.value).then((response) => {
+    moduleOptions.value = response.data;
+    loadingTree.value = false;
+  });
+}
 
-    /** 刷新树节点 */
-    refreshTreeNodes() {
-      this.show = false;
-      this.loadingTree = true;
-      treeselect(this.queryParams).then((response) => {
-        this.moduleOptions = response.data;
-        this.loadingTree = false;
-      });
-    },
+/** 树节点单击事件 */
+function handleNodeClick(e, d, n, t) {
+  queryParams.value.field = d.data.id;
+  proxy.$refs.testcaseRef.handleQuery();
+}
 
-    /** 树节点单击事件 */
-    handleNodeClick(e, d, n, t) {
-      if (d.isLeaf) {
-        this.queryParams.version = d.data.id;
-        if (d.data.ntype == "module") {
-          this.queryParams.module = d.data.id;
-          this.$refs.testcaseRef.handleQuery();
-        }
-      }
-    },
+/** 通过条件过滤节点  */
+function handleFilterNode(value, data) {
+  if (!value) return true;
+  return data.label.indexOf(value) !== -1;
+}
 
-    /** 通过条件过滤节点  */
-    handleFilterNode(value, data) {
-      if (!value) return true;
-      return data.label.indexOf(value) !== -1;
-    },
+/** 树节点右键事件 */
+function handleContextMenu(e, d, n, t) {
+  show.value = true;
+  pointerX.value = e.x;
+  pointerY.value = e.y;
+}
 
-    /** 树节点右键事件 */
-    handleContextMenu(e, d, n, t) {
-      this.show = true;
-      this.pointerX = e.x;
-      this.pointerY = e.y;
-    },
+/** 添加模块 */
+function handleAddModule() {
+  show.value = false;
+  open.value = true;
+  title.value = "添加模块";
+}
 
-    /** 添加模块 */
-    handleAddModule() {
-      this.show = false;
-      this.open = true;
-      this.title = "添加模块";
-    },
+/** 添加/修改对象后触发事件 */
+function afterSumbit() {
+  open.value = false;
+  refreshTreeNodes();
+}
 
-    /** 添加/修改对象后触发事件 */
-    afterSumbit() {
-      this.open = false;
-      this.refreshTreeNodes();
-    },
-
-    /** 关闭添加/修改对话框前触发事件 */
-    beforeClose() {
-      this.open = false;
-    },
-  },
-
-  mounted() {
-    this.initTreeNodes();
-  },
-};
+/** 关闭添加/修改对话框前触发事件 */
+function beforeClose() {
+  open.value = false;
+}
+initTreeNodes();
 </script>
 
 <style lang="scss" scoped>

@@ -3,19 +3,13 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <el-select :loading="loadingPro" @visible-change="getProductOptions" v-model="queryParams.product"
-          placeholder="请选择产品名称" filterable clearable>
-          <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
-        </el-select>
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" type="api" />
       </el-form-item>
       <el-form-item label="缺陷名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入缺陷名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="缺陷状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择缺陷状态" clearable>
-          <el-option v-for="dict in dicts['sys_normal_disable']" :key="dict.value" :label="dict.label"
-            :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择缺陷状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -37,10 +31,10 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loadingReq" :data="bugList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="bugList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="缺陷编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable
+      <el-table-column label="缺陷编号" width="180" align="center" prop="number" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/bug-info/index/' + scope.row.id" class="link-type">
@@ -48,45 +42,44 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
+      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
+          <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
-      <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[1].visible" sortable
+      <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="dicts['sys_gravity_level']" :value="scope.row.gravity" />
+          <dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
         </template>
       </el-table-column>
-
-      <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[4].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="100" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="100" align="center" prop="module_name" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[5].visible"
+      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[7].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['tms_bug_type']" :value="scope.row.type" />
+          <dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="是否线上问题" width="200" align="center" prop="isOnline" v-if="columns[6].visible"
+      <el-table-column label="是否线上问题" width="200" align="center" prop="isOnline" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['sys_yes_no']" :value="scope.row.isOnline" />
+          <dict-tag :options="sys_yes_no" :value="scope.row.isOnline" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[9].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="dicts['sys_normal_disable']" :value="scope.row.status" />
+          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[10].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[11].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -97,21 +90,6 @@
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="变更" placement="top">
-            <el-button link type="primary" icon="Switch" @click="handleChange(scope.row)"
-              v-hasPermi="['pms:req:change']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="添加用例" placement="top">
-            <el-button link type="primary" icon="Connection" @click="handleAddCase(scope.row)"
-              v-hasPermi="['pms:req:addcase']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="关闭" placement="top">
-            <el-button link type="primary" icon="SwitchButton" @click="handleClose(scope.row)"
-              v-hasPermi="['pms:req:close']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -128,182 +106,148 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-bug :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" :getMethod="getMethod"
-      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-bug :id="id" :open="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addProductBug"
+      :updateMethod="updateBug" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-bug>
   </div>
 </template>
 
-<script>
-import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
+<script setup name="Bug">
+import {
+  listBug,
+  getBug,
+  addBug as addProductBug,
+  updateBug,
+  delBug,
+} from "@/api/tms/bug";
 import { listProduct } from "@/api/pms/product";
 import AddBug from "./components/AddBug";
 
-export default {
-  name: "Bug",
-  components: { AddBug },
-  data() {
-    const dicts = this.useDict(
-      "sys_yes_no",
-      "sys_normal_disable",
-      "sys_gravity_level",
-      "sys_priority_level",
-      "tms_bug_type",
-    );
+const { proxy } = getCurrentInstance();
+const {
+  sys_normal_disable,
+  sys_priority_level,
+  sys_gravity_level,
+  tms_bug_type,
+  sys_yes_no,
+} = proxy.useDict(
+  "sys_normal_disable",
+  "sys_priority_level",
+  "sys_gravity_level",
+  "tms_bug_type",
+  "sys_yes_no"
+);
 
-    const queryParams = ref({
-      page: 1,
-      limit: 10,
-      product: undefined,
-      name: undefined,
-      status: undefined,
-    });
-    const columns = ref([
-      { key: 0, label: `ID`, visible: true },
-      { key: 1, label: `优先级`, visible: true },
-      { key: 2, label: `缺陷名称`, visible: true },
-      { key: 3, label: `所属产品`, visible: true },
-      { key: 4, label: `所属模块`, visible: true },
-      { key: 5, label: `类别`, visible: true },
-      { key: 6, label: `来源`, visible: true },
-      { key: 7, label: `状态`, visible: true },
-      { key: 8, label: `创建人`, visible: true },
-      { key: 9, label: `创建时间`, visible: true },
-    ]);
+const id = ref(null);
+const ids = ref([]);
+const open = ref(false);
+const title = ref("");
+const total = ref(0);
+const single = ref(true);
+const loading = ref(false);
+const multiple = ref(true);
+const operType = ref("add");
+const dateRange = ref([]);
+const showSearch = ref(true);
+const bugList = ref([]);
 
-    return {
-      id: null,
-      ids: [],
-      form: {},
-      open: false,
-      title: "",
-      total: 0,
-      dicts: dicts,
-      single: true,
-      columns: columns,
-      loadingReq: false,
-      loadingPro: false,
-      multiple: true,
-      operType: "add",
-      dateRange: [],
-      showSearch: true,
-      queryParams: queryParams,
-      productOptions: [],
-      bugList: [],
-      getMethod: getBug,
-      addMethod: addBug,
-      updateMethod: updateBug,
-    };
+const columns = ref([
+  { key: 0, label: `ID`, visible: true },
+  { key: 1, label: `缺陷编号`, visible: true },
+  { key: 2, label: `优先级`, visible: true },
+  { key: 3, label: `严重性`, visible: true },
+  { key: 4, label: `缺陷名称`, visible: true },
+  { key: 5, label: `所属产品`, visible: true },
+  { key: 6, label: `所属模块`, visible: true },
+  { key: 7, label: `缺陷类型`, visible: true },
+  { key: 8, label: `是否线上问题`, visible: true },
+  { key: 9, label: `状态`, visible: true },
+  { key: 10, label: `创建人`, visible: true },
+  { key: 11, label: `创建时间`, visible: true },
+]);
+
+const data = reactive({
+  queryParams: {
+    product: undefined,
+    version: undefined,
+    module: undefined,
+    name: undefined,
   },
-  methods: {
-    /** 查询列表 */
-    getList() {
-      this.loadingReq = true;
-      listBug(this.addDateRange(this.queryParams, this.dateRange)).then(
-        (response) => {
-          this.loadingReq = false;
-          this.bugList = response.data;
-          this.total = response.total;
-        }
-      );
-    },
+});
 
-    /** 获取产品列表 */
-    getProductOptions(val) {
-      if (val) {
-        this.loadingPro = true;
-        listProduct({ nopaginate: true }).then((response) => {
-          this.loadingPro = false;
-          this.productOptions = response.data;
-        });
-      }
-    },
+const { queryParams } = toRefs(data);
 
-    /** 搜索按钮操作 */
-    handleQuery() {
-      this.queryParams.page = 1;
-      this.getList();
-    },
+/** 查询列表 */
+function getList() {
+  loading.value = true;
+  listBug(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+    (response) => {
+      loading.value = false;
+      bugList.value = response.data;
+      total.value = response.total;
+    }
+  );
+}
 
-    /** 重置按钮操作 */
-    resetQuery() {
-      this.dateRange = [];
-      this.resetForm("queryRef");
-      this.handleQuery();
-    },
+/** 搜索按钮操作 */
+function handleQuery() {
+  queryParams.value.page = 1;
+  getList();
+}
 
-    /** 多选框选中数据 */
-    handleSelectionChange(selection) {
-      this.ids = selection.map((item) => item.id);
-      this.single = selection.length != 1;
-      this.multiple = !selection.length;
-    },
+/** 重置按钮操作 */
+function resetQuery() {
+  dateRange.value = [];
+  proxy.resetForm("queryRef");
+  handleQuery();
+}
 
-    /** 新增按钮操作 */
-    handleAdd() {
-      this.operType = "add";
-      this.open = true;
-      this.title = "添加缺陷";
-    },
+/** 多选框选中数据 */
+function handleSelectionChange(selection) {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+}
 
-    /** 修改按钮操作 */
-    handleEdit(row) {
-      this.id = row.id || this.ids;
-      this.operType = "update";
-      this.open = true;
-      this.title = "修改缺陷";
-    },
+/** 新增按钮操作 */
+function handleAdd() {
+  operType.value = "add";
+  open.value = true;
+  title.value = "添加缺陷";
+}
 
-    /** 变更操作 */
-    handleChange(row) {
-      this.id = row.id || this.ids;
-      this.open = true;
-      this.title = "变更缺陷";
-      this.operType = "change";
-    },
+/** 修改按钮操作 */
+function handleEdit(row) {
+  id.value = row.id || ids.value;
+  operType.value = "update";
+  open.value = true;
+  title.value = "修改缺陷";
+}
 
-    /** 添加用例操作 */
-    handleAddCase(row) {
-      this.id = row.id || this.ids;
-      this.open = true;
-      this.title = "添加用例";
-      this.operType = "addcase";
-    },
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除缺陷编号为"' + ids + '"的数据项?')
+    .then(() => {
+      return delBug(ids);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => {});
+}
 
-    /** 关闭操作 */
-    handleClose(row) {
-      this.id = row.id || this.ids;
-    },
+/** 添加/修改对象后触发事件 */
+function afterSumbit() {
+  getList();
+  open.value = false;
+}
 
-    /** 删除按钮操作 */
-    handleDelete(row) {
-      const ids = row.id || this.ids;
-      this.$modal
-        .confirm('是否确认删除缺陷编号为"' + ids + '"的数据项?')
-        .then(() => {
-          return delBug(ids);
-        })
-        .then(() => {
-          this.getList();
-          this.$modal.msgSuccess("删除成功");
-        })
-        .catch(() => { });
-    },
-
-    /** 添加/修改对象后触发事件 */
-    afterSumbit() {
-      this.getList();
-      this.open = false;
-    },
-
-    /** 关闭添加/修改对话框前触发事件 */
-    beforeClose() {
-      this.open = false;
-    },
-  },
-
-  mounted() {
-    this.getList();
-  },
-};
+/** 关闭添加/修改对话框前触发事件 */
+function beforeClose() {
+  open.value = false;
+}
+getList();
 </script>
