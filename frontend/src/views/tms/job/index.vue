@@ -103,175 +103,9 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <!-- 添加或修改定时任务对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
-      <el-form ref="jobRef" :model="form" :rules="rules" label-width="120px">
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="任务名称" prop="name">
-              <el-input v-model="form.name" placeholder="请输入任务名称" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="任务分组" prop="group">
-              <el-select v-model="form.group" placeholder="请选择">
-                <el-option v-for="dict in sys_job_group" :key="dict.value" :label="dict.label" :value="dict.value">
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="任务类型" prop="type">
-              <el-select v-model="form.type" placeholder="请选择任务类型" clearable>
-                <el-option v-for="dict in sys_job_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="动态匹配" prop="isdt">
-              <el-select v-model="form.isdt" placeholder="是否动态匹配" clearable>
-                <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="cases">
-              <template #label>
-                <span>
-                  执行用例
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        测试用例示例：AAA_BBB_CCC_001,AAA_BBB_DDD_001
-                        <br />参数说明：多个参数用英文“,”隔开
-                      </div>
-                    </template>
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input v-model="form.cases" type="textarea" placeholder="请输入测试用例，如：AAA_BBB_CCC_001,AAA_BBB_DDD_001" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="env">
-              <template #label>
-                <span>
-                  执行环境
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        执行环境示例：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input v-model="form.env"
-                placeholder='请输入执行环境，如：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}' />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="product">
-              <template #label>
-                <span>
-                  产品参数
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        产品参数示例：{"ppath":"XXXX"}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input v-model="form.product" type="textarea" placeholder='请输入产品参数，如：{"ppath":"XXXX"}' />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="params">
-              <template #label>
-                <span>
-                  比对参数
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        比对参数示例：{"ignore_string_case":False,"ignore_order":False}
-                        <br />参数说明：参数请采用JSON格式
-                      </div>
-                    </template>
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input v-model="form.params" type="textarea"
-                placeholder='请输入执行参数，如：{"ignore_string_case":False,"ignore_order":False}' />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row>
-          <el-col :span="24">
-            <el-form-item prop="target">
-              <template #label>
-                <span>
-                  目标路径
-                  <el-tooltip placement="top">
-                    <template #content>
-                      <div>
-                        目标路径示例：C:/school/logs/
-                        <br />参数说明：仅在离线模式下使用
-                      </div>
-                    </template>
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                </span>
-              </template>
-              <el-input v-model="form.target" placeholder="请输入目标路径，如：C:/school/logs/" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-        </el-form-item>
-      </el-form>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <au-job :id="id" :open="open" :title="title" :operType="operType" :getMethod="getJob" :addMethod="addJob"
+      :updateMethod="updateJob" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    </au-job>
 
     <!-- 任务日志详细 -->
     <el-dialog title="任务详细" v-model="openView" width="700px" append-to-body>
@@ -309,6 +143,7 @@ import {
   updateJob,
   runJob,
 } from "@/api/tms/job";
+import AuJob from "./components/AuJob"
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
@@ -320,16 +155,18 @@ const { sys_job_group, sys_job_status, sys_yes_no, sys_job_type } =
     "sys_job_type"
   );
 
-const jobList = ref([]);
+const id = ref(null);
+const ids = ref([]);
 const open = ref(false);
+const title = ref("");
 const loading = ref(true);
 const showSearch = ref(true);
-const ids = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
-const title = ref("");
+const operType = ref('add')
+const jobList = ref([]);
 const openView = ref(false);
 
 // 列显隐信息
@@ -387,28 +224,7 @@ function refreshList() {
 function jobGroupFormat(row, column) {
   return proxy.selectDictLabel(sys_job_group.value, row.group);
 }
-/** 取消按钮 */
-function cancel() {
-  open.value = false;
-  reset();
-}
-/** 表单重置 */
-function reset() {
-  form.value = {
-    id: undefined,
-    name: undefined,
-    group: undefined,
-    type: "0",
-    isdt: "N",
-    params: undefined,
-    cases: undefined,
-    env: undefined,
-    product: undefined,
-    target: undefined,
-    remark: undefined,
-  };
-  proxy.resetForm("jobRef");
-}
+
 /** 开始定时更新表格数据 ，间隔3秒*/
 let nIntervId;
 function refreshTable() {
@@ -438,22 +254,6 @@ function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
-// 更多操作触发
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleRun":
-      handleRun(row);
-      break;
-    case "handleView":
-      handleView(row);
-      break;
-    case "handleJobLog":
-      handleJobLog(row);
-      break;
-    default:
-      break;
-  }
 }
 
 /* 立即执行一次 */
@@ -491,40 +291,18 @@ function handleJobLog(row) {
 }
 /** 新增按钮操作 */
 function handleAdd() {
-  reset();
+  operType.value = 'add'
   open.value = true;
   title.value = "添加任务";
 }
 /** 修改按钮操作 */
 function handleUpdate(row) {
-  reset();
-  const id = row.id || ids.value;
-  getJob(id).then((response) => {
-    form.value = response.data;
-    open.value = true;
-    title.value = "修改任务";
-  });
+  id.value = row.id || ids.value;
+  operType.value = 'update'
+  open.value = true;
+  title.value = "修改任务";
 }
-/** 提交按钮 */
-function submitForm() {
-  proxy.$refs["jobRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        updateJob(form.value).then((response) => {
-          proxy.$modal.msgSuccess("修改成功");
-          open.value = false;
-          getList();
-        });
-      } else {
-        addJob(form.value).then((response) => {
-          proxy.$modal.msgSuccess("新增成功");
-          open.value = false;
-          getList();
-        });
-      }
-    }
-  });
-}
+
 /** 删除按钮操作 */
 function handleDelete(row) {
   const ids = row.id || ids.value;
@@ -538,6 +316,17 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
+}
+
+/** 添加/修改对象后触发事件 */
+function afterSumbit() {
+  open.value = false;
+  getList();
+}
+
+/** 关闭添加/修改对话框前触发事件 */
+function beforeClose() {
+  open.value = false;
 }
 
 getList();
