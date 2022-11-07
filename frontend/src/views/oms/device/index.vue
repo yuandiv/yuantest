@@ -50,17 +50,22 @@
         sortable />
       <el-table-column label="操作系统" align="center" prop="os" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="ptms_oper_system" :value="scope.row.os" />
+          <dict-tag :options="sys_oper_system" :value="scope.row.os" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
+      <el-table-column label="登录类型" align="center" prop="loginType" v-if="columns[4].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="sys_login_type" :value="scope.row.loginType" />
+        </template>
+      </el-table-column>
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -104,7 +109,7 @@ import {
 import AuDevice from "./components/AuDevice"
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, ptms_oper_system } = proxy.useDict("sys_normal_disable", "ptms_oper_system");
+const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
 
 const id = ref(null)
 const ids = ref([])
@@ -124,9 +129,10 @@ const columns = ref([
   { key: 1, label: `设备名称`, visible: true },
   { key: 2, label: `设备IP`, visible: true },
   { key: 3, label: `操作系统`, visible: true },
-  { key: 4, label: `备注`, visible: false },
-  { key: 5, label: `状态`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
+  { key: 4, label: `登录类型`, visible: true },
+  { key: 5, label: `备注`, visible: false },
+  { key: 6, label: `状态`, visible: true },
+  { key: 7, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
