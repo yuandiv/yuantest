@@ -19,7 +19,7 @@ const service = axios.create({
   // axios中请求配置有baseURL选项，表示请求URL公共部分
   baseURL: import.meta.env.VITE_APP_BASE_API,
   // 超时
-  timeout: 20000
+  timeout: 10000
 })
 
 // request拦截器
@@ -63,6 +63,7 @@ service.interceptors.request.use(config => {
   }
   return config
 }, error => {
+  console.log(error)
   Promise.reject(error)
 })
 
@@ -76,40 +77,43 @@ service.interceptors.response.use(res => {
   if (res.request.responseType === 'blob' || res.request.responseType === 'arraybuffer') {
     return res.data
   }
-  switch (code) {
-    case 200:
-      return Promise.resolve(res.data)
-    case 401:
-      if (!isRelogin.show) {
-        isRelogin.show = true;
-        ElMessageBox.confirm('用户名、密码错误，或登录状态已过期，请重新登录', '系统提示', {
-          confirmButtonText: '重新登录',
-          cancelButtonText: '取消',
-          type: 'warning'
-        }).then(() => {
-          isRelogin.show = false;
-          removeTokens();
+  if (code === 401) {
+    if (!isRelogin.show) {
+      isRelogin.show = true;
+      ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', {
+        confirmButtonText: '重新登录',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+      ).then(() => {
+        isRelogin.show = false;
+        useUserStore().logOut().then(() => {
           location.href = '/index';
-        }).catch(() => {
-          isRelogin.show = false;
-        });
-      } else {
-        removeTokens()
-      };
-      return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
-    case 500:
-      console.log('500')
-      ElMessage({
-        message: msg,
-        type: 'error'
-      })
-      return Promise.reject(new Error(msg))
-    default:
-      console.log('default')
-      ElNotification.error({
-        title: msg
-      })
-      return Promise.reject('error')
+        })
+      }).catch(() => {
+        isRelogin.show = false;
+      });
+    }
+    return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
+  } else if (code === 500) {
+    ElMessage({
+      message: msg,
+      type: 'error'
+    })
+    return Promise.reject(new Error(msg))
+  } else if (code === 601) {
+    ElMessage({
+      message: msg,
+      type: 'warning'
+    })
+    return Promise.reject(new Error(msg))
+  } else if (code !== 200) {
+    ElNotification.error({
+      title: msg
+    })
+    return Promise.reject('error')
+  } else {
+    return Promise.resolve(res.data)
   }
 },
   error => {
@@ -132,13 +136,10 @@ service.interceptors.response.use(res => {
     return Promise.reject(error)
   }
 )
-
 export function removeTokens() {
   removeToken(tokenKey.access)
   removeToken(tokenKey.refresh)
 }
-export default service
-
 // 通用下载方法
 export function download(url, params, filename, config) {
   downloadLoadingInstance = ElLoading.service({ text: "正在下载数据，请稍候", background: "rgba(0, 0, 0, 0.7)", })
@@ -146,7 +147,7 @@ export function download(url, params, filename, config) {
     transformRequest: [(params) => { return tansParams(params) }],
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     responseType: 'blob',
-    config
+    ...config
   }).then(async (data) => {
     const isLogin = await blobValidate(data);
     if (isLogin) {
@@ -165,3 +166,5 @@ export function download(url, params, filename, config) {
     downloadLoadingInstance.close();
   })
 }
+
+export default service
