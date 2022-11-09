@@ -9,40 +9,32 @@
     " :value="item.id ? item.id : item.value" />
   </el-select>
 </template>
-<script>
-export default {
-  name: "YSelect",
-  data() {
-    return {
-      items: undefined,
-      loading: false,
-    };
-  },
-  props: {
-    options: {},
-    type: { type: String, default: "" },
-    getOptions: { type: Function, default: undefined },
-    params: { type: Object, default: { nopaginate: true } },
-  },
+<script setup name="YSelect">
 
-  computed: {
-    calculateItems() {
-      return this.items ? this.items : this.options
+const items = ref(undefined);
+const loading = ref(false);
+
+const props = defineProps({
+  type: { type: String, default: "" },
+  options: {},
+  params: { type: Object, default: { nopaginate: true } },
+  getOptions: { type: Function, default: undefined },
+})
+
+const calculateItems = computed(() => {
+  return items.value ? items.value : props.options
+})
+
+/** 获取选项列表 */
+function visibleChange(val) {
+  if (props.type == 'api') {
+    if (val) {
+      loading.value = true;
+      props.getOptions(props.params).then((response) => {
+        items.value = response.data;
+        loading.value = false;
+      });
     }
-  },
-  methods: {
-    /** 获取选项列表 */
-    visibleChange(val) {
-      if (this.type == 'api') {
-        if (val) {
-          this.loading = true;
-          this.getOptions(this.params).then((response) => {
-            this.items = response.data;
-            this.loading = false;
-          });
-        }
-      }
-    },
-  },
-};
+  }
+}
 </script>

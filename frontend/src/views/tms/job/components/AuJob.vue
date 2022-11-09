@@ -85,8 +85,10 @@
                                     </el-tooltip>
                                 </span>
                             </template>
-                            <el-input v-model="form.cases" type="textarea"
-                                placeholder="请输入测试用例，如：AAA_BBB_CCC_001,AAA_BBB_DDD_001" />
+                            <!-- <el-input v-model="form.cases" type="textarea"
+                                placeholder="请输入测试用例，如：AAA_BBB_CCC_001,AAA_BBB_DDD_001" /> -->
+                            <y-tree-select :getOptions="listTestCase" multiple :render-after-expand="false"
+                                show-checkbox />
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -184,7 +186,9 @@
   
 <script setup name="AddMod">
 import { listDevice } from "@/api/oms/device";
+import { listTestCase } from "@/api/tms/testcase"
 import Crontab from '@/components/Crontab'
+import YTreeSelect from '@/components/YTreeSelect'
 
 const { proxy } = getCurrentInstance();
 const { sys_job_group, sys_job_status, sys_yes_no, sys_job_type } =

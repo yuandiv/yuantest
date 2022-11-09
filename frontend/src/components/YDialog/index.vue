@@ -17,28 +17,22 @@
   </el-dialog>
 </template>
 
-<script>
-export default {
-  name: "YDialog",
-  data() {
-    return {
-      fullscreen:false,
-    };
+<script setup name="YDialog">
+
+const fullscreen = ref(false)
+
+const props = defineProps({
+  title: {
+    type: String,
+    default: "Dialog"
   },
-  props: {
-    title:{
-      type:String,
-      default:"Dialog"
-    },
-    maxhight:{
-      type:String,
-      default:"100px"
-    }
-  },
-  methods: {
-    handleFullscreen(){
-      this.fullscreen = !this.fullscreen
-    }
-  },
-};
+  maxhight: {
+    type: String,
+    default: "100px"
+  }
+})
+
+function handleFullscreen() {
+  fullscreen.value = !fullscreen.value
+}
 </script>
