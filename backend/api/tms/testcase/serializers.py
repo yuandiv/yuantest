@@ -11,7 +11,9 @@ class TestCaseSerializer(CustomModelSerializer):
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
-    requirement_name = serializers.CharField(source="requirement.name", read_only=True)
+    requirement_name = serializers.CharField(
+        source="requirement.name", read_only=True)
+
     class Meta:
         model = TestCase
         fields = "__all__"
@@ -25,6 +27,18 @@ class TestCaseCreateUpdateSerializer(CustomModelSerializer):
     class Meta:
         model = TestCase
         fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class TestCaseTreeSelectSerializer(CustomModelSerializer):
+    """
+    测试用例-序列化器
+    """
+    label = serializers.CharField(source='name')
+
+    class Meta:
+        model = TestCase
+        fields = ('id', 'label')
         read_only_fields = ["id"]
 
 

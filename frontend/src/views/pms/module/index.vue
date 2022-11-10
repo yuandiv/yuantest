@@ -89,8 +89,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-mod :id="id" :open="open" :title="title" :dicts="dicts" :operType="operType" :getMethod="getMethod"
-      :addMethod="addMethod" :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-mod :id="id" :open="open" :title="title" :operType="operType" :getMethod="getMethod" :addMethod="addMethod"
+      :updateMethod="updateMethod" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
     </add-mod>
   </div>
 </template>

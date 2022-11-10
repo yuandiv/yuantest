@@ -107,9 +107,7 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-  queryParams.product = val;
-  form.version = undefined;
-  form.module = undefined;
+  queryParams.value.product = val;
   form.parent = undefined;
 }
 

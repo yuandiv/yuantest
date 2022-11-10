@@ -24,77 +24,36 @@
                 </el-row>
                 <el-row>
                     <el-col :span="12">
-                        <el-form-item prop="env">
-                            <template #label>
-                                <span>
-                                    被测设备
-                                    <el-tooltip placement="top">
-                                        <template #content>
-                                            <div>
-                                                执行环境示例：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}
-                                                <br />参数说明：参数请采用JSON格式
-                                            </div>
-                                        </template>
-                                        <el-icon>
-                                            <question-filled />
-                                        </el-icon>
-                                    </el-tooltip>
-                                </span>
-                            </template>
+                        <el-form-item label="被测设备" prop="env">
                             <y-select v-model="form.parent" placeholder="请选择执行环境" :getOptions="listDevice" type="api" />
                         </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                        <el-form-item prop="env">
-                            <template #label>
-                                <span>
-                                    执行环境
-                                    <el-tooltip placement="top">
-                                        <template #content>
-                                            <div>
-                                                执行环境示例：{"host":"XXX","post":"XXX","username":"XXX","password":"XXX"}
-                                                <br />参数说明：参数请采用JSON格式
-                                            </div>
-                                        </template>
-                                        <el-icon>
-                                            <question-filled />
-                                        </el-icon>
-                                    </el-tooltip>
-                                </span>
-                            </template>
+                        <el-form-item label="执行环境" prop="env">
                             <y-select v-model="form.parent" placeholder="请选择执行环境" :getOptions="listDevice" type="api" />
                         </el-form-item>
                     </el-col>
                 </el-row>
                 <el-row>
-                    <el-col :span="24">
-                        <el-form-item prop="cases">
-                            <template #label>
-                                <span>
-                                    执行用例
-                                    <el-tooltip placement="top">
-                                        <template #content>
-                                            <div>
-                                                测试用例示例：AAA_BBB_CCC_001,AAA_BBB_DDD_001
-                                                <br />参数说明：多个参数用英文“,”隔开
-                                            </div>
-                                        </template>
-                                        <el-icon>
-                                            <question-filled />
-                                        </el-icon>
-                                    </el-tooltip>
-                                </span>
-                            </template>
-                            <!-- <el-input v-model="form.cases" type="textarea"
-                                placeholder="请输入测试用例，如：AAA_BBB_CCC_001,AAA_BBB_DDD_001" /> -->
-                            <y-tree-select :getOptions="listTestCase" multiple :render-after-expand="false"
-                                show-checkbox />
+                    <el-col :span="12">
+                        <el-form-item label="选择产品" prop="product">
+                            <y-select v-model="form.product" placeholder="请选择所属产品" :options="
+                                props.operType === 'update'
+                                    ? proxy.initOptions(form.product, form.product_name)
+                                    : []
+                            " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="12">
+                        <el-form-item label="选择用例" prop="cases">
+                            <y-tree-select :getOptions="treeselect" :params="queryParams" multiple
+                                :render-after-expand="false" show-checkbox />
                         </el-form-item>
                     </el-col>
                 </el-row>
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item prop="invokeTarget">
+                        <el-form-item prop="invokeScript">
                             <template #label>
                                 <span>
                                     执行脚本
@@ -112,7 +71,7 @@
                                     </el-tooltip>
                                 </span>
                             </template>
-                            <el-input v-model="form.invokeTarget" placeholder="请输入调用目标字符串" />
+                            <el-input v-model="form.invokeScript" placeholder="请输入调用目标脚本" />
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -141,7 +100,7 @@
                 </el-row>
                 <el-row>
                     <el-col :span="24">
-                        <el-form-item label="cron表达式" prop="cronExpression">
+                        <el-form-item label="Cron表达式" prop="cronExpression">
                             <el-input v-model="form.cronExpression" placeholder="请输入cron执行表达式">
                                 <template #append>
                                     <el-button type="primary" @click="handleShowCron">
@@ -150,23 +109,6 @@
                                     </el-button>
                                 </template>
                             </el-input>
-                        </el-form-item>
-                    </el-col>
-                    <el-col :span="24">
-                        <el-form-item label="执行策略" prop="misfirePolicy">
-                            <el-radio-group v-model="form.misfirePolicy">
-                                <el-radio-button label="1">立即执行</el-radio-button>
-                                <el-radio-button label="2">执行一次</el-radio-button>
-                                <el-radio-button label="3">放弃执行</el-radio-button>
-                            </el-radio-group>
-                        </el-form-item>
-                    </el-col>
-                    <el-col :span="12">
-                        <el-form-item label="是否并发" prop="concurrent">
-                            <el-radio-group v-model="form.concurrent">
-                                <el-radio-button label="0">允许</el-radio-button>
-                                <el-radio-button label="1">禁止</el-radio-button>
-                            </el-radio-group>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -185,8 +127,9 @@
 </template>
   
 <script setup name="AddMod">
+import { listProduct } from "@/api/pms/product"
 import { listDevice } from "@/api/oms/device";
-import { listTestCase } from "@/api/tms/testcase"
+import { treeselect } from "@/api/pms/module"
 import Crontab from '@/components/Crontab'
 import YTreeSelect from '@/components/YTreeSelect'
 
@@ -211,6 +154,9 @@ const data = reactive({
         name: undefined,
         group: undefined,
         status: undefined,
+        product: undefined,
+        protocol: undefined,
+        showcase: true
     },
     rules: {
         name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
@@ -283,6 +229,11 @@ function submit() {
             }
         }
     });
+}
+
+/** 获取选中的产品对象信息 */
+function changeProductOptions(val) {
+    queryParams.value.product = val;
 }
 
 /** 关闭按钮事件 */

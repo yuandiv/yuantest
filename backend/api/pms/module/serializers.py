@@ -3,7 +3,9 @@
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.pms.models import Module
+from api.tms.models import TestCase
 from api.stms.models import ProtocolType
+from api.tms.testcase.serializers import TestCaseTreeSelectSerializer
 from api.stms.protocol.serializers import ProtocolTypeTreeSelectSerializer
 
 
@@ -31,19 +33,25 @@ class ModuleCreateUpdateSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
+
 class ModuleTreeSelectSerializer(CustomModelSerializer):
     """
     产品模块-树型菜单表的序列化器
     """
-    children = serializers.SerializerMethodField(read_only=True)
     label = serializers.CharField(source='name')
+    tcs = serializers.SerializerMethodField(read_only=True)
+    pts = serializers.SerializerMethodField(read_only=True)
 
-    def get_children(self, instance):
+    def get_tcs(self, instance):
+        queryset = TestCase.objects.filter(module=instance.id)
+        return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
+
+    def get_pts(self, instance):
         queryset = ProtocolType.objects.filter(module=instance.id)
         return ProtocolTypeTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'children', 'parent')
+        fields = ('id', 'label', 'parent', 'tcs' 'pts')
         fields = "__all__"
         read_only_fields = ["id"]
