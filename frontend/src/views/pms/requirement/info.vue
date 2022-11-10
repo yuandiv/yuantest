@@ -41,14 +41,14 @@
               <h4><strong>需求描述</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.desc }}
+              {{ form.desc }}
             </div>
             <el-divider />
             <div class="card-header">
               <h4><strong>验收标准</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.criteria }}
+              {{ form.criteria }}
             </div>
           </el-card>
           <br />
@@ -57,7 +57,7 @@
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.remark }}
+              {{ form.remark }}
             </div>
           </el-card>
         </el-col>
@@ -69,61 +69,55 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="需求名称">{{
-                      this.form.name
+                      form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                      this.form.product_name
+                      form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                      this.form.module_name
+                      form.module_name
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="优先级">{{
-                      this.selectDictLabel(
-                        dicts["sys_priority_level"],
-                        this.form.priority
-                      )
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="优先级">
+                    <dict-tag :options="sys_priority_level" :value="form.priority" />
+                  </el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
-                      this.form.parent_name
+                      form.parent_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">{{
-                      this.selectDictLabel(
-                        dicts["pms_req_cfrom"],
-                        this.form.cfrom
+                      proxy.selectDictLabel(
+                        pms_req_cfrom,
+                        form.cfrom
                       )
                   }}</el-descriptions-item>
                   <el-descriptions-item label="类别">{{
-                      this.selectDictLabel(dicts["pms_req_type"], this.form.type)
+                      proxy.selectDictLabel(pms_req_type, form.type)
                   }}</el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                      this.form.owner_name
+                      form.owner_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                      this.form.creator_name
+                      form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                      this.form.create_time
+                      form.create_time
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="状态">{{
-                      this.selectDictLabel(
-                        dicts["sys_normal_disable"],
-                        this.form.status
-                      )
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="状态">
+                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                  </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                      this.form.reqs
+                      form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                      this.form.tcs
+                      form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                      this.form.bugs
+                      form.bugs
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="关联版本">{{ this.form.versions }}
+                  <el-descriptions-item label="关联版本">{{ form.versions }}
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -142,108 +136,102 @@
       </el-row>
     </div>
     <!-- 添加或修改对话框 -->
-    <add-req :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
+    <add-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
+      :updateMethod="updateRequirement" @submited="submited" @close="open = false">
     </add-req>
   </div>
 </template>
-<script>
-import { getRequirement, delRequirement } from "@/api/pms/requirement";
+<script setup name="RequirementInfo">
+import {
+  getRequirement,
+  updateRequirement,
+  delRequirement,
+} from "@/api/pms/requirement";
 import AddReq from "./components/AddReq";
 
-export default {
-  name: "RequirementInfo",
-  components: { AddReq },
-  data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-      "sys_priority_level",
-      "pms_req_cfrom",
-      "pms_req_type"
-    );
-    return {
-      id: undefined,
-      open: false,
-      title: "",
-      form: {},
-      dicts: dicts,
-      operType: "update",
-      loading: false,
-      activeName: "1",
-    };
-  },
-  methods: {
-    /** 获取需求详情 */
-    getInfo() {
-      this.loading = true;
-      const id = this.$route.params.id;
-      getRequirement(id).then((response) => {
-        this.form = response.data;
-        this.loading = false;
-      });
-    },
+const { proxy } = getCurrentInstance();
+const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } =
+  proxy.useDict(
+    "sys_normal_disable",
+    "sys_priority_level",
+    "pms_req_cfrom",
+    "pms_req_type"
+  );
 
-    /** 返回操作 */
-    handleReturn() {
-      const obj = { path: "/pms/requirement" };
-      this.$tab.closeOpenPage(obj);
-    },
+const data = reactive({
+  form: {},
+});
 
-    /** 修改操作 */
-    handleEdit() {
-      this.id = this.form.id;
-      this.open = true;
-      this.title = "修改需求";
-    },
+const { form } = toRefs(data);
 
-    /** 变更操作 */
-    handleChange() {
-      this.id = this.form.id;
-      this.open = true;
-      this.title = "变更需求";
-      this.operType = "change";
-    },
+const id = ref(null);
+const open = ref(false);
+const title = ref("");
+const operType = ref("update");
+const loading = ref(false);
+const activeName = ref("1");
 
-    /** 添加用例操作 */
-    handleAddCase() {
-      this.id = this.form.id;
-      this.open = true;
-      this.title = "添加用例";
-      this.operType = "addcase";
-    },
+/** 获取版本详情 */
+function getInfo() {
+  loading.value = true;
+  const id = proxy.$route.params.id;
+  getRequirement(id).then((response) => {
+    form.value = response.data;
+    loading.value = false;
+  });
+}
 
-    /** 关闭操作 */
-    handleClose() {
-      this.id = this.form.id;
-    },
+/** 返回操作 */
+function handleReturn() {
+  const obj = { path: "/pms/requirement" };
+  proxy.$tab.closeOpenPage(obj);
+}
 
-    /** 删除按钮操作 */
-    handleDelete() {
-      this.$modal
-        .confirm('是否确认删除需求编号为"' + this.form.id + '"的数据项?')
-        .then(() => {
-          return delRequirement(this.form.id);
-        })
-        .then(() => {
-          this.$modal.msgSuccess("删除成功");
-          this.handleReturn();
-        })
-        .catch(() => { });
-    },
+/** 修改操作 */
+function handleEdit() {
+  id.value = form.value.id;
+  open.value = true;
+  title.value = "修改需求";
+}
 
-    /** 添加/修改对象后触发事件 */
-    afterSumbit() {
-      this.getInfo();
-      this.open = false;
-    },
+/** 变更操作 */
+function handleChange(row) {
+  id.value = row.id || ids.value;
+  open.value = true;
+  title.value = "变更需求";
+  operType.value = "change";
+}
 
-    /** 关闭添加/修改对话框前触发事件 */
-    beforeClose() {
-      this.open = false;
-    },
-  },
-  mounted() {
-    this.getInfo();
-  },
-};
+/** 添加用例操作 */
+function handleAddCase(row) {
+  id.value = row.id || ids.value;
+  open.value = true;
+  title.value = "添加用例";
+  operType.value = "addcase";
+}
+
+/** 关闭操作 */
+function handleClose(row) {
+  id.value = row.id || ids.value;
+}
+
+/** 删除按钮操作 */
+function handleDelete() {
+  proxy.$modal
+    .confirm('是否确认删除版本编号为"' + form.value.id + '"的数据项?')
+    .then(() => {
+      return delVersion(form.value.id);
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("删除成功");
+      handleReturn();
+    })
+    .catch(() => { });
+}
+
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getInfo();
+}
+getInfo();
 </script>

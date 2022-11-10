@@ -1,5 +1,5 @@
 <template>
-    <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col>
@@ -96,8 +96,9 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确 定</el-button>
-                <el-button @click="cancel">取 消</el-button>
+                <el-button type="primary" @click="submit">确定</el-button>
+                <el-button type="warning" @click="reset">重置</el-button>
+                <el-button @click="emit('close')">取消</el-button>
             </div>
         </template>
     </y-dialog>
@@ -110,7 +111,15 @@ import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_priority_level, pms_req_cfrom, pms_req_type, sys_normal_disable } = proxy.useDict("sys_priority_level", "pms_req_cfrom", "pms_req_type", "sys_normal_disable");
+const { sys_priority_level, pms_req_cfrom, pms_req_type, sys_normal_disable } =
+    proxy.useDict(
+        "sys_priority_level",
+        "pms_req_cfrom",
+        "pms_req_type",
+        "sys_normal_disable"
+    );
+
+const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
     form: {},
@@ -122,38 +131,28 @@ const data = reactive({
         name: undefined,
     },
     rules: {
-        product: [
-            { required: true, message: "产品名称不能为空", trigger: "blur" },
-        ],
-        version: [
-            { required: true, message: "版本名称不能为空", trigger: "blur" },
-        ],
-        module: [
-            { required: true, message: "模块名称不能为空", trigger: "blur" },
-        ],
+        product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
+        version: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-        priority: [
-            { required: true, message: "优先级不能为空", trigger: "blur" },
-        ],
+        priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
         desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
         criteria: [
             { required: true, message: "验收标准不能为空", trigger: "blur" },
         ],
-    }
+    },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: Number, default: null },
-    open: { type: Boolean, default: false },
-    title: { type: String, default: "" },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
-})
+});
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
@@ -170,7 +169,7 @@ function changeModuleOptions(val) {
 }
 
 /** 打开对话框事件 */
-function beforeOpen() {
+function open() {
     switch (props.operType) {
         case "update":
             props.getMethod(props.id).then((res) => {
@@ -180,43 +179,36 @@ function beforeOpen() {
                 queryParams.module = form.model;
             });
         default:
-            form.value = {
-                status: "0",
-                priority: "0",
-            };
-            proxy.resetForm("addRef");
+            reset();
     }
 }
 
-function afterSumbit() {
-    proxy.$emit("afterSumbit");
-}
-
-function beforeClose() {
-    proxy.$emit("beforeClose");
+/** 重置Form方法 */
+function reset() {
+    form.value = {
+        status: "0",
+        priority: "0",
+    };
+    proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
 function submit() {
-    proxy.$refs['addRef'].validate((valid) => {
+    proxy.$refs["addRef"].validate((valid) => {
         if (valid) {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    afterSumbit();
+                    emit("submited");
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    afterSumbit();
+                    emit("submited");
                 });
             }
+            emit("close");
         }
     });
-}
-
-/** 关闭按钮事件 */
-function cancel() {
-    beforeClose();
 }
 </script>

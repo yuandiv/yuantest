@@ -1,6 +1,5 @@
 <template>
   <div class="app-container">
-
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
@@ -18,7 +17,6 @@
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
-
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
         <req-card></req-card>
@@ -28,7 +26,7 @@
             <h4><strong>模块描述</strong></h4>
           </div>
           <div class="card-body">
-            {{ this.form.desc }}
+            {{ form.desc }}
           </div>
         </el-card>
         <br />
@@ -37,7 +35,7 @@
             <h4><strong>备注信息</strong></h4>
           </div>
           <div class="card-body">
-            {{ this.form.remark }}
+            {{ form.remark }}
           </div>
         </el-card>
       </el-col>
@@ -49,40 +47,37 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="模块名称">{{
-                    this.form.name
+                    form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                    this.form.product_name
+                    form.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父模块">{{
-                    this.form.parent_name
+                    form.parent_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                    this.form.creator_name
+                    form.creator_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                    this.form.create_time
+                    form.create_time
                 }}</el-descriptions-item>
-                <el-descriptions-item label="状态">{{
-                    this.selectDictLabel(
-                      dicts["sys_normal_disable"],
-                      this.form.status
-                    )
-                }}</el-descriptions-item>
+                <el-descriptions-item label="状态">
+                  <dict-tag :options="sys_normal_disable" :value="form.status" />
+                </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联模块">{{
-                    this.form.reqs
+                    form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                    this.form.tcs
+                    form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                    this.form.bugs
+                    form.bugs
                 }}</el-descriptions-item>
-                <el-descriptions-item label="关联版本">{{ this.form.versions }}
+                <el-descriptions-item label="关联版本">{{ form.versions }}
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
@@ -100,95 +95,77 @@
       </el-col>
 
       <!-- 添加或修改对话框 -->
-      <add-mod :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-        @beforeClose="beforeClose">
+      <add-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule"
+        :updateMethod="updateModule" @submited="submited" @close="open = false">
       </add-mod>
     </el-row>
   </div>
 </template>
 
-<script>
-import { getModule, delModule } from "@/api/pms/module";
+<script setup name="ModuleInfo">
+import { getModule, updateModule, delModule } from "@/api/pms/module";
 import ReqCard from "@/views/pms/requirement/components/ReqCard";
 import AddMod from "./components/AddMod";
 
-export default {
-  name: "ModuleInfo",
-  components: { AddMod, ReqCard },
-  data() {
-    const dicts = this.useDict(
-      "sys_normal_disable",
-      "sys_priority_level",
-      "pms_req_cfrom",
-      "pms_req_type"
-    );
-    return {
-      id: undefined,
-      open: false,
-      title: "",
-      form: {},
-      dicts: dicts,
-      operType: "update",
-      loading: true,
-      activeName: "1",
-    };
-  },
-  methods: {
-    /** 获取模块详情 */
-    getInfo() {
-      this.loading = true;
-      const id = this.$route.params.id;
-      getModule(id).then((response) => {
-        this.form = response.data;
-        this.loading = false;
-      });
-    },
+const { proxy } = getCurrentInstance();
+const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
-    /**Card更多事件 */
-    handleMoreSelect() {
-      console.log("handleMore");
-    },
+const id = ref(undefined);
+const open = ref(false);
+const title = ref("");
+const operType = ref("update");
+const loading = ref(true);
+const activeName = ref("1");
 
-    /** 返回按钮操作 */
-    handleReturn() {
-      const obj = { path: "/pms/module" };
-      this.$tab.closeOpenPage(obj);
-    },
+const data = reactive({
+  form: {}
+})
+const { form } = toRefs(data);
 
-    /** 修改按钮操作 */
-    handleEdit() {
-      this.id = this.form.id
-      this.open = true;
-      this.title = "修改模块";
-    },
+/** 获取模块详情 */
+function getInfo() {
+  loading.value = true;
+  const id = proxy.$route.params.id;
+  getModule(id).then((response) => {
+    form.value = response.data;
+    loading.value = false;
+  });
+}
 
-    /** 删除按钮操作 */
-    handleDelete() {
-      this.$modal
-        .confirm('是否确认删除模块编号为"' + ids + '"的数据项? 若确认删除，该模块关联信息也将被删除！')
-        .then(() => {
-          return delModule(this.form.id);
-        })
-        .then(() => {
-          this.$modal.msgSuccess("删除成功");
-          this.handleReturn()
-        })
-        .catch(() => { });
-    },
+/** 返回按钮操作 */
+function handleReturn() {
+  const obj = { path: "/pms/module" };
+  proxy.$tab.closeOpenPage(obj);
+}
 
-    /** 添加/修改对象后触发事件 */
-    afterSumbit() {
-      this.getInfo();
-      this.open = false;
-    },
+/** 修改按钮操作 */
+function handleEdit() {
+  id.value = form.value.id;
+  open.value = true;
+  title.value = "修改模块";
+}
 
-    /** 关闭添加/修改对话框前触发事件 */
-    beforeClose() {
-      this.open = false;
-    },
-  },
-  mounted() {
-    this.getInfo();
-  },
-};
+/** 删除按钮操作 */
+function handleDelete() {
+  proxy.$modal
+    .confirm(
+      '是否确认删除模块编号为"' +
+      ids +
+      '"的数据项? 若确认删除，该模块关联信息也将被删除！'
+    )
+    .then(() => {
+      return delModule(form.value.id);
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("删除成功");
+      handleReturn();
+    })
+    .catch(() => { });
+}
+
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getInfo();
+}
+getInfo();
 </script>

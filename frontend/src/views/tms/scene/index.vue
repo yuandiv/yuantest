@@ -7,61 +7,61 @@
       </el-form-item>
 
       <el-form-item label="场景类型" prop="type">
-        <el-input v-model="query  Params.type" placeholder="请输入场景类型" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.type" placeholder="请输入场景类型" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="场景状态" prop="status">
-        <el-select v-model="qu  eryParams.status" placeholder="请选择场景状态" clearable>
-          <el-option v-for="dict in sy  s_normal_disabl  e" :key="dict.value" :label="dict.label" :value="dict.value" />
+        <el-select v-model="queryParams.status" placeholder="请选择场景状态" clearable>
+          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker v-model="dateR  ange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-        <el-button icon="Refresh" @click="r  esetQuery">重置</el-button>
+        <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <!--对象操作-->
-    <el-row :gutter="10  " class="mb8">
-      <el-col :span="1  .5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="[  'ptms:product:add']">新增</el-button>
-      </el-col>
-      <el-col :span="  1.5">
-        <el-button type="success" plain icon="Edit" :disabled="sin  gle" @click="handleUpdate"
-          v-hasPermi="[  'ptms:pr  oduct:edit']">修改</el-button>
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['ptms:product:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="  multiple  " @click="handleDelete"
-          v-hasPermi="['ptms:  product:remove']">删除</el-button>
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['ptms:product:edit']">修改</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="sh  owSearch" @queryTable="getList" :columns="c  olumns"></right-toolbar>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['ptms:product:remove']">删除</el-button>
+      </el-col>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="  loading" :data="produc  tList" @selection-change="handle  SelectionChange">
+    <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="场景编号" width="100" align="center" prop="number" v-if="columns[  0].visible" sortable />
-      <el-table-column label="场景名称" align="center" prop="name" v-if="co  lumns[1].vis  ible" :show-overflow-tooltip="tru  e"
+      <el-table-column label="场景编号" width="100" align="center" prop="number" v-if="columns[0].visible" sortable />
+      <el-table-column label="场景名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="tru  e"
         sortable />
-      <el-table-column label="场景类型" align="center" prop="type" v-if="column  s[2].visible" sortable>
+      <el-table-column label="场景类型" align="center" prop="type" v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="  ptms_product_type" :value="sc  ope.row.t  ype" />
+          <dict-tag :options="ptms_product_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="版本统计" align="center" v-if="columns[3].visible" :show-overflow-tooltip="t  rue" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-version/index/' + scope.row.id" class="link-type">
-            <span>{{ sco  pe.row.fieldCount }}</span>
+            <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
       <el-table-column label="迭代统计" align="center" v-if="columns[4].visible" :show-overflow-tooltip="tr  ue" sortable>
         <template #default="scope">
-          <router-link :to="'/stms/product-it  erate/index/' + scope.row.id" class="link-type">
-            <span>{{ scop  e.row.fieldCount }}</span>
+          <router-link :to="'/stms/product-iterate/index/' + scope.row.id" class="link-type">
+            <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
