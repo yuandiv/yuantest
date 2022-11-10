@@ -196,7 +196,7 @@ function handleEdit() {
 
 /** 变更操作 */
 function handleChange(row) {
-  id.value = row.id || ids.value;
+  id.value = row.id;
   open.value = true;
   title.value = "变更需求";
   operType.value = "change";
@@ -204,7 +204,7 @@ function handleChange(row) {
 
 /** 添加用例操作 */
 function handleAddCase(row) {
-  id.value = row.id || ids.value;
+  id.value = row.id;
   open.value = true;
   title.value = "添加用例";
   operType.value = "addcase";
@@ -212,7 +212,7 @@ function handleAddCase(row) {
 
 /** 关闭操作 */
 function handleClose(row) {
-  id.value = row.id || ids.value;
+  id.value = row.id;
 }
 
 /** 删除按钮操作 */
@@ -220,7 +220,7 @@ function handleDelete() {
   proxy.$modal
     .confirm('是否确认删除版本编号为"' + form.value.id + '"的数据项?')
     .then(() => {
-      return delVersion(form.value.id);
+      return delRequirement(form.value.id);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

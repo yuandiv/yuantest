@@ -118,8 +118,8 @@ const loading = ref(true);
 const activeName = ref("1");
 
 const data = reactive({
-  form: {}
-})
+  form: {},
+});
 const { form } = toRefs(data);
 
 /** 获取模块详情 */
@@ -150,7 +150,7 @@ function handleDelete() {
   proxy.$modal
     .confirm(
       '是否确认删除模块编号为"' +
-      ids +
+      form.value.id +
       '"的数据项? 若确认删除，该模块关联信息也将被删除！'
     )
     .then(() => {
