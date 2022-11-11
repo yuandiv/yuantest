@@ -99,9 +99,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-case :id="id" :open="open" :title="title" :operType="operType" :getMethod="getTestCase"
-      :addMethod="addTestCase" :updateMethod="updateTestCase" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-case>
+    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
+      :addMethod="addTestCase" :updateMethod="updateTestCase" @submited="submited" @close="open = false">
+    </au-case>
   </div>
 </template>
 
@@ -113,7 +113,7 @@ import {
   updateTestCase,
   delTestCase,
 } from "@/api/tms/testcase";
-import AddCase from "./AddCase";
+import AuCase from "./AuCase";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -169,7 +169,7 @@ const props = defineProps({
 });
 
 /** 查询列表 */
-function getList () {
+function getList() {
   loading.value = true;
   listTestCase(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
@@ -227,20 +227,15 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
+function submited() {
   getList();
-  open.value = false;
 }
 
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
-}
-
+/** Expose方法 */
 defineExpose({
   handleQuery,
 });

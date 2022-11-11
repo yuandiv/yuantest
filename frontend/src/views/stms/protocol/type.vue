@@ -94,9 +94,10 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-proto :id="id" :open="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
-      :updateMethod="updateType" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <add-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
+      :updateMethod="updateType" @submited="submited" @close="open = false">
     </add-proto>
+
 
     <!-- 导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -248,7 +249,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 /** 返回按钮操作 */
 function handleClose() {
@@ -279,8 +280,8 @@ const handleFileSuccess = (response, file, fileList) => {
   proxy.$refs["uploadRef"].handleRemove(file);
   proxy.$alert(
     "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-      response.msg +
-      "</div>",
+    response.msg +
+    "</div>",
     "导入结果",
     { dangerouslyUseHTMLString: true }
   );
@@ -307,13 +308,8 @@ function handleRefreshCache() {
   });
 }
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
+function submited() {
   getList();
-  open.value = false;
-}
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
 }
 getList();
 </script>

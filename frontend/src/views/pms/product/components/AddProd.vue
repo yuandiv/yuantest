@@ -100,7 +100,7 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.product = form.product;
+        queryParams.value.product = form.value.product;
       });
     default:
       reset()

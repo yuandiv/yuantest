@@ -156,16 +156,16 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-    queryParams.product = val;
-    form.version = undefined;
-    form.module = undefined;
-    form.parent = undefined;
+    queryParams.value.product = val;
+    form.value.version = undefined;
+    form.value.module = undefined;
+    form.value.parent = undefined;
 }
 
 /** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
-    queryParams.module = val;
-    form.parent = undefined;
+    queryParams.value.module = val;
+    form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */
@@ -174,9 +174,9 @@ function open() {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.product = form.product;
-                queryParams.version = form.version;
-                queryParams.module = form.model;
+                queryParams.value.product = form.value.product;
+                queryParams.value.version = form.value.version;
+                queryParams.value.module = form.value.model;
             });
         default:
             reset();

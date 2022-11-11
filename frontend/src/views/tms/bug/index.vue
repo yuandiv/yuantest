@@ -106,9 +106,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-bug :id="id" :open="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addProductBug"
-      :updateMethod="updateBug" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-bug>
+    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addProductBug"
+      :updateMethod="updateBug" @submited="submited" @close="open = false">
+    </au-bug>
   </div>
 </template>
 
@@ -121,7 +121,7 @@ import {
   delBug,
 } from "@/api/tms/bug";
 import { listProduct } from "@/api/pms/product";
-import AddBug from "./components/AddBug";
+import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -236,18 +236,12 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
+function submited() {
   getList();
-  open.value = false;
-}
-
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
 }
 getList();
 </script>

@@ -22,24 +22,24 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <div v-if="this.form.precondition">
+          <div v-if="form.precondition">
             <el-card>
               <div class="card-header">
                 <h4><strong>预置条件</strong></h4>
               </div>
               <div class="card-body">
-                {{ this.form.precondition }}
+                {{ form.precondition }}
               </div>
             </el-card>
             <br />
           </div>
-          <div v-if="this.form.params">
+          <div v-if="form.params">
             <el-card>
               <div class="card-header">
                 <h4><strong>自动化参数</strong></h4>
               </div>
               <div class="card-body">
-                {{ this.form.params }}
+                {{ form.params }}
               </div>
             </el-card>
             <br />
@@ -49,7 +49,7 @@
               <h4><strong>用例步骤</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.steps }}
+              {{ form.steps }}
             </div>
           </el-card>
           <br />
@@ -58,7 +58,7 @@
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
-              {{ this.form.remark }}
+              {{ form.remark }}
             </div>
           </el-card>
         </el-col>
@@ -70,56 +70,50 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="用例编号">{{
-                      this.form.number
+                      form.number
                   }}</el-descriptions-item>
                   <el-descriptions-item label="用例名称">{{
-                      this.form.name
+                      form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                      this.form.product_name
+                      form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                      this.form.module_name
+                      form.module_name
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="用例类型">{{
-                      this.selectDictLabel(dicts["tms_tc_type"], this.form.type)
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="用例级别">{{
-                      this.selectDictLabel(
-                        dicts["sys_priority_level"],
-                        this.form.level
-                      )
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="适用阶段">{{
-                      this.selectDictLabel(dicts["tms_tc_stage"], this.form.stage)
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="是否可自动化">{{
-                      this.selectDictLabel(dicts["sys_yes_no"], this.form.isauto)
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="用例类型">
+                    <dict-tag :options="tms_tc_type" :value="form.type" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="用例级别">
+                    <dict-tag :options="sys_priority_level" :value="form.level" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="适用阶段">
+                    <dict-tag :options="tms_tc_stage" :value="form.stage" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="是否可自动化">
+                    <dict-tag :options="sys_yes_no" :value="form.isauto" />
+                  </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                      this.form.creator_name
+                      form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                      this.form.create_time
+                      form.create_time
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="状态">{{
-                      this.selectDictLabel(
-                        dicts["sys_normal_disable"],
-                        this.form.status
-                      )
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="状态">
+                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                  </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                      this.form.reqs
+                      form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                      this.form.tcs
+                      form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                      this.form.bugs
+                      form.bugs
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -139,88 +133,85 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <add-case :id="id" :open="open" :dicts="dicts" :title="title" :operType="operType" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
-    </add-case>
+    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
+      :updateMethod="updateTestCase" @submited="submited" @close="open = false">
+    </au-case>
   </div>
 </template>
-<script>
+
+<script setup name="TestCaseInfo">
+
 import { getTestCase, delTestCase } from "@/api/tms/testcase";
-import AddCase from "./components/AddCase";
+import AuCase from "./components/AuCase";
 
-export default {
-  name: "TestCaseInfo",
-  components: { AddCase },
-  data() {
-    const dicts = this.useDict(
-      "tms_tc_type",
-      "tms_tc_stage",
-      "sys_yes_no",
-      "sys_priority_level",
-      "sys_normal_disable"
-    );
-    return {
-      id: null,
-      form: {},
-      open: false,
-      title: "",
-      dicts: dicts,
-      operType: "update",
-      loading: false,
-      activeName: "1",
-    };
-  },
-  methods: {
-    /** 获取用例详情 */
-    getInfo() {
-      this.loading = true;
-      const id = this.$route.params.id;
-      getTestCase(id).then((response) => {
-        this.form = response.data;
-        this.loading = false;
-      });
-    },
+const { proxy } = getCurrentInstance();
+const {
+  sys_normal_disable,
+  sys_priority_level,
+  tms_tc_type,
+  tms_tc_stage,
+  sys_yes_no,
+} = proxy.useDict(
+  "sys_normal_disable",
+  "sys_priority_level",
+  "tms_tc_type",
+  "tms_tc_stage",
+  "sys_yes_no"
+);
 
-    /** 返回操作 */
-    handleReturn() {
-      const obj = { path: "/tms/testcase" };
-      this.$tab.closeOpenPage(obj);
-    },
+const id = ref(null);
+const open = ref(false);
+const title = ref("");
+const loading = ref(false);
+const operType = ref("update");
+const activeName = ref("1");
 
-    /** 修改操作 */
-    handleEdit() {
-      this.id = this.form.id;
-      this.open = true;
-      this.title = "修改用例";
-    },
+const data = reactive({
+  form: {},
+});
 
-    /** 关闭操作 */
-    handleClose() {
-      this.id = this.form.id;
-    },
+const { form } = toRefs(data);
 
-    /** 删除按钮操作 */
-    handleDelete() {
-      this.$modal
-        .confirm('是否确认删除用例编号为"' + this.form.id + '"的数据项?')
-        .then(() => {
-          return delTestCase(this.form.id);
-        })
-        .then(() => {
-          this.$modal.msgSuccess("删除成功");
-          this.handleReturn();
-        })
-        .catch(() => { });
-    },
+/** 获取缺陷详情 */
+function getInfo() {
+  loading.value = true;
+  const id = proxy.$route.params.id;
+  getTestCase(id).then((response) => {
+    form.value = response.data;
+    loading.value = false;
+  });
+}
 
-    /** 添加/修改对象后触发事件 */
-    afterSumbit() {
-      this.getInfo();
-      this.open = false;
-    },
-  },
-  mounted() {
-    this.getInfo();
-  },
-};
+/** 返回操作 */
+function handleReturn() {
+  const obj = { path: "/tms/testcase" };
+  proxy.$tab.closeOpenPage(obj);
+}
+
+/** 修改操作 */
+function handleEdit() {
+  id.value = form.value.id;
+  open.value = true;
+  title.value = "修改用例";
+}
+
+/** 删除按钮操作 */
+function handleDelete() {
+  proxy.$modal
+    .confirm('是否确认删除用例编号为"' + form.value.number + '"的数据项?')
+    .then(() => {
+      return delTestCase(form.value.id);
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("删除成功");
+      handleReturn();
+    })
+    .catch(() => { });
+}
+
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getInfo();
+}
+getInfo();
 </script>

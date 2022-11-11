@@ -179,25 +179,6 @@ function handleEdit(row) {
   title.value = "修改产品";
 }
 
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm(
-      '是否确认删除产品编号为"' +
-      ids +
-      '"的数据项? 若确认删除，该模块关联信息也将被删除！'
-    )
-    .then(() => {
-      return delModule(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
-}
-
 /** 添加/修改对象后触发事件 */
 function submited() {
   getList();

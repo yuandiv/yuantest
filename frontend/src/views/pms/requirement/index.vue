@@ -244,7 +244,7 @@ function handleDelete(row) {
       '"的数据项? 若确认删除，该需求关联信息也将被删除！'
     )
     .then(() => {
-      return delModule(ids);
+      return delRequirement(ids);
     })
     .then(() => {
       getList();

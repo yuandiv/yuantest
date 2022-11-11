@@ -1,7 +1,6 @@
 <template>
     <div>
-        <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px"
-            append-to-body>
+        <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
             <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
                 <el-row>
                     <el-col :span="24">
@@ -115,8 +114,9 @@
             </el-form>
             <template #footer>
                 <div class="dialog-footer">
-                    <el-button type="primary" @click="submit">确 定</el-button>
-                    <el-button @click="cancel">取 消</el-button>
+                    <el-button type="primary" @click="submit">确定</el-button>
+                    <el-button type="warning" @click="reset">重置</el-button>
+                    <el-button @click='emit("close")'>取消</el-button>
                 </div>
             </template>
         </y-dialog>
@@ -141,6 +141,8 @@ const { sys_job_group, sys_job_status, sys_yes_no, sys_job_type } =
         "sys_yes_no",
         "sys_job_type"
     );
+
+const emit = defineEmits(['submited', 'close'])
 
 const openCron = ref(false);
 const expression = ref("");
@@ -190,26 +192,23 @@ function crontabFill(value) {
 }
 
 /** 打开对话框事件 */
-function beforeOpen() {
+function open() {
     switch (props.operType) {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
             });
         default:
-            form.value = {
-                status: "0",
-            };
-            proxy.resetForm("addRef");
+            reset()
     }
 }
 
-function afterSumbit() {
-    proxy.$emit("afterSumbit");
-}
-
-function beforeClose() {
-    proxy.$emit("beforeClose");
+/** 重置Form方法 */
+function reset() {
+    form.value = {
+        status: "0",
+    };
+    proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
@@ -219,14 +218,15 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    afterSumbit();
+                    emit('submited')
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    afterSumbit();
+                    emit('submited')
                 });
             }
+            emit('close')
         }
     });
 }
@@ -234,11 +234,6 @@ function submit() {
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
     queryParams.value.product = val;
-}
-
-/** 关闭按钮事件 */
-function cancel() {
-    beforeClose();
 }
 </script>
   

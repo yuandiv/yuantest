@@ -9,7 +9,7 @@
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择执行状态" clearable style="width: 240px">
-          <el-option v-for="dict in   sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option v-for="dict in sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
@@ -78,6 +78,7 @@
 </template>
 
 <script setup name="JobLog">
+
 import { listJob } from "@/api/tms/job";
 import { listJobLog, delJobLog } from "@/api/tms/log";
 
@@ -114,7 +115,7 @@ const data = reactive({
   },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams } = toRefs(data);
 const { sys_job_status, sys_job_group } = proxy.useDict(
   "sys_job_status",
   "sys_job_group"
@@ -154,20 +155,6 @@ function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
-
-// 更多操作触发
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleTestLog":
-      handleTestLog(row);
-      break;
-    case "handleDelete":
-      handleDelete(row);
-      break;
-    default:
-      break;
-  }
 }
 
 /** 删除按钮操作 */

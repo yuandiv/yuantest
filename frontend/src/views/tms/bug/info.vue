@@ -9,23 +9,11 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="warning"
-            plain
-            icon="Edit"
-            @click="handleEdit"
-            v-hasPermi="['pms:req:edit']"
-            >修改
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button
-            type="danger"
-            plain
-            icon="Delete"
-            @click="handleDelete"
-            v-hasPermi="['pms:req:remove']"
-            >删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
           </el-button>
         </el-col>
       </el-row>
@@ -60,56 +48,56 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="缺陷编号">{{
-                    form.number
+                      form.number
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷名称">{{
-                    form.name
+                      form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                    form.product_name
+                      form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                    form.module_name
+                      form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="影响版本">{{
-                    form.impactVer_name
+                      form.impactVer_name
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="缺陷类型">{{
-                    proxy.selectDictLabel(tms_bug_type, form.type)
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="严重性">{{
-                    proxy.selectDictLabel(sys_gravity_level, form.gravity)
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="优先级">{{
-                    proxy.selectDictLabel(sys_priority_level, form.priority)
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="缺陷类型">
+                    <dict-tag :options="tms_bug_type" :value="form.type" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="严重性">
+                    <dict-tag :options="sys_gravity_level" :value="form.gravity" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="优先级">
+                    <dict-tag :options="sys_priority_level" :value="form.priority" />
+                  </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
-                    form.expClosedTime
+                      form.expClosedTime
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="是否线上缺陷">{{
-                    proxy.selectDictLabel(sys_yes_no, form.isOnline)
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="是否线上缺陷">
+                    <dict-tag :options="sys_yes_no" :value="form.isOnline" />
+                  </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                    form.creator_name
+                      form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                    form.create_time
+                      form.create_time
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="状态">{{
-                    proxy.selectDictLabel(sys_normal_disable, form.status)
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="状态">
+                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                  </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                    form.reqs
+                      form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                    form.tcs
+                      form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                    form.bugs
+                      form.bugs
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -129,20 +117,15 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <add-bug
-      :id="id"
-      :open="open"
-      :title="title"
-      :operType="operType"
-      @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose"
-    >
-    </add-bug>
+    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :updateMethod="updateBug"
+      @submited="submited" @close="open = false">
+    </au-bug>
   </div>
 </template>
+
 <script setup name="BugInfo">
 import { getBug, delBug } from "@/api/tms/bug";
-import AddBug from "./components/AddBug";
+import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -206,17 +189,12 @@ function handleDelete() {
       proxy.$modal.msgSuccess("删除成功");
       handleReturn();
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
+function submited() {
   getList();
-  open.value = false;
-}
-
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
   open.value = false;
 }
 getInfo();

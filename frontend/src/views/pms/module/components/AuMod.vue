@@ -69,7 +69,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AddMod">
+<script setup name="AuMod">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listUser } from "@/api/system/user";
@@ -106,7 +106,7 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
-  form.parent = undefined;
+  form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */
@@ -115,7 +115,7 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.product = form.product;
+        queryParams.value.product = form.value.product;
       });
     default:
       reset()

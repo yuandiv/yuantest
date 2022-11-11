@@ -1,5 +1,5 @@
 <template>
-    <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
@@ -94,29 +94,32 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确 定</el-button>
-                <el-button @click="cancel">取 消</el-button>
+                <el-button type="primary" @click="submit">确定</el-button>
+                <el-button type="warning" @click="reset">重置</el-button>
+                <el-button @click='emit("close")'>取消</el-button>
             </div>
         </template>
     </y-dialog>
 </template>
 
-<script setup name="AddField">
+<script setup name="AuField">
 import { listType as listProtocolType } from "@/api/stms/protocol/type";
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
 
+const emit = defineEmits(['submited', 'close'])
+
 const data = reactive({
     form: {},
     queryParams: {
-        protocol: undefined,
+        page: 1,
+        limit: 10,
         name: undefined,
         sdx: undefined,
         desc: undefined,
         status: undefined,
-        page: 1,
-        limit: 10,
+        protocol: undefined,
     },
     rules: {
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
@@ -145,34 +148,30 @@ const props = defineProps({
 });
 
 /** 打开对话框事件 */
-function beforeOpen() {
+function open() {
     switch (props.operType) {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.product = form.product;
-                queryParams.version = form.version;
-                queryParams.module = form.model;
+                queryParams.value.protocol = form.value.protocol;
             });
         default:
-            form.value = {
-                isjx: "Y",
-                istl: "N",
-                issx: "N",
-                sort: 0,
-                status: "0",
-            };
-            proxy.resetForm("addRef");
+            reset()
     }
 }
 
-function afterSumbit() {
-    proxy.$emit("afterSumbit");
+/** 重置Form方法 */
+function reset() {
+    form.value = {
+        isjx: "Y",
+        istl: "N",
+        issx: "N",
+        sort: 0,
+        status: "0",
+    };
+    proxy.resetForm("addRef");
 }
 
-function beforeClose() {
-    proxy.$emit("beforeClose");
-}
 
 /** 提交按钮事件 */
 function submit() {
@@ -181,20 +180,16 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    afterSumbit();
+                    emit('submited')
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    afterSumbit();
+                    emit('submited')
                 });
             }
+            emit('close')
         }
     });
-}
-
-/** 关闭按钮事件 */
-function cancel() {
-    beforeClose();
 }
 </script>

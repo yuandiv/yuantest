@@ -83,9 +83,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule" :addMethod="addModule"
+    <au-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule" :addMethod="addModule"
       :updateMethod="updateModule" @submited="submited" @close="open = false">
-    </add-mod>
+    </au-mod>
   </div>
 </template>
 
@@ -98,7 +98,7 @@ import {
   delModule,
 } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
-import AddMod from "./components/AddMod";
+import AuMod from "./components/AuMod";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

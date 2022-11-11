@@ -83,15 +83,12 @@
                   <el-descriptions-item label="父需求">{{
                       form.parent_name
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="来源">{{
-                      proxy.selectDictLabel(
-                        pms_req_cfrom,
-                        form.cfrom
-                      )
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="类别">{{
-                      proxy.selectDictLabel(pms_req_type, form.type)
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="来源">
+                    <dict-tag :options="pms_req_cfrom" :value="form.cfrom" />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="类别">
+                    <dict-tag :options="pms_req_type" :value="form.type" />
+                  </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
                       form.owner_name
                   }}</el-descriptions-item>
@@ -218,7 +215,7 @@ function handleClose(row) {
 /** 删除按钮操作 */
 function handleDelete() {
   proxy.$modal
-    .confirm('是否确认删除版本编号为"' + form.value.id + '"的数据项?')
+    .confirm('是否确认删除需求编号为"' + form.value.id + '"的数据项?')
     .then(() => {
       return delRequirement(form.value.id);
     })

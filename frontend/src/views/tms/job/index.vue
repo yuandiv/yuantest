@@ -103,8 +103,9 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
-    <au-job :id="id" :open="open" :title="title" :operType="operType" :getMethod="getJob" :addMethod="addJob"
-      :updateMethod="updateJob" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <!-- 添加或修改对话框 -->
+    <au-job :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getJob" :addMethod="addJob"
+      :updateMethod="updateJob" @submited="submited" @close="open = false">
     </au-job>
 
     <!-- 任务日志详细 -->
@@ -190,15 +191,9 @@ const data = reactive({
     group: undefined,
     status: undefined,
   },
-  rules: {
-    name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
-    group: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
-    cases: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    env: [{ required: true, message: "执行环境不能为空", trigger: "blur" }],
-  },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
 /** 查询定时任务列表 */
 function getList() {
@@ -319,16 +314,9 @@ function handleDelete(row) {
 }
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
-  open.value = false;
+function submited() {
   getList();
 }
-
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
-}
-
 getList();
 </script>
 

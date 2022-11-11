@@ -109,10 +109,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-field :id="id" :open="open" :title="title" :operType="operType" :getMethod="getProtocolField"
-      :addMethod="addProtocolField" :updateMethod="updateProtocolField" @afterSumbit="afterSumbit"
-      @beforeClose="beforeClose">
-    </add-field>
+    <au-field :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getField" :addMethod="addField"
+      :updateMethod="updateField" @submited="submited" @close="open = false">
+    </au-field>
 
     <!--导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -148,13 +147,13 @@
 import { getToken, tokenKey } from "@/utils/auth";
 import { listType as listProtocolType } from "@/api/stms/protocol/type";
 import {
-  listField as listProtocolField,
-  getField as getProtocolField,
-  delField as delProtocolField,
-  addField as addProtocolField,
-  updateField as updateProtocolField,
+  listField,
+  getField,
+  delField,
+  addField,
+  updateField,
 } from "@/api/stms/protocol/field";
-import AddField from "./components/AddField"
+import AuField from "./components/AuField"
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict(
@@ -224,7 +223,7 @@ const { queryParams } = toRefs(data);
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
-  listProtocolField(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
+  listField(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
     fieldList.value = response.data;
     total.value = response.total;
     loading.value = false;
@@ -268,7 +267,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除字段编号为"' + ids + '"的字段项？')
     .then(function () {
-      return delProtocolField(ids);
+      return delField(ids);
     })
     .then(() => {
       getList();
@@ -327,13 +326,9 @@ function handleExport() {
   );
 }
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
+function submited() {
   getList();
-  open.value = false;
 }
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
-}
+
 getList();
 </script>

@@ -95,9 +95,9 @@
       </el-col>
 
       <!-- 添加或修改对话框 -->
-      <add-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule"
+      <au-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule"
         :updateMethod="updateModule" @submited="submited" @close="open = false">
-      </add-mod>
+      </au-mod>
     </el-row>
   </div>
 </template>
@@ -105,7 +105,7 @@
 <script setup name="ModuleInfo">
 import { getModule, updateModule, delModule } from "@/api/pms/module";
 import ReqCard from "@/views/pms/requirement/components/ReqCard";
-import AddMod from "./components/AddMod";
+import AuMod from "./components/AuMod";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

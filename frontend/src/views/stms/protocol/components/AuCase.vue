@@ -1,5 +1,5 @@
 <template>
-  <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+  <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
     <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col :span="12">
@@ -20,7 +20,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.field, form.field_name)
                 : []
-            " :getOptions="listProtocolField" type="api" />
+            " :getOptions="listField" type="api" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -122,21 +122,24 @@
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button type="primary" @click="submit">确 定</el-button>
-        <el-button @click="cancel">取 消</el-button>
+        <el-button type="primary" @click="submit">确定</el-button>
+        <el-button type="warning" @click="reset">重置</el-button>
+        <el-button @click='emit("close")'>取消</el-button>
       </div>
     </template>
   </y-dialog>
 </template>
 
-<script setup name="AddCase">
+<script setup name="AuCase">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
-import { listField as listProtocolField } from "@/api/stms/protocol/field"
+import { listField } from "@/api/stms/protocol/field"
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
+
+const emit = defineEmits(['submited', 'close'])
 
 const data = reactive({
   form: {},
@@ -161,9 +164,7 @@ const data = reactive({
     module: [
       { required: true, message: "模块名称不能为空", trigger: "blur" },
     ],
-    type: [
-      { required: true, message: "用例类型不能为空", trigger: "blur" },
-    ],
+    type: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
     level: [{ required: true, message: "用例级别不能为空", trigger: "blur" }],
     stage: [{ required: true, message: "适用阶段不能为空", trigger: "blur" }],
     isauto: [
@@ -190,44 +191,41 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-  queryParams.product = val;
-  form.version = undefined;
-  form.module = undefined;
-  form.parent = undefined;
+  queryParams.value.product = val;
+  form.value.version = undefined;
+  form.value.module = undefined;
+  form.value.parent = undefined;
 }
 
 /** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
-  queryParams.module = val;
-  form.parent = undefined;
+  queryParams.value.value.module = val;
+  form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */
-function beforeOpen() {
+function open() {
   switch (props.operType) {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.product = form.product;
-        queryParams.version = form.version;
-        queryParams.module = form.model;
+        queryParams.value.product = form.value.product;
+        queryParams.value.version = form.value.version;
+        queryParams.value.module = form.value.model;
       });
     default:
-      form.value = {
-        isauto: "Y",
-        status: "0",
-        priority: "0",
-      };
-      proxy.resetForm("addRef");
+      reset()
   }
 }
 
-function afterSumbit() {
-  proxy.$emit("afterSumbit");
-}
-
-function beforeClose() {
-  proxy.$emit("beforeClose");
+/** 重置Form方法 */
+function reset() {
+  form.value = {
+    isauto: "Y",
+    status: "0",
+    priority: "0",
+  };
+  proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
@@ -237,20 +235,16 @@ function submit() {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          afterSumbit();
+          emit('submited')
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          afterSumbit();
+          emit('submited')
         });
       }
+      emit('close')
     }
   });
-}
-
-/** 关闭按钮事件 */
-function cancel() {
-  beforeClose();
 }
 </script>

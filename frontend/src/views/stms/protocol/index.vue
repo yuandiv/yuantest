@@ -68,8 +68,9 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <add-mod :open="open" :title="title" :addMethod="addModule" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
-    </add-mod>
+    <au-mod :id="id" v-model="open" :title="title" :operType="operType" :addMethod="addModule" @submited="submited"
+      @close="open = false">
+    </au-mod>
   </div>
 </template>
 
@@ -80,7 +81,7 @@ import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
 import Testcase from "./components/Testcase";
-import AddMod from "@/views/pms/module/components/AddMod";
+import AuMod from "@/views/pms/module/components/AuMod";
 
 const { proxy } = getCurrentInstance();
 
@@ -199,15 +200,10 @@ function handleAddModule() {
 }
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
-  open.value = false;
+function submited() {
   refreshTreeNodes();
 }
 
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
-}
 initTreeNodes();
 </script>
 
