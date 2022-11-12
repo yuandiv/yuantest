@@ -124,7 +124,7 @@
 </template>
 
 <script setup name="BugInfo">
-import { getBug, delBug } from "@/api/tms/bug";
+import { getBug, updateBug, delBug } from "@/api/tms/bug";
 import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();

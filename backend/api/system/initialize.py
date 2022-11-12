@@ -138,9 +138,9 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": 1,
                 "id": 12,
-                "name": "任务状态",
-                "type": "sys_job_status",
-                "remark": "系统任务状态列表"
+                "name": "任务类型",
+                "type": "sys_job_type",
+                "remark": "任务类型列表"
             },
             {
                 "dept_belong_id": 1,
@@ -148,6 +148,16 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": 1,
                 "id": 13,
+                "name": "任务分组",
+                "type": "sys_job_group",
+                "remark": "系统任务分组列表"
+            },
+            {
+                "dept_belong_id": 1,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": 1,
+                "id": 14,
                 "name": "设备登录类型",
                 "type": "sys_login_type",
                 "remark": "设备登录类型列表"
@@ -157,7 +167,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 14,
+                "id": 15,
                 "name": "操作系统类型",
                 "type": "sys_oper_system",
                 "remark": "操作系统类型列表"
@@ -167,7 +177,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 15,
+                "id": 16,
                 "name": "产品类型",
                 "type": "pms_product_type",
                 "remark": "产品类型列表"
@@ -177,7 +187,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 16,
+                "id": 17,
                 "name": "需求分类",
                 "type": "pms_req_type",
                 "remark": "产品需求分类列表"
@@ -187,7 +197,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 17,
+                "id": 18,
                 "name": "测试缺陷分类",
                 "type": "tms_bug_type",
                 "remark": "测试缺陷分类列表"
@@ -197,7 +207,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 18,
+                "id": 19,
                 "name": "任务状态",
                 "type": "tms_job_status",
                 "remark": "任务状态列表"
@@ -207,7 +217,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 19,
+                "id": 20,
                 "name": "产品需求关闭类型",
                 "type": "pms_req_ctype",
                 "remark": "产品需求关闭类型列表"
@@ -217,7 +227,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 20,
+                "id": 21,
                 "name": "测试缺陷关闭类型",
                 "type": "tms_bug_ctype",
                 "remark": "测试缺陷关闭类型列表"
@@ -227,7 +237,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 21,
+                "id": 22,
                 "name": "产品需求来源",
                 "type": "pms_req_cfrom",
                 "remark": "产品需求来源列表"
@@ -237,7 +247,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 22,
+                "id": 23,
                 "name": "测试用例类型",
                 "type": "tms_tc_type",
                 "remark": "测试用例类型"
@@ -247,7 +257,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": 1,
-                "id": 23,
+                "id": 24,
                 "name": "测试适用阶段",
                 "type": "tms_tc_stage",
                 "remark": "测试适用阶段"
@@ -734,11 +744,11 @@ class Initialize(CoreInitialize):
                 "id": 32,
                 "type": "sys_job_type",
                 "sort": 1,
-                "label": "主线任务",
+                "label": "手工测试",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "主线任务"
+                "remark": "手工测试"
             },
             {
                 "dept_belong_id": 1,
@@ -749,11 +759,11 @@ class Initialize(CoreInitialize):
                 "id": 33,
                 "type": "sys_job_type",
                 "sort": 2,
-                "label": "支线任务",
+                "label": "自动化测试",
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "支线任务"
+                "remark": "自动化测试"
             },
             {
                 "dept_belong_id": 1,
@@ -762,13 +772,13 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 34,
-                "type": "sys_job_type",
-                "sort": 3,
-                "label": "日常任务",
-                "value": "2",
-                "tagType": "info",
+                "type": "sys_job_group",
+                "sort": 1,
+                "label": "基线任务",
+                "value": "0",
+                "tagType": "primary",
                 "tagClass": "",
-                "remark": "系统日常任务"
+                "remark": "基线任务"
             },
             {
                 "dept_belong_id": 1,
@@ -777,13 +787,13 @@ class Initialize(CoreInitialize):
                 "creator_id": 1,
                 "default": True,
                 "id": 35,
-                "type": "sys_job_type",
-                "sort": 4,
-                "label": "情景任务",
-                "value": "3",
-                "tagType": "info",
+                "type": "sys_job_group",
+                "sort": 2,
+                "label": "全量任务",
+                "value": "1",
+                "tagType": "success",
                 "tagClass": "",
-                "remark": "情景任务"
+                "remark": "全量任务"
             },
             {
                 "dept_belong_id": 1,

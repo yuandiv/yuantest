@@ -68,8 +68,7 @@
     </splitpanes>
 
     <!-- 添加或修改对话框 -->
-    <au-mod :id="id" v-model="open" :title="title" :operType="operType" :addMethod="addModule" @submited="submited"
-      @close="open = false">
+    <au-mod v-model="open" :title="title" :addMethod="addModule" @submited="submited" @close="open = false">
     </au-mod>
   </div>
 </template>

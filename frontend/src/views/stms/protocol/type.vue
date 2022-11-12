@@ -94,9 +94,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
+    <au-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
       :updateMethod="updateType" @submited="submited" @close="open = false">
-    </add-proto>
+    </au-proto>
 
 
     <!-- 导入对话框 -->
@@ -139,7 +139,7 @@ import {
   updateType,
   refreshCache,
 } from "@/api/stms/protocol/type";
-import AddProto from "./components/AddProto";
+import AuProto from "./components/AuProto";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

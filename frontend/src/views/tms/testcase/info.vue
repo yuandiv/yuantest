@@ -141,7 +141,7 @@
 
 <script setup name="TestCaseInfo">
 
-import { getTestCase, delTestCase } from "@/api/tms/testcase";
+import { getTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
 import AuCase from "./components/AuCase";
 
 const { proxy } = getCurrentInstance();

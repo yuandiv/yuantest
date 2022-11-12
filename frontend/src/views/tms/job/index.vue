@@ -28,15 +28,15 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:job:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:job:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['stms:job:edit']">修改</el-button>
+          v-hasPermi="['tms:job:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['stms:job:remove']">删除</el-button>
+          v-hasPermi="['tms:job:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -44,56 +44,63 @@
     <!--对象列表-->
     <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="任务编号" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="任务名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="任务分组" align="center" prop="group" v-if="columns[2].visible" sortable>
+      <el-table-column label="任务类型" align="center" prop="type" v-if="columns[2].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="sys_job_type" :value="scope.row.type" />
+        </template>
+      </el-table-column>
+      <el-table-column label="任务分组" align="center" prop="group" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_job_group" :value="scope.row.group" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行参数" align="center" prop="params" v-if="columns[4].visible" :show-overflow-tooltip="true"
+      <el-table-column label="执行参数" align="center" prop="params" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="进度" align="center" v-if="columns[5].visible" sortable>
+      <el-table-column label="进度" align="center" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[7].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['stms:job:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['stms:job:remove']"></el-button>
+              v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
-            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)"
-              v-hasPermi="['stms:job:run']"></el-button>
+            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+            </el-button>
           </el-tooltip>
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['stms:job:detail']">
+            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['tms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
             <el-button link type="primary" icon="Operation" @click="handleJobLog(scope.row)"
-              v-hasPermi="['stms:job:log']"></el-button>
+              v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -172,14 +179,16 @@ const openView = ref(false);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `任务编号`, visible: false },
+  { key: 0, label: `ID`, visible: true },
   { key: 1, label: `任务名称`, visible: true },
-  { key: 2, label: `任务分组`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `执行参数`, visible: false },
-  { key: 5, label: `进度`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
-  { key: 7, label: `备注`, visible: false },
+  { key: 2, label: `任务类型`, visible: true },
+  { key: 3, label: `任务分组`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `执行参数`, visible: false },
+  { key: 6, label: `进度`, visible: true },
+  { key: 7, label: `创建人`, visible: true },
+  { key: 8, label: `创建时间`, visible: true },
+  { key: 9, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
@@ -216,7 +225,7 @@ function refreshList() {
 }
 
 /** 任务类型字典翻译 */
-function jobGroupFormat(row, column) {
+function jobGroupFormat(row) {
   return proxy.selectDictLabel(sys_job_group.value, row.group);
 }
 
@@ -281,7 +290,7 @@ function handleView(row) {
 /** 任务日志列表查询 */
 function handleJobLog(row) {
   if (row.id) {
-    router.push({ path: "/stms/log", query: { job: row.id } });
+    router.push({ path: "/tms/log", query: { job: row.id } });
   }
 }
 /** 新增按钮操作 */
