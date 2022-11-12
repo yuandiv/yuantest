@@ -79,9 +79,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-prod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProduct"
-      :addMethod="addProduct" :updateMethod="updateProduct" @submited="submited" @close="open = false">
-    </add-prod>
+    <au-prod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProduct" :addMethod="addProduct"
+      :updateMethod="updateProduct" @submited="submited" @close="open = false">
+    </au-prod>
   </div>
 </template>
 
@@ -92,7 +92,7 @@ import {
   addProduct,
   updateProduct,
 } from "@/api/pms/product";
-import AddProd from "./components/AddProd";
+import AuProd from "./components/AuProd";
 
 const { proxy } = getCurrentInstance();
 const { pms_product_type, sys_normal_disable } = proxy.useDict("pms_product_type", "sys_normal_disable");

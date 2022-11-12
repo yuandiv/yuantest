@@ -133,9 +133,9 @@
       </el-row>
     </div>
     <!-- 添加或修改对话框 -->
-    <add-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
+    <au-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
       :updateMethod="updateRequirement" @submited="submited" @close="open = false">
-    </add-req>
+    </au-req>
   </div>
 </template>
 <script setup name="RequirementInfo">
@@ -144,7 +144,7 @@ import {
   updateRequirement,
   delRequirement,
 } from "@/api/pms/requirement";
-import AddReq from "./components/AddReq";
+import AuReq from "./components/AuReq";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } =

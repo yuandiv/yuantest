@@ -86,16 +86,16 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-ver :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getVersion" :addMethod="addVersion"
+    <au-ver :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getVersion" :addMethod="addVersion"
       :updateMethod="updateVersion" @submited="submited" @close="open = false">
-    </add-ver>
+    </au-ver>
   </div>
 </template>
 
 <script setup name="Version">
 import { listVersion, getVersion, addVersion, updateVersion, delVersion } from "@/api/pms/version";
 import { listProduct } from "@/api/pms/product";
-import AddVer from "./components/AddVer";
+import AuVer from "./components/AuVer";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

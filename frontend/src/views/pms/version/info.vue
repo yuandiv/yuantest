@@ -92,15 +92,15 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <add-ver :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getVersion"
+    <au-ver :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getVersion"
       :updateMethod="updateVersion" @submited="submited" @close="open = false">
-    </add-ver>
+    </au-ver>
   </div>
 </template>
 <script setup name="VersionInfo">
 import { getVersion, updateVersion, delVersion } from "@/api/pms/version";
 import ReqCard from "@/views/pms/requirement/components/ReqCard";
-import AddVer from "./components/AddVer";
+import AuVer from "./components/AuVer";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

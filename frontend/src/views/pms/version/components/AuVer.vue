@@ -81,7 +81,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AddVer">
+<script setup name="AuVer">
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { listUser } from "@/api/system/user";

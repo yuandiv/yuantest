@@ -155,11 +155,10 @@ import AuJob from "./components/AuJob"
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status, sys_yes_no, sys_job_type } =
+const { sys_job_group, sys_job_status, sys_job_type } =
   proxy.useDict(
     "sys_job_group",
     "sys_job_status",
-    "sys_yes_no",
     "sys_job_type"
   );
 
@@ -216,30 +215,9 @@ function getList() {
   );
 }
 
-/** 查询定时任务列表 */
-function refreshList() {
-  listJob(queryParams.value).then((response) => {
-    jobList.value = response.data;
-    total.value = response.total;
-  });
-}
-
 /** 任务类型字典翻译 */
 function jobGroupFormat(row) {
   return proxy.selectDictLabel(sys_job_group.value, row.group);
-}
-
-/** 开始定时更新表格数据 ，间隔3秒*/
-let nIntervId;
-function refreshTable() {
-  if (!nIntervId) {
-    nIntervId = setInterval(refreshList, 2000);
-  }
-}
-/** 取消定时更新表格数据*/
-function stopRefreshTable() {
-  clearInterval(nIntervId);
-  nIntervId = null;
 }
 
 /** 搜索按钮操作 */
@@ -260,25 +238,6 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 
-/* 立即执行一次 */
-function handleRun(row) {
-  proxy.$modal
-    .confirm('确认要立即执行一次"' + row.name + '"任务吗?')
-    .then(function () {
-      refreshTable();
-      runJob(row).then(() => {
-        setTimeout(function () {
-          stopRefreshTable();
-        }, 2000);
-      });
-    })
-    .then(() => {
-      proxy.$modal.msgSuccess("执行成功");
-    })
-    .catch((err) => {
-      proxy.$modal.msgError(`执行失败：${err}`);
-    });
-}
 /** 任务详细信息 */
 function handleView(row) {
   getJob(row.id).then((response) => {
@@ -321,6 +280,46 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
+
+/* 立即执行一次 */
+function handleRun(row) {
+  proxy.$modal
+    .confirm('确认要立即执行一次"' + row.name + '"任务吗?')
+    .then(function () {
+      // refreshTable();
+      runJob(row).then(() => {
+        // setTimeout(function () {
+        //   stopRefreshTable();
+        // }, 2000);
+      });
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("执行成功");
+    })
+    .catch((err) => {
+      proxy.$modal.msgError(`执行失败：${err}`);
+    });
+}
+
+// /** 查询定时任务列表 */
+// function refreshList() {
+//   listJob(queryParams.value).then((response) => {
+//     jobList.value = response.data;
+//     total.value = response.total;
+//   });
+// }
+// /** 开始定时更新表格数据 ，间隔3秒*/
+// let nIntervId;
+// function refreshTable() {
+//   if (!nIntervId) {
+//     nIntervId = setInterval(refreshList, 2000);
+//   }
+// }
+// /** 取消定时更新表格数据*/
+// function stopRefreshTable() {
+//   clearInterval(nIntervId);
+//   nIntervId = null;
+// }
 
 /** 添加/修改对象后触发事件 */
 function submited() {

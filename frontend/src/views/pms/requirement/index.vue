@@ -114,16 +114,16 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <add-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
+    <au-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
       :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="open = false">
-    </add-req>
+    </au-req>
   </div>
 </template>
 
 <script setup name="Requirement">
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
-import AddReq from "./components/AddReq";
+import AuReq from "./components/AuReq";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");

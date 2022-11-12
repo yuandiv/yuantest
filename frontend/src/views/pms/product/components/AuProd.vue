@@ -61,7 +61,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AddProd">
+<script setup name="AuProd">
 import { listUser } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();

@@ -104,7 +104,7 @@
     </y-dialog>
 </template>
 
-<script setup name="AddReq">
+<script setup name="AuReq">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
