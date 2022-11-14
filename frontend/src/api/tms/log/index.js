@@ -17,6 +17,15 @@ export function delJobLog(id) {
   })
 }
 
+// 批量删除执行日志
+export function multipleDelJobLog(data) {
+  return request({
+    url: `/tms/joblog/multiple_delete/`,
+    method: 'delete',
+    data: data
+  })
+}
+
 // 清空执行日志
 export function cleanJobLog() {
   return request({

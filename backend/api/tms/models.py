@@ -46,8 +46,8 @@ class TestCase(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
-def gen_timestamp_str(prefix:str='BUG'):
-    return prefix + str(round(time()*100000))
+def timestamp_bug():
+    return 'BUG' + str(round(time()*100000))
 
 """产品缺陷管理"""
 class Bug(CoreModel):
@@ -60,7 +60,7 @@ class Bug(CoreModel):
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_bug_tcs", db_constraint=False, verbose_name='关联用例', help_text="关联用例")
     cowner = models.ForeignKey(to='system.Users', related_name="tms_bug_cowner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="测试负责人", help_text="测试负责人")
     downer = models.ForeignKey(to='system.Users', related_name="tms_bug_downer", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="开发负责人", help_text="开发负责人")
-    number = models.CharField(unique=True, default= gen_timestamp_str, max_length=128, verbose_name="缺陷编号", help_text="缺陷编号")
+    number = models.CharField(unique=True, max_length=128, default=timestamp_bug, verbose_name="缺陷编号", help_text="缺陷编号")
     isOnline = models.CharField(max_length=50, default="N", verbose_name="是否线上缺陷", help_text="是否线上缺陷") 
     name = models.CharField(max_length=128, verbose_name="缺陷名称", help_text="缺陷名称")
     tags = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
@@ -93,7 +93,7 @@ class Job(CoreModel):
     percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
     invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
     cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
-    closedTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
         db_table = table_prefix + "tms_job"
@@ -101,11 +101,14 @@ class Job(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
+def timestamp_log():
+    return 'LOG' + str(round(time()*100000))
+
 """执行日志管理"""
 class JobLog(CoreModel):
-    number = models.CharField(unique=True, default= gen_timestamp_str('Log'), max_length=128, verbose_name="日志编号", help_text="日志编号")
+    number = models.CharField(unique=True, max_length=128, default=timestamp_log, verbose_name="日志编号", help_text="日志编号")
     job = models.ForeignKey(to='Job', related_name="tms_jl_job", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
-    closedTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
     detail = models.TextField(default="", verbose_name="详细日志", help_text="详细日志")
 
     class Meta:

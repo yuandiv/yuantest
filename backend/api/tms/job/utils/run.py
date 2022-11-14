@@ -2,22 +2,21 @@
 
 import json
 from datetime import datetime
-from api.tms.job.utils.product import Analysis, Filtering, status
-from api.tms.job.utils.operdb import OperaDB
+from api.tms.job.utils.operate import Operate
+
+status = {
+    'norun': '0',
+    'runing': '1',
+    'success': '2',
+    'block': '3',
+    'failed': '4',
+}
 
 
-class RunJob(OperaDB):
+class RunJob(Operate):
     def __init__(self, data) -> None:
         super().__init__(data)
         self.data = data
-
-    # def get_obj(self, data):
-    #     env = json.loads(data['env'])
-    #     if (data['group'] == '0'):
-    #         obj = Analysis(data=data, **env)
-    #     else:
-    #         obj = Filtering(data=data, **env)
-    #     return obj
 
     def main(self):
         """任务执行主函数"""
@@ -27,7 +26,6 @@ class RunJob(OperaDB):
             self.update_job(percentage=percentage, status=status['runing'])
             self.init_testlog()
             total_cases = len(self.cases)
-            # obj = self.get_obj(self.data)
             for case in self.cases:
                 self.update_testlog(
                     case, status=status['runing'], startTime=datetime.now())

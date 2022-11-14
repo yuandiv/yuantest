@@ -24,7 +24,7 @@
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['stms:log:remove']">删除</el-button>
+          v-hasPermi="['tms:log:remove']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -69,11 +69,11 @@
         <template #default="scope">
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['stms:log:remove']"></el-button>
+              v-hasPermi="['tms:log:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleTestLog(scope.row)"
-              v-hasPermi="['stms:log:query']"></el-button>
+            <el-button link type="primary" icon="View" @click="handleTestLog(scope.row)" v-hasPermi="['tms:log:query']">
+            </el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -88,7 +88,7 @@
 <script setup name="JobLog">
 
 import { listJob } from "@/api/tms/job";
-import { listJobLog, delJobLog } from "@/api/tms/log";
+import { listJobLog, delJobLog, multipleDelJobLog } from "@/api/tms/log";
 
 const router = useRouter();
 const route = useRoute();
@@ -99,17 +99,14 @@ const { sys_job_status, sys_job_type, sys_job_group } = proxy.useDict(
   "sys_job_group"
 );
 
-
-const jobLogList = ref([]);
-const open = ref(false);
+const ids = ref([]);
+const total = ref(0);
 const loading = ref(true);
 const showSearch = ref(true);
-const ids = ref([]);
 const single = ref(true);
 const multiple = ref(true);
-const total = ref(0);
 const dateRange = ref([]);
-const jobOptions = ref([]);
+const jobLogList = ref([]);
 
 // 列显隐信息
 const columns = ref([
@@ -164,17 +161,19 @@ function handleSelectionChange(selection) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  const iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除执行日志序号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      return delJobLog(ids);
+      typeof iDs == "number" ? delJobLog(iDs) : multipleDelJobLog({ "keys": iDs })
     })
     .then(() => {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {
+      proxy.$modal.msgSuccess("删除失败");
+    });
 }
 
 /** 任务日志列表查询 */

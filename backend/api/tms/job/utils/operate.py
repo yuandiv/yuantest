@@ -3,7 +3,7 @@
 from api.tms.models import Job, JobLog, TestLog
 
 
-class OperaDB():
+class Operate():
     def __init__(self, data) -> None:
         self.cases = data['cases']
         self.job_id = data['id']
