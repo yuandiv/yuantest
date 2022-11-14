@@ -20,7 +20,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.field, form.field_name)
                 : []
-            " :getOptions="listField" type="api" />
+            " :getOptions="listField" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -29,7 +29,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.product, form.product_name)
                 : []
-            " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+            " :getOptions="listProduct" @change="changeProductOptions" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -40,7 +40,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.module, form.module_name)
                 : []
-            " :getOptions="listModule" type="api" @change="changeModuleOptions" />
+            " :getOptions="listModule" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -80,7 +80,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.reqs, form.reqs_name)
                 : []
-            " :getOptions="listRequirement" type="api" multiple />
+            " :getOptions="listRequirement" multiple />
           </el-form-item>
         </el-col>
       </el-row>

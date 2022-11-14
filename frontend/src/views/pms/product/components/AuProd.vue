@@ -27,7 +27,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.owner, form.owner_name)
                 : []
-            " :getOptions="listUser" type="api" />
+            " :getOptions="listUser" />
           </el-form-item>
         </el-col>
         <el-col :span="12">

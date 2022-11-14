@@ -10,10 +10,10 @@
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                            props.operType === 'update'
+                                props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
-                                : []
-                        " :getOptions="listModule" type="api" />
+                                    : []
+                        " :getOptions="listModule" />
                     </el-form-item>
                 </el-col>
             </el-row>

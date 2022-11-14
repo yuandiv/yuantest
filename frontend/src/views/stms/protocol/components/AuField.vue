@@ -11,12 +11,12 @@
                     <el-form-item label="协议名称">
                         <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
                             props.operType === 'update'
-                                ? proxy.initOptions(
+                            ? proxy.initOptions(
                                     this.form.protocol,
-                                    this.form.protocol_name
+                                this.form.protocol_name
                                 )
-                                : []
-                        " :getOptions="listProtocolType" type="api" />
+                            : []
+                        " :getOptions="listProtocolType" />
                     </el-form-item>
                 </el-col>
             </el-row>

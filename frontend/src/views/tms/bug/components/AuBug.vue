@@ -12,17 +12,17 @@
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-              props.operType === 'update'
+                props.operType === 'update'
                 ? proxy.initOptions(form.product, form.product_name)
-                : []
-            " :getOptions="listProduct" type="api" @change="changeProductOptions" />
+                  : []
+            " :getOptions="listProduct" @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <y-select v-model="form.module" placeholder="请选择所属模块"
               :options="props.operType === 'update' ? proxy.initOptions(form.module, form.module_name) : []"
-              :getOptions="listModule" type="api" @change="changeModuleOptions" />
+              :getOptions="listModule" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -30,8 +30,8 @@
         <el-col :span="12">
           <el-form-item label="影响版本" prop="impactVer">
             <y-select v-model="form.impactVer" placeholder="请选择影响版本" :options="props.operType === 'update'
-            ? proxy.initOptions(form.impactVer, form.impactVer_name)
-            : []" :getOptions="listVersion" type="api" />
+              ? proxy.initOptions(form.impactVer, form.impactVer_name)
+            : []" :getOptions="listVersion" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -59,7 +59,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.cowner, form.cowner_name)
                 : []
-            " :getOptions="listUser" type="api" />
+            " :getOptions="listUser" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -68,7 +68,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.downer, form.downer_name)
                 : []
-            " :getOptions="listUser" type="api" />
+            " :getOptions="listUser" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -91,7 +91,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.tcs, form.tcs_name)
                 : []
-            " :getOptions="listTestCase" type="api" multiple />
+            " :getOptions="listTestCase" multiple />
           </el-form-item>
         </el-col>
       </el-row>

@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" type="api" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
       </el-form-item>
       <el-form-item label="模块名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入模块名称" clearable @keyup.enter="handleQuery" />
