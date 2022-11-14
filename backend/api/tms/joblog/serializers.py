@@ -10,8 +10,8 @@ class JobLogSerializer(CustomModelSerializer):
     执行日志-序列化器
     """
     jobName = serializers.CharField(source='job.name')
+    jobType = serializers.CharField(source='job.type')
     jobGroup = serializers.CharField(source='job.group')
-    jobDesc = serializers.CharField(source='job.desc')
 
     class Meta:
         model = JobLog

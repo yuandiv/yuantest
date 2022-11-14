@@ -11,13 +11,13 @@ class RunJob(OperaDB):
         super().__init__(data)
         self.data = data
 
-    def get_obj(self, data):
-        env = json.loads(data['env'])
-        if (data['group'] == '0'):
-            obj = Analysis(data=data, **env)
-        else:
-            obj = Filtering(data=data, **env)
-        return obj
+    # def get_obj(self, data):
+    #     env = json.loads(data['env'])
+    #     if (data['group'] == '0'):
+    #         obj = Analysis(data=data, **env)
+    #     else:
+    #         obj = Filtering(data=data, **env)
+    #     return obj
 
     def main(self):
         """任务执行主函数"""
@@ -27,11 +27,11 @@ class RunJob(OperaDB):
             self.update_job(percentage=percentage, status=status['runing'])
             self.init_testlog()
             total_cases = len(self.cases)
-            obj = self.get_obj(self.data)
+            # obj = self.get_obj(self.data)
             for case in self.cases:
                 self.update_testlog(
                     case, status=status['runing'], startTime=datetime.now())
-                case = obj.check(case)
+                # case = obj.check(case)
                 i += 1
                 percentage = (i/total_cases)*100
                 self.update_job(percentage=percentage)

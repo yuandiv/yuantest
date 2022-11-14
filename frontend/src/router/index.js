@@ -229,16 +229,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/ems/log-testlog',
+    path: '/tms/log-testlog',
     component: Layout,
     hidden: true,
-    permissions: ['ems:log:list'],
+    permissions: ['tms:log:list'],
     children: [
       {
         path: 'index',
-        component: () => import('@/views/ems/log/testlog'),
+        component: () => import('@/views/tms/log/testlog'),
         name: 'TestLog',
-        meta: { cache: false, title: '日志详情', activeMenu: '/ems/log' }
+        meta: { cache: false, title: '日志详情', activeMenu: '/tms/log' }
       }
     ]
   },

@@ -32,7 +32,7 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['stms:log:export']">导出
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -81,8 +81,8 @@
 
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Operation" @click="handleView(scope.row)"
-            v-hasPermi="['stms:log:query']">日志</el-button>
+          <el-button link type="primary" icon="Operation" @click="handleView(scope.row)" v-hasPermi="['tms:log:query']">
+            日志</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -108,7 +108,7 @@
 </template>
 
 <script setup name="TestLog">
-import { listTestLog } from "@/api/stms/log/testlog";
+import { listTestLog } from "@/api/tms/log/testlog";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -168,7 +168,7 @@ function getList() {
 
 // 返回按钮
 function handleClose() {
-  const obj = { path: "/stms/log" };
+  const obj = { path: "/tms/log" };
   proxy.$tab.closeOpenPage(obj);
 }
 /** 搜索按钮操作 */
@@ -197,7 +197,7 @@ function handleView(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "stms/testlog/export",
+    "tms/testlog/export",
     {
       ids,
     },

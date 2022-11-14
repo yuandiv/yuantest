@@ -3,14 +3,12 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="任务名称" prop="job">
-        <el-select v-model="queryParams.job">
-          <el-option v-for="item in jobOptions" :key="item.id" :label="item.name" :value="item.id" />
-        </el-select>
+        <y-select v-model="queryParams.job" placeholder="请选择任务名称"
+          :options="queryParams.job ? proxy.initOptions(queryParams.job, queryParams.job_name) : []"
+          :getOptions="listJob" />
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择执行状态" clearable style="width: 240px">
-          <el-option v-for="dict in sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="sys_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -34,8 +32,18 @@
     <!--对象列表-->
     <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
+      <el-table-column label="ID" align="center" prop="id" :show-overflow-tooltip="true" v-if="columns[0].visible"
+        sortable />
+      <el-table-column label="日志编号" align="center" prop="number" :show-overflow-tooltip="true" v-if="columns[0].visible"
+        sortable />
       <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true"
         v-if="columns[0].visible" sortable />
+      <el-table-column label="任务类型" align="center" prop="jobType" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="sys_job_type" :value="scope.row.jobType" />
+        </template>
+      </el-table-column>
       <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable>
         <template #default="scope">
@@ -47,7 +55,7 @@
           <dict-tag :options="sys_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -85,6 +93,13 @@ import { listJobLog, delJobLog } from "@/api/tms/log";
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
+const { sys_job_status, sys_job_type, sys_job_group } = proxy.useDict(
+  "sys_job_status",
+  "sys_job_type",
+  "sys_job_group"
+);
+
+
 const jobLogList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -110,23 +125,13 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    job: route.query.job,
     status: undefined,
+    job: route.query.job,
   },
 });
 
 const { queryParams } = toRefs(data);
-const { sys_job_status, sys_job_group } = proxy.useDict(
-  "sys_job_status",
-  "sys_job_group"
-);
 
-/** 查询协议类型列表 */
-function getJobList() {
-  listJob().then((response) => {
-    jobOptions.value = response.data;
-  });
-}
 
 /** 查询执行日志列表 */
 function getList() {
@@ -161,7 +166,7 @@ function handleSelectionChange(selection) {
 function handleDelete(row) {
   const ids = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除执行日志编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除执行日志序号为"' + ids + '"的数据项?')
     .then(function () {
       return delJobLog(ids);
     })
@@ -176,12 +181,11 @@ function handleDelete(row) {
 function handleTestLog(row) {
   if (row.id) {
     router.push({
-      path: "/stms/log-testlog/index",
+      path: "/tms/log-testlog/index",
       query: { joblog: row.id },
     });
   }
 }
 
 getList();
-getJobList();
 </script>
