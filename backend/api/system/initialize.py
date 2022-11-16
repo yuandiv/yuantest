@@ -804,11 +804,11 @@ class Initialize(CoreInitialize):
                 "id": 36,
                 "type": "sys_job_status",
                 "sort": 1,
-                "label": "未开始",
+                "label": "未执行",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "未开始"
+                "remark": "未执行"
             },
             {
                 "dept_belong_id": 1,

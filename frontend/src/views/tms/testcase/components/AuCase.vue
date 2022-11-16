@@ -17,9 +17,9 @@
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                props.operType === 'update'
+              props.operType === 'update'
                 ? proxy.initOptions(form.product, form.product_name)
-                  : []
+                : []
             " :getOptions="listProduct" @change="changeProductOptions" />
           </el-form-item>
         </el-col>
@@ -28,9 +28,9 @@
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                props.operType === 'update'
+              props.operType === 'update'
                 ? proxy.initOptions(form.module, form.module_name)
-                  : []
+                : []
             " :getOptions="listModule" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
@@ -54,24 +54,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="是否可自动化" prop="isauto">
-            <y-radio v-model="form.isauto" :options="sys_yes_no" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
           <el-form-item label="状态" prop="status">
             <y-radio v-model="form.status" :options="sys_normal_disable" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
-          <el-form-item label="关联需求" prop="reqs">
-            <y-select v-model="form.reqs" placeholder="请选择关联需求" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.reqs, form.reqs_name)
-                : []
-            " :getOptions="listRequirement" multiple />
+        <el-col :span="12">
+          <el-form-item label="是否可自动化" prop="isauto">
+            <y-radio v-model="form.isauto" :options="sys_yes_no" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -84,6 +73,37 @@
       </el-row>
       <el-row>
         <el-col>
+          <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
+            <el-table :data="form.steps" border style="width: 100%">
+              <el-table-column prop="id" label="编号" width="60">
+              </el-table-column>
+              <el-table-column prop="step" label="步骤">
+                <template #default="scope">
+                  <el-input v-model="scope.row.step"></el-input>
+                </template>
+              </el-table-column>
+              <el-table-column prop="exp" label="预期">
+                <template #default="scope">
+                  <el-input v-model="scope.row.exp"></el-input>
+                </template>
+              </el-table-column>
+              <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
+                <template #default="scope">
+                  <el-tooltip content="添加" placement="top">
+                    <el-button link type="primary" icon="Plus" @click="handleAddStep(scope.row)"></el-button>
+                  </el-tooltip>
+                  <el-tooltip content="删除" placement="top">
+                    <el-button link type="primary" icon="Minus" @click="handleDelStep(scope.row)">
+                    </el-button>
+                  </el-tooltip>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
           <el-form-item label="自动化参数" prop="params">
             <el-input v-model="form.params" placeholder="请输入自动化参数" type="textarea" />
           </el-form-item>
@@ -91,15 +111,12 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="操作步骤" prop="steps">
-            <el-input v-model="form.steps" placeholder="请输入操作步骤" type="textarea" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
-          <el-form-item label="预期结果" prop="expect">
-            <el-input v-model="form.expect" placeholder="请输入预期结果" type="textarea" />
+          <el-form-item label="关联需求" prop="reqs">
+            <y-select v-model="form.reqs" placeholder="请选择关联需求" :options="
+              props.operType === 'update'
+                ? proxy.initOptions(form.reqs, form.reqs_name)
+                : []
+            " :getOptions="listRequirement" multiple />
           </el-form-item>
         </el-col>
       </el-row>
@@ -136,7 +153,6 @@ const data = reactive({
   queryParams: {
     nopaginate: true,
     product: undefined,
-    version: undefined,
     module: undefined,
     name: undefined,
   },
@@ -147,9 +163,6 @@ const data = reactive({
     name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
     product: [
       { required: true, message: "产品名称不能为空", trigger: "blur" },
-    ],
-    version: [
-      { required: true, message: "版本名称不能为空", trigger: "blur" },
     ],
     module: [
       { required: true, message: "模块名称不能为空", trigger: "blur" },
@@ -163,7 +176,7 @@ const data = reactive({
     status: [
       { required: true, message: "需求状态不能为空", trigger: "blur" },
     ],
-    desc: [{ required: true, message: "用例描述不能为空", trigger: "blur" }],
+    steps: [{ required: true, message: "用例描述不能为空", trigger: "blur" }],
   }
 });
 
@@ -171,8 +184,6 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
   id: { type: Number, default: null },
-  open: { type: Boolean, default: false },
-  title: { type: String, default: "" },
   operType: { type: String, default: "add" },
   getMethod: { type: Function, default: undefined },
   addMethod: { type: Function, default: undefined },
@@ -182,16 +193,16 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
-  form.value.version = undefined;
   form.value.module = undefined;
   form.value.parent = undefined;
 }
 
 /** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
-  queryParams.value.value.module = val;
+  queryParams.value.module = val;
   form.value.parent = undefined;
 }
+
 
 /** 打开对话框事件 */
 function open() {
@@ -199,8 +210,8 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        console.log(form.value)
         queryParams.value.product = form.value.product;
-        queryParams.value.version = form.value.version;
         queryParams.value.module = form.value.model;
       });
     default:
@@ -211,9 +222,16 @@ function open() {
 /** 重置Form方法 */
 function reset() {
   form.value = {
+    type: "0",
+    level: "0",
+    stage: "2",
     isauto: "Y",
     status: "0",
-    priority: "0",
+    steps: [{
+      id: 1,
+      step: '',
+      exp: '',
+    }]
   };
   proxy.resetForm("addRef");
 }
@@ -225,16 +243,45 @@ function submit() {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          emit('submited')
+          submited()
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          emit('submited')
+          submited()
         });
       }
-      emit('close')
     }
   });
+}
+
+/** submited事件 */
+function submited() {
+  emit('submited')
+  emit('close')
+}
+
+/** 添加测试用例步骤 */
+function handleAddStep(row) {
+  const step = {
+    id: row.id + 1,
+    step: '',
+    exp: '',
+  }
+  form.value.steps.splice(row.id, 0, step)
+  form.value.steps.map(comfortList)
+}
+
+/** 删除测试用例步骤 */
+function handleDelStep(row) {
+  if (row.id > 1) {
+    form.value.steps.splice(row.id - 1, 1)
+    form.value.steps.map(comfortList)
+  }
+}
+
+/** 序列化列表中Id字段 */
+function comfortList(v, i, a) {
+  v.id = i + 1
 }
 </script>

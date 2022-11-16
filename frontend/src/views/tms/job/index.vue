@@ -6,14 +6,10 @@
         <el-input v-model="queryParams.name" placeholder="请输入任务名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="任务分组" prop="group">
-        <el-select v-model="queryParams.group" placeholder="请选择任务类型" clearable>
-          <el-option v-for="dict in sys_job_group" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.group" placeholder="请选择任务分组" :options="sys_job_group" />
       </el-form-item>
       <el-form-item label="任务状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择任务状态" clearable>
-          <el-option v-for="dict in sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择任务状态" :options="sys_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"

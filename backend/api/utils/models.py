@@ -24,7 +24,7 @@ class CoreModel(models.Model):
     status = models.CharField(max_length=32, default="0", verbose_name="状态", help_text="状态")
     sort = models.IntegerField(default=1, verbose_name="显示排序", null=True, blank=True, help_text="显示排序")
     searchValue = models.CharField(max_length=256, blank=True, null=True, verbose_name="查询", help_text="查询")
-    params = models.CharField(max_length=256, null=True, blank=True, verbose_name ="参数", help_text="参数")    
+    params = models.JSONField(default=dict, verbose_name ="参数", help_text="参数")
     remark = models.TextField(null=True, blank=True, verbose_name="备注信息", help_text="备注信息")
 
     class Meta:

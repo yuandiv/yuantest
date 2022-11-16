@@ -12,6 +12,8 @@ class TestLogSerializer(CustomModelSerializer):
     jobName = serializers.CharField(source='joblog.job.name')
     joblogId = serializers.CharField(source='joblog.id')
     tcNumber = serializers.CharField(source='testcase.number')
+    tcName = serializers.CharField(source='testcase.name')
+    tcType = serializers.CharField(source='testcase.type')
     expect = serializers.CharField(source='testcase.expect')
 
     class Meta:

@@ -34,8 +34,14 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="ID" align="center" prop="id" :show-overflow-tooltip="true" v-if="columns[0].visible"
         sortable />
-      <el-table-column label="日志编号" align="center" prop="number" :show-overflow-tooltip="true" v-if="columns[0].visible"
-        sortable />
+      <el-table-column label="日志编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <router-link :to="'/tms/log-testlog/index?joblog=' + scope.row.id" class="link-type">
+            <span>{{ scope.row.number }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true"
         v-if="columns[0].visible" sortable />
       <el-table-column label="任务类型" align="center" prop="jobType" :show-overflow-tooltip="true"

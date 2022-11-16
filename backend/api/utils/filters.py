@@ -48,6 +48,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
     4. 只为仅本人数据权限时只返回过滤本人数据，并且部门为自己本部门(考虑到用户会变部门，只能看当前用户所在的部门数据)
     5. 自定数据权限 获取部门，根据部门过滤
     """
+
     def filter_queryset(self, request, queryset, view):
         """
         接口白名单是否认证数据权限
@@ -58,7 +59,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
         method = methodList.index(method)
         # ***接口白名单***
         white_list = WhiteList.objects.filter(enable_datasource=False).values(permission__api=F('url'),
-                                                                                     permission__method=F('method'))
+                                                                              permission__method=F('method'))
         white_list = [
             str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for item
             in white_list if item.get('permission__api')]
@@ -93,8 +94,9 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             # (2, "本部门数据权限"),
             # (3, "全部数据权限"),
             # (4, "自定数据权限")
-            role_list = request.user.role.filter(status=0).values('admin', 'data_scope')
-            dataScope_list = [] # 权限范围列表
+            role_list = request.user.role.filter(
+                status=0).values('admin', 'data_scope')
+            dataScope_list = []  # 权限范围列表
             for ele in role_list:
                 # 判断用户是否为超级管理员角色/如果拥有[全部数据权限]则返回所有数据
                 if 3 == ele.get('data_scope') or ele.get('admin') == True:
@@ -110,7 +112,8 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             dept_list = []
             for ele in dataScope_list:
                 if ele == 4:
-                    dept_list.extend(request.user.role.filter(status=0).values_list('dept__id', flat=True))
+                    dept_list.extend(request.user.role.filter(
+                        status=0).values_list('dept__id', flat=True))
                 elif ele == 2:
                     dept_list.append(user_dept_id)
                 elif ele == 1:
@@ -208,7 +211,8 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
                             undefined.append(field_name)
 
                         for lookup_expr in lookups:
-                            filter_name = cls.get_filter_name(field_name, lookup_expr)
+                            filter_name = cls.get_filter_name(
+                                field_name, lookup_expr)
 
                             # If the filter is explicitly declared on the class, skip generation
                             if filter_name in cls.declared_filters:
@@ -216,11 +220,13 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
                                 continue
 
                             if field is not None:
-                                filters[filter_name] = cls.filter_for_field(field, field_name, lookup_expr)
+                                filters[filter_name] = cls.filter_for_field(
+                                    field, field_name, lookup_expr)
 
                     # Allow Meta.fields to contain declared filters *only* when a list/tuple
                     if isinstance(cls._meta.fields, (list, tuple)):
-                        undefined = [f for f in undefined if f not in cls.declared_filters]
+                        undefined = [
+                            f for f in undefined if f not in cls.declared_filters]
 
                     if undefined:
                         raise TypeError(
@@ -250,13 +256,15 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
             orm_lookups = []
             for search_field in filterset.filters:
                 if isinstance(filterset.filters[search_field], CharFilter):
-                    orm_lookups.append(self.construct_search(six.text_type(search_field)))
+                    orm_lookups.append(self.construct_search(
+                        six.text_type(search_field)))
                 else:
                     orm_lookups.append(search_field)
             conditions = []
             queries = []
             for search_term_key in filterset.data.keys():
-                orm_lookup = self.find_filter_lookups(orm_lookups, search_term_key)
+                orm_lookup = self.find_filter_lookups(
+                    orm_lookups, search_term_key)
                 if not orm_lookup:
                     continue
                 query = Q(**{orm_lookup: filterset.data[search_term_key]})

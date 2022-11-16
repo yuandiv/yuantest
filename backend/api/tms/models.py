@@ -37,8 +37,9 @@ class TestCase(CoreModel):
     stage = models.CharField(max_length=50, default='0', verbose_name="适用阶段", help_text="适用阶段")
     isauto = models.CharField(max_length=50, default='Y', verbose_name="是否可自动化", help_text="是否可自动化")
     precondition = models.TextField(null=True, blank=True, verbose_name="预置条件", help_text="预置条件")
-    steps = models.TextField(null=True, blank=True, verbose_name="操作步骤", help_text="操作步骤")
-    expect = models.TextField(verbose_name="预期值", help_text="预期值")
+    steps = models.JSONField(default=dict, verbose_name="操作步骤", help_text="操作步骤")
+    # script = models.FilePathField(null=True, blank=True, path=None, match="*.py", recursive=True, max_length=100, verbose_name="脚本路径", help_text="脚本路径")
+    expect = models.TextField(default="", blank=True, verbose_name="预期值", help_text="预期值")
 
     class Meta:
         db_table = table_prefix + "tms_testcase"
@@ -120,8 +121,8 @@ class JobLog(CoreModel):
 
 """测试日志管理"""
 class TestLog(CoreModel):
-    joblog = models.ForeignKey(to='JobLog', related_name="tms_tl_jl", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
     testcase = models.ForeignKey(to='TestCase', related_name="tms_tl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
+    joblog = models.ForeignKey(to='JobLog', related_name="tms_tl_jl", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
     actual = models.TextField(null=True, blank=True, verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")
     startTime = models.DateTimeField(null=True, blank=True, help_text="开始时间", verbose_name="开始时间")

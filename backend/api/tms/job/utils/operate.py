@@ -43,3 +43,5 @@ class Operate():
     def update_testlog(self, case, *args, **kwargs):
         """更新用例日志"""
         return TestLog.objects.filter(joblog=self.joblog_id).filter(testcase=case['id']).update(**kwargs)
+
+    

@@ -6,18 +6,16 @@
         <el-input v-model="queryParams.tcNumber" placeholder="请输入用例编号" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="协议名称" prop="protoName">
-        <el-input v-model="queryParams.protoName" placeholder="请输入协议名称" clearable style="width: 240px"
+      <el-form-item label="用例名称" prop="tcName">
+        <el-input v-model="queryParams.tcName" placeholder="请输入用例名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="字段名称" prop="fieldName">
-        <el-input v-model="queryParams.fieldName" placeholder="请输入字段名称" clearable style="width: 240px"
+      <el-form-item label="用例类型" prop="tcType">
+        <el-input v-model="queryParams.tcType" placeholder="请输入用例类型" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="执行结果" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择执行结果" clearable style="width: 240px">
-          <el-option v-for="dict in sys_job_status" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="sys_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -32,11 +30,11 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
-        </el-button>
+        <el-button type="primary" plain icon="Close" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Close" @click="handleClose">关闭</el-button>
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
+        </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
       </right-toolbar>
@@ -46,12 +44,24 @@
     <el-table v-loading="loading" row-key="id" :data="testlogList" height="560"
       @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="用例编号" align="center" key="tcNumber" prop="tcNumber" :show-overflow-tooltip="true"
-        v-if="columns[0].visible" sortable />
-      <el-table-column label="协议名称" align="center" key="protoName" prop="protoName" :show-overflow-tooltip="true"
+      <el-table-column label="ID" align="center" key="id" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="用例编号" align="center" prop="tcNumber" v-if="columns[0].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <router-link :to="'/tms/testcase-info/index/' + scope.row.testcase" class="link-type">
+            <span>{{ scope.row.tcNumber }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
+      <el-table-column label="用例名称" align="center" key="tcName" prop="tcName" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable />
-      <el-table-column label="字段名称" align="center" key="fieldName" prop="fieldName" :show-overflow-tooltip="true"
-        v-if="columns[2].visible" sortable />
+      <el-table-column label="用例类型" align="center" prop="tcType" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable>
+        <template #default="scope">
+          <dict-tag :options="tms_tc_type" :value="scope.row.tcType" />
+        </template>
+      </el-table-column>
+
       <el-table-column label="期望值" align="center" key="expect" prop="expect" :show-overflow-tooltip="true"
         v-if="columns[3].visible" sortable />
       <el-table-column label="实际值" align="center" key="actual" prop="actual" :show-overflow-tooltip="true"
@@ -79,10 +89,28 @@
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
         sortable />
 
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Operation" @click="handleView(scope.row)" v-hasPermi="['tms:log:query']">
-            日志</el-button>
+          <el-tooltip content="分析" placement="top">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="执行" placement="top">
+            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="详情" placement="top">
+            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['tms:job:detail']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="日志" placement="top">
+            <el-button link type="primary" icon="Operation" @click="handleTestLog(scope.row)"
+              v-hasPermi="['tms:job:log']"></el-button>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['tms:job:remove']"></el-button>
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -90,6 +118,10 @@
     <!--列表分页-->
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
+
+    <!-- 用例执行对话框 -->
+    <manual v-model="openManual" :title="title" @close="openManual = false">
+    </manual>
 
     <!-- 用例日志详情展示 -->
     <el-dialog title="用例执行详细" v-model="open" width="700px" append-to-body>
@@ -109,11 +141,14 @@
 
 <script setup name="TestLog">
 import { listTestLog } from "@/api/tms/log/testlog";
+import Manual from "./components/Manual";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status } = proxy.useDict("sys_job_status");
+const { sys_job_status, tms_tc_type } = proxy.useDict("sys_job_status", "tms_tc_type");
 
+const openManual = ref(false)
+const title = ref('')
 const testlogList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -166,30 +201,36 @@ function getList() {
   );
 }
 
-// 返回按钮
-function handleClose() {
-  const obj = { path: "/tms/log" };
-  proxy.$tab.closeOpenPage(obj);
+/** 返回操作 */
+function handleBack() {
+  proxy.$router.back()
 }
-/** 搜索按钮操作 */
+/** 搜索操作 */
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
 }
-/** 重置按钮操作 */
+/** 重置操作 */
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
 }
-// 多选框选中数据
+/**多选框选中数据操作 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
 }
 
+/**执行用例操作 */
+function handleRun(row) {
+  console.log(row)
+  openManual.value = true;
+  title.value = "执行用例"
+}
+
 /** 详细按钮操作 */
-function handleView(row) {
+function handleTestLog(row) {
   open.value = true;
   form.value = row;
 }

@@ -20,23 +20,28 @@ class RunJob(Operate):
 
     def main(self):
         """任务执行主函数"""
+
         try:
             i = 0
             percentage = 0
             self.update_job(percentage=percentage, status=status['runing'])
             self.init_testlog()
             total_cases = len(self.cases)
-            for case in self.cases:
-                self.update_testlog(
-                    case, status=status['runing'], startTime=datetime.now())
-                # case = obj.check(case)
-                i += 1
-                percentage = (i/total_cases)*100
-                self.update_job(percentage=percentage)
-                self.update_testlog(
-                    case, status=case['status'], actual=case['actual'], detail=case['detail'], endTime=datetime.now())
+            if (self.data['type'] == '0'):
+                pass
+            else:
+                for case in self.cases:
+                    self.update_testlog(
+                        case, status=status['runing'], startTime=datetime.now())
+                    # case = obj.check(case)
+                    i += 1
+                    percentage = (i/total_cases)*100
+                    self.update_job(percentage=percentage)
+                    self.update_testlog(
+                        case, status=case['status'], actual=case['actual'], detail=case['detail'], endTime=datetime.now())
         except:
             self.update_job(status=status['block'])
             self.update_joblog(status=status['block'])
-        self.update_job(status=status['success'])
-        self.update_joblog(endTime=datetime.now(), status=status['success'])
+            self.update_job(status=status['success'])
+            self.update_joblog(endTime=datetime.now(),
+                            status=status['success'])
