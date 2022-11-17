@@ -52,6 +52,5 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'parent', 'tcs' 'pts')
-        fields = "__all__"
+        fields = ('id', 'label', 'tcs', 'pts', 'parent')
         read_only_fields = ["id"]

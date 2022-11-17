@@ -12,18 +12,18 @@
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                                props.operType === 'update'
+                            props.operType === 'update'
                                 ? proxy.initOptions(form.product, form.product_name)
-                                    : []
+                                : []
                         " :getOptions="listProduct" @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                                props.operType === 'update'
+                            props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
-                                    : []
+                                : []
                         " :getOptions="listModule" @change="changeModuleOptions" />
                     </el-form-item>
                 </el-col>
@@ -32,9 +32,9 @@
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
                         <y-select v-model="form.owner" placeholder="请选择所负责人" :options="
-                                props.operType === 'update'
+                            props.operType === 'update'
                                 ? proxy.initOptions(form.owner, form.owner_name)
-                                    : []
+                                : []
                         " :getOptions="listUser" />
                     </el-form-item>
                 </el-col>
@@ -199,16 +199,21 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    emit("submited");
+                    submited()
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    emit("submited");
+                    submited()
                 });
             }
-            emit("close");
         }
     });
+}
+
+/** submited事件 */
+function submited() {
+    emit('submited')
+    emit('close')
 }
 </script>

@@ -11,11 +11,11 @@
                     <el-form-item label="协议名称">
                         <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
                             props.operType === 'update'
-                            ? proxy.initOptions(
+                                ? proxy.initOptions(
                                     this.form.protocol,
-                                this.form.protocol_name
+                                    this.form.protocol_name
                                 )
-                            : []
+                                : []
                         " :getOptions="listProtocolType" />
                     </el-form-item>
                 </el-col>
@@ -180,16 +180,21 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    emit('submited')
+                    submited()
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    emit('submited')
+                    submited()
                 });
             }
-            emit('close')
         }
     });
+}
+
+/** submited事件 */
+function submited() {
+    emit('submited')
+    emit('close')
 }
 </script>

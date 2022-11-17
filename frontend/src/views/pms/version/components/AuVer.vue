@@ -12,18 +12,18 @@
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                props.operType === 'update'
+              props.operType === 'update'
                 ? proxy.initOptions(form.product, form.product_name)
-                  : []
+                : []
             " :getOptions="listProduct" @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="父版本" prop="parent">
             <y-select v-model="form.parent" placeholder="请选择父版本" :options="
-                props.operType === 'update'
+              props.operType === 'update'
                 ? proxy.initOptions(form.parent, form.parent_name)
-                  : []
+                : []
             " :getOptions="listVersion" />
           </el-form-item>
         </el-col>
@@ -154,16 +154,21 @@ function submit() {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          emit('submited')
+          submited()
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          emit('submited')
+          submited()
         });
       }
-      emit('close')
     }
   });
+}
+
+/** submited事件 */
+function submited() {
+  emit('submited')
+  emit('close')
 }
 </script>

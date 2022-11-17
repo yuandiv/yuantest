@@ -36,6 +36,10 @@
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
         </el-button>
       </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Download" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
+        </el-button>
+      </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
       </right-toolbar>
     </el-row>
@@ -140,7 +144,7 @@
 </template>
 
 <script setup name="TestLog">
-import { listTestLog } from "@/api/tms/log/testlog";
+import { listTestLog, delTestLog, multipleDelTestLog } from "@/api/tms/log/testlog";
 import Manual from "./components/Manual";
 
 const route = useRoute();
@@ -233,6 +237,23 @@ function handleRun(row) {
 function handleTestLog(row) {
   open.value = true;
   form.value = row;
+}
+
+/** 删除按钮操作 */
+function handleDelete(row) {
+  const iDs = row.id || ids.value;
+  proxy.$modal
+    .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
+    .then(function () {
+      typeof iDs == "number" ? delTestLog(iDs) : multipleDelTestLog({ "keys": iDs })
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("删除成功");
+      getList();
+    })
+    .catch(() => {
+      proxy.$modal.msgSuccess("删除失败");
+    });
 }
 
 /** 导出按钮操作 */

@@ -252,17 +252,22 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    emit('submited')
+                    submited()
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    emit('submited')
+                    submited()
                 });
             }
-            emit('close')
         }
     });
+}
+
+/** submited事件 */
+function submited() {
+    emit('submited')
+    emit('close')
 }
 
 /** 获取选中的产品对象信息 */

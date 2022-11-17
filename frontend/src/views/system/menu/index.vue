@@ -300,6 +300,7 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listMenu(queryParams.value).then((response) => {
+    console.log(response.data)
     menuList.value = proxy.handleTree(response.data, "id");
     loading.value = false;
   });
