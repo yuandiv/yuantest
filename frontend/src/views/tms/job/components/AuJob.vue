@@ -64,8 +64,7 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="选择用例" prop="cases">
-                        <y-tree-select v-model="form.cases" :getOptions="treeselect" :params="queryParams" multiple
-                            :render-after-expand="false" show-checkbox />
+                        <y-tree-select v-model="form.cases" :getOptions="treeselect" :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -146,12 +145,12 @@
 </template>
   
 <script setup name="AuMod">
-import { listProduct } from "@/api/pms/product"
+import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/system/user";
 import { listDevice } from "@/api/oms/device";
-import { treeselect } from "@/api/pms/module"
-import Crontab from '@/components/Crontab'
-import YTreeSelect from '@/components/YTreeSelect'
+import { treeselect } from "@/api/pms/module";
+import Crontab from '@/components/Crontab';
+import YTreeSelect from '@/components/YTreeSelect';
 
 const { proxy } = getCurrentInstance();
 const { sys_job_group, sys_job_type } =

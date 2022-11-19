@@ -40,21 +40,30 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
     """
     label = serializers.CharField(source='name')
     type = serializers.SerializerMethodField(read_only=True)
-    # tcs = serializers.SerializerMethodField(read_only=True)
-    # pts = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
 
     def get_type(self, instance):
-        return 'module'
+        return instance._meta.object_name
 
-    # def get_tcs(self, instance):
-    #     queryset = TestCase.objects.filter(module=instance.id)
-    #     return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
-
-    # def get_pts(self, instance):
-    #     queryset = ProtocolType.objects.filter(module=instance.id)
-    #     return ProtocolTypeTreeSelectSerializer(queryset, many=True, request=self.request).data
+    def get_children(self, instance):
+        child = []
+        showproto = True if (self.request.query_params.get(
+            'showcase') == 'true') else False
+        showcase = True if (self.request.query_params.get(
+            'showproto') == 'true') else False
+        tc_qs = TestCase.objects.filter(module=instance.id)
+        pt_qs = ProtocolType.objects.filter(module=instance.id)
+        tcs = TestCaseTreeSelectSerializer(
+            tc_qs, many=True, request=self.request).data
+        pts = ProtocolTypeTreeSelectSerializer(
+            pt_qs, many=True, request=self.request).data
+        if (showproto):
+            child = tcs
+        if (showcase):
+            child = pts
+        return child
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'parent', 'type')
+        fields = ('id', 'label', 'type', 'parent', 'children')
         read_only_fields = ["id"]

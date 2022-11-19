@@ -4,7 +4,6 @@ from api.stms.protocol.serializers import *
 from api.stms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
-from api.utils.json_response import JsonResponse
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -25,14 +24,6 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     import_serializer_class = ProtocolTypeImportSerializer
     export_field_label = ['协议名称', '协议类型', '协议描述', '状态', '备注']
     export_serializer_class = ProtocolTypeExportSerializer
-
-    @action(methods=['GET'], detail=False, permission_classes=[])
-    def treeselect(self, request, *args, **kwargs):
-        queryset = ProtocolType.objects.all()
-        serializer = ProtocolTypeTreeSelectSerializer(
-            queryset, many=True, request=request)
-        data = serializer.data
-        return JsonResponse(data=data, msg="获取成功")
 
 
 class ProtocolFieldViewSet(CustomModelViewSet):

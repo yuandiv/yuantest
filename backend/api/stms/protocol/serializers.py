@@ -63,15 +63,19 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     网络协议字段-序列化器
     """
     label = serializers.CharField(source='name')
-    tcs = serializers.SerializerMethodField(read_only=True)
+    type = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
 
-    def get_tcs(self, instance):
+    def get_type(self, instance):
+        return instance._meta.object_name
+
+    def get_children(self, instance):
         queryset = TestCase.objects.filter(field=instance.id)
         return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
         model = ProtocolField
-        fields = ('id', 'label', 'tcs')
+        fields = ('id', 'label', 'type', 'children')
         read_only_fields = ["id"]
 
 
@@ -79,8 +83,12 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
     """
     树型协议字段表的序列化器
     """
-    children = serializers.SerializerMethodField(read_only=True)
     label = serializers.CharField(source='name')
+    type = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
+
+    def get_type(self, instance):
+        return instance._meta.object_name
 
     def get_children(self, instance):
         queryset = ProtocolField.objects.filter(protocol=instance.id)
@@ -88,7 +96,7 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolType
-        fields = ('id', 'label', 'children')
+        fields = ('id', 'label', 'type', 'children')
         read_only_fields = ["id"]
 
 
