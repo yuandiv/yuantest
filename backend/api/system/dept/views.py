@@ -26,7 +26,7 @@ class DeptViewSet(CustomModelViewSet):
     def treeselect(self, request, *args, **kwargs):
         queryset = Dept.objects.all()
         serializer = DeptTreeSelectSerializer(queryset, many=True, request=request)
-        data = list2tree(None,serializer.data)
+        data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")
 
     @action(methods=['GET'], detail=False, permission_classes=[])

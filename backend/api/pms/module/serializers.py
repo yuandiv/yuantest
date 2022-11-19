@@ -39,18 +39,22 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
     产品模块-树型菜单表的序列化器
     """
     label = serializers.CharField(source='name')
-    tcs = serializers.SerializerMethodField(read_only=True)
-    pts = serializers.SerializerMethodField(read_only=True)
+    type = serializers.SerializerMethodField(read_only=True)
+    # tcs = serializers.SerializerMethodField(read_only=True)
+    # pts = serializers.SerializerMethodField(read_only=True)
 
-    def get_tcs(self, instance):
-        queryset = TestCase.objects.filter(module=instance.id)
-        return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
+    def get_type(self, instance):
+        return 'module'
 
-    def get_pts(self, instance):
-        queryset = ProtocolType.objects.filter(module=instance.id)
-        return ProtocolTypeTreeSelectSerializer(queryset, many=True, request=self.request).data
+    # def get_tcs(self, instance):
+    #     queryset = TestCase.objects.filter(module=instance.id)
+    #     return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
+
+    # def get_pts(self, instance):
+    #     queryset = ProtocolType.objects.filter(module=instance.id)
+    #     return ProtocolTypeTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'tcs', 'pts', 'parent')
+        fields = ('id', 'label', 'parent', 'type')
         read_only_fields = ["id"]

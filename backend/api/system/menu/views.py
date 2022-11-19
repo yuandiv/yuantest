@@ -29,5 +29,5 @@ class MenuViewSet(CustomModelViewSet):
     def treeselect(self, request, *args, **kwargs):
         queryset = Menu.objects.all()
         serializer = MenuTreeSelectSerializer(queryset, many=True, request=request)
-        data = list2tree(None,serializer.data)
+        data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

@@ -32,7 +32,7 @@ class RoleMenuTreeselectSerializer(CustomModelSerializer):
     def get_menus(self,instance):
         queryset = Menu.objects.all()
         serializer =  MenuTreeSelectSerializer(queryset, many=True, request=self.request)
-        data = list2tree(None,serializer.data)
+        data = list2tree(serializer.data)
         return data
 
     class Meta:
@@ -49,7 +49,7 @@ class RoleDeptTreeselectSerializer(CustomModelSerializer):
     def get_depts(self,instance):
         queryset = Dept.objects.all()
         serializer = DeptTreeSelectSerializer(queryset, many=True, request=self.request)
-        data = list2tree(None,serializer.data)
+        data = list2tree(serializer.data)
         return data
 
     class Meta:
