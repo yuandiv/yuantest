@@ -240,6 +240,20 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        nextTick(() => {
+          queryParams.value.product = form.value.product
+          const casesNodes = treeselect(queryParams.value);
+          casesNodes.then((response) => {
+            caseOptions.value = response.data;
+            let checkedKeys = form.value.cases;
+            checkedKeys.forEach((v) => {
+              nextTick(() => {
+                console.log(v)
+                caseRef.value.setChecked(v, true, false);
+              });
+            });
+          });
+        });
       });
     default:
       reset();
