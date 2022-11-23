@@ -121,6 +121,7 @@
 </template>
 
 <script setup name="AuBug">
+
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
@@ -231,12 +232,12 @@ function submit() {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          submited
+          submited()
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          submited
+          submited()
         });
       }
     }

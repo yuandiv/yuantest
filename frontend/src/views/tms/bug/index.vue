@@ -106,7 +106,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addProductBug"
+    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addBug"
       :updateMethod="updateBug" @submited="submited" @close="open = false">
     </au-bug>
   </div>
@@ -116,7 +116,7 @@
 import {
   listBug,
   getBug,
-  addBug as addProductBug,
+  addBug,
   updateBug,
   delBug,
 } from "@/api/tms/bug";

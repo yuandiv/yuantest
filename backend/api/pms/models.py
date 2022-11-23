@@ -36,6 +36,7 @@ class Version(CoreModel):
 """产品模块对象"""
 class Module(CoreModel):
     product = models.ForeignKey(to='Product', related_name="pms_mod_pro", on_delete=models.CASCADE, db_constraint=False, verbose_name="产品信息", help_text="产品信息")
+    owner = models.ForeignKey(to='system.Users', related_name="pms_mod_owner", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="负责人", help_text="负责人")                
     parent = models.ForeignKey(to='Module', related_name="pms_mod_parent", null=True, blank=True, on_delete=models.CASCADE, db_constraint=False, verbose_name="父模块", help_text="父模块")
     name = models.CharField(max_length=128, verbose_name="模块名称", help_text="模块名称")
     desc = models.TextField(null=True, blank=True, verbose_name="模块描述", help_text="模块描述")
