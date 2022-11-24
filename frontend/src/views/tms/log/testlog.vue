@@ -228,7 +228,6 @@ function handleSelectionChange(selection) {
 
 /**执行用例操作 */
 function handleRun(row) {
-  console.log(row)
   openManual.value = true;
   title.value = "执行用例"
 }

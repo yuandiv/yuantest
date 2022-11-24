@@ -210,7 +210,7 @@ const props = defineProps({
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 处理不同任务类型下界面联动 */
+/** 切换手动/自动化任务类型 */
 function handleTypeChange(val) {
   automate.value = val === "1" ? true : false;
 }
@@ -248,7 +248,6 @@ function open() {
             let checkedKeys = form.value.cases;
             checkedKeys.forEach((v) => {
               nextTick(() => {
-                console.log(v)
                 caseRef.value.setChecked(v, true, false);
               });
             });
@@ -262,6 +261,8 @@ function open() {
 
 /** 重置Form方法 */
 function reset() {
+  handleTypeChange();
+  handleCheckedTreeNodeAll();
   caseExpand.value = false;
   caseNodeAll.value = false;
   form.value = {
@@ -271,7 +272,6 @@ function reset() {
     cases: [],
   };
   proxy.resetForm("addRef");
-  handleTypeChange();
 }
 
 /** 树权限（展开/折叠）*/
@@ -303,7 +303,6 @@ function getCaseAllCheckedKeys() {
       checkedKeys.push(node.id)
     }
   })
-  console.log(checkedKeys)
 
   // 半选中的用例节点
   let halfCheckedKeys = []
