@@ -4,12 +4,12 @@ from rest_framework import serializers
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from api.utils.serializers import CustomModelSerializer
-from api.system.menu.serializers import MenuSerializer,MenuTreeSelectSerializer
-from api.system.dept.serializers import DeptSerializer,DeptTreeSelectSerializer
+from api.system.menu.serializers import MenuSerializer, MenuTreeSelectSerializer
+from api.system.dept.serializers import DeptSerializer, DeptTreeSelectSerializer
 from api.utils.validator import CustomUniqueValidator
 from api.utils.serializers import CustomModelSerializer
 from api.utils.json_response import JsonResponse
-from api.system.models import Menu,Role,Dept
+from api.system.models import Menu, Role, Dept
 from api.utils.tree_utils import list2tree
 
 
@@ -23,15 +23,17 @@ class RoleSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
+
 class RoleMenuTreeselectSerializer(CustomModelSerializer):
     """
     树型菜单表的序列化器-角色维度
     """
     menus = serializers.SerializerMethodField(read_only=True)
 
-    def get_menus(self,instance):
+    def get_menus(self, instance):
         queryset = Menu.objects.all()
-        serializer =  MenuTreeSelectSerializer(queryset, many=True, request=self.request)
+        serializer = MenuTreeSelectSerializer(
+            queryset, many=True, request=self.request)
         data = list2tree(serializer.data)
         return data
 
@@ -39,6 +41,7 @@ class RoleMenuTreeselectSerializer(CustomModelSerializer):
         model = Role
         fields = "__all__"
         read_only_fields = ["id"]
+
 
 class RoleDeptTreeselectSerializer(CustomModelSerializer):
     """
@@ -46,9 +49,10 @@ class RoleDeptTreeselectSerializer(CustomModelSerializer):
     """
     depts = serializers.SerializerMethodField(read_only=True)
 
-    def get_depts(self,instance):
+    def get_depts(self, instance):
         queryset = Dept.objects.all()
-        serializer = DeptTreeSelectSerializer(queryset, many=True, request=self.request)
+        serializer = DeptTreeSelectSerializer(
+            queryset, many=True, request=self.request)
         data = list2tree(serializer.data)
         return data
 
@@ -57,14 +61,17 @@ class RoleDeptTreeselectSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
+
 class RoleCreateUpdateSerializer(CustomModelSerializer):
     """
     角色管理 创建/更新时的列化器
     """
     menu = MenuSerializer(many=True, read_only=True)
     dept = DeptSerializer(many=True, read_only=True)
-    key = serializers.CharField(max_length=50,validators=[CustomUniqueValidator(queryset=Role.objects.all(), message="权限字符必须唯一")])
-    name = serializers.CharField(max_length=50, validators=[CustomUniqueValidator(queryset=Role.objects.all())])
+    key = serializers.CharField(max_length=50, validators=[CustomUniqueValidator(
+        queryset=Role.objects.all(), message="权限字符必须唯一")])
+    name = serializers.CharField(max_length=50, validators=[
+                                 CustomUniqueValidator(queryset=Role.objects.all())])
 
     def validate(self, attrs: dict):
         return super().validate(attrs)

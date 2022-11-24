@@ -13,7 +13,7 @@ class ProtocolType(CoreModel):
         db_table = table_prefix + "stms_protocol_type"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)
 
 """协议字段对象"""
 class ProtocolField(CoreModel):
@@ -33,4 +33,4 @@ class ProtocolField(CoreModel):
         db_table = table_prefix + "stms_protocol_field"
         verbose_name = '字段信息表'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)

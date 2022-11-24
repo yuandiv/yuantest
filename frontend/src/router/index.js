@@ -95,7 +95,7 @@ export const dynamicRoutes = [
     permissions: ['system:user:edit'],
     children: [
       {
-        path: 'role/:userId(\\d+)',
+        path: 'role/:userId(\\S+)',
         component: () => import('@/views/system/user/authRole'),
         name: 'AuthRole',
         meta: { title: '分配角色', activeMenu: '/system/user' }
@@ -109,7 +109,7 @@ export const dynamicRoutes = [
     permissions: ['system:role:edit'],
     children: [
       {
-        path: 'user/:roleId(\\d+)',
+        path: 'user/:roleId(\\S+)',
         component: () => import('@/views/system/role/authUser'),
         name: 'AuthUser',
         meta: { title: '分配用户', activeMenu: '/system/role' }
@@ -123,7 +123,7 @@ export const dynamicRoutes = [
     permissions: ['system:dict:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/system/dict/data'),
         name: 'Data',
         meta: { title: '字典数据', activeMenu: '/system/dict' }
@@ -137,7 +137,7 @@ export const dynamicRoutes = [
     permissions: ['pms:product:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/pms/product/info'),
         name: 'ProductInfo',
         meta: { title: '产品详情', activeMenu: '/pms/product' }
@@ -151,7 +151,7 @@ export const dynamicRoutes = [
     permissions: ['pms:requirement:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/pms/requirement/info'),
         name: 'RequirementInfo',
         meta: { title: '需求详情', activeMenu: '/pms/requirement' }
@@ -165,7 +165,7 @@ export const dynamicRoutes = [
     permissions: ['pms:module:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/pms/module/info'),
         name: 'ModuleInfo',
         meta: { title: '模块详情', activeMenu: '/pms/module' }
@@ -179,7 +179,7 @@ export const dynamicRoutes = [
     permissions: ['pms:version:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/pms/version/info'),
         name: 'VersionInfo',
         meta: { title: '版本详情', activeMenu: '/pms/version' }
@@ -193,7 +193,7 @@ export const dynamicRoutes = [
     permissions: ['tms:plan:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/tms/plan/info'),
         name: 'PlanInfo',
         meta: { title: '计划详情', activeMenu: '/tms/plan' }
@@ -207,7 +207,7 @@ export const dynamicRoutes = [
     permissions: ['tms:testcase:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/tms/testcase/info'),
         name: 'TestCaseInfo',
         meta: { title: '用例详情', activeMenu: '/tms/testcase' }
@@ -221,7 +221,7 @@ export const dynamicRoutes = [
     permissions: ['tms:bug:list'],
     children: [
       {
-        path: 'index/:id(\\d+)',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/tms/bug/info'),
         name: 'BugInfo',
         meta: { title: '缺陷详情', activeMenu: '/tms/bug' }
