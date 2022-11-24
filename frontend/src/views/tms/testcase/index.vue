@@ -31,7 +31,7 @@
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
-            <el-tree accordion node-key="$treeNodeId" ref="moduleTreeRef" highlight-current :empty-text="emptyText"
+            <el-tree accordion node-key="id" ref="moduleRef" highlight-current :empty-text="emptyText"
               :v-loading="loadingTree" :data="moduleOptions"
               :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
               :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"

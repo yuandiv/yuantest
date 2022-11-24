@@ -138,7 +138,7 @@ const data = reactive({
 const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
-    id: { type: Number, default: null },
+    id: { type: String, default: "" },
     open: { type: Boolean, default: false },
     title: { type: String, default: "" },
     operType: { type: String, default: "add" },
