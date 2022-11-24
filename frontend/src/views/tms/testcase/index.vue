@@ -61,7 +61,7 @@
 </template>
 
 <script setup name="TestCase">
-import { getProduct, listProduct } from "@/api/pms/product";
+import { getProduct, getFirstProduct, listProduct } from "@/api/pms/product";
 import { treeselect, addModule } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
@@ -124,11 +124,10 @@ function changeProductOptions(val) {
 /** 查询部门下拉树结构 */
 function initTreeNodes() {
   let proId = 1; // 默认展示第一个产品
-  getProduct(proId)
+  listProduct()
     .then((response) => {
-      queryParams.value.product = proId;
-      defaultExpandedKeys.value = [proId];
-      productOptions.value = proxy.initOptions(proId, response.data.name);
+      queryParams.value.product = response.data[0].id;
+      productOptions.value = proxy.initOptions(proId, response.data[0].name);
       refreshTreeNodes();
     })
     .catch((r) => {

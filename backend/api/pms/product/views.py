@@ -6,6 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.pms.models import Product
 from api.pms.product.serializers import *
 
+
 class ProductViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -19,3 +20,8 @@ class ProductViewSet(CustomModelViewSet):
     serializer_class = ProductSerializer
     create_serializer_class = ProductCreateUpdateSerializer
     update_serializer_class = ProductCreateUpdateSerializer
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def first(self, request, *args, **kwargs):
+        instance = Product.objects.all().first()
+        return JsonResponse(data=[instance], msg="获取成功")
