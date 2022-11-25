@@ -9,10 +9,18 @@
                 justify-content: space-between;
                 align-items: center;
               ">
-              <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
+              <!-- <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
                 v-model="queryParams.product" placeholder="请选择产品名称" style="width: 100%">
                 <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
-              </el-select>
+              </el-select> -->
+              <y-select v-model="queryParams.product" placeholder="请选择产品名称" :options="
+                initProductOptions
+                  ? proxy.initOptions(
+                      defaultProduct.id,
+                      defaultProduct.name
+                    )
+                  : []
+              " :getOptions="listProduct" @change="changeProductOptions" />
               <el-dropdown @command="handleCommand" trigger="click">
                 <el-button icon="MoreFilled"></el-button>
                 <template #dropdown>
@@ -74,7 +82,7 @@
 </template>
 
 <script setup name="Protocol">
-import { getProduct, listProduct } from "@/api/pms/product";
+import { listProduct } from "@/api/pms/product";
 import { treeselect, addModule } from "@/api/pms/module";
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
@@ -89,11 +97,11 @@ const open = ref(false);
 const title = ref("");
 const pointerX = ref(0);
 const pointerY = ref(0);
-const loadingPro = ref(false);
 const loadingTree = ref(false);
 const moduleOptions = ref([]);
-const productOptions = ref([]);
+const defaultProduct = ref();
 const defaultExpandedKeys = ref([]);
+const initProductOptions = ref(false);
 const emptyText = ref("数据加载中，请稍后");
 
 const data = reactive({
@@ -118,17 +126,6 @@ const offset = computed(() => {
   };
 });
 
-/** 获取产品列表 */
-function getProductOptions(val) {
-  if (val) {
-    loadingPro.value = true;
-    listProduct({ nopaginate: true }).then((response) => {
-      productOptions.value = response.data;
-      loadingPro.value = false;
-    });
-  }
-}
-
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
@@ -146,12 +143,11 @@ function handleCommand(command) {
 
 /** 查询部门下拉树结构 */
 function initTreeNodes() {
-  let proId = 1; // 默认展示第一个产品
-  getProduct(proId)
+  listProduct()
     .then((response) => {
-      queryParams.value.product = proId;
-      defaultExpandedKeys.value = [proId];
-      productOptions.value = proxy.initOptions(proId, response.data.name);
+      initProductOptions.value = true;
+      defaultProduct.value = response.data[0];
+      queryParams.value.product = defaultProduct.value.id;
       refreshTreeNodes();
     })
     .catch((r) => {
