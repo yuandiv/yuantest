@@ -37,7 +37,8 @@
     <!--对象列表-->
     <el-table v-loading="loading" :data="testcaseList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <!-- <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable /> -->
+      <el-table-column label="序号" type="index" />
       <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
