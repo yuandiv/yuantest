@@ -31,17 +31,17 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
+      <el-table-column label="序号" width="100" align="center" type="index" />
+      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
 
-      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
@@ -49,30 +49,30 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="类别" align="center" prop="type" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[6].visible" :show-overflow-tooltip="true"
+      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -142,16 +142,15 @@ const showSearch = ref(true);
 const requirementList = ref([]);
 
 const columns = ref([
-  { key: 0, label: `ID`, visible: true },
-  { key: 1, label: `优先级`, visible: true },
-  { key: 2, label: `需求名称`, visible: true },
-  { key: 3, label: `所属产品`, visible: true },
-  { key: 4, label: `所属模块`, visible: true },
-  { key: 5, label: `类别`, visible: true },
-  { key: 6, label: `来源`, visible: true },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建人`, visible: true },
-  { key: 9, label: `创建时间`, visible: true },
+  { key: 0, label: `优先级`, visible: true },
+  { key: 1, label: `需求名称`, visible: true },
+  { key: 2, label: `所属产品`, visible: true },
+  { key: 3, label: `所属模块`, visible: true },
+  { key: 4, label: `类别`, visible: true },
+  { key: 5, label: `来源`, visible: true },
+  { key: 6, label: `状态`, visible: true },
+  { key: 7, label: `创建人`, visible: true },
+  { key: 8, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

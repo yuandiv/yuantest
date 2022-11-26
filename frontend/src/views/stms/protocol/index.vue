@@ -9,10 +9,6 @@
                 justify-content: space-between;
                 align-items: center;
               ">
-              <!-- <el-select :v-loading="loadingPro" @visible-change="getProductOptions" @change="changeProductOptions"
-                v-model="queryParams.product" placeholder="请选择产品名称" style="width: 100%">
-                <el-option v-for="item in productOptions" :key="item.id" :label="item.name" :value="item.id" />
-              </el-select> -->
               <y-select v-model="queryParams.product" placeholder="请选择产品名称" :options="
                 initProductOptions
                   ? proxy.initOptions(

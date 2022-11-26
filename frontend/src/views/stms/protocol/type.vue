@@ -55,9 +55,9 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="typeList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="typeList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-
+      <el-table-column label="序号" width="100" align="center" type="index" />
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">

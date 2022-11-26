@@ -38,42 +38,42 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="任务名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="序号" width="100" align="center" type="index" />
+      <el-table-column label="任务名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="任务类型" align="center" prop="type" v-if="columns[2].visible" sortable>
+      <el-table-column label="任务类型" align="center" prop="type" v-if="columns[1].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" align="center" prop="group" v-if="columns[3].visible" sortable>
+      <el-table-column label="任务分组" align="center" prop="group" v-if="columns[2].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_job_group" :value="scope.row.group" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行参数" align="center" prop="params" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="执行参数" align="center" prop="params" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="进度" align="center" v-if="columns[6].visible" sortable>
+      <el-table-column label="进度" align="center" v-if="columns[5].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[6].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[8].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
@@ -174,16 +174,15 @@ const openView = ref(false);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `ID`, visible: true },
-  { key: 1, label: `任务名称`, visible: true },
-  { key: 2, label: `任务类型`, visible: true },
-  { key: 3, label: `任务分组`, visible: true },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `执行参数`, visible: false },
-  { key: 6, label: `进度`, visible: true },
-  { key: 7, label: `创建人`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
+  { key: 0, label: `任务名称`, visible: true },
+  { key: 1, label: `任务类型`, visible: true },
+  { key: 2, label: `任务分组`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `执行参数`, visible: false },
+  { key: 5, label: `进度`, visible: true },
+  { key: 6, label: `创建人`, visible: true },
+  { key: 7, label: `创建时间`, visible: true },
+  { key: 8, label: `备注`, visible: false },
 ]);
 
 const data = reactive({

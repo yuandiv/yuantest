@@ -31,17 +31,17 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="testcaseList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="testcaseList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="100" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[1].visible" sortable
+      <el-table-column label="序号" width="100" align="center" type="index" />
+      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_priority_level" :value="scope.row.level" />
         </template>
       </el-table-column>
 
-      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[2].visible" sortable
+      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/testcase-info/index/' + scope.row.id" class="link-type">
@@ -49,15 +49,15 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="协议名称" width="100" align="center" prop="protocol_name" v-if="columns[3].visible"
+      <el-table-column label="协议名称" width="100" align="center" prop="protocol_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="字段名称" width="100" align="center" prop="field_name" v-if="columns[3].visible"
+      <el-table-column label="字段名称" width="100" align="center" prop="field_name" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="期望值" width="100" align="center" prop="expect" v-if="columns[3].visible"
+      <el-table-column label="期望值" width="100" align="center" prop="expect" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
@@ -132,13 +132,13 @@ const showSearch = ref(false);
 const testcaseList = ref([]);
 
 const columns = ref([
-  { key: 0, label: `ID`, visible: true },
-  { key: 1, label: `优先级`, visible: true },
-  { key: 2, label: `用例名称`, visible: true },
-  { key: 3, label: `所属产品`, visible: true },
-  { key: 4, label: `所属模块`, visible: true },
-  { key: 5, label: `类别`, visible: true },
-  { key: 6, label: `来源`, visible: true },
+  { key: 0, label: `优先级`, visible: true },
+  { key: 1, label: `用例名称`, visible: true },
+  { key: 2, label: `所属产品`, visible: true },
+  { key: 3, label: `所属模块`, visible: true },
+  { key: 4, label: `协议名称`, visible: true },
+  { key: 5, label: `字段名称`, visible: true },
+  { key: 6, label: `期望值`, visible: true },
   { key: 7, label: `状态`, visible: true },
   { key: 8, label: `创建人`, visible: true },
   { key: 9, label: `创建时间`, visible: true },

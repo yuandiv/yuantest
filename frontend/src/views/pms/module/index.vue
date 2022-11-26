@@ -31,10 +31,10 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="moduleList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="moduleList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" width="150" align="center" prop="id" v-if="columns[0].visible" sortable />
-      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[1].visible" sortable
+      <el-table-column label="序号" width="100" align="center" type="index"/>
+      <el-table-column label="模块名称" align="center" prop="name" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/module-info/index/' + scope.row.id" class="link-type">
@@ -42,7 +42,7 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[1].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="模块描述" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
@@ -117,9 +117,9 @@ const showSearch = ref(true);
 const moduleList = ref([]);
 
 const columns = ref([
-  { key: 0, label: `ID`, visible: true },
-  { key: 1, label: `模块名称`, visible: true },
-  { key: 2, label: `所属产品`, visible: true },
+  { key: 0, label: `模块名称`, visible: true },
+  { key: 1, label: `所属产品`, visible: true },
+  { key: 2, label: `模块描述`, visible: true },
   { key: 3, label: `状态`, visible: true },
   { key: 4, label: `创建人`, visible: true },
   { key: 5, label: `创建时间`, visible: true },

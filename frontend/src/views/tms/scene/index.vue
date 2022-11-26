@@ -41,51 +41,51 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="场景编号" width="100" align="center" prop="number" v-if="columns[0].visible" sortable />
-      <el-table-column label="场景名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="tru  e"
+      <el-table-column label="序号" width="100" align="center" type="index" />
+      <el-table-column label="场景名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="tru  e"
         sortable />
-      <el-table-column label="场景类型" align="center" prop="type" v-if="columns[2].visible" sortable>
+      <el-table-column label="场景类型" align="center" prop="type" v-if="columns[1].visible" sortable>
         <template #default="scope">
           <dict-tag :options="ptms_product_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="版本统计" align="center" v-if="columns[3].visible" :show-overflow-tooltip="t  rue" sortable>
+      <el-table-column label="版本统计" align="center" v-if="columns[2].visible" :show-overflow-tooltip="t  rue" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-version/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="迭代统计" align="center" v-if="columns[4].visible" :show-overflow-tooltip="tr  ue" sortable>
+      <el-table-column label="迭代统计" align="center" v-if="columns[3].visible" :show-overflow-tooltip="tr  ue" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-iterate/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="场景统计" align="center" v-if="columns[5].visible" :show-overflow-tooltip="true" sortable>
+      <el-table-column label="场景统计" align="center" v-if="columns[4].visible" :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-bug/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.fieldCount }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="场景描述" align="center" prop="desc" v-if="columns[6].visible" :show-overflow-tooltip="true"
+      <el-table-column label="场景描述" align="center" prop="desc" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[8].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
@@ -180,16 +180,15 @@ const title = ref("");
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `场景编号`, visible: true },
-  { key: 1, label: `场景名称`, visible: true },
-  { key: 2, label: `场景类型`, visible: true },
-  { key: 3, label: `版本统计`, visible: true },
-  { key: 4, label: `迭代统计`, visible: true },
-  { key: 5, label: `场景统计`, visible: true },
-  { key: 6, label: `场景描述`, visible: false },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
+  { key: 0, label: `场景名称`, visible: true },
+  { key: 1, label: `场景类型`, visible: true },
+  { key: 2, label: `版本统计`, visible: true },
+  { key: 3, label: `迭代统计`, visible: true },
+  { key: 4, label: `场景统计`, visible: true },
+  { key: 5, label: `场景描述`, visible: false },
+  { key: 6, label: `状态`, visible: true },
+  { key: 7, label: `创建时间`, visible: true },
+  { key: 8, label: `备注`, visible: false },
 ]);
 
 const data = reactive({

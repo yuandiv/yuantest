@@ -30,10 +30,9 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="ID" align="center" prop="id" :show-overflow-tooltip="true" v-if="columns[0].visible"
-        sortable />
+      <el-table-column label="序号" width="100" align="center" type="index" />
       <el-table-column label="日志编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
