@@ -59,10 +59,10 @@
           <dict-tag :options="pms_req_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="需求来源" align="center" prop="comeFrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
+          <dict-tag :options="pms_req_cfrom" :value="scope.row.comeFrom" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
@@ -114,12 +114,18 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-req :id="id" v-model="openReq" :title="title" :operType="operType" :getMethod="getRequirement"
-      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openReq = false">
+    <au-req :id="id" v-model="openAuReq" :title="title" :operType="operType" :getMethod="getRequirement"
+      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openAuReq = false">
     </au-req>
 
-    <ad-case :id="id" v-model="openCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
-      @submited="submited" @close="openCase = false">
+    <!-- 关闭需求对话框 -->
+    <cl-req :id="id" v-model="openClReq" :title="title" :operType="operType" :getMethod="getRequirement"
+      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openClReq = false">
+    </cl-req>
+
+    <!-- 添加用例对话框 -->
+    <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="submited" @close="openAdCase = false">
     </ad-case>
   </div>
 </template>
@@ -128,6 +134,7 @@
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./components/AuReq";
+import ClReq from "./components/ClReq";
 import AdCase from "./components/AdCase";
 
 const { proxy } = getCurrentInstance();
@@ -138,12 +145,13 @@ const ids = ref([]);
 const title = ref("");
 const total = ref(0);
 const single = ref(true);
-const openReq = ref(false);
-const openCase = ref(false);
 const loading = ref(false);
 const multiple = ref(true);
 const operType = ref("add");
 const dateRange = ref([]);
+const openAuReq = ref(false);
+const openClReq = ref(false);
+const openAdCase = ref(false);
 const showSearch = ref(true);
 const requirementList = ref([]);
 
@@ -206,7 +214,7 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   operType.value = "add";
-  openReq.value = true;
+  openAuReq.value = true;
   title.value = "添加需求";
 }
 
@@ -214,14 +222,14 @@ function handleAdd() {
 function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
-  openReq.value = true;
+  openAuReq.value = true;
   title.value = "修改需求";
 }
 
 /** 变更操作 */
 function handleChange(row) {
   id.value = row.id || ids.value;
-  openReq.value = true;
+  openAuReq.value = true;
   title.value = "变更需求";
   operType.value = 'change'
 }
@@ -229,25 +237,15 @@ function handleChange(row) {
 /** 添加用例操作 */
 function handleAddCase(row) {
   id.value = row.id || ids.value;
-  openCase.value = true;
+  openAdCase.value = true;
   title.value = "添加用例";
 }
 
 /** 关闭操作 */
 function handleClose(row) {
   const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm(
-      '是否确认关闭该需求?'
-    )
-    .then(() => {
-      return changeReqStatus(ids,'close');
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("关闭成功");
-    })
-    .catch(() => { });
+  openClReq.value = true;
+  title.value = "关闭需求";
 }
 
 /** 删除按钮操作 */

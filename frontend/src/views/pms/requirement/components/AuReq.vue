@@ -46,8 +46,8 @@
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="需求来源" prop="cfrom">
-                        <y-select v-model="form.cfrom" placeholder="请选择需求来源" :options="pms_req_cfrom" />
+                    <el-form-item label="需求来源" prop="comeFrom">
+                        <y-select v-model="form.comeFrom" placeholder="请选择需求来源" :options="pms_req_cfrom" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
@@ -75,7 +75,7 @@
             <el-row>
                 <el-col>
                     <el-form-item label="需求描述" prop="desc">
-                        <el-input v-model="form.desc" placeholder="请输入备注信息" type="textarea" />
+                        <el-input v-model="form.desc" placeholder="请输入描述信息" type="textarea" />
                     </el-form-item>
                 </el-col>
             </el-row>

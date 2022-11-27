@@ -1,34 +1,34 @@
 <template>
-    <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
-        <el-form ref="addCaseRef" :model="form" size="default" label-width="120px">
-            <el-row>
-                <el-col :span="24">
-                    <el-form-item label="选择用例" style="font-weight: bold">
-                        <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
-                        </el-checkbox>
-                        <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
-                        </el-checkbox>
-                        <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
-                        </el-checkbox>
-                        <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-                            :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候"
-                            :props="{ label: 'label', children: 'children' }">
-                        </el-tree>
-                    </el-form-item>
-                </el-col>
-            </el-row>
-        </el-form>
-        <template #footer>
-            <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确定</el-button>
-                <el-button type="warning" @click="reset">重置</el-button>
-                <el-button @click="emit('close')">取消</el-button>
-            </div>
-        </template>
-    </y-dialog>
+  <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
+    <el-form ref="addCaseRef" :model="form" size="default" label-width="120px">
+      <el-row>
+        <el-col :span="24">
+          <el-form-item label="选择用例" style="font-weight: bold">
+            <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
+            </el-checkbox>
+            <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
+            </el-checkbox>
+            <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
+            </el-checkbox>
+            <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
+              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候"
+              :props="{ label: 'label', children: 'children' }">
+            </el-tree>
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-form>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="submit">确定</el-button>
+        <el-button type="warning" @click="reset">重置</el-button>
+        <el-button @click="emit('close')">取消</el-button>
+      </div>
+    </template>
+  </y-dialog>
 </template>
 
-<script setup name="AuReq">
+<script setup name="AdCase">
 import { treeselect } from "@/api/pms/module";
 
 const { proxy } = getCurrentInstance();
