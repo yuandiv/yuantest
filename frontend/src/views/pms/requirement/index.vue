@@ -114,26 +114,32 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
-      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="open = false">
+    <au-req :id="id" v-model="openReq" :title="title" :operType="operType" :getMethod="getRequirement"
+      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openReq = false">
     </au-req>
+
+    <ad-case :id="id" v-model="openCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="submited" @close="openCase = false">
+    </ad-case>
   </div>
 </template>
 
 <script setup name="Requirement">
-import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/pms/requirement";
+import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./components/AuReq";
+import AdCase from "./components/AdCase";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
 
 const id = ref(null);
 const ids = ref([]);
-const open = ref(false);
 const title = ref("");
 const total = ref(0);
 const single = ref(true);
+const openReq = ref(false);
+const openCase = ref(false);
 const loading = ref(false);
 const multiple = ref(true);
 const operType = ref("add");
@@ -200,7 +206,7 @@ function handleSelectionChange(selection) {
 /** 新增按钮操作 */
 function handleAdd() {
   operType.value = "add";
-  open.value = true;
+  openReq.value = true;
   title.value = "添加需求";
 }
 
@@ -208,14 +214,14 @@ function handleAdd() {
 function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
-  open.value = true;
+  openReq.value = true;
   title.value = "修改需求";
 }
 
 /** 变更操作 */
 function handleChange(row) {
   id.value = row.id || ids.value;
-  open.value = true;
+  openReq.value = true;
   title.value = "变更需求";
   operType.value = 'change'
 }
@@ -223,14 +229,25 @@ function handleChange(row) {
 /** 添加用例操作 */
 function handleAddCase(row) {
   id.value = row.id || ids.value;
-  open.value = true;
+  openCase.value = true;
   title.value = "添加用例";
-  operType.value = 'addcase'
 }
 
 /** 关闭操作 */
 function handleClose(row) {
-  id.value = row.id || ids.value;
+  const ids = row.id || ids.value;
+  proxy.$modal
+    .confirm(
+      '是否确认关闭该需求?'
+    )
+    .then(() => {
+      return changeReqStatus(ids,'close');
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("关闭成功");
+    })
+    .catch(() => { });
 }
 
 /** 删除按钮操作 */

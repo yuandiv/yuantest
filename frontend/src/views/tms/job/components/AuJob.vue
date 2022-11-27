@@ -62,7 +62,7 @@
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="选择用例">
+          <el-form-item label="选择用例" style="font-weight:bold">
             <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
             </el-checkbox>
             <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
@@ -195,7 +195,7 @@ const data = reactive({
     dut: [{ required: true, message: "被测设备不能为空", trigger: "blur" }],
     env: [{ required: true, message: "执行环境不能为空", trigger: "blur" }],
     product: [{ required: true, message: "被测产品不能为空", trigger: "blur" }],
-    cases: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
+    tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
   },
 });
@@ -245,7 +245,7 @@ function open() {
           const casesNodes = treeselect(queryParams.value);
           casesNodes.then((response) => {
             caseOptions.value = response.data;
-            let checkedKeys = form.value.cases;
+            let checkedKeys = form.value.tcs;
             checkedKeys.forEach((v) => {
               nextTick(() => {
                 caseRef.value.setChecked(v, true, false);
@@ -269,7 +269,7 @@ function reset() {
     type: "0",
     group: "0",
     status: "0",
-    cases: [],
+    tcs: [],
   };
   proxy.resetForm("addRef");
 }
@@ -321,13 +321,13 @@ function submit() {
   proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        form.value.cases = getCaseAllCheckedKeys();
+        form.value.tcs = getCaseAllCheckedKeys();
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited();
         });
       } else {
-        form.value.cases = getCaseAllCheckedKeys();
+        form.value.tcs = getCaseAllCheckedKeys();
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
           submited();

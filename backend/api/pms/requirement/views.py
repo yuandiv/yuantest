@@ -20,3 +20,14 @@ class RequirementViewSet(CustomModelViewSet):
     create_serializer_class = RequirementCreateUpdateSerializer
     update_serializer_class = RequirementCreateUpdateSerializer
 
+
+    @action(methods=['PUT'], detail=True, permission_classes=[])
+    def change_status(self, request, *args, **kwargs):
+        """修改状态"""
+        instance = Requirement.objects.filter(id=kwargs.get('pk')).first()
+        if instance:
+            instance.status = request.data['status']
+            instance.save()
+            return JsonResponse(data={'status': instance.status}, msg="修改成功")
+        else:
+            return JsonResponse(msg="修改失败")

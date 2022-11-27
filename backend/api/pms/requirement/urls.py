@@ -7,7 +7,8 @@ from api.pms.requirement.views import *
 router = routers.SimpleRouter()
 router.register(r'', RequirementViewSet)
 
-urlpatterns = [ 
- 
+urlpatterns = [
+    path('<int:pk>/change_status',
+         RequirementViewSet.as_view({'put': 'change_status'})),
 ]
 urlpatterns += router.urls

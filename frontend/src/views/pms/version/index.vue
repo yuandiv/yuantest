@@ -58,7 +58,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[6].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">

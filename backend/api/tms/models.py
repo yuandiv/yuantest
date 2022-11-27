@@ -85,7 +85,7 @@ class Job(CoreModel):
     dut = models.ForeignKey(to='oms.Device', related_name="tms_job_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
     env = models.ForeignKey(to='oms.Device', related_name="tms_job_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
     owner = models.ForeignKey(to='system.Users', related_name="tms_job_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    cases = models.ManyToManyField(to='TestCase', related_name="tms_job_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_job_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")    
     type = models.CharField(max_length=50, default="0", verbose_name="任务类型", help_text="任务类型")
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")

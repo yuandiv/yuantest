@@ -42,3 +42,12 @@ export function delRequirement(id) {
     method: 'delete'
   })
 }
+
+// 需求状态修改
+export function changeReqStatus(id, status) {
+  return request({
+    url: `/pms/requirement/${id}/change_status/`,
+    method: 'put',
+    data: status
+  })
+}
