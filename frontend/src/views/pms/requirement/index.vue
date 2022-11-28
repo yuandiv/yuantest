@@ -9,7 +9,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="需求状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择需求状态" :options="sys_normal_disable" />
+        <y-select v-model="queryParams.status" placeholder="请选择需求状态" :options="pms_req_status" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -59,15 +59,15 @@
           <dict-tag :options="pms_req_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="comeFrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_cfrom" :value="scope.row.comeFrom" />
+          <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
@@ -79,10 +79,20 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="评审" placement="top">
+            <el-button link type="primary" icon="Select" @click="handleReview(scope.row)"
+              v-hasPermi="['pms:req:review']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="撤销评审" placement="top">
+            <el-button link type="primary" icon="SemiSelect" @click="handleCancelReview(scope.row)"
+              v-hasPermi="['pms:req:review']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="变更" placement="top">
@@ -119,8 +129,13 @@
     </au-req>
 
     <!-- 关闭需求对话框 -->
-    <cl-req :id="id" v-model="openClReq" :title="title" :operType="operType" :getMethod="getRequirement"
-      :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openClReq = false">
+    <rv-req :id="id" v-model="openRvReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="submited" @close="openRvReq = false">
+    </rv-req>
+
+    <!-- 关闭需求对话框 -->
+    <cl-req :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="submited" @close="openClReq = false">
     </cl-req>
 
     <!-- 添加用例对话框 -->
@@ -134,11 +149,12 @@
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./components/AuReq";
+import RvReq from "./components/RvReq";
 import ClReq from "./components/ClReq";
 import AdCase from "./components/AdCase";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("sys_normal_disable", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
+const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
 
 const id = ref(null);
 const ids = ref([]);
@@ -150,6 +166,7 @@ const multiple = ref(true);
 const operType = ref("add");
 const dateRange = ref([]);
 const openAuReq = ref(false);
+const openRvReq = ref(false);
 const openClReq = ref(false);
 const openAdCase = ref(false);
 const showSearch = ref(true);
@@ -226,6 +243,13 @@ function handleEdit(row) {
   title.value = "修改需求";
 }
 
+/** 评审按钮操作 */
+function handleReview(row) {
+  id.value = row.id || ids.value;
+  openRvReq.value = true;
+  title.value = "需求评审";
+}
+
 /** 变更操作 */
 function handleChange(row) {
   id.value = row.id || ids.value;
@@ -243,7 +267,7 @@ function handleAddCase(row) {
 
 /** 关闭操作 */
 function handleClose(row) {
-  const ids = row.id || ids.value;
+  id.value = row.id || ids.value;
   openClReq.value = true;
   title.value = "关闭需求";
 }

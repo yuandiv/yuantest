@@ -12,18 +12,18 @@
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                            props.operType === 'update'
+                                props.operType === 'update'
                                 ? proxy.initOptions(form.product, form.product_name)
-                                : []
+                                    : []
                         " :getOptions="listProduct" @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                            props.operType === 'update'
+                                props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
-                                : []
+                                    : []
                         " :getOptions="listModule" @change="changeModuleOptions" />
                     </el-form-item>
                 </el-col>
@@ -46,8 +46,8 @@
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="需求来源" prop="comeFrom">
-                        <y-select v-model="form.comeFrom" placeholder="请选择需求来源" :options="pms_req_cfrom" />
+                    <el-form-item label="需求来源" prop="cfrom">
+                        <y-select v-model="form.cfrom" placeholder="请选择需求来源" :options="pms_req_cfrom" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">

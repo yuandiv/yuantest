@@ -1,21 +1,21 @@
 <template>
   <div class="app-container">
     <!--对象搜索树型列表-->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryRef" :inline="true    " v-show="showSearch" label-width="68px">
       <el-form-item label="任务名称" prop="job">
-        <y-select v-model="queryParams.job" placeholder="请选择任务名称"
+        <y-select v-model="q    ueryParams.job" placeholder="请选择任务名称"
           :options="queryParams.job ? proxy.initOptions(queryParams.job, queryParams.job_name) : []"
-          :getOptions="listJob" />
+          :getOptions="listJ    ob" />
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="sys_job_status" />
+        <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="    sys_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
-        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+        <el-date-picker v-model="dateRang    e" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="handleQue    ry">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -23,19 +23,19 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="    handleDelete"
           v-hasPermi="['tms:log:remove']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <right-toolbar v-model:showSearch="show  Se  arch" @queryTable="ge  tList" :columns="c  olum  ns"></right-toolbar>
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="jobLogList" @selection-change="handleSelectionChange" border>
+    <el-table v-loading="loa  ding" :data="jobLogList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="日志编号" width="180" align="center" prop="number" v-if="columns[0].visible" sortable
-        :show-overflow-tooltip="true">
-        <template #default="scope">
+      <el-table-column label="日志编号" width="180" align="center" prop="number" v-if="co  lumn  s[0].vis  ib  le" sortable
+        :show-overflow-tooltip="true  ">
+        <template #default="sco  pe">
           <router-link :to="'/tms/log-testlog/index?joblog=' + scope.row.id" class="link-type">
             <span>{{ scope.row.number }}</span>
           </router-link>
@@ -43,29 +43,29 @@
       </el-table-column>
       <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true"
         v-if="columns[0].visible" sortable />
-      <el-table-column label="任务类型" align="center" prop="jobType" :show-overflow-tooltip="true"
+      <el-table-column label="任务类型" align="center" prop="jobType" :show-overflow-tooltip="  true"
+        v-if="columns  [1].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="tms  _job_type" :value="scope.r  ow.jobType" />
+        </template>
+      </el-table-column>
+      <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true  "
         v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_type" :value="scope.row.jobType" />
+          <dict-tag :options="tms_job_group" :value="scope.row.jobGroup" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable>
-        <template #default="scope">
-          <dict-tag :options="sys_job_group" :value="scope.row.jobGroup" />
+      <el-table-column label="执行状态" align="center" prop="status" v-if="column  s[2].visible" sortable>
+        <template #default="s  cope">
+          <dict-tag :options="sy  s_job_status" :value="scope.row.stat  us" />
         </template>
       </el-table-column>
-      <el-table-column label="执行状态" align="center" prop="status" v-if="columns[2].visible" sortable>
-        <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
-        </template>
-      </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="  columns[3]  .visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="columns[4].visible" sortable>
+      <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="colum  ns[4].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
@@ -73,20 +73,21 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleTestLog(scope.row)" v-hasPermi="['tms:log:query']">
+            <el-button link type="primary" icon="View" @click="  handleTestLog(scope.row)"
+              v-hasPermi="[  'tms:l  og:query']  ">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:log:remove']"></el-button>
+              v-hasPermi="['tms:log  :remove']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
+    <pagination v-show="t  otal >   0" :total="total" v-model:page="q  ueryParam    s.page"
+      v-model:limit="q  ueryPa  rams.limit" @pagination="g  etLi  st" />
   </div>
 </template>
 
@@ -98,10 +99,10 @@ import { listJobLog, delJobLog, multipleDelJobLog } from "@/api/tms/log";
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status, sys_job_type, sys_job_group } = proxy.useDict(
+const { sys_job_status, tms_job_type, tms_job_group } = proxy.useDict(
   "sys_job_status",
-  "sys_job_type",
-  "sys_job_group"
+  "tms_job_type",
+  "tms_job_group"
 );
 
 const ids = ref([]);

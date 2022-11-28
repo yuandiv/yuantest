@@ -11,12 +11,12 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="任务类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择任务类型" :options="sys_job_type" @change="handleTypeChange" />
+            <y-select v-model="form.type" placeholder="请选择任务类型" :options="tms_job_type" @change="handleTypeChange" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="任务分组" prop="group">
-            <y-select v-model="form.group" placeholder="请选择任务分组" :options="sys_job_group" />
+            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -24,18 +24,18 @@
         <el-col :span="12">
           <el-form-item label="被测设备" prop="dut">
             <y-select v-model="form.dut" placeholder="请选择被测设备" :options="
-              props.operType === 'update'
+                  props.operType === 'update'
                 ? proxy.initOptions(form.dut, form.dut_ip)
-                : []
+                    : []
             " :getOptions="listDevice" descKey="ip" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="执行环境" prop="env">
             <y-select v-model="form.env" placeholder="请选择执行环境" :options="
-              props.operType === 'update'
+                  props.operType === 'update'
                 ? proxy.initOptions(form.env, form.env_ip)
-                : []
+                    : []
             " :getOptions="listDevice" descKey="ip" />
           </el-form-item>
         </el-col>
@@ -44,18 +44,18 @@
         <el-col :span="12">
           <el-form-item label="被测产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-              props.operType === 'update'
+                  props.operType === 'update'
                 ? proxy.initOptions(form.product, form.product_name)
-                : []
+                    : []
             " :getOptions="listProduct" @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
             <y-select v-model="form.owner" placeholder="请选择负责人" :options="
-              props.operType === 'update'
+                  props.operType === 'update'
                 ? proxy.initOptions(form.owner, form.owner_name)
-                : []
+                    : []
             " :getOptions="listUser" />
           </el-form-item>
         </el-col>
@@ -160,9 +160,9 @@ import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_type } = proxy.useDict(
-  "sys_job_group",
-  "sys_job_type"
+const { tms_job_group, tms_job_type } = proxy.useDict(
+  "tms_job_group",
+  "tms_job_type"
 );
 
 const emit = defineEmits(["submited", "close"]);

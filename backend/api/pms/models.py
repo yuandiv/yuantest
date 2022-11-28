@@ -61,8 +61,7 @@ class Requirement(CoreModel):
     cfrom = models.CharField(max_length=50, default="0", verbose_name="需求来源", help_text="需求来源")
     type = models.CharField(max_length=50, default="0", verbose_name="需求类型", help_text="需求类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级", help_text="优先级")
-    comeFrom = models.CharField(max_length=50, default="0", verbose_name="需求来源", help_text="需求来源")
-    closedType = models.CharField(max_length=50, default="0", verbose_name="需求关闭类型", help_text="需求关闭类型")
+    close = models.CharField(max_length=50, default="0", verbose_name="需求关闭类型", help_text="需求关闭类型")
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")
     

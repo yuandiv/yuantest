@@ -6,7 +6,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入任务名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="任务分组" prop="group">
-        <y-select v-model="queryParams.group" placeholder="请选择任务分组" :options="sys_job_group" />
+        <y-select v-model="queryParams.group" placeholder="请选择任务分组" :options="tms_job_group" />
       </el-form-item>
       <el-form-item label="任务状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择任务状态" :options="sys_job_status" />
@@ -45,12 +45,12 @@
         sortable />
       <el-table-column label="任务类型" align="center" prop="type" v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_type" :value="scope.row.type" />
+          <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="任务分组" align="center" prop="group" v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_group" :value="scope.row.group" />
+          <dict-tag :options="tms_job_group" :value="scope.row.group" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
@@ -151,11 +151,11 @@ import AuJob from "./components/AuJob"
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_job_group, sys_job_status, sys_job_type } =
+const { tms_job_group, sys_job_status, tms_job_type } =
   proxy.useDict(
-    "sys_job_group",
+    "tms_job_group",
     "sys_job_status",
-    "sys_job_type"
+    "tms_job_type"
   );
 
 const id = ref(null);
@@ -212,7 +212,7 @@ function getList() {
 
 /** 任务类型字典翻译 */
 function jobGroupFormat(row) {
-  return proxy.selectDictLabel(sys_job_group.value, row.group);
+  return proxy.selectDictLabel(tms_job_group.value, row.group);
 }
 
 /** 搜索按钮操作 */

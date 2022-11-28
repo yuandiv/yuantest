@@ -18,15 +18,8 @@ class Initialize(CoreInitialize):
     dept_belong_id = uuid.uuid4()
     superadmin_role_id = uuid.uuid4()
 
-    def init_dict(self):
-        self.init_dictType()
-        self.init_dictData()
-
-    def init_dictType(self):
-        """
-        初始化部门信息
-        """
-        self.dictType_data = [
+    def init_dict_sys(self):
+        dict_type = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -113,7 +106,17 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "通知状态",
+                "name": "系统任务类型",
+                "type": "sys_job_status",
+                "remark": "系统任务类型列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "系统通知状态",
                 "type": "sys_notice_status",
                 "remark": "系统通知状态列表"
             },
@@ -123,7 +126,7 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "操作类型",
+                "name": "系统操作类型",
                 "type": "sys_oper_type",
                 "remark": "系统操作类型列表"
             },
@@ -133,29 +136,9 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "任务类型",
-                "type": "sys_job_type",
-                "remark": "任务类型列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "任务分组",
-                "type": "sys_job_group",
-                "remark": "系统任务分组列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "设备登录类型",
+                "name": "系统登录类型",
                 "type": "sys_login_type",
-                "remark": "设备登录类型列表"
+                "remark": "系统登录类型列表"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -167,104 +150,8 @@ class Initialize(CoreInitialize):
                 "type": "sys_oper_system",
                 "remark": "操作系统类型列表"
             },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "产品类型",
-                "type": "pms_product_type",
-                "remark": "产品类型列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "需求分类",
-                "type": "pms_req_type",
-                "remark": "产品需求分类列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "测试缺陷分类",
-                "type": "tms_bug_type",
-                "remark": "测试缺陷分类列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "任务状态",
-                "type": "tms_job_status",
-                "remark": "任务状态列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "需求关闭类型",
-                "type": "pms_req_close",
-                "remark": "需求关闭类型列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "测试缺陷关闭类型",
-                "type": "tms_bug_ctype",
-                "remark": "测试缺陷关闭类型列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "产品需求来源",
-                "type": "pms_req_cfrom",
-                "remark": "产品需求来源列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "测试用例类型",
-                "type": "tms_tc_type",
-                "remark": "测试用例类型"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "测试适用阶段",
-                "type": "tms_tc_stage",
-                "remark": "测试适用阶段"
-            },
         ]
-        self.save(DictType, self.dictType_data, "字典类型信息")
-
-    def init_dictData(self):
-        """
-        初始化部门信息
-        """
-        self.dictData_data = [
+        dict_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -737,66 +624,6 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_job_type",
-                "sort": 1,
-                "label": "手工测试",
-                "value": "0",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "手工测试"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_job_type",
-                "sort": 2,
-                "label": "自动化测试",
-                "value": "1",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "自动化测试"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_job_group",
-                "sort": 1,
-                "label": "基线任务",
-                "value": "0",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "基线任务"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_job_group",
-                "sort": 2,
-                "label": "全量任务",
-                "value": "1",
-                "tagType": "success",
-                "tagClass": "",
-                "remark": "全量任务"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
                 "type": "sys_job_status",
                 "sort": 1,
                 "label": "未执行",
@@ -1000,6 +827,84 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "其他"
             },
+        ]
+        self.save(DictType, dict_type, "字典类型")
+        self.save(DictData, dict_data, "字典数据")
+
+    def init_dict_pms(self):
+        dict_type = [
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "产品类型",
+                "type": "pms_product_type",
+                "remark": "产品类型列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求分类",
+                "type": "pms_req_type",
+                "remark": "产品需求分类列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求关闭类型",
+                "type": "pms_req_close",
+                "remark": "需求关闭类型列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求来源",
+                "type": "pms_req_cfrom",
+                "remark": "产品需求来源列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求状态",
+                "type": "pms_req_status",
+                "remark": "需求状态列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求阶段",
+                "type": "pms_req_stage",
+                "remark": "需求阶段列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "需求评审结果",
+                "type": "pms_req_review",
+                "remark": "需求评审结果列表"
+            },
+        ]
+        dict_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -1150,6 +1055,625 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "产品其他类需求"
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 1,
+                "label": "已完成",
+                "value": "0",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "已完成"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 2,
+                "label": "重复",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "重复"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 3,
+                "label": "延期",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "延期"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 4,
+                "label": "不做",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "不做"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 5,
+                "label": "已取消",
+                "value": "4",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "已取消"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_close",
+                "sort": 6,
+                "label": "设计如此",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "设计如此"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 1,
+                "label": "客户/用户",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "客户/用户"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 2,
+                "label": "产品经理",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "产品经理"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 3,
+                "label": "市场",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "市场"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 4,
+                "label": "运营",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "运营"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 5,
+                "label": "技术支持",
+                "value": "4",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "技术支持"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 6,
+                "label": "竞争对手",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "竞争对手"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 7,
+                "label": "合作伙伴",
+                "value": "6",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "合作伙伴"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 8,
+                "label": "开发人员",
+                "value": "7",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "开发人员"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 9,
+                "label": "测试人员",
+                "value": "8",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "测试人员"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 10,
+                "label": "产品缺陷",
+                "value": "9",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "产品缺陷"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 11,
+                "label": "相关会议",
+                "value": "10",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "相关会议"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 12,
+                "label": "博客论坛",
+                "value": "11",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "博客论坛"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_cfrom",
+                "sort": 13,
+                "label": "其他",
+                "value": "12",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "其他"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_status",
+                "sort": 1,
+                "label": "草稿",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "草稿"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_status",
+                "sort": 2,
+                "label": "激活",
+                "value": "1",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "激活"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_status",
+                "sort": 3,
+                "label": "已变更",
+                "value": "2",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "已变更"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_status",
+                "sort": 4,
+                "label": "已关闭",
+                "value": "3",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "已关闭"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 1,
+                "label": "未开始",
+                "value": "0",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "未开始"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 2,
+                "label": "已计划",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "已计划"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 3,
+                "label": "已立项",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "已计划"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 4,
+                "label": "开发中",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "开发中"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 5,
+                "label": "开发完毕",
+                "value": "4",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "开发完毕"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 6,
+                "label": "测试中",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "测试中"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 7,
+                "label": "测试完毕",
+                "value": "6",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "测试完毕"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 8,
+                "label": "已验收",
+                "value": "7",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "已验收"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_stage",
+                "sort": 9,
+                "label": "已发布",
+                "value": "8",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "已发布"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_review",
+                "sort": 1,
+                "label": "确认通过",
+                "value": "0",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "确认通过"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_review",
+                "sort": 2,
+                "label": "有待明确",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "有待明确"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_review",
+                "sort": 3,
+                "label": "撤销变更",
+                "value": "2",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "撤销变更"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_review",
+                "sort": 4,
+                "label": "拒绝",
+                "value": "3",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "拒绝"
+            },
+        ]
+        self.save(DictType, dict_type, "字典类型")
+        self.save(DictData, dict_data, "字典数据")
+
+    def init_dict_tms(self):
+        dict_type = [
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "测试缺陷分类",
+                "type": "tms_bug_type",
+                "remark": "测试缺陷分类列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "测试任务状态",
+                "type": "tms_job_status",
+                "remark": "测试任务状态列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "测试缺陷关闭类型",
+                "type": "tms_bug_ctype",
+                "remark": "测试缺陷关闭类型列表"
+            },
+
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "测试用例类型",
+                "type": "tms_tc_type",
+                "remark": "测试用例类型"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "测试适用阶段",
+                "type": "tms_tc_stage",
+                "remark": "测试适用阶段"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "任务类型",
+                "type": "tms_job_type",
+                "remark": "任务类型列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "任务分组",
+                "type": "tms_job_group",
+                "remark": "任务分组列表"
+            },
+        ]
+        dict_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -1375,96 +1899,7 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "失败状态"
             },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 1,
-                "label": "已完成",
-                "value": "0",
-                "tagType": "success",
-                "tagClass": "",
-                "remark": "已完成"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 2,
-                "label": "重复",
-                "value": "1",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "重复"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 3,
-                "label": "延期",
-                "value": "2",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "延期"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 4,
-                "label": "不做",
-                "value": "3",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "不做"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 5,
-                "label": "已取消",
-                "value": "4",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "已取消"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_close",
-                "sort": 6,
-                "label": "设计如此",
-                "value": "5",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "设计如此"
-            },
+
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -1569,201 +2004,6 @@ class Initialize(CoreInitialize):
                 "tagType": "default",
                 "tagClass": "",
                 "remark": "不予解决"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 1,
-                "label": "客户/用户",
-                "value": "0",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "客户/用户"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 2,
-                "label": "产品经理",
-                "value": "1",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "产品经理"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 3,
-                "label": "市场",
-                "value": "2",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "市场"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 4,
-                "label": "运营",
-                "value": "3",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "运营"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 5,
-                "label": "技术支持",
-                "value": "4",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "技术支持"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 6,
-                "label": "竞争对手",
-                "value": "5",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "竞争对手"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 7,
-                "label": "合作伙伴",
-                "value": "6",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "合作伙伴"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 8,
-                "label": "开发人员",
-                "value": "7",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "开发人员"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 9,
-                "label": "测试人员",
-                "value": "8",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "测试人员"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 10,
-                "label": "产品缺陷",
-                "value": "9",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "产品缺陷"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 11,
-                "label": "相关会议",
-                "value": "10",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "相关会议"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 12,
-                "label": "博客论坛",
-                "value": "11",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "博客论坛"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "pms_req_cfrom",
-                "sort": 13,
-                "label": "其他",
-                "value": "12",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "其他"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -2005,8 +2245,96 @@ class Initialize(CoreInitialize):
                 "tagClass": "",
                 "remark": "版本验证阶段"
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_type",
+                "sort": 1,
+                "label": "手工测试",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "手工测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_type",
+                "sort": 2,
+                "label": "自动化测试",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "自动化测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 1,
+                "label": "基线任务",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "基线任务"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 2,
+                "label": "全量任务",
+                "value": "1",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "全量任务"
+            },
         ]
-        self.save(DictData, self.dictData_data, "字典数据")
+        self.save(DictType, dict_type, "字典类型")
+        self.save(DictData, dict_data, "字典数据")
+
+    def init_dict_stms(self):
+        dict_type = [
+
+        ]
+        dict_data = [
+
+        ]
+        self.save(DictType, dict_type, "字典类型")
+        self.save(DictData, dict_data, "字典数据")
+
+    def init_dict_oms(self):
+        dict_type = [
+
+        ]
+        dict_data = [
+
+        ]
+        self.save(DictType, dict_type, "字典类型")
+        self.save(DictData, dict_data, "字典数据")
+
+    def init_dict(self):
+        self.init_dict_sys()
+        self.init_dict_pms()
+        self.init_dict_tms()
+        self.init_dict_stms()
+        self.init_dict_oms()
 
     def init_dept(self):
         """
