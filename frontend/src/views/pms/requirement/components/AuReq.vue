@@ -12,18 +12,18 @@
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                                props.operType === 'update'
+                            props.operType === 'update'
                                 ? proxy.initOptions(form.product, form.product_name)
-                                    : []
+                                : []
                         " :getOptions="listProduct" @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                                props.operType === 'update'
+                            props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
-                                    : []
+                                : []
                         " :getOptions="listModule" @change="changeModuleOptions" />
                     </el-form-item>
                 </el-col>
@@ -31,7 +31,7 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
-                        <y-select v-model="form.owner" placeholder="请选择所负责人" :options="
+                        <y-select v-model="form.owner" placeholder="请选择负责人" :options="
                             props.operType === 'update'
                                 ? proxy.initOptions(form.owner, form.owner_name)
                                 : []
@@ -39,8 +39,28 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
+                    <el-form-item label="评审人" prop="reviewer">
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
+                                : []
+                        " :getOptions="listUser" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="12">
                     <el-form-item label="优先级" prop="priority">
                         <y-select v-model="form.priority" placeholder="请选择优先级" :options="sys_priority_level" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="父需求" prop="parent">
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.parent, form.parent_name)
+                                : []
+                        " :getOptions="listRequirement" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -53,22 +73,6 @@
                 <el-col :span="12">
                     <el-form-item label="需求分类" prop="type">
                         <y-select v-model="form.type" placeholder="请选择需求分类" :options="pms_req_type" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.parent, form.parent_name)
-                                : []
-                        " :getOptions="listRequirement" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="状态" prop="status">
-                        <y-radio v-model="form.status" :options="sys_normal_disable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -96,8 +100,8 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确定</el-button>
-                <el-button type="warning" @click="reset">重置</el-button>
+                <el-button type="primary" @click="submit($event, 'submit')">确定</el-button>
+                <el-button type="warning" @click="submit($event, 'save')">存为草稿</el-button>
                 <el-button @click="emit('close')">取消</el-button>
             </div>
         </template>
@@ -193,7 +197,7 @@ function reset() {
 }
 
 /** 提交按钮事件 */
-function submit() {
+function submit(value, type) {
     proxy.$refs["addRef"].validate((valid) => {
         if (valid) {
             if (form.value.id != undefined) {
@@ -202,6 +206,7 @@ function submit() {
                     submited()
                 });
             } else {
+                form.value.status = (type === 'save' ? '0' : '1')
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

@@ -34,14 +34,15 @@
     <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[0].visible" sortable
+      <el-table-column label="优先级" align="center" prop="priority" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
-
-      <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[1].visible" sortable
+      <el-table-column label="需求编号" align="center" prop="id" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
@@ -49,30 +50,30 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[3].visible"
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="类别" align="center" prop="type" v-if="columns[4].visible" :show-overflow-tooltip="true"
+      <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[6].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[7].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[8].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -86,18 +87,13 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="评审" placement="top">
-            <el-button link type="primary" icon="Select" @click="handleReview(scope.row)"
-              v-hasPermi="['pms:req:review']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="撤销评审" placement="top">
-            <el-button link type="primary" icon="SemiSelect" @click="handleCancelReview(scope.row)"
-              v-hasPermi="['pms:req:review']">
+            <el-button :disabled="scope.row.status != ('0' && '1')" link type="primary" icon="Select"
+              @click="handleReview(scope.row)" v-hasPermi="['pms:req:review']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="变更" placement="top">
-            <el-button link type="primary" icon="Switch" @click="handleChange(scope.row)"
-              v-hasPermi="['pms:req:change']">
+            <el-button :disabled="scope.row.status != '1'" link type="primary" icon="Switch"
+              @click="handleChange(scope.row)" v-hasPermi="['pms:req:change']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="添加用例" placement="top">
@@ -106,13 +102,8 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="关闭" placement="top">
-            <el-button link type="primary" icon="SwitchButton" @click="handleClose(scope.row)"
-              v-hasPermi="['pms:req:close']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:req:remove']">
+            <el-button :disabled="scope.row.status == '4'" link type="primary" icon="SwitchButton"
+              @click="handleClose(scope.row)" v-hasPermi="['pms:req:close']">
             </el-button>
           </el-tooltip>
         </template>
@@ -128,15 +119,20 @@
       :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openAuReq = false">
     </au-req>
 
-    <!-- 关闭需求对话框 -->
-    <rv-req :id="id" v-model="openRvReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
-      @submited="submited" @close="openRvReq = false">
-    </rv-req>
+    <!-- 选择评审人对话框 -->
+    <reviewer-select :id="id" v-model="openRsReq" :title="title" :getMethod="getRequirement"
+      :updateMethod="updateRequirement" @submited="submited" @close="openRsReq = false">
+    </reviewer-select>
+
+    <!-- 开始评审对话框 -->
+    <req-review :id="id" v-model="openReReq" :title="title" :getMethod="getRequirement"
+      :updateMethod="updateRequirement" @submited="submited" @close="openReReq = false">
+    </req-review>
 
     <!-- 关闭需求对话框 -->
-    <cl-req :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+    <req-close :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
       @submited="submited" @close="openClReq = false">
-    </cl-req>
+    </req-close>
 
     <!-- 添加用例对话框 -->
     <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
@@ -149,9 +145,11 @@
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/pms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./components/AuReq";
-import RvReq from "./components/RvReq";
-import ClReq from "./components/ClReq";
 import AdCase from "./components/AdCase";
+import ReqReview from "./components/ReqReview";
+import ReqClose from "./components/ReqClose";
+import ReviewerSelect from "./components/ReviewerSelect";
+
 
 const { proxy } = getCurrentInstance();
 const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
@@ -166,7 +164,8 @@ const multiple = ref(true);
 const operType = ref("add");
 const dateRange = ref([]);
 const openAuReq = ref(false);
-const openRvReq = ref(false);
+const openReReq = ref(false);
+const openRsReq = ref(false);
 const openClReq = ref(false);
 const openAdCase = ref(false);
 const showSearch = ref(true);
@@ -174,14 +173,15 @@ const requirementList = ref([]);
 
 const columns = ref([
   { key: 0, label: `优先级`, visible: true },
-  { key: 1, label: `需求名称`, visible: true },
-  { key: 2, label: `所属产品`, visible: true },
-  { key: 3, label: `所属模块`, visible: true },
-  { key: 4, label: `类别`, visible: true },
-  { key: 5, label: `来源`, visible: true },
-  { key: 6, label: `状态`, visible: true },
-  { key: 7, label: `创建人`, visible: true },
-  { key: 8, label: `创建时间`, visible: true },
+  { key: 1, label: `需求编号`, visible: false },
+  { key: 2, label: `需求名称`, visible: true },
+  { key: 3, label: `所属产品`, visible: true },
+  { key: 4, label: `所属模块`, visible: true },
+  { key: 5, label: `类别`, visible: true },
+  { key: 6, label: `来源`, visible: true },
+  { key: 7, label: `状态`, visible: true },
+  { key: 8, label: `创建人`, visible: true },
+  { key: 9, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -246,8 +246,12 @@ function handleEdit(row) {
 /** 评审按钮操作 */
 function handleReview(row) {
   id.value = row.id || ids.value;
-  openRvReq.value = true;
   title.value = "需求评审";
+  if (row.status == '1') {
+    openReReq.value = true;
+  } else {
+    openRsReq.value = true;
+  }
 }
 
 /** 变更操作 */
@@ -270,25 +274,6 @@ function handleClose(row) {
   id.value = row.id || ids.value;
   openClReq.value = true;
   title.value = "关闭需求";
-}
-
-/** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm(
-      '是否确认删除需求编号为"' +
-      ids +
-      '"的数据项? 若确认删除，该需求关联信息也将被删除！'
-    )
-    .then(() => {
-      return delRequirement(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */

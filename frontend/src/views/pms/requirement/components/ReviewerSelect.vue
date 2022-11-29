@@ -2,16 +2,13 @@
     <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
         <el-form ref="closeReqRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col :span="12">
-                    <el-form-item label="评审时间" prop="rtime">
-                        <el-date-picker v-model="form.rtime" type="datetime" placeholder="请选择评审时间" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="评审意见" prop="comment">
-                        <y-select v-model="form.comment" placeholder="请选择评审意见" :options="pms_req_review" />
+                <el-col :span="24">
+                    <el-form-item label="评审人" prop="reviewer">
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
+                            form.reviewer
+                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
+                                : []
+                        " :getOptions="listUser" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -27,28 +24,23 @@
         <template #footer>
             <div class="dialog-footer">
                 <el-button type="primary" @click="submit">确定</el-button>
-                <el-button type="warning" @click="reset">重置</el-button>
                 <el-button @click="emit('close')">取消</el-button>
             </div>
         </template>
     </y-dialog>
 </template>
 
-<script setup name="ClReq">
+<script setup name="ReviewerSelect">
+import { listUser } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_review } =
-    proxy.useDict(
-        "pms_req_review",
-    );
 
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
     form: {},
     rules: {
-        rtime: [{ required: true, message: "需求评审时间不能为空", trigger: "blur" }],
-        comment: [{ required: true, message: "需求评审意见不能为空", trigger: "blur" }],
+        reviewer: [{ required: true, message: "需求评审人不能为空", trigger: "blur" }],
     },
 });
 
@@ -64,22 +56,17 @@ const props = defineProps({
 function open() {
     props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        form.value.reviewer = null
     });
-}
-
-/** 重置Form方法 */
-function reset() {
-    form.value.close = "0"
-    form.value.remark = ""
 }
 
 /** 提交按钮事件 */
 function submit() {
     proxy.$refs["closeReqRef"].validate((valid) => {
         if (valid) {
-            form.value.status = "3" // 将需求状态置为 “已关闭”
+            form.value.status = "1" // 将需求状态置为 “评审中”
             props.updateMethod(form.value).then((res) => {
-                proxy.$modal.msgSuccess("关闭成功");
+                proxy.$modal.msgSuccess("添加评审人成功");
                 submited()
             });
         }
