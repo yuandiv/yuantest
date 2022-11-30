@@ -94,6 +94,7 @@ class Job(CoreModel):
     percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
     invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
     cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
+    startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
     endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
@@ -107,9 +108,21 @@ def timestamp_log():
 
 """执行日志管理"""
 class JobLog(CoreModel):
-    number = models.CharField(unique=True, max_length=128, default=timestamp_log, verbose_name="日志编号", help_text="日志编号")
     job = models.ForeignKey(to='Job', related_name="tms_jl_job", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
-    endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
+    dut = models.ForeignKey(to='oms.Device', related_name="tms_jl_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
+    env = models.ForeignKey(to='oms.Device', related_name="tms_jl_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
+    owner = models.ForeignKey(to='system.Users', related_name="tms_jl_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")   
+    type = models.CharField(max_length=50, default="0", verbose_name="任务类型", help_text="任务类型")
+    group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
+    tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
+    policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
+    percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
+    invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
+    cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
+    startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
+    endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
     detail = models.TextField(default="", verbose_name="详细日志", help_text="详细日志")
 
     class Meta:

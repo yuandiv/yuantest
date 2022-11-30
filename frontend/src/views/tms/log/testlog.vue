@@ -33,11 +33,11 @@
         <el-button type="primary" plain icon="Close" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
+        <el-button type="primary" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Download" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
+        <el-button type="primary" plain icon="Download" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
@@ -48,7 +48,7 @@
     <el-table v-loading="loading" row-key="id" :data="testlogList" height="560"
       @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="ID" align="center" key="id" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="序号" width="100" align="center" type="index" />
       <el-table-column label="用例编号" align="center" prop="tcNumber" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">

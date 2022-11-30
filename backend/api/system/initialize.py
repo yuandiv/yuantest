@@ -388,7 +388,7 @@ class Initialize(CoreInitialize):
                 "sort": 2,
                 "label": "一般",
                 "value": "1",
-                "tagType": "default",
+                "tagType": "primary",
                 "tagClass": "",
                 "remark": "一般级别"
             },
@@ -1379,11 +1379,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "pms_req_status",
                 "sort": 3,
-                "label": "激活",
+                "label": "已激活",
                 "value": "2",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "激活"
+                "remark": "已激活"
             },
             {
                 "dept_belong_id": self.dept_belong_id,

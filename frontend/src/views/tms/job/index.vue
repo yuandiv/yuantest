@@ -87,7 +87,8 @@
               v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
-            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+            <el-button :disabled="scope.row.status != ('0')" link type="primary" icon="CaretRight"
+              @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="详情" placement="top">
@@ -286,14 +287,9 @@ function handleRun(row) {
         // setTimeout(function () {
         //   stopRefreshTable();
         // }, 2000);
-      });
+        proxy.$modal.msgSuccess("执行成功");
+      })
     })
-    .then(() => {
-      proxy.$modal.msgSuccess("执行成功");
-    })
-    .catch((err) => {
-      proxy.$modal.msgError(`执行失败：${err}`);
-    });
 }
 
 // /** 查询定时任务列表 */

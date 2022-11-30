@@ -49,7 +49,11 @@
               <h4><strong>用例步骤</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.steps }}
+              <el-table :data="form.steps" border style="width: 100%">
+                <el-table-column prop="id" label="编号" width="60" />
+                <el-table-column label="步骤" align="center" prop="step" :show-overflow-tooltip="true" />
+                <el-table-column label="预期" align="center" prop="exp" :show-overflow-tooltip="true" />
+              </el-table>
             </div>
           </el-card>
           <br />

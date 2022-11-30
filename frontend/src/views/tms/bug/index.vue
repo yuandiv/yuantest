@@ -48,36 +48,36 @@
           <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
-      <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[2].visible" sortable
+      <el-table-column label="严重性" align="center" prop="gravity" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
         </template>
       </el-table-column>
-      <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[3].visible" sortable
+      <el-table-column label="缺陷名称" align="center" prop="name" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[4].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="100" align="center" prop="module_name" v-if="columns[5].visible"
+      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[6].visible"
-        :show-overflow-tooltip="true" sortable>
+      <el-table-column label="缺陷类型" align="center" prop="type" v-if="columns[6].visible" :show-overflow-tooltip="true"
+        sortable>
         <template #default="scope">
           <dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="是否线上问题" width="200" align="center" prop="isOnline" v-if="columns[7].visible"
+      <el-table-column label="是否线上问题" align="center" prop="isOnline" v-if="columns[7].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.isOnline" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[8].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[8].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[9].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
         :show-overflow-tooltip="true">

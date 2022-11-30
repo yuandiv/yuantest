@@ -71,14 +71,20 @@
           <dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="负责人" align="center" prop="owner_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="缺陷数" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="用例数" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
+        :show-overflow-tooltip="true" />
 
       <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width">
         <template #default="scope">
@@ -92,7 +98,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="变更" placement="top">
-            <el-button :disabled="scope.row.status != '1'" link type="primary" icon="Switch"
+            <el-button :disabled="scope.row.status != '2'" link type="primary" icon="Switch"
               @click="handleChange(scope.row)" v-hasPermi="['pms:req:change']">
             </el-button>
           </el-tooltip>
@@ -146,8 +152,8 @@ import { listRequirement, getRequirement, addRequirement, updateRequirement, del
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./components/AuReq";
 import AdCase from "./components/AdCase";
-import ReqReview from "./components/ReqReview";
 import ReqClose from "./components/ReqClose";
+import ReqReview from "./components/ReqReview";
 import ReviewerSelect from "./components/ReviewerSelect";
 
 
@@ -180,8 +186,11 @@ const columns = ref([
   { key: 5, label: `类别`, visible: true },
   { key: 6, label: `来源`, visible: true },
   { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `创建人`, visible: true },
-  { key: 9, label: `创建时间`, visible: true },
+  { key: 8, label: `负责人`, visible: true },
+  { key: 9, label: `创建人`, visible: true },
+  { key: 10, label: `创建时间`, visible: true },
+  { key: 11, label: `缺陷数`, visible: true },
+  { key: 12, label: `用例数`, visible: true },
 ]);
 
 const data = reactive({

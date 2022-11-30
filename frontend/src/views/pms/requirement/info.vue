@@ -9,25 +9,33 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+          <el-button :disabled="form.status != '4'" type="primary" plain icon="MagicStick" @click="handleActive"
+            v-hasPermi="['pms:req:active']">
+            激活
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:addcase']">
-            变更
-          </el-button>
-        </el-col>
-        <el-col :span="1.5">
-          <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:remove']">
+          <el-button type="primary" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:addcase']">
             添加用例
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:req:close']">关闭
+          <el-button type="primary" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
+          <el-button :disabled="form.status != '2'" type="primary" plain icon="Switch" @click="handleChange"
+            v-hasPermi="['pms:req:change']">
+            变更
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button :disabled="form.status == '4'" type="primary" plain icon="SwitchButton" @click="handleClose"
+            v-hasPermi="['pms:req:close']">关闭
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button type="primary" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
           </el-button>
         </el-col>
       </el-row>
@@ -69,19 +77,22 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="需求名称">{{
-                  form.name
+                      form.name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="需求编号">{{
+                      form.id
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                  form.product_name
+                      form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                  form.module_name
+                      form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="优先级">
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
-                  form.parent_name
+                      form.parent_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">
                     <dict-tag :options="pms_req_cfrom" :value="form.cfrom" />
@@ -90,29 +101,29 @@
                     <dict-tag :options="pms_req_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                  form.owner_name
+                      form.owner_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                  form.creator_name
+                      form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                  form.create_time
+                      form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                    <dict-tag :options="pms_req_status" :value="form.status" />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                  form.reqs
+                      form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                  form.tcs
+                      form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                  form.bugs
+                      form.bugs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联版本">{{ form.versions }}
                   </el-descriptions-item>
@@ -132,10 +143,21 @@
         </el-col>
       </el-row>
     </div>
+
     <!-- 添加或修改对话框 -->
-    <au-req :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getRequirement"
-      :updateMethod="updateRequirement" @submited="submited" @close="open = false">
+    <au-req :id="id" v-model="openAuReq" :title="title" :operType="operType" :getMethod="getRequirement"
+      :updateMethod="updateRequirement" @submited="getInfo" @close="openAuReq = false">
     </au-req>
+
+    <!-- 关闭需求对话框 -->
+    <req-close :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="getInfo" @close="openClReq = false">
+    </req-close>
+
+    <!-- 添加用例对话框 -->
+    <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+      @submited="getInfo" @close="openAdCase = false">
+    </ad-case>
   </div>
 </template>
 <script setup name="RequirementInfo">
@@ -145,11 +167,13 @@ import {
   delRequirement,
 } from "@/api/pms/requirement";
 import AuReq from "./components/AuReq";
+import AdCase from "./components/AdCase";
+import ReqClose from "./components/ReqClose";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_priority_level, pms_req_cfrom, pms_req_type } =
+const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } =
   proxy.useDict(
-    "sys_normal_disable",
+    "pms_req_status",
     "sys_priority_level",
     "pms_req_cfrom",
     "pms_req_type"
@@ -162,11 +186,13 @@ const data = reactive({
 const { form } = toRefs(data);
 
 const id = ref(null);
-const open = ref(false);
 const title = ref("");
 const operType = ref("update");
 const loading = ref(false);
 const activeName = ref("1");
+const openAuReq = ref(false);
+const openAdCase = ref(false);
+const openClReq = ref(false);
 
 /** 获取版本详情 */
 function getInfo() {
@@ -184,32 +210,41 @@ function handleReturn() {
   proxy.$tab.closeOpenPage(obj);
 }
 
+function handleActive() {
+  form.value.status = '2' // 将需求状态重置为 “激活”
+  updateRequirement(form.value).then((res) => {
+    proxy.$modal.msgSuccess("激活成功");
+    getInfo()
+  });
+}
+
+/** 添加用例操作 */
+function handleAddCase() {
+  id.value = form.value.id;
+  openAdCase.value = true;
+  title.value = "添加用例";
+}
+
 /** 修改操作 */
 function handleEdit() {
   id.value = form.value.id;
-  open.value = true;
+  openAuReq.value = true;
   title.value = "修改需求";
 }
 
 /** 变更操作 */
-function handleChange(row) {
-  id.value = row.id;
-  open.value = true;
+function handleChange() {
+  id.value = form.value.id;
+  openAuReq.value = true;
   title.value = "变更需求";
-  operType.value = "change";
-}
-
-/** 添加用例操作 */
-function handleAddCase(row) {
-  id.value = row.id;
-  open.value = true;
-  title.value = "添加用例";
-  operType.value = "addcase";
+  operType.value = 'change'
 }
 
 /** 关闭操作 */
-function handleClose(row) {
-  id.value = row.id;
+function handleClose() {
+  id.value = form.value.id;
+  openClReq.value = true;
+  title.value = "关闭需求";
 }
 
 /** 删除按钮操作 */
@@ -227,8 +262,8 @@ function handleDelete() {
 }
 
 /** 添加/修改对象后触发事件 */
-function submited() {
-  getInfo();
-}
+// function submited() {
+//   getInfo();
+// }
 getInfo();
 </script>
