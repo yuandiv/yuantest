@@ -134,7 +134,7 @@ class JobLog(CoreModel):
 
 """测试日志管理"""
 class TestLog(CoreModel):
-    testcase = models.ForeignKey(to='TestCase', related_name="tms_tl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
+    tc = models.ForeignKey(to='TestCase', related_name="tms_tl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
     joblog = models.ForeignKey(to='JobLog', related_name="tms_tl_jl", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
     actual = models.TextField(null=True, blank=True, verbose_name="实际值", help_text="实际值")
     detail = models.TextField(verbose_name="详细日志", help_text="详细日志")

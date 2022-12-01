@@ -1,6 +1,6 @@
 <template>
   <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <el-form ref="auRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col>
           <el-form-item label="用例名称" prop="name">
@@ -232,12 +232,12 @@ function reset() {
       exp: '',
     }]
   };
-  proxy.resetForm("addRef");
+  proxy.resetForm("auRef");
 }
 
 /** 提交按钮事件 */
 function submit() {
-  proxy.$refs['addRef'].validate((valid) => {
+  proxy.$refs['auRef'].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {

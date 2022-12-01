@@ -3,19 +3,23 @@
     <div style="border: 1px solid var(--el-border-color);padding: 10px;">
       <div>
         <h3><strong>预置条件</strong></h3>
-        <h4>xxxxxxx</h4>
+        <h4>{{ form.precondition }}</h4>
       </div>
       <div>
         <h3><strong>操作步骤</strong></h3>
-        <el-table :data="tableData" border style="width: 100%">
-          <el-table-column prop="date" label="编号" width="180" />
-          <el-table-column prop="name" label="步骤" width="180" />
-          <el-table-column prop="address" label="预期"></el-table-column>
+        <el-table :data="form.steps" border style="width: 100%">
+          <el-table-column prop="id" label="编号" width="100" align="center" />
+          <el-table-column prop="step" label="步骤" />
+          <el-table-column prop="exp" label="预期" />
           <el-table-column prop="result" label="测试结果">
-            <el-select></el-select>
+            <template #default="scope">
+              <y-select v-model="scope.row.result" placeholder="请选择执行结果" :options="tms_tc_result" />
+            </template>
           </el-table-column>
-          <el-table-column prop="result" label="实际值">
-            <el-input type="textarea"></el-input>
+          <el-table-column prop="actual" label="实际值">
+            <template #default="scope">
+              <el-input type="textarea" v-model="scope.row.actual"></el-input>
+            </template>
           </el-table-column>
         </el-table>
       </div>
@@ -45,7 +49,7 @@
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
-        <el-button type="warning" @click="reset">重置</el-button>
+        <!-- <el-button type="warning" @click="reset">重置</el-button> -->
         <el-button @click='emit("close")'>取消</el-button>
       </div>
     </template>
@@ -55,7 +59,12 @@
 <script setup name="AuBug">
 
 const { proxy } = getCurrentInstance();
+
 const emit = defineEmits(['submited', 'close'])
+
+const { tms_tc_result } = proxy.useDict(
+  "tms_tc_result",
+);
 
 const tableData = [
   {
@@ -279,67 +288,29 @@ const tableData = [
 
 const data = reactive({
   form: {},
-  queryParams: {
-    nopaginate: true,
-    product: undefined,
-    version: undefined,
-    module: undefined,
-    name: undefined,
-  },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form } = toRefs(data);
 
 const props = defineProps({
-  id: { type: Number, default: null },
-  operType: { type: String, default: "add" },
+  id: { type: String, default: null },
   getMethod: { type: Function, default: undefined },
-  addMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
 
 /** 打开对话框事件 */
 function open() {
-  switch (props.operType) {
-    case "update":
-      props.getMethod(props.id).then((res) => {
-        form.value = res.data;
-        queryParams.value.product = form.value.product;
-        queryParams.value.version = form.value.version;
-        queryParams.value.module = form.value.model;
-      });
-    default:
-      reset()
-  }
-}
-
-/** 重置Form方法 */
-function reset() {
-  form.value = {
-    isOnline: "N",
-    status: "0",
-    priority: "0",
-  };
-  proxy.resetForm("addRef");
+  props.getMethod(props.id).then((res) => {
+    form.value = res.data;
+  });
 }
 
 /** 提交按钮事件 */
 function submit() {
-  proxy.$refs["addRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        props.updateMethod(form.value).then((res) => {
-          proxy.$modal.msgSuccess("修改成功");
-          emit('submited')
-        });
-      } else {
-        props.addMethod(form.value).then((res) => {
-          proxy.$modal.msgSuccess("新增成功");
-          emit('submited')
-        });
-      }
-      emit('close')
-    }
+  props.updateMethod(form.value).then((res) => {
+    console.log(form.value)
+    proxy.$modal.msgSuccess("执行成功");
+    emit('submited')
   });
 }
 </script>

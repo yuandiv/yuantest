@@ -11,10 +11,10 @@ class TestLogSerializer(CustomModelSerializer):
     """
     jobName = serializers.CharField(source='joblog.job.name')
     joblogId = serializers.CharField(source='joblog.id')
-    tcNumber = serializers.CharField(source='testcase.number')
-    tcName = serializers.CharField(source='testcase.name')
-    tcType = serializers.CharField(source='testcase.type')
-    expect = serializers.CharField(source='testcase.expect')
+    tcNumber = serializers.CharField(source='tc.number')
+    tcName = serializers.CharField(source='tc.name')
+    tcType = serializers.CharField(source='tc.type')
+    expect = serializers.CharField(source='tc.expect')
 
     class Meta:
         model = TestLog
@@ -25,9 +25,9 @@ class TestLogSerializer(CustomModelSerializer):
 class TestLogExportSerializer(CustomModelSerializer):
     """用例日志导出"""
     jobName = serializers.CharField(source='joblog.job.name')
-    tcNumber = serializers.CharField(source='testcase.number')
-    tcName = serializers.CharField(source='testcase.name')
-    expect = serializers.CharField(source='testcase.expect')
+    tcNumber = serializers.CharField(source='tc.number')
+    tcName = serializers.CharField(source='tc.name')
+    expect = serializers.CharField(source='tc.expect')
 
     class Meta:
         model = TestLog

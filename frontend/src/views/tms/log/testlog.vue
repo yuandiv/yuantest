@@ -52,7 +52,7 @@
       <el-table-column label="用例编号" align="center" prop="tcNumber" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <router-link :to="'/tms/testcase-info/index/' + scope.row.testcase" class="link-type">
+          <router-link :to="'/tms/testcase-info/index/' + scope.row.tc" class="link-type">
             <span>{{ scope.row.tcNumber }}</span>
           </router-link>
         </template>
@@ -124,7 +124,8 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual v-model="openManual" :title="title" @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :getMethod="getTestCase" :updateMethod="updateTestCase"
+      @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -144,15 +145,24 @@
 </template>
 
 <script setup name="TestLog">
-import { listTestLog, delTestLog, multipleDelTestLog } from "@/api/tms/log/testlog";
+import { getTestCase, updateTestCase } from "@/api/tms/testcase";
+import {
+  listTestLog,
+  delTestLog,
+  multipleDelTestLog,
+} from "@/api/tms/log/testlog";
 import Manual from "./components/Manual";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status, tms_tc_type } = proxy.useDict("sys_job_status", "tms_tc_type");
+const { sys_job_status, tms_tc_type } = proxy.useDict(
+  "sys_job_status",
+  "tms_tc_type"
+);
 
-const openManual = ref(false)
-const title = ref('')
+const id = ref(null);
+const openManual = ref(false);
+const title = ref("");
 const testlogList = ref([]);
 const open = ref(false);
 const loading = ref(true);
@@ -182,7 +192,7 @@ const data = reactive({
     page: 1,
     limit: 10,
     joblog: route.query.joblog,
-    testcase: route.query.testcase,
+    tc: route.query.tc,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
@@ -207,7 +217,7 @@ function getList() {
 
 /** 返回操作 */
 function handleBack() {
-  proxy.$router.back()
+  proxy.$router.back();
 }
 /** 搜索操作 */
 function handleQuery() {
@@ -228,8 +238,9 @@ function handleSelectionChange(selection) {
 
 /**执行用例操作 */
 function handleRun(row) {
+  id.value = row.tc
   openManual.value = true;
-  title.value = "执行用例"
+  title.value = "执行用例";
 }
 
 /** 详细按钮操作 */
@@ -244,7 +255,9 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      typeof iDs == "number" ? delTestLog(iDs) : multipleDelTestLog({ "keys": iDs })
+      typeof iDs == "number"
+        ? delTestLog(iDs)
+        : multipleDelTestLog({ keys: iDs });
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
