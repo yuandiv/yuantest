@@ -3640,7 +3640,7 @@ class Initialize(CoreInitialize):
                 "role": [str(self.superadmin_role_id)],
             },
         ]
-        self.save(Users, data, "用户表", no_reset=True)
+        self.save(Users, data, "用户表")
 
     def run(self):
         self.init_dict()

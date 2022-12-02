@@ -173,8 +173,8 @@ function handleDelete(row) {
       typeof iDs == "string" ? delJobLog(iDs) : multipleDelJobLog({ "keys": iDs })
     })
     .then(() => {
-      getList();
       proxy.$modal.msgSuccess("删除成功");
+      getList();
     })
     .catch(() => {
       proxy.$modal.msgSuccess("删除失败");
