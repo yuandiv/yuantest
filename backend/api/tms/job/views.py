@@ -31,4 +31,4 @@ class JobViewSet(CustomModelViewSet):
         data['tcs'] = TestCaseSerializer(
             queryset, many=True, request=request).data
         data = RunJob(data).main()
-        return JsonResponse(data=data['tcs'])
+        return JsonResponse(msg="执行成功")

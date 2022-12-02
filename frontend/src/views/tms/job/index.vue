@@ -87,7 +87,7 @@
               v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
-            <el-button :disabled="scope.row.status != ('0')" link type="primary" icon="CaretRight"
+            <el-button :disabled="scope.row.status != ('0' && '2')" link type="primary" icon="CaretRight"
               @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
             </el-button>
           </el-tooltip>

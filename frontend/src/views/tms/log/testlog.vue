@@ -255,7 +255,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      typeof iDs == "number"
+      typeof iDs == "string"
         ? delTestLog(iDs)
         : multipleDelTestLog({ keys: iDs });
     })

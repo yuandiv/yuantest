@@ -170,7 +170,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      typeof iDs == "number" ? delJobLog(iDs) : multipleDelJobLog({ "keys": iDs })
+      typeof iDs == "string" ? delJobLog(iDs) : multipleDelJobLog({ "keys": iDs })
     })
     .then(() => {
       getList();

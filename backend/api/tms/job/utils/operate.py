@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 
 from api.tms.models import Job, JobLog, TestLog
+from api.utils.core_initialize import CoreInitialize
 
 
-class Operate():
+class Operate(CoreInitialize):
     def __init__(self, data) -> None:
         self.data = data
         self.joblog_id = self.init_joblog()
 
     def init_joblog(self):
         """初始化执行日志"""
-        joblog_data = {
+        data = [{
             "job_id": self.data.get('id'),
             "product_id": self.data.get('product'),
             "dut_id": self.data.get('dut'),
@@ -28,11 +29,12 @@ class Operate():
             "creator_id": self.data.get('creator'),
             "dept_belong_id": self.data.get('dept_belong_id'),
             "status": "1",
-        }
-        return JobLog.objects.create(**joblog_data).id
+        }]
+        self.save(JobLog, data, "执行日志", no_reset=True)
 
     def init_testlog(self):
         """新增用例日志"""
+        # data = []
         for case in self.data['tcs']:
             testlog_data = {
                 "joblog_id": self.joblog_id,
@@ -40,7 +42,9 @@ class Operate():
                 "creator_id": self.data.get('creator'),
                 "dept_belong_id": self.data.get('dept_belong_id'),
             }
+            # data.append(testlog_data)
             TestLog.objects.create(**testlog_data)
+        # self.save(TestLog, data, "用例日志", no_reset=True)
 
     def update_job(self, *args, **kwargs):
         """更新任务"""
