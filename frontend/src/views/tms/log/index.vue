@@ -8,7 +8,7 @@
           :getOptions="listJob" />
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="sys_job_status" />
+        <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="tms_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -57,7 +57,7 @@
       </el-table-column>
       <el-table-column label="执行状态" align="center" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+          <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
@@ -98,8 +98,8 @@ import { listJobLog, delJobLog, multipleDelJobLog } from "@/api/tms/log";
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status, tms_job_type, tms_job_group } = proxy.useDict(
-  "sys_job_status",
+const { tms_job_status, tms_job_type, tms_job_group } = proxy.useDict(
+  "tms_job_status",
   "tms_job_type",
   "tms_job_group"
 );

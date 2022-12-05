@@ -2339,7 +2339,7 @@ class Initialize(CoreInitialize):
                 "sort": 1,
                 "label": "通过",
                 "value": "0",
-                "tagType": "default",
+                "tagType": "success",
                 "tagClass": "",
                 "remark": "通过"
             },
@@ -2354,7 +2354,7 @@ class Initialize(CoreInitialize):
                 "sort": 2,
                 "label": "失败",
                 "value": "1",
-                "tagType": "default",
+                "tagType": "danger",
                 "tagClass": "",
                 "remark": "失败"
             },
@@ -2369,7 +2369,7 @@ class Initialize(CoreInitialize):
                 "sort": 3,
                 "label": "阻塞",
                 "value": "2",
-                "tagType": "default",
+                "tagType": "warning",
                 "tagClass": "",
                 "remark": "阻塞"
             },
@@ -2384,7 +2384,7 @@ class Initialize(CoreInitialize):
                 "sort": 4,
                 "label": "忽略",
                 "value": "3",
-                "tagType": "default",
+                "tagType": "info",
                 "tagClass": "",
                 "remark": "忽略"
             },

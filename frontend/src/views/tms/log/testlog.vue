@@ -15,7 +15,7 @@
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="执行结果" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="sys_job_status" />
+        <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="tms_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -49,20 +49,20 @@
       @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="用例编号" align="center" prop="tcNumber" v-if="columns[0].visible" sortable
+      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/testcase-info/index/' + scope.row.tc" class="link-type">
-            <span>{{ scope.row.tcNumber }}</span>
+            <span>{{ scope.row.number }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="用例名称" align="center" key="tcName" prop="tcName" :show-overflow-tooltip="true"
+      <el-table-column label="用例名称" align="center" key="name" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable />
-      <el-table-column label="用例类型" align="center" prop="tcType" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="用例类型" align="center" prop="type" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="tms_tc_type" :value="scope.row.tcType" />
+          <dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
 
@@ -72,7 +72,7 @@
         v-if="columns[4].visible" sortable />
       <el-table-column label="执行结果" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+          <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="初始化时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
@@ -124,8 +124,8 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :getMethod="getTestCase" :updateMethod="updateTestCase"
-      @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :getMethod="getTestLog" :listMethod="listTestLog"
+      :updateMethod="updateTestLog" @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -145,18 +145,19 @@
 </template>
 
 <script setup name="TestLog">
-import { getTestCase, updateTestCase } from "@/api/tms/testcase";
 import {
+  getTestLog,
   listTestLog,
   delTestLog,
+  updateTestLog,
   multipleDelTestLog,
 } from "@/api/tms/log/testlog";
 import Manual from "./components/Manual";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status, tms_tc_type } = proxy.useDict(
-  "sys_job_status",
+const { tms_job_status, tms_tc_type } = proxy.useDict(
+  "tms_job_status",
   "tms_tc_type"
 );
 
@@ -201,7 +202,7 @@ const data = reactive({
   },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
 /** 查询执行日志列表 */
 function getList() {
@@ -238,7 +239,7 @@ function handleSelectionChange(selection) {
 
 /**执行用例操作 */
 function handleRun(row) {
-  id.value = row.tc
+  id.value = row.id
   openManual.value = true;
   title.value = "执行用例";
 }

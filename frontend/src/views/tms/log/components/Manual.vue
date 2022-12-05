@@ -26,30 +26,37 @@
     </div>
     <div>
       <h3><strong>执行历史</strong></h3>
-      <el-table :data="tableData" border style="width: 100%">
+      <el-table :data="records" border style="width: 100%">
         <el-table-column type="expand">
           <template #default="props">
             <div m="4">
-              <el-table :data="props.row.family" border>
-                <el-table-column label="编号" prop="name" />
-                <el-table-column label="步骤" prop="state" />
-                <el-table-column label="预期值" prop="city" />
-                <el-table-column label="版本" prop="address" />
-                <el-table-column label="测试结果" prop="zip" />
-                <el-table-column label="实际值" prop="zip" />
+              <el-table :data="props.row.steps" border>
+                <el-table-column label="编号" prop="id" />
+                <el-table-column label="步骤" prop="step" />
+                <el-table-column label="预期值" prop="exp" />
+                <el-table-column label="版本" prop="version" />
+                <el-table-column label="测试结果" prop="result">
+                  <template #default="scope">
+                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                  </template>
+                </el-table-column>
+                <el-table-column label="实际值" prop="actual" />
               </el-table>
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="开始执行时间" prop="date" />
-        <el-table-column label="结束执行时间" prop="date" />
-        <el-table-column label="执行结果" prop="name" />
+        <el-table-column label="开始执行时间" prop="startTime" />
+        <el-table-column label="结束执行时间" prop="endTime" />
+        <el-table-column label="执行结果" prop="result">
+          <template #default="scope">
+            <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+          </template>
+        </el-table-column>
       </el-table>
     </div>
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
-        <!-- <el-button type="warning" @click="reset">重置</el-button> -->
         <el-button @click='emit("close")'>取消</el-button>
       </div>
     </template>
@@ -66,225 +73,7 @@ const { tms_tc_result } = proxy.useDict(
   "tms_tc_result",
 );
 
-const tableData = [
-  {
-    date: '2016-05-03',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-02',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-04',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-01',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-08',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-06',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-  {
-    date: '2016-05-07',
-    name: 'Tom',
-    state: 'California',
-    city: 'San Francisco',
-    address: '3650 21st St, San Francisco',
-    zip: 'CA 94114',
-    family: [
-      {
-        name: 'Jerry',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Spike',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-      {
-        name: 'Tyke',
-        state: 'California',
-        city: 'San Francisco',
-        address: '3650 21st St, San Francisco',
-        zip: 'CA 94114',
-      },
-    ],
-  },
-]
+const records = ref([]);
 
 const data = reactive({
   form: {},
@@ -295,6 +84,7 @@ const { form } = toRefs(data);
 const props = defineProps({
   id: { type: String, default: null },
   getMethod: { type: Function, default: undefined },
+  listMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
 
@@ -302,15 +92,50 @@ const props = defineProps({
 function open() {
   props.getMethod(props.id).then((res) => {
     form.value = res.data;
+    form.value.startTime = new Date().toISOString()
+  });
+  getList();
+}
+
+/** 获取历史结果 */
+function getList() {
+  props.listMethod({ id: props.id, status_gt: "0" }).then((res) => {
+    records.value = res.data;
   });
 }
 
 /** 提交按钮事件 */
 function submit() {
+  form.value.status = '1'
+  form.value.endTime = new Date().toISOString()
+  // 统计执行结果
+  form.value.result = '0'
+  form.value.steps.forEach(val => {
+    if (val.result == '1') {
+      return form.value.result = '1';
+    } else if (val.result == '2') {
+      return form.value.result = '2';
+    }
+  })
+  // 统计执行状态
+  switch (form.value.result) {
+    case '0':
+      form.value.status = '3'
+      break;
+    case '1':
+      form.value.status = '4'
+      break;
+    case '2':
+      form.value.status = '5'
+      break;
+    default:
+      form.value.status = '2'
+      break;
+  }
   props.updateMethod(form.value).then((res) => {
-    console.log(form.value)
     proxy.$modal.msgSuccess("执行成功");
     emit('submited')
   });
 }
+
 </script>

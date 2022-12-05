@@ -140,7 +140,7 @@ class TestLog(CoreModel):
     bugs = models.ManyToManyField(to='Bug', related_name="tms_tl_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
     reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tl_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_tl_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
-    number = models.CharField(unique=True, max_length=256, verbose_name="用例编号", help_text="用例编号")
+    number = models.CharField(max_length=256, verbose_name="用例编号", help_text="用例编号")
     name = models.CharField(max_length=256, null=True, blank=True, verbose_name="用例名称", help_text="用例名称")
     level = models.CharField(max_length=50, default='0', verbose_name="用例级别", help_text="用例级别")
     type = models.CharField(max_length=50, default='0', verbose_name="用例类型", help_text="用例类型")
@@ -152,6 +152,7 @@ class TestLog(CoreModel):
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志", help_text="详细日志")
     startTime = models.DateTimeField(null=True, blank=True, help_text="开始时间", verbose_name="开始时间")
     endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
+    result = models.CharField(max_length=50, null=True, blank=True, verbose_name="执行结果", help_text="执行结果")
 
     class Meta:
         db_table = table_prefix + "tms_testlog"

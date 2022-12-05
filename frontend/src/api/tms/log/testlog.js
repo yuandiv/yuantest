@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+import { parseStrEmpty } from "@/utils/base";
 
 // 查询用例日志列表
 export function listTestLog(query) {
@@ -9,11 +10,28 @@ export function listTestLog(query) {
   })
 }
 
+// 查询用例详细
+export function getTestLog(id) {
+  return request({
+    url: `/tms/testlog/${parseStrEmpty(id)}/`,
+    method: 'get'
+  })
+}
+
 // 删除执行日志
 export function delTestLog(id) {
   return request({
     url: `/tms/testlog/${id}/`,
     method: 'delete'
+  })
+}
+
+// 修改用例执行日志
+export function updateTestLog(data) {
+  return request({
+    url: `/tms/testlog/${data.id}/`,
+    method: 'put',
+    data: data
   })
 }
 
