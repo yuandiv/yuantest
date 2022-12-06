@@ -9,11 +9,28 @@ export function listJobLog(query) {
   })
 }
 
+// 查询执行日志详细
+export function getJobLog(id) {
+  return request({
+    url: `/tms/joblog/${id}/`,
+    method: 'get',
+  })
+}
+
 // 删除执行日志
 export function delJobLog(id) {
   return request({
     url: `/tms/joblog/${id}/`,
     method: 'delete'
+  })
+}
+
+// 修改用例执行日志
+export function updateJobLog(data) {
+  return request({
+    url: `/tms/joblog/${data.id}/`,
+    method: 'put',
+    data: data
   })
 }
 
@@ -23,13 +40,5 @@ export function multipleDelJobLog(data) {
     url: `/tms/joblog/multiple_delete/`,
     method: 'delete',
     data: data
-  })
-}
-
-// 清空执行日志
-export function cleanJobLog() {
-  return request({
-    url: '/tms/joblog/clean',
-    method: 'delete'
   })
 }

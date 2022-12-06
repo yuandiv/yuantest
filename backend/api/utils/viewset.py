@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 import uuid
-
 from drf_yasg import openapi
+from django.db import transaction
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework.decorators import action
 from rest_framework.viewsets import ModelViewSet
@@ -51,6 +51,16 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
             return action_serializer_class
         return super().get_serializer_class()
 
+        # 通过many=True直接改造原有的API，使其可以批量创建
+    def get_serializer(self, *args, **kwargs):
+        serializer_class = self.get_serializer_class()
+        kwargs.setdefault('context', self.get_serializer_context())
+        if isinstance(self.request.data, list):
+            with transaction.atomic():
+                return serializer_class(many=True, *args, **kwargs)
+        else:
+            return serializer_class(*args, **kwargs)
+
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data, request=request)
         serializer.is_valid(raise_exception=True)
@@ -58,7 +68,8 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
         return JsonResponse(data=serializer.data, msg="新增成功")
 
     def list(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(self.get_queryset())
+        queryset = self.filter_queryset(
+            self.get_queryset())
         serializer = self.get_serializer(queryset, many=True, request=request)
         page = self.paginate_queryset(queryset)
         if page and not request.query_params.get('nopaginate'):
@@ -87,7 +98,8 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
-        self.perform_destroy(instance)
+        instance.delete()
+        # self.perform_destroy(instance)
         return JsonResponse(data=[], msg="删除成功")
 
     keys = openapi.Schema(description='主键列表',

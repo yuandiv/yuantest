@@ -9,9 +9,6 @@ class TestLogSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """
-    # jobName = serializers.CharField(source='joblog.job.name')
-    # joblogId = serializers.CharField(source='joblog.id')
-
     class Meta:
         model = TestLog
         fields = "__all__"
@@ -26,3 +23,4 @@ class TestLogExportSerializer(CustomModelSerializer):
         model = TestLog
         fields = ('jobName', 'actual', 'status',
                   'create_time', 'startTime', 'endTime', 'remark')
+

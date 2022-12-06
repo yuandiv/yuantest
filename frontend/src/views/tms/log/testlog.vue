@@ -52,24 +52,27 @@
       <el-table-column label="用例编号" align="center" prop="number" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <router-link :to="'/tms/testcase-info/index/' + scope.row.tc" class="link-type">
+          <router-link :to="'/tms/testcase-info/index/' + scope.row.testcase" class="link-type">
             <span>{{ scope.row.number }}</span>
           </router-link>
         </template>
       </el-table-column>
       <el-table-column label="用例名称" align="center" key="name" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable />
-      <el-table-column label="用例类型" align="center" prop="type" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[2].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <dict-tag :options="sys_priority_level" :value="scope.row.level" />
+        </template>
+      </el-table-column>
+      <el-table-column label="用例类型" align="center" prop="type" v-if="columns[3].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-
-      <el-table-column label="期望值" align="center" key="expect" prop="expect" :show-overflow-tooltip="true"
-        v-if="columns[3].visible" sortable />
-      <el-table-column label="实际值" align="center" key="actual" prop="actual" :show-overflow-tooltip="true"
-        v-if="columns[4].visible" sortable />
+      <el-table-column label="执行人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
+        :show-overflow-tooltip="true" />
       <el-table-column label="执行结果" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_status" :value="scope.row.status" />
@@ -95,16 +98,8 @@
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-tooltip content="分析" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
-            </el-button>
-          </el-tooltip>
           <el-tooltip content="执行" placement="top">
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleView(scope.row)" v-hasPermi="['tms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
@@ -124,8 +119,9 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :getMethod="getTestLog" :listMethod="listTestLog"
-      :updateMethod="updateTestLog" @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :getTestLog="getTestLog" :getJobLog="getJobLog"
+      :listTestLog="listTestLog" :listTestRecord="listTestRecord" :updateTestLog="updateTestLog"
+      :updateJobLog="updateJobLog" @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -145,20 +141,23 @@
 </template>
 
 <script setup name="TestLog">
+import { getJobLog, updateJobLog, } from "@/api/tms/log";
 import {
   getTestLog,
   listTestLog,
   delTestLog,
   updateTestLog,
+  listTestRecord,
   multipleDelTestLog,
 } from "@/api/tms/log/testlog";
 import Manual from "./components/Manual";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_tc_type } = proxy.useDict(
+const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
   "tms_job_status",
-  "tms_tc_type"
+  "tms_tc_type",
+  "sys_priority_level"
 );
 
 const id = ref(null);
@@ -176,10 +175,10 @@ const dateRange = ref([]);
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `用例编号`, visible: true },
-  { key: 1, label: `协议名称`, visible: true },
-  { key: 2, label: `字段名称`, visible: true },
-  { key: 3, label: `期望值`, visible: true },
-  { key: 4, label: `实际值`, visible: true },
+  { key: 1, label: `用例名称`, visible: true },
+  { key: 2, label: `优先级`, visible: true },
+  { key: 3, label: `用例类型`, visible: true },
+  { key: 4, label: `执行人`, visible: true },
   { key: 5, label: `执行结果`, visible: true },
   { key: 6, label: `初始化时间`, visible: false },
   { key: 7, label: `开始时间`, visible: true },
@@ -193,7 +192,7 @@ const data = reactive({
     page: 1,
     limit: 10,
     joblog: route.query.joblog,
-    tc: route.query.tc,
+    testcase: route.query.testcase,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
@@ -256,9 +255,11 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      typeof iDs == "string"
-        ? delTestLog(iDs)
-        : multipleDelTestLog({ keys: iDs });
+      if (typeof iDs == "string") {
+        return delTestLog(iDs);
+      } else {
+        return multipleDelTestLog({ keys: iDs });
+      }
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

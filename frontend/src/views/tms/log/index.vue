@@ -41,18 +41,18 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="任务名称" align="center" prop="jobName" :show-overflow-tooltip="true"
-        v-if="columns[0].visible" sortable />
-      <el-table-column label="任务类型" align="center" prop="jobType" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable>
+      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[0].visible"
+        sortable />
+      <el-table-column label="任务类型" align="center" prop="type" :show-overflow-tooltip="true" v-if="columns[1].visible"
+        sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_type" :value="scope.row.jobType" />
+          <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" align="center" prop="jobGroup" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable>
+      <el-table-column label="任务分组" align="center" prop="group" :show-overflow-tooltip="true" v-if="columns[1].visible"
+        sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_group" :value="scope.row.jobGroup" />
+          <dict-tag :options="tms_job_group" :value="scope.row.group" />
         </template>
       </el-table-column>
       <el-table-column label="执行状态" align="center" prop="status" v-if="columns[2].visible" sortable>
@@ -60,7 +60,13 @@
           <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
+      <el-table-column label="执行进度" width="200" align="center" v-if="columns[2].visible" sortable>
+        <template #default="scope">
+          <el-progress :percentage="scope.row.percentage" />
+        </template>
+      </el-table-column>
+
+      <el-table-column label="开始时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -170,7 +176,11 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      typeof iDs == "string" ? delJobLog(iDs) : multipleDelJobLog({ "keys": iDs })
+      if (typeof iDs == "string") {
+        return delJobLog(iDs);
+      } else {
+        return multipleDelJobLog({ keys: iDs });
+      }
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

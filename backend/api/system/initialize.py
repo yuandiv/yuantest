@@ -630,7 +630,7 @@ class Initialize(CoreInitialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "未执行"
+                "remark": "未执行状态"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -2371,7 +2371,7 @@ class Initialize(CoreInitialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "阻塞"
+                "remark": "阻塞结果"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3605,7 +3605,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": None,
-                "id": uuid.uuid4(),
+                "id": self.creator_id,
                 "username": "superadmin",
                 "password": "pbkdf2_sha256$390000$RFCn5C2xX2oneRbQbT7VhL$LI74cMRe25REcGfmx2g7/IzO9rn8n4oGrhEgnzDTm6I=",
                 "first_name": "",

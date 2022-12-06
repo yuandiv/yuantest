@@ -10,6 +10,15 @@ export function listTestLog(query) {
   })
 }
 
+// 查询用例历史日志
+export function listTestRecord(query) {
+  return request({
+    url: '/tms/testlog/record/',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询用例详细
 export function getTestLog(id) {
   return request({

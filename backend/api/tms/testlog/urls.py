@@ -9,5 +9,6 @@ router.register(r'', TestLogViewSet)
 
 urlpatterns = [
     path('export', TestLogViewSet.as_view({'post': 'export_data', })),
+    path('record', TestLogViewSet.as_view({'post': 'record', })),
 ]
 urlpatterns += router.urls

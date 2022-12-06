@@ -111,7 +111,8 @@ class JobLog(CoreModel):
     dut = models.ForeignKey(to='oms.Device', related_name="tms_jl_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
     env = models.ForeignKey(to='oms.Device', related_name="tms_jl_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
     owner = models.ForeignKey(to='system.Users', related_name="tms_jl_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")   
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    name = models.CharField(max_length=128, null=True, blank=True, verbose_name="任务名称", help_text="任务名称")  
     type = models.CharField(max_length=50, default="0", verbose_name="任务类型", help_text="任务类型")
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
@@ -121,7 +122,7 @@ class JobLog(CoreModel):
     cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
     startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
     endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
-    detail = models.TextField(default="", verbose_name="详细日志", help_text="详细日志")
+    detail = models.TextField(null=True, blank=True, verbose_name="详细日志", help_text="详细日志")
 
     class Meta:
         db_table = table_prefix + "tms_joblog"
@@ -152,7 +153,6 @@ class TestLog(CoreModel):
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志", help_text="详细日志")
     startTime = models.DateTimeField(null=True, blank=True, help_text="开始时间", verbose_name="开始时间")
     endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
-    result = models.CharField(max_length=50, null=True, blank=True, verbose_name="执行结果", help_text="执行结果")
 
     class Meta:
         db_table = table_prefix + "tms_testlog"

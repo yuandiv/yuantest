@@ -47,9 +47,9 @@
         </el-table-column>
         <el-table-column label="开始执行时间" prop="startTime" />
         <el-table-column label="结束执行时间" prop="endTime" />
-        <el-table-column label="执行结果" prop="result">
+        <el-table-column label="执行结果" prop="status">
           <template #default="scope">
-            <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+            <dict-tag :options="tms_job_status" :value="scope.row.status" />
           </template>
         </el-table-column>
       </el-table>
@@ -69,11 +69,13 @@ const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
 
-const { tms_tc_result } = proxy.useDict(
+const { tms_job_status, tms_tc_result } = proxy.useDict(
+  "tms_job_status",
   "tms_tc_result",
 );
 
 const records = ref([]);
+const testcase = ref();
 
 const data = reactive({
   form: {},
@@ -83,34 +85,61 @@ const { form } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: null },
-  getMethod: { type: Function, default: undefined },
-  listMethod: { type: Function, default: undefined },
-  updateMethod: { type: Function, default: undefined },
+  getTestLog: { type: Function, default: undefined },
+  getJobLog: { type: Function, default: undefined },
+  listTestLog: { type: Function, default: undefined },
+  listTestRecord: { type: Function, default: undefined },
+  updateTestLog: { type: Function, default: undefined },
+  updateJobLog: { type: Function, default: undefined },
 });
 
 /** 打开对话框事件 */
 function open() {
-  props.getMethod(props.id).then((res) => {
+  props.getTestLog(props.id).then((res) => {
     form.value = res.data;
+    testcase.value = res.data.testcase
+    // 获取用例开始执行时间
     form.value.startTime = new Date().toISOString()
-  });
-  getList();
+  }).then(() => {
+    getList();
+  })
+
 }
 
 /** 获取历史结果 */
 function getList() {
-  props.listMethod({ id: props.id, status_gt: "0" }).then((res) => {
+  props.listTestRecord({ 'testcase': testcase.value }).then((res) => {
     records.value = res.data;
   });
 }
 
+/** 根据步骤结果，计算用例执行结果 */
+function getCaseStatus(val) {
+  var rs = '1'
+  switch (val) {
+    case '0':
+      rs = '3'
+      break;
+    case '1':
+      rs = '4'
+      break;
+    case '2':
+      rs = '5'
+      break;
+    default:
+      rs = '2'
+      break;
+  }
+  return rs
+}
+
 /** 提交按钮事件 */
 function submit() {
-  form.value.status = '1'
+  // 获取用例执行完成时间
   form.value.endTime = new Date().toISOString()
   // 统计执行结果
   form.value.result = '0'
-  form.value.steps.forEach(val => {
+  form.value.steps.forEach((val) => {
     if (val.result == '1') {
       return form.value.result = '1';
     } else if (val.result == '2') {
@@ -118,23 +147,47 @@ function submit() {
     }
   })
   // 统计执行状态
-  switch (form.value.result) {
-    case '0':
-      form.value.status = '3'
-      break;
-    case '1':
-      form.value.status = '4'
-      break;
-    case '2':
-      form.value.status = '5'
-      break;
-    default:
-      form.value.status = '2'
-      break;
-  }
-  props.updateMethod(form.value).then((res) => {
-    proxy.$modal.msgSuccess("执行成功");
-    emit('submited')
+  form.value.status = getCaseStatus(form.value.result);
+  props.updateTestLog(form.value).then(() => {
+    props.getJobLog(form.value.joblog).then((res) => {
+      form.value = res.data;
+    }).then(() => {
+      const tcCount = form.value.tcs.length;
+      // 如果任务尚未完成，更新任务执行进度
+      if (form.value.percentage < 100) {
+        form.value.percentage = ((tcCount * (form.value.percentage / 100) + 1) / tcCount) * 100
+      }
+      if (form.value.percentage >= 100) {
+        // 更新任务执行结束时间
+        form.value.endTime = new Date().toISOString()
+        // 更新任务执行状态
+        props.listTestLog({ joblog: form.value.joblog }).then((res) => {
+          res.data.forEach((val) => {
+            if (val.status == '4') {
+              console.log('++++++++++++++')
+              form.value.status = val.status
+              console.log(form.value.status)
+              return
+            }
+          })
+        }).then(
+          props.updateJobLog(form.value).then(() => {
+            proxy.$modal.msgSuccess("执行成功");
+            emit('submited')
+          })
+        )
+      }
+
+      // nextTick(() => {
+      //   console.log('------------start-----------------')
+      //   console.log(form.value.status)
+      //   console.log('---end')
+      //   props.updateJobLog(form.value).then(() => {
+      //     proxy.$modal.msgSuccess("执行成功");
+      //     emit('submited')
+      //   })
+      // });
+    })
   });
 }
 

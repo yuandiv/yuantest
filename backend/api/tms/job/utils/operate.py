@@ -48,6 +48,7 @@ class Operate(CoreInit):
             "env_id": self.data.get('env'),
             "owner_id": self.data.get('owner'),
             "tcs": [str(ele.get("id")) for ele in self.data.get('tcs')],
+            "name":self.data.get('name'),
             "type": self.data.get('type'),
             "group": self.data.get('group'),
             "policy": self.data.get('policy'),
