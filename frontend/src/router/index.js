@@ -229,16 +229,30 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/log-testlog',
+    path: '/tms/job-temp',
     component: Layout,
     hidden: true,
-    permissions: ['tms:log:list'],
+    permissions: ['tms:job:list'],
     children: [
       {
         path: 'index',
-        component: () => import('@/views/tms/log/testlog'),
+        component: () => import('@/views/tms/job/temp'),
+        name: 'JobTemp',
+        meta: { cache: false, title: '日志详情', activeMenu: '/tms/job' }
+      }
+    ]
+  },
+  {
+    path: '/tms/job-testlog',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:job:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/tms/job/testlog'),
         name: 'TestLog',
-        meta: { cache: false, title: '日志详情', activeMenu: '/tms/log' }
+        meta: { cache: false, title: '执行日志', activeMenu: '/tms/job' }
       }
     ]
   },

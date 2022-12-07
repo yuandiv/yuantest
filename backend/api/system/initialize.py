@@ -3460,21 +3460,6 @@ class Initialize(CoreInitialize):
                 "parent_id": tms,
                 "sort": 4,
             },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "测试日志",
-                "type": "C",
-                "icon": "log",
-                "path": "log",
-                "component": "tms/log/index",
-                "perms": "tms:job:list",
-                "parent_id": tms,
-                "sort": 5,
-            },
         ]
         self.save(Menu, self.menu_tms_data, "菜单表")
 
