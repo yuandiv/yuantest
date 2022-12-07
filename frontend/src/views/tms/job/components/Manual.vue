@@ -85,12 +85,13 @@ const { form } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: null },
+  getJob: { type: Function, default: undefined },
+  updateJob: { type: Function, default: undefined },
   getTestLog: { type: Function, default: undefined },
-  getJobLog: { type: Function, default: undefined },
   listTestLog: { type: Function, default: undefined },
   listTestRecord: { type: Function, default: undefined },
   updateTestLog: { type: Function, default: undefined },
-  updateJobLog: { type: Function, default: undefined },
+  
 });
 
 /** 打开对话框事件 */
@@ -152,13 +153,13 @@ function submit() {
   props.updateTestLog(form.value)
   // 更新任务执行日志
 
-  props.getJobLog(form.value.joblog).then((res) => {
+  props.getJob(form.value.job).then((res) => {
     let jData = res.data;
     const tcCount = jData.tcs.length;
     // 如果任务尚未完成，更新任务执行进度
     if (jData.percentage < 100) {
       jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
-      props.updateJobLog(jData).then(() => {
+      props.updateJob(jData).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         emit('submited')
       })
@@ -167,7 +168,7 @@ function submit() {
       // 更新任务执行结束时间
       jData.endTime = new Date().toISOString()
       // 更新任务执行状态
-      props.listTestLog({ 'joblog': jData.id }).then((res) => {
+      props.listTestLog({ 'job': jData.id }).then((res) => {
         res.data.forEach((val) => {
           if (val.status == ('4' || '5')) {
             return jData.status = val.status
@@ -175,7 +176,7 @@ function submit() {
             jData.status = '3'
           }
         });
-        props.updateJobLog(jData).then(() => {
+        props.updateJob(jData).then(() => {
           proxy.$modal.msgSuccess("执行成功");
           emit('submited')
         })

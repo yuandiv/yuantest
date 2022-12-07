@@ -119,9 +119,9 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :getTestLog="getTestLog" :getJobLog="getJobLog"
-      :listTestLog="listTestLog" :listTestRecord="listTestRecord" :updateTestLog="updateTestLog"
-      :updateJobLog="updateJobLog" @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :getJob="getJob" :updateJob="updateJob"
+      :getTestLog="getTestLog" :listTestLog="listTestLog" :listTestRecord="listTestRecord"
+      :updateTestLog="updateTestLog" @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -141,7 +141,7 @@
 </template>
 
 <script setup name="TestLog">
-import { getJobLog, updateJobLog, } from "@/api/tms/log";
+import { getJob, updateJob, } from "@/api/tms/job";
 import {
   getTestLog,
   listTestLog,
@@ -149,7 +149,7 @@ import {
   updateTestLog,
   listTestRecord,
   multipleDelTestLog,
-} from "@/api/tms/log/testlog";
+} from "@/api/tms/job/testlog";
 import Manual from "./components/Manual";
 
 const route = useRoute();
@@ -191,7 +191,7 @@ const data = reactive({
   queryParams: {
     page: 1,
     limit: 10,
-    joblog: route.query.joblog,
+    job: route.query.job,
     testcase: route.query.testcase,
     tcNumber: undefined,
     protoName: undefined,

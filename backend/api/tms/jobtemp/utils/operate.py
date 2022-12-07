@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import uuid
-from api.tms.models import Job, JobLog, TestLog
+from api.tms.models import JobTemp, Job, TestLog
 
 
 class CoreInit():
@@ -37,11 +37,11 @@ if object.{key}:
 class Operate(CoreInit):
     def __init__(self, data) -> None:
         self.data = data
-        self.joblog_id = self.init_joblog()
+        self.job_id = self.init_job()
 
-    def init_joblog(self):
+    def init_job(self):
         """初始化执行日志"""
-        joblog_list = [{
+        Job_list = [{
             "job_id": self.data.get('id'),
             "product_id": self.data.get('product'),
             "dut_id": self.data.get('dut'),
@@ -58,10 +58,10 @@ class Operate(CoreInit):
             "endTime": self.data.get('endTime'),
             "creator_id": self.data.get('creator'),
             "dept_belong_id": self.data.get('dept_belong_id'),
-            "percentage": self.data.get('percentage'),
+            "percentage": 0,
             "status": "2",
         }]
-        return self.save(JobLog, joblog_list)[0].id
+        return self.save(Job, Job_list)[0].id
 
     def init_testlog(self):
         """新增用例日志"""
@@ -69,7 +69,7 @@ class Operate(CoreInit):
         for case in self.data['tcs']:
             testlog_data = {
                 "testcase_id": case.get('id'),
-                "joblog_id": self.joblog_id,
+                "job_id": self.job_id,
                 "product_id": case.get('product'),
                 "module_id": case.get('module'),
                 "field_id": case.get('field'),
@@ -90,14 +90,14 @@ class Operate(CoreInit):
             testlog_list.append(testlog_data)
         self.save(TestLog, testlog_list)
 
-    def update_job(self, *args, **kwargs):
-        """更新任务"""
-        return Job.objects.filter(id=self.data.get('id')).update(**kwargs)
+    # def update_job(self, *args, **kwargs):
+    #     """更新任务"""
+    #     return JobTemp.objects.filter(id=self.data.get('id')).update(**kwargs)
 
-    def update_joblog(self, *args, **kwargs):
+    def update_job(self, *args, **kwargs):
         """更新执行日志"""
-        return JobLog.objects.filter(id=self.joblog_id).update(**kwargs)
+        return Job.objects.filter(id=self.job_id).update(**kwargs)
 
     def update_testlog(self, case, *args, **kwargs):
         """更新用例日志"""
-        return TestLog.objects.filter(joblog=self.joblog_id).filter(tc=case.get('id')).update(**kwargs)
+        return TestLog.objects.filter(job=self.job_id).filter(tc=case.get('id')).update(**kwargs)

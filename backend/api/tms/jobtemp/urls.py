@@ -2,12 +2,12 @@
 
 from rest_framework import routers
 from django.urls import path
-from api.tms.joblog.views import *
+from api.tms.jobtemp.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', JobLogViewSet)
+router.register(r'', JobTempViewSet)
 
 urlpatterns = [
-
+    path('run', JobTempViewSet.as_view({'put': 'run'})),
 ]
 urlpatterns += router.urls

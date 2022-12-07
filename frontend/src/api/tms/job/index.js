@@ -1,43 +1,52 @@
 import request from '@/utils/request'
 
 // 查询执行日志列表
-export function listJobLog(query) {
+export function listJob(query) {
   return request({
-    url: '/tms/joblog/',
+    url: '/tms/job/',
     method: 'get',
     params: query
   })
 }
 
 // 查询执行日志详细
-export function getJobLog(id) {
+export function getJob(id) {
   return request({
-    url: `/tms/joblog/${id}/`,
+    url: `/tms/job/${id}/`,
     method: 'get',
   })
 }
 
-// 删除执行日志
-export function delJobLog(id) {
+// 新增定时任务
+export function addJob(data) {
   return request({
-    url: `/tms/joblog/${id}/`,
+    url: '/tms/job/',
+    method: 'post',
+    data: data
+  })
+}
+
+// 删除执行日志
+export function delJob(id) {
+  return request({
+    url: `/tms/job/${id}/`,
     method: 'delete'
   })
 }
 
 // 修改用例执行日志
-export function updateJobLog(data) {
+export function updateJob(data) {
   return request({
-    url: `/tms/joblog/${data.id}/`,
+    url: `/tms/job/${data.id}/`,
     method: 'put',
     data: data
   })
 }
 
 // 批量删除执行日志
-export function multipleDelJobLog(data) {
+export function multipleDelJob(data) {
   return request({
-    url: `/tms/joblog/multiple_delete/`,
+    url: `/tms/job/multiple_delete/`,
     method: 'delete',
     data: data
   })

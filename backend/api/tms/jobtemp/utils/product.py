@@ -13,7 +13,7 @@ from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from tools.ssh import SSH
-from api.tms.job.utils.operate import Operate
+from api.tms.jobtemp.utils.operate import Operate
 
 status = {
     'norun': '0',

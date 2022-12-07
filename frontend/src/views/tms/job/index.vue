@@ -2,10 +2,10 @@
   <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="任务名称" prop="job">
-        <y-select v-model="queryParams.job" placeholder="请选择任务名称"
+      <el-form-item label="模板名称" prop="job">
+        <y-select v-model="queryParams.job" placeholder="请选择模板名称"
           :options="queryParams.job ? proxy.initOptions(queryParams.job, queryParams.job_name) : []"
-          :getOptions="listJob" />
+          :getOptions="listJobTemp" />
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="tms_job_status" />
@@ -47,7 +47,7 @@
       <el-table-column label="日志编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <router-link :to="'/tms/job-testlog/index?joblog=' + scope.row.id" class="link-type">
+          <router-link :to="'/tms/job-testlog/index?job=' + scope.row.id" class="link-type">
             <span>{{ scope.row.id }}</span>
           </router-link>
         </template>
@@ -114,8 +114,9 @@
 
 <script setup name="Job">
 
-import { listJob } from "@/api/tms/job";
-import { listJobLog, delJobLog, multipleDelJobLog } from "@/api/tms/log";
+import { listJobTemp } from "@/api/tms/job/temp";
+import { getJob, addJob, listJob, updateJob, delJob, multipleDelJob } from "@/api/tms/job";
+import AuJob from "./components/AuJob"
 
 const router = useRouter();
 const route = useRoute();
@@ -167,7 +168,7 @@ const { queryParams } = toRefs(data);
 /** 查询执行日志列表 */
 function getList() {
   loading.value = true;
-  listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       jobList.value = response.data;
       total.value = response.total;
@@ -214,9 +215,9 @@ function handleDelete(row) {
     .confirm('是否确认删除定时任务编号为"' + ids + '"的数据项?')
     .then(function () {
       if (typeof iDs == "string") {
-        return delJobLog(iDs);
+        return delJob(iDs);
       } else {
-        return multipleDelJobLog({ keys: iDs });
+        return multipleDelJob({ keys: iDs });
       }
     })
     .then(() => {
@@ -236,11 +237,15 @@ function handleTemplate() {
 function handleTestLog(row) {
   if (row.id) {
     router.push({
-      path: "/tms/log-testlog/index",
-      query: { joblog: row.id },
+      path: "/tms/job-testlog/index",
+      query: { job: row.id },
     });
   }
 }
 
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getList();
+}
 getList();
 </script>

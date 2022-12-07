@@ -106,8 +106,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-job :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getJob" :addMethod="addJob"
-      :updateMethod="updateJob" @submited="submited" @close="open = false">
+    <au-job :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getJobTemp" :addMethod="addJobTemp"
+      :updateMethod="updateJobTemp" @submited="submited" @close="open = false">
     </au-job>
 
     <!-- 任务模板详细 -->
@@ -139,13 +139,13 @@
 
 <script setup name="Template">
 import {
-  listJob,
-  getJob,
-  delJob,
-  addJob,
-  updateJob,
-  runJob,
-} from "@/api/tms/job";
+  listJobTemp,
+  getJobTemp,
+  delJobTemp,
+  addJobTemp,
+  updateJobTemp,
+  runJobTemp,
+} from "@/api/tms/job/temp";
 import AuJob from "./components/AuJob"
 
 const router = useRouter();
@@ -200,7 +200,7 @@ const { queryParams, form } = toRefs(data);
 /** 查询定时任务模板列表 */
 function getList() {
   loading.value = true;
-  listJob(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listJobTemp(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       tempList.value = response.data;
       total.value = response.total;
@@ -234,7 +234,7 @@ function handleSelectionChange(selection) {
 
 /** 任务模板详细信息 */
 function handleDetail(row) {
-  getJob(row.id).then((response) => {
+  getJobTemp(row.id).then((response) => {
     form.value = response.data;
     openDetail.value = true;
   });
@@ -267,7 +267,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除定时任务编号为"' + ids + '"的数据项?')
     .then(function () {
-      return delJob(ids);
+      return delJobTemp(ids);
     })
     .then(() => {
       getList();
@@ -287,7 +287,7 @@ function handleRun(row) {
     .confirm('确认要立即执行"' + row.name + '"任务模板吗?')
     .then(function () {
       // refreshTable();
-      runJob(row).then(() => {
+      runJobTemp(row).then(() => {
         // setTimeout(function () {
         //   stopRefreshTable();
         // }, 2000);
@@ -298,7 +298,7 @@ function handleRun(row) {
 
 // /** 查询定时任务列表 */
 // function refreshList() {
-//   listJob(queryParams.value).then((response) => {
+//   listJobTemp(queryParams.value).then((response) => {
 //     tempList.value = response.data;
 //     total.value = response.total;
 //   });

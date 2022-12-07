@@ -277,13 +277,6 @@ function handleCommand(command, row) {
   }
 }
 
-/** 场景日志列表查询 */
-function handleProductLog(row) {
-  if (row.id) {
-    router.push({ path: "/ptms/log", query: { job: row.id } });
-  }
-}
-
 /** 新增按钮操作 */
 function handleAdd() {
   reset();

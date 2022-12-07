@@ -2,7 +2,7 @@
 
 import json
 from datetime import datetime
-from api.tms.job.utils.operate import Operate
+from api.tms.jobtemp.utils.operate import Operate
 
 status = {
     'norun': '0',
@@ -27,8 +27,6 @@ class RunJob(Operate):
             percentage = 0
             # 初始化任务执行日志
             self.init_testlog()
-            # 优先更新任务进度和状态
-            self.update_job(percentage=percentage, status=status['runing'])
             if (self.data['type'] == '0'):
                 pass
             else:
@@ -40,12 +38,9 @@ class RunJob(Operate):
                     # case = obj.check(case)
                     i += 1
                     percentage = (i/total)*100
-                    self.update_job(percentage=percentage)
                     self.update_testlog(
                         case, status=case['status'], actual=case['actual'], detail=case['detail'], endTime=datetime.now())
-                self.update_job(status=status['success'])
-                self.update_joblog(endTime=datetime.now(),
-                                   status=status['success'])
+                    self.update_job(percentage=percentage,
+                                    status=status['success'], endTime=datetime.now())
         except:
             self.update_job(status=status['block'])
-            self.update_joblog(status=status['block'])

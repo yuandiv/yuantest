@@ -76,8 +76,8 @@ class Bug(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
-"""测试任务管理"""
-class Job(CoreModel):
+"""测试任务模板管理"""
+class JobTemp(CoreModel):
     product = models.ForeignKey(to='pms.Product', related_name="tms_job_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
     parent = models.ForeignKey(to='Job', related_name="tms_job_parent", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
     dut = models.ForeignKey(to='oms.Device', related_name="tms_job_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
@@ -89,14 +89,13 @@ class Job(CoreModel):
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
-    percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
     invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
     cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
-    startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
-    endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
+    # startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
+    # endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
 
     class Meta:
-        db_table = table_prefix + "tms_job"
+        db_table = table_prefix + "tms_job_temp"
         verbose_name = '任务管理表'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
@@ -104,9 +103,9 @@ class Job(CoreModel):
 def timestamp_log():
     return 'LOG' + str(round(time()*100000))
 
-"""执行日志管理"""
-class JobLog(CoreModel):
-    job = models.ForeignKey(to='Job', related_name="tms_jl_job", on_delete=models.CASCADE,db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+"""执行任务管理"""
+class Job(CoreModel):
+    jobtemp = models.ForeignKey(to='JobTemp', related_name="tms_jl_jt", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
     product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
     dut = models.ForeignKey(to='oms.Device', related_name="tms_jl_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
     env = models.ForeignKey(to='oms.Device', related_name="tms_jl_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
@@ -125,16 +124,16 @@ class JobLog(CoreModel):
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志", help_text="详细日志")
 
     class Meta:
-        db_table = table_prefix + "tms_joblog"
+        db_table = table_prefix + "tms_job"
         verbose_name = '执行日志表'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
 
-"""测试日志管理"""
+"""测试任务执行日志管理"""
 class TestLog(CoreModel):
     testcase = models.ForeignKey(to='TestCase', related_name="tms_tl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
-    joblog = models.ForeignKey(to='JobLog', related_name="tms_tl_jl", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
+    job = models.ForeignKey(to='Job', related_name="tms_tl_job", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
     product = models.ForeignKey(to='pms.Product', related_name="tms_tl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属产品", help_text="所属产品")
     module = models.ForeignKey(to='pms.Module', related_name="tms_tl_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属模块", help_text="所属模块")
     field = models.ForeignKey(to='stms.ProtocolField', related_name="tms_tl_field", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="所属字段", help_text="所属字段")
