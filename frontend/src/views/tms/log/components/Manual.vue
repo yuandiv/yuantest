@@ -148,46 +148,39 @@ function submit() {
   })
   // 统计执行状态
   form.value.status = getCaseStatus(form.value.result);
-  props.updateTestLog(form.value).then(() => {
-    props.getJobLog(form.value.joblog).then((res) => {
-      form.value = res.data;
-    }).then(() => {
-      const tcCount = form.value.tcs.length;
-      // 如果任务尚未完成，更新任务执行进度
-      if (form.value.percentage < 100) {
-        form.value.percentage = ((tcCount * (form.value.percentage / 100) + 1) / tcCount) * 100
-      }
-      if (form.value.percentage >= 100) {
-        // 更新任务执行结束时间
-        form.value.endTime = new Date().toISOString()
-        // 更新任务执行状态
-        props.listTestLog({ joblog: form.value.joblog }).then((res) => {
-          res.data.forEach((val) => {
-            if (val.status == '4') {
-              console.log('++++++++++++++')
-              form.value.status = val.status
-              console.log(form.value.status)
-              return
-            }
-          })
-        }).then(
-          props.updateJobLog(form.value).then(() => {
-            proxy.$modal.msgSuccess("执行成功");
-            emit('submited')
-          })
-        )
-      }
+  // 更新用例执行结果
+  props.updateTestLog(form.value)
+  // 更新任务执行日志
 
-      // nextTick(() => {
-      //   console.log('------------start-----------------')
-      //   console.log(form.value.status)
-      //   console.log('---end')
-      //   props.updateJobLog(form.value).then(() => {
-      //     proxy.$modal.msgSuccess("执行成功");
-      //     emit('submited')
-      //   })
-      // });
-    })
+  props.getJobLog(form.value.joblog).then((res) => {
+    let jData = res.data;
+    const tcCount = jData.tcs.length;
+    // 如果任务尚未完成，更新任务执行进度
+    if (jData.percentage < 100) {
+      jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
+      props.updateJobLog(jData).then(() => {
+        proxy.$modal.msgSuccess("执行成功");
+        emit('submited')
+      })
+    }
+    if (jData.percentage >= 100) {
+      // 更新任务执行结束时间
+      jData.endTime = new Date().toISOString()
+      // 更新任务执行状态
+      props.listTestLog({ 'joblog': jData.id }).then((res) => {
+        res.data.forEach((val) => {
+          if (val.status == ('4' || '5')) {
+            return jData.status = val.status
+          } else {
+            jData.status = '3'
+          }
+        });
+        props.updateJobLog(jData).then(() => {
+          proxy.$modal.msgSuccess("执行成功");
+          emit('submited')
+        })
+      })
+    }
   });
 }
 

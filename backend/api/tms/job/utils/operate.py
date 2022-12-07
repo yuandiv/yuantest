@@ -52,14 +52,14 @@ class Operate(CoreInit):
             "type": self.data.get('type'),
             "group": self.data.get('group'),
             "policy": self.data.get('policy'),
-            "percentage": self.data.get('percentage'),
             "invokeScript": self.data.get('invokeScript'),
             "cronExpression": self.data.get('cronExpression'),
             "startTime": self.data.get('startTime'),
             "endTime": self.data.get('endTime'),
             "creator_id": self.data.get('creator'),
             "dept_belong_id": self.data.get('dept_belong_id'),
-            "status": "1",
+            "percentage": self.data.get('percentage'),
+            "status": "2",
         }]
         return self.save(JobLog, joblog_list)[0].id
 

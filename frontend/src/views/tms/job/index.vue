@@ -9,7 +9,7 @@
         <y-select v-model="queryParams.group" placeholder="请选择任务分组" :options="tms_job_group" />
       </el-form-item>
       <el-form-item label="任务状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择任务状态" :options="sys_job_status" />
+        <y-select v-model="queryParams.status" placeholder="请选择任务状态" :options="tms_job_status" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -41,7 +41,7 @@
     <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="任务名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
+      <el-table-column label="模板名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="任务类型" align="center" prop="type" v-if="columns[1].visible" sortable>
         <template #default="scope">
@@ -55,16 +55,11 @@
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+          <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="执行参数" align="center" prop="params" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="进度" align="center" v-if="columns[5].visible" sortable>
-        <template #default="scope">
-          <el-progress :percentage="scope.row.percentage" />
-        </template>
-      </el-table-column>
       <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[6].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
@@ -87,7 +82,7 @@
               v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
-            <el-button :disabled="(scope.row.status != '0') && (scope.row.status != '2')" link type="primary"
+            <el-button :disabled="(scope.row.status == '1') || (scope.row.status == '2')" link type="primary"
               icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
             </el-button>
           </el-tooltip>
@@ -152,10 +147,10 @@ import AuJob from "./components/AuJob"
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { tms_job_group, sys_job_status, tms_job_type } =
+const { tms_job_group, tms_job_status, tms_job_type } =
   proxy.useDict(
     "tms_job_group",
-    "sys_job_status",
+    "tms_job_status",
     "tms_job_type"
   );
 
@@ -287,7 +282,7 @@ function handleRun(row) {
         // setTimeout(function () {
         //   stopRefreshTable();
         // }, 2000);
-        proxy.$modal.msgSuccess("执行成功");
+        proxy.$modal.msgSuccess("开始执行");
       })
     })
 }

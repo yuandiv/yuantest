@@ -41,37 +41,37 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[0].visible"
+      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible"
         sortable />
-      <el-table-column label="任务类型" align="center" prop="type" :show-overflow-tooltip="true" v-if="columns[1].visible"
+      <el-table-column label="任务类型" align="center" prop="type" :show-overflow-tooltip="true" v-if="columns[2].visible"
         sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" align="center" prop="group" :show-overflow-tooltip="true" v-if="columns[1].visible"
+      <el-table-column label="任务分组" align="center" prop="group" :show-overflow-tooltip="true" v-if="columns[3].visible"
         sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_group" :value="scope.row.group" />
         </template>
       </el-table-column>
-      <el-table-column label="执行状态" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="执行状态" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行进度" width="200" align="center" v-if="columns[2].visible" sortable>
+      <el-table-column label="执行进度" width="200" align="center" v-if="columns[5].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
       </el-table-column>
 
-      <el-table-column label="开始时间" align="center" prop="create_time" width="180" v-if="columns[3].visible" sortable>
+      <el-table-column label="开始时间" align="center" prop="create_time" width="180" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="columns[4].visible" sortable>
+      <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
@@ -121,11 +121,14 @@ const jobLogList = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `任务名称`, visible: true },
-  { key: 1, label: `任务分组`, visible: true },
-  { key: 2, label: `执行状态`, visible: true },
-  { key: 3, label: `执行时间`, visible: true },
-  { key: 4, label: `结束时间`, visible: true },
+  { key: 0, label: `日志编号`, visible: true },
+  { key: 1, label: `任务名称`, visible: true },
+  { key: 2, label: `任务类型`, visible: true },
+  { key: 3, label: `任务分组`, visible: true },
+  { key: 4, label: `执行状态`, visible: true },
+  { key: 5, label: `执行进度`, visible: true },
+  { key: 6, label: `开始时间`, visible: true },
+  { key: 7, label: `结束时间`, visible: true },
 ]);
 
 const data = reactive({
