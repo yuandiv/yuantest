@@ -105,7 +105,7 @@ def timestamp_log():
 
 """执行任务管理"""
 class Job(CoreModel):
-    jobtemp = models.ForeignKey(to='JobTemp', related_name="tms_jl_jt", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="定时任务", help_text="定时任务")
+    jobtemp = models.ForeignKey(to='JobTemp', related_name="tms_jl_jt", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="定时任务", help_text="定时任务")
     product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
     dut = models.ForeignKey(to='oms.Device', related_name="tms_jl_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
     env = models.ForeignKey(to='oms.Device', related_name="tms_jl_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")

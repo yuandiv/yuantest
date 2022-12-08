@@ -2,7 +2,7 @@
 
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
-from api.tms.models import Job
+from api.tms.models import JobTemp
 from api.tms.models import TestCase
 from api.tms.jobtemp.serializers import *
 from api.tms.testcase.serializers import TestCaseSerializer
@@ -19,7 +19,7 @@ class JobTempViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = Job.objects.all()
+    queryset = JobTemp.objects.all()
     serializer_class = JobTempSerializer
     create_serializer_class = JobTempCreateUpdateSerializer
     update_serializer_class = JobTempCreateUpdateSerializer

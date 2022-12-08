@@ -91,7 +91,7 @@ const props = defineProps({
   listTestLog: { type: Function, default: undefined },
   listTestRecord: { type: Function, default: undefined },
   updateTestLog: { type: Function, default: undefined },
-  
+
 });
 
 /** 打开对话框事件 */
@@ -161,7 +161,7 @@ function submit() {
       jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
       props.updateJob(jData).then(() => {
         proxy.$modal.msgSuccess("执行成功");
-        emit('submited')
+        submited()
       })
     }
     if (jData.percentage >= 100) {
@@ -178,11 +178,16 @@ function submit() {
         });
         props.updateJob(jData).then(() => {
           proxy.$modal.msgSuccess("执行成功");
-          emit('submited')
+          submited()
         })
       })
     }
   });
 }
 
+/** submited事件 */
+function submited() {
+  emit("submited");
+  emit("close");
+}
 </script>

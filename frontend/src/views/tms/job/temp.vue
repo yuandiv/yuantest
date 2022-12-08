@@ -80,10 +80,6 @@
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:job:remove']"></el-button>
-          </el-tooltip>
           <el-tooltip content="执行" placement="top">
             <el-button :disabled="(scope.row.status == '1') || (scope.row.status == '2')" link type="primary"
               icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
@@ -96,6 +92,10 @@
           <el-tooltip content="任务" placement="top">
             <el-button link type="primary" icon="Operation" @click="handleView(scope.row)" v-hasPermi="['tms:job:log']">
             </el-button>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>

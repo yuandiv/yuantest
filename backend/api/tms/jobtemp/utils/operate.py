@@ -42,7 +42,7 @@ class Operate(CoreInit):
     def init_job(self):
         """初始化执行日志"""
         Job_list = [{
-            "job_id": self.data.get('id'),
+            "jobtemp_id": self.data.get('id'),
             "product_id": self.data.get('product'),
             "dut_id": self.data.get('dut'),
             "env_id": self.data.get('env'),

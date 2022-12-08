@@ -44,7 +44,7 @@
     <el-table v-loading="loading" :data="jobList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="日志编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
+      <el-table-column label="任务编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/job-testlog/index?job=' + scope.row.id" class="link-type">
@@ -87,10 +87,19 @@
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
+          <el-tooltip content="修改" placement="top">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="执行" placement="top">
+            <el-button :disabled="(scope.row.status == '1') || (scope.row.status == '2')" link type="primary"
+              icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleTestLog(scope.row)" v-hasPermi="['tms:log:query']">
+            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)" v-hasPermi="['tms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -142,7 +151,7 @@ const jobList = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `日志编号`, visible: true },
+  { key: 0, label: `任务编号`, visible: true },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
   { key: 3, label: `任务分组`, visible: true },
@@ -212,7 +221,7 @@ function handleUpdate(row) {
 function handleDelete(row) {
   const iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除定时任务编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除定时任务编号为"' + iDs + '"的数据项?')
     .then(function () {
       if (typeof iDs == "string") {
         return delJob(iDs);
@@ -234,7 +243,7 @@ function handleTemplate() {
 }
 
 /** 任务日志列表查询 */
-function handleTestLog(row) {
+function handleDetail(row) {
   if (row.id) {
     router.push({
       path: "/tms/job-testlog/index",

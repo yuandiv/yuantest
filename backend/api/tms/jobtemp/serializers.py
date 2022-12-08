@@ -2,7 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers
-from api.tms.models import Job
+from api.tms.models import JobTemp
 
 
 class JobTempSerializer(CustomModelSerializer):
@@ -14,7 +14,7 @@ class JobTempSerializer(CustomModelSerializer):
     owner_name = serializers.CharField(source="owner.name", read_only=True)
 
     class Meta:
-        model = Job
+        model = JobTemp
         fields = "__all__"
         read_only_fields = ["id"]
 
@@ -22,6 +22,6 @@ class JobTempSerializer(CustomModelSerializer):
 class JobTempCreateUpdateSerializer(CustomModelSerializer):
     """任务创建及修改序列化器"""
     class Meta:
-        model = Job
+        model = JobTemp
         fields = "__all__"
         read_only_fields = ["id"]

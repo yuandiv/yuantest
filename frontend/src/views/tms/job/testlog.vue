@@ -121,7 +121,7 @@
     <!-- 用例执行对话框 -->
     <manual :id="id" v-model="openManual" :title="title" :getJob="getJob" :updateJob="updateJob"
       :getTestLog="getTestLog" :listTestLog="listTestLog" :listTestRecord="listTestRecord"
-      :updateTestLog="updateTestLog" @close="openManual = false">
+      :updateTestLog="updateTestLog" @submited="submited" @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -280,5 +280,11 @@ function handleExport() {
     `testlog_${new Date().getTime()}.xlsx`
   );
 }
+
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getList();
+}
+
 getList();
 </script>
