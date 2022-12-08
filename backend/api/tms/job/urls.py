@@ -8,6 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', JobViewSet)
 
 urlpatterns = [
-
+    path('run', JobViewSet.as_view({'put': 'run'})),
 ]
 urlpatterns += router.urls

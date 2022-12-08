@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
+from api.utils.json_response import JsonResponse
 from api.utils.viewset import CustomModelViewSet
-from api.tms.models import JobTemp
-from api.tms.models import TestCase
+from api.tms.utils.run import Run
+from api.tms.models import JobTemp, TestCase
 from api.tms.jobtemp.serializers import *
 from api.tms.testcase.serializers import TestCaseSerializer
-from api.tms.jobtemp.utils.run import RunJob
-from api.utils.json_response import JsonResponse
 
 
 class JobTempViewSet(CustomModelViewSet):
@@ -30,5 +29,5 @@ class JobTempViewSet(CustomModelViewSet):
         queryset = TestCase.objects.filter(id__in=data['tcs'])
         data['tcs'] = TestCaseSerializer(
             queryset, many=True, request=request).data
-        data = RunJob(data).main()
+        data = Run(data, 'jobtemp').main()
         return JsonResponse(msg="执行成功")

@@ -51,3 +51,13 @@ export function multipleDelJob(data) {
     data: data
   })
 }
+
+// 定时任务立即执行一次，设置接口超时时间为36000000毫秒，10小时
+export function runJob(data) {
+  return request({
+    url: '/tms/job/run',
+    method: 'put',
+    data: data,
+    timeout: 36000000
+  })
+}

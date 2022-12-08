@@ -124,7 +124,7 @@
 <script setup name="Job">
 
 import { listJobTemp } from "@/api/tms/job/temp";
-import { getJob, addJob, listJob, updateJob, delJob, multipleDelJob } from "@/api/tms/job";
+import { getJob, addJob, listJob, updateJob, delJob, runJob, multipleDelJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 
 const router = useRouter();
@@ -251,6 +251,41 @@ function handleDetail(row) {
     });
   }
 }
+
+/* 立即执行一次 */
+function handleRun(row) {
+  proxy.$modal
+    .confirm('确认要立即执行"' + row.name + '"任务吗?')
+    .then(function () {
+      // refreshTable();
+      runJob(row).then(() => {
+        // setTimeout(function () {
+        //   stopRefreshTable();
+        // }, 2000);
+        proxy.$modal.msgSuccess("开始执行");
+      })
+    })
+}
+
+// /** 查询定时任务列表 */
+// function refreshList() {
+//   listJobTemp(queryParams.value).then((response) => {
+//     tempList.value = response.data;
+//     total.value = response.total;
+//   });
+// }
+// /** 开始定时更新表格数据 ，间隔3秒*/
+// let nIntervId;
+// function refreshTable() {
+//   if (!nIntervId) {
+//     nIntervId = setInterval(refreshList, 2000);
+//   }
+// }
+// /** 取消定时更新表格数据*/
+// function stopRefreshTable() {
+//   clearInterval(nIntervId);
+//   nIntervId = null;
+// }
 
 /** 添加/修改对象后触发事件 */
 function submited() {

@@ -8,20 +8,13 @@ import traceback
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from tools.file import File
 from telnetlib import Telnet
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
-from tools.ssh import SSH
-from api.tms.jobtemp.utils.operate import Operate
-
-status = {
-    'norun': '0',
-    'runing': '1',
-    'success': '2',
-    'block': '3',
-    'failed': '4',
-}
+from .ssh import SSH
+from .file import File
+from api.tms.utils.operate import Operate
+from api.tms.utils.status import status
 
 
 def flatten(items: list):

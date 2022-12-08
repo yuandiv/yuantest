@@ -286,35 +286,12 @@ function handleRun(row) {
   proxy.$modal
     .confirm('确认要立即执行"' + row.name + '"任务模板吗?')
     .then(function () {
-      // refreshTable();
       runJobTemp(row).then(() => {
-        // setTimeout(function () {
-        //   stopRefreshTable();
-        // }, 2000);
         proxy.$modal.msgSuccess("开始执行");
       })
     })
 }
 
-// /** 查询定时任务列表 */
-// function refreshList() {
-//   listJobTemp(queryParams.value).then((response) => {
-//     tempList.value = response.data;
-//     total.value = response.total;
-//   });
-// }
-// /** 开始定时更新表格数据 ，间隔3秒*/
-// let nIntervId;
-// function refreshTable() {
-//   if (!nIntervId) {
-//     nIntervId = setInterval(refreshList, 2000);
-//   }
-// }
-// /** 取消定时更新表格数据*/
-// function stopRefreshTable() {
-//   clearInterval(nIntervId);
-//   nIntervId = null;
-// }
 
 /** 添加/修改对象后触发事件 */
 function submited() {
