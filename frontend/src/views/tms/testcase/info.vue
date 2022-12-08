@@ -59,6 +59,41 @@
           <br />
           <el-card>
             <div class="card-header">
+              <h4><strong>执行历史</strong></h4>
+            </div>
+            <div class="card-body">
+              <el-table :data="records" border style="width: 100%">
+                <el-table-column type="expand">
+                  <template #default="props">
+                    <div m="4">
+                      <el-table :data="props.row.steps" border>
+                        <el-table-column label="编号" prop="id" />
+                        <el-table-column label="步骤" prop="step" />
+                        <el-table-column label="预期值" prop="exp" />
+                        <el-table-column label="版本" prop="version" />
+                        <el-table-column label="测试结果" prop="result">
+                          <template #default="scope">
+                            <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                          </template>
+                        </el-table-column>
+                        <el-table-column label="实际值" prop="actual" />
+                      </el-table>
+                    </div>
+                  </template>
+                </el-table-column>
+                <el-table-column label="开始执行时间" prop="startTime" />
+                <el-table-column label="结束执行时间" prop="endTime" />
+                <el-table-column label="执行结果" prop="status">
+                  <template #default="scope">
+                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                  </template>
+                </el-table-column>
+              </el-table>
+            </div>
+          </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
@@ -144,8 +179,8 @@
 </template>
 
 <script setup name="TestCaseInfo">
-
 import { getTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
+import { listTestRecord } from "@/api/tms/job/testlog";
 import AuCase from "./components/AuCase";
 
 const { proxy } = getCurrentInstance();
@@ -155,18 +190,23 @@ const {
   tms_tc_type,
   tms_tc_stage,
   sys_yes_no,
+  tms_job_status,
+  tms_tc_result,
 } = proxy.useDict(
   "sys_normal_disable",
   "sys_priority_level",
   "tms_tc_type",
   "tms_tc_stage",
-  "sys_yes_no"
+  "sys_yes_no",
+  "tms_job_status",
+  "tms_tc_result"
 );
 
 const id = ref(null);
 const open = ref(false);
 const title = ref("");
 const loading = ref(false);
+const records = ref([]);
 const operType = ref("update");
 const activeName = ref("1");
 
@@ -182,13 +222,16 @@ function getInfo() {
   const id = proxy.$route.params.id;
   getTestCase(id).then((response) => {
     form.value = response.data;
-    loading.value = false;
+    listTestRecord({ testcase: form.value.id }).then((res) => {
+      records.value = res.data;
+      loading.value = false;
+    });
   });
 }
 
 /** 返回操作 */
 function handleBack() {
-  proxy.$router.back()
+  proxy.$router.back();
 }
 
 /** 修改操作 */

@@ -3,7 +3,8 @@
 import json
 from datetime import datetime
 from api.tms.utils.operate import Operate
-from api.tms.utils.status import status
+from api.tms.utils.status import Status
+from api.tms.utils.core_test import CoreTest
 
 
 class Run(Operate):
@@ -24,15 +25,16 @@ class Run(Operate):
             else:
                 cases = self.data.get('tcs')
                 total = len(cases)
+                obj = CoreTest()
                 for case in cases:
                     self.update_testlog(
-                        case, status=status['runing'], startTime=datetime.now())
-                    # case = obj.check(case)
+                        case, status=Status.RUNING, startTime=datetime.now())
+                    case = obj.check(case)
                     i += 1
                     percentage = (i/total)*100
                     self.update_testlog(
                         case, status=case['status'], actual=case['actual'], detail=case['detail'], endTime=datetime.now())
                     self.update_job(percentage=percentage,
-                                    status=status['success'], endTime=datetime.now())
+                                    status=Status.SUCCESS, endTime=datetime.now())
         except:
-            self.update_job(status=status['block'])
+            self.update_job(status=Status.BLOCK)

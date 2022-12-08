@@ -52,10 +52,10 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible"
-        sortable />
-      <el-table-column label="任务类型" align="center" prop="type" :show-overflow-tooltip="true" v-if="columns[2].visible"
-        sortable>
+      <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" sortable />
+      <el-table-column label="任务类型" width="100" align="center" prop="type" :show-overflow-tooltip="true"
+        v-if="columns[2].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>

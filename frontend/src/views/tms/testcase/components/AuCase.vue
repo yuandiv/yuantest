@@ -210,6 +210,7 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        form.value.params = JSON.stringify(form.value.params) == '{}' ? undefined : form.value.params
         queryParams.value.product = form.value.product;
         queryParams.value.module = form.value.model;
       });
