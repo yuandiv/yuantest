@@ -25,9 +25,5 @@ class JobTempViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def run(self, request, *args, **kwargs):
-        data = request.data
-        queryset = TestCase.objects.filter(id__in=data['tcs'])
-        data['tcs'] = TestCaseSerializer(
-            queryset, many=True, request=request).data
-        data = Run(data, 'jobtemp').main()
+        data = Run(request.data, 'jobtemp').main()
         return JsonResponse(msg="执行成功")

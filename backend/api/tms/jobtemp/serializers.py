@@ -3,6 +3,7 @@
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers
 from api.tms.models import JobTemp
+from api.tms.testcase.serializers import TestCaseSerializer
 
 
 class JobTempSerializer(CustomModelSerializer):
@@ -12,6 +13,7 @@ class JobTempSerializer(CustomModelSerializer):
     dut_ip = serializers.CharField(source="dut.ip", read_only=True)
     env_ip = serializers.CharField(source="env.ip", read_only=True)
     owner_name = serializers.CharField(source="owner.name", read_only=True)
+    tcs = TestCaseSerializer(many=True)
 
     class Meta:
         model = JobTemp

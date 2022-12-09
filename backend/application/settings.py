@@ -12,7 +12,9 @@ https://docs.djangoproject.com/en/3.2/ref/settings/
 
 import os
 import sys
+import datetime
 from pathlib import Path
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -46,6 +48,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_comment_migrate',
+    'django_celery_beat',
+    'django_celery_results',
     'rest_framework',
     'django_filters',
     'corsheaders',  # 注册跨域
@@ -354,7 +358,7 @@ SWAGGER_SETTINGS = {
 }
 
 # ================================================= #
-# **************** 验证码配置  ******************* #
+# **************** 验证码配置  ********************* #
 # ================================================= #
 CAPTCHA_STATE = True
 CAPTCHA_IMAGE_SIZE = (160, 60)  # 设置 captcha 图片大小
@@ -372,6 +376,54 @@ CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge' #字母验证�
 # CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'  # 加减乘除验证码
 
 # ================================================= #
+# **************** CELERY配置  ********************* #
+# ================================================= #
+# Celery Configuration Options
+# BROKER_URL = 'redis://127.0.0.1:6379/1'
+BROKER_URL = 'amqp://guest:guest@localhost:5672//'
+CELERY_RESULT_BACKEND = 'db+postgresql://scott:tiger@localhost/yuantest'
+# 使用和DJango相同的时区
+CELERY_TIMEZONE = TIME_ZONE
+# 使用本地触发celery任务
+CELERY_ENABLE_UTC = False
+# 解决不同时区时间类型，冲突
+# DJANGO_CELERY_BEAT_TZ_AWARE = True
+CELERY_TASK_TRACK_STARTED = True
+# 任务结果的时效时间
+CELERY_TASK_IGNORE_RESULT = False
+CELERY_TASK_RESULT_EXPIRES = 60 * 60 * 24
+# 单个任务最大运行时间, 超过的话就被杀掉
+CELERY_TASK_TIME_LIMIT = 20 * 60
+# celery 的启动工作数量设置
+CELERY_WORKER_CONCURRENCY = 20
+# 任务预取功能，就是每个工作的进程／线程在获取任务的时候，会尽量多拿 n 个，以保证获取的通讯成本可以压缩。
+CELERYD_PREFETCH_MULTIPLIER = 20
+# 非常重要,有些情况下可以防止死锁
+CELERYD_FORCE_EXECV = True
+# celery 的 worker 执行多少个任务后进行重启操作
+CELERY_WORKER_MAX_TASKS_PER_CHILD = 100
+CELERY_CREATE_MISSING_QUEUES = True
+CELERYD_TASK_SOFT_TIME_LIMIT = 600
+
+# celery beat配置
+DJANGO_CELERY_BEAT_TZ_AWARE = False
+CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
+
+# log路径
+NOW_TIME = str(datetime.datetime.now().strftime("%Y%m%d"))
+
+CELERY_LOG_DIR = os.path.join(BASE_DIR, "logs/celery/")
+CELERYD_LOG_FILE = CELERY_LOG_DIR + "celery_{0}.log".format(NOW_TIME)
+# beat log路径
+CELERYBEAT_LOG_FILE = CELERY_LOG_DIR + "celery/beat_{0}.log".format(NOW_TIME)
+ERROR_LOG = CELERY_LOG_DIR + "logs/error_{}.log".format(NOW_TIME)
+
+# clery内容消息格式设置
+CELERY_ACCEPT_CONTENT = ['json', 'pickle']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+
+# ================================================= #
 # ******************** 其他配置 ******************** #
 # ================================================= #
 
@@ -387,11 +439,6 @@ API_MODEL_MAP = {
 APPEND_SLASH = False
 # 表前缀
 TABLE_PREFIX = "api_"
-DJANGO_CELERY_BEAT_TZ_AWARE = False
-CELERY_TIMEZONE = 'Asia/Shanghai'  # celery 时区问题
-CELERY_TASK_TRACK_STARTED = True
-CELERY_TASK_TIME_LIMIT = 30 * 60
-
 # 静态页面压缩
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 # 初始化需要执行的列表，用来初始化后执行

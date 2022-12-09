@@ -13,35 +13,16 @@ from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from .ssh import SSH
 from .file import File
-from api.tms.utils.operate import Operate
 from api.tms.utils.status import Status
 
 
 class CoreTest():
-    def __init__(self, data) -> None:
-        self.data = data
-
-    def flatten(self, items: list):
-        """yield items from any nested iterable"""
-        for x in items:
-            if isinstance(x, list):
-                yield from self.flatten(x)
-            else:
-                yield x
+    def __init__(self, env, dut, cron, params, script) -> None:
+        self.env = env
+        self.dut = dut
+        self.cron = cron
+        self.params = params
+        self.script = script
 
     def main(self, case):
-        case['status'] = Status.RUNING
-        case['detail'] = ''
-        try:
-            steps = case['steps']
-            # case = obj.get_actual(case)
-            params = json.loads(case.get('params'))
-            if diff := DeepDiff(case['expect'], case['actual'], **params):
-                case['status'] = Status.FAILED
-                case['detail'] += str(diff).replace('old_', 'expect_')
-            else:
-                case['status'] = Status.SUCCESS
-        except:
-            case['status'] = Status.BLOCK
-            case['detail'] += traceback.format_exc()
         return case
