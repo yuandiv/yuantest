@@ -33,7 +33,7 @@ class Operate(CoreInit):
         }]
         return self.save(Job, Job_list)[0].id
 
-    def init_testlog(self):
+    def init_log(self):
         """新增用例日志"""
         testlog_list = []
         for case in self.data['tcs']:
@@ -60,10 +60,10 @@ class Operate(CoreInit):
             testlog_list.append(testlog_data)
         self.save(TestLog, testlog_list)
 
-    def update_job(self, *args, **kwargs):
+    def update_job(self, **kwargs):
         """更新执行日志"""
         return Job.objects.filter(id=self.job).update(**kwargs)
 
-    def update_testlog(self, case, *args, **kwargs):
+    def update_log(self, case, **kwargs):
         """更新用例日志"""
-        return TestLog.objects.filter(job=self.job).filter(tc=case.get('id')).update(**kwargs)
+        return TestLog.objects.filter(job=self.job).filter(testcase=case.get('id')).update(**kwargs)

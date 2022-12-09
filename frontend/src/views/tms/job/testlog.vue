@@ -45,11 +45,12 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="testlogList" height="560"
-      @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="testlogList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[0].visible" sortable
+      <el-table-column label="日志编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/testcase-info/index/' + scope.row.testcase" class="link-type">
@@ -58,42 +59,42 @@
         </template>
       </el-table-column>
       <el-table-column label="用例名称" align="center" key="name" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[2].visible" sortable
+        v-if="columns[2].visible" sortable />
+      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_priority_level" :value="scope.row.level" />
         </template>
       </el-table-column>
-      <el-table-column label="用例类型" align="center" prop="type" v-if="columns[3].visible" :show-overflow-tooltip="true"
+      <el-table-column label="用例类型" align="center" prop="type" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="执行人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
+      <el-table-column label="执行人" align="center" prop="creator_name" v-if="columns[5].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="执行结果" align="center" prop="status" v-if="columns[5].visible" sortable>
+      <el-table-column label="执行结果" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="初始化时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
+      <el-table-column label="初始化时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间" align="center" prop="startTime" v-if="columns[7].visible" sortable width="160">
+      <el-table-column label="开始时间" align="center" prop="startTime" v-if="columns[8].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.startTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="结束时间" align="center" prop="endTime" v-if="columns[9].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[10].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
@@ -174,16 +175,17 @@ const dateRange = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `用例编号`, visible: true },
-  { key: 1, label: `用例名称`, visible: true },
-  { key: 2, label: `优先级`, visible: true },
-  { key: 3, label: `用例类型`, visible: true },
-  { key: 4, label: `执行人`, visible: true },
-  { key: 5, label: `执行结果`, visible: true },
-  { key: 6, label: `初始化时间`, visible: false },
-  { key: 7, label: `开始时间`, visible: true },
-  { key: 8, label: `结束时间`, visible: true },
-  { key: 9, label: `备注`, visible: false },
+  { key: 0, label: `日志编号`, visible: true },
+  { key: 1, label: `用例编号`, visible: true },
+  { key: 2, label: `用例名称`, visible: true },
+  { key: 3, label: `优先级`, visible: true },
+  { key: 4, label: `用例类型`, visible: true },
+  { key: 5, label: `执行人`, visible: true },
+  { key: 6, label: `执行结果`, visible: true },
+  { key: 7, label: `初始化时间`, visible: false },
+  { key: 8, label: `开始时间`, visible: true },
+  { key: 9, label: `结束时间`, visible: true },
+  { key: 10, label: `备注`, visible: false },
 ]);
 
 const data = reactive({

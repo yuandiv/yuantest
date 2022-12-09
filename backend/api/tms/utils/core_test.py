@@ -18,8 +18,8 @@ from api.tms.utils.status import Status
 
 
 class CoreTest():
-    def __init__(self) -> None:
-        pass
+    def __init__(self, data) -> None:
+        self.data = data
 
     def flatten(self, items: list):
         """yield items from any nested iterable"""
@@ -29,13 +29,12 @@ class CoreTest():
             else:
                 yield x
 
-    def check(self, obj, case):
+    def main(self, case):
         case['status'] = Status.RUNING
-        case['actual'] = None
         case['detail'] = ''
         try:
-            expects = case['steps']
-            case = obj.get_actual(case)
+            steps = case['steps']
+            # case = obj.get_actual(case)
             params = json.loads(case.get('params'))
             if diff := DeepDiff(case['expect'], case['actual'], **params):
                 case['status'] = Status.FAILED
