@@ -5,11 +5,11 @@ import os
 import re
 import json
 import traceback
-import pandas as pd
-import numpy as np
+# import pandas as pd
+# import numpy as np
 from pathlib import Path
 from telnetlib import Telnet
-from deepdiff import DeepDiff
+# from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from .ssh import SSH
 from .file import File

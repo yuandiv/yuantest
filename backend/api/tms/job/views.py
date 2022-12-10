@@ -6,7 +6,6 @@ from api.utils.viewset import CustomModelViewSet
 from api.tms.utils.run import Run
 from api.tms.models import Job
 from api.tms.job.serializers import *
-from .task import my_task
 
 
 class JobViewSet(CustomModelViewSet):
@@ -25,9 +24,5 @@ class JobViewSet(CustomModelViewSet):
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def run(self, request, *args, **kwargs):
-        # data = Run(request.data).main()
-        # 将my_task任务加入到celery队列中
-        # 如果my_task函数有参数，可通过delay()传递
-        # 例如 my_task(a, b), my_task.delay(10, 20)
-        my_task.delay()
+        data = Run(request.data).main()
         return JsonResponse(msg="执行成功")
