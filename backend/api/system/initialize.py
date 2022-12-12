@@ -2217,11 +2217,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 9,
-                "label": "UI测试",
+                "label": "协议测试",
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "UI测试"
+                "remark": "协议测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -2232,11 +2232,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 10,
-                "label": "协议测试",
+                "label": "UI测试",
                 "value": "9",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "协议测试"
+                "remark": "UI测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,

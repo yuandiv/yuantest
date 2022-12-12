@@ -74,31 +74,8 @@
       <el-row>
         <el-col>
           <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <el-table :data="form.steps" border style="width: 100%">
-              <el-table-column prop="id" label="编号" width="60">
-              </el-table-column>
-              <el-table-column prop="step" label="步骤">
-                <template #default="scope">
-                  <el-input v-model="scope.row.step"></el-input>
-                </template>
-              </el-table-column>
-              <el-table-column prop="exp" label="预期">
-                <template #default="scope">
-                  <el-input v-model="scope.row.exp"></el-input>
-                </template>
-              </el-table-column>
-              <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
-                <template #default="scope">
-                  <el-tooltip content="添加" placement="top">
-                    <el-button link type="primary" icon="Plus" @click="handleAddStep(scope.row)"></el-button>
-                  </el-tooltip>
-                  <el-tooltip content="删除" placement="top">
-                    <el-button link type="primary" icon="Minus" @click="handleDelStep(scope.row)">
-                    </el-button>
-                  </el-tooltip>
-                </template>
-              </el-table-column>
-            </el-table>
+            <proto-test v-if="form.type === '8'" :steps="form.steps" />
+            <teststeps v-else :steps="form.steps" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -142,6 +119,8 @@
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
+import Teststeps from './Teststeps'
+import ProtoTest from './ProtoTest'
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
@@ -203,7 +182,6 @@ function changeModuleOptions(val) {
   form.value.parent = undefined;
 }
 
-
 /** 打开对话框事件 */
 function open() {
   switch (props.operType) {
@@ -231,6 +209,10 @@ function reset() {
       id: 1,
       step: '',
       exp: '',
+      proto: '',
+      field: '',
+      pcap: '',
+      rule: ''
     }]
   };
   proxy.resetForm("auRef");
@@ -259,29 +241,5 @@ function submit() {
 function submited() {
   emit('submited')
   emit('close')
-}
-
-/** 添加测试用例步骤 */
-function handleAddStep(row) {
-  const step = {
-    id: row.id + 1,
-    step: '',
-    exp: '',
-  }
-  form.value.steps.splice(row.id, 0, step)
-  form.value.steps.map(comfortList)
-}
-
-/** 删除测试用例步骤 */
-function handleDelStep(row) {
-  if (row.id > 1) {
-    form.value.steps.splice(row.id - 1, 1)
-    form.value.steps.map(comfortList)
-  }
-}
-
-/** 序列化列表中Id字段 */
-function comfortList(v, i, a) {
-  v.id = i + 1
 }
 </script>
