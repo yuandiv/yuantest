@@ -1,5 +1,5 @@
 import useDictStore from '@/store/modules/dict'
-import { getDatas } from '@/api/system/dict/data'
+import { listData} from '@/api/system/dict/data'
 
 /**
  * 获取字典数据
@@ -13,7 +13,7 @@ export function useDict(...args) {
       if (dicts) {
         res.value[dictType] = dicts;
       } else {
-        getDatas(dictType).then(resp => {
+        listData({ "type": dictType, "nopaginate": true }).then(resp => {
           res.value[dictType] = resp.data.map(p => ({ label: p.label, value: p.value, elTagType: p.tagType, elTagClass: p.tagClass }))
           useDictStore().setDict(dictType, res.value[dictType]);
         })

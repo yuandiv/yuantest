@@ -8,9 +8,9 @@
               <y-select v-model="queryParams.product" placeholder="请选择产品名称" :options="
                 initProductOptions
                   ? proxy.initOptions(
-                      defaultProduct.id,
-                      defaultProduct.name
-                    )
+                    defaultProduct.id,
+                    defaultProduct.name
+                  )
                   : []
               " :getOptions="listProduct" @change="changeProductOptions" />
             </div>
@@ -117,9 +117,11 @@ function changeProductOptions(val) {
 /** 查询部门下拉树结构 */
 function initTreeNodes() {
   listProduct()
-    .then((response) => {
-      initProductOptions.value = true;
-      defaultProduct.value = response.data[0];
+    .then((res) => {
+      defaultProduct.value = res.data[0];
+      if (defaultProduct.value) {
+        initProductOptions.value = true;
+      }
       queryParams.value.product = defaultProduct.value.id;
       refreshTreeNodes();
     })
@@ -132,8 +134,8 @@ function initTreeNodes() {
 function refreshTreeNodes() {
   show.value = false;
   loadingTree.value = true;
-  treeselect(queryParams.value).then((response) => {
-    moduleOptions.value = response.data;
+  treeselect(queryParams.value).then((res) => {
+    moduleOptions.value = res.data;
     loadingTree.value = false;
   });
 }

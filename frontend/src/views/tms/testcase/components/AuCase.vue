@@ -36,7 +36,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="用例类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择优先级" :options="tms_tc_type" />
+            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" />
           </el-form-item>
         </el-col>
       </el-row>
