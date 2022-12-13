@@ -26,7 +26,6 @@ class Plan(CoreModel):
 class TestCase(CoreModel):
     product = models.ForeignKey(to='pms.Product', related_name="tms_tc_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属产品", help_text="所属产品")
     module = models.ForeignKey(to='pms.Module', related_name="tms_tc_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属模块", help_text="所属模块")
-    field = models.ForeignKey(to='stms.ProtocolField', related_name="tms_tc_field", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="所属字段", help_text="所属字段")
     bugs = models.ManyToManyField(to='Bug', related_name="tms_tc_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
     reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tc_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
     tcs = models.ManyToManyField(to='TestCase', related_name="tms_tc_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")

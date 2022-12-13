@@ -4,7 +4,6 @@ from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.tms.models import Job
 from api.oms.device.serializers import DeviceSerializer
-from api.pms.product.serializers import ProductSerializer
 from api.tms.testcase.serializers import TestCaseSerializer
 
 

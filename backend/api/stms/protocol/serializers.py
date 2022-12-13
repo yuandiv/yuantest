@@ -12,9 +12,9 @@ class ProtocolTypeSerializer(CustomModelSerializer):
     网络协议-序列化器
     """
     module_name = serializers.CharField(source="module.name", read_only=True)
-    fieldCount = serializers.SerializerMethodField(read_only=True)
+    field_count = serializers.SerializerMethodField(read_only=True)
 
-    def get_fieldCount(self, instance):
+    def get_field_count(self, instance):
         return len(ProtocolField.objects.filter(protocol=instance.id))
 
     class Meta:
@@ -30,52 +30,6 @@ class ProtocolTypeCreateUpdateSerializer(CustomModelSerializer):
     class Meta:
         model = ProtocolType
         fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProtocolFieldSerializer(CustomModelSerializer):
-    """
-    网络协议字段-序列化器
-    """
-    caseCount = serializers.SerializerMethodField(read_only=True)
-
-    def get_caseCount(self, instance):
-        return len(TestLog.objects.filter(id=instance.id))
-
-    class Meta:
-        model = ProtocolField
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProtocolFieldCreateUpdateSerializer(CustomModelSerializer):
-    """
-    网络协议字段-序列化器
-    """
-    class Meta:
-        model = ProtocolField
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
-    """
-    网络协议字段-序列化器
-    """
-    label = serializers.CharField(source='name')
-    type = serializers.SerializerMethodField(read_only=True)
-    children = serializers.SerializerMethodField(read_only=True)
-
-    def get_type(self, instance):
-        return instance._meta.object_name
-
-    def get_children(self, instance):
-        queryset = TestCase.objects.filter(field=instance.id)
-        return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
-
-    class Meta:
-        model = ProtocolField
-        fields = ('id', 'label', 'type', 'children')
         read_only_fields = ["id"]
 
 
@@ -125,6 +79,52 @@ class ProtocolTypeExportSerializer(CustomModelSerializer):
     class Meta:
         model = ProtocolType
         fields = ('name', 'type', 'desc', 'status', 'remark')
+
+
+class ProtocolFieldSerializer(CustomModelSerializer):
+    """
+    网络协议字段-序列化器
+    """
+    case_count = serializers.SerializerMethodField(read_only=True)
+
+    def get_case_count(self, instance):
+        return len(TestLog.objects.filter(id=instance.id))
+
+    class Meta:
+        model = ProtocolField
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolFieldCreateUpdateSerializer(CustomModelSerializer):
+    """
+    网络协议字段-序列化器
+    """
+    class Meta:
+        model = ProtocolField
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
+    """
+    网络协议字段-序列化器
+    """
+    label = serializers.CharField(source='name')
+    type = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
+
+    def get_type(self, instance):
+        return instance._meta.object_name
+
+    def get_children(self, instance):
+        queryset = TestCase.objects.filter(field=instance.id)
+        return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
+
+    class Meta:
+        model = ProtocolField
+        fields = ('id', 'label', 'type', 'children')
+        read_only_fields = ["id"]
 
 
 class ProtocolFieldImportSerializer(CustomModelSerializer):

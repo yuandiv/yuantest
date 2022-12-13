@@ -61,7 +61,7 @@
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <span>{{ `${scope.row.name}(${scope.row.fieldCount})` }}</span>
+          <span>{{ `${scope.row.name}(${scope.row.field_count})` }}</span>
         </template>
       </el-table-column>
       <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"

@@ -84,7 +84,7 @@
           <dict-tag :options="sys_yes_no" :value="scope.row.issx" />
         </template>
       </el-table-column>
-      <el-table-column label="用例统计" align="center" prop="caseCount" v-if="columns[9].visible" sortable />
+      <el-table-column label="用例统计" align="center" prop="case_count" v-if="columns[9].visible" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[10].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />

@@ -74,7 +74,7 @@
       <el-row>
         <el-col>
           <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <proto-test v-if="form.type === '8'" :steps="form.steps" />
+            <proto-test v-if="form.type === '8'" :steps="form.steps" :product="form.product" />
             <teststeps v-else :steps="form.steps" />
           </el-form-item>
         </el-col>
@@ -130,10 +130,11 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
   form: {},
   queryParams: {
-    nopaginate: true,
     product: undefined,
     module: undefined,
     name: undefined,
+    type: undefined,
+    status: undefined,
   },
   rules: {
     number: [
@@ -192,8 +193,10 @@ function open() {
         queryParams.value.product = form.value.product;
         queryParams.value.module = form.value.model;
       });
+      break;
     default:
       reset()
+      break;
   }
 }
 
@@ -209,10 +212,6 @@ function reset() {
       id: 1,
       step: '',
       exp: '',
-      proto: '',
-      field: '',
-      pcap: '',
-      rule: ''
     }]
   };
   proxy.resetForm("auRef");

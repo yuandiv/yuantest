@@ -54,21 +54,21 @@
       <el-table-column label="版本统计" align="center" v-if="columns[2].visible" :show-overflow-tooltip="t  rue" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-version/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.fieldCount }}</span>
+            <span>{{ scope.row.field_count }}</span>
           </router-link>
         </template>
       </el-table-column>
       <el-table-column label="迭代统计" align="center" v-if="columns[3].visible" :show-overflow-tooltip="tr  ue" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-iterate/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.fieldCount }}</span>
+            <span>{{ scope.row.field_count }}</span>
           </router-link>
         </template>
       </el-table-column>
       <el-table-column label="场景统计" align="center" v-if="columns[4].visible" :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <router-link :to="'/stms/product-bug/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.fieldCount }}</span>
+            <span>{{ scope.row.field_count }}</span>
           </router-link>
         </template>
       </el-table-column>

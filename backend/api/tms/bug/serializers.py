@@ -21,7 +21,7 @@ class BugSerializer(CustomModelSerializer):
         source="cowner.username", read_only=True)
     downer_name = serializers.CharField(
         source="downer.username", read_only=True)
-    requirement_name = serializers.CharField(
+    req_name = serializers.CharField(
         source="requirement.name", read_only=True)
     impactVer_name = serializers.CharField(
         source="impactVer.name", read_only=True)

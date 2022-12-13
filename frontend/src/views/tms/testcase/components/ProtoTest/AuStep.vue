@@ -11,20 +11,14 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="协议名称" prop="proto">
-            <y-select v-model="form.proto" placeholder="请选择待测协议" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.proto, form.protocol_name)
-                : []
-            " :getOptions="listType" @change="changeProtocolOptions" />
+            <y-select valueKey="name" v-model="form.proto" placeholder="请选择待测协议" :getOptions="listType"
+              :params="queryParams" @change="changeProtocolOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="字段名称" prop="field">
-            <y-select v-model="form.field" placeholder="请选择待测字段" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.field, form.field_name)
-                : []
-            " :getOptions="listField" />
+            <y-select valueKey="name" v-model="form.field" placeholder="请选择待测字段" :getOptions="listField"
+              :params="queryParams" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -53,7 +47,6 @@
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
-        <el-button type="warning" @click="reset">重置</el-button>
         <el-button @click='emit("close")'>取消</el-button>
       </div>
     </template>
@@ -67,10 +60,16 @@ import { listField } from "@/api/stms/protocol/field";
 const { proxy } = getCurrentInstance();
 const { } = proxy.useDict();
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(['close'])
 
 const data = reactive({
   form: {},
+  queryParams: {
+    nopaginate: true,
+    product: props.product,
+    protocol: undefined,
+    field: undefined,
+  },
   rules: {
     step: [
       { required: true, message: "步骤描述不能为空", trigger: "blur" },
@@ -86,15 +85,16 @@ const data = reactive({
   }
 });
 
-const { form, rules } = toRefs(data);
+const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
-  step: {}
+  product: '',
+  step: {},
 })
 
 /** 获取选中的产品对象信息 */
 function changeProtocolOptions(val) {
-  form.value.field = undefined;
+  queryParams.value.protocol = val
 }
 
 /** 打开对话框事件 */
@@ -102,27 +102,13 @@ function open() {
   form.value = props.step
 }
 
-/** 重置Form方法 */
-function reset() {
-  form.value = {
-  };
-  proxy.resetForm("auRef");
-}
-
 /** 提交按钮事件 */
 function submit() {
   proxy.$refs['auRef'].validate((valid) => {
     if (valid) {
-      form.value.id = props.step.id
-      proxy.$modal.msgSuccess("添加成功");
-      submited()
+      proxy.$modal.msgSuccess("修改成功");
+      emit('close')
     }
   });
-}
-
-/** submited事件 */
-function submited() {
-  emit('submited', form.value)
-  emit('close')
 }
 </script>

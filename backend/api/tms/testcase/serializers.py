@@ -11,8 +11,7 @@ class TestCaseSerializer(CustomModelSerializer):
     """
     product_name = serializers.CharField(source="product.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
-    requirement_name = serializers.CharField(
-        source="requirement.name", read_only=True)
+    req_name = serializers.CharField(source="requirement.name", read_only=True)
 
     class Meta:
         model = TestCase

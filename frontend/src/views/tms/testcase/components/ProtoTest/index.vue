@@ -1,5 +1,5 @@
 <template>
-    <el-table :data="props.steps" border style="width: 100%" @row-dblclick="handleRowDblClick">
+    <el-table :data="props.steps" border style="width: 100%" @row-dblclick="handleUpdateStep">
         <el-table-column prop="id" label="编号" width="60">
         </el-table-column>
         <el-table-column prop="step" label="步骤" />
@@ -17,7 +17,7 @@
         </el-table-column>
 
         <!-- 添加或修改对话框 -->
-        <au-step :step="step" v-model="open" :title="title" @submited="submited" @close="open = false">
+        <au-step :step="step" :product="props.product" v-model="open" :title="title" @close="open = false">
         </au-step>
     </el-table>
 </template>
@@ -27,22 +27,33 @@ import AuStep from "./AuStep";
 
 const open = ref(false);
 const title = ref("");
-const step = ref({})
+const step = ref({});
 
 const props = defineProps({
     steps: {},
+    product: '',
 })
 
 /** 步骤详细对话框事件 */
-function handleRowDblClick(row) {
-    handleAddStep(row)
+function handleUpdateStep(row) {
+    step.value = row
+    open.value = true
+    title.value = "修改步骤"
 }
 
 /** 添加测试用例步骤 */
 function handleAddStep(row) {
-    step.value = row
-    open.value = true
-    title.value = "添加步骤"
+    const step = {
+        id: row.id + 1,
+        step: '',
+        exp: '',
+        proto: '',
+        field: '',
+        pcap: '',
+        rule: '',
+    }
+    props.steps.splice(row.id, 0, step)
+    props.steps.map(comfortList)
 }
 
 /** 删除测试用例步骤 */
@@ -56,20 +67,5 @@ function handleDelStep(row) {
 /** 序列化列表中Id字段 */
 function comfortList(v, i, a) {
     v.id = i + 1
-}
-
-/** 添加/修改对象后触发添加步骤事件 */
-function submited(row) {
-    const step = {
-        id: row.id + 1,
-        step: row.step,
-        exp: row.exp,
-        proto: row.proto,
-        field: row.field,
-        pcap: row.pcap,
-        rule: row.rule
-    }
-    props.steps.splice(row.id, 0, step)
-    props.steps.map(comfortList)
 }
 </script>
