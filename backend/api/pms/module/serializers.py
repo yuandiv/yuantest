@@ -4,9 +4,7 @@ from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.pms.models import Module
 from api.tms.models import TestCase
-from api.stms.models import ProtocolType
 from api.tms.testcase.serializers import TestCaseTreeSelectSerializer
-from api.stms.protocol.serializers import ProtocolTypeTreeSelectSerializer
 
 
 class ModuleSerializer(CustomModelSerializer):
@@ -47,20 +45,13 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
 
     def get_children(self, instance):
         child = []
-        showproto = True if (self.request.query_params.get(
-            'showcase') == 'true') else False
         showcase = True if (self.request.query_params.get(
-            'showproto') == 'true') else False
+            'showcase') == 'true') else False
         tc_qs = TestCase.objects.filter(module=instance.id)
-        pt_qs = ProtocolType.objects.filter(module=instance.id)
         tcs = TestCaseTreeSelectSerializer(
             tc_qs, many=True, request=self.request).data
-        pts = ProtocolTypeTreeSelectSerializer(
-            pt_qs, many=True, request=self.request).data
-        if (showproto):
-            child = tcs
         if (showcase):
-            child = pts
+            child = tcs
         return child
 
     class Meta:

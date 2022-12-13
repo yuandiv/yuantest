@@ -65,7 +65,6 @@ const emit = defineEmits(['close'])
 const data = reactive({
   form: {},
   queryParams: {
-    nopaginate: true,
     product: props.product,
     protocol: undefined,
     field: undefined,

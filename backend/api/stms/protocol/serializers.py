@@ -2,8 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from api.stms.models import ProtocolType, ProtocolField
-from api.tms.models import TestLog, TestCase
-from api.tms.testcase.serializers import TestCaseTreeSelectSerializer
+from api.tms.models import TestLog
 from rest_framework import serializers
 
 
@@ -111,19 +110,10 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     网络协议字段-序列化器
     """
     label = serializers.CharField(source='name')
-    type = serializers.SerializerMethodField(read_only=True)
-    children = serializers.SerializerMethodField(read_only=True)
-
-    def get_type(self, instance):
-        return instance._meta.object_name
-
-    def get_children(self, instance):
-        queryset = TestCase.objects.filter(field=instance.id)
-        return TestCaseTreeSelectSerializer(queryset, many=True, request=self.request).data
 
     class Meta:
         model = ProtocolField
-        fields = ('id', 'label', 'type', 'children')
+        fields = ('id', 'label', 'children')
         read_only_fields = ["id"]
 
 

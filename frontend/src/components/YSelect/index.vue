@@ -1,7 +1,7 @@
 <template>
   <el-select :v-loading="loading" @visible-change="visibleChange" style="width: 100%" filterable clearable>
     <el-option v-for="item in calculateItems" :key="item" :label="item.label ? item.label : item[props.descKey] ? item.name + `(${item[props.descKey]})` : item.name
-    " :value="item.valueKey ? item.valueKey : item.id ? item.id : item.value" />
+    " :value="item[props.valueKey] ? item[props.valueKey] : item.id ? item.id : item.value" />
   </el-select>
 </template>
 <script setup name="YSelect">
