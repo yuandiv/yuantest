@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
+  <y-dialog @open="open" @close='emit("close")' width="800px" :close-on-click-modal="false" :close-on-press-escape="false" append-to-body>
     <el-form ref="auRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col>
@@ -47,14 +47,13 @@
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
-        <el-button @click='emit("close")'>取消</el-button>
       </div>
     </template>
   </y-dialog>
 </template>
   
 <script setup name="AuStep">
-import { listType } from "@/api/stms/protocol/type";
+import { listType, getType } from "@/api/stms/protocol/type";
 import { listField } from "@/api/stms/protocol/field";
 
 const { proxy } = getCurrentInstance();
@@ -93,6 +92,7 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProtocolOptions(val) {
+  getType()
   queryParams.value.protocol = val
 }
 
