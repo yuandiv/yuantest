@@ -85,6 +85,7 @@ class ProtocolFieldSerializer(CustomModelSerializer):
     网络协议字段-序列化器
     """
     case_count = serializers.SerializerMethodField(read_only=True)
+    proto_name = serializers.CharField(source='protocol.name')
 
     def get_case_count(self, instance):
         return len(TestLog.objects.filter(id=instance.id))

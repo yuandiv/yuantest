@@ -12,7 +12,7 @@ from django_filters import utils
 from django_filters.filters import CharFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from django_filters.utils import get_model_field
-from rest_framework.filters import BaseFilterBackend
+from rest_framework.filters import BaseFilterBackend, SearchFilter, OrderingFilter
 
 from api.system.models import Dept, WhiteList
 
@@ -123,7 +123,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             return queryset
 
 
-class CustomDjangoFilterBackend(DjangoFilterBackend):
+class CustomDjangoFilterBackend(DjangoFilterBackend, SearchFilter, OrderingFilter):
     lookup_prefixes = {
         '^': 'istartswith',
         '=': 'iexact',
@@ -142,7 +142,10 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
 
     def find_filter_lookups(self, orm_lookups, search_term_key):
         for lookup in orm_lookups:
-            if lookup.find(search_term_key) >= 0:
+            # if lookup.find(search_term_key) >= 0:
+            new_lookup = lookup.split("__")[0]
+            # 修复条件搜索错误 bug
+            if new_lookup == search_term_key:
                 return lookup
         return None
 

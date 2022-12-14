@@ -1,5 +1,6 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="800px" :close-on-click-modal="false" :close-on-press-escape="false" append-to-body>
+  <y-dialog @open="open" @close='emit("close")' width="800px" :close-on-click-modal="false"
+    :close-on-press-escape="false" append-to-body>
     <el-form ref="auRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col>
@@ -12,13 +13,13 @@
         <el-col :span="12">
           <el-form-item label="协议名称" prop="proto">
             <y-select valueKey="name" v-model="form.proto" placeholder="请选择待测协议" :getOptions="listType"
-              :params="queryParams" @change="changeProtocolOptions" />
+              :params="protoParams" @change="changeProtocolOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="字段名称" prop="field">
             <y-select valueKey="name" v-model="form.field" placeholder="请选择待测字段" :getOptions="listField"
-              :params="queryParams" />
+              :params="fieldParams" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -53,7 +54,7 @@
 </template>
   
 <script setup name="AuStep">
-import { listType, getType } from "@/api/stms/protocol/type";
+import { listType } from "@/api/stms/protocol/type";
 import { listField } from "@/api/stms/protocol/field";
 
 const { proxy } = getCurrentInstance();
@@ -63,10 +64,11 @@ const emit = defineEmits(['close'])
 
 const data = reactive({
   form: {},
-  queryParams: {
-    product: props.product,
-    protocol: undefined,
-    field: undefined,
+  protoParams: {
+    product: props.product
+  },
+  fieldParams: {
+    proto_name: undefined,
   },
   rules: {
     step: [
@@ -83,7 +85,7 @@ const data = reactive({
   }
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { protoParams, fieldParams, form, rules } = toRefs(data);
 
 const props = defineProps({
   product: '',
@@ -92,8 +94,8 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProtocolOptions(val) {
-  getType()
-  queryParams.value.protocol = val
+  fieldParams.value.proto_name = val;
+  form.value.field = undefined;
 }
 
 /** 打开对话框事件 */

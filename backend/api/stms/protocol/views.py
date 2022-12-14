@@ -4,6 +4,7 @@ from api.stms.protocol.serializers import *
 from api.stms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
+from api.stms.protocol.filter import FieldFilter
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -45,3 +46,4 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     export_field_label = ['协议名称', '字段名称', 'SDX别名', '字段类型', '字段长度',
                           '字段描述', '过滤条件', '字段示例', '是否解析', '是否通联', '是否筛选', '备注']
     export_serializer_class = ProtocolFieldExportSerializer
+    filter_class = FieldFilter
