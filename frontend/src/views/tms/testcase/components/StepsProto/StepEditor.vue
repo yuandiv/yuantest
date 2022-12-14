@@ -23,7 +23,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="4">
-          <el-button plain type="primary">
+          <el-button plain type="primary" @click="handleProtoMgr">
             协议管理<el-icon class="el-icon--right">
               <Operation />
             </el-icon>
@@ -108,7 +108,7 @@ function changeProtocolOptions(val) {
 /** 打开对话框事件 */
 function open() {
   form.value = props.step
-}
+};
 
 /** 提交按钮事件 */
 function submit() {
@@ -118,5 +118,11 @@ function submit() {
       emit('close')
     }
   });
+};
+
+/** 跳转至协议管理界面 */
+function handleProtoMgr() {
+  const obj = { path: "/stms/protocol" };
+  proxy.$tab.openPage(obj);
 }
 </script>
