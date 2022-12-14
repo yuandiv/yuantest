@@ -2,9 +2,9 @@
 
 import json
 from datetime import datetime
-from api.tms.utils.operate import Operate
-from api.tms.utils.status import Status
-from api.tms.utils.core_test import CoreTest
+from .operate import Operate
+from .status import Status
+from .core_test import CoreTest
 
 
 class Run(Operate):
@@ -21,7 +21,7 @@ class Run(Operate):
         else:
             env = self.data.get('env')
             dut = self.data.get('dut')
-            cron = self.data.get('cronExpression')
+            cron = self.data.get('cron')
             params = self.data.get('params')
             script = self.data.get('script')
 

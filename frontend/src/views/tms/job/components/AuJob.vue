@@ -78,7 +78,7 @@
       </el-row>
       <el-row v-if="automate">
         <el-col :span="24">
-          <el-form-item prop="invokeScript">
+          <el-form-item prop="script">
             <template #label>
               <span>
                 执行脚本
@@ -96,7 +96,7 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.invokeScript" placeholder="请输入调用目标脚本" />
+            <el-input v-model="form.script" placeholder="请输入调用目标脚本" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -121,8 +121,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="Cron表达式" prop="cronExpression">
-            <el-input v-model="form.cronExpression" placeholder="请输入cron执行表达式">
+          <el-form-item label="Cron表达式" prop="cron">
+            <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
               <template #append>
                 <el-button type="primary" @click="handleShowCron">
                   生成表达式
@@ -225,13 +225,13 @@ function changeProductOptions(val) {
 
 /** cron表达式按钮操作 */
 function handleShowCron() {
-  expression.value = form.value.cronExpression;
+  expression.value = form.value.cron;
   openCron.value = true;
 }
 
 /** 确定后回传值 */
 function submitCronTab(value) {
-  form.value.cronExpression = value;
+  form.value.cron = value;
 }
 
 /** 打开对话框事件 */

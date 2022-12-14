@@ -49,10 +49,17 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     'rest_framework',
+     # 定时任务
+    'django_apscheduler',
+    # model过滤
     'django_filters',
-    'corsheaders',  # 注册跨域
-    'drf_yasg',  # Swagger 生成器
-    'captcha',  # 验证码获取
+     # 解决跨域问题
+    'corsheaders',  
+    # Swagger 生成器
+    'drf_yasg', 
+    # 验证码获取 
+    'captcha',  
+    # Apps
     'api.system',
     'api.pms',
     'api.oms',

@@ -131,16 +131,22 @@ function submit() {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    afterSumbit();
+                    submited();
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    afterSumbit();
+                    submited();
                 });
             }
         }
     });
+};
+
+/** submited事件 */
+function submited() {
+    emit('submited')
+    emit('close')
 }
 
 </script>

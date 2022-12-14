@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.tms.models import Job, TestLog
-from api.tms.utils.core_init import CoreInit
+from .core_init import CoreInit
 
 
 class Operate(CoreInit):
@@ -22,8 +22,8 @@ class Operate(CoreInit):
             "type": self.data.get('type'),
             "group": self.data.get('group'),
             "policy": self.data.get('policy'),
-            "invokeScript": self.data.get('invokeScript'),
-            "cronExpression": self.data.get('cronExpression'),
+            "script": self.data.get('script'),
+            "cron": self.data.get('cron'),
             "startTime": self.data.get('startTime'),
             "endTime": self.data.get('endTime'),
             "creator_id": self.data.get('creator'),

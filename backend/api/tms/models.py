@@ -88,10 +88,8 @@ class JobTemp(CoreModel):
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
-    invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
-    cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
-    # startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
-    # endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
+    script = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
+    cron = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
 
     class Meta:
         db_table = table_prefix + "tms_job_temp"
@@ -116,8 +114,8 @@ class Job(CoreModel):
     tag = models.CharField(max_length=50, default="0", verbose_name="标签", help_text="标签")
     policy = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行策略", help_text="执行策略")
     percentage = models.IntegerField(default=0, verbose_name="任务进度", help_text="任务进度")
-    invokeScript = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
-    cronExpression = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
+    script = models.CharField(max_length=256, null=True, blank=True, verbose_name="执行脚本", help_text="执行脚本")
+    cron = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
     startTime = models.DateTimeField(null=True, blank=True, help_text="启动时间", verbose_name="启动时间")
     endTime = models.DateTimeField(null=True, blank=True, help_text="完成时间", verbose_name="完成时间")
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志", help_text="详细日志")
