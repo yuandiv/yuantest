@@ -3,9 +3,7 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Close" @click="handleReturn">
-          返回
-        </el-button>
+        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:mod:edit']">修改</el-button>
@@ -133,9 +131,8 @@ function getInfo() {
 }
 
 /** 返回按钮操作 */
-function handleReturn() {
-  const obj = { path: "/pms/module" };
-  proxy.$tab.closeOpenPage(obj);
+function handleBack() {
+  proxy.$router.back();
 }
 
 /** 修改按钮操作 */
@@ -158,7 +155,7 @@ function handleDelete() {
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
-      handleReturn();
+      handleBack();
     })
     .catch(() => { });
 }

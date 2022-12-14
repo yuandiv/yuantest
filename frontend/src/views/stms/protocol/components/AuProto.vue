@@ -62,8 +62,6 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    open: { type: Boolean, default: false },
-    title: { type: String, default: "" },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },

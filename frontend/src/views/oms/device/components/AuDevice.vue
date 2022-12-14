@@ -1,5 +1,5 @@
 <template>
-    <y-dialog v-model="open" :title="title" @open="beforeOpen" :before-close="beforeClose" width="800px" append-to-body>
+    <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
@@ -59,8 +59,9 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确 定</el-button>
-                <el-button @click="cancel">取 消</el-button>
+                <el-button type="primary" @click="submit">确定</el-button>
+                <el-button type="warning" @click="reset">重置</el-button>
+                <el-button @click='emit("close")'>取消</el-button>
             </div>
         </template>
     </y-dialog>
@@ -71,6 +72,7 @@
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
 
+const emit = defineEmits(['submited', 'close'])
 
 const data = reactive({
     form: {},
@@ -96,8 +98,6 @@ const { form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: Number, default: null },
-    open: { type: Boolean, default: false },
-    title: { type: String, default: "" },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
@@ -105,26 +105,23 @@ const props = defineProps({
 })
 
 /** 打开对话框事件 */
-function beforeOpen() {
+function open() {
     switch (props.operType) {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
             });
         default:
-            form.value = {
-                status: "0",
-            };
-            proxy.resetForm("addRef");
+            reset();
     }
 }
 
-function afterSumbit() {
-    proxy.$emit("afterSumbit");
-}
-
-function beforeClose() {
-    proxy.$emit("beforeClose");
+/** 重置Form方法 */
+function reset() {
+    form.value = {
+        status: "0",
+    };
+    proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
@@ -146,8 +143,4 @@ function submit() {
     });
 }
 
-/** 关闭按钮事件 */
-function cancel() {
-    beforeClose();
-}
 </script>

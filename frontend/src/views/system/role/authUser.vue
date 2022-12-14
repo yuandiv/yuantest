@@ -17,15 +17,15 @@
 
       <el-row :gutter="10" class="mb8">
          <el-col :span="1.5">
+            <el-button type="primary" plain icon="Back" @click="handleReturn">返回</el-button>
+         </el-col>
+         <el-col :span="1.5">
             <el-button type="primary" plain icon="Plus" @click="openSelectUser" v-hasPermi="['system:role:add']">添加用户
             </el-button>
          </el-col>
          <el-col :span="1.5">
             <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="cancelAuthUserAll"
                v-hasPermi="['system:role:remove']">批量取消授权</el-button>
-         </el-col>
-         <el-col :span="1.5">
-            <el-button type="warning" plain icon="Close" @click="handleClose">关闭</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
@@ -98,7 +98,7 @@ function getList() {
    });
 }
 // 返回按钮
-function handleClose() {
+function handleReturn() {
    const obj = { path: "/system/role" };
    proxy.$tab.closeOpenPage(obj);
 }

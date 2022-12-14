@@ -2,8 +2,8 @@
     <el-table :data="props.steps" border style="width: 100%" @row-dblclick="handleUpdateStep">
         <el-table-column prop="id" label="编号" width="60">
         </el-table-column>
-        <el-table-column prop="step" label="步骤" />
-        <el-table-column prop="exp" label="预期" />
+        <el-table-column prop="step" label="步骤" :show-overflow-tooltip="true" />
+        <el-table-column prop="exp" label="预期" :show-overflow-tooltip="true" />
         <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
             <template #default="scope">
                 <el-tooltip content="添加" placement="top">
@@ -16,14 +16,14 @@
             </template>
         </el-table-column>
 
-        <!-- 添加或修改对话框 -->
-        <au-step :step="step" :product="props.product" v-model="open" :title="title" @close="open = false">
-        </au-step>
+        <!-- 步骤编辑对话框 -->
+        <step-editor :step="step" :product="props.product" v-model="open" :title="title" @close="open = false">
+        </step-editor>
     </el-table>
 </template>
 
 <script setup name="Steps">
-import AuStep from "./AuStep";
+import StepEditor from "./StepEditor";
 
 const open = ref(false);
 const title = ref("");

@@ -74,8 +74,8 @@
       <el-row>
         <el-col>
           <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <proto-test v-if="form.type === '8'" :steps="form.steps" :product="form.product" />
-            <teststeps v-else :steps="form.steps" />
+            <steps-proto v-if="form.type === '8'" :steps="form.steps" :product="form.product" />
+            <steps-default v-else :steps="form.steps" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -119,8 +119,8 @@
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
-import Teststeps from './Teststeps'
-import ProtoTest from './ProtoTest'
+import StepsDefault from './StepsDefault'
+import StepsProto from './StepsProto'
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");

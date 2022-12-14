@@ -30,7 +30,7 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Close" @click="handleBack">返回</el-button>
+        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出

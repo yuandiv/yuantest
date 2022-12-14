@@ -24,6 +24,9 @@
     <!-- 对象操作 -->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+      </el-col>
+      <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:dict:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -37,9 +40,6 @@
       <el-col :span="1.5">
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:dict:export']">导出
         </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="warning" plain icon="Close" @click="handleClose">关闭</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
@@ -185,14 +185,15 @@ function getTypes(id) {
     defaultDictType.value = response.data.type;
     getList();
   });
-}
+};
 
 /** 查询字典类型列表 */
 function getTypeList() {
   listType().then((response) => {
     typeOptions.value = response.data;
   });
-}
+};
+
 /** 查询字典数据列表 */
 function getList() {
   loading.value = true;
@@ -201,12 +202,14 @@ function getList() {
     total.value = response.total;
     loading.value = false;
   });
-}
+};
+
 /** 取消按钮 */
 function cancel() {
   open.value = false;
   reset();
-}
+};
+
 /** 表单重置 */
 function reset() {
   form.value = {
@@ -220,36 +223,41 @@ function reset() {
     remark: undefined,
   };
   proxy.resetForm("dataRef");
-}
+};
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
-}
+};
+
 /** 返回按钮操作 */
-function handleClose() {
-  const obj = { path: "/system/dict" };
-  proxy.$tab.closeOpenPage(obj);
-}
+function handleBack() {
+  proxy.$router.back();
+};
+
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
   queryParams.value.type = defaultDictType;
   handleQuery();
-}
+};
+
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
   open.value = true;
   title.value = "添加字典数据";
   form.value.type = queryParams.value.type;
-}
+};
+
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
+};
+
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
@@ -259,7 +267,8 @@ function handleUpdate(row) {
     open.value = true;
     title.value = "修改字典数据";
   });
-}
+};
+
 /** 提交按钮 */
 function submitForm() {
   proxy.$refs["dataRef"].validate((valid) => {
@@ -281,7 +290,8 @@ function submitForm() {
       }
     }
   });
-}
+};
+
 /** 删除按钮操作 */
 function handleDelete(row) {
   const ids = row.id || ids.value;
@@ -296,7 +306,8 @@ function handleDelete(row) {
       useDictStore().removeDict(queryParams.value.type);
     })
     .catch(() => { });
-}
+};
+
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
@@ -306,7 +317,7 @@ function handleExport() {
     },
     `dict_data_${new Date().getTime()}.xlsx`
   );
-}
+};
 
 getTypes(route.params && route.params.id);
 getTypeList();

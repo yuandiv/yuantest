@@ -4,9 +4,7 @@
       <!--对象操作-->
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Close" @click="handleReturn">
-            返回
-          </el-button>
+          <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
         </el-col>
         <el-col :span="1.5">
           <el-button :disabled="form.status != '4'" type="primary" plain icon="MagicStick" @click="handleActive"
@@ -204,10 +202,9 @@ function getInfo() {
   });
 }
 
-/** 返回操作 */
-function handleReturn() {
-  const obj = { path: "/pms/requirement" };
-  proxy.$tab.closeOpenPage(obj);
+/** 返回按钮操作 */
+function handleBack() {
+  proxy.$router.back();
 }
 
 function handleActive() {
@@ -256,7 +253,7 @@ function handleDelete() {
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
-      handleReturn();
+      handleBack();
     })
     .catch(() => { });
 }

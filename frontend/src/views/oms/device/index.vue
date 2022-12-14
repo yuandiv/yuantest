@@ -93,8 +93,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改设备对话框 -->
-    <au-device :id="id" :open="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
-      :updateMethod="updateDevice" @afterSumbit="afterSumbit" @beforeClose="beforeClose">
+    <au-device :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
+      :updateMethod="updateDevice" @submited="submited" @close="open = false">
     </au-device>
   </div>
 </template>
@@ -207,18 +207,12 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
-}
+};
 
 /** 添加/修改对象后触发事件 */
-function afterSumbit() {
-  open.value = false;
+function submited() {
   getList();
-}
-
-/** 关闭添加/修改对话框前触发事件 */
-function beforeClose() {
-  open.value = false;
-}
+};
 
 getList();
 </script>

@@ -2,12 +2,12 @@
     <el-table :data="props.steps" border style="width: 100%">
         <el-table-column prop="id" label="编号" width="60">
         </el-table-column>
-        <el-table-column prop="step" label="步骤">
+        <el-table-column prop="step" label="步骤" :show-overflow-tooltip="true">
             <template #default="scope">
                 <el-input v-model="scope.row.step"></el-input>
             </template>
         </el-table-column>
-        <el-table-column prop="exp" label="预期">
+        <el-table-column prop="exp" label="预期" :show-overflow-tooltip="true">
             <template #default="scope">
                 <el-input v-model="scope.row.exp"></el-input>
             </template>

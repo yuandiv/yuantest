@@ -9,18 +9,25 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
-        <el-col :span="12">
+      <el-row :gutter="20" justify="space-between">
+        <el-col :span="10">
           <el-form-item label="协议名称" prop="proto">
             <y-select valueKey="name" v-model="form.proto" placeholder="请选择待测协议" :getOptions="listType"
               :params="protoParams" @change="changeProtocolOptions" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
+        <el-col :span="10">
           <el-form-item label="字段名称" prop="field">
             <y-select valueKey="name" v-model="form.field" placeholder="请选择待测字段" :getOptions="listField"
               :params="fieldParams" />
           </el-form-item>
+        </el-col>
+        <el-col :span="4">
+          <el-button plain type="primary">
+            协议管理<el-icon class="el-icon--right">
+              <Operation />
+            </el-icon>
+          </el-button>
         </el-col>
       </el-row>
       <el-row>

@@ -257,27 +257,13 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/stms/protocol-type',
-    component: Layout,
-    hidden: true,
-    permissions: ['stms:protocol:list'],
-    children: [
-      {
-        path: '',
-        component: () => import('@/views/stms/protocol/type'),
-        name: 'ProtocolType',
-        meta: { title: '协议类型', activeMenu: '/stms/protocol' }
-      }
-    ]
-  },
-  {
     path: '/stms/protocol-field',
     component: Layout,
     hidden: true,
     permissions: ['stms:protocol:list'],
     children: [
       {
-        path: '',
+        path: 'index/:id(\\S+)',
         component: () => import('@/views/stms/protocol/field'),
         name: 'ProtocolField',
         meta: { title: '协议字段', activeMenu: '/stms/protocol' }

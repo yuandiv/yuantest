@@ -4,7 +4,7 @@
       <!--对象操作-->
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Close" @click="handleReturn">
+          <el-button type="primary" plain icon="Back" @click="handleBack">
             返回
           </el-button>
         </el-col>
@@ -165,10 +165,9 @@ function getInfo() {
   });
 }
 
-/** 返回操作 */
-function handleReturn() {
-  const obj = { path: "/tms/bug" };
-  proxy.$tab.closeOpenPage(obj);
+/** 返回按钮操作 */
+function handleBack() {
+  proxy.$router.back();
 }
 
 /** 修改操作 */
@@ -187,7 +186,7 @@ function handleDelete() {
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
-      handleReturn();
+      handleBack();
     })
     .catch(() => { });
 }

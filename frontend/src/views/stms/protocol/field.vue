@@ -35,6 +35,9 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+      </el-col>
+      <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
@@ -52,9 +55,6 @@
       <el-col :span="1.5">
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['stms:protocol:export']">导出
         </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="primary" plain icon="Close" @click="handleClose">返回</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -229,30 +229,33 @@ function getList() {
     total.value = response.total;
     loading.value = false;
   });
-}
+};
 
 /** 多选框选中字段 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
+};
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
-}
+};
+
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
   handleQuery();
-}
+};
+
 /** 新增按钮操作 */
 function handleAdd() {
   operType.value = "add";
   open.value = true;
   title.value = "添加协议字段";
-}
+};
 
 /** 修改按钮操作 */
 function handleEdit(row) {
@@ -260,7 +263,7 @@ function handleEdit(row) {
   operType.value = "update";
   open.value = true;
   title.value = "修改协议字段";
-}
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {
@@ -275,17 +278,19 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
-}
+};
+
 /** 返回按钮操作 */
-function handleClose() {
-  const obj = { path: "/stms/protocol" };
-  proxy.$tab.closeOpenPage(obj);
-}
+function handleBack() {
+  proxy.$router.back();
+};
+
 /** 导入按钮操作 */
 function handleImport() {
   upload.title = "字段导入";
   upload.open = true;
-}
+};
+
 /** 下载模板操作 */
 function importTemplate() {
   proxy.download(
@@ -293,11 +298,13 @@ function importTemplate() {
     {},
     `user_template_${new Date().getTime()}.xlsx`
   );
-}
+};
+
 /**文件上传中处理 */
 const handleFileUploadProgress = (event, file, fileList) => {
   upload.isUploading = true;
 };
+
 /** 文件上传成功处理 */
 const handleFileSuccess = (response, file, fileList) => {
   upload.open = false;
@@ -312,10 +319,12 @@ const handleFileSuccess = (response, file, fileList) => {
   );
   getList();
 };
+
 /** 提交上传文件 */
 function submitFileForm() {
   proxy.$refs["uploadRef"].submit();
-}
+};
+
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
@@ -325,7 +334,8 @@ function handleExport() {
     },
     `field_data_${new Date().getTime()}.xlsx`
   );
-}
+};
+
 /** 添加/修改对象后触发事件 */
 function submited() {
   getList();

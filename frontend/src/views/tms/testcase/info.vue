@@ -4,9 +4,7 @@
       <!--对象操作-->
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Close" @click="handleBack">
-            返回
-          </el-button>
+          <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
         </el-col>
         <el-col :span="1.5">
           <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
@@ -49,11 +47,7 @@
               <h4><strong>用例步骤</strong></h4>
             </div>
             <div class="card-body">
-              <el-table :data="form.steps" border style="width: 100%">
-                <el-table-column prop="id" label="编号" width="60" />
-                <el-table-column label="步骤" align="center" prop="step" :show-overflow-tooltip="true" />
-                <el-table-column label="预期" align="center" prop="exp" :show-overflow-tooltip="true" />
-              </el-table>
+              <steps-info :form="form" />
             </div>
           </el-card>
           <br />
@@ -182,6 +176,7 @@
 import { getTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
 import { listTestRecord } from "@/api/tms/job/testlog";
 import AuCase from "./components/AuCase";
+import StepsInfo from "./components/StepsInfo";
 
 const { proxy } = getCurrentInstance();
 const {
