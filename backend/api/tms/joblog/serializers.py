@@ -2,24 +2,24 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from api.tms.models import TestLog
+from api.tms.models import JobLog
 
 
-class TestLogSerializer(CustomModelSerializer):
+class JobLogSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """
     class Meta:
-        model = TestLog
+        model = JobLog
         fields = "__all__"
         read_only_fields = ["id"]
 
 
-class TestLogExportSerializer(CustomModelSerializer):
+class JobLogExportSerializer(CustomModelSerializer):
     """用例日志导出"""
     jobName = serializers.CharField(source='job.name')
 
     class Meta:
-        model = TestLog
+        model = JobLog
         fields = ('jobName', 'actual', 'status',
                   'create_time', 'startTime', 'endTime', 'remark')

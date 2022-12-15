@@ -77,12 +77,12 @@ class Bug(CoreModel):
 
 """测试任务模板管理"""
 class JobTemp(CoreModel):
-    product = models.ForeignKey(to='pms.Product', related_name="tms_job_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
-    parent = models.ForeignKey(to='Job', related_name="tms_job_parent", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
-    dut = models.ForeignKey(to='oms.Device', related_name="tms_job_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
-    env = models.ForeignKey(to='oms.Device', related_name="tms_job_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
-    owner = models.ForeignKey(to='system.Users', related_name="tms_job_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    tcs = models.ManyToManyField(to='TestCase', related_name="tms_job_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_jt_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
+    parent = models.ForeignKey(to='Job', related_name="tms_jt_parent", on_delete=models.CASCADE, verbose_name="父任务", null=True, blank=True, db_constraint=False, help_text="父任务")
+    dut = models.ForeignKey(to='oms.Device', related_name="tms_jt_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
+    env = models.ForeignKey(to='oms.Device', related_name="tms_jt_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
+    owner = models.ForeignKey(to='system.Users', related_name="tms_jt_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jt_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(unique=True, max_length=128, verbose_name="任务名称", help_text="任务名称")    
     type = models.CharField(max_length=50, default="0", verbose_name="任务类型", help_text="任务类型")
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
@@ -92,7 +92,7 @@ class JobTemp(CoreModel):
     cron = models.CharField(max_length=256, null=True, blank=True, verbose_name="cron表达式", help_text="cron表达式")
 
     class Meta:
-        db_table = table_prefix + "tms_job_temp"
+        db_table = table_prefix + "tms_jobtemp"
         verbose_name = '任务管理表'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
@@ -102,12 +102,12 @@ def timestamp_log():
 
 """执行任务管理"""
 class Job(CoreModel):
-    jobtemp = models.ForeignKey(to='JobTemp', related_name="tms_jl_jt", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="定时任务", help_text="定时任务")
-    product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
-    dut = models.ForeignKey(to='oms.Device', related_name="tms_jl_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
-    env = models.ForeignKey(to='oms.Device', related_name="tms_jl_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
-    owner = models.ForeignKey(to='system.Users', related_name="tms_jl_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
-    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+    jobtemp = models.ForeignKey(to='JobTemp', related_name="tms_job_jt", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="定时任务", help_text="定时任务")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_job_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="被测产品", help_text="被测产品")
+    dut = models.ForeignKey(to='oms.Device', related_name="tms_job_dut", on_delete=models.DO_NOTHING, verbose_name="被测设备", db_constraint=False, help_text="被测设备")
+    env = models.ForeignKey(to='oms.Device', related_name="tms_job_env", on_delete=models.DO_NOTHING, verbose_name="执行环境", db_constraint=False, help_text="执行环境")
+    owner = models.ForeignKey(to='system.Users', related_name="tms_job_owner", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="负责人", help_text="负责人")    
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_job_tcs", verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     name = models.CharField(max_length=128, null=True, blank=True, verbose_name="任务名称", help_text="任务名称")  
     type = models.CharField(max_length=50, default="0", verbose_name="任务类型", help_text="任务类型")
     group = models.CharField(max_length=50, default="0", verbose_name="任务分组", help_text="任务分组")
@@ -128,15 +128,15 @@ class Job(CoreModel):
 
 
 """测试任务执行日志管理"""
-class TestLog(CoreModel):
-    testcase = models.ForeignKey(to='TestCase', related_name="tms_tl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
-    job = models.ForeignKey(to='Job', related_name="tms_tl_job", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
-    product = models.ForeignKey(to='pms.Product', related_name="tms_tl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属产品", help_text="所属产品")
-    module = models.ForeignKey(to='pms.Module', related_name="tms_tl_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属模块", help_text="所属模块")
-    field = models.ForeignKey(to='stms.ProtocolField', related_name="tms_tl_field", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="所属字段", help_text="所属字段")
-    bugs = models.ManyToManyField(to='Bug', related_name="tms_tl_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
-    reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_tl_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
-    tcs = models.ManyToManyField(to='TestCase', related_name="tms_tl_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
+class JobLog(CoreModel):
+    testcase = models.ForeignKey(to='TestCase', related_name="tms_jl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
+    job = models.ForeignKey(to='Job', related_name="tms_jl_job", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
+    product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属产品", help_text="所属产品")
+    module = models.ForeignKey(to='pms.Module', related_name="tms_jl_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属模块", help_text="所属模块")
+    field = models.ForeignKey(to='stms.ProtocolField', related_name="tms_jl_field", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="所属字段", help_text="所属字段")
+    bugs = models.ManyToManyField(to='Bug', related_name="tms_jl_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
+    reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_jl_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
+    tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     number = models.CharField(max_length=256, verbose_name="用例编号", help_text="用例编号")
     name = models.CharField(max_length=256, null=True, blank=True, verbose_name="用例名称", help_text="用例名称")
     level = models.CharField(max_length=50, default='0', verbose_name="用例级别", help_text="用例级别")
@@ -151,7 +151,7 @@ class TestLog(CoreModel):
     endTime = models.DateTimeField(null=True, blank=True, help_text="结束时间", verbose_name="结束时间")
 
     class Meta:
-        db_table = table_prefix + "tms_testlog"
+        db_table = table_prefix + "tms_joblog"
         verbose_name = '用例执行结果表'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)

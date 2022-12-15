@@ -45,7 +45,7 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="testlogList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index" />
       <el-table-column label="日志编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
@@ -104,7 +104,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="Operation" @click="handleTestLog(scope.row)"
+            <el-button link type="primary" icon="Operation" @click="handleJobLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -120,9 +120,9 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :getJob="getJob" :updateJob="updateJob"
-      :getTestLog="getTestLog" :listTestLog="listTestLog" :listTestRecord="listTestRecord"
-      :updateTestLog="updateTestLog" @submited="submited" @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :getJob="getJob" :updateJob="updateJob" :getJobLog="getJobLog"
+      :listJobLog="listJobLog" :listTestRecord="listTestRecord" :updateJobLog="updateJobLog" @submited="submited"
+      @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -141,16 +141,16 @@
   </div>
 </template>
 
-<script setup name="TestLog">
+<script setup name="JobLog">
 import { getJob, updateJob, } from "@/api/tms/job";
 import {
-  getTestLog,
-  listTestLog,
-  delTestLog,
-  updateTestLog,
+  getJobLog,
+  listJobLog,
+  delJobLog,
+  updateJobLog,
   listTestRecord,
-  multipleDelTestLog,
-} from "@/api/tms/job/testlog";
+  multipleDelJobLog,
+} from "@/api/tms/job/log";
 import Manual from "./components/Manual";
 
 const route = useRoute();
@@ -164,7 +164,7 @@ const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
 const id = ref(null);
 const openManual = ref(false);
 const title = ref("");
-const testlogList = ref([]);
+const joblogList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(true);
@@ -208,9 +208,9 @@ const { queryParams, form } = toRefs(data);
 /** 查询执行日志列表 */
 function getList() {
   loading.value = true;
-  listTestLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      testlogList.value = response.data;
+      joblogList.value = response.data;
       total.value = response.total;
       loading.value = false;
     }
@@ -246,7 +246,7 @@ function handleRun(row) {
 }
 
 /** 详细按钮操作 */
-function handleTestLog(row) {
+function handleJobLog(row) {
   open.value = true;
   form.value = row;
 }
@@ -258,9 +258,9 @@ function handleDelete(row) {
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
       if (typeof iDs == "string") {
-        return delTestLog(iDs);
+        return delJobLog(iDs);
       } else {
-        return multipleDelTestLog({ keys: iDs });
+        return multipleDelJobLog({ keys: iDs });
       }
     })
     .then(() => {
@@ -275,11 +275,11 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "tms/testlog/export",
+    "tms/joblog/export",
     {
       ids,
     },
-    `testlog_${new Date().getTime()}.xlsx`
+    `joblog_${new Date().getTime()}.xlsx`
   );
 }
 

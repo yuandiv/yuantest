@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.viewset import CustomModelViewSet
-from api.tms.models import TestLog
-from api.tms.testlog.serializers import *
+from api.tms.models import JobLog
+from api.tms.joblog.serializers import *
 from rest_framework.decorators import action
 from api.utils.json_response import JsonResponse
 
 
-class TestLogViewSet(CustomModelViewSet):
+class JobLogViewSet(CustomModelViewSet):
     """
     协议管理接口
     list:查询
@@ -16,16 +16,16 @@ class TestLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = TestLog.objects.all()
-    serializer_class = TestLogSerializer
+    queryset = JobLog.objects.all()
+    serializer_class = JobLogSerializer
     export_field_label = ['任务名称', '用例编号', '用例名称',
                           '执行结果', '初始化时间', '开始时间', '结束时间', '备注']
-    export_serializer_class = TestLogExportSerializer
+    export_serializer_class = JobLogExportSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def record(self, request, *args, **kwargs):
-        queryset = TestLog.objects.filter(
+        queryset = JobLog.objects.filter(
             testcase=request.query_params.get('testcase')).exclude(status='0')
-        serializer = TestLogSerializer(
+        serializer = JobLogSerializer(
             queryset, many=True, request=request)
         return JsonResponse(data=serializer.data, msg="执行成功")

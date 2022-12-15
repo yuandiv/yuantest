@@ -47,7 +47,7 @@
       <el-table-column label="任务编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <router-link :to="'/tms/job-testlog/index?job=' + scope.row.id" class="link-type">
+          <router-link :to="'/tms/job-log/index?job=' + scope.row.id" class="link-type">
             <span>{{ scope.row.id }}</span>
           </router-link>
         </template>
@@ -246,7 +246,7 @@ function handleTemplate() {
 function handleDetail(row) {
   if (row.id) {
     router.push({
-      path: "/tms/job-testlog/index",
+      path: "/tms/job-log/index",
       query: { job: row.id },
     });
   }

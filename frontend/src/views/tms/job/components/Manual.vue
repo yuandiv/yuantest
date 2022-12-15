@@ -87,16 +87,16 @@ const props = defineProps({
   id: { type: String, default: null },
   getJob: { type: Function, default: undefined },
   updateJob: { type: Function, default: undefined },
-  getTestLog: { type: Function, default: undefined },
-  listTestLog: { type: Function, default: undefined },
+  getJobLog: { type: Function, default: undefined },
+  listJobLog: { type: Function, default: undefined },
   listTestRecord: { type: Function, default: undefined },
-  updateTestLog: { type: Function, default: undefined },
+  updateJobLog: { type: Function, default: undefined },
 
 });
 
 /** 打开对话框事件 */
 function open() {
-  props.getTestLog(props.id).then((res) => {
+  props.getJobLog(props.id).then((res) => {
     form.value = res.data;
     testcase.value = res.data.testcase
     // 获取用例开始执行时间
@@ -150,7 +150,7 @@ function submit() {
   // 统计执行状态
   form.value.status = getCaseStatus(form.value.result);
   // 更新用例执行结果
-  props.updateTestLog(form.value)
+  props.updateJobLog(form.value)
   // 更新任务执行日志
 
   props.getJob(form.value.job).then((res) => {
@@ -168,7 +168,7 @@ function submit() {
       // 更新任务执行结束时间
       jData.endTime = new Date().toISOString()
       // 更新任务执行状态
-      props.listTestLog({ 'job': jData.id }).then((res) => {
+      props.listJobLog({ 'job': jData.id }).then((res) => {
         res.data.forEach((val) => {
           if (val.status == ('4' || '5')) {
             return jData.status = val.status

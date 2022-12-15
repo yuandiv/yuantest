@@ -11,6 +11,6 @@ urlpatterns = [
     path('testcase/', include('api.tms.testcase.urls')),
     path('job/', include('api.tms.job.urls')),
     path('jobtemp/', include('api.tms.jobtemp.urls')),
-    path('testlog/', include('api.tms.testlog.urls')),
+    path('joblog/', include('api.tms.joblog.urls')),
 ]
 urlpatterns += router.urls

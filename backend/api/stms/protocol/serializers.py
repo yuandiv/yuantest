@@ -2,7 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from api.stms.models import ProtocolType, ProtocolField
-from api.tms.models import TestLog
+from api.tms.models import JobLog
 from rest_framework import serializers
 
 
@@ -88,7 +88,7 @@ class ProtocolFieldSerializer(CustomModelSerializer):
     proto_name = serializers.CharField(source='protocol.name')
 
     def get_case_count(self, instance):
-        return len(TestLog.objects.filter(id=instance.id))
+        return len(JobLog.objects.filter(id=instance.id))
 
     class Meta:
         model = ProtocolField

@@ -174,7 +174,7 @@
 
 <script setup name="TestCaseInfo">
 import { getTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
-import { listTestRecord } from "@/api/tms/job/testlog";
+import { listTestRecord } from "@/api/tms/job/log";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
 

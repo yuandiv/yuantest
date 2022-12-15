@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from api.tms.models import Job, TestLog
+from api.tms.models import Job, JobLog
 from .core_init import CoreInit
 
 
@@ -35,9 +35,9 @@ class Operate(CoreInit):
 
     def init_log(self):
         """新增用例日志"""
-        testlog_list = []
+        joblog_list = []
         for case in self.data['tcs']:
-            testlog_data = {
+            joblog_data = {
                 "testcase_id": case.get('id'),
                 "job_id": self.job,
                 "product_id": case.get('product'),
@@ -57,8 +57,8 @@ class Operate(CoreInit):
                 "creator_id": self.data.get('creator'),
                 "dept_belong_id": self.data.get('dept_belong_id'),
             }
-            testlog_list.append(testlog_data)
-        self.save(TestLog, testlog_list)
+            joblog_list.append(joblog_data)
+        self.save(JobLog, joblog_list)
 
     def update_job(self, **kwargs):
         """更新执行日志"""
@@ -66,4 +66,4 @@ class Operate(CoreInit):
 
     def update_log(self, case, **kwargs):
         """更新用例日志"""
-        return TestLog.objects.filter(job=self.job).filter(testcase=case.get('id')).update(**kwargs)
+        return JobLog.objects.filter(job=self.job).filter(testcase=case.get('id')).update(**kwargs)
