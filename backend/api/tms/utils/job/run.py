@@ -5,6 +5,9 @@ from datetime import datetime
 from .operate import Operate
 from .status import Status
 from .core_test import CoreTest
+from api.tms.utils.job.core import scheduler
+from apscheduler.triggers.cron import CronTrigger
+from inspect import isfunction, getmembers
 
 
 class Run(Operate):
