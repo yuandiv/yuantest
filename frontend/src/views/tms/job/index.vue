@@ -29,8 +29,20 @@
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:job:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
+        <el-button type="info" plain icon="Edit" :disabled="single" @click="handleUpdate"
           v-hasPermi="['tms:job:edit']">修改</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="success" plain icon="CaretRight" :disabled="single" @click="handleStart"
+          v-hasPermi="['tms:job:start']">执行</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="SwitchButton" :disabled="single" @click="handleStop"
+          v-hasPermi="['tms:job:stop']">停止</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="WarnTriangleFilled" :disabled="multiple" @click="handleStopAll"
+          v-hasPermi="['tms:job:stopAll']">停止所有</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
@@ -87,7 +99,7 @@
           <span>{{ parseTime(scope.row.endTime) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -95,16 +107,33 @@
           </el-tooltip>
           <el-tooltip content="执行" placement="top">
             <el-button :disabled="(scope.row.status == '1') || (scope.row.status == '2')" link type="primary"
-              icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+              icon="CaretRight" @click="handleStart(scope.row)" v-hasPermi="['tms:job:start']">
             </el-button>
           </el-tooltip>
+          <span v-if="(scope.row.type == '1')">
+            <el-tooltip content="停止" placement="top">
+              <el-button link type="primary" icon="SwitchButton" @click="handleStop(scope.row)"
+                v-hasPermi="['tms:job:stop']">
+              </el-button>
+            </el-tooltip>
+            <el-tooltip content="暂停" placement="top">
+              <el-button link type="primary" icon="VideoPause" @click="handlePause(scope.row)"
+                v-hasPermi="['tms:job:pause']">
+              </el-button>
+            </el-tooltip>
+            <el-tooltip content="恢复" placement="top">
+              <el-button link type="primary" icon="VideoPlay" @click="handleResume(scope.row)"
+                v-hasPermi="['tms:job:resume']">
+              </el-button>
+            </el-tooltip>
+          </span>
           <el-tooltip content="详情" placement="top">
             <el-button link type="primary" icon="View" @click="handleDetail(scope.row)" v-hasPermi="['tms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:log  :remove']"></el-button>
+              v-hasPermi="['tms:job:remove']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -124,7 +153,7 @@
 <script setup name="Job">
 
 import { listJobTemp } from "@/api/tms/job/temp";
-import { getJob, addJob, listJob, updateJob, delJob, runJob, multipleDelJob } from "@/api/tms/job";
+import { getJob, addJob, updateJob, startJob, stopJob, stopJobAll, pauseJob, resumeJob, listJob, delJob, multipleDelJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 
 const router = useRouter();
@@ -185,37 +214,96 @@ function getList() {
     }
   );
 }
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
-}
+};
+
 /** 重置按钮操作 */
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
-}
-// 多选框选中数据
+};
+
+/** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
+};
 
 /** 新增按钮操作 */
 function handleAdd() {
   operType.value = 'add'
   open.value = true;
   title.value = "添加任务";
-}
+};
+
 /** 修改按钮操作 */
 function handleUpdate(row) {
   id.value = row.id || ids.value;
   operType.value = 'update'
   open.value = true;
   title.value = "修改任务";
-}
+};
+
+/** 开始执行*/
+function handleStart(row) {
+  proxy.$modal
+    .confirm('确认要开始执行"' + row.name + '"任务吗?')
+    .then(function () {
+      startJob(row).then(() => {
+        proxy.$modal.msgSuccess("任务执行成功");
+      })
+    })
+};
+
+/** 停止执行*/
+function handleStop(row) {
+  proxy.$modal
+    .confirm('确认要停止执行"' + row.name + '"任务吗?')
+    .then(function () {
+      stopJob(row).then(() => {
+        proxy.$modal.msgSuccess("任务停止成功");
+      })
+    })
+};
+
+/** 停止所有任务执行*/
+function handleStopAll() {
+  proxy.$modal
+    .confirm('确认要停止所有正在执行的任务吗?')
+    .then(function () {
+      stopJobAll().then(() => {
+        proxy.$modal.msgSuccess("所有任务停止成功");
+      })
+    })
+};
+
+/** 暂停执行*/
+function handlePause(row) {
+  proxy.$modal
+    .confirm('确认要暂停"' + row.name + '"任务吗?')
+    .then(function () {
+      pauseJob(row).then(() => {
+        proxy.$modal.msgSuccess("任务暂停成功");
+      })
+    })
+};
+
+/** 恢复执行*/
+function handleResume(row) {
+  proxy.$modal
+    .confirm('确认要恢复执行"' + row.name + '"任务吗?')
+    .then(function () {
+      resumeJob(row).then(() => {
+        proxy.$modal.msgSuccess("恢复执行成功");
+      })
+    })
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {
@@ -240,7 +328,7 @@ function handleDelete(row) {
 
 function handleTemplate() {
   router.push({ path: "/tms/job-temp/index" });
-}
+};
 
 /** 任务日志列表查询 */
 function handleDetail(row) {
@@ -250,42 +338,7 @@ function handleDetail(row) {
       query: { job: row.id },
     });
   }
-}
-
-/* 立即执行一次 */
-function handleRun(row) {
-  proxy.$modal
-    .confirm('确认要立即执行"' + row.name + '"任务吗?')
-    .then(function () {
-      // refreshTable();
-      runJob(row).then(() => {
-        // setTimeout(function () {
-        //   stopRefreshTable();
-        // }, 2000);
-        proxy.$modal.msgSuccess("开始执行");
-      })
-    })
-}
-
-// /** 查询定时任务列表 */
-// function refreshList() {
-//   listJobTemp(queryParams.value).then((response) => {
-//     tempList.value = response.data;
-//     total.value = response.total;
-//   });
-// }
-// /** 开始定时更新表格数据 ，间隔3秒*/
-// let nIntervId;
-// function refreshTable() {
-//   if (!nIntervId) {
-//     nIntervId = setInterval(refreshList, 2000);
-//   }
-// }
-// /** 取消定时更新表格数据*/
-// function stopRefreshTable() {
-//   clearInterval(nIntervId);
-//   nIntervId = null;
-// }
+};
 
 /** 添加/修改对象后触发事件 */
 function submited() {

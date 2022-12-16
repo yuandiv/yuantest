@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.json_response import JsonResponse
 from api.utils.viewset import CustomModelViewSet
-from api.tms.utils.job.run import Run
+from api.tms.utils.job.runner import Runner
 from api.tms.models import JobTemp, TestCase
 from api.tms.jobtemp.serializers import *
 from api.tms.testcase.serializers import TestCaseSerializer
@@ -24,6 +24,6 @@ class JobTempViewSet(CustomModelViewSet):
     update_serializer_class = JobTempCreateUpdateSerializer
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
-    def run(self, request, *args, **kwargs):
-        data = Run(request.data, 'jobtemp').main()
+    def start(self, request, *args, **kwargs):
+        data = Runner(request.data, 'jobtemp').strat()
         return JsonResponse(msg="执行成功")

@@ -57,9 +57,9 @@ export function changeJobTempStatus(jobId, status) {
 }
 
 // 定时任务立即执行一次，设置接口超时时间为36000000毫秒，10小时
-export function runJobTemp(data) {
+export function startJobTemp(data) {
   return request({
-    url: '/tms/jobtemp/run',
+    url: '/tms/jobtemp/start',
     method: 'put',
     data: data,
     timeout: 36000000

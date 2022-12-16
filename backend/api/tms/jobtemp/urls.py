@@ -8,6 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', JobTempViewSet)
 
 urlpatterns = [
-    path('run', JobTempViewSet.as_view({'put': 'run'})),
+    path('start', JobTempViewSet.as_view({'put': 'start'})),
 ]
 urlpatterns += router.urls

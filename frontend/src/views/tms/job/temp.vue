@@ -144,7 +144,7 @@ import {
   delJobTemp,
   addJobTemp,
   updateJobTemp,
-  runJobTemp,
+  startJobTemp,
 } from "@/api/tms/job/temp";
 import AuJob from "./components/AuJob"
 
@@ -286,7 +286,7 @@ function handleRun(row) {
   proxy.$modal
     .confirm('确认要立即执行"' + row.name + '"任务模板吗?')
     .then(function () {
-      runJobTemp(row).then(() => {
+      startJobTemp(row).then(() => {
         proxy.$modal.msgSuccess("开始执行");
       })
     })

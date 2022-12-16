@@ -52,12 +52,48 @@ export function multipleDelJob(data) {
   })
 }
 
-// 定时任务立即执行一次，设置接口超时时间为36000000毫秒，10小时
-export function runJob(data) {
+// 启动定时任务，设置接口超时时间为36000000毫秒，10小时
+export function startJob(data) {
   return request({
-    url: '/tms/job/run',
+    url: '/tms/job/start',
     method: 'put',
     data: data,
     timeout: 36000000
+  })
+}
+
+// 停止定时任务
+export function stopJob(data) {
+  return request({
+    url: '/tms/job/stop',
+    method: 'put',
+    data: data
+  })
+}
+
+// 暂停定时任务
+export function pauseJob(data) {
+  return request({
+    url: '/tms/job/pause',
+    method: 'put',
+    data: data
+  })
+}
+
+// 恢复定时任务
+export function resumeJob(data) {
+  return request({
+    url: '/tms/job/resume',
+    method: 'put',
+    data: data
+  })
+}
+
+// 停止所有定时任务
+export function stopJobAll(data) {
+  return request({
+    url: '/tms/job/stop_all',
+    method: 'put',
+    data: data
   })
 }

@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from inspect import isfunction, getmembers
 
 class CoreTest():
     def __init__(self, env, dut, cron, params, script) -> None:

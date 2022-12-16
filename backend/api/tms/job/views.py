@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from api.utils.json_response import JsonResponse
 from api.utils.viewset import CustomModelViewSet
-from api.tms.utils.job.run import Run
+from api.tms.utils.job.runner import Runner
 from api.tms.models import Job
 from api.tms.job.serializers import *
 
@@ -23,6 +23,35 @@ class JobViewSet(CustomModelViewSet):
     update_serializer_class = JobCreateUpdateSerializer
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
-    def run(self, request, *args, **kwargs):
-        data = Run(request.data).main()
+    def start(self, request, *args, **kwargs):
+        """
+        开始执行任务
+        """
+        data = Runner(request.data).strat()
+        return JsonResponse(msg="执行成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def stop(self, request, *args, **kwargs):
+        """
+        开始执行任务
+        """
+        data = Runner(request.data).stop()
+        return JsonResponse(msg="执行成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def stop_all(self, request, *args, **kwargs):
+        """
+        开始执行任务
+        """
+        data = Runner(request.data).stop_all()
+        return JsonResponse(msg="执行成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def pause(self, request, *args, **kwargs):
+        data = Runner(request.data).pause()
+        return JsonResponse(msg="执行成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def resume(self, request, *args, **kwargs):
+        data = Runner(request.data).resume()
         return JsonResponse(msg="执行成功")
