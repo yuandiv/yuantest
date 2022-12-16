@@ -159,7 +159,7 @@ function submit() {
     // 如果任务尚未完成，更新任务执行进度
     if (jData.percentage < 100) {
       jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
-      props.updateJob(jData).then(() => {
+      props.updateJob(percentage = jData.percentage).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         submited()
       })
@@ -176,7 +176,7 @@ function submit() {
             jData.status = '3'
           }
         });
-        props.updateJob(jData).then(() => {
+        props.updateJob(status = jData.status).then(() => {
           proxy.$modal.msgSuccess("执行成功");
           submited()
         })
