@@ -9,4 +9,5 @@ class CoreTest():
         self.script = script
 
     def main(self, case):
+        print('gogogo!!!')
         return case

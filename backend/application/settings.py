@@ -49,8 +49,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     'rest_framework',
-     # 定时任务
-    'django_apscheduler',
     # model过滤
     'django_filters',
      # 解决跨域问题

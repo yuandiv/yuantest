@@ -10,10 +10,12 @@ from api.tms.testcase.serializers import TestCaseSerializer
 class JobSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
-    """
-    dut = DeviceSerializer()
-    env = DeviceSerializer()
+    """    
     tcs = TestCaseSerializer(many=True)
+    dut_ip = serializers.CharField(source='dut.ip')
+    env_ip = serializers.CharField(source='env.ip')
+    product_name = serializers.CharField(source='product.name')
+    owner_name = serializers.CharField(source='owner.name')
 
     class Meta:
         model = Job

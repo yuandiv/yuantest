@@ -241,6 +241,7 @@ function open() {
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
         nextTick(() => {
+          handleTypeChange(form.value.type)
           queryParams.value.product = form.value.product
           const casesNodes = treeselect(queryParams.value);
           casesNodes.then((response) => {
