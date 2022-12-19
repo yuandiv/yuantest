@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 from inspect import isfunction, getmembers
 
+
 class CoreTest():
-    def __init__(self, env, dut, params, script) -> None:
-        self.env = env
-        self.dut = dut
-        self.params = params
-        self.script = script
+    def __init__(self, data) -> None:
+        self.data = data,
 
     def main(self, case):
         print('gogogo!!!')
