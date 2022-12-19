@@ -16,9 +16,12 @@ class RichCronTigger(CronTrigger):
 
         """
         values = expr.split()
-        if (len(values) != 7):
-            raise ValueError(
-                'Wrong number of fields; got {}, expected 7'.format(len(values)))
+        if (len(values) == 0):
+            return None
+        else:
+            if (len(values) < 7):
+                raise ValueError(
+                    'Cron表达式错误; 期望参数不少于 7 个，实际为 {} 个'.format(len(values)))
 
-        return cls(second=values[0], minute=values[1], hour=values[2], day=values[3], month=values[4],
-                   day_of_week=values[5], year=values[6], timezone=timezone)
+            return cls(second=values[0], minute=values[1], hour=values[2], day=values[3], month=values[4],
+                       week=values[5], year=values[6], timezone=timezone)

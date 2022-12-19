@@ -92,7 +92,7 @@
                     </tbody>
                 </table>
             </div>
-            <CrontabResult :ex="crontabValueString"></CrontabResult>
+            <!-- <CrontabResult :ex="crontabValueString"></CrontabResult> -->
 
             <div class="pop_btn">
                 <el-button type="primary" @click="submit">确定</el-button>
@@ -111,7 +111,7 @@ import CrontabDay from "./day.vue"
 import CrontabMonth from "./month.vue"
 import CrontabWeek from "./week.vue"
 import CrontabYear from "./year.vue"
-import CrontabResult from "./result.vue"
+// import CrontabResult from "./result.vue"
 const { proxy } = getCurrentInstance()
 const emit = defineEmits(['close', 'submit'])
 const props = defineProps({
@@ -134,8 +134,8 @@ const crontabValueObj = ref({
     hour: "*",
     day: "*",
     month: "*",
-    week: "?",
-    year: "",
+    week: "*",
+    year: "*",
 })
 const crontabValueString = computed(() => {
     const obj = crontabValueObj.value
@@ -150,7 +150,8 @@ const crontabValueString = computed(() => {
         + obj.month
         + " "
         + obj.week
-        + (obj.year === "" ? "" : " " + obj.year)
+        + " "
+        + obj.year
 })
 watch(expression, () => resolveExp())
 function shouldHide(key) {
@@ -160,8 +161,8 @@ function resolveExp() {
     // 反解析 表达式
     if (expression.value) {
         const arr = expression.value.split(/\s+/)
-        if (arr.length >= 6) {
-            //6 位以上是合法表达式
+        if (arr.length >= 7) {
+            //7 位以上是合法表达式
             let obj = {
                 second: arr[0],
                 min: arr[1],
@@ -169,7 +170,18 @@ function resolveExp() {
                 day: arr[3],
                 month: arr[4],
                 week: arr[5],
-                year: arr[6] ? arr[6] : ""
+                year: arr[6]
+            }
+            if (arr.length > 7) {
+                obj = {
+                    second: arr[0],
+                    min: arr[1],
+                    hour: arr[2],
+                    day: arr[3] + " " + arr[4],
+                    month: arr[5],
+                    week: arr[6],
+                    year: arr[7]
+                }
             }
             crontabValueObj.value = {
                 ...obj,
@@ -216,7 +228,7 @@ function reset() {
         hour: "*",
         day: "*",
         month: "*",
-        week: "?",
+        week: "*",
         year: "",
     }
 }

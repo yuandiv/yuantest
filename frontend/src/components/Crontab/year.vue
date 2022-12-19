@@ -2,18 +2,12 @@
     <el-form size="small">
         <el-form-item>
             <el-radio :label="1" v-model='radioValue'>
-                不填，允许的通配符[, - * /]
+                年，允许的通配符[, - * /]
             </el-radio>
         </el-form-item>
 
         <el-form-item>
             <el-radio :label="2" v-model='radioValue'>
-                每年
-            </el-radio>
-        </el-form-item>
-
-        <el-form-item>
-            <el-radio :label="3" v-model='radioValue'>
                 周期从
                 <el-input-number v-model='cycle01' :min='fullYear' :max="maxFullYear - 1" /> -
                 <el-input-number v-model='cycle02' :min="cycle01 + 1" :max="maxFullYear" />
@@ -21,19 +15,20 @@
         </el-form-item>
 
         <el-form-item>
-            <el-radio :label="4" v-model='radioValue'>
+            <el-radio :label="3" v-model='radioValue'>
                 从
-                <el-input-number v-model='average01' :min='fullYear' :max="maxFullYear - 1"/> 年开始，每
+                <el-input-number v-model='average01' :min='fullYear' :max="maxFullYear - 1" /> 年开始，每
                 <el-input-number v-model='average02' :min="1" :max="10" /> 年执行一次
             </el-radio>
 
         </el-form-item>
 
         <el-form-item>
-            <el-radio :label="5" v-model='radioValue'>
+            <el-radio :label="4" v-model='radioValue'>
                 指定
                 <el-select clearable v-model="checkboxList" placeholder="可多选" multiple :multiple-limit="8">
-                    <el-option v-for="item in 9" :key="item" :value="item - 1 + fullYear" :label="item -1 + fullYear" />
+                    <el-option v-for="item in 9" :key="item" :value="item - 1 + fullYear"
+                        :label="item - 1 + fullYear" />
                 </el-select>
             </el-radio>
         </el-form-item>
@@ -51,8 +46,8 @@ const props = defineProps({
             hour: "*",
             day: "*",
             month: "*",
-            week: "?",
-            year: ""
+            week: "*",
+            year: "*"
         }
     },
     check: {
@@ -86,40 +81,35 @@ const checkboxString = computed(() => {
 watch(() => props.cron.year, value => changeRadioValue(value))
 watch([radioValue, cycleTotal, averageTotal, checkboxString], () => onRadioChange())
 function changeRadioValue(value) {
-    if (value === '') {
+    if (value === "*") {
         radioValue.value = 1
-    } else if (value === "*") {
-        radioValue.value = 2
     } else if (value.indexOf("-") > -1) {
         const indexArr = value.split('-')
         cycle01.value = Number(indexArr[0])
         cycle02.value = Number(indexArr[1])
-        radioValue.value = 3
+        radioValue.value = 2
     } else if (value.indexOf("/") > -1) {
         const indexArr = value.split('#')
         average01.value = Number(indexArr[1])
         average02.value = Number(indexArr[0])
-        radioValue.value = 4
+        radioValue.value = 3
     } else {
         checkboxList.value = [...new Set(value.split(',').map(item => Number(item)))]
-        radioValue.value = 5
+        radioValue.value = 4
     }
 }
 function onRadioChange() {
     switch (radioValue.value) {
         case 1:
-            emit('update', 'year', '', 'year')
-            break
-        case 2:
             emit('update', 'year', '*', 'year')
             break
-        case 3:
+        case 2:
             emit('update', 'year', cycleTotal.value, 'year')
             break
-        case 4:
+        case 3:
             emit('update', 'year', averageTotal.value, 'year')
             break
-        case 5:
+        case 4:
             if (checkboxList.value.length === 0) {
                 checkboxList.value.push(checkCopy.value[0])
             } else {
@@ -140,10 +130,15 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.el-input-number--small, .el-input-number--small, .el-select, .el-select--small {
+.el-input-number--small,
+.el-input-number--small,
+.el-select,
+.el-select--small {
     margin: 0 0.2rem;
 }
-.el-select, .el-select--small {
+
+.el-select,
+.el-select--small {
     width: 18.8rem;
 }
 </style>

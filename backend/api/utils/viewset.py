@@ -101,7 +101,6 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
         instance.delete()
-        # self.perform_destroy(instance)
         return JsonResponse(data=[], msg="删除成功")
 
     keys = openapi.Schema(description='主键列表',

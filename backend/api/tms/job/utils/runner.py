@@ -20,19 +20,12 @@ class Runner(Operate):
         super().__init__(data, self.__job)
 
     def autotest(self):
-        env = self.data.get('env')
-        dut = self.data.get('dut')
-        cron = self.data.get('cron')
-        params = self.data.get('params')
-        script = self.data.get('script')
         cases = self.data.get('tcs')
         try:
             i = 0
             percentage = 0
-            total = len(cases)
-            status = Status.RUNING
-            obj = CoreTest(env=env, dut=dut, cron=cron,
-                           params=params, script=script)
+            self.update_job(status=Status.RUNING)
+            obj = CoreTest(self.data)
             if (obj):
                 for case in cases:
                     try:
@@ -42,7 +35,7 @@ class Runner(Operate):
                         case = obj.main(case)
                         # 更新任务进度
                         i += 1
-                        percentage = (i/total)*100
+                        percentage = (i/len(cases))*100
                         self.update_job(percentage=percentage)
                     finally:
                         self.update_log(case,
@@ -60,9 +53,7 @@ class Runner(Operate):
         """任务执行"""
 
         self.init_log()
-        if (self.data.get('type') == '0'):
-            pass
-        else:
+        if (self.data.get('type') == '1'):
             id = self.data.get('id')
             cron = self.data.get('cron')
             trigger = RichCronTigger.from_crontab(cron)
