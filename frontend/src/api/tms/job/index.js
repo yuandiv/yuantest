@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询执行日志列表
+// 查询任务列表
 export function listJob(query) {
   return request({
     url: '/tms/job/',
@@ -9,7 +9,7 @@ export function listJob(query) {
   })
 }
 
-// 查询执行日志详细
+// 查询任务详细
 export function getJob(id) {
   return request({
     url: `/tms/job/${id}/`,
@@ -26,7 +26,7 @@ export function addJob(data) {
   })
 }
 
-// 删除执行日志
+// 删除定时任务
 export function delJob(id) {
   return request({
     url: `/tms/job/${id}/`,
@@ -34,7 +34,7 @@ export function delJob(id) {
   })
 }
 
-// 修改用例执行日志
+// 修改定时任务
 export function updateJob(data) {
   return request({
     url: `/tms/job/${data.id}/`,
@@ -42,6 +42,7 @@ export function updateJob(data) {
     data: data
   })
 }
+
 
 // 批量删除执行日志
 export function multipleDelJob(data) {

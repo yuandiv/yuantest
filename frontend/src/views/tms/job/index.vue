@@ -256,7 +256,7 @@ function handleStart(row) {
     .confirm('确认要开始执行"' + row.name + '"任务吗?')
     .then(function () {
       startJob(row).then(() => {
-        proxy.$modal.msgSuccess("任务执行成功");
+        proxy.$modal.msgSuccess("任务已开始执行");
       })
     })
 };
@@ -267,7 +267,7 @@ function handleStop(row) {
     .confirm('确认要停止执行"' + row.name + '"任务吗?')
     .then(function () {
       stopJob(row).then(() => {
-        proxy.$modal.msgSuccess("任务停止成功");
+        proxy.$modal.msgSuccess("任务已停止执行");
       })
     })
 };
@@ -278,7 +278,7 @@ function handleStopAll() {
     .confirm('确认要停止所有正在执行的任务吗?')
     .then(function () {
       stopJobAll().then(() => {
-        proxy.$modal.msgSuccess("所有任务停止成功");
+        proxy.$modal.msgSuccess("所有任务已停止执行");
       })
     })
 };
@@ -289,7 +289,7 @@ function handlePause(row) {
     .confirm('确认要暂停"' + row.name + '"任务吗?')
     .then(function () {
       pauseJob(row).then(() => {
-        proxy.$modal.msgSuccess("任务暂停成功");
+        proxy.$modal.msgSuccess("任务已暂停");
       })
     })
 };
@@ -300,7 +300,7 @@ function handleResume(row) {
     .confirm('确认要恢复执行"' + row.name + '"任务吗?')
     .then(function () {
       resumeJob(row).then(() => {
-        proxy.$modal.msgSuccess("恢复执行成功");
+        proxy.$modal.msgSuccess("任务已恢复执行");
       })
     })
 };
