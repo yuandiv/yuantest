@@ -7,7 +7,7 @@ from .status import Status
 from .core_test import CoreTest
 from .cron import RichCronTigger
 from apscheduler.schedulers.background import BackgroundScheduler
-from django_apscheduler.jobstores import DjangoJobStore,register_events,register_job
+from django_apscheduler.jobstores import DjangoJobStore, register_events, register_job
 from django.conf import settings
 
 scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
@@ -30,9 +30,10 @@ class Runner(Operate):
             obj = CoreTest(self.data)
             if (obj):
                 for case in cases:
+                    case_status = Status.RUNING
                     try:
                         # 更新用例执行状态
-                        self.update_log(case, status=Status.RUNING,
+                        self.update_log(case, status=case_status,
                                         startTime=datetime.now())
                         case = obj.main(case)
                         # 更新任务进度
@@ -41,7 +42,7 @@ class Runner(Operate):
                         self.update_job(percentage=percentage)
                     finally:
                         self.update_log(case,
-                                        status=case['status'], detail=case['detail'], endTime=datetime.now())
+                                        status=case['status'], endTime=datetime.now())
             else:
                 status = Status.FAILED
         except:
