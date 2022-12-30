@@ -58,7 +58,10 @@ class Runner(Operate):
         if (self.data.get('type') == '1'):
             id = self.data.get('id')
             cron = self.data.get('cron')
-            trigger = RichCronTigger.from_crontab(cron)
+            if (cron):
+                trigger = RichCronTigger.from_crontab(cron)
+            else:
+                trigger = None
             scheduler.add_job(
                 func=self.autotest, trigger=trigger, id=id)
 
