@@ -12,6 +12,7 @@ from django.conf import settings
 
 scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
 scheduler.add_jobstore(DjangoJobStore(), 'default')
+register_events(scheduler)
 scheduler.start()
 
 
@@ -45,8 +46,10 @@ class Runner(Operate):
                                         status=case['status'], endTime=datetime.now())
             else:
                 status = Status.FAILED
-        except:
+        except Exception as e:
             status = Status.BLOCK
+            print(e)
+            scheduler.shutdown()
         else:
             status = Status.SUCCESS
         finally:
@@ -66,13 +69,21 @@ class Runner(Operate):
             scheduler.add_job(
                 func=self.autotest, trigger=trigger, id=id)
 
-    def stop(self):
+    def remove(self):
         """暂停执行"""
         return scheduler.remove_job(self.__job, jobstore=self.__jobstore)
 
-    def stop_all(self):
+    def remove_all(self):
         """暂停执行"""
         return scheduler.remove_all_jobs()
+
+    def stop(self):
+        """暂停执行"""
+        return scheduler.shutdown(wait=True)
+
+    def stop_no_wait(self):
+        """暂停执行"""
+        return scheduler.shutdown(wait=False)
 
     def pause(self):
         """暂停执行"""
