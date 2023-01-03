@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     # 任务管理
-    'django_apscheduler',
+    # 'django_apscheduler',
     # REST API
     'rest_framework',
     # model过滤

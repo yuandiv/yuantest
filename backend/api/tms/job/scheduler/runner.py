@@ -7,11 +7,11 @@ from .status import Status
 from .core_test import CoreTest
 from .cron import RichCronTigger
 from apscheduler.schedulers.background import BackgroundScheduler
-from django_apscheduler.jobstores import DjangoJobStore, register_events, register_job
+from .jobstores import DjangoMemoryJobStore, register_events, register_job
 from django.conf import settings
 
 scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
-scheduler.add_jobstore(DjangoJobStore(), 'default')
+scheduler.add_jobstore(DjangoMemoryJobStore(), 'default')
 register_events(scheduler)
 scheduler.start()
 
