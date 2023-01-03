@@ -39,7 +39,7 @@ export function updateJob(data) {
   return request({
     url: `/tms/job/${data.id}/`,
     method: 'put',
-    data: data
+    data: data,
   })
 }
 

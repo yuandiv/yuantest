@@ -85,7 +85,7 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
         return JsonResponse(data=serializer.data, msg="获取成功")
 
     def update(self, request, *args, **kwargs):
-        partial = kwargs.pop('partial', False)
+        partial = kwargs.pop('partial', True)
         instance = self.get_object()
         serializer = self.get_serializer(
             instance, data=request.data, request=request, partial=partial)
@@ -112,6 +112,7 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
         properties={'keys': keys}
     ), operation_summary='批量删除')
     @action(methods=['delete'], detail=False)
+
     def multiple_delete(self, request, *args, **kwargs):
         request_data = request.data
         keys = request_data.get('keys', None)
