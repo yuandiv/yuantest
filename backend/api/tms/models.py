@@ -135,6 +135,7 @@ class Job(CoreModel):
 class JobLog(CoreModel):
     testcase = models.ForeignKey(to='TestCase', related_name="tms_jl_tc", on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
     job = models.ForeignKey(to='Job', related_name="tms_jl_job", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="任务日志", help_text="任务日志")
+    job_execution = models.ForeignKey(to='JobExecution', related_name="tms_jl_jobexe", on_delete=models.CASCADE, db_constraint=False, null=True, blank=True, verbose_name="执行日志", help_text="执行日志")
     product = models.ForeignKey(to='pms.Product', related_name="tms_jl_pro", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属产品", help_text="所属产品")
     module = models.ForeignKey(to='pms.Module', related_name="tms_jl_mod", on_delete=models.DO_NOTHING, db_constraint=False, verbose_name="所属模块", help_text="所属模块")
     field = models.ForeignKey(to='stms.ProtocolField', related_name="tms_jl_field", on_delete=models.DO_NOTHING, db_constraint=False, null=True, blank=True, verbose_name="所属字段", help_text="所属字段")
@@ -177,39 +178,13 @@ class JobExecution(CoreModel):
     SUCCESS = '3'
     FAILED = '4'
     BLOCK = '5'
-    # SENT = "Started execution"
-    # SUCCESS = "Executed"
-    # MISSED = "Missed!"
-    # MAX_INSTANCES = "Max instances!"
-    # ERROR = "Error!"
-
-    # STATUS_CHOICES = [
-    #     (x, x)
-    #     for x in [
-    #         SENT,
-    #         ERROR,
-    #         ,
-    #     ]
-    # ]
-
-    # id = models.BigAutoField(
-    #     primary_key=True, help_text=_("Unique ID for this job execution.")
-    # )
 
     job = models.ForeignKey(
         Job,
         on_delete=models.CASCADE,
         help_text=_("The job that this execution relates to."),
     )
-
-    # status = models.CharField(
-    #     max_length=50,
-    #     # TODO: Replace this with enumeration types when we drop support for Django 2.2
-    #     # See: https://docs.djangoproject.com/en/dev/ref/models/fields/#field-choices-enum-types
-    #     choices=STATUS_CHOICES,
-    #     help_text=_("The current status of this job execution."),
-    # )
-
+    
     run_time = models.DateTimeField(
         db_index=True,
         help_text=_("Date and time at which this job was executed."),
@@ -225,12 +200,11 @@ class JobExecution(CoreModel):
         help_text=_("Total run time of this job (in seconds)."),
     )
 
-    finished = models.DecimalField(
-        max_digits=15,
-        decimal_places=2,
+    finished = models.DateTimeField(
+        db_index=True,
         default=None,
         null=True,
-        help_text=_("Timestamp at which this job was finished."),
+        help_text=_("Date and time  at which this job was finished."),
     )
 
     exception = models.CharField(
@@ -283,7 +257,6 @@ class JobExecution(CoreModel):
 
             finished = get_django_internal_datetime(timezone.now())
             duration = (finished - run_time).total_seconds()
-            finished = finished.timestamp()
 
             try:
                 with transaction.atomic():

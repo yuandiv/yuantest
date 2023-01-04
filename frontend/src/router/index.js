@@ -238,7 +238,21 @@ export const dynamicRoutes = [
         path: 'index',
         component: () => import('@/views/tms/job/temp'),
         name: 'JobTemp',
-        meta: { cache: false, title: '日志详情', activeMenu: '/tms/job' }
+        meta: { cache: false, title: '任务模板', activeMenu: '/tms/job' }
+      }
+    ]
+  },
+  {
+    path: '/tms/job-execution',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:job:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/tms/job/execution'),
+        name: 'JobExecution',
+        meta: { cache: false, title: '执行日志', activeMenu: '/tms/job' }
       }
     ]
   },
@@ -252,7 +266,7 @@ export const dynamicRoutes = [
         path: 'index',
         component: () => import('@/views/tms/job/log'),
         name: 'JobLog',
-        meta: { cache: false, title: '执行日志', activeMenu: '/tms/job' }
+        meta: { cache: false, title: '执行结果', activeMenu: '/tms/job' }
       }
     ]
   },

@@ -1,38 +1,27 @@
 import logging
-import pickle
 import warnings
 from typing import Union, List
-
 from apscheduler import events
 from apscheduler.events import JobSubmissionEvent, JobExecutionEvent
-from apscheduler.job import Job as AppSchedulerJob
-from apscheduler.jobstores.base import BaseJobStore, JobLookupError, ConflictingIdError
 from apscheduler.jobstores.memory import MemoryJobStore
 from apscheduler.schedulers.base import BaseScheduler
-
-from django import db
-from django.db import transaction, IntegrityError
-
-from api.tms.job.scheduler import util
+from django.db import IntegrityError
 from api.tms.models import Job, JobExecution
-from api.tms.job.scheduler.util import (
-    get_apscheduler_datetime,
-    get_django_internal_datetime,
-)
 
 logger = logging.getLogger(__name__)
 
 
-class DjangoResultStoreMixin:
+class JobExecutionStoreMixin:
     """Mixin class that adds the ability for a JobStore to store job execution results in the Django database"""
 
     lock = None
+    job_execution = None
 
     def start(self, scheduler, alias):
         super().start(scheduler, alias)
 
         # Use the same type of lock as the scheduler to ensure that only one APScheduler event is processed at a time.
-        DjangoResultStoreMixin.lock = self._scheduler._create_lock()
+        JobExecutionStoreMixin.lock = self._scheduler._create_lock()
 
         self.register_event_listeners()
 
@@ -187,137 +176,9 @@ class DjangoResultStoreMixin:
         )
 
 
-# class DjangoJobStore(DjangoResultStoreMixin, BaseJobStore):
-#     """
-#     Stores jobs in a Django database. Based on APScheduler's `MongoDBJobStore`.
-
-#     See: https://github.com/agronholm/apscheduler/blob/master/apscheduler/jobstores/mongodb.py
-
-#     :param int pickle_protocol: pickle protocol level to use (for serialization), defaults to the
-#            highest available
-#     """
-
-#     def __init__(self, pickle_protocol: int = pickle.HIGHEST_PROTOCOL):
-#         super().__init__()
-#         self.pickle_protocol = pickle_protocol
-
-#     @util.retry_on_db_operational_error
-#     def lookup_job(self, job_id: str) -> Union[None, AppSchedulerJob]:
-#         try:
-#             job_state = Job.objects.get(id=job_id).job_state
-#             return self._reconstitute_job(job_state) if job_state else None
-
-#         except Job.DoesNotExist:
-#             return None
-
-#     def get_due_jobs(self, now) -> List[AppSchedulerJob]:
-#         dt = get_django_internal_datetime(now)
-#         return self._get_jobs(next_run_time__lte=dt)
-
-#     @util.retry_on_db_operational_error
-#     def get_next_run_time(self):
-#         try:
-#             job = Job.objects.filter(next_run_time__isnull=False).earliest(
-#                 "next_run_time"
-#             )
-#             return get_apscheduler_datetime(job.next_run_time, self._scheduler)
-#         except Job.DoesNotExist:
-#             # No active jobs - OK
-#             return None
-
-#     def get_all_jobs(self):
-#         jobs = self._get_jobs()
-#         self._fix_paused_jobs_sorting(jobs)
-
-#         return jobs
-
-#     @util.retry_on_db_operational_error
-#     def add_job(self, job: AppSchedulerJob):
-#         with transaction.atomic():
-#             try:
-#                 return Job.objects.create(
-#                     id=job.id,
-#                     next_run_time=get_django_internal_datetime(
-#                         job.next_run_time),
-#                     job_state=pickle.dumps(
-#                         job.__getstate__(), self.pickle_protocol),
-#                 )
-#             except IntegrityError:
-#                 raise ConflictingIdError(job.id)
-
-#     @util.retry_on_db_operational_error
-#     def update_job(self, job: AppSchedulerJob):
-#         # Acquire lock for update
-#         with transaction.atomic():
-#             try:
-#                 db_job = Job.objects.get(id=job.id)
-
-#                 db_job.next_run_time = get_django_internal_datetime(
-#                     job.next_run_time)
-#                 db_job.job_state = pickle.dumps(
-#                     job.__getstate__(), self.pickle_protocol
-#                 )
-
-#                 db_job.save()
-
-#             except Job.DoesNotExist:
-#                 raise JobLookupError(job.id)
-
-#     @util.retry_on_db_operational_error
-#     def remove_job(self, job_id: str):
-#         try:
-#             Job.objects.get(id=job_id).delete()
-#         except Job.DoesNotExist:
-#             raise JobLookupError(job_id)
-
-#     @util.retry_on_db_operational_error
-#     def remove_all_jobs(self):
-#         # Implicit: will also delete all DjangoJobExecutions due to on_delete=models.CASCADE
-#         Job.objects.all().delete()
-
-#     def shutdown(self):
-#         db.connection.close()
-
-#     def _reconstitute_job(self, job_state):
-#         job_state = pickle.loads(job_state)
-#         job = AppSchedulerJob.__new__(AppSchedulerJob)
-#         job.__setstate__(job_state)
-#         job._scheduler = self._scheduler
-#         job._jobstore_alias = self._alias
-
-#         return job
-
-#     @util.retry_on_db_operational_error
-#     def _get_jobs(self, **filters):
-#         jobs = []
-#         failed_job_ids = set()
-
-#         job_states = Job.objects.filter(
-#             **filters).values_list("id", "job_state")
-#         for job_id, job_state in job_states:
-#             try:
-#                 jobs.append(self._reconstitute_job(job_state))
-#             # TODO: Make this except clause more specific
-#             except Exception:
-#                 self._logger.exception(
-#                     f"Unable to restore job '{job_id}'. Removing it..."
-#                 )
-#                 failed_job_ids.add(job_id)
-
-#         # Remove all the jobs we failed to restore
-#         if failed_job_ids:
-#             logger.warning(f"Removing failed jobs: {failed_job_ids}")
-#             Job.objects.filter(id__in=failed_job_ids).delete()
-
-#         return jobs
-
-#     def __repr__(self):
-#         return f"<{self.__class__.__name__}(pickle_protocol={self.pickle_protocol})>"
-
-
-class DjangoMemoryJobStore(DjangoResultStoreMixin, MemoryJobStore):
+class DefaultMemoryJobStore(JobExecutionStoreMixin, MemoryJobStore):
     """
-    Adds the DjangoResultStoreMixin to the standard MemoryJobStore so that job executions can be
+    Adds the JobExecutionStoreMixin to the standard MemoryJobStore so that job executions can be
     logged to the Django database.
     """
 
@@ -326,7 +187,7 @@ class DjangoMemoryJobStore(DjangoResultStoreMixin, MemoryJobStore):
 
 def register_events(scheduler, result_storage=None):
     # TODO: Remove this deprecated function in release 1.0
-    # DjangoResultStoreMixin now takes care of registering event listeners automatically when the scheduler is started.
+    # JobExecutionStoreMixin now takes care of registering event listeners automatically when the scheduler is started.
     warnings.warn(
         "'register_events' is deprecated since version 0.4.0. Please remove all references from your code.",
         DeprecationWarning,

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from api.tms.models import Job, JobLog
+from api.tms.models import Job, JobExecution, JobLog
+from datetime import datetime
 from .core_init import CoreInit
 
 
@@ -33,13 +34,15 @@ class Operate(CoreInit):
         }]
         return self.save(Job, Job_list)[0].id
 
-    def init_log(self):
+    def init_log(self, job_execution: str = None):
         """新增用例日志"""
+        job_execution = job_execution if job_execution else self.init_execution()
         joblog_list = []
         for case in self.data['tcs']:
             joblog_data = {
                 "testcase_id": case.get('id'),
                 "job_id": self.job,
+                "job_execution_id": job_execution,
                 "product_id": case.get('product'),
                 "module_id": case.get('module'),
                 "field_id": case.get('field'),
@@ -59,6 +62,14 @@ class Operate(CoreInit):
             }
             joblog_list.append(joblog_data)
         self.save(JobLog, joblog_list)
+
+    def init_execution(self):
+        job_execution = JobExecution.objects.create(
+            job_id=self.job,
+            run_time=datetime.now(),
+            status=JobExecution.RUNING
+        )
+        return job_execution.id
 
     def update_job(self, **kwargs):
         """更新执行日志"""

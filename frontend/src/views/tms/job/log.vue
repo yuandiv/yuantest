@@ -220,7 +220,8 @@ function getList() {
 /** 返回操作 */
 function handleBack() {
   proxy.$router.back();
-}
+};
+
 /** 搜索操作 */
 function handleQuery() {
   queryParams.value.page = 1;

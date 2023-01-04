@@ -7,16 +7,16 @@ from .status import Status
 from .core_test import CoreTest
 from .cron import RichCronTigger
 from apscheduler.schedulers.background import BackgroundScheduler
-from .jobstores import DjangoMemoryJobStore, register_events, register_job
+from .jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore, register_events, register_job
 from django.conf import settings
 
 scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
-scheduler.add_jobstore(DjangoMemoryJobStore(), 'default')
+scheduler.add_jobstore(DefaultMemoryJobStore(), 'default')
 register_events(scheduler)
 scheduler.start()
 
 
-class Runner(Operate):
+class Runner(Operate, JobExecutionStoreMixin):
     def __init__(self, data: object, type: str = 'job') -> None:
         self.__job = None if type == 'jobtemp' else data.get('id')
         self.__jobstore = None
@@ -57,8 +57,7 @@ class Runner(Operate):
 
     def strat(self):
         """任务执行"""
-
-        self.init_log()
+        id = self.data.get('id')
         if (self.data.get('type') == '1'):
             id = self.data.get('id')
             cron = self.data.get('cron')
@@ -66,8 +65,9 @@ class Runner(Operate):
                 trigger = RichCronTigger.from_crontab(cron)
             else:
                 trigger = None
-            scheduler.add_job(
+            a = scheduler.add_job(
                 func=self.autotest, trigger=trigger, id=id)
+        self.init_log(self.job_execution)
 
     def remove(self):
         """暂停执行"""

@@ -110,25 +110,24 @@
               icon="CaretRight" @click="handleStart(scope.row)" v-hasPermi="['tms:job:start']">
             </el-button>
           </el-tooltip>
-          <span v-if="(scope.row.type == '1')">
-            <el-tooltip content="停止" placement="top">
-              <el-button link type="primary" icon="SwitchButton" @click="handleStop(scope.row)"
-                v-hasPermi="['tms:job:stop']">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="暂停" placement="top">
-              <el-button link type="primary" icon="VideoPause" @click="handlePause(scope.row)"
-                v-hasPermi="['tms:job:pause']">
-              </el-button>
-            </el-tooltip>
-            <el-tooltip content="恢复" placement="top">
-              <el-button link type="primary" icon="VideoPlay" @click="handleResume(scope.row)"
-                v-hasPermi="['tms:job:resume']">
-              </el-button>
-            </el-tooltip>
-          </span>
-          <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)" v-hasPermi="['tms:job:detail']">
+          <el-tooltip v-if="(scope.row.type == '1')" content="停止" placement="top">
+            <el-button link type="primary" icon="SwitchButton" @click="handleStop(scope.row)"
+              v-hasPermi="['tms:job:stop']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip v-if="(scope.row.type == '1')" content="暂停" placement="top">
+            <el-button link type="primary" icon="VideoPause" @click="handlePause(scope.row)"
+              v-hasPermi="['tms:job:pause']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip v-if="(scope.row.type == '1')" content="恢复" placement="top">
+            <el-button link type="primary" icon="VideoPlay" @click="handleResume(scope.row)"
+              v-hasPermi="['tms:job:resume']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="历史" placement="top">
+            <el-button link type="primary" icon="ChatLineSquare" @click="handleHistory(scope.row)"
+              v-hasPermi="['tms:job:detail']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -331,10 +330,10 @@ function handleTemplate() {
 };
 
 /** 任务日志列表查询 */
-function handleDetail(row) {
+function handleHistory(row) {
   if (row.id) {
     router.push({
-      path: "/tms/job-log/index",
+      path: "/tms/job-execution/index",
       query: { job: row.id },
     });
   }
