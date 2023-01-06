@@ -84,14 +84,14 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间" align="center" prop="startTime" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="开始时间" align="center" prop="run_time" v-if="columns[8].visible" sortable width="160">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.startTime) }}</span>
+          <span>{{ parseTime(scope.row.run_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" v-if="columns[9].visible" sortable width="160">
+      <el-table-column label="结束时间" align="center" prop="finished" v-if="columns[9].visible" sortable width="160">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.endTime) }}</span>
+          <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[10].visible" :show-overflow-tooltip="true"
@@ -195,13 +195,13 @@ const data = reactive({
     job: route.query.job,
     job_execution: route.query.job_execution,
     testcase: route.query.testcase,
-    page: 1,
-    limit: 10,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
     type: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 
@@ -212,7 +212,9 @@ function getExecutionList() {
   return new Promise((resolve, reject) => {
     resolve(
       listExecutionJob({ job: queryParams.value.job }).then((res) => {
-        queryParams.value.job_execution = res.data[0].id
+        if (res.data[0]) {
+          queryParams.value.job_execution = res.data[0].id
+        }
       }))
   })
 }
