@@ -34,29 +34,28 @@ class Operate(CoreInit):
         }]
         return self.save(Job, Job_list)[0].id
 
-    def init_log(self, job_execution: str = None):
+    def init_log(self):
         """新增用例日志"""
-        job_execution = job_execution if job_execution else self.init_execution()
         joblog_list = []
-        for case in self.data['tcs']:
+        for tc in self.data['tcs']:
             joblog_data = {
-                "testcase_id": case.get('id'),
+                "testcase_id": tc.get('id'),
                 "job_id": self.job,
-                "job_execution_id": job_execution,
-                "product_id": case.get('product'),
-                "module_id": case.get('module'),
-                "field_id": case.get('field'),
-                "bugs": [ele for ele in case.get('bugs')],
-                "reqs": [ele for ele in case.get('reqs')],
-                "tcs": [ele for ele in case.get('tcs')],
-                "number": case.get('number'),
-                "name": case.get('name'),
-                "level": case.get('level'),
-                "type": case.get('type'),
-                "stage": case.get('stage'),
-                "isauto": case.get('isauto'),
-                "precondition": case.get('precondition'),
-                "steps": case.get('steps'),
+                "job_execution_id": self.init_execution(),
+                "product_id": tc.get('product'),
+                "module_id": tc.get('module'),
+                # "field_id": tc.get('field'),
+                # "bugs": [ele for ele in tc.get('bugs')],
+                # "reqs": [ele for ele in tc.get('reqs')],
+                # "tcs": [ele for ele in tc.get('tcs')],
+                "number": tc.get('number'),
+                "name": tc.get('name'),
+                "level": tc.get('level'),
+                "type": tc.get('type'),
+                "stage": tc.get('stage'),
+                "isauto": tc.get('isauto'),
+                "precondition": tc.get('precondition'),
+                "steps": tc.get('steps'),
                 "creator_id": self.data.get('creator'),
                 "dept_belong_id": self.data.get('dept_belong_id'),
             }
@@ -75,6 +74,6 @@ class Operate(CoreInit):
         """更新执行日志"""
         return Job.objects.filter(id=self.job).update(**kwargs)
 
-    def update_log(self, case, **kwargs):
+    def update_log(self, tc, **kwargs):
         """更新用例日志"""
-        return JobLog.objects.filter(job=self.job).filter(testcase=case.get('id')).update(**kwargs)
+        return JobLog.objects.filter(job=self.job).filter(testcase=tc.get('id')).update(**kwargs)

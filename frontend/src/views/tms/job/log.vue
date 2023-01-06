@@ -143,6 +143,7 @@
 
 <script setup name="JobLog">
 import { getJob, updateJob, } from "@/api/tms/job";
+import { listExecutionJob } from "@/api/tms/job/execution";
 import {
   getJobLog,
   listJobLog,
@@ -191,10 +192,11 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
+    job: route.query.job,
+    job_execution: route.query.job_execution,
+    testcase: route.query.testcase,
     page: 1,
     limit: 10,
-    job: route.query.job,
-    testcase: route.query.testcase,
     tcNumber: undefined,
     protoName: undefined,
     fieldName: undefined,
@@ -205,13 +207,26 @@ const data = reactive({
 
 const { queryParams, form } = toRefs(data);
 
+/** 查询执行列表 */
+function getExecutionList() {
+  return new Promise((resolve, reject) => {
+    resolve(
+      listExecutionJob({ job: queryParams.value.job }).then((res) => {
+        queryParams.value.job_execution = res.data[0].id
+      }))
+  })
+}
+
 /** 查询执行日志列表 */
-function getList() {
+async function getList() {
   loading.value = true;
+  if (!queryParams.value.job_execution) {
+    await getExecutionList()
+  }
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      joblogList.value = response.data;
-      total.value = response.total;
+    (res) => {
+      joblogList.value = res.data;
+      total.value = res.total;
       loading.value = false;
     }
   );

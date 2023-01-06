@@ -6,7 +6,7 @@ from apscheduler.events import JobSubmissionEvent, JobExecutionEvent
 from apscheduler.jobstores.memory import MemoryJobStore
 from apscheduler.schedulers.base import BaseScheduler
 from django.db import IntegrityError
-from api.tms.models import Job, JobExecution
+from api.tms.models import JobLog, JobExecution
 
 logger = logging.getLogger(__name__)
 
@@ -15,7 +15,7 @@ class JobExecutionStoreMixin:
     """Mixin class that adds the ability for a JobStore to store job execution results in the Django database"""
 
     lock = None
-    job_execution = None
+    data = None
 
     def start(self, scheduler, alias):
         super().start(scheduler, alias)
@@ -68,6 +68,30 @@ class JobExecutionStoreMixin:
                 f"Job '{event.job_id}' no longer exists! Skipping logging of job execution..."
             )
             return None
+
+        if (job_execution.id):
+            job_id = cls.data.get('id')
+            tcs = cls.data.get('tcs')
+            if (len(tcs) > 0):
+                for tc in tcs:
+                    JobLog.atomic_update_or_create(
+                        cls.lock,
+                        job_id,
+                        job_execution.id,
+                        tc.get('id'),
+                        tc.get('product'),
+                        tc.get('module'),
+                        tc.get('number'),
+                        tc.get('name'),
+                        tc.get('level'),
+                        tc.get('type'),
+                        tc.get('stage'),
+                        tc.get('isauto'),
+                        tc.get('precondition'),
+                        tc.get('steps'),
+                        tc.get('detail'),
+                        tc.get('status'),
+                    )
 
         return job_execution.id
 
