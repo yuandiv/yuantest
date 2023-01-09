@@ -87,14 +87,13 @@ service.interceptors.response.use(res => {
       }
       ).then(() => {
         isRelogin.show = false;
-        useUserStore().logOut().then(() => {
+        useUserStore().fadeOut().then(() => {
           location.href = '/index';
         })
       }).catch(() => {
         isRelogin.show = false;
       });
     }
-    removeTokens()
     return Promise.reject('无效的会话，或者会话已过期，请重新登录。')
   } else if (code === 500) {
     ElMessage({
@@ -137,10 +136,6 @@ service.interceptors.response.use(res => {
     return Promise.reject(error)
   }
 )
-export function removeTokens() {
-  removeToken(tokenKey.access)
-  removeToken(tokenKey.refresh)
-}
 // 通用下载方法
 export function download(url, params, filename, config) {
   downloadLoadingInstance = ElLoading.service({ text: "正在下载数据，请稍候", background: "rgba(0, 0, 0, 0.7)", })

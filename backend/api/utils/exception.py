@@ -4,9 +4,11 @@ import logging
 import traceback
 
 from django.db.models import ProtectedError
+from django.db.utils import DatabaseError
 from api.utils.json_response import JsonResponse
 from rest_framework import exceptions
 from rest_framework.exceptions import APIException as DRFAPIException, AuthenticationFailed
+from rest_framework_simplejwt.exceptions import InvalidToken
 from rest_framework.views import set_rollback
 
 logger = logging.getLogger(__name__)
@@ -23,9 +25,11 @@ def CustomExceptionHandler(ex, context):
     """
     msg = ''
     code = 500
-
+    
+    if isinstance(ex, InvalidToken):
+        msg = ex.detail
+        code = ex.status_code
     if isinstance(ex, AuthenticationFailed):
-        code = 401
         msg = ex.detail
     elif isinstance(ex, DRFAPIException):
         set_rollback()
@@ -36,9 +40,9 @@ def CustomExceptionHandler(ex, context):
     elif isinstance(ex, ProtectedError):
         set_rollback()
         msg = "删除失败:该条数据与其他数据有相关绑定"
-    # elif isinstance(ex, DatabaseError):
-    #     set_rollback()
-    #     msg = "接口服务器异常,请联系管理员"
+    elif isinstance(ex, DatabaseError):
+        set_rollback()
+        msg = "操作失败：接口服务器异常,请联系管理员"
     elif isinstance(ex, Exception):
         logger.error(traceback.format_exc())
         msg = str(ex)

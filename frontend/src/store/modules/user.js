@@ -65,7 +65,22 @@ const useUserStore = defineStore(
             reject(error)
           })
         })
-      }
+      },
+      // 前端退出系统
+      async fadeOut() {
+          try {
+          return await new Promise((resolve, reject) => {
+            this.token = ''
+            this.roles = []
+            this.permissions = []
+            removeToken(tokenKey.access)
+            removeToken(tokenKey.refresh)
+            resolve()
+          })
+        } catch (error) {
+          reject(error)
+        }   
+      }      
     }
   })
 
