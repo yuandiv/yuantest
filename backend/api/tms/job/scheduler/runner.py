@@ -24,11 +24,9 @@ class Runner(Operate):
     def autotest(self):
         cases = self.data.get('tcs')
         try:
-            i = 0
-            percentage = 0
-            self.update_job(status=Status.RUNING)
             obj = CoreTest(self.data)
             if (obj):
+                i = 0
                 for case in cases:
                     case_status = Status.RUNING
                     try:
@@ -52,19 +50,21 @@ class Runner(Operate):
         else:
             status = Status.SUCCESS
         finally:
-            self.update_job(status=status, endTime=datetime.now())
+            self.update_job(status=status, finished=datetime.now())
 
     def strat(self):
         """任务执行"""
-        job_id = self.data.get('id')
-        if (self.data.get('type') == '1'):
+        self.update_job(status=Status.RUNING, percentage=0,
+                        run_time=datetime.now(), finished=None)
+        if (self.data.get('type') == '0'):
+            self.init_log()
+        else:
             cron = self.data.get('cron')
+            job_id = self.data.get('id')
             trigger = RichCronTigger.from_crontab(cron) if cron else None
             JobExecutionStoreMixin.data = self.data
             self.__sched.add_job(func=self.autotest,
                                  trigger=trigger, id=job_id)
-        else:
-            self.init_log()
 
     def remove(self):
         """暂停执行"""

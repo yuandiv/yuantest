@@ -89,14 +89,19 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="开始时间" align="center" prop="create_time" width="180" v-if="columns[6].visible" sortable>
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="endTime" width="180" v-if="columns[7].visible" sortable>
+      <el-table-column label="开始时间" align="center" prop="run_time" width="180" v-if="columns[7].visible" sortable>
         <template #default="scope">
-          <span>{{ parseTime(scope.row.endTime) }}</span>
+          <span>{{ parseTime(scope.row.run_time) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="结束时间" align="center" prop="finished" width="180" v-if="columns[8].visible" sortable>
+        <template #default="scope">
+          <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
@@ -185,8 +190,9 @@ const columns = ref([
   { key: 3, label: `任务分组`, visible: true },
   { key: 4, label: `执行状态`, visible: true },
   { key: 5, label: `执行进度`, visible: true },
-  { key: 6, label: `开始时间`, visible: true },
-  { key: 7, label: `结束时间`, visible: true },
+  { key: 6, label: `创建时间`, visible: true },
+  { key: 7, label: `开始时间`, visible: true },
+  { key: 8, label: `结束时间`, visible: true },
 ]);
 
 const data = reactive({

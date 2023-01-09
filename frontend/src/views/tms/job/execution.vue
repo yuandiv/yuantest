@@ -36,7 +36,7 @@
         <el-table v-loading="loading" :data="jobExecutionList" @selection-change="handleSelectionChange" border>
             <el-table-column type="selection" width="55" align="center" />
             <el-table-column label="序号" width="100" align="center" type="index" />
-            <el-table-column label="执行编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
+            <el-table-column label="执行编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable
                 :show-overflow-tooltip="true">
                 <template #default="scope">
                     <router-link :to="'/tms/job-log/index?job_execution=' + scope.row.id" class="link-type">
@@ -44,33 +44,27 @@
                     </router-link>
                 </template>
             </el-table-column>
-            <el-table-column label="执行状态" align="center" prop="status" v-if="columns[1].visible" sortable>
+            <el-table-column label="执行状态" align="center" prop="status" width="100" v-if="columns[1].visible" sortable>
                 <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="执行进度" width="200" align="center" v-if="columns[2].visible" sortable>
-                <template #default="scope">
-                    <el-progress :percentage="scope.row.percentage" />
-                </template>
-            </el-table-column>
-
-            <el-table-column label="开始时间" align="center" prop="run_time" width="180" v-if="columns[3].visible" sortable>
+            <el-table-column label="开始时间" align="center" prop="run_time" v-if="columns[2].visible" sortable>
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.run_time) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="结束时间" align="center" prop="finished" width="180" v-if="columns[4].visible" sortable>
+            <el-table-column label="结束时间" align="center" prop="finished" v-if="columns[3].visible" sortable>
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.finished) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="执行耗时" align="center" prop="duration" width="180" v-if="columns[5].visible" sortable>
+            <el-table-column label="执行耗时(秒)" align="center" prop="duration" v-if="columns[4].visible" sortable>
                 <template #default="scope">
-                    <span>{{ parseTime(scope.row.duration) }}</span>
+                    <span>{{ scope.row.duration }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
+            <el-table-column label="操作" align="center" width="80" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-tooltip content="删除" placement="top">
                         <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
@@ -110,10 +104,9 @@ const jobExecutionList = ref([]);
 const columns = ref([
     { key: 0, label: `执行编号`, visible: true },
     { key: 1, label: `执行状态`, visible: true },
-    { key: 2, label: `执行进度`, visible: true },
-    { key: 3, label: `开始时间`, visible: true },
-    { key: 4, label: `结束时间`, visible: true },
-    { key: 5, label: `执行耗时`, visible: true },
+    { key: 2, label: `开始时间`, visible: true },
+    { key: 3, label: `结束时间`, visible: true },
+    { key: 4, label: `执行耗时`, visible: true },
 ]);
 
 const data = reactive({

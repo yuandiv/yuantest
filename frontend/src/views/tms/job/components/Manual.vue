@@ -100,7 +100,7 @@ function open() {
     form.value = res.data;
     testcase.value = res.data.testcase
     // 获取用例开始执行时间
-    form.value.run_time = new Date().toISOString()
+    form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
   }).then(() => {
     getList();
   })
@@ -137,7 +137,7 @@ function getCaseStatus(val) {
 /** 提交按钮事件 */
 function submit() {
   // 获取用例执行完成时间
-  form.value.endTime = new Date().toISOString()
+  form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
   // 根据每一个步骤的执行结果，计算用例的执行结果
   form.value.result = '0'
   form.value.steps.forEach((val) => {
@@ -159,14 +159,14 @@ function submit() {
     // 如果任务尚未完成，更新任务执行进度
     if (jData.percentage < 100) {
       jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
-      props.updateJob({'id':form.value.job,'percentage':jData.percentage,'partial':true}).then(() => {
+      props.updateJob({ 'id': form.value.job, 'percentage': jData.percentage, 'partial': true }).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         submited()
       })
     }
     if (jData.percentage >= 100) {
       // 更新任务执行结束时间
-      jData.endTime = new Date().toISOString()
+      jData.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
       // 更新任务执行状态
       props.listJobLog({ 'job': jData.id }).then((res) => {
         res.data.forEach((val) => {
@@ -176,7 +176,7 @@ function submit() {
             jData.status = '3'
           }
         });
-        props.updateJob({'id':form.value.job,'status':jData.status,'partial':true}).then(() => {
+        props.updateJob({ 'id': form.value.job, 'status': jData.status, 'partial': true, 'finished': jData.finished }).then(() => {
           proxy.$modal.msgSuccess("执行成功");
           submited()
         })

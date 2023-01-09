@@ -434,11 +434,6 @@ class JobTemp(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
-
-def timestamp_log():
-    return 'LOG' + str(round(time()*100000))
-
-
 """执行任务管理"""
 
 
