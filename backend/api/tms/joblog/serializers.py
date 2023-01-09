@@ -22,4 +22,4 @@ class JobLogExportSerializer(CustomModelSerializer):
     class Meta:
         model = JobLog
         fields = ('jobName', 'actual', 'status',
-                  'create_time', 'startTime', 'endTime', 'remark')
+                  'create_time', 'run_time', 'finished', 'remark')

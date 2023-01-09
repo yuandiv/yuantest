@@ -75,8 +75,8 @@
                     </div>
                   </template>
                 </el-table-column>
-                <el-table-column label="开始执行时间" prop="startTime" />
-                <el-table-column label="结束执行时间" prop="endTime" />
+                <el-table-column label="开始执行时间" prop="run_time" />
+                <el-table-column label="结束执行时间" prop="finished" />
                 <el-table-column label="执行结果" prop="status">
                   <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />

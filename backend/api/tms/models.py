@@ -63,13 +63,13 @@ class Plan(CoreModel):
         verbose_name="完成进度",
         help_text="完成进度"
     )
-    startTime = models.DateTimeField(
+    run_time = models.DateTimeField(
         null=True,
         blank=True,
         help_text="开始时间",
         verbose_name="开始时间"
     )
-    endTime = models.DateTimeField(
+    finished = models.DateTimeField(
         null=True,
         blank=True,
         help_text="结束时间",
@@ -543,13 +543,13 @@ class Job(CoreModel):
         verbose_name="cron表达式",
         help_text="cron表达式"
     )
-    startTime = models.DateTimeField(
+    run_time = models.DateTimeField(
         null=True,
         blank=True,
         help_text="启动时间",
         verbose_name="启动时间"
     )
-    run_time = models.DateTimeField(
+    finished = models.DateTimeField(
         null=True,
         blank=True,
         help_text="完成时间",
