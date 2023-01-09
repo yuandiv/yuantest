@@ -2,10 +2,23 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
+from api.tms.job.serializers import JobSerializer
+from api.tms.jobexecution.serializers import JobExecutionSerializer
 from api.tms.models import JobLog
 
 
 class JobLogSerializer(CustomModelSerializer):
+    """
+    用例日志-序列化器
+    """
+    job= JobSerializer()
+    job_execution = JobExecutionSerializer()
+    class Meta:
+        model = JobLog
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class JobLogCreateUpdateSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """

@@ -85,13 +85,11 @@ const { form } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: null },
-  getJob: { type: Function, default: undefined },
   updateJob: { type: Function, default: undefined },
   getJobLog: { type: Function, default: undefined },
-  listJobLog: { type: Function, default: undefined },
   listTestRecord: { type: Function, default: undefined },
   updateJobLog: { type: Function, default: undefined },
-
+  updateExecutionJob: { type: Function, default: undefined },
 });
 
 /** 打开对话框事件 */
@@ -149,40 +147,68 @@ function submit() {
   })
   // 更新用例执行状态
   form.value.status = getCaseStatus(form.value.result);
-  // 更新用例执行记录
-  props.updateJobLog(form.value)
-  // 更新任务进度和状态
 
-  props.getJob(form.value.job).then((res) => {
-    const jData = res.data;
-    const tcCount = jData.tcs.length;
-    // 如果任务尚未完成，更新任务执行进度
-    if (jData.percentage < 100) {
-      jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
-      props.updateJob({ 'id': form.value.job, 'percentage': jData.percentage, 'partial': true }).then(() => {
+  // 更新用例执行记录
+  let percentage = form.value.job.percentage
+  const jobId = form.value.job.id
+  const jobExecutionId = form.value.job_execution.id
+  const runTime = form.value.run_time
+  const tcCount = form.value.job.tcs.length
+  const newJobLog = form.value
+  newJobLog.job = newJobLog.job.id
+  newJobLog.job_execution = newJobLog.job_execution.id
+  props.updateJobLog(newJobLog)
+
+  // 更新任务进度和状态
+  percentage = ((tcCount * (percentage / 100) + 1) / tcCount) * 100
+  if (percentage < 100) {
+    props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
+      proxy.$modal.msgSuccess("执行成功");
+      submited()
+    })
+  } else {
+    const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+    props.updateJob({ 'id': jobId, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
+      console.log(finished)
+      console.log(runTime)
+      const duration = finished - runTime
+      console.log(duration)
+      props.updateExecutionJob({ 'id': jobExecutionId, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         submited()
       })
-    }
-    if (jData.percentage >= 100) {
-      // 更新任务执行结束时间
-      jData.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-      // 更新任务执行状态
-      props.listJobLog({ 'job': jData.id }).then((res) => {
-        res.data.forEach((val) => {
-          if (val.status == ('4' || '5')) {
-            return jData.status = val.status
-          } else {
-            jData.status = '3'
-          }
-        });
-        props.updateJob({ 'id': form.value.job, 'status': jData.status, 'partial': true, 'finished': jData.finished }).then(() => {
-          proxy.$modal.msgSuccess("执行成功");
-          submited()
-        })
-      })
-    }
-  });
+    })
+  }
+  // props.getJob(form.value.job).then((res) => {
+  //   const jData = res.data;
+  //   const tcCount = jData.tcs.length;
+  //   // 如果任务尚未完成，更新任务执行进度
+  //   if (jData.percentage < 100) {
+  //     jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
+  //     props.updateJob({ 'id': form.value.job, 'percentage': jData.percentage, 'partial': true }).then(() => {
+  //       proxy.$modal.msgSuccess("执行成功");
+  //       submited()
+  //     })
+  //   }
+  //   if (jData.percentage >= 100) {
+  //     // 更新任务执行结束时间
+  //     jData.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+  //     // 更新任务执行状态
+  //     props.listJobLog({ 'job': jData.id }).then((res) => {
+  //       res.data.forEach((val) => {
+  //         if (val.status == ('4' || '5')) {
+  //           return jData.status = val.status
+  //         } else {
+  //           jData.status = '3'
+  //         }
+  //       });
+  //       props.updateJob({ 'id': form.value.job, 'status': jData.status, 'partial': true, 'finished': jData.finished }).then(() => {
+  //         proxy.$modal.msgSuccess("执行成功");
+  //         submited()
+  //       })
+  //     })
+  //   }
+  // });
 }
 
 /** submited事件 */

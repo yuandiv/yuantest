@@ -120,9 +120,9 @@
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :getJob="getJob" :updateJob="updateJob" :getJobLog="getJobLog"
-      :listJobLog="listJobLog" :listTestRecord="listTestRecord" :updateJobLog="updateJobLog" @submited="submited"
-      @close="openManual = false">
+    <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
+      :listTestRecord="listTestRecord" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob"
+      @submited="submited" @close="openManual = false">
     </manual>
 
     <!-- 用例日志详情展示 -->
@@ -142,8 +142,8 @@
 </template>
 
 <script setup name="JobLog">
-import { getJob, updateJob, } from "@/api/tms/job";
-import { listExecutionJob } from "@/api/tms/job/execution";
+import { updateJob } from "@/api/tms/job";
+import { listExecutionJob, updateExecutionJob } from "@/api/tms/job/execution";
 import {
   getJobLog,
   listJobLog,

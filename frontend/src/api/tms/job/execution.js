@@ -6,7 +6,7 @@ export function listExecutionJob(query) {
         url: '/tms/jobexecution/',
         method: 'get',
         params: query
-    })
+    });
 }
 
 // 查询定时任务执行信息
@@ -14,7 +14,16 @@ export function getExecutionJob(id) {
     return request({
         url: `/tms/jobexecution/${id}/`,
         method: 'get',
-    })
+    });
+}
+
+// 修改定时任务执行信息
+export function updateExecutionJob(data) {
+    return request({
+        url: `/tms/jobexecution/${data.id}/`,
+        method: 'put',
+        data: data,
+    });
 }
 
 // 删除定时任务执行信息
@@ -22,5 +31,5 @@ export function delExecutionJob(id) {
     return request({
         url: `/tms/jobexecution/${id}/`,
         method: 'delete'
-    })
+    });
 }
