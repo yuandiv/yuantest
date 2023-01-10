@@ -24,7 +24,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.parent, form.parent_name)
                 : []
-            " :getOptions="listVersion" />
+            " :getOptions="listVersion" :params="queryParams"/>
           </el-form-item>
         </el-col>
       </el-row>
@@ -119,10 +119,10 @@ const props = defineProps({
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-  queryParams.product = val;
-  form.version = undefined;
-  form.module = undefined;
-  form.parent = undefined;
+  queryParams.value.product = val;
+  form.value.version = undefined;
+  form.value.module = undefined;
+  form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */

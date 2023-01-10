@@ -24,7 +24,7 @@
                             props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
                                 : []
-                        " :getOptions="listModule" @change="changeModuleOptions" />
+                        " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams"/>
                     </el-form-item>
                 </el-col>
             </el-row>
