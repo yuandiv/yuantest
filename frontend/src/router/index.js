@@ -229,20 +229,6 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/job-temp',
-    component: Layout,
-    hidden: true,
-    permissions: ['tms:job:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/tms/job/temp'),
-        name: 'JobTemp',
-        meta: { cache: false, title: '任务模板', activeMenu: '/tms/job' }
-      }
-    ]
-  },
-  {
     path: '/tms/job-execution',
     component: Layout,
     hidden: true,

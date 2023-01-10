@@ -44,7 +44,7 @@
     <el-table v-loading="loading" :data="deviceList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" v-if="columns[0].visible" />
-      <el-table-column label="设备编号" align="center" prop="id" v-if="columns[0].visible" sortable />
+      <el-table-column label="设备编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable />
       <el-table-column label="设备名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="设备IP" align="center" prop="ip" v-if="columns[2].visible" :show-overflow-tooltip="true"

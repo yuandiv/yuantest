@@ -1,21 +1,22 @@
 <template>
   <div>
     <el-table v-loading="loadingReq" :data="requirementList">
-      <el-table-column label="ID" width="100" align="center" prop="id" sortable />
+      <el-table-column label="序号" width="100" align="center" type="index" />
+      <el-table-column label="需求编号" width="300" align="center" prop="id" sortable />
       <el-table-column label="优先级" width="100" align="center" prop="priority" sortable :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="dicts['sys_priority_level']" :value="scope.row.priority" />
         </template>
       </el-table-column>
 
-      <el-table-column label="需求名称" align="center" prop="name" sortable :show-overflow-tooltip="true">
+      <el-table-column label="需求名称" width="300" align="center" prop="name" sortable :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="cfrom" :show-overflow-tooltip="true" sortable>
+      <el-table-column label="需求来源" width="100" align="center" prop="cfrom" :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <dict-tag :options="dicts['pms_req_cfrom']" :value="scope.row.cfrom" />
         </template>
@@ -39,7 +40,7 @@ import { listRequirement } from "@/api/pms/requirement";
 
 export default {
   name: "Requirement",
-  components: { },
+  components: {},
   data() {
     const dicts = this.useDict(
       "sys_normal_disable",

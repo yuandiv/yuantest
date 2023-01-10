@@ -2,10 +2,8 @@
   <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="模板名称" prop="job">
-        <y-select v-model="queryParams.job" placeholder="请选择模板名称"
-          :options="queryParams.job ? proxy.initOptions(queryParams.job, queryParams.job_name) : []"
-          :getOptions="listJobTemp" />
+      <el-form-item label="任务名称" prop="job">
+        <el-input v-model="queryParams.name" placeholder="请输入任务名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="执行状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="tms_job_status" />
@@ -22,9 +20,6 @@
 
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
-      <el-col :span="1.5">
-        <el-button type="primary" plain icon="Tools" @click="handleTemplate">模板</el-button>
-      </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:job:add']">新增</el-button>
       </el-col>
@@ -155,8 +150,6 @@
 </template>
 
 <script setup name="Job">
-
-import { listJobTemp } from "@/api/tms/job/temp";
 import { getJob, addJob, updateJob, startJob, stopJob, stopJobAll, pauseJob, resumeJob, listJob, delJob, multipleDelJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 
@@ -330,10 +323,6 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除失败");
     });
 }
-
-function handleTemplate() {
-  router.push({ path: "/tms/job-temp/index" });
-};
 
 /** 任务日志列表查询 */
 function handleHistory(row) {

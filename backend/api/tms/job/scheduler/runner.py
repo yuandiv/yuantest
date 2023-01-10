@@ -13,10 +13,10 @@ from django.conf import settings
 
 
 class Runner(Operate):
-    def __init__(self, data: object, type: str = 'job') -> None:
-        self.__instance = Job.objects.filter(id__in=data.split(',')).first()
-        self.__job = None if type == 'jobtemp' else self.__instance.id
-        super().__init__(self.__instance, self.__job)
+    def __init__(self, data: object) -> None:
+        self.instance = Job.objects.filter(id__in=data.split(',')).first()
+        self.job = self.instance.id
+        super().__init__(self.instance, self.job)
         self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
         register_events(self.__sched)
@@ -24,9 +24,9 @@ class Runner(Operate):
         self.__jobstore = None
 
     def autotest(self):
-        tcs = self.__instance.tcs.all()
+        tcs = self.instance.tcs.all()
         try:
-            obj = CoreTest(self.__instance)
+            obj = CoreTest(self.instance)
             if (obj):
                 i = 0
                 for tc in tcs:
@@ -58,18 +58,18 @@ class Runner(Operate):
         """任务执行"""
         self.update_job(status=Status.RUNING, percentage=0,
                         run_time=datetime.now(), finished=None)
-        if (self.__instance.type == '0'):
+        if (self.instance.type == '0'):
             self.init_log()
         else:
-            cron = self.__instance.cron
+            cron = self.instance.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
-            JobExecutionStoreMixin.instance = self.__instance
+            JobExecutionStoreMixin.instance = self.instance
             self.__sched.add_job(func=self.autotest,
-                                 trigger=trigger, id=str(self.__job))
+                                 trigger=trigger, id=str(self.job))
 
     def remove(self):
         """暂停执行"""
-        return self.__sched.remove_job(self.__job, jobstore=self.__jobstore)
+        return self.__sched.remove_job(self.job, jobstore=self.__jobstore)
 
     def remove_all(self):
         """暂停执行"""
@@ -85,8 +85,8 @@ class Runner(Operate):
 
     def pause(self):
         """暂停执行"""
-        return self.__sched.pause_job(self.__job, jobstore=self.__jobstore)
+        return self.__sched.pause_job(self.job, jobstore=self.__jobstore)
 
     def resume(self):
         """恢复执行"""
-        return self.__sched.resume_job(self.__job, jobstore=self.__jobstore)
+        return self.__sched.resume_job(self.job, jobstore=self.__jobstore)

@@ -52,7 +52,8 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="备注" prop="remark">
-                        <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+                        <!-- <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input> -->
+                        <BasicEditor v-model="form.remark" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -68,7 +69,7 @@
 </template>
   
 <script setup name="AuDevice">
-
+import BasicEditor from "@/components/BasicEditor";
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
 

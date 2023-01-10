@@ -34,7 +34,7 @@
     <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index" />
-      <el-table-column label="优先级" align="center" prop="priority" v-if="columns[0].visible" sortable
+      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
@@ -42,7 +42,7 @@
       </el-table-column>
       <el-table-column label="需求编号" align="center" prop="id" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="需求名称" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
@@ -50,9 +50,9 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
@@ -60,8 +60,8 @@
           <dict-tag :options="pms_req_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="需求来源" align="center" prop="cfrom" v-if="columns[6].visible" :show-overflow-tooltip="true"
-        sortable>
+      <el-table-column label="需求来源" width="120" align="center" prop="cfrom" v-if="columns[6].visible"
+        :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
         </template>
@@ -71,9 +71,9 @@
           <dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="负责人" align="center" prop="owner_name" v-if="columns[8].visible" sortable
+      <el-table-column label="负责人" width="100" align="center" prop="owner_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
         :show-overflow-tooltip="true">
@@ -81,9 +81,9 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="缺陷数" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
+      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="用例数" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
+      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
         :show-overflow-tooltip="true" />
 
       <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width">

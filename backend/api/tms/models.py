@@ -331,124 +331,10 @@ class Bug(CoreModel):
         ordering = ('-create_time',)
 
 
-"""测试任务模板管理"""
-
-
-class JobTemp(CoreModel):
-    product = models.ForeignKey(
-        to='pms.Product',
-        related_name="tms_jt_pro",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="被测产品",
-        help_text="被测产品"
-    )
-    parent = models.ForeignKey(
-        to='Job',
-        related_name="tms_jt_parent",
-        on_delete=models.CASCADE,
-        verbose_name="父任务",
-        null=True, blank=True,
-        db_constraint=False,
-        help_text="父任务"
-    )
-    dut = models.ForeignKey(
-        to='oms.Device',
-        related_name="tms_jt_dut",
-        on_delete=models.DO_NOTHING,
-        verbose_name="被测设备",
-        db_constraint=False,
-        help_text="被测设备"
-    )
-    env = models.ForeignKey(
-        to='oms.Device',
-        related_name="tms_jt_env",
-        on_delete=models.DO_NOTHING,
-        verbose_name="执行环境",
-        db_constraint=False,
-        help_text="执行环境"
-    )
-    owner = models.ForeignKey(
-        to='system.Users',
-        related_name="tms_jt_owner",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="负责人",
-        help_text="负责人"
-    )
-    tcs = models.ManyToManyField(
-        to='TestCase',
-        related_name="tms_jt_tcs",
-        verbose_name='关联用例',
-        db_constraint=False,
-        help_text="关联用例"
-    )
-    name = models.CharField(
-        unique=True,
-        max_length=128,
-        verbose_name="任务名称",
-        help_text="任务名称")
-    type = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="任务类型",
-        help_text="任务类型"
-    )
-    group = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="任务分组",
-        help_text="任务分组"
-    )
-    tag = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="标签",
-        help_text="标签"
-    )
-    policy = models.CharField(
-        max_length=256,
-        null=True,
-        blank=True,
-        verbose_name="执行策略",
-        help_text="执行策略"
-    )
-    script = models.CharField(
-        max_length=256,
-        null=True,
-        blank=True,
-        verbose_name="执行脚本",
-        help_text="执行脚本"
-    )
-    cron = models.CharField(
-        max_length=256,
-        null=True,
-        blank=True,
-        verbose_name="cron表达式",
-        help_text="cron表达式"
-    )
-
-    class Meta:
-        db_table = table_prefix + "tms_jobtemp"
-        verbose_name = '任务管理表'
-        verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
-
-
 """执行任务管理"""
 
 
 class Job(CoreModel):
-    jobtemp = models.ForeignKey(
-        to='JobTemp',
-        related_name="tms_job_jt",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        null=True,
-        blank=True,
-        verbose_name="定时任务",
-        help_text="定时任务"
-    )
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_job_pro",
@@ -756,9 +642,8 @@ class JobLog(CoreModel):
                     isauto=isauto,
                     precondition=precondition,
                     steps=steps,
-                    detail=detail,
-                    # run_time=run_time,
                     status=status,
+                    # run_time=run_time,
                     # duration=duration,
                     # finished=finished,
                     # exception=exception,
