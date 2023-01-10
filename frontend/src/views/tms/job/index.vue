@@ -257,10 +257,11 @@ function handleUpdate(row) {
 
 /** 开始执行*/
 function handleStart(row) {
+  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要开始执行"' + row.name + '"任务吗?')
+    .confirm('确认要开始执行"' + iDs + '"任务吗?')
     .then(function () {
-      startJob(row).then(() => {
+      startJob(iDs).then(() => {
         proxy.$modal.msgSuccess("任务已开始执行");
       })
     })
@@ -268,10 +269,11 @@ function handleStart(row) {
 
 /** 停止执行*/
 function handleStop(row) {
+  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要停止执行"' + row.name + '"任务吗?')
+    .confirm('确认要停止执行"' + iDs + '"任务吗?')
     .then(function () {
-      stopJob(row).then(() => {
+      stopJob(iDs).then(() => {
         proxy.$modal.msgSuccess("任务已停止执行");
       })
     })
@@ -290,10 +292,11 @@ function handleStopAll() {
 
 /** 暂停执行*/
 function handlePause(row) {
+  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要暂停"' + row.name + '"任务吗?')
+    .confirm('确认要暂停"' + iDs + '"任务吗?')
     .then(function () {
-      pauseJob(row).then(() => {
+      pauseJob(iDs).then(() => {
         proxy.$modal.msgSuccess("任务已暂停");
       })
     })
@@ -301,10 +304,11 @@ function handlePause(row) {
 
 /** 恢复执行*/
 function handleResume(row) {
+  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要恢复执行"' + row.name + '"任务吗?')
+    .confirm('确认要恢复执行"' + iDs + '"任务吗?')
     .then(function () {
-      resumeJob(row).then(() => {
+      resumeJob(iDs).then(() => {
         proxy.$modal.msgSuccess("任务已恢复执行");
       })
     })
@@ -312,15 +316,11 @@ function handleResume(row) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const iDs = row.id || ids.value;
+  let iDs = row.id || ids.value;
   proxy.$modal
     .confirm('是否确认删除定时任务编号为"' + iDs + '"的数据项?')
     .then(function () {
-      if (typeof iDs == "string") {
-        return delJob(iDs);
-      } else {
-        return multipleDelJob({ keys: iDs });
-      }
+      return delJob(iDs);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

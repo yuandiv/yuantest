@@ -6,6 +6,7 @@ from .operate import Operate
 from .status import Status
 from .core_test import CoreTest
 from .cron import RichCronTigger
+from api.tms.models import Job
 from apscheduler.schedulers.background import BackgroundScheduler
 from .jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore, register_events, register_job
 from django.conf import settings
@@ -13,8 +14,9 @@ from django.conf import settings
 
 class Runner(Operate):
     def __init__(self, data: object, type: str = 'job') -> None:
-        self.__job = None if type == 'jobtemp' else data.get('id')
-        super().__init__(data, self.__job)
+        self.__instance = Job.objects.filter(id__in=data.split(',')).first()
+        self.__job = None if type == 'jobtemp' else self.__instance.id
+        super().__init__(self.__instance, self.__job)
         self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
         register_events(self.__sched)
@@ -22,25 +24,25 @@ class Runner(Operate):
         self.__jobstore = None
 
     def autotest(self):
-        cases = self.data.get('tcs')
+        tcs = self.__instance.tcs.all()
         try:
-            obj = CoreTest(self.data)
+            obj = CoreTest(self.__instance)
             if (obj):
                 i = 0
-                for case in cases:
+                for tc in tcs:
                     case_status = Status.RUNING
                     try:
                         # 更新用例执行状态
-                        self.update_log(case, status=case_status,
+                        self.update_log(tc, status=case_status,
                                         run_time=datetime.now())
-                        case = obj.main(case)
+                        tc = obj.main(tc)
                         # 更新任务进度
                         i += 1
-                        percentage = (i/len(cases))*100
+                        percentage = (i/len(tcs))*100
                         self.update_job(percentage=percentage)
                     finally:
-                        self.update_log(case,
-                                        status=case['status'], finished=datetime.now())
+                        self.update_log(tc,
+                                        status=tc.status, finished=datetime.now())
             else:
                 status = Status.FAILED
         except Exception as e:
@@ -56,15 +58,14 @@ class Runner(Operate):
         """任务执行"""
         self.update_job(status=Status.RUNING, percentage=0,
                         run_time=datetime.now(), finished=None)
-        if (self.data.get('type') == '0'):
+        if (self.__instance.type == '0'):
             self.init_log()
         else:
-            cron = self.data.get('cron')
-            job_id = self.data.get('id')
+            cron = self.__instance.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
-            JobExecutionStoreMixin.data = self.data
+            JobExecutionStoreMixin.instance = self.__instance
             self.__sched.add_job(func=self.autotest,
-                                 trigger=trigger, id=job_id)
+                                 trigger=trigger, id=str(self.__job))
 
     def remove(self):
         """暂停执行"""

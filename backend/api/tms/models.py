@@ -434,6 +434,7 @@ class JobTemp(CoreModel):
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
+
 """执行任务管理"""
 
 
@@ -703,8 +704,8 @@ class JobLog(CoreModel):
         isauto: str,
         precondition: str,
         steps: object,
-        detail: str,
         status: str,
+        detail: str = None,
     ) -> "JobLog":
         """
         Uses an APScheduler lock to ensure that only one database entry can be created / updated at a time.

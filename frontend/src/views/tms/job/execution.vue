@@ -161,17 +161,19 @@ function handleSelectionChange(selection) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-    const ids = row.id || ids.value;
+    const iDs = row.id || ids.value;
     proxy.$modal
-        .confirm('是否确认删除协议编号为"' + ids + '"的数据项？')
+        .confirm('是否确认删除协议编号为"' + iDs + '"的数据项？')
         .then(function () {
-            return delExecutionJob(ids);
+            return delExecutionJob(iDs);
         })
         .then(() => {
             getList();
             proxy.$modal.msgSuccess("删除成功");
         })
-        .catch(() => { });
+        .catch(() => {
+            proxy.$modal.msgSuccess("删除失败");
+        });
 };
 
 getList();

@@ -275,11 +275,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
     .then(function () {
-      if (typeof iDs == "string") {
-        return delJobLog(iDs);
-      } else {
-        return multipleDelJobLog({ keys: iDs });
-      }
+      return delJobLog(iDs);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

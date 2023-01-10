@@ -15,7 +15,7 @@ class JobExecutionStoreMixin:
     """Mixin class that adds the ability for a JobStore to store job execution results in the Django database"""
 
     lock = None
-    data = None
+    instance = None
 
     def start(self, scheduler, alias):
         super().start(scheduler, alias)
@@ -70,27 +70,26 @@ class JobExecutionStoreMixin:
             return None
 
         if (job_execution.id):
-            job_id = cls.data.get('id')
-            tcs = cls.data.get('tcs')
+            job_id = cls.instance.id
+            tcs = cls.instance.tcs.all()
             if (len(tcs) > 0):
                 for tc in tcs:
                     JobLog.atomic_update_or_create(
                         cls.lock,
                         job_id,
                         job_execution.id,
-                        tc.get('id'),
-                        tc.get('product'),
-                        tc.get('module'),
-                        tc.get('number'),
-                        tc.get('name'),
-                        tc.get('level'),
-                        tc.get('type'),
-                        tc.get('stage'),
-                        tc.get('isauto'),
-                        tc.get('precondition'),
-                        tc.get('steps'),
-                        tc.get('detail'),
-                        tc.get('status'),
+                        tc.id,
+                        tc.product_id,
+                        tc.module_id,
+                        tc.number,
+                        tc.name,
+                        tc.level,
+                        tc.type,
+                        tc.stage,
+                        tc.isauto,
+                        tc.precondition,
+                        tc.steps,
+                        tc.status,
                     )
 
         return job_execution.id

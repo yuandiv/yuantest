@@ -6,28 +6,28 @@ from .core_init import CoreInit
 
 
 class Operate(CoreInit):
-    def __init__(self, data: object = None, job: str = None) -> None:
-        self.data = data
-        self.job = job if job else self.init_job()
+    def __init__(self, instance: object = None, job: str = None) -> None:
+        self.__instance = instance
+        self.__job = job if job else self.init_job()
 
     def init_job(self):
         """初始化执行日志"""
         Job_list = [{
-            "jobtemp_id": self.data.get('id'),
-            "product_id": self.data.get('product'),
-            "dut_id": self.data.get('dut'),
-            "env_id": self.data.get('env'),
-            "owner_id": self.data.get('owner'),
-            "tcs": [str(ele.get("id")) for ele in self.data.get('tcs')],
-            "name":self.data.get('name'),
-            "type": self.data.get('type'),
-            "group": self.data.get('group'),
-            "policy": self.data.get('policy'),
-            "script": self.data.get('script'),
-            "cron": self.data.get('cron'),
+            "jobtemp_id": self.__instance.id,
+            "product_id": self.__instance.product_id,
+            "dut_id": self.__instance.dut_ip,
+            "env_id": self.__instance.env_ip,
+            "owner_id": self.__instance.owner,
+            "tcs": [str(ele.get("id")) for ele in self.__instance.get('tcs')],
+            "name":self.__instance.name,
+            "type": self.__instance.type,
+            "group": self.__instance.group,
+            "policy": self.__instance.policy,
+            "script": self.__instance.script,
+            "cron": self.__instance.cron,
             "create_time": datetime.now(),
-            "creator_id": self.data.get('creator'),
-            "dept_belong_id": self.data.get('dept_belong_id'),
+            "creator_id": self.__instance.creator,
+            "dept_belong_id": self.__instance.dept_belong_id,
             "percentage": 0,
             "status": "2",
         }]
@@ -36,34 +36,31 @@ class Operate(CoreInit):
     def init_log(self):
         """新增用例日志"""
         joblog_list = []
-        for tc in self.data['tcs']:
+        tcs = self.__instance.tcs.all()
+        for tc in tcs:
             joblog_data = {
-                "testcase_id": tc.get('id'),
-                "job_id": self.job,
+                "testcase_id": tc.id,
+                "job_id": self.__job,
                 "job_execution_id": self.init_execution(),
-                "product_id": tc.get('product'),
-                "module_id": tc.get('module'),
-                # "field_id": tc.get('field'),
-                # "bugs": [ele for ele in tc.get('bugs')],
-                # "reqs": [ele for ele in tc.get('reqs')],
-                # "tcs": [ele for ele in tc.get('tcs')],
-                "number": tc.get('number'),
-                "name": tc.get('name'),
-                "level": tc.get('level'),
-                "type": tc.get('type'),
-                "stage": tc.get('stage'),
-                "isauto": tc.get('isauto'),
-                "precondition": tc.get('precondition'),
-                "steps": tc.get('steps'),
-                "creator_id": self.data.get('creator'),
-                "dept_belong_id": self.data.get('dept_belong_id'),
+                "product_id": tc.product_id,
+                "module_id": tc.module_id,
+                "number": tc.number,
+                "name": tc.name,
+                "level": tc.level,
+                "type": tc.type,
+                "stage": tc.stage,
+                "isauto": tc.isauto,
+                "precondition": tc.precondition,
+                "steps": tc.steps,
+                "creator_id": self.__instance.creator_id,
+                "dept_belong_id": self.__instance.dept_belong_id,
             }
             joblog_list.append(joblog_data)
         self.save(JobLog, joblog_list)
 
     def init_execution(self):
         job_execution = JobExecution.objects.create(
-            job_id=self.job,
+            job_id=self.__job,
             run_time=datetime.now(),
             status=JobExecution.RUNING
         )
@@ -71,8 +68,8 @@ class Operate(CoreInit):
 
     def update_job(self, **kwargs):
         """更新执行日志"""
-        return Job.objects.filter(id=self.job).update(**kwargs)
+        return Job.objects.filter(id=self.__job).update(**kwargs)
 
     def update_log(self, tc, **kwargs):
         """更新用例日志"""
-        return JobLog.objects.filter(job=self.job).filter(testcase=tc.get('id')).update(**kwargs)
+        return JobLog.objects.filter(job=self.__job).filter(testcase=tc.id).update(**kwargs)

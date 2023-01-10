@@ -99,9 +99,12 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
         return JsonResponse(data=serializer.data, msg="更新成功")
 
     def destroy(self, request, *args, **kwargs):
-        instance = self.get_object()
-        instance.delete()
-        return JsonResponse(data=[], msg="删除成功")
+        keys = kwargs.get('pk', None).split(',')
+        if keys:
+            self.get_queryset().filter(id__in=keys).delete()
+            return JsonResponse(data=[], msg="删除成功")
+        else:
+            return JsonResponse(msg="未获取到keys字段")
 
     keys = openapi.Schema(description='主键列表',
                           type=openapi.TYPE_ARRAY, items=openapi.TYPE_STRING)
@@ -112,7 +115,6 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
         properties={'keys': keys}
     ), operation_summary='批量删除')
     @action(methods=['delete'], detail=False)
-
     def multiple_delete(self, request, *args, **kwargs):
         request_data = request.data
         keys = request_data.get('keys', None)

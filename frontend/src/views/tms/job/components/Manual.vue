@@ -160,8 +160,8 @@ function submit() {
   props.updateJobLog(newJobLog)
 
   // 更新任务进度和状态
-  percentage = ((tcCount * (percentage / 100) + 1) / tcCount) * 100
   if (percentage < 100) {
+    percentage = ((tcCount * (percentage / 100) + 1) / tcCount) * 100
     props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
       proxy.$modal.msgSuccess("执行成功");
       submited()
@@ -169,10 +169,7 @@ function submit() {
   } else {
     const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
     props.updateJob({ 'id': jobId, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
-      console.log(finished)
-      console.log(runTime)
-      const duration = finished - runTime
-      console.log(duration)
+      const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
       props.updateExecutionJob({ 'id': jobExecutionId, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         submited()
