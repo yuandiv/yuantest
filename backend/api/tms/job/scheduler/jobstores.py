@@ -6,7 +6,8 @@ from apscheduler.events import JobSubmissionEvent, JobExecutionEvent
 from apscheduler.jobstores.memory import MemoryJobStore
 from apscheduler.schedulers.base import BaseScheduler
 from django.db import IntegrityError
-from api.tms.models import JobLog, JobExecution
+from api.tms.models import JobExecution
+from .operate import Operate
 
 logger = logging.getLogger(__name__)
 
@@ -70,27 +71,8 @@ class JobExecutionStoreMixin:
             return None
 
         if (job_execution.id):
-            job_id = cls.instance.id
-            tcs = cls.instance.tcs.all()
-            if (len(tcs) > 0):
-                for tc in tcs:
-                    JobLog.atomic_update_or_create(
-                        cls.lock,
-                        job_id,
-                        job_execution.id,
-                        tc.id,
-                        tc.product_id,
-                        tc.module_id,
-                        tc.number,
-                        tc.name,
-                        tc.level,
-                        tc.type,
-                        tc.stage,
-                        tc.isauto,
-                        tc.precondition,
-                        tc.steps,
-                        tc.status,
-                    )
+            operate = Operate(cls.instance, job_execution.id)
+            operate.init_log()
 
         return job_execution.id
 

@@ -6,10 +6,9 @@ from .core_init import CoreInit
 
 
 class Operate(CoreInit):
-    def __init__(self, instance: object = None, job: str = None) -> None:
+    def __init__(self, instance: object, job_execution: str = None) -> None:
         self.instance = instance
-        self.job = job
-        self.job_execution = self.init_execution()
+        self.job_execution = job_execution if job_execution else self.init_execution()
 
     def init_log(self):
         """新增用例日志"""
@@ -18,7 +17,7 @@ class Operate(CoreInit):
         for tc in tcs:
             joblog_data = {
                 "testcase_id": tc.id,
-                "job_id": self.job,
+                "job_id": self.instance.id,
                 "job_execution_id": self.job_execution,
                 "product_id": tc.product_id,
                 "module_id": tc.module_id,
@@ -38,7 +37,7 @@ class Operate(CoreInit):
 
     def init_execution(self):
         job_execution = JobExecution.objects.create(
-            job_id=self.job,
+            job_id=self.instance.id,
             run_time=datetime.now(),
             status=JobExecution.RUNING
         )
@@ -46,8 +45,8 @@ class Operate(CoreInit):
 
     def update_job(self, **kwargs):
         """更新执行日志"""
-        return Job.objects.filter(id=self.job).update(**kwargs)
+        return Job.objects.filter(id=self.instance.id).update(**kwargs)
 
     def update_log(self, tc, **kwargs):
         """更新用例日志"""
-        return JobLog.objects.filter(job=self.job).filter(testcase=tc.id).update(**kwargs)
+        return JobLog.objects.filter(job=self.instance.id).filter(testcase=tc.id).update(**kwargs)

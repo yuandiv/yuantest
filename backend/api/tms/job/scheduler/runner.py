@@ -15,8 +15,7 @@ from django.conf import settings
 class Runner(Operate):
     def __init__(self, data: object) -> None:
         self.instance = Job.objects.filter(id__in=data.split(',')).first()
-        self.job = self.instance.id
-        super().__init__(self.instance, self.job)
+        super().__init__(self.instance)
         self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
         register_events(self.__sched)
@@ -65,11 +64,11 @@ class Runner(Operate):
             trigger = RichCronTigger.from_crontab(cron) if cron else None
             JobExecutionStoreMixin.instance = self.instance
             self.__sched.add_job(func=self.autotest,
-                                 trigger=trigger, id=str(self.job))
+                                 trigger=trigger, id=str(self.instance.id))
 
     def remove(self):
         """暂停执行"""
-        return self.__sched.remove_job(self.job, jobstore=self.__jobstore)
+        return self.__sched.remove_job(self.instance.id, jobstore=self.__jobstore)
 
     def remove_all(self):
         """暂停执行"""
@@ -85,8 +84,8 @@ class Runner(Operate):
 
     def pause(self):
         """暂停执行"""
-        return self.__sched.pause_job(self.job, jobstore=self.__jobstore)
+        return self.__sched.pause_job(self.instance.id, jobstore=self.__jobstore)
 
     def resume(self):
         """恢复执行"""
-        return self.__sched.resume_job(self.job, jobstore=self.__jobstore)
+        return self.__sched.resume_job(self.instance.id, jobstore=self.__jobstore)

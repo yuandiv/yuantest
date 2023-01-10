@@ -161,7 +161,7 @@ function submit() {
 
   // 更新任务进度和状态
   if (percentage < 100) {
-    percentage = ((tcCount * (percentage / 100) + 1) / tcCount) * 100
+    percentage = (((tcCount * (percentage / 100) + 1) / tcCount) * 100).toFixed(0)
     props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
       proxy.$modal.msgSuccess("执行成功");
       submited()
