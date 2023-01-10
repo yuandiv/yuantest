@@ -35,7 +35,11 @@
         <!--对象列表-->
         <el-table v-loading="loading" :data="jobExecutionList" @selection-change="handleSelectionChange" border>
             <el-table-column type="selection" width="55" align="center" />
-            <el-table-column label="序号" width="100" align="center" type="index" />
+            <el-table-column label="序号" width="100" align="center" type="index">
+                <template #default="scope">
+                    {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+                </template>
+            </el-table-column>
             <el-table-column label="执行编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable
                 :show-overflow-tooltip="true">
                 <template #default="scope">

@@ -33,7 +33,11 @@
     <!--对象列表-->
     <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="序号" width="100" align="center" type="index"/>
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
       <el-table-column label="产品编号" align="center" prop="number" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="产品名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
