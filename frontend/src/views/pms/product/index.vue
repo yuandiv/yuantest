@@ -5,7 +5,6 @@
       <el-form-item label="产品名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入产品名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-
       <el-form-item label="产品类型" prop="type">
         <el-input v-model="queryParams.type" placeholder="请输入产品类型" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -75,6 +74,11 @@
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:pro:edit']">
             </el-button>
           </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:pro:delete']">
+            </el-button>
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -96,6 +100,7 @@ import {
   getProduct,
   addProduct,
   updateProduct,
+  delProduct,
 } from "@/api/pms/product";
 import AuProd from "./components/AuProd";
 
@@ -104,6 +109,7 @@ const { pms_product_type, sys_normal_disable } = proxy.useDict("pms_product_type
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const total = ref(0);
@@ -165,6 +171,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -182,6 +189,26 @@ function handleEdit(row) {
   operType.value = "update";
   open.value = true;
   title.value = "修改产品";
+}
+
+/** 删除按钮操作 */
+function handleDelete(row) {
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value
+  proxy.$modal
+    .confirm(
+      '是否确认删除产品名称为"' +
+      idsn.value +
+      '"的数据项? 若确认删除，该产品关联信息也将被删除！'
+    )
+    .then(() => {
+      return delProduct(ids.value);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */

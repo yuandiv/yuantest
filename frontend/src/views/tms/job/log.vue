@@ -275,18 +275,18 @@ function handleJobLog(row) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const iDs = row.id || ids.value;
+  ids.value = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除执行日志序号为"' + iDs + '"的数据项?')
+    .confirm('是否确认删除执行日志编号为"' + ids.value + '"的数据项?')
     .then(function () {
-      return delJobLog(iDs);
+      return delJobLog(ids.value);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
       getList();
     })
     .catch(() => {
-      proxy.$modal.msgSuccess("删除失败");
+
     });
 }
 

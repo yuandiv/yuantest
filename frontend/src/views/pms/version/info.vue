@@ -21,7 +21,7 @@
     <el-row :gutter="10">
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <req-card></req-card>
+        <req-card :version="id" />
         <br />
         <el-card>
           <div class="card-header">
@@ -40,22 +40,22 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="版本名称">{{
-                    form.name
+                  form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                    form.product_name
+                  form.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父版本">{{
-                    form.parent_name
+                  form.parent_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="负责人">{{
-                    form.owner_name
+                  form.owner_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                    form.creator_name
+                  form.creator_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                    form.create_time
+                  form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
                   <dict-tag :options="sys_normal_disable" :value="form.status" />
@@ -65,13 +65,13 @@
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联版本">{{
-                    form.reqs
+                  form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                    form.tcs
+                  form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                    form.bugs
+                  form.bugs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联版本">{{ form.versions }}
                 </el-descriptions-item>
@@ -108,10 +108,9 @@ const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 const data = reactive({
   form: {},
 });
-
 const { form } = toRefs(data);
 
-const id = ref(null);
+const id = proxy.$route.params.id;
 const open = ref(false);
 const title = ref("");
 const operType = ref("update");
@@ -121,7 +120,6 @@ const activeName = ref("1");
 /** 获取版本详情 */
 function getInfo() {
   loading.value = true;
-  const id = proxy.$route.params.id;
   getVersion(id).then((response) => {
     form.value = response.data;
     loading.value = false;
@@ -135,7 +133,6 @@ function handleBack() {
 
 /** 修改操作 */
 function handleEdit() {
-  id.value = form.value.id;
   open.value = true;
   title.value = "修改版本";
 }
@@ -143,9 +140,9 @@ function handleEdit() {
 /** 删除按钮操作 */
 function handleDelete() {
   proxy.$modal
-    .confirm('是否确认删除版本编号为"' + form.value.id + '"的数据项?')
+    .confirm('是否确认删除版本"' + form.value.name + '"的数据项？若确认删除，该版本关联信息也将被删除！')
     .then(() => {
-      return delVersion(form.value.id);
+      return delVersion(id);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

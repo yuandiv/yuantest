@@ -144,6 +144,7 @@ const {
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const total = ref(0);
@@ -175,6 +176,8 @@ const data = reactive({
     version: undefined,
     module: undefined,
     name: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 
@@ -208,6 +211,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -229,11 +233,12 @@ function handleEdit(row) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除缺陷编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除缺陷名称为"' + idsn.value + '"的数据项?')
     .then(() => {
-      return delBug(ids);
+      return delBug(ids.value);
     })
     .then(() => {
       getList();

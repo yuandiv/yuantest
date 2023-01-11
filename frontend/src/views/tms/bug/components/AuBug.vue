@@ -87,7 +87,7 @@
       <el-row>
         <el-col>
           <el-form-item label="关联用例" prop="tcs">
-            <y-select v-model="form.tcs" placeholder="请选择所属模块" :options="
+            <y-select v-model="form.tcs" placeholder="请选择关联用例" :options="
               props.operType === 'update'
                 ? proxy.initOptions(form.tcs, form.tcs_name)
                 : []

@@ -12,9 +12,9 @@ class RequirementSerializer(CustomModelSerializer):
     product_name = serializers.CharField(source="product.name", read_only=True)
     version_name = serializers.CharField(source="version.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
+    parent_name = serializers.CharField(source="parent.name", read_only=True)
     owner_name = serializers.CharField(
         source="owner.username", read_only=True)
-    parent_name = serializers.CharField(source="parent.name", read_only=True)
 
     class Meta:
         model = Requirement

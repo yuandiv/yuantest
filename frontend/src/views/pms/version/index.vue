@@ -38,7 +38,9 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="版本名称" align="center" prop="name" v-if="columns[0].visible" sortable
+      <el-table-column label="版本编号" width="300" align="center" prop="id" v-if="columns[0].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="版本名称" width="300" align="center" prop="name" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/version-info/index/' + scope.row.id" class="link-type">
@@ -46,34 +48,29 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[1].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[3].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[4].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[6].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:ver:edit']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="发布" placement="top">
-            <el-button link type="primary" icon="Position" @click="handleRelease(scope.row)"
-              v-hasPermi="['pms:ver:release']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -106,6 +103,7 @@ const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const total = ref(0);
@@ -118,21 +116,22 @@ const showSearch = ref(true);
 const versionList = ref([]);
 
 const columns = ref([
-  { key: 0, label: `版本名称`, visible: true },
-  { key: 1, label: `所属产品`, visible: true },
-  { key: 2, label: `状态`, visible: true },
-  { key: 3, label: `创建人`, visible: true },
-  { key: 4, label: `创建时间`, visible: true },
-  { key: 5, label: `备注`, visible: false },
+  { key: 0, label: `版本编号`, visible: false },
+  { key: 1, label: `版本名称`, visible: true },
+  { key: 2, label: `所属产品`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建人`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
+  { key: 6, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
   queryParams: {
-    page: 1,
-    limit: 10,
     product: undefined,
     name: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 
@@ -166,6 +165,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -185,22 +185,18 @@ function handleEdit(row) {
   title.value = "修改版本";
 }
 
-/** 发布按钮操作 */
-function handleRelease(row) {
-
-}
-
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm(
-      '是否确认删除版本编号为"' +
-      ids +
+      '是否确认删除版本名称为"' +
+      idsn.value +
       '"的数据项? 若确认删除，该版本关联信息也将被删除！'
     )
     .then(() => {
-      return delVersion(ids);
+      return delVersion(ids.value);
     })
     .then(() => {
       getList();

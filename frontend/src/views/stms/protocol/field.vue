@@ -168,6 +168,7 @@ const { sys_yes_no, sys_normal_disable } = proxy.useDict(
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const loading = ref(true);
@@ -238,6 +239,7 @@ function getList() {
 /** 多选框选中字段 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -272,16 +274,19 @@ function handleEdit(row) {
 /** 删除按钮操作 */
 function handleDelete(row) {
   ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除字段编号为"' + ids + '"的字段项？')
+    .confirm('是否确认删除字段名称为"' + idsn.value + '"的字段项？')
     .then(function () {
-      return delField(ids);
+      return delField(ids.value);
     })
     .then(() => {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {
+
+    });
 };
 
 /** 返回按钮操作 */

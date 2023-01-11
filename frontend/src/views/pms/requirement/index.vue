@@ -44,8 +44,8 @@
           <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
-      <el-table-column label="需求编号" align="center" prop="id" v-if="columns[1].visible" :show-overflow-tooltip="true"
-        sortable />
+      <el-table-column label="需求编号" width="300" align="center" prop="id" v-if="columns[1].visible"
+        :show-overflow-tooltip="true" sortable />
       <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
@@ -93,7 +93,8 @@
       <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
+            <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit"
+              @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="评审" placement="top">
@@ -114,6 +115,11 @@
           <el-tooltip content="关闭" placement="top">
             <el-button :disabled="scope.row.status == '4'" link type="primary" icon="SwitchButton"
               @click="handleClose(scope.row)" v-hasPermi="['pms:req:close']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:req:delete']">
             </el-button>
           </el-tooltip>
         </template>
@@ -166,6 +172,7 @@ const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = prox
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const title = ref("");
 const total = ref(0);
 const single = ref(true);
@@ -199,11 +206,11 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    page: 1,
-    limit: 10,
     product: undefined,
     name: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 
@@ -237,6 +244,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -287,6 +295,26 @@ function handleClose(row) {
   id.value = row.id || ids.value;
   openClReq.value = true;
   title.value = "关闭需求";
+}
+
+/** 删除按钮操作 */
+function handleDelete(row) {
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value
+  proxy.$modal
+    .confirm(
+      '是否确认删除需求名称为"' +
+      idsn.value +
+      '"的数据项? 若确认删除，该需求关联信息也将被删除！'
+    )
+    .then(() => {
+      return delRequirement(ids.value);
+    })
+    .then(() => {
+      getList();
+      proxy.$modal.msgSuccess("删除成功");
+    })
+    .catch(() => { });
 }
 
 /** 添加/修改对象后触发事件 */

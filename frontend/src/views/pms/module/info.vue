@@ -17,7 +17,7 @@
     <el-row :gutter="10" :loading="loading">
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <req-card></req-card>
+        <req-card :module="id" />
         <br />
         <el-card>
           <div class="card-header">
@@ -45,19 +45,19 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="模块名称">{{
-                    form.name
+                  form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                    form.product_name
+                  form.product_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父模块">{{
-                    form.parent_name
+                  form.parent_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                    form.creator_name
+                  form.creator_name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                    form.create_time
+                  form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
                   <dict-tag :options="sys_normal_disable" :value="form.status" />
@@ -67,13 +67,13 @@
             <el-tab-pane label="相关信息" name="2">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="关联模块">{{
-                    form.reqs
+                  form.reqs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联用例">{{
-                    form.tcs
+                  form.tcs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联缺陷" :span="2">{{
-                    form.bugs
+                  form.bugs
                 }}</el-descriptions-item>
                 <el-descriptions-item label="关联版本">{{ form.versions }}
                 </el-descriptions-item>
@@ -108,7 +108,7 @@ import AuMod from "./components/AuMod";
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
-const id = ref(undefined);
+const id = proxy.$route.params.id;
 const open = ref(false);
 const title = ref("");
 const operType = ref("update");
@@ -123,9 +123,8 @@ const { form } = toRefs(data);
 /** 获取模块详情 */
 function getInfo() {
   loading.value = true;
-  const id = proxy.$route.params.id;
-  getModule(id).then((response) => {
-    form.value = response.data;
+  getModule(id).then((res) => {
+    form.value = res.data;
     loading.value = false;
   });
 }
@@ -137,7 +136,6 @@ function handleBack() {
 
 /** 修改按钮操作 */
 function handleEdit() {
-  id.value = form.value.id;
   open.value = true;
   title.value = "修改模块";
 }
@@ -146,12 +144,10 @@ function handleEdit() {
 function handleDelete() {
   proxy.$modal
     .confirm(
-      '是否确认删除模块编号为"' +
-      form.value.id +
-      '"的数据项? 若确认删除，该模块关联信息也将被删除！'
+      '是否确认删除模块"' + form.value.name + '"的数据项？若确认删除，该模块关联信息也将被删除！'
     )
     .then(() => {
-      return delModule(form.value.id);
+      return delModule(id);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

@@ -19,12 +19,21 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
+                    <el-form-item label="所属版本" prop="version">
+                        <y-select v-model="form.version" placeholder="请选择所属版本" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.version, form.version_name)
+                                : []
+                        " :getOptions="listVersion" @change="changeVersionOptions" :params="queryParams" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
                             props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
                                 : []
-                        " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams"/>
+                        " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -167,6 +176,12 @@ function changeProductOptions(val) {
 }
 
 /** 获取选中的模块对象信息 */
+function changeVersionOptions(val) {
+    queryParams.value.version = val;
+    form.value.parent = undefined;
+}
+
+/** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
     queryParams.value.module = val;
     form.value.parent = undefined;
@@ -201,6 +216,8 @@ function submit(value, type) {
     proxy.$refs["addRef"].validate((valid) => {
         if (valid) {
             if (form.value.id != undefined) {
+                // 修改修改后，进入评审状态
+                form.value.status = '1'
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
                     submited()

@@ -12,8 +12,8 @@
                         <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
                             props.operType === 'update'
                                 ? proxy.initOptions(
-                                    this.form.protocol,
-                                    this.form.protocol_name
+                                    form.protocol,
+                                    form.protocol_name
                                 )
                                 : []
                         " :getOptions="listProtocolType" />
@@ -113,13 +113,13 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        page: 1,
-        limit: 10,
         name: undefined,
         sdx: undefined,
         desc: undefined,
         status: undefined,
         protocol: undefined,
+        page: 1,
+        limit: 10,
     },
     rules: {
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],

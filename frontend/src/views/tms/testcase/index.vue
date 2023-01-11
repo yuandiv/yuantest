@@ -53,7 +53,7 @@
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <testcase ref="testcaseRef" :queryParams="queryParams"></testcase>
+          <testcase ref="testcaseRef" :queryParams="queryParams" />
         </el-card>
       </pane>
     </splitpanes>
@@ -123,7 +123,8 @@ function initTreeNodes() {
         initProductOptions.value = true;
       }
       queryParams.value.product = defaultProduct.value.id;
-      refreshTreeNodes();
+      refreshTreeNodes(queryParams.value.product);
+      proxy.$refs.testcaseRef.handleQuery();
     })
     .catch((r) => {
       proxy.$modal.msgWarning("未查询到产品信息");

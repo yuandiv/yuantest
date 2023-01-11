@@ -1,17 +1,17 @@
 <template>
   <div>
     <!--对象搜索树型列表-->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="props.queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="用例名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="props.queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择用例状态" clearable>
+        <el-select v-model="props.queryParams.type" placeholder="请选择用例状态" clearable>
           <el-option v-for="dict in tms_tc_type" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="用例状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择用例状态" clearable>
+        <el-select v-model="props.queryParams.status" placeholder="请选择用例状态" clearable>
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -39,7 +39,7 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
-          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+          {{ scope.$index + (props.queryParams.page - 1) * props.queryParams.limit + 1 }}
         </template>
       </el-table-column>
       <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
@@ -48,8 +48,7 @@
           <dict-tag :options="sys_priority_level" :value="scope.row.level" />
         </template>
       </el-table-column>
-
-      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[1].visible" sortable
+      <el-table-column label="用例编号" width="200" align="center" prop="number" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/testcase-info/index/' + scope.row.id" class="link-type">
@@ -57,11 +56,11 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="用例名称" width="100" align="center" prop="name" v-if="columns[2].visible"
+      <el-table-column label="用例名称" width="200" align="center" prop="name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属产品" width="100" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="类型" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
@@ -74,7 +73,7 @@
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
         :show-overflow-tooltip="true">
@@ -83,7 +82,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="100" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:tc:edit']">
@@ -99,8 +98,8 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
+    <pagination v-show="total > 0" :total="total" v-model:page="props.queryParams.page"
+      v-model:limit="props.queryParams.limit" @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
     <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
@@ -160,33 +159,30 @@ const columns = ref([
   { key: 9, label: `创建时间`, visible: true },
 ]);
 
-const data = reactive({
-  queryParams: props.queryParams,
-});
-const { queryParams } = toRefs(data);
-
 const props = defineProps({
   queryParams: {
     type: Object,
-    default: {},
+    default: {
+      page: 1,
+      limit: 10,
+    },
   },
 });
 
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listTestCase(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      loading.value = false;
-      testcaseList.value = response.data;
-      total.value = response.total;
-    }
+  listTestCase(proxy.addDateRange(props.queryParams, dateRange.value)).then((res) => {
+    testcaseList.value = res.data;
+    total.value = res.total;
+    loading.value = false;
+  }
   );
 };
 
 /** 搜索按钮操作 */
 function handleQuery() {
-  queryParams.value.page = 1;
+  props.queryParams.page = 1;
   getList();
 }
 
@@ -244,5 +240,5 @@ defineExpose({
   handleQuery,
 });
 
-getList();
+// getList();
 </script>

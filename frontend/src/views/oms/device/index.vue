@@ -118,6 +118,7 @@ const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("s
 
 const id = ref(null)
 const ids = ref([])
+const idsn = ref([])
 const open = ref(false)
 const title = ref("")
 const total = ref(0)
@@ -130,7 +131,7 @@ const deviceList = ref([])
 const operType = ref("add")
 
 const columns = ref([
-  { key: 0, label: `设备编号`, visible: true },
+  { key: 0, label: `设备编号`, visible: false },
   { key: 1, label: `设备名称`, visible: true },
   { key: 2, label: `设备IP`, visible: true },
   { key: 3, label: `操作系统`, visible: true },
@@ -172,13 +173,14 @@ function handleQuery() {
 /** 重置按钮操作 */
 function resetQuery() {
   dateRange.value = [];
-  resetForm("queryRef");
+  proxy.resetForm("queryRef");
   handleQuery();
 }
 
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -200,17 +202,20 @@ function handleUpdate(row) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除设备编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除设备名称为"' + idsn.value + '"的数据项?')
     .then(() => {
-      return delDevice(ids);
+      return delDevice(ids.value);
     })
     .then(() => {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {
+
+    });
 };
 
 /** 添加/修改对象后触发事件 */

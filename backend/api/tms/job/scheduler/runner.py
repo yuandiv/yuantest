@@ -14,13 +14,14 @@ from django.conf import settings
 
 class Runner(Operate):
     def __init__(self, data: object) -> None:
-        self.instance = Job.objects.filter(id__in=data.split(',')).first()
-        super().__init__(self.instance)
         self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
         register_events(self.__sched)
         self.__sched.start()
         self.__jobstore = None
+        if (data):
+            self.instance = Job.objects.filter(id__in=data.split(',')).first()
+            super().__init__(self.instance)
 
     def autotest(self):
         tcs = self.instance.tcs.all()
@@ -66,20 +67,12 @@ class Runner(Operate):
             self.__sched.add_job(func=self.autotest,
                                  trigger=trigger, id=str(self.instance.id))
 
-    def remove(self):
-        """暂停执行"""
-        return self.__sched.remove_job(self.instance.id, jobstore=self.__jobstore)
-
-    def remove_all(self):
-        """暂停执行"""
-        return self.__sched.remove_all_jobs()
-
     def stop(self):
-        """暂停执行"""
+        """停止执行"""
         return self.__sched.shutdown(wait=True)
 
     def stop_no_wait(self):
-        """暂停执行"""
+        """停止执行，无等待"""
         return self.__sched.shutdown(wait=False)
 
     def pause(self):
@@ -89,3 +82,11 @@ class Runner(Operate):
     def resume(self):
         """恢复执行"""
         return self.__sched.resume_job(self.instance.id, jobstore=self.__jobstore)
+
+    def remove(self):
+        """暂停执行"""
+        return self.__sched.remove_job(self.instance.id, jobstore=self.__jobstore)
+
+    def remove_all(self):
+        """暂停执行"""
+        return self.__sched.remove_all_jobs()

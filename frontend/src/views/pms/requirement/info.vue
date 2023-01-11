@@ -75,22 +75,22 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="需求名称">{{
-                      form.name
+                    form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="需求编号">{{
-                      form.id
+                    form.id
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                      form.product_name
+                    form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                      form.module_name
+                    form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="优先级">
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
-                      form.parent_name
+                    form.parent_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">
                     <dict-tag :options="pms_req_cfrom" :value="form.cfrom" />
@@ -99,13 +99,13 @@
                     <dict-tag :options="pms_req_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                      form.owner_name
+                    form.owner_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                      form.creator_name
+                    form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                      form.create_time
+                    form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
                     <dict-tag :options="pms_req_status" :value="form.status" />
@@ -115,13 +115,13 @@
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                      form.reqs
+                    form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                      form.tcs
+                    form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                      form.bugs
+                    form.bugs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联版本">{{ form.versions }}
                   </el-descriptions-item>
@@ -183,7 +183,7 @@ const data = reactive({
 
 const { form } = toRefs(data);
 
-const id = ref(null);
+const id = proxy.$route.params.id;
 const title = ref("");
 const operType = ref("update");
 const loading = ref(false);
@@ -195,7 +195,6 @@ const openClReq = ref(false);
 /** 获取版本详情 */
 function getInfo() {
   loading.value = true;
-  const id = proxy.$route.params.id;
   getRequirement(id).then((response) => {
     form.value = response.data;
     loading.value = false;
@@ -217,21 +216,18 @@ function handleActive() {
 
 /** 添加用例操作 */
 function handleAddCase() {
-  id.value = form.value.id;
   openAdCase.value = true;
   title.value = "添加用例";
 }
 
 /** 修改操作 */
 function handleEdit() {
-  id.value = form.value.id;
   openAuReq.value = true;
   title.value = "修改需求";
 }
 
 /** 变更操作 */
 function handleChange() {
-  id.value = form.value.id;
   openAuReq.value = true;
   title.value = "变更需求";
   operType.value = 'change'
@@ -239,7 +235,6 @@ function handleChange() {
 
 /** 关闭操作 */
 function handleClose() {
-  id.value = form.value.id;
   openClReq.value = true;
   title.value = "关闭需求";
 }
@@ -247,9 +242,9 @@ function handleClose() {
 /** 删除按钮操作 */
 function handleDelete() {
   proxy.$modal
-    .confirm('是否确认删除需求编号为"' + form.value.id + '"的数据项?')
+    .confirm('是否确认删除需求"' + form.value.name + '"的数据项？若确认删除，该需求关联信息也将被删除！')
     .then(() => {
-      return delRequirement(form.value.id);
+      return delRequirement(id);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");

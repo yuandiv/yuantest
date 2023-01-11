@@ -36,10 +36,6 @@
           v-hasPermi="['tms:job:stop']">停止</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="WarnTriangleFilled" :disabled="multiple" @click="handleStopAll"
-          v-hasPermi="['tms:job:stopAll']">停止所有</el-button>
-      </el-col>
-      <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['tms:job:remove']">删除</el-button>
       </el-col>
@@ -168,6 +164,7 @@ const { tms_job_status, tms_job_type, tms_job_group } = proxy.useDict(
 
 const id = ref(null);
 const ids = ref([]);
+const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const total = ref(0);
@@ -181,7 +178,7 @@ const jobList = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `任务编号`, visible: true },
+  { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
   { key: 3, label: `任务分组`, visible: true },
@@ -233,6 +230,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -254,11 +252,10 @@ function handleUpdate(row) {
 
 /** 开始执行*/
 function handleStart(row) {
-  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要开始执行"' + iDs + '"任务吗?')
+    .confirm('确认要开始执行"' + row.name + '"任务吗?')
     .then(function () {
-      startJob(iDs).then(() => {
+      startJob(row.id).then(() => {
         proxy.$modal.msgSuccess("任务已开始执行");
       })
     })
@@ -266,34 +263,21 @@ function handleStart(row) {
 
 /** 停止执行*/
 function handleStop(row) {
-  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要停止执行"' + iDs + '"任务吗?')
+    .confirm('确认要停止执行"' + row.name + '"任务吗?')
     .then(function () {
-      stopJob(iDs).then(() => {
+      stopJob(row.id).then(() => {
         proxy.$modal.msgSuccess("任务已停止执行");
-      })
-    })
-};
-
-/** 停止所有任务执行*/
-function handleStopAll() {
-  proxy.$modal
-    .confirm('确认要停止所有正在执行的任务吗?')
-    .then(function () {
-      stopJobAll().then(() => {
-        proxy.$modal.msgSuccess("所有任务已停止执行");
       })
     })
 };
 
 /** 暂停执行*/
 function handlePause(row) {
-  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要暂停"' + iDs + '"任务吗?')
+    .confirm('确认要暂停"' + row.name + '"任务吗?')
     .then(function () {
-      pauseJob(iDs).then(() => {
+      pauseJob(row.id).then(() => {
         proxy.$modal.msgSuccess("任务已暂停");
       })
     })
@@ -301,11 +285,10 @@ function handlePause(row) {
 
 /** 恢复执行*/
 function handleResume(row) {
-  let iDs = row.id || ids.value;
   proxy.$modal
-    .confirm('确认要恢复执行"' + iDs + '"任务吗?')
+    .confirm('确认要恢复执行"' + row.name + '"任务吗?')
     .then(function () {
-      resumeJob(iDs).then(() => {
+      resumeJob(row.id).then(() => {
         proxy.$modal.msgSuccess("任务已恢复执行");
       })
     })
@@ -313,18 +296,19 @@ function handleResume(row) {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  let iDs = row.id || ids.value;
+  ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除定时任务编号为"' + iDs + '"的数据项?')
+    .confirm('是否确认删除定时任务名称为"' + idsn.value + '"的数据项?')
     .then(function () {
-      return delJob(iDs);
+      return delJob(ids.value);
     })
     .then(() => {
       proxy.$modal.msgSuccess("删除成功");
       getList();
     })
     .catch(() => {
-      proxy.$modal.msgSuccess("删除失败");
+
     });
 }
 

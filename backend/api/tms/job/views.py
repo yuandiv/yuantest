@@ -27,31 +27,46 @@ class JobViewSet(CustomModelViewSet):
         """
         开始执行任务
         """
-        data = Runner(request.data).strat()
-        return JsonResponse(msg="执行成功")
+        try:
+            Runner(request.data).strat()
+            return JsonResponse(msg="执行成功")
+        except Exception as e:
+            return JsonResponse(msg="执行失败")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop(self, request, *args, **kwargs):
         """
         开始执行任务
         """
-        data = Runner(request.data).stop()
-        return JsonResponse(msg="执行成功")
+        try:
+            Runner(request.data).stop()
+            return JsonResponse(msg="停止成功")
+        except Exception as e:
+            return JsonResponse(msg="停止失败")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
-    def stop_all(self, request, *args, **kwargs):
+    def stop_no_wait(self, request, *args, **kwargs):
         """
         开始执行任务
         """
-        data = Runner(request.data).stop_all()
-        return JsonResponse(msg="执行成功")
+        try:
+            Runner(request.data).stop_no_wait()
+            return JsonResponse(msg="停止成功")
+        except Exception as e:
+            return JsonResponse(msg="停止失败")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def pause(self, request, *args, **kwargs):
-        data = Runner(request.data).pause()
-        return JsonResponse(msg="执行成功")
+        try:
+            Runner(request.data).pause()
+            return JsonResponse(msg="暂停成功")
+        except Exception as e:
+            return JsonResponse(msg="暂停失败")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def resume(self, request, *args, **kwargs):
-        data = Runner(request.data).resume()
-        return JsonResponse(msg="执行成功")
+        try:
+            Runner(request.data).resume()
+            return JsonResponse(msg="恢复成功")
+        except Exception as e:
+            return JsonResponse(msg="恢复失败")
