@@ -27,6 +27,8 @@
                         " :getOptions="listVersion" @change="changeVersionOptions" :params="queryParams" />
                     </el-form-item>
                 </el-col>
+            </el-row>
+            <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
@@ -36,22 +38,11 @@
                         " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
                     </el-form-item>
                 </el-col>
-            </el-row>
-            <el-row>
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
                         <y-select v-model="form.owner" placeholder="请选择负责人" :options="
                             props.operType === 'update'
                                 ? proxy.initOptions(form.owner, form.owner_name)
-                                : []
-                        " :getOptions="listUser" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
                                 : []
                         " :getOptions="listUser" />
                     </el-form-item>
@@ -82,6 +73,17 @@
                 <el-col :span="12">
                     <el-form-item label="需求分类" prop="type">
                         <y-select v-model="form.type" placeholder="请选择需求分类" :options="pms_req_type" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="评审人" prop="reviewer">
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
+                                : []
+                        " :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -119,6 +121,7 @@
 
 <script setup name="AuReq">
 import { listProduct } from "@/api/pms/product";
+import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";

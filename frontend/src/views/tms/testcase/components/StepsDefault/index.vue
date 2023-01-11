@@ -4,12 +4,12 @@
         </el-table-column>
         <el-table-column prop="step" label="步骤" :show-overflow-tooltip="true">
             <template #default="scope">
-                <el-input v-model="scope.row.step"></el-input>
+                <el-input v-model="scope.row.step" type="textarea" />
             </template>
         </el-table-column>
         <el-table-column prop="exp" label="预期" :show-overflow-tooltip="true">
             <template #default="scope">
-                <el-input v-model="scope.row.exp"></el-input>
+                <el-input v-model="scope.row.exp" type="textarea" />
             </template>
         </el-table-column>
         <el-table-column label="操作" align="center" width="110" class-name="small-padding fixed-width">
