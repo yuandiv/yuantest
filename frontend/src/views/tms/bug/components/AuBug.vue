@@ -22,16 +22,16 @@
           <el-form-item label="所属模块" prop="module">
             <y-select v-model="form.module" placeholder="请选择所属模块"
               :options="props.operType === 'update' ? proxy.initOptions(form.module, form.module_name) : []"
-              :getOptions="listModule" @change="changeModuleOptions" />
+              :getOptions="listModule" :params="queryParams" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="影响版本" prop="impactVer">
-            <y-select v-model="form.impactVer" placeholder="请选择影响版本" :options="props.operType === 'update'
-            ? proxy.initOptions(form.impactVer, form.impactVer_name)
-            : []" :getOptions="listVersion" />
+          <el-form-item label="影响版本" prop="version">
+            <y-select v-model="form.version" placeholder="请选择影响版本" :options="props.operType === 'update'
+            ? proxy.initOptions(form.version, form.version_name)
+            : []" :getOptions="listVersion" :params="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -54,10 +54,10 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="测试负责人" prop="cowner">
-            <y-select v-model="form.cowner" placeholder="请选择测试负责人" :options="
+          <el-form-item label="测试负责人" prop="towner">
+            <y-select v-model="form.towner" placeholder="请选择测试负责人" :options="
               props.operType === 'update'
-                ? proxy.initOptions(form.cowner, form.cowner_name)
+                ? proxy.initOptions(form.towner, form.towner_name)
                 : []
             " :getOptions="listUser" />
           </el-form-item>
@@ -88,10 +88,8 @@
         <el-col>
           <el-form-item label="关联用例" prop="tcs">
             <y-select v-model="form.tcs" placeholder="请选择关联用例" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.tcs, form.tcs_name)
-                : []
-            " :getOptions="listTestCase" multiple />
+              props.operType === 'update' ? form.tcs : []
+            " :getOptions="listTestCase" :params="queryParams" multiple />
           </el-form-item>
         </el-col>
       </el-row>
@@ -162,7 +160,7 @@ const data = reactive({
     expClosedTime: [
       { required: true, message: "期望解决时间不能为空", trigger: "blur" },
     ],
-    cowner: [
+    towner: [
       { required: true, message: "测试负责人不能为空", trigger: "blur" },
     ],
     downer: [
@@ -191,13 +189,11 @@ function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.version = undefined;
   form.value.module = undefined;
-  form.value.parent = undefined;
 }
 
 /** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
   queryParams.value.module = val;
-  form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */
@@ -230,6 +226,7 @@ function submit() {
   proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
+        form.value.tcs = proxy.formatOptions(form.value.tcs)
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited()

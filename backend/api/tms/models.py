@@ -206,34 +206,15 @@ class Bug(CoreModel):
         verbose_name="父模块",
         help_text="父模块"
     )
-    impactVer = models.ForeignKey(
+    version = models.ForeignKey(
         to='pms.Version',
-        related_name="tms_bug_occur",
+        related_name="tms_bug_ver",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="影响版本",
         help_text="影响版本"
     )
-    expClosedVer = models.ForeignKey(
-        to='pms.Version',
-        null=True,
-        blank=True,
-        related_name="tms_bug_resolve",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="计划修复的版本",
-        help_text="计划修复的版本"
-    )
-    closedVer = models.ForeignKey(
-        to='pms.Version',
-        null=True,
-        blank=True,
-        related_name="tms_bug_actual",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="实际修复的版本",
-        help_text="实际修复的版本"
-    )
+
     reqs = models.ManyToManyField(
         to='pms.Requirement',
         blank=True,
@@ -249,9 +230,9 @@ class Bug(CoreModel):
         verbose_name='关联用例',
         help_text="关联用例"
     )
-    cowner = models.ForeignKey(
+    towner = models.ForeignKey(
         to='system.Users',
-        related_name="tms_bug_cowner",
+        related_name="tms_bug_towner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="测试负责人",
@@ -494,9 +475,6 @@ class JobLog(CoreModel):
         verbose_name="所属模块",
         help_text="所属模块"
     )
-    # bugs = models.ManyToManyField(to='Bug', related_name="tms_jl_bugs", blank=True, verbose_name='关联缺陷', db_constraint=False, help_text="关联缺陷")
-    # reqs = models.ManyToManyField(to='pms.Requirement', related_name="tms_jl_reqs", blank=True, verbose_name='关联需求', db_constraint=False, help_text="关联需求")
-    # tcs = models.ManyToManyField(to='TestCase', related_name="tms_jl_tcs", blank=True, verbose_name='关联用例', db_constraint=False, help_text="关联用例")
     number = models.CharField(
         max_length=256,
         verbose_name="用例编号",

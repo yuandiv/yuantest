@@ -48,19 +48,19 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="缺陷编号">{{
-                      form.number
+                    form.number
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷名称">{{
-                      form.name
+                    form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                      form.product_name
+                    form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                      form.module_name
+                    form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="影响版本">{{
-                      form.impactVer_name
+                    form.impactVer_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷类型">
                     <dict-tag :options="tms_bug_type" :value="form.type" />
@@ -72,16 +72,16 @@
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
-                      form.expClosedTime
+                    form.expClosedTime
                   }}</el-descriptions-item>
                   <el-descriptions-item label="是否线上缺陷">
                     <dict-tag :options="sys_yes_no" :value="form.isOnline" />
                   </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                      form.creator_name
+                    form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                      form.create_time
+                    form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
                     <dict-tag :options="sys_normal_disable" :value="form.status" />
@@ -91,13 +91,16 @@
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                      form.reqs
+                    form.reqs
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="关联用例">{{
-                      form.tcs
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="关联用例">
+                    <router-link v-for="item in form.tcs" :to="'/tms/testcase-info/index/' + item.value"
+                      class="link-type">
+                      <span>[{{ item.label }}]</span>
+                    </router-link>
+                  </el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                      form.bugs
+                    form.bugs
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

@@ -31,7 +31,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.module, form.module_name)
                 : []
-            " :getOptions="listModule" @change="changeModuleOptions" />
+            " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -174,13 +174,11 @@ const props = defineProps({
 function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.module = undefined;
-  form.value.parent = undefined;
 }
 
 /** 获取选中的模块对象信息 */
 function changeModuleOptions(val) {
   queryParams.value.module = val;
-  form.value.parent = undefined;
 }
 
 /** 打开对话框事件 */

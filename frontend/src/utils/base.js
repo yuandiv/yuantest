@@ -88,7 +88,7 @@ export function selectDictLabel(datas, value) {
 
 // 回显数据字典（字符串数组）
 export function selectDictLabels(datas, value, separator) {
-  if (value === undefined || value.length ===0) {
+  if (value === undefined || value.length === 0) {
     return "";
   }
   if (Array.isArray(value)) {
@@ -257,7 +257,12 @@ export function initOptions(x, y, t = "name") {
   if (x) {
     r = [{}];
     r[0]["id"] = x;
-    r[0][t] = y; 
+    r[0][t] = y;
   }
   return r;
+}
+
+// 由对象获取对象UUID信息
+export function formatOptions(items) {
+  return items.map(function (item) { return typeof (item) === "object" ? item.value : item })
 }
