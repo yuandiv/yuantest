@@ -62,21 +62,6 @@
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
-            <el-tab-pane label="相关信息" name="2">
-              <el-descriptions direction="vertical" :column="1" border>
-                <el-descriptions-item label="关联版本">{{
-                  form.reqs
-                }}</el-descriptions-item>
-                <el-descriptions-item label="关联用例">{{
-                  form.tcs
-                }}</el-descriptions-item>
-                <el-descriptions-item label="关联缺陷" :span="2">{{
-                  form.bugs
-                }}</el-descriptions-item>
-                <el-descriptions-item label="关联版本">{{ form.versions }}
-                </el-descriptions-item>
-              </el-descriptions>
-            </el-tab-pane>
           </el-tabs>
         </el-card>
         <br />

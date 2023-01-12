@@ -19,17 +19,6 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="所属版本" prop="version">
-                        <y-select v-model="form.version" placeholder="请选择所属版本" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.version, form.version_name)
-                                : []
-                        " :getOptions="listVersion" @change="changeVersionOptions" :params="queryParams" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
                         <y-select v-model="form.module" placeholder="请选择所属模块" :options="
                             props.operType === 'update'
@@ -38,6 +27,8 @@
                         " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
                     </el-form-item>
                 </el-col>
+            </el-row>
+            <el-row>
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
                         <y-select v-model="form.owner" placeholder="请选择负责人" :options="
@@ -45,6 +36,15 @@
                                 ? proxy.initOptions(form.owner, form.owner_name)
                                 : []
                         " :getOptions="listUser" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="评审人" prop="reviewer">
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
+                                : []
+                        " :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -73,17 +73,6 @@
                 <el-col :span="12">
                     <el-form-item label="需求分类" prop="type">
                         <y-select v-model="form.type" placeholder="请选择需求分类" :options="pms_req_type" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
-                    <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
-                                : []
-                        " :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -121,7 +110,6 @@
 
 <script setup name="AuReq">
 import { listProduct } from "@/api/pms/product";
-import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/system/user";
@@ -142,13 +130,11 @@ const data = reactive({
     queryParams: {
         nopaginate: true,
         product: undefined,
-        version: undefined,
         module: undefined,
         name: undefined,
     },
     rules: {
         product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-        version: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
         module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
@@ -173,14 +159,7 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
     queryParams.value.product = val;
-    form.value.version = undefined;
     form.value.module = undefined;
-    form.value.parent = undefined;
-}
-
-/** 获取选中的模块对象信息 */
-function changeVersionOptions(val) {
-    queryParams.value.version = val;
     form.value.parent = undefined;
 }
 
@@ -197,7 +176,6 @@ function open() {
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
                 queryParams.value.product = form.value.product;
-                queryParams.value.version = form.value.version;
                 queryParams.value.module = form.value.model;
             });
         default:

@@ -35,15 +35,14 @@
               </div>
             </context-menu>
             <!-- 模块树型菜单 -->
-            <el-tree accordion node-key="id" ref="moduleRef" highlight-current :empty-text="emptyText"
-              :v-loading="loadingTree" :data="moduleOptions"
+            <el-tree accordion node-key="id" ref="moduleRef" highlight-current :expand-on-click-node=false
+              :empty-text="emptyText" :v-loading="loadingTree" :data="moduleOptions"
               :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
               :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"
               @node-contextmenu="handleContextMenu">
               <template #default="scope">
                 <div>
-                  <svg-icon v-if="scope.data.ntype === 'version'" icon-class="version" />
-                  <svg-icon v-else-if="scope.data.ntype === 'module'" icon-class="module" />
+                  <!-- <svg-icon icon-class="module" /> -->
                   <span>{{ scope.data.label }}</span>
                 </div>
               </template>
@@ -111,7 +110,9 @@ const offset = computed(() => {
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
+  queryParams.value.module = undefined;
   refreshTreeNodes();
+  proxy.$refs.testcaseRef.handleQuery();
 }
 
 /** 查询部门下拉树结构 */

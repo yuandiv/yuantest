@@ -178,14 +178,6 @@ class Requirement(CoreModel):
         verbose_name="产品信息",
         help_text="产品信息"
     )
-    version = models.ForeignKey(
-        to='Version',
-        related_name="pms_req_ver",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="版本信息",
-        help_text="版本信息"
-    )
     module = models.ForeignKey(
         to='Module',
         related_name="pms_req_mod",

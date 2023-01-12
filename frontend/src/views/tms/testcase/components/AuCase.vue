@@ -93,7 +93,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.reqs, form.reqs_name)
                 : []
-            " :getOptions="listRequirement" multiple />
+            " :getOptions="listRequirement" :params=queryParams multiple />
           </el-form-item>
         </el-col>
       </el-row>
@@ -174,6 +174,7 @@ const props = defineProps({
 function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.module = undefined;
+  form.value.reqs = undefined;
 }
 
 /** 获取选中的模块对象信息 */
