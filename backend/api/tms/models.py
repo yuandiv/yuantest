@@ -90,7 +90,7 @@ class TestCase(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_tc_pro",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品",
         help_text="所属产品"
@@ -98,7 +98,7 @@ class TestCase(CoreModel):
     module = models.ForeignKey(
         to='pms.Module',
         related_name="tms_tc_mod",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属模块",
         help_text="所属模块"
@@ -194,14 +194,14 @@ class Bug(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_bug_pro",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="产品信息",
         help_text="产品信息")
     module = models.ForeignKey(
         to='pms.Module',
         related_name="tms_bug_mod",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父模块",
         help_text="父模块"
@@ -209,7 +209,7 @@ class Bug(CoreModel):
     version = models.ForeignKey(
         to='pms.Version',
         related_name="tms_bug_ver",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="影响版本",
         help_text="影响版本"
@@ -319,7 +319,7 @@ class Job(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_job_pro",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="被测产品",
         help_text="被测产品"
@@ -327,7 +327,7 @@ class Job(CoreModel):
     dut = models.ForeignKey(
         to='oms.Device',
         related_name="tms_job_dut",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.PROTECT,
         verbose_name="被测设备",
         db_constraint=False,
         help_text="被测设备"
@@ -335,7 +335,7 @@ class Job(CoreModel):
     env = models.ForeignKey(
         to='oms.Device',
         related_name="tms_job_env",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.PROTECT,
         verbose_name="执行环境",
         db_constraint=False,
         help_text="执行环境"
