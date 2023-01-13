@@ -5,7 +5,7 @@
         <el-card>
           <template #header>
             <div>
-              <y-select v-model="queryParams.product" placeholder="请选择产品名称" :options="
+              <y-select :clearable=false v-model="queryParams.product" placeholder="请选择产品名称" :options="
                 initProductOptions
                   ? proxy.initOptions(
                     defaultProduct.id,

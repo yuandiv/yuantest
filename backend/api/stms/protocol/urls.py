@@ -7,6 +7,7 @@ from api.stms.protocol.views import *
 router = routers.SimpleRouter()
 router.register(r'type', ProtocolTypeViewSet)
 router.register(r'field', ProtocolFieldViewSet)
+router.register(r'case', ProtocolCaseViewSet)
 
 urlpatterns = [
     path('type/import',

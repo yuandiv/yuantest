@@ -63,21 +63,22 @@
         sortable>
         <template #default="scope">
           <router-link :to="'/stms/protocol-field/index/' + scope.row.id" class="link-type">
-            <span>{{ `${scope.row.name}(${scope.row.field_count})` }}</span>
+            <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
       <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-
       <el-table-column label="状态" align="center" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[3].visible" :show-overflow-tooltip="true"
+      <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
+      <el-table-column label="用例统计" align="center" prop="field_count" v-if="columns[4].visible" sortable />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -180,11 +181,11 @@ const upload = reactive({
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `协议名称`, visible: true },
-  { key: 1, label: `字段统计`, visible: true },
-  { key: 2, label: `协议类型`, visible: true },
-  { key: 3, label: `协议描述`, visible: false },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `备注`, visible: true },
+  { key: 1, label: `协议描述`, visible: true },
+  { key: 2, label: `状态`, visible: true },
+  { key: 3, label: `字段统计`, visible: true },
+  { key: 4, label: `用例统计`, visible: true },
+  { key: 5, label: `备注`, visible: false },
   { key: 6, label: `创建时间`, visible: true },
 ]);
 

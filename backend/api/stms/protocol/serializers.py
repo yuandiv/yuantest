@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.stms.models import ProtocolType, ProtocolField
+from api.stms.models import ProtocolType, ProtocolField, ProtocolCase
 from api.tms.models import JobLog
 from rest_framework import serializers
 
@@ -150,3 +150,29 @@ class ProtocolFieldExportSerializer(CustomModelSerializer):
         model = ProtocolField
         fields = ('protoName', 'name', 'sdx', 'type', 'length', 'desc',
                   'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
+
+
+class ProtocolCaseSerializer(CustomModelSerializer):
+    """
+    协议用例-序列化器
+    """
+    case_count = serializers.SerializerMethodField(read_only=True)
+    field_name = serializers.CharField(source="field.name", read_only=True)
+
+    def get_case_count(self, instance):
+        return len(ProtocolCase.objects.filter(field=instance.id))
+
+    class Meta:
+        model = ProtocolCase
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolCaseCreateUpdateSerializer(CustomModelSerializer):
+    """
+    网络协议字段-序列化器
+    """
+    class Meta:
+        model = ProtocolCase
+        fields = "__all__"
+        read_only_fields = ["id"]

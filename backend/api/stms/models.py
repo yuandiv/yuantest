@@ -115,3 +115,46 @@ class ProtocolField(CoreModel):
         verbose_name = '字段信息表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
+
+
+class ProtocolCase(CoreModel):
+    field = models.ForeignKey(
+        to='ProtocolField',
+        related_name="stms_pcase_field",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议字段",
+        help_text="协议字段"
+    )
+    number = models.CharField(
+        unique=True,
+        max_length=256,
+        verbose_name="用例编号",
+        help_text="用例编号"
+    )
+    pcap = models.CharField(
+        null=True,
+        unique=True,
+        max_length=256,
+        verbose_name="Pcap路径",
+        help_text="Pcap路径"
+    )
+    rule = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="Rule路径",
+        help_text="Rule路径"
+    )
+    exp = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="期望值",
+        help_text="期望值"
+    )
+
+    class Meta:
+        db_table = table_prefix + "stms_protocol_case"
+        verbose_name = '协议用例表'
+        verbose_name_plural = verbose_name
+        ordering = ('sort',)
