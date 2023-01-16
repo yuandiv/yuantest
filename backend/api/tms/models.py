@@ -10,77 +10,122 @@ from datetime import timedelta, datetime
 from api.tms.job.scheduler import util
 from api.tms.job.scheduler.util import get_django_internal_datetime
 
-"""测试计划管理"""
+"""产品需求对象"""
 
 
-class Plan(CoreModel):
+class Requirement(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_plan_pro",
-        on_delete=models.DO_NOTHING,
+        related_name="pms_req_pro",
+        on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="父模块",
-        help_text="父模块")
-    version = models.ForeignKey(
-        to='pms.Version',
-        related_name="tms_plan_ver",
-        on_delete=models.DO_NOTHING,
+        verbose_name="产品信息",
+        help_text="产品信息"
+    )
+    module = models.ForeignKey(
+        to='pms.Module',
+        related_name="pms_req_mod",
+        on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="父模块",
-        help_text="父模块"
+        verbose_name="模块信息",
+        help_text="模块信息"
+    )
+    reqs = models.ManyToManyField(
+        blank=True,
+        to='Requirement',
+        related_name="tms_req_reqs",
+        db_constraint=False,
+        verbose_name='关联需求',
+        help_text="关联需求"
+    )
+    tcs = models.ManyToManyField(
+        blank=True,
+        to='TestCase',
+        related_name="tms_req_tcs",
+        db_constraint=False,
+        verbose_name="关联用例",
+        help_text="关联用例"
+    )
+    bugs = models.ManyToManyField(
+        blank=True,
+        to='Bug',
+        related_name="tms_req_bugs",
+        db_constraint=False,
+        verbose_name="关联缺陷",
+        help_text="关联缺陷"
     )
     owner = models.ForeignKey(
         to='system.Users',
-        related_name="tms_plan_owner",
+        related_name="pms_req_reviewer",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
         help_text="负责人"
     )
+    parent = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='Requirement',
+        related_name="pms_req_parent",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="父需求",
+        help_text="父需求"
+    )
+    closedBy = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='system.Users',
+        related_name="pms_req_closedBy",
+        on_delete=models.DO_NOTHING,
+        db_constraint=False,
+        verbose_name="关闭人",
+        help_text="关闭人"
+    )
     name = models.CharField(
         unique=True,
         max_length=128,
-        verbose_name="任务名称",
-        help_text="任务名称"
+        verbose_name="需求名称",
+        help_text="需求名称"
     )
-    desc = models.CharField(
-        max_length=256,
-        null=True,
-        blank=True,
-        verbose_name="计划描述",
-        help_text="计划描述"
+    cfrom = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="需求来源",
+        help_text="需求来源"
     )
-    tcs = models.ManyToManyField(
-        to='TestCase',
-        related_name="tms_plan_tcs",
-        blank=True,
-        db_constraint=False,
-        verbose_name='关联用例',
-        help_text="关联用例"
+    type = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="需求类型",
+        help_text="需求类型"
     )
-    percentage = models.IntegerField(
-        default=0,
-        verbose_name="完成进度",
-        help_text="完成进度"
+    priority = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="优先级",
+        help_text="优先级"
     )
-    run_time = models.DateTimeField(
-        null=True,
-        blank=True,
-        help_text="开始时间",
-        verbose_name="开始时间"
+    close = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="需求关闭类型",
+        help_text="需求关闭类型"
     )
-    finished = models.DateTimeField(
-        null=True,
-        blank=True,
-        help_text="结束时间",
-        verbose_name="结束时间"
+    desc = models.TextField(
+        verbose_name="需求描述",
+        help_text="需求描述"
+    )
+    criteria = models.TextField(
+        verbose_name="验收标准",
+        help_text="验收标准"
     )
 
     class Meta:
-        db_table = table_prefix + "tms_plan"
-        verbose_name = '测试计划管理表'
+        db_table = table_prefix + "tms_requirement"
+        verbose_name = '测试需求信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('sort',)
 
 
 """测试用例管理"""
@@ -112,7 +157,7 @@ class TestCase(CoreModel):
         help_text="关联缺陷"
     )
     reqs = models.ManyToManyField(
-        to='pms.Requirement',
+        to='Requirement',
         related_name="tms_tc_reqs",
         blank=True,
         verbose_name='关联需求',
@@ -214,9 +259,8 @@ class Bug(CoreModel):
         verbose_name="影响版本",
         help_text="影响版本"
     )
-
     reqs = models.ManyToManyField(
-        to='pms.Requirement',
+        to='Requirement',
         blank=True,
         related_name="tms_bug_reqs",
         db_constraint=False,

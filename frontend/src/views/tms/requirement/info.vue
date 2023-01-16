@@ -163,7 +163,7 @@ import {
   getRequirement,
   updateRequirement,
   delRequirement,
-} from "@/api/pms/requirement";
+} from "@/api/tms/requirement";
 import AuReq from "./components/AuReq";
 import AdCase from "./components/AdCase";
 import ReqClose from "./components/ReqClose";

@@ -2,7 +2,7 @@
 
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from api.pms.models import Requirement
+from api.tms.models import Requirement
 
 
 class RequirementSerializer(CustomModelSerializer):

@@ -6,9 +6,8 @@ from rest_framework import routers
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('product/',include('api.pms.product.urls')),
-    path('version/',include('api.pms.version.urls')),
-    path('module/',include('api.pms.module.urls')),
-    path('requirement/',include('api.pms.requirement.urls')),
+    path('product/', include('api.pms.product.urls')),
+    path('version/', include('api.pms.version.urls')),
+    path('module/', include('api.pms.module.urls')),
 ]
 urlpatterns += router.urls

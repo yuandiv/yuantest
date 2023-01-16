@@ -3,8 +3,9 @@
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.utils.json_response import JsonResponse
-from api.pms.models import Requirement
-from api.pms.requirement.serializers import *
+from api.tms.models import Requirement
+from api.tms.requirement.serializers import *
+
 
 class RequirementViewSet(CustomModelViewSet):
     """
@@ -19,7 +20,6 @@ class RequirementViewSet(CustomModelViewSet):
     serializer_class = RequirementSerializer
     create_serializer_class = RequirementCreateUpdateSerializer
     update_serializer_class = RequirementCreateUpdateSerializer
-
 
     @action(methods=['PUT'], detail=True, permission_classes=[])
     def change_status(self, request, *args, **kwargs):

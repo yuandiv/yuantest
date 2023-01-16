@@ -2,7 +2,7 @@
 
 from rest_framework import routers
 from django.urls import path
-from api.pms.requirement.views import *
+from api.tms.requirement.views import *
 
 router = routers.SimpleRouter()
 router.register(r'', RequirementViewSet)

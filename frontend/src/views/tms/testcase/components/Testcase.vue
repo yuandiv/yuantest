@@ -1,17 +1,17 @@
 <template>
   <div>
     <!--对象搜索树型列表-->
-    <el-form :model="props.queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="用例名称" prop="name">
-        <el-input v-model="props.queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
-        <el-select v-model="props.queryParams.type" placeholder="请选择用例状态" clearable>
+        <el-select v-model="queryParams.type" placeholder="请选择用例状态" clearable>
           <el-option v-for="dict in tms_tc_type" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="用例状态" prop="status">
-        <el-select v-model="props.queryParams.status" placeholder="请选择用例状态" clearable>
+        <el-select v-model="queryParams.status" placeholder="请选择用例状态" clearable>
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -39,7 +39,7 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
-          {{ scope.$index + (props.queryParams.page - 1) * props.queryParams.limit + 1 }}
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
       <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
@@ -98,8 +98,8 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="props.queryParams.page"
-      v-model:limit="props.queryParams.limit" @pagination="getList" />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
     <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
@@ -160,20 +160,21 @@ const columns = ref([
   { key: 9, label: `创建时间`, visible: true },
 ]);
 
-const props = defineProps({
+const data = reactive({
   queryParams: {
-    type: Object,
-    default: {
-      page: 1,
-      limit: 10,
-    },
+    product: undefined,
+    module: undefined,
+    page: 1,
+    limit: 10,
   },
 });
+
+const { queryParams } = toRefs(data);
 
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listTestCase(proxy.addDateRange(props.queryParams, dateRange.value)).then((res) => {
+  listTestCase(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     testcaseList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -182,8 +183,11 @@ function getList() {
 };
 
 /** 搜索按钮操作 */
-function handleQuery() {
-  props.queryParams.page = 1;
+function handleQuery(params = {}) {
+  if (params.value) {
+    queryParams.value = params.value
+  }
+  queryParams.value.page = 1;
   getList();
 }
 
@@ -243,5 +247,4 @@ defineExpose({
   handleQuery,
 });
 
-// getList();
 </script>

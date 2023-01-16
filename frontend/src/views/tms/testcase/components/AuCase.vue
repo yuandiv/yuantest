@@ -118,7 +118,7 @@
 <script setup name="AuCase">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
-import { listRequirement } from "@/api/pms/requirement";
+import { listRequirement } from "@/api/tms/requirement";
 import StepsDefault from './StepsDefault'
 import StepsProto from './StepsProto'
 
