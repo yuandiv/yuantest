@@ -2,9 +2,20 @@
     <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col :span="12">
+                <el-col>
                     <el-form-item label="协议名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入协议名称" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="12">
+                    <el-form-item label="所属产品" prop="product">
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :options="
+                            props.operType === 'update'
+                                ? proxy.initOptions(form.product, form.product_name)
+                                : []
+                        " :getOptions="listProduct" @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
@@ -13,7 +24,7 @@
                             props.operType === 'update'
                                 ? proxy.initOptions(form.module, form.module_name)
                                 : []
-                        " :getOptions="listModule" />
+                        " :getOptions="listModule" :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -38,6 +49,7 @@
 </template>
   
 <script setup name="AuProto">
+import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 
 const { proxy } = getCurrentInstance();
@@ -67,6 +79,12 @@ const props = defineProps({
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
 })
+
+/** 获取选中的产品对象信息 */
+function changeProductOptions(val) {
+    queryParams.value.product = val;
+    form.value.module = undefined;
+}
 
 /** 打开对话框事件 */
 function open() {

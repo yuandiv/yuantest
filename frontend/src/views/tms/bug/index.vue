@@ -23,7 +23,6 @@ const { proxy } = getCurrentInstance();
 
 /** 添加/修改对象后触发事件 */
 function handleQuery(params) {
-  console.log(params.value)
   proxy.$refs.rightPaneRef.handleQuery(params);
 }
 </script>
