@@ -1,22 +1,34 @@
 <template>
-    <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-        <div>
-
-        </div>
-        <!-- <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
+        <el-form ref="addRef" :model="form" :rules="rules" size="default" label-position="top" label-width="120px">
             <el-row>
-                <el-col :span="4">
-                    <el-form-item prop="product">
-                        <y-select />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="6">
-                    <el-form-item prop="product">
-                        <el-input />
+                <el-col>
+                    <el-form-item label="" prop="product">
+                        <el-input class="input-with-select">
+                            <template #prepend>
+                                <y-select v-model="form.type" placeholder="GET" :options="tms_bug_type"
+                                    style="width: 115px" />
+                            </template>
+                            <template #append>
+                                <el-button @click="submitFileForm">发送</el-button>
+                            </template>
+                        </el-input>
                     </el-form-item>
                 </el-col>
             </el-row>
-            <el-row>
+            <el-row :gutter="20">
+                <el-col :span="12">
+                    <el-form-item label="接口名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入接口名称" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="状态" prop="status">
+                        <y-radio v-model="form.status" :options="sys_normal_disable" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row :gutter="20">
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :options="
@@ -36,15 +48,48 @@
                     </el-form-item>
                 </el-col>
             </el-row>
-            <el-form-item label="协议描述" prop="desc">
-                <el-input v-model="form.desc" placeholder="请输入协议描述" />
-            </el-form-item>
-            <el-form-item label="状态" prop="status">
-                <y-radio v-model="form.status" :options="sys_normal_disable" />
-            </el-form-item>
-            <el-form-item label="备注" prop="remark">
-                <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
-            </el-form-item>
+            <el-row>
+                <el-col>
+                    <el-form-item label="接口描述" prop="desc">
+                        <el-input v-model="form.desc" type="textarea" placeholder="请输入内容"></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-collapse v-model="activeNames" @change="handleChange">
+                <el-collapse-item title="请求信息" name="1">
+                    <el-card>
+                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+                            <el-tab-pane label="Params" name="reqParams">Config</el-tab-pane>
+                            <el-tab-pane label="请求头" name="reqHeader">User</el-tab-pane>
+                            <el-tab-pane label="请求体" name="reqBody">Role</el-tab-pane>
+                            <el-tab-pane label="认证" name="reqAuth">认证配置</el-tab-pane>
+                            <el-tab-pane label="设置" name="setting">其他设置</el-tab-pane>
+                            <el-tab-pane label="前置操作" name="reqPre">前置操作</el-tab-pane>
+                            <el-tab-pane label="后置操作" name="reqReal">后置操作</el-tab-pane>
+                            <el-tab-pane label="断言操作" name="reqAssert">断言操作</el-tab-pane>
+                        </el-tabs>
+                    </el-card>
+                </el-collapse-item>
+                <el-collapse-item title="响应信息" name="2">
+                    <el-card>
+                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+                            <el-tab-pane label="响应体" name="resBody">响应体</el-tab-pane>
+                            <el-tab-pane label="响应头" name="resHeader">响应头</el-tab-pane>
+                            <el-tab-pane label="控制台" name="console">控制台</el-tab-pane>
+                            <el-tab-pane label="断言" name="resAssert">断言</el-tab-pane>
+                            <el-tab-pane label="提取" name="resCollect">提取</el-tab-pane>
+                            <el-tab-pane label="请求内容" name="content">请求内容</el-tab-pane>
+                        </el-tabs>
+                    </el-card>
+                </el-collapse-item>
+            </el-collapse>
+            <el-row>
+                <el-col>
+                    <el-form-item label="备注" prop="remark">
+                        <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+                    </el-form-item>
+                </el-col>
+            </el-row>
         </el-form>
         <template #footer>
             <div class="dialog-footer">
@@ -52,7 +97,7 @@
                 <el-button type="warning" @click="reset">重置</el-button>
                 <el-button @click='emit("close")'>取消</el-button>
             </div>
-        </template> -->
+        </template>
     </y-dialog>
 </template>
   
@@ -141,3 +186,10 @@ function submited() {
     emit('close')
 }
 </script>
+
+<style scoped>
+/deep/ .el-collapse-item__header {
+    font-size: 14px;
+    font-weight:700;
+}
+</style>
