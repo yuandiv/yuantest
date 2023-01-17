@@ -24,24 +24,24 @@
             </el-col>
             <el-col :span="1.5">
                 <el-button type="primary" plain icon="Plus" @click="handleAdd"
-                    v-hasPermi="['stms:protocol:add']">新增</el-button>
+                    v-hasPermi="['sms:protocol:add']">新增</el-button>
             </el-col>
             <el-col :span="1.5">
                 <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-                    v-hasPermi="['stms:protocol:edit']">修改</el-button>
+                    v-hasPermi="['sms:protocol:edit']">修改</el-button>
             </el-col>
             <el-col :span="1.5">
                 <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-                    v-hasPermi="['stms:protocol:remove']">删除</el-button>
+                    v-hasPermi="['sms:protocol:remove']">删除</el-button>
             </el-col>
             <el-col :span="1.5">
                 <el-button type="warning" plain icon="Upload" @click="handleImport"
-                    v-hasPermi="['stms:protocol:import']">导入
+                    v-hasPermi="['sms:protocol:import']">导入
                 </el-button>
             </el-col>
             <el-col :span="1.5">
                 <el-button type="warning" plain icon="Download" @click="handleExport"
-                    v-hasPermi="['stms:protocol:export']">导出
+                    v-hasPermi="['sms:protocol:export']">导出
                 </el-button>
             </el-col>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
@@ -73,10 +73,10 @@
             <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
-                        v-hasPermi="['stms:protocol:edit']">
+                        v-hasPermi="['sms:protocol:edit']">
                         修改</el-button>
                     <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                        v-hasPermi="['stms:protocol:remove']">删除</el-button>
+                        v-hasPermi="['sms:protocol:remove']">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -122,14 +122,14 @@
 
 <script setup name="ProtocolCase">
 import { getToken, tokenKey } from "@/utils/auth";
-import { listField } from "@/api/stms/protocol/field";
+import { listField } from "@/api/sms/protocol/field";
 import {
     listCase,
     getCase,
     delCase,
     addCase,
     updateCase,
-} from "@/api/stms/protocol/case";
+} from "@/api/sms/protocol/case";
 import AuCase from "./components/AuCase"
 
 const { proxy } = getCurrentInstance();
@@ -165,7 +165,7 @@ const upload = reactive({
     // 设置上传的请求头部
     headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
     // 上传的地址
-    url: import.meta.env.VITE_APP_BASE_API + "/stms/protocol/field/import",
+    url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import",
 });
 
 // 列显隐信息
@@ -310,7 +310,7 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
     proxy.download(
-        "stms/protocol/field/export",
+        "sms/protocol/field/export",
         {
             ids,
         },

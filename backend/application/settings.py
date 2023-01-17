@@ -12,18 +12,18 @@ https://docs.djangoproject.com/en/4.1/ref/settings/
 
 import os
 import sys
-import datetime
 from pathlib import Path
-
+from conf.env import *
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 
 # ================================================= #
 # ******************** 动态配置 ******************** #
 # ================================================= #
 
-from conf.env import *
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
@@ -54,18 +54,18 @@ INSTALLED_APPS = [
     'rest_framework',
     # model过滤
     'django_filters',
-     # 解决跨域问题
-    'corsheaders',  
+    # 解决跨域问题
+    'corsheaders',
     # Swagger 生成器
-    'drf_yasg', 
-    # 验证码获取 
-    'captcha',  
+    'drf_yasg',
+    # 验证码获取
+    'captcha',
     # Apps
     'api.system',
     'api.pms',
     'api.oms',
     'api.tms',
-    'api.stms',
+    'api.sms',
 ]
 
 MIDDLEWARE = [
@@ -299,7 +299,6 @@ AUTHENTICATION_BACKENDS = [
 # ================================================= #
 # ****************** simplejwt配置 ***************** #
 # ================================================= #
-from datetime import timedelta
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
@@ -322,7 +321,7 @@ SIMPLE_JWT = {
     'USER_ID_CLAIM': 'user_id',
     'USER_AUTHENTICATION_RULE': 'rest_framework_simplejwt.authentication.default_user_authentication_rule',
 
-    'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken','rest_framework_simplejwt.tokens.SlidingToken'),
+    'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken', 'rest_framework_simplejwt.tokens.SlidingToken'),
     'TOKEN_TYPE_CLAIM': 'token_type',
     'TOKEN_USER_CLASS': 'rest_framework_simplejwt.models.TokenUser',
 
@@ -348,7 +347,7 @@ SWAGGER_SETTINGS = {
     'LOGIN_URL': 'system/apiLogin',
     # 'LOGIN_URL': 'rest_framework:login',
     'LOGOUT_URL': 'rest_framework:logout',
-    'SHOW_REQUEST_HEADERS':True,
+    'SHOW_REQUEST_HEADERS': True,
     'USE_SESSION_AUTH': True,
     'DOC_EXPANSION': 'list',
     # 'DOC_EXPANSION': None,
@@ -378,7 +377,7 @@ CAPTCHA_NOISE_FUNCTIONS = (
     'captcha.helpers.noise_arcs',  # 线
     'captcha.helpers.noise_dots',  # 点
 )
-CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge' #字母验证码
+CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'  # 字母验证码
 # CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'  # 加减乘除验证码
 
 # ================================================= #

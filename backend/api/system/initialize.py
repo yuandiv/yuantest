@@ -2407,7 +2407,7 @@ class Initialize(CoreInitialize):
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")
 
-    def init_dict_stms(self):
+    def init_dict_sms(self):
         dict_type = [
 
         ]
@@ -2431,7 +2431,7 @@ class Initialize(CoreInitialize):
         self.init_dict_sys()
         self.init_dict_pms()
         self.init_dict_tms()
-        self.init_dict_stms()
+        self.init_dict_sms()
         self.init_dict_oms()
 
     def init_dept(self):
@@ -2594,7 +2594,7 @@ class Initialize(CoreInitialize):
         self.init_menu_sys()
         self.init_menu_pms()
         self.init_menu_tms()
-        self.init_menu_stms()
+        self.init_menu_sms()
         self.init_menu_oms()
 
     def init_menu_sys(self):
@@ -3463,22 +3463,22 @@ class Initialize(CoreInitialize):
         ]
         self.save(Menu, self.menu_tms_data, "菜单表")
 
-    def init_menu_stms(self):
+    def init_menu_sms(self):
         """
         初始化菜单表-专项测试
         """
-        stms = uuid.uuid4()
-        self.menu_stms_data = [
+        sms = uuid.uuid4()
+        self.menu_sms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": stms,
+                "id": sms,
                 "name": "专项测试",
                 "type": "M",
                 "icon": "special",
-                "path": "/stms",
+                "path": "/sms",
                 "component": "Layout",
                 "perms": None,
                 "nesting": True,
@@ -3496,13 +3496,28 @@ class Initialize(CoreInitialize):
                 "type": "C",
                 "icon": "protocol",
                 "path": "protocol",
-                "component": "stms/protocol/index",
-                "perms": "stms:protocol:list",
-                "parent_id": stms,
+                "component": "sms/protocol/index",
+                "perms": "sms:protocol:list",
+                "parent_id": sms,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口测试",
+                "type": "C",
+                "icon": "interface",
+                "path": "interface",
+                "component": "sms/interface/index",
+                "perms": "sms:interface:list",
+                "parent_id": sms,
                 "sort": 1,
             },
         ]
-        self.save(Menu, self.menu_stms_data, "菜单表")
+        self.save(Menu, self.menu_sms_data, "菜单表")
 
     def init_menu_oms(self):
         """

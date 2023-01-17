@@ -52,15 +52,15 @@
         </template>
       </el-table-column>
       <el-table-column label="任务编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
-        :show-overflow-tooltip="true">
+        :show-overflow-tooltip="true" />
+      <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" sortable>
         <template #default="scope">
           <router-link :to="'/tms/job-log/index?job=' + scope.row.id" class="link-type">
-            <span>{{ scope.row.id }}</span>
+            <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable />
       <el-table-column label="任务类型" width="100" align="center" prop="type" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable>
         <template #default="scope">

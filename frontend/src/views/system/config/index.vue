@@ -52,7 +52,7 @@
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="configList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="参数主键" align="center" prop="id" />
+      <el-table-column label="参数主键" align="center" prop="id" width="300" />
       <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" />
       <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" />
       <el-table-column label="参数键值" align="center" prop="value" />

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from api.stms.protocol.serializers import *
-from api.stms.models import ProtocolType, ProtocolField, ProtocolCase
+from api.sms.protocol.serializers import *
+from api.sms.models import ProtocolType, ProtocolField, ProtocolCase
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
-from api.stms.protocol.filter import FieldFilter
+from api.sms.protocol.filter import FieldFilter
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):

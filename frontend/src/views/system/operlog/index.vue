@@ -51,8 +51,7 @@
     <el-table ref="operlogRef" v-loading="loading" row-key="id" :data="operlogList"
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="日志编号" align="center" prop="id" :show-overflow-tooltip="true" v-if="columns[0].visible"
-        sortable />
+      <el-table-column label="日志编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable />
       <el-table-column label="请求模块" align="center" prop="modular" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable />
       <el-table-column label="请求地址" align="center" prop="path" :show-overflow-tooltip="true" v-if="columns[2].visible"
@@ -103,7 +102,7 @@
           <el-col :span="12">
             <el-form-item label="请求地址：">{{ form.operUrl }}</el-form-item>
             <el-form-item label="请求方式：">{{
-            form.requestMethod
+              form.requestMethod
             }}</el-form-item>
           </el-col>
           <el-col :span="24">
@@ -114,7 +113,7 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="返回参数：">{{
-            form.jsonResult
+              form.jsonResult
             }}</el-form-item>
           </el-col>
           <el-col :span="12">
@@ -125,12 +124,12 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作时间：">{{
-            parseTime(form.operTime)
+              parseTime(form.operTime)
             }}</el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="异常信息：" v-if="form.status === 1">{{
-            form.errorMsg
+              form.errorMsg
             }}</el-form-item>
           </el-col>
         </el-row>

@@ -42,7 +42,12 @@
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="postList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="岗位编号" align="center" prop="id" />
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="岗位编号" width="300" align="center" prop="id" />
       <el-table-column label="岗位编码" align="center" prop="code" />
       <el-table-column label="岗位名称" align="center" prop="name" />
       <el-table-column label="岗位排序" align="center" prop="sort" />
@@ -56,7 +61,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" with="100" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:post:edit']">
             修改</el-button>

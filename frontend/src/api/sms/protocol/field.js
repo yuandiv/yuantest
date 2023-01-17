@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询字典数据列表
 export function listField(query) {
   return request({
-    url: '/stms/protocol/field/',
+    url: '/sms/protocol/field/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listField(query) {
 // 查询字典数据详细
 export function getField(id) {
   return request({
-    url: `/stms/protocol/field/${id}/`,
+    url: `/sms/protocol/field/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getField(id) {
 // 根据字典类型查询字典数据信息
 export function getFields(protocol) {
   return request({
-    url: `/stms/protocol/field/?protocol=${protocol}`,
+    url: `/sms/protocol/field/?protocol=${protocol}`,
     method: 'get'
   })
 }
@@ -28,7 +28,7 @@ export function getFields(protocol) {
 // 新增字典数据
 export function addField(data) {
   return request({
-    url: '/stms/protocol/field/',
+    url: '/sms/protocol/field/',
     method: 'post',
     data: data
   })
@@ -37,7 +37,7 @@ export function addField(data) {
 // 修改字典数据
 export function updateField(data) {
   return request({
-    url: `/stms/protocol/field/${data.id}/`,
+    url: `/sms/protocol/field/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -46,7 +46,7 @@ export function updateField(data) {
 // 删除字典数据
 export function delField(id) {
   return request({
-    url: `/stms/protocol/field/${id}/`,
+    url: `/sms/protocol/field/${id}/`,
     method: 'delete'
   })
 }

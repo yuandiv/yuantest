@@ -52,7 +52,7 @@
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="typeList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="字典编号" align="center" prop="id" />
+      <el-table-column label="字典编号" align="center" prop="id" width="300" />
       <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true" />
       <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true">
         <template #default="scope">

@@ -46,7 +46,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" align="center" width="300" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:menu:edit']">
             修改</el-button>
@@ -307,7 +307,7 @@ function getList() {
 /** 查询菜单下拉树结构 */
 function getTreeselect() {
   menuOptions.value = [];
-  listMenu().then((response) => {
+  listMenu(queryParams.value).then((response) => {
     const menu = { id: 0, name: "主类目", children: [] };
     menu.children = proxy.handleTree(response.data, "id");
     menuOptions.value.push(menu);
@@ -388,7 +388,7 @@ function toggleExpandAll() {
 /** 修改按钮操作 */
 async function handleUpdate(row) {
   reset();
-  await getTreeselect();
+  getTreeselect()
   getMenu(row.id).then((response) => {
     form.value = response.data;
     open.value = true;

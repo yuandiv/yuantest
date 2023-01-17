@@ -2,7 +2,7 @@
 
 from rest_framework import routers
 from django.urls import path
-from api.stms.protocol.views import *
+from api.sms.protocol.views import *
 
 router = routers.SimpleRouter()
 router.register(r'type', ProtocolTypeViewSet)

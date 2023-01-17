@@ -61,8 +61,8 @@
 </template>
   
 <script setup name="AuStep">
-import { listType } from "@/api/stms/protocol/type";
-import { listField } from "@/api/stms/protocol/field";
+import { listType } from "@/api/sms/protocol/type";
+import { listField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
 const { } = proxy.useDict();
@@ -122,7 +122,7 @@ function submit() {
 
 /** 跳转至协议管理界面 */
 function handleProtoMgr() {
-  const obj = { path: "/stms/protocol" };
+  const obj = { path: "/sms/protocol" };
   proxy.$tab.openPage(obj);
 }
 </script>

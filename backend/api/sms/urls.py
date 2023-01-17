@@ -6,6 +6,6 @@ from rest_framework import routers
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('protocol/', include('api.stms.protocol.urls')),
+    path('protocol/', include('api.sms.protocol.urls')),
 ]
 urlpatterns += router.urls

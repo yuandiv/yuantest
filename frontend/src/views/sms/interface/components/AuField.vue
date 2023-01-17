@@ -103,7 +103,7 @@
 </template>
 
 <script setup name="AuField">
-import { listType as listProtocolType } from "@/api/stms/protocol/type";
+import { listType as listProtocolType } from "@/api/sms/protocol/type";
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");

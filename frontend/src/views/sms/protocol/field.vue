@@ -38,22 +38,22 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protocol:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['stms:protocol:edit']">修改</el-button>
+          v-hasPermi="['sms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['stms:protocol:remove']">删除</el-button>
+          v-hasPermi="['sms:protocol:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protocol:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['stms:protocol:export']">导出
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sms:protocol:export']">导出
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
@@ -70,7 +70,7 @@
       <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[0].visible" sortable />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="'/stms/protocol-case/index/' + scope.row.id" class="link-type">
+          <router-link :to="'/sms/protocol-case/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -108,10 +108,10 @@
       </el-table-column>
       <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['stms:protocol:edit']">
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['stms:protocol:remove']">删除</el-button>
+            v-hasPermi="['sms:protocol:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -157,14 +157,14 @@
 
 <script setup name="ProtocolField">
 import { getToken, tokenKey } from "@/utils/auth";
-import { listType as listProtocolType } from "@/api/stms/protocol/type";
+import { listType as listProtocolType } from "@/api/sms/protocol/type";
 import {
   listField,
   getField,
   delField,
   addField,
   updateField,
-} from "@/api/stms/protocol/field";
+} from "@/api/sms/protocol/field";
 import AuField from "./components/AuField"
 
 const { proxy } = getCurrentInstance();
@@ -200,7 +200,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/stms/protocol/field/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import",
 });
 
 // 列显隐信息
@@ -345,7 +345,7 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "stms/protocol/field/export",
+    "sms/protocol/field/export",
     {
       ids,
     },

@@ -257,30 +257,30 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/stms/protocol-field',
+    path: '/sms/protocol-field',
     component: Layout,
     hidden: true,
-    permissions: ['stms:protocol:list'],
+    permissions: ['sms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/stms/protocol/field'),
+        component: () => import('@/views/sms/protocol/field'),
         name: 'ProtocolField',
-        meta: { title: '协议字段', activeMenu: '/stms/protocol' }
+        meta: { title: '协议字段', activeMenu: '/sms/protocol' }
       }
     ]
   },
   {
-    path: '/stms/protocol-case',
+    path: '/sms/protocol-case',
     component: Layout,
     hidden: true,
-    permissions: ['stms:protocol:list'],
+    permissions: ['sms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/stms/protocol/case'),
+        component: () => import('@/views/sms/protocol/case'),
         name: 'ProtocolCase',
-        meta: { title: '协议用例', activeMenu: '/stms/protocol' }
+        meta: { title: '协议用例', activeMenu: '/sms/protocol' }
       }
     ]
   },

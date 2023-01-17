@@ -48,7 +48,12 @@
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="roleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="角色编号" prop="id" width="120" />
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="角色编号" prop="id" width="300" />
       <el-table-column label="角色名称" prop="name" :show-overflow-tooltip="true" width="150" />
       <el-table-column label="权限字符" prop="key" :show-overflow-tooltip="true" width="150" />
       <el-table-column label="显示顺序" prop="sort" width="100" />

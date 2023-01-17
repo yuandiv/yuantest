@@ -1,60 +1,26 @@
 <template>
   <div class="app-container">
     <!-- 查询条件 -->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="登录地址" prop="ip">
-        <el-input
-          v-model="queryParams.ipaddr"
-          placeholder="请输入登录地址"
-          clearable
-          style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.ipaddr" placeholder="请输入登录地址" clearable style="width: 240px"
+          @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用户名称" prop="username">
-        <el-input
-          v-model="queryParams.username"
-          placeholder="请输入用户名称"
-          clearable
-          style="width: 240px"
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.username" placeholder="请输入用户名称" clearable style="width: 240px"
+          @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select
-          v-model="queryParams.status"
-          placeholder="登录状态"
-          clearable
-          style="width: 240px"
-        >
-          <el-option
-            v-for="dict in sys_common_status"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+        <el-select v-model="queryParams.status" placeholder="登录状态" clearable style="width: 240px">
+          <el-option v-for="dict in sys_common_status" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="登录时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -62,117 +28,44 @@
     <!-- 对象操作 -->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['system:loginlog:remove']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['system:loginlog:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          @click="handleClean"
-          v-hasPermi="['system:loginlog:remove']"
-          >清空</el-button
-        >
+        <el-button type="danger" plain icon="Delete" @click="handleClean"
+          v-hasPermi="['system:loginlog:remove']">清空</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Unlock"
-          :disabled="single"
-          @click="handleUnlock"
-          v-hasPermi="['system:loginlog:unlock']"
-          >解锁</el-button
-        >
+        <el-button type="primary" plain icon="Unlock" :disabled="single" @click="handleUnlock"
+          v-hasPermi="['system:loginlog:unlock']">解锁</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['system:loginlog:export']"
-          >导出</el-button
-        >
+        <el-button type="warning" plain icon="Download" @click="handleExport"
+          v-hasPermi="['system:loginlog:export']">导出</el-button>
       </el-col>
-      <right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-      ></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <!-- 列表展示 -->
-    <el-table
-      ref="loginLogRef"
-      v-loading="loading"
-      row-key="id"
-      :data="loginLogList"
-      @selection-change="handleSelectionChange"
-      :default-sort="defaultSort"
-      @sort-change="handleSortChange"
-    >
-      <el-table-column
-        type="selection"
-        width="50"
-        align="center"
-        reserve-selection
-      />
-      <el-table-column label="访问编号" align="center" prop="id" />
-      <el-table-column
-        label="用户名称"
-        align="center"
-        prop="username"
-        :show-overflow-tooltip="true"
-        sortable="custom"
-        :sort-orders="['descending', 'ascending']"
-      />
-      <el-table-column
-        label="登录IP"
-        align="center"
-        prop="ip"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="操作系统"
-        align="center"
-        prop="os"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="浏览器"
-        align="center"
-        prop="browser"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="访问时间"
-        align="center"
-        prop="create_time"
-        sortable="custom"
-        :sort-orders="['descending', 'ascending']"
-        width="180"
-      >
+    <el-table ref="loginLogRef" v-loading="loading" row-key="id" :data="loginLogList"
+      @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
+      <el-table-column type="selection" width="50" align="center" reserve-selection />
+      <el-table-column label="访问编号" align="center" prop="id" width="300" />
+      <el-table-column label="用户名称" align="center" prop="username" :show-overflow-tooltip="true" sortable="custom"
+        :sort-orders="['descending', 'ascending']" />
+      <el-table-column label="登录IP" align="center" prop="ip" :show-overflow-tooltip="true" />
+      <el-table-column label="操作系统" align="center" prop="os" :show-overflow-tooltip="true" />
+      <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true" />
+      <el-table-column label="访问时间" align="center" prop="create_time" sortable="custom"
+        :sort-orders="['descending', 'ascending']" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
     </el-table>
 
-    <pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
   </div>
 </template>
 
@@ -260,7 +153,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 /** 清空按钮操作 */
 function handleClean() {
@@ -273,7 +166,7 @@ function handleClean() {
       getList();
       proxy.$modal.msgSuccess("清空成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 /** 解锁按钮操作 */
 function handleUnlock() {
@@ -286,7 +179,7 @@ function handleUnlock() {
     .then(() => {
       proxy.$modal.msgSuccess("用户" + username + "解锁成功");
     })
-    .catch(() => {});
+    .catch(() => { });
 }
 /** 导出按钮操作 */
 function handleExport() {

@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询协议用例列表
 export function listCase(query) {
     return request({
-        url: '/stms/protocol/case/',
+        url: '/sms/protocol/case/',
         method: 'get',
         params: query
     })
@@ -12,7 +12,7 @@ export function listCase(query) {
 // 查询协议用例详细
 export function getCase(id) {
     return request({
-        url: `/stms/protocol/case/${id}/`,
+        url: `/sms/protocol/case/${id}/`,
         method: 'get'
     })
 }
@@ -20,7 +20,7 @@ export function getCase(id) {
 // 根据协议字段查询协议用例信息
 export function getCases(field) {
     return request({
-        url: `/stms/protocol/case/?field=${field}`,
+        url: `/sms/protocol/case/?field=${field}`,
         method: 'get'
     })
 }
@@ -28,7 +28,7 @@ export function getCases(field) {
 // 新增协议用例
 export function addCase(data) {
     return request({
-        url: '/stms/protocol/case/',
+        url: '/sms/protocol/case/',
         method: 'post',
         data: data
     })
@@ -37,7 +37,7 @@ export function addCase(data) {
 // 修改协议用例
 export function updateCase(data) {
     return request({
-        url: `/stms/protocol/case/${data.id}/`,
+        url: `/sms/protocol/case/${data.id}/`,
         method: 'put',
         data: data
     })
@@ -46,7 +46,7 @@ export function updateCase(data) {
 // 删除协议用例
 export function delCase(id) {
     return request({
-        url: `/stms/protocol/case/${id}/`,
+        url: `/sms/protocol/case/${id}/`,
         method: 'delete'
     })
 }

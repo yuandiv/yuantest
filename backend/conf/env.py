@@ -1,6 +1,6 @@
 import os
 
-from application.settings import BASE_DIR
+# from application.settings import BASE_DIR
 
 # ================================================= #
 # ************** 数据库 配置  ************** #
@@ -16,7 +16,7 @@ from application.settings import BASE_DIR
 # postgresql 设置
 DATABASE_ENGINE = 'django.db.backends.postgresql'
 # 数据库名称
-DATABASE_NAME = 'yuantest' 
+DATABASE_NAME = 'yuantest'
 # 数据库地址
 DATABASE_HOST = "127.0.0.1"
 # 数据库端口

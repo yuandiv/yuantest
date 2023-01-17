@@ -9,7 +9,7 @@ from api.utils.models import CoreModel, table_prefix
 class ProtocolType(CoreModel):
     module = models.ForeignKey(
         to='pms.Module',
-        related_name="stms_ptype_mod",
+        related_name="sms_ptype_mod",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="模块信息",
@@ -28,7 +28,7 @@ class ProtocolType(CoreModel):
     )
 
     class Meta:
-        db_table = table_prefix + "stms_protocol_type"
+        db_table = table_prefix + "sms_protocol_type"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -40,7 +40,7 @@ class ProtocolType(CoreModel):
 class ProtocolField(CoreModel):
     protocol = models.ForeignKey(
         to='ProtocolType',
-        related_name="stms_pfield_proto",
+        related_name="sms_pfield_proto",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="协议类型",
@@ -111,7 +111,7 @@ class ProtocolField(CoreModel):
     )
 
     class Meta:
-        db_table = table_prefix + "stms_protocol_field"
+        db_table = table_prefix + "sms_protocol_field"
         verbose_name = '字段信息表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
@@ -120,7 +120,7 @@ class ProtocolField(CoreModel):
 class ProtocolCase(CoreModel):
     field = models.ForeignKey(
         to='ProtocolField',
-        related_name="stms_pcase_field",
+        related_name="sms_pcase_field",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="协议字段",
@@ -154,7 +154,7 @@ class ProtocolCase(CoreModel):
     )
 
     class Meta:
-        db_table = table_prefix + "stms_protocol_case"
+        db_table = table_prefix + "sms_protocol_case"
         verbose_name = '协议用例表'
         verbose_name_plural = verbose_name
         ordering = ('sort',)

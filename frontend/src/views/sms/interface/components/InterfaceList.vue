@@ -28,23 +28,23 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['stms:protocol:add']">新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protocol:add']">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['stms:protocol:edit']">修改</el-button>
+          v-hasPermi="['sms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['stms:protocol:remove']">删除</el-button>
+          v-hasPermi="['sms:protocol:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['stms:protocol:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['stms:protocol:export']">
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sms:protocol:export']">
           导出
         </el-button>
       </el-col>
@@ -62,7 +62,7 @@
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <router-link :to="'/stms/protocol-field/index/' + scope.row.id" class="link-type">
+          <router-link :to="'/sms/protocol-field/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -85,10 +85,10 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['stms:protocol:edit']">
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['stms:protocol:remove']">删除</el-button>
+            v-hasPermi="['sms:protocol:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -142,7 +142,7 @@ import {
   addType,
   updateType,
   refreshCache,
-} from "@/api/stms/protocol/type";
+} from "@/api/sms/protocol/type";
 import AuProto from "./AuProto";
 
 const { proxy } = getCurrentInstance();
@@ -153,7 +153,7 @@ const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
-const loading = ref(true);
+const loading = ref(false);
 const operType = ref("add");
 const showSearch = ref(false);
 const single = ref(true);
@@ -175,7 +175,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/stms/protocol/type/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import",
 });
 
 // 列显隐信息
@@ -203,14 +203,13 @@ const { queryParams } = toRefs(data);
 
 /** 查询协议类型列表 */
 function getList() {
+  console.log('开始查找')
   loading.value = true;
-  listType(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (response) => {
-      typeList.value = response.data;
-      total.value = response.total;
-      loading.value = false;
-    }
-  );
+  listType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+    typeList.value = res.data;
+    total.value = res.total;
+    loading.value = false;
+  });
 };
 
 /** 多选框选中数据 */
@@ -277,7 +276,7 @@ function handleImport() {
 /** 下载模板操作 */
 function importTemplate() {
   proxy.download(
-    "stms/protocol/importTemplate",
+    "sms/protocol/importTemplate",
     {},
     `protocol_template_${new Date().getTime()}.xlsx`
   );
@@ -289,13 +288,13 @@ const handleFileUploadProgress = (event, file, fileList) => {
 };
 
 /** 文件上传成功处理 */
-const handleFileSuccess = (response, file, fileList) => {
+const handleFileSuccess = (res, file, fileList) => {
   upload.open = false;
   upload.isUploading = false;
   proxy.$refs["uploadRef"].handleRemove(file);
   proxy.$alert(
     "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-    response.msg +
+    res.msg +
     "</div>",
     "导入结果",
     { dangerouslyUseHTMLString: true }
@@ -311,7 +310,7 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "/stms/protocol/type/export",
+    "/sms/protocol/type/export",
     {
       ids,
     },

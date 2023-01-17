@@ -102,8 +102,8 @@ function changeProductOptions(val) {
 
 /** 查询部门下拉树结构 */
 function initTreeNodes() {
-    listProduct()
-        .then((res) => {
+    listProduct().then((res) => {
+        if (res.data.length > 0) {
             defaultProduct.value = res.data[0];
             if (defaultProduct.value) {
                 initProductOptions.value = true;
@@ -111,10 +111,12 @@ function initTreeNodes() {
             queryParams.value.product = defaultProduct.value.id;
             refreshTreeNodes(queryParams.value.product);
             emit('handleQuery', queryParams)
-        })
-        .catch((r) => {
+        } else {
             proxy.$modal.msgWarning("未查询到产品信息");
-        });
+        }
+    }).catch((r) => {
+        proxy.$modal.msgError("获取产品信息失败\n" + r);
+    });
 }
 
 /** 刷新树节点 */
