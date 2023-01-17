@@ -1,10 +1,18 @@
 <template>
-    <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
-        <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
+        <div>
+
+        </div>
+        <!-- <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col>
-                    <el-form-item label="协议名称" prop="name">
-                        <el-input v-model="form.name" placeholder="请输入协议名称" />
+                <el-col :span="4">
+                    <el-form-item prop="product">
+                        <y-select />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="6">
+                    <el-form-item prop="product">
+                        <el-input />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -44,7 +52,7 @@
                 <el-button type="warning" @click="reset">重置</el-button>
                 <el-button @click='emit("close")'>取消</el-button>
             </div>
-        </template>
+        </template> -->
     </y-dialog>
 </template>
   

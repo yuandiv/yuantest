@@ -55,7 +55,6 @@
 <script setup name="TestCase">
 import { listProduct } from "@/api/pms/product";
 import { treeselect, addModule } from "@/api/pms/module";
-import "splitpanes/dist/splitpanes.css";
 import ContextMenu from "@/components/ContextMenu";
 import AuMod from "@/views/pms/module/components/AuMod";
 

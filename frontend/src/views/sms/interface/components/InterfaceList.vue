@@ -2,16 +2,16 @@
   <div class="app-container">
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="协议名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable style="width: 240px"
+      <el-form-item label="接口名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入接口名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="协议描述" prop="desc">
-        <el-input v-model="queryParams.desc" placeholder="请输入协议描述" clearable style="width: 240px"
+      <el-form-item label="接口描述" prop="desc">
+        <el-input v-model="queryParams.desc" placeholder="请输入接口描述" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="协议状态" clearable style="width: 240px">
+        <el-select v-model="queryParams.status" placeholder="接口状态" clearable style="width: 240px">
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -59,7 +59,7 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
+      <el-table-column label="接口名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <router-link :to="'/sms/protocol-field/index/' + scope.row.id" class="link-type">
@@ -67,15 +67,19 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="请求类型" align="center" prop="status" v-if="columns[2].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+        </template>
+      </el-table-column>
+      <el-table-column label="路径" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
+      <el-table-column label="用例数" align="center" prop="field_count" v-if="columns[4].visible" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
-      <el-table-column label="用例统计" align="center" prop="field_count" v-if="columns[4].visible" sortable />
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
@@ -83,7 +87,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" width="150" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>
@@ -98,9 +102,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
+    <au-interface :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
       :updateMethod="updateType" @submited="submited" @close="open = false">
-    </au-proto>
+    </au-interface>
 
 
     <!-- 导入对话框 -->
@@ -143,7 +147,7 @@ import {
   updateType,
   refreshCache,
 } from "@/api/sms/protocol/type";
-import AuProto from "./AuProto";
+import AuInterface from "./AuInterface";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -162,15 +166,15 @@ const total = ref(0);
 const typeList = ref([]);
 const dateRange = ref([]);
 
-/*** 协议导入参数 */
+/*** 接口导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（协议导入）
+  // 是否显示弹出层（接口导入）
   open: false,
-  // 弹出层标题（协议导入）
+  // 弹出层标题（接口导入）
   title: "",
   // 是否禁用上传
   isUploading: false,
-  // 是否更新已经存在的协议数据
+  // 是否更新已经存在的接口数据
   updateSupport: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
@@ -180,8 +184,8 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `协议名称`, visible: true },
-  { key: 1, label: `协议描述`, visible: true },
+  { key: 0, label: `接口名称`, visible: true },
+  { key: 1, label: `接口描述`, visible: true },
   { key: 2, label: `状态`, visible: true },
   { key: 3, label: `字段统计`, visible: true },
   { key: 4, label: `用例统计`, visible: true },
@@ -201,7 +205,7 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-/** 查询协议类型列表 */
+/** 查询接口列表 */
 function getList() {
   console.log('开始查找')
   loading.value = true;
@@ -240,7 +244,7 @@ function resetQuery() {
 function handleAdd() {
   operType.value = "add";
   open.value = true;
-  title.value = "添加协议类型";
+  title.value = "添加接口";
 };
 
 /** 修改按钮操作 */
@@ -248,7 +252,7 @@ function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
   open.value = true;
-  title.value = "修改协议类型";
+  title.value = "修改接口";
 };
 
 /** 删除按钮操作 */
@@ -256,7 +260,7 @@ function handleDelete(row) {
   ids.value = row.id || ids.value;
   idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除协议名称为"' + idsn.value + '"的数据项？')
+    .confirm('是否确认删除接口名称为"' + idsn.value + '"的数据项？')
     .then(function () {
       return delType(ids.value);
     })
@@ -269,7 +273,7 @@ function handleDelete(row) {
 
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "协议导入";
+  upload.title = "接口导入";
   upload.open = true;
 };
 
