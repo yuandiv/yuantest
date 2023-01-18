@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div>
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="协议名称" prop="name">
