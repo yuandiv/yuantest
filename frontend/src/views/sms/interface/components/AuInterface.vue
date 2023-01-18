@@ -107,7 +107,7 @@ import { listModule } from "@/api/pms/module";
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
-const response = ref(true)
+const response = ref(false)
 
 const emit = defineEmits(['submited', 'close'])
 

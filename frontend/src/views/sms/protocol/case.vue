@@ -233,7 +233,7 @@ function resetQuery() {
 function handleAdd() {
     operType.value = "add";
     open.value = true;
-    title.value = "添加协议字段";
+    title.value = "添加用例";
 };
 
 /** 修改按钮操作 */
@@ -241,7 +241,7 @@ function handleEdit(row) {
     id.value = row.id || ids.value;
     operType.value = "update";
     open.value = true;
-    title.value = "修改协议字段";
+    title.value = "更新用例";
 };
 
 /** 删除按钮操作 */
