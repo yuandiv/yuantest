@@ -179,4 +179,10 @@ initTreeNodes();
     border-color: #66b1ff;
     color: #fff;
 }
+
+.tree-container {
+    height: 500px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
 </style>
