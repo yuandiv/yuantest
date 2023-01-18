@@ -70,7 +70,7 @@
       <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[0].visible" sortable />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="'/sms/protocol-case/index/' + scope.row.id" class="link-type">
+          <router-link :to="'/sms/protocol-test/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>

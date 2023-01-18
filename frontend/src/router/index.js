@@ -271,16 +271,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/sms/protocol-case',
+    path: '/sms/protocol-test',
     component: Layout,
     hidden: true,
-    permissions: ['sms:protocol:list'],
+    permissions: ['sms:prototest:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/protocol/case'),
-        name: 'ProtocolCase',
-        meta: { title: '协议用例', activeMenu: '/sms/protocol' }
+        component: () => import('@/views/sms/protocol/test'),
+        name: 'ProtocolTest',
+        meta: { title: '协议测试', activeMenu: '/sms/protocol' }
       }
     ]
   },
