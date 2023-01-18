@@ -7,12 +7,12 @@
                         <y-select v-model="form.type" placeholder="GET" :options="tms_bug_type" style="width: 100%" />
                     </el-form-item>
                 </el-col>
-                <el-col :span="16">
+                <el-col :span="18">
                     <el-form-item prop="product">
                         <el-input></el-input>
                     </el-form-item>
                 </el-col>
-                <el-col :span="4">
+                <el-col :span="2">
                     <el-button @click="handleSend" type="primary" style="width: 100%;">发送</el-button>
                 </el-col>
             </el-row>

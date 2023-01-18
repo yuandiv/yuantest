@@ -2,12 +2,12 @@
     <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-position="top" label-width="120px">
             <el-row :gutter="10">
-                <el-col :span="20">
+                <el-col :span="22">
                     <el-form-item prop="pcap">
                         <el-input v-model="form.pcap" placeholder="请输入Pcap路径" />
                     </el-form-item>
                 </el-col>
-                <el-col :span="4">
+                <el-col :span="2">
                     <el-button @click="handleSend" type="primary" style="width: 100%;">发送</el-button>
                 </el-col>
             </el-row>
@@ -22,9 +22,34 @@
                                             <el-input v-model="form.number" placeholder="请输入用例编号" />
                                         </el-form-item>
                                     </el-col>
-                                    <el-col :span="12">
+                                    <el-col :span="6">
+                                        <el-form-item label="类型" prop="status">
+                                            <y-radio v-model="form.status" :options="sys_normal_disable" />
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="6">
                                         <el-form-item label="状态" prop="status">
                                             <y-radio v-model="form.status" :options="sys_normal_disable" />
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row :gutter="10">
+                                    <el-col :span="12">
+                                        <el-form-item label="所属产品" prop="product">
+                                            <y-select v-model="form.product" placeholder="请选择所属产品" :options="
+                                                props.operType === 'update'
+                                                    ? proxy.initOptions(form.product, form.product_name)
+                                                    : []
+                                            " :getOptions="listProduct" @change="changeProductOptions" />
+                                        </el-form-item>
+                                    </el-col>
+                                    <el-col :span="12">
+                                        <el-form-item label="所属模块" prop="module">
+                                            <y-select v-model="form.module" placeholder="请选择所属模块" :options="
+                                                props.operType === 'update'
+                                                    ? proxy.initOptions(form.module, form.module_name)
+                                                    : []
+                                            " :getOptions="listModule" :params="queryParams" />
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
@@ -143,11 +168,11 @@ const data = reactive({
         status: [
             { required: true, message: "用例状态不能为空", trigger: "blur" },
         ],
-        protocol: [
-            { required: true, message: "协议类型不能为空", trigger: "blur" },
+        product: [
+            { required: true, message: "所属产品不能为空", trigger: "blur" },
         ],
-        field: [
-            { required: true, message: "协议字段不能为空", trigger: "blur" },
+        module: [
+            { required: true, message: "所属模块不能为空", trigger: "blur" },
         ],
     },
 });
