@@ -118,7 +118,17 @@ class ProtocolField(CoreModel):
 
 
 class ProtocolCase(CoreModel):
+    module = models.ForeignKey(
+        to='pms.Module',
+        related_name="sms_pcase_mod",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="模块信息",
+        help_text="模块信息"
+    )
     field = models.ForeignKey(
+        null=True,
+        blank=True,
         to='ProtocolField',
         related_name="sms_pcase_field",
         on_delete=models.CASCADE,
@@ -126,11 +136,17 @@ class ProtocolCase(CoreModel):
         verbose_name="协议字段",
         help_text="协议字段"
     )
-    number = models.CharField(
+    name = models.CharField(
         unique=True,
         max_length=256,
-        verbose_name="用例编号",
-        help_text="用例编号"
+        verbose_name="用例名称",
+        help_text="用例名称"
+    )
+    type = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="用例类型",
+        help_text="用例类型"
     )
     pcap = models.CharField(
         null=True,

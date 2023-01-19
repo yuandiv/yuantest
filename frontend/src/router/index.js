@@ -270,20 +270,6 @@ export const dynamicRoutes = [
       }
     ]
   },
-  {
-    path: '/sms/protocol-test',
-    component: Layout,
-    hidden: true,
-    permissions: ['sms:prototest:list'],
-    children: [
-      {
-        path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/protocol/test'),
-        name: 'ProtocolTest',
-        meta: { title: '协议测试', activeMenu: '/sms/protocol' }
-      }
-    ]
-  },
 ];
 
 const router = createRouter({

@@ -11,7 +11,7 @@
 </template>
 
 <script setup name="StepsDefaultInfo">
-import StepInfo from "./StepsProto/StepInfo";
+import StepInfo from "./StepInfo";
 
 const open = ref(false);
 const title = ref("");

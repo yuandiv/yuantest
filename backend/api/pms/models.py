@@ -29,7 +29,7 @@ class Product(CoreModel):
         help_text="产品编号"
     )
     type = models.CharField(
-        max_length=128,
+        max_length=50,
         default="0",
         verbose_name="产品类型",
         help_text="产品类型"

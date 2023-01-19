@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from api.sms.protocol.serializers import *
+from api.utils.json_response import JsonResponse
 from api.sms.models import ProtocolType, ProtocolField, ProtocolCase
 from rest_framework.decorators import action
 from api.utils.viewset import CustomModelViewSet
 from api.sms.protocol.filter import FieldFilter
+import pyshark
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -71,3 +73,13 @@ class ProtocolCaseViewSet(CustomModelViewSet):
     #                       '字段描述', '过滤条件', '字段示例', '是否解析', '是否通联', '是否筛选', '备注']
     # export_serializer_class = ProtocolFieldExportSerializer
     # filter_class = FieldFilter
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def send_pcap(self, request, *args, **kwargs):
+        cap = pyshark.FileCapture(input_file=None, keep_packets=True, display_filter=None, only_summaries=False,
+                 decryption_key=None, encryption_type="wpa-pwk", decode_as=None,
+                 disable_protocol=None, tshark_path=None, override_prefs=None,
+                 use_json=False, use_ek=False,
+                 output_file=None, include_raw=False, eventloop=None, custom_parameters=None,
+                 debug=False)
+        return JsonResponse(data=cap, msg="发送成功")

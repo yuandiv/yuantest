@@ -29,14 +29,14 @@
             </template>
         </el-table-column>
         <!-- 步骤编辑对话框 -->
-        <binding ref="stepBindingRef" :id="id" v-model="open" :title="title" @submited="submited"
+        <step-binding ref="stepBindingRef" :id="id" v-model="open" :title="title" @submited="submited"
             @close="open = false" />
     </el-table>
     <el-button icon="ArrowDownBold" class="mt-4" style="width: 100%" @click="handleAddStep">添加步骤</el-button>
 </template>
 
 <script setup name="Steps">
-import Binding from "./Binding";
+import StepBinding from "./StepBinding";
 
 const { proxy } = getCurrentInstance();
 

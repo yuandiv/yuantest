@@ -16,15 +16,22 @@
                     <el-card>
                         <el-tabs v-model="reqTabsActive" class="demo-tabs">
                             <el-tab-pane label="详情" name="base">
+                                <el-row >
+                                    <el-col>
+                                        <el-form-item label="用例名称" prop="name">
+                                            <el-input v-model="form.name" placeholder="请输入用例名称" />
+                                        </el-form-item>
+                                    </el-col>                                   
+                                </el-row>
                                 <el-row :gutter="10">
                                     <el-col :span="12">
-                                        <el-form-item label="用例编号" prop="number">
-                                            <el-input v-model="form.number" placeholder="请输入用例编号" />
+                                        <el-form-item label="用例类型" prop="type">
+                                            <y-select v-model="form.type" :options="sms_protocase_type" />
                                         </el-form-item>
                                     </el-col>
-                                    <el-col :span="6">
-                                        <el-form-item label="单字段" prop="status">
-                                            <y-radio v-model="form.type" :options="sys_yes_no" />
+                                    <el-col :span="12">
+                                        <el-form-item label="状态" prop="status">
+                                            <y-radio v-model="form.status" :options="sys_normal_disable" />
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
@@ -76,6 +83,13 @@
                                 </el-row>
                                 <el-row>
                                     <el-col>
+                                        <el-form-item label="期望值" prop="exp">
+                                            <el-input v-model="form.exp" type="textarea" placeholder="请输入期望值" />
+                                        </el-form-item>
+                                    </el-col>
+                                </el-row>
+                                <el-row>
+                                    <el-col>
                                         <el-form-item label="规则文件" prop="rule">
                                             <el-input v-model="form.rule" placeholder="请输入规则文件路径" />
                                         </el-form-item>
@@ -104,11 +118,6 @@
                             </el-tab-pane>
                             <el-tab-pane label="前置" name="reqPre">研发中</el-tab-pane>
                             <el-tab-pane label="后置" name="reqReal">研发中</el-tab-pane>
-                            <el-tab-pane label="预期" name="reqExp">
-                                <el-form-item label="期望值" prop="exp">
-                                    <el-input v-model="form.exp" placeholder="请输入期望值" />
-                                </el-form-item>
-                            </el-tab-pane>
                             <el-tab-pane label="设置" name="setting">研发中</el-tab-pane>
                         </el-tabs>
                     </el-card>
@@ -143,7 +152,7 @@ import { listType } from "@/api/sms/protocol/type";
 import { listField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
+const { sms_protocase_type, sys_normal_disable } = proxy.useDict("sms_protocase_type", "sys_normal_disable");
 
 const emit = defineEmits(['submited', 'close'])
 
@@ -154,15 +163,17 @@ const resTabsActive = ref('packet');
 const data = reactive({
     form: {},
     queryParams: {
+        product: undefined,
+        module: undefined,
         protocol: undefined,
         field: undefined,
-        number: undefined,
+        name: undefined,
         status: undefined,
         page: 1,
         limit: 10,
     },
     rules: {
-        number: [{ required: true, message: "用例编号不能为空", trigger: "blur" }],
+        name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
         status: [
             { required: true, message: "用例状态不能为空", trigger: "blur" },
         ],
@@ -212,7 +223,7 @@ function open() {
 /** 重置Form方法 */
 function reset() {
     form.value = {
-        type: "N",
+        type: "0",
         status: "0",
     };
     proxy.resetForm("addRef");

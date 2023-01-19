@@ -3,14 +3,19 @@
         <div v-if="showToolBar">
             <!--对象搜索-->
             <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
-                <el-form-item label="字段名称" prop="protocol">
-                    <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listField" />
-                </el-form-item>
                 <el-form-item label="用例名称" prop="name">
-                    <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
+                    <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item label="状态" prop="status">
-                    <y-select v-model="queryParams.status" placeholder="字段状态" :options="sys_normal_disable" />
+                <el-form-item label="协议名称" prop="protocol">
+                    <y-select v-model="queryParams.module" placeholder="请选择协议名称" :getOptions="listType"
+                        :params="queryParams" />
+                </el-form-item>
+                <el-form-item label="字段名称" prop="field">
+                    <y-select v-model="queryParams.field" placeholder="请选择字段名称" :getOptions="listField"
+                        :params="queryParams" />
+                </el-form-item>
+                <el-form-item label="类型" prop="status">
+                    <y-select v-model="queryParams.type" placeholder="字段状态" :options="sms_protocase_type" />
                 </el-form-item>
                 <el-form-item>
                     <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -54,16 +59,21 @@
                     {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
                 </template>
             </el-table-column>
-            <el-table-column label="用例编号" align="center" prop="number" v-if="columns[0].visible" sortable />
-            <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[1].visible" sortable />
-            <el-table-column label="字段名称" align="center" prop="field_name" v-if="columns[1].visible" sortable />
-            <el-table-column label="期望值" align="center" prop="exp" v-if="columns[2].visible" sortable />
-            <el-table-column label="状态" align="center" prop="status" v-if="columns[11].visible" sortable>
+            <el-table-column label="用例名称" align="center" prop="name" v-if="columns[0].visible" sortable />
+            <el-table-column label="用例类型" align="center" prop="type" v-if="columns[1].visible" sortable>
+                <template #default="scope">
+                    <dict-tag :options="sms_protocase_type" :value="scope.row.type" />
+                </template>
+            </el-table-column>
+            <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[2].visible" sortable />
+            <el-table-column label="字段名称" align="center" prop="field_name" v-if="columns[3].visible" sortable />
+            <el-table-column label="期望值" align="center" prop="exp" v-if="columns[4].visible" sortable />
+            <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
                 <template #default="scope">
                     <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[12].visible" sortable
+            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable
                 width="160">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -73,10 +83,10 @@
                 class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
-                        v-hasPermi="['sms:protocol:edit']">
+                        v-hasPermi="['sms:protocase:edit']">
                         修改</el-button>
                     <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                        v-hasPermi="['sms:protocol:remove']">删除</el-button>
+                        v-hasPermi="['sms:protocase:remove']">删除</el-button>
                 </template>
             </el-table-column>
         </el-table>
@@ -122,6 +132,7 @@
 
 <script setup name="ProtocolCase">
 import { getToken, tokenKey } from "@/utils/auth";
+import { listType } from "@/api/sms/protocol/type";
 import { listField } from "@/api/sms/protocol/field";
 import {
     listCase,
@@ -133,8 +144,8 @@ import {
 import AuCase from "./AuCase"
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no, sys_normal_disable } = proxy.useDict(
-    "sys_yes_no",
+const { sms_protocase_type, sys_normal_disable } = proxy.useDict(
+    "sms_protocase_type",
     "sys_normal_disable"
 );
 
@@ -173,27 +184,22 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-    { key: 0, label: `协议名称`, visible: true },
-    { key: 1, label: `字段名称`, visible: true },
-    { key: 2, label: `字段描述`, visible: true },
-    { key: 3, label: `SDX别名`, visible: true },
-    { key: 4, label: `字段类型`, visible: false },
-    { key: 5, label: `字段长度`, visible: false },
-    { key: 6, label: `过滤条件`, visible: false },
-    { key: 7, label: `是否解析`, visible: true },
-    { key: 8, label: `是否通联`, visible: true },
-    { key: 9, label: `是否筛选`, visible: true },
-    { key: 10, label: `用例统计`, visible: true },
-    { key: 11, label: `状态`, visible: true },
-    { key: 12, label: `创建时间`, visible: true },
+    { key: 0, label: `用例名称`, visible: true },
+    { key: 1, label: `用例类型`, visible: true },
+    { key: 2, label: `协议名称`, visible: false },
+    { key: 3, label: `字段名称`, visible: false },
+    { key: 4, label: `期望值`, visible: true },
+    { key: 5, label: `状态`, visible: true },
+    { key: 6, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
     queryParams: {
+        module: undefined,
         protocol: undefined,
+        field: undefined,
         name: undefined,
-        sdx: undefined,
-        desc: undefined,
+        type: undefined,
         status: undefined,
         page: 1,
         limit: 10,

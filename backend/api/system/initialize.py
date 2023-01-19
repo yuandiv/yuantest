@@ -2409,10 +2409,63 @@ class Initialize(CoreInitialize):
 
     def init_dict_sms(self):
         dict_type = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "协议测试类型",
+                "type": "sms_protocase_type",
+                "remark": "协议测试类型列表"
+            },
         ]
         dict_data = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_protocase_type",
+                "sort": 1,
+                "label": "单字段",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "单字段测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_protocase_type",
+                "sort": 2,
+                "label": "组合",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "组合测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_protocase_type",
+                "sort": 3,
+                "label": "场景",
+                "value": "2",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "场景测试"
+            },
         ]
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")
@@ -3343,6 +3396,21 @@ class Initialize(CoreInitialize):
                 "perms": "pms:product:list",
                 "parent_id": pms,
                 "sort": 1,
+            }, 
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "模块信息",
+                "type": "C",
+                "icon": "module",
+                "path": "module",
+                "component": "pms/module/index",
+                "perms": "pms:module:list",
+                "parent_id": pms,
+                "sort": 2,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3356,21 +3424,6 @@ class Initialize(CoreInitialize):
                 "path": "version",
                 "component": "pms/version/index",
                 "perms": "pms:version:list",
-                "parent_id": pms,
-                "sort": 2,
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "模块信息",
-                "type": "C",
-                "icon": "module",
-                "path": "module",
-                "component": "pms/module/index",
-                "perms": "pms:module:list",
                 "parent_id": pms,
                 "sort": 3,
             },
@@ -3714,8 +3767,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 
