@@ -68,13 +68,7 @@
         </template>
       </el-table-column>
       <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[0].visible" sortable />
-      <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable>
-        <template #default="scope">
-          <router-link :to="'/sms/protocol-test/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.name }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
+      <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable />
       <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[2].visible" sortable />
       <el-table-column label="SDX别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />
       <el-table-column label="字段类型" align="center" prop="type" v-if="columns[4].visible" sortable />
@@ -180,7 +174,7 @@ const open = ref(false);
 const title = ref("");
 const loading = ref(true);
 const operType = ref("add");
-const showSearch = ref(true);
+const showSearch = ref(false);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);

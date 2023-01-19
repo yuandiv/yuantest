@@ -207,7 +207,6 @@ const { queryParams } = toRefs(data);
 
 /** 查询接口列表 */
 function getList() {
-  console.log('开始查找')
   loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;

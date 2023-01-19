@@ -14,7 +14,7 @@
             <splitpanes class="default-theme" horizontal>
                 <pane>
                     <el-card>
-                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+                        <el-tabs v-model="reqTabsActive" class="demo-tabs">
                             <el-tab-pane label="详情" name="base">
                                 <el-row :gutter="10">
                                     <el-col :span="12">
@@ -23,13 +23,8 @@
                                         </el-form-item>
                                     </el-col>
                                     <el-col :span="6">
-                                        <el-form-item label="类型" prop="status">
-                                            <y-radio v-model="form.status" :options="sys_normal_disable" />
-                                        </el-form-item>
-                                    </el-col>
-                                    <el-col :span="6">
-                                        <el-form-item label="状态" prop="status">
-                                            <y-radio v-model="form.status" :options="sys_normal_disable" />
+                                        <el-form-item label="单字段" prop="status">
+                                            <y-radio v-model="form.type" :options="sys_yes_no" />
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
@@ -53,7 +48,7 @@
                                         </el-form-item>
                                     </el-col>
                                 </el-row>
-                                <el-row :gutter="10">
+                                <el-row v-if="form.type === 'Y'" :gutter="10">
                                     <el-col :span="12">
                                         <el-form-item label="协议名称" prop="protocol">
                                             <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
@@ -120,12 +115,9 @@
                 </pane>
                 <pane v-if="response">
                     <el-card>
-                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-                            <el-tab-pane label="响应体" name="resBody">响应体</el-tab-pane>
-                            <el-tab-pane label="Cookie" name="resCookie">Cookie</el-tab-pane>
-                            <el-tab-pane label="响应头" name="resHeader">响应头</el-tab-pane>
-                            <el-tab-pane label="控制台" name="console">控制台</el-tab-pane>
-                            <el-tab-pane label="原始内容" name="content">原始内容</el-tab-pane>
+                        <el-tabs v-model="resTabsActive" class="demo-tabs">
+                            <el-tab-pane label="Packet" name="packet">分组</el-tab-pane>
+                            <el-tab-pane label="数据" name="resCookie">数据</el-tab-pane>
                             <el-tab-pane label="执行结果" name="result">执行结果</el-tab-pane>
                         </el-tabs>
                     </el-card>
@@ -145,6 +137,8 @@
 <script setup name="AuCase">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
+import { listProduct } from "@/api/pms/product";
+import { listModule } from "@/api/pms/module";
 import { listType } from "@/api/sms/protocol/type";
 import { listField } from "@/api/sms/protocol/field";
 
@@ -152,6 +146,10 @@ const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
 
 const emit = defineEmits(['submited', 'close'])
+
+const response = ref(false);
+const reqTabsActive = ref('base');
+const resTabsActive = ref('packet');
 
 const data = reactive({
     form: {},
@@ -187,6 +185,17 @@ const props = defineProps({
     updateMethod: { type: Function, default: undefined },
 });
 
+/** 获取选中的产品对象信息 */
+function changeProductOptions(val) {
+    queryParams.value.product = val;
+    form.value.module = undefined;
+}
+
+/** 步骤详细对话框事件 */
+function handleSend() {
+    console.log('发送数据包')
+}
+
 /** 打开对话框事件 */
 function open() {
     switch (props.operType) {
@@ -203,11 +212,11 @@ function open() {
 /** 重置Form方法 */
 function reset() {
     form.value = {
+        type: "N",
         status: "0",
     };
     proxy.resetForm("addRef");
 }
-
 
 /** 提交按钮事件 */
 function submit() {
@@ -226,13 +235,6 @@ function submit() {
             }
         }
     });
-}
-
-/** 步骤详细对话框事件 */
-function handleUpdateStep(row) {
-    step.value = row
-    open.value = true
-    title.value = "修改步骤"
 }
 
 /** submited事件 */

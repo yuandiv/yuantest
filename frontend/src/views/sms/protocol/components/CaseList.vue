@@ -1,52 +1,54 @@
 <template>
     <div>
-        <!--对象搜索-->
-        <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
-            <el-form-item label="字段名称" prop="protocol">
-                <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listField" />
-            </el-form-item>
-            <el-form-item label="用例名称" prop="name">
-                <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
-            </el-form-item>
-            <el-form-item label="状态" prop="status">
-                <y-select v-model="queryParams.status" placeholder="字段状态" :options="sys_normal_disable" />
-            </el-form-item>
-            <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-            </el-form-item>
-        </el-form>
+        <div v-if="showToolBar">
+            <!--对象搜索-->
+            <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
+                <el-form-item label="字段名称" prop="protocol">
+                    <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listField" />
+                </el-form-item>
+                <el-form-item label="用例名称" prop="name">
+                    <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
+                </el-form-item>
+                <el-form-item label="状态" prop="status">
+                    <y-select v-model="queryParams.status" placeholder="字段状态" :options="sys_normal_disable" />
+                </el-form-item>
+                <el-form-item>
+                    <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+                    <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                </el-form-item>
+            </el-form>
 
-        <!--对象操作-->
-        <el-row :gutter="10" class="mb8">
-            <el-col :span="1.5">
-                <el-button type="primary" plain icon="Plus" @click="handleAdd"
-                    v-hasPermi="['sms:protocol:add']">新增</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-                    v-hasPermi="['sms:protocol:edit']">修改</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-                    v-hasPermi="['sms:protocol:remove']">删除</el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button type="warning" plain icon="Upload" @click="handleImport"
-                    v-hasPermi="['sms:protocol:import']">导入
-                </el-button>
-            </el-col>
-            <el-col :span="1.5">
-                <el-button type="warning" plain icon="Download" @click="handleExport"
-                    v-hasPermi="['sms:protocol:export']">导出
-                </el-button>
-            </el-col>
-            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
-        </el-row>
-
+            <!--对象操作-->
+            <el-row :gutter="10" class="mb8">
+                <el-col :span="1.5">
+                    <el-button type="primary" plain icon="Plus" @click="handleAdd"
+                        v-hasPermi="['sms:protocol:add']">新增</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
+                        v-hasPermi="['sms:protocol:edit']">修改</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+                        v-hasPermi="['sms:protocol:remove']">删除</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button type="warning" plain icon="Upload" @click="handleImport"
+                        v-hasPermi="['sms:protocol:import']">导入
+                    </el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button type="warning" plain icon="Download" @click="handleExport"
+                        v-hasPermi="['sms:protocol:export']">导出
+                    </el-button>
+                </el-col>
+                <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+            </el-row>
+        </div>
         <!--对象列表-->
-        <el-table v-loading="loading" row-key="id" :data="fieldList" @selection-change="handleSelectionChange" border>
-            <el-table-column type="selection" width="50" align="center" reserve-selection />
+        <el-table v-loading="loading" row-key="id" :data="fieldList" @current-change="handleCurrentChange"
+            @selection-change="handleSelectionChange" border highlight-current-row>
+            <el-table-column v-if="showSelection" type="selection" width="50" align="center" reserve-selection />
             <el-table-column label="序号" width="100" align="center" type="index">
                 <template #default="scope">
                     {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
@@ -67,7 +69,8 @@
                     <span>{{ parseTime(scope.row.create_time) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="操作" align="center" width="150" class-name="small-padding fixed-width">
+            <el-table-column v-if="showToolBar" label="操作" align="center" width="150"
+                class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
                         v-hasPermi="['sms:protocol:edit']">
@@ -140,9 +143,12 @@ const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
-const loading = ref(true);
+const loading = ref(false);
 const operType = ref("add");
 const showSearch = ref(false);
+const showToolBar = ref(true);
+const showSelection = ref(true);
+const currentRow = ref({});
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
@@ -214,13 +220,18 @@ function handleSelectionChange(selection) {
     multiple.value = !selection.length;
 };
 
+/** 单选框选中字段 */
+function handleCurrentChange(selection) {
+    currentRow.value = selection
+};
+
 /** 搜索按钮操作 */
 function handleQuery(params = {}) {
-  if (params.value) {
-    queryParams.value = params.value
-  }
-  queryParams.value.page = 1;
-  getList();
+    if (params.value) {
+        queryParams.value = params.value
+    }
+    queryParams.value.page = 1;
+    getList();
 }
 
 /** 重置按钮操作 */
@@ -320,6 +331,9 @@ function submited() {
 
 /** Expose方法 */
 defineExpose({
-  handleQuery,
+    handleQuery,
+    showToolBar,
+    showSelection,
+    currentRow
 });
 </script>

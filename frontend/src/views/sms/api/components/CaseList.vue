@@ -216,11 +216,11 @@ function handleSelectionChange(selection) {
 
 /** 搜索按钮操作 */
 function handleQuery(params = {}) {
-  if (params.value) {
-    queryParams.value = params.value
-  }
-  queryParams.value.page = 1;
-  getList();
+    if (params.value) {
+        queryParams.value = params.value
+    }
+    queryParams.value.page = 1;
+    getList();
 }
 
 /** 重置按钮操作 */
@@ -320,6 +320,6 @@ function submited() {
 
 /** Expose方法 */
 defineExpose({
-  handleQuery,
+    handleQuery,
 });
 </script>

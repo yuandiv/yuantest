@@ -19,7 +19,7 @@
             <splitpanes class="default-theme" horizontal>
                 <pane>
                     <el-card>
-                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+                        <el-tabs v-model="reqTabsActive">
                             <el-tab-pane label="详情" name="base">
                                 <el-row :gutter="10">
                                     <el-col :span="12">
@@ -76,7 +76,7 @@
                 </pane>
                 <pane v-if="response">
                     <el-card>
-                        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+                        <el-tabs v-model="resTabsActive">
                             <el-tab-pane label="响应体" name="resBody">响应体</el-tab-pane>
                             <el-tab-pane label="Cookie" name="resCookie">Cookie</el-tab-pane>
                             <el-tab-pane label="响应头" name="resHeader">响应头</el-tab-pane>
@@ -107,9 +107,11 @@ import { listModule } from "@/api/pms/module";
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
-const response = ref(false)
-
 const emit = defineEmits(['submited', 'close'])
+
+const response = ref(false);
+const reqTabsActive = ref('base');
+const resTabsActive = ref('resBody');
 
 const data = reactive({
     form: {},
@@ -119,8 +121,9 @@ const data = reactive({
         name: undefined,
     },
     rules: {
-        name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
-        desc: [{ required: true, message: "协议类型不能为空", trigger: "blur" }],
+        name: [{ required: true, message: "接口名称不能为空", trigger: "blur" }],
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
     }
 });
 

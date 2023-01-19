@@ -102,7 +102,6 @@
       :updateMethod="updateType" @submited="submited" @close="open = false">
     </au-proto>
 
-
     <!-- 导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
       <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
@@ -203,7 +202,6 @@ const { queryParams } = toRefs(data);
 
 /** 查询协议类型列表 */
 function getList() {
-  console.log('开始查找')
   loading.value = true;
   listType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;
