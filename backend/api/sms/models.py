@@ -118,6 +118,14 @@ class ProtocolField(CoreModel):
 
 
 class ProtocolCase(CoreModel):
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_pcase_product",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="产品信息",
+        help_text="产品信息"
+    )
     module = models.ForeignKey(
         to='pms.Module',
         related_name="sms_pcase_mod",
@@ -125,6 +133,16 @@ class ProtocolCase(CoreModel):
         db_constraint=False,
         verbose_name="模块信息",
         help_text="模块信息"
+    )
+    protocol = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='ProtocolType',
+        related_name="sms_pcase_type",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议类型",
+        help_text="协议类型"
     )
     field = models.ForeignKey(
         null=True,
@@ -137,7 +155,6 @@ class ProtocolCase(CoreModel):
         help_text="协议字段"
     )
     name = models.CharField(
-        unique=True,
         max_length=256,
         verbose_name="用例名称",
         help_text="用例名称"

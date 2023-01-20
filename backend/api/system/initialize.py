@@ -3396,7 +3396,7 @@ class Initialize(CoreInitialize):
                 "perms": "pms:product:list",
                 "parent_id": pms,
                 "sort": 1,
-            }, 
+            },
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
@@ -3582,9 +3582,9 @@ class Initialize(CoreInitialize):
                 "name": "协议测试",
                 "type": "C",
                 "icon": "test",
-                "path": "test",
-                "component": "sms/protocol/test",
-                "perms": "sms:prototest:list",
+                "path": "case",
+                "component": "sms/protocol/case",
+                "perms": "sms:protocase:list",
                 "parent_id": sms_protocol,
                 "sort": 2,
             },
@@ -3629,9 +3629,9 @@ class Initialize(CoreInitialize):
                 "name": "接口测试",
                 "type": "C",
                 "icon": "test",
-                "path": "test",
-                "component": "sms/api/test",
-                "perms": "sms:apitest:list",
+                "path": "case",
+                "component": "sms/api/case",
+                "perms": "sms:apicase:list",
                 "parent_id": sms_api,
                 "sort": 1,
             },
@@ -3767,8 +3767,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        # self.init_role()
-        # self.init_users()
+        self.init_role()
+        self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

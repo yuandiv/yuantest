@@ -14,8 +14,8 @@
                     <y-select v-model="queryParams.field" placeholder="请选择字段名称" :getOptions="listField"
                         :params="queryParams" />
                 </el-form-item>
-                <el-form-item label="类型" prop="status">
-                    <y-select v-model="queryParams.type" placeholder="字段状态" :options="sms_protocase_type" />
+                <el-form-item label="用例类型" prop="status">
+                    <y-select v-model="queryParams.type" placeholder="请选择用例类型" :options="sms_protocase_type" />
                 </el-form-item>
                 <el-form-item>
                     <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -28,6 +28,10 @@
                 <el-col :span="1.5">
                     <el-button type="primary" plain icon="Plus" @click="handleAdd"
                         v-hasPermi="['sms:protocol:add']">新增</el-button>
+                </el-col>
+                <el-col :span="1.5">
+                    <el-button type="primary" plain icon="Position" :disabled="single" @click="handleTest"
+                        v-hasPermi="['sms:protocol:test']">测试</el-button>
                 </el-col>
                 <el-col :span="1.5">
                     <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
@@ -51,7 +55,7 @@
             </el-row>
         </div>
         <!--对象列表-->
-        <el-table v-loading="loading" row-key="id" :data="fieldList" @current-change="handleCurrentChange"
+        <el-table v-loading="loading" row-key="id" :data="caseList" @current-change="handleCurrentChange"
             @selection-change="handleSelectionChange" border highlight-current-row>
             <el-table-column v-if="showSelection" type="selection" width="50" align="center" reserve-selection />
             <el-table-column label="序号" width="100" align="center" type="index">
@@ -97,8 +101,10 @@
 
         <!-- 添加或修改对话框 -->
         <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getCase" :addMethod="addCase"
-            :updateMethod="updateCase" @submited="submited" @close="open = false">
-        </au-case>
+            :updateMethod="updateCase" @submited="submited" @close="open = false" />
+
+        <runner :id="id" v-model="openRunner" :title="title" :getMethod="getCase" :addMethod="addCase"
+            :updateMethod="updateCase" @submited="submited" @close="openRunner = false" />
 
         <!--导入对话框 -->
         <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -112,7 +118,7 @@
                 <template #tip>
                     <div class="el-upload__tip text-center">
                         <div class="el-upload__tip">
-                            <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的字段数据
+                            <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的用例数据
                         </div>
                         <span>仅允许导入xls、xlsx格式文件。</span>
                         <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
@@ -142,6 +148,7 @@ import {
     updateCase,
 } from "@/api/sms/protocol/case";
 import AuCase from "./AuCase"
+import Runner from "./Runner"
 
 const { proxy } = getCurrentInstance();
 const { sms_protocase_type, sys_normal_disable } = proxy.useDict(
@@ -153,6 +160,7 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
+const openRunner = ref(false);
 const title = ref("");
 const loading = ref(false);
 const operType = ref("add");
@@ -163,23 +171,23 @@ const currentRow = ref({});
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const fieldList = ref([]);
+const caseList = ref([]);
 const dateRange = ref([]);
 
-/*** 字段导入参数 */
+/*** 用例导入参数 */
 const upload = reactive({
-    // 是否显示弹出层（字段导入）
+    // 是否显示弹出层（用例导入）
     open: false,
-    // 弹出层标题（字段导入）
+    // 弹出层标题（用例导入）
     title: "",
     // 是否禁用上传
     isUploading: false,
-    // 是否更新已经存在的字段数据
+    // 是否更新已经存在的用例数据
     updateSupport: 0,
     // 设置上传的请求头部
     headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
     // 上传的地址
-    url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import",
+    url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/case/import",
 });
 
 // 列显隐信息
@@ -195,6 +203,7 @@ const columns = ref([
 
 const data = reactive({
     queryParams: {
+        product: undefined,
         module: undefined,
         protocol: undefined,
         field: undefined,
@@ -208,17 +217,17 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-/** 查询协议字段列表 */
+/** 查询协议用例列表 */
 function getList() {
     loading.value = true;
-    listCase(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
-        fieldList.value = response.data;
-        total.value = response.total;
+    listCase(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+        caseList.value = res.data;
+        total.value = res.total;
         loading.value = false;
     });
 };
 
-/** 多选框选中字段 */
+/** 多选框选中用例 */
 function handleSelectionChange(selection) {
     ids.value = selection.map((item) => item.id);
     idsn.value = selection.map((item) => item.name);
@@ -226,7 +235,7 @@ function handleSelectionChange(selection) {
     multiple.value = !selection.length;
 };
 
-/** 单选框选中字段 */
+/** 单选框选中用例 */
 function handleCurrentChange(selection) {
     currentRow.value = selection
 };
@@ -253,6 +262,13 @@ function handleAdd() {
     title.value = "添加用例";
 };
 
+/** 测试按钮操作 */
+function handleTest(row) {
+    id.value = row.id || ids.value;
+    openRunner.value = true;
+    title.value = "协议测试";
+}
+
 /** 修改按钮操作 */
 function handleEdit(row) {
     id.value = row.id || ids.value;
@@ -266,7 +282,7 @@ function handleDelete(row) {
     ids.value = row.id || ids.value;
     idsn.value = row.name || idsn.value;
     proxy.$modal
-        .confirm('是否确认删除字段名称为"' + idsn.value + '"的字段项？')
+        .confirm('是否确认删除用例名称为"' + idsn.value + '"的用例项？')
         .then(function () {
             return delCase(ids.value);
         })
@@ -281,7 +297,7 @@ function handleDelete(row) {
 
 /** 导入按钮操作 */
 function handleImport() {
-    upload.title = "字段导入";
+    upload.title = "用例导入";
     upload.open = true;
 };
 
@@ -300,13 +316,13 @@ const handleFileUploadProgress = (event, file, fileList) => {
 };
 
 /** 文件上传成功处理 */
-const handleFileSuccess = (response, file, fileList) => {
+const handleFileSuccess = (res, file, fileList) => {
     upload.open = false;
     upload.isUploading = false;
     proxy.$refs["uploadRef"].handleRemove(file);
     proxy.$alert(
         "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-        response.msg +
+        res.msg +
         "</div>",
         "导入结果",
         { dangerouslyUseHTMLString: true }
@@ -322,7 +338,7 @@ function submitFileForm() {
 /** 导出按钮操作 */
 function handleExport() {
     proxy.download(
-        "sms/protocol/field/export",
+        "sms/protocol/case/export",
         {
             ids,
         },

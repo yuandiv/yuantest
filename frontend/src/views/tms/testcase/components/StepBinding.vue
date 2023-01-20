@@ -38,7 +38,7 @@ function submit() {
   if (binding) {
     step.value = {
       id: props.id,
-      step: binding.number,
+      step: binding.name,
       exp: binding.exp,
       binding: binding
     }

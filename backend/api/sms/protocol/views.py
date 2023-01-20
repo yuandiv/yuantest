@@ -64,8 +64,6 @@ class ProtocolCaseViewSet(CustomModelViewSet):
     serializer_class = ProtocolCaseSerializer
     create_serializer_class = ProtocolCaseCreateUpdateSerializer
     update_serializer_class = ProtocolCaseCreateUpdateSerializer
-    # create_serializer_class = ProtocolFieldCreateUpdateSerializer
-    # update_serializer_class = ProtocolFieldCreateUpdateSerializer
     # import_field_dict = {'protocol': '协议名称', 'name': '字段名称', 'sdx': 'SDX别名', 'type': '字段类型', 'length': '字段长度',
     #                      'desc': '字段描述', 'tshark': '过滤条件', 'demo': '字段示例', 'isjx': '是否解析', 'istl': '是否通联', 'issx': '是否筛选', 'remark': '备注'}
     # import_serializer_class = ProtocolFieldImportSerializer
@@ -77,9 +75,9 @@ class ProtocolCaseViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=False, permission_classes=[])
     def send_pcap(self, request, *args, **kwargs):
         cap = pyshark.FileCapture(input_file=None, keep_packets=True, display_filter=None, only_summaries=False,
-                 decryption_key=None, encryption_type="wpa-pwk", decode_as=None,
-                 disable_protocol=None, tshark_path=None, override_prefs=None,
-                 use_json=False, use_ek=False,
-                 output_file=None, include_raw=False, eventloop=None, custom_parameters=None,
-                 debug=False)
+                                  decryption_key=None, encryption_type="wpa-pwk", decode_as=None,
+                                  disable_protocol=None, tshark_path=None, override_prefs=None,
+                                  use_json=False, use_ek=False,
+                                  output_file=None, include_raw=False, eventloop=None, custom_parameters=None,
+                                  debug=False)
         return JsonResponse(data=cap, msg="发送成功")
