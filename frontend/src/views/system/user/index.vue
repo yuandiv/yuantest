@@ -197,7 +197,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="备注">
-              <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+              <md-editor v-model="form.remark" placeholder="请输入备注信息" />
             </el-form-item>
           </el-col>
         </el-row>

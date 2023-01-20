@@ -52,8 +52,7 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="备注" prop="remark">
-                        <!-- <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input> -->
-                        <BasicEditor v-model="form.remark" />
+                        <md-editor v-model="form.remark" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -69,7 +68,6 @@
 </template>
   
 <script setup name="AuDevice">
-import BasicEditor from "@/components/BasicEditor";
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
 
@@ -98,7 +96,7 @@ const data = reactive({
 const { form, rules } = toRefs(data);
 
 const props = defineProps({
-    id: { type: Number, default: null },
+    id: { type: String, default: undefined },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },

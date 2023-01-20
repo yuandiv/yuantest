@@ -138,11 +138,11 @@
         </el-row>
 
         <el-form-item label="场景描述" prop="desc">
-          <el-input v-model="form.desc" type="textarea" placeholder="请输入场景描述"></el-input>
+          <md-editor v-model="form.desc" placeholder="请输入场景描述" />
         </el-form-item>
 
         <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+          <md-editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

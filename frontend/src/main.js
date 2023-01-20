@@ -42,7 +42,7 @@ import TreeSelect from '@/components/TreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 // 文本编辑器组件
-import BasicEditor from "@/components/BasicEditor"
+import MdEditor from "@/components/MdEditor"
 // 文本编辑器组件
 import YDialog from "@/components/YDialog"
 // 文本编辑器组件
@@ -72,7 +72,7 @@ app.component('FileUpload', FileUpload)
 app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
-app.component('BasicEditor', BasicEditor)
+app.component('MdEditor', MdEditor)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
