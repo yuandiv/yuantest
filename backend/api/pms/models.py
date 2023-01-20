@@ -34,12 +34,6 @@ class Product(CoreModel):
         verbose_name="产品类型",
         help_text="产品类型"
     )
-    desc = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="产品描述",
-        help_text="产品描述"
-    )
 
     class Meta:
         db_table = table_prefix + "pms_product"
@@ -101,12 +95,6 @@ class Version(CoreModel):
         verbose_name="下载地址",
         help_text="下载地址"
     )
-    desc = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="版本描述",
-        help_text="版本描述"
-    )
 
     class Meta:
         db_table = table_prefix + "pms_version"
@@ -151,12 +139,6 @@ class Module(CoreModel):
         max_length=128,
         verbose_name="模块名称",
         help_text="模块名称"
-    )
-    desc = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="模块描述",
-        help_text="模块描述"
     )
 
     class Meta:

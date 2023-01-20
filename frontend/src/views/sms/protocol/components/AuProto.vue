@@ -66,7 +66,8 @@ const data = reactive({
     },
     rules: {
         name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
-        desc: [{ required: true, message: "协议类型不能为空", trigger: "blur" }],
+        product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
     }
 });
 

@@ -23,8 +23,8 @@ class ProtocolType(CoreModel):
     desc = models.TextField(
         null=True,
         blank=True,
-        verbose_name="模块描述",
-        help_text="模块描述"
+        verbose_name="协议描述",
+        help_text="协议描述"
     )
 
     class Meta:
