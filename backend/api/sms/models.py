@@ -7,6 +7,14 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class ProtocolType(CoreModel):
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_ptype_pro",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="产品信息",
+        help_text="产品信息"
+    )
     module = models.ForeignKey(
         to='pms.Module',
         related_name="sms_ptype_mod",

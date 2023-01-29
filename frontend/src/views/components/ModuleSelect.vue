@@ -96,7 +96,6 @@ function changeProductOptions(val) {
     queryParams.value.product = val;
     queryParams.value.module = undefined;
     refreshTreeNodes();
-    emit('handleQuery', queryParams)
 }
 
 /** 查询部门下拉树结构 */
@@ -108,8 +107,7 @@ function initTreeNodes() {
                 initProductOptions.value = true;
             }
             queryParams.value.product = defaultProduct.value.id;
-            refreshTreeNodes(queryParams.value.product);
-            emit('handleQuery', queryParams)
+            refreshTreeNodes();
         } else {
             proxy.$modal.msgWarning("未查询到产品信息");
         }
@@ -126,6 +124,7 @@ function refreshTreeNodes() {
         moduleOptions.value = res.data;
         loadingTree.value = false;
     });
+    emit('handleQuery', queryParams)
 }
 
 /** 树节点单击事件 */
