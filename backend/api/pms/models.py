@@ -39,7 +39,7 @@ class Product(CoreModel):
         db_table = table_prefix + "pms_product"
         verbose_name = '产品对象信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-create_time',)
 
 
 """产品版本对象"""
@@ -100,7 +100,7 @@ class Version(CoreModel):
         db_table = table_prefix + "pms_version"
         verbose_name = '产品版本信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-create_time',)
 
 
 """产品模块对象"""
@@ -145,4 +145,4 @@ class Module(CoreModel):
         db_table = table_prefix + "pms_module"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-create_time',)

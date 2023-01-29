@@ -21,15 +21,6 @@
         <br />
         <el-card>
           <div class="card-header">
-            <h4><strong>模块描述</strong></h4>
-          </div>
-          <div class="card-body">
-            {{ form.desc }}
-          </div>
-        </el-card>
-        <br />
-        <el-card>
-          <div class="card-header">
             <h4><strong>备注信息</strong></h4>
           </div>
           <div class="card-body">

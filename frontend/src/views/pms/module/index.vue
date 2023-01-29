@@ -50,23 +50,21 @@
       </el-table-column>
       <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="模块描述" align="center" prop="desc" v-if="columns[3].visible" :show-overflow-tooltip="true"
-        sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[5].visible" sortable
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[7].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[6].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" align="center" width="200" class-name="small-padding fixed-width">
@@ -127,11 +125,10 @@ const columns = ref([
   { key: 0, label: `模块编号`, visible: false },
   { key: 1, label: `模块名称`, visible: true },
   { key: 2, label: `所属产品`, visible: true },
-  { key: 3, label: `模块描述`, visible: true },
-  { key: 4, label: `状态`, visible: true },
-  { key: 5, label: `创建人`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
-  { key: 7, label: `备注`, visible: false },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `创建人`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
+  { key: 6, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
