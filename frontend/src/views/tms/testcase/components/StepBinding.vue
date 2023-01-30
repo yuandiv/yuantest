@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
+  <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
     <el-card>
       <case-list ref="caseBindRef" />
     </el-card>

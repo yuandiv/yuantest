@@ -28,15 +28,12 @@ const toolbars = ref(
     'table',
     'mermaid',
     '-',
-    'preview',
-    'fullscreen',
-    '=',
     'revoke',
     'next',
-    'save',
     'catalog',
-    'pageFullscreen',
-    'htmlPreview',
+    'preview',
+    'fullscreen',
+
   ]
 )
 </script>

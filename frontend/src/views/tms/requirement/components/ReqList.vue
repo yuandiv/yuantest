@@ -107,7 +107,7 @@
                             @click="handleChange(scope.row)" v-hasPermi="['pms:req:change']">
                         </el-button>
                     </el-tooltip>
-                    <el-tooltip content="添加用例" placement="top">
+                    <el-tooltip content="关联用例" placement="top">
                         <el-button link type="primary" icon="Connection" @click="handleAddCase(scope.row)"
                             v-hasPermi="['pms:req:addcase']">
                         </el-button>
@@ -287,11 +287,11 @@ function handleChange(row) {
     operType.value = 'change'
 }
 
-/** 添加用例操作 */
+/** 关联用例操作 */
 function handleAddCase(row) {
     id.value = row.id || ids.value;
     openAdCase.value = true;
-    title.value = "添加用例";
+    title.value = "关联用例";
 }
 
 /** 关闭操作 */

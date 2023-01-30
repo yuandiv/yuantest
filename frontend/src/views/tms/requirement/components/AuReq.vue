@@ -1,5 +1,5 @@
 <template>
-    <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
+    <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col>
@@ -41,10 +41,7 @@
                 <el-col :span="12">
                     <el-form-item label="评审人" prop="reviewer">
                         <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
-                            props.operType === 'update'
-                                ? form.reviewer
-                                : []
-                        " :getOptions="listUser" multiple />
+                        props.operType === 'update' ? form.reviewer : []" :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -207,6 +204,7 @@ function submit(value, type) {
             if (form.value.id != undefined) {
                 // 修改修改后，进入评审状态
                 form.value.status = '1'
+                form.value.reviewer = proxy.formatOptions(form.value.reviewer)
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
                     submited()

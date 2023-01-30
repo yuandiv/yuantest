@@ -14,7 +14,7 @@
         </el-col>
         <el-col :span="1.5">
           <el-button type="primary" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:addcase']">
-            添加用例
+            关联用例
           </el-button>
         </el-col>
         <el-col :span="1.5">
@@ -214,10 +214,10 @@ function handleActive() {
   });
 }
 
-/** 添加用例操作 */
+/** 关联用例操作 */
 function handleAddCase() {
   openAdCase.value = true;
-  title.value = "添加用例";
+  title.value = "关联用例";
 }
 
 /** 修改操作 */

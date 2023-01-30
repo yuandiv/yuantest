@@ -111,7 +111,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改场景对话框 -->
-    <el-dialog :title="title" v-model="open" width="800px" append-to-body>
+    <el-dialog :title="title" v-model="open" width="1000px" append-to-body>
       <el-form ref="productRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :span="12">

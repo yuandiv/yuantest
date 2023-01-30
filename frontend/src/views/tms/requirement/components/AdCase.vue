@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close="emit('close')" width="800px" append-to-body>
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
     <el-form ref="addCaseRef" :model="form" size="default" label-width="120px">
       <el-row>
         <el-col :span="24">
@@ -89,11 +89,12 @@ function reset() {
 function submit() {
   proxy.$refs["addCaseRef"].validate((valid) => {
     if (valid) {
+      form.value.reviewer = proxy.formatOptions(form.value.reviewer)
       form.value.tcs = getCaseAllCheckedKeys();
       props.updateMethod(form.value).then((res) => {
-          proxy.$modal.msgSuccess("修改成功");
-          submited();
-        });
+        proxy.$modal.msgSuccess("修改成功");
+        submited();
+      });
     }
   });
 }

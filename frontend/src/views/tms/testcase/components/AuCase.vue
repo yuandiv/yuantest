@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
+  <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
     <el-form ref="auRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col>
