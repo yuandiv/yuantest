@@ -2,9 +2,14 @@
     <y-dialog @open="open" @close='emit("close")' width="800px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col>
+                <el-col :span="12">
                     <el-form-item label="协议名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入协议名称" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="状态" prop="status">
+                        <y-radio v-model="form.status" :options="sys_normal_disable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -28,12 +33,6 @@
                     </el-form-item>
                 </el-col>
             </el-row>
-            <el-form-item label="协议描述" prop="desc">
-                <el-input v-model="form.desc" placeholder="请输入协议描述" />
-            </el-form-item>
-            <el-form-item label="状态" prop="status">
-                <y-radio v-model="form.status" :options="sys_normal_disable" />
-            </el-form-item>
             <el-form-item label="备注" prop="remark">
                 <md-editor v-model="form.remark" placeholder="请输入备注信息" />
             </el-form-item>
@@ -66,8 +65,9 @@ const data = reactive({
     },
     rules: {
         name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
+        status: [{ required: true, message: "协议状态不能为空", trigger: "blur" }],
         product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-        module: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
     }
 });
 

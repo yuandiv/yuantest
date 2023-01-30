@@ -93,7 +93,7 @@
                     form.parent_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">
-                    <dict-tag :options="pms_req_cfrom" :value="form.cfrom" />
+                    <dict-tag :options="pms_req_cfrom" :value="form.come_from" />
                   </el-descriptions-item>
                   <el-descriptions-item label="类别">
                     <dict-tag :options="pms_req_type" :value="form.type" />

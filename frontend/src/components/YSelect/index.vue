@@ -14,7 +14,7 @@ const props = defineProps({
   descKey: { type: String, default: "username" },
   valueKey: { type: String, default: "id" },
   getOptions: { type: Function, default: undefined },
-  params: { type: Object, default: { nopaginate: true } },
+  params: { type: Object, default: {} },
 })
 
 const calculateItems = computed(() => {
@@ -26,6 +26,7 @@ function visibleChange(val) {
   if (props.getOptions) {
     if (val) {
       loading.value = true;
+      props.params.nopaginate = true
       props.getOptions(props.params).then((response) => {
         items.value = response.data;
         loading.value = false;

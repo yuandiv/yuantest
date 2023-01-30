@@ -140,10 +140,10 @@ const data = reactive({
     ],
     name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
     product: [
-      { required: true, message: "产品名称不能为空", trigger: "blur" },
+      { required: true, message: "所属产品不能为空", trigger: "blur" },
     ],
     module: [
-      { required: true, message: "模块名称不能为空", trigger: "blur" },
+      { required: true, message: "所属模块不能为空", trigger: "blur" },
     ],
     type: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
     level: [{ required: true, message: "用例级别不能为空", trigger: "blur" }],

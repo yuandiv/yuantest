@@ -24,7 +24,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.parent, form.parent_name)
                 : []
-            " :getOptions="listVersion" :params="queryParams" />
+            " :getOptions="listVersion" :params="queryParams" @change="handleParentChanged" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -116,6 +116,14 @@ function changeProductOptions(val) {
   form.value.version = undefined;
   form.value.module = undefined;
   form.value.parent = undefined;
+}
+
+/** 限制父版本非当前版本 */
+function handleParentChanged(val) {
+  if (form.value.id == val) {
+    proxy.$modal.msgWarning("不应选择该版本为父版本");
+    form.value.parent = undefined;
+  }
 }
 
 /** 打开对话框事件 */

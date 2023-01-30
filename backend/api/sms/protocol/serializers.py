@@ -10,6 +10,7 @@ class ProtocolTypeSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
+    product_name = serializers.CharField(source="product.name", read_only=True)
     module_name = serializers.CharField(source="module.name", read_only=True)
     field_count = serializers.SerializerMethodField(read_only=True)
 

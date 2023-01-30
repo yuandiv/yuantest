@@ -28,18 +28,12 @@ class ProtocolType(CoreModel):
         verbose_name="模块名称",
         help_text="模块名称"
     )
-    desc = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="协议描述",
-        help_text="协议描述"
-    )
 
     class Meta:
         db_table = table_prefix + "sms_protocol_type"
         verbose_name = '产品模块信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-update_time',)
 
 
 """协议字段对象"""
@@ -122,7 +116,7 @@ class ProtocolField(CoreModel):
         db_table = table_prefix + "sms_protocol_field"
         verbose_name = '字段信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-update_time',)
 
 
 class ProtocolCase(CoreModel):
@@ -198,4 +192,4 @@ class ProtocolCase(CoreModel):
         db_table = table_prefix + "sms_protocol_case"
         verbose_name = '协议用例表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-update_time',)

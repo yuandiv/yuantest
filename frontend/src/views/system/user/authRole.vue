@@ -44,7 +44,7 @@
                <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
-         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+         <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
                <el-button link type="primary" icon="CircleClose" @click="cancelAuthUser(scope.row)"
                   v-hasPermi="['system:role:remove']">取消授权</el-button>
@@ -68,7 +68,7 @@ const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const roleList = ref([]);
 const loading = ref(true);
-const showSearch = ref(true);
+const showSearch = ref(false);
 const multiple = ref(true);
 const total = ref(0);
 const roleIds = ref([]);

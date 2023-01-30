@@ -123,8 +123,8 @@ function refreshTreeNodes() {
     treeselect(queryParams.value).then((res) => {
         moduleOptions.value = res.data;
         loadingTree.value = false;
+        emit('handleQuery', queryParams)
     });
-    emit('handleQuery', queryParams)
 }
 
 /** 树节点单击事件 */

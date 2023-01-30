@@ -27,6 +27,9 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
     ordering_fields = '__all__'
     create_serializer_class = None
     update_serializer_class = None
+    list_serializer_class = None
+    retrieve_serializer_class = None
+    destroy_serializer_class = None
     search_fields = ()
     filter_class = None
     filter_fields = '__all__'

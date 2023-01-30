@@ -3,7 +3,14 @@
 from api.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from api.tms.models import Bug
-from api.utils.field_util import BaseInfoField
+from api.utils.field_util import BaseNameField
+
+
+class BugListSerializer(CustomModelSerializer):
+    class Meta:
+        model = Bug
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 
 class BugSerializer(CustomModelSerializer):
@@ -19,7 +26,7 @@ class BugSerializer(CustomModelSerializer):
         source="downer.username", read_only=True)
     version_name = serializers.CharField(
         source="version.name", read_only=True)
-    tcs = BaseInfoField(many=True, read_only=True)
+    tcs = BaseNameField(many=True, read_only=True)
 
     class Meta:
         model = Bug

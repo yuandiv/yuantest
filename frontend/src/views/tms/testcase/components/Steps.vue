@@ -11,7 +11,7 @@
                 <el-input v-model="scope.row.exp" type="textarea" />
             </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="auto" class-name="small-padding fixed-width">
+        <el-table-column label="操作" fixed="right" align="center" width="auto" class-name="small-padding fixed-width">
             <template #default="scope">
                 <el-tooltip v-if="props.binding" content="详情" placement="top">
                     <el-button link type="primary" icon="InfoFilled" @click="handleStepBinding(scope.row)"></el-button>

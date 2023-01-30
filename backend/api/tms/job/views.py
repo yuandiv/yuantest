@@ -19,6 +19,7 @@ class JobViewSet(CustomModelViewSet):
     """
     queryset = Job.objects.all()
     serializer_class = JobSerializer
+    list_serializer_class = JobListSerializer
     create_serializer_class = JobCreateUpdateSerializer
     update_serializer_class = JobCreateUpdateSerializer
 

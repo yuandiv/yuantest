@@ -99,7 +99,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" width="240" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -169,7 +169,7 @@ const open = ref(false);
 const title = ref("");
 const total = ref(0);
 const loading = ref(true);
-const showSearch = ref(true);
+const showSearch = ref(false);
 const single = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);

@@ -140,7 +140,6 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
   form: {},
   queryParams: {
-    nopaginate: true,
     product: undefined,
     version: undefined,
     module: undefined,
@@ -148,12 +147,9 @@ const data = reactive({
   },
   rules: {
     name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-    product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-    version: [{ required: true, message: "版本名称不能为空", trigger: "blur" }],
-    module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
-    impactVer: [
-      { required: true, message: "影响版本名称不能为空", trigger: "blur" },
-    ],
+    product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+    version: [{ required: true, message: "影响版本不能为空", trigger: "blur" }],
+    module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
     type: [{ required: true, message: "缺陷类型不能为空", trigger: "blur" }],
     gravity: [{ required: true, message: "严重性不能为空", trigger: "blur" }],
     priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],

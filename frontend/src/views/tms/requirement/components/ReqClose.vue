@@ -4,7 +4,7 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="需求关闭类型" prop="close">
-                        <y-select v-model="form.close" placeholder="请选择需求关闭类型" :options="pms_req_close" />
+                        <y-select v-model="form.closed_type" placeholder="请选择需求关闭类型" :options="pms_req_close" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -40,7 +40,7 @@ const emit = defineEmits(["submited", "close"]);
 const data = reactive({
     form: {},
     rules: {
-        close: [{ required: true, message: "需求关闭类型不能为空", trigger: "blur" }],
+        closed_type: [{ required: true, message: "需求关闭类型不能为空", trigger: "blur" }],
     },
 });
 

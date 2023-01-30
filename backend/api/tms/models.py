@@ -56,11 +56,18 @@ class Requirement(CoreModel):
     )
     owner = models.ForeignKey(
         to='system.Users',
-        related_name="pms_req_reviewer",
+        related_name="pms_req_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
         help_text="负责人"
+    )
+    reviewer = models.ManyToManyField(
+        to='system.Users',
+        related_name="pms_req_reviewer",
+        db_constraint=False,
+        verbose_name="评审人",
+        help_text="评审人"
     )
     parent = models.ForeignKey(
         null=True,
@@ -72,11 +79,11 @@ class Requirement(CoreModel):
         verbose_name="父需求",
         help_text="父需求"
     )
-    closedBy = models.ForeignKey(
+    closed_by = models.ForeignKey(
         null=True,
         blank=True,
         to='system.Users',
-        related_name="pms_req_closedBy",
+        related_name="pms_req_closed_by",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="关闭人",
@@ -88,7 +95,7 @@ class Requirement(CoreModel):
         verbose_name="需求名称",
         help_text="需求名称"
     )
-    cfrom = models.CharField(
+    come_from = models.CharField(
         max_length=50,
         default="0",
         verbose_name="需求来源",
@@ -106,7 +113,7 @@ class Requirement(CoreModel):
         verbose_name="优先级",
         help_text="优先级"
     )
-    close = models.CharField(
+    closed_type = models.CharField(
         max_length=50,
         default="0",
         verbose_name="需求关闭类型",
@@ -125,7 +132,7 @@ class Requirement(CoreModel):
         db_table = table_prefix + "tms_requirement"
         verbose_name = '测试需求信息表'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('-update_time',)
 
 
 """测试用例管理"""
@@ -225,7 +232,7 @@ class TestCase(CoreModel):
         db_table = table_prefix + "tms_testcase"
         verbose_name = '测试用例信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-update_time',)
 
 
 def timestamp_bug():
@@ -353,7 +360,7 @@ class Bug(CoreModel):
         db_table = table_prefix + "tms_bug"
         verbose_name = '产品缺陷信息表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-update_time',)
 
 
 """执行任务管理"""
@@ -473,7 +480,7 @@ class Job(CoreModel):
         db_table = table_prefix + "tms_job"
         verbose_name = '执行日志表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-update_time',)
 
 
 """测试任务执行日志管理"""
@@ -678,7 +685,7 @@ class JobLog(CoreModel):
         db_table = table_prefix + "tms_joblog"
         verbose_name = '用例执行结果表'
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ('-run_time',)
 
 
 class JobExecutionManager(models.Manager):

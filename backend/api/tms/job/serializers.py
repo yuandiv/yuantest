@@ -7,10 +7,20 @@ from api.oms.device.serializers import DeviceSerializer
 from api.tms.testcase.serializers import TestCaseSerializer
 
 
+class JobListSerializer(CustomModelSerializer):
+    """
+    执行日志-序列化器
+    """
+    class Meta:
+        model = Job
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
 class JobSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
-    """    
+    """
     tcs = TestCaseSerializer(many=True)
     dut_ip = serializers.CharField(source='dut.ip')
     env_ip = serializers.CharField(source='env.ip')

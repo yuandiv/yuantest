@@ -6,6 +6,7 @@ from api.utils.json_response import JsonResponse
 from api.tms.models import Bug
 from api.tms.bug.serializers import *
 
+
 class BugViewSet(CustomModelViewSet):
     """
     协议管理接口
@@ -17,6 +18,6 @@ class BugViewSet(CustomModelViewSet):
     """
     queryset = Bug.objects.all()
     serializer_class = BugSerializer
+    list_serializer_class = BugListSerializer
     create_serializer_class = BugCreateUpdateSerializer
     update_serializer_class = BugCreateUpdateSerializer
-

@@ -24,7 +24,7 @@
               props.operType === 'update'
                 ? proxy.initOptions(form.parent, form.parent_name)
                 : []
-            " :getOptions="listModule" :params="queryParams" />
+            " :getOptions="listModule" :params="queryParams" @change="handleParentChanged" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -100,6 +100,14 @@ const props = defineProps({
 function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.parent = undefined;
+}
+
+/** 限制父模块非当前模块 */
+function handleParentChanged(val) {
+  if (form.value.id == val) {
+    proxy.$modal.msgWarning("不应选择该模块为父模块");
+    form.value.parent = undefined;
+  }
 }
 
 /** 打开对话框事件 */

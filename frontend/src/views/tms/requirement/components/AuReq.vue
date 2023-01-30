@@ -42,7 +42,7 @@
                     <el-form-item label="评审人" prop="reviewer">
                         <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
                             props.operType === 'update'
-                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
+                                ? form.reviewer
                                 : []
                         " :getOptions="listUser" multiple />
                     </el-form-item>
@@ -60,14 +60,14 @@
                             props.operType === 'update'
                                 ? proxy.initOptions(form.parent, form.parent_name)
                                 : []
-                        " :getOptions="listRequirement" />
+                        " :getOptions="listRequirement" @change="handleParentChanged" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="需求来源" prop="cfrom">
-                        <y-select v-model="form.cfrom" placeholder="请选择需求来源" :options="pms_req_cfrom" />
+                    <el-form-item label="需求来源" prop="come_from">
+                        <y-select v-model="form.come_from" placeholder="请选择需求来源" :options="pms_req_cfrom" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
@@ -134,8 +134,8 @@ const data = reactive({
         name: undefined,
     },
     rules: {
-        product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-        module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
         priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
@@ -167,6 +167,14 @@ function changeProductOptions(val) {
 function changeModuleOptions(val) {
     queryParams.value.module = val;
     form.value.parent = undefined;
+}
+
+/** 限制父需求非当前需求 */
+function handleParentChanged(val) {
+    if (form.value.id == val) {
+        proxy.$modal.msgWarning("不应选择该需求为父需求");
+        form.value.parent = undefined;
+    }
 }
 
 /** 打开对话框事件 */

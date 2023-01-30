@@ -1,6 +1,11 @@
 from rest_framework import serializers
 
 
-class BaseInfoField(serializers.RelatedField):
+class BaseNameField(serializers.RelatedField):
     def to_representation(self, value):
         return {'value': value.id, 'label': value.name}
+
+
+class UserNameField(serializers.RelatedField):
+    def to_representation(self, value):
+        return {'value': value.id, 'label': value.name + "(" + value.username + ")"}

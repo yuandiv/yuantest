@@ -39,7 +39,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:dept:edit']">
             修改</el-button>
@@ -121,7 +121,7 @@ const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 const deptList = ref([]);
 const open = ref(false);
 const loading = ref(true);
-const showSearch = ref(true);
+const showSearch = ref(false);
 const title = ref("");
 const deptOptions = ref([]);
 const isExpandAll = ref(true);

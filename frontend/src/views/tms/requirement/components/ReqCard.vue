@@ -23,9 +23,10 @@
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="需求来源" width="100" align="center" prop="cfrom" :show-overflow-tooltip="true" sortable>
+        <el-table-column label="需求来源" width="100" align="center" prop="come_from" :show-overflow-tooltip="true"
+          sortable>
           <template #default="scope">
-            <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
+            <dict-tag :options="pms_req_cfrom" :value="scope.row.come_from" />
           </template>
         </el-table-column>
         <el-table-column label="类别" align="center" prop="type" :show-overflow-tooltip="true" sortable>

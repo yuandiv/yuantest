@@ -64,10 +64,10 @@
                     <dict-tag :options="pms_req_type" :value="scope.row.type" />
                 </template>
             </el-table-column>
-            <el-table-column label="需求来源" width="120" align="center" prop="cfrom" v-if="columns[6].visible"
+            <el-table-column label="需求来源" width="120" align="center" prop="come_from" v-if="columns[6].visible"
                 :show-overflow-tooltip="true" sortable>
                 <template #default="scope">
-                    <dict-tag :options="pms_req_cfrom" :value="scope.row.cfrom" />
+                    <dict-tag :options="pms_req_cfrom" :value="scope.row.come_from" />
                 </template>
             </el-table-column>
             <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
@@ -90,7 +90,7 @@
             <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible"
                 sortable :show-overflow-tooltip="true" />
 
-            <el-table-column label="操作" align="center" width="250" class-name="small-padding fixed-width">
+            <el-table-column label="操作" fixed="right" align="center" width="250" class-name="small-padding fixed-width">
                 <template #default="scope">
                     <el-tooltip content="修改" placement="top">
                         <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit"
