@@ -113,7 +113,7 @@
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:job:remove']"></el-button>
+              v-hasPermi="['tms:job:delete']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>

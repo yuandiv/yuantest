@@ -35,7 +35,10 @@
     "vue-cropper": "1.0.3",
     "vue-router": "4.1.5",
     "vuedraggable": "^4.1.0",
-    "vuex": "^4.0.2"
+    "vuex": "^4.0.2",
+    "xterm": "^5.1.0",
+    "xterm-addon-attach": "^0.8.0",
+    "xterm-addon-fit": "^0.7.0"
   },
   "devDependencies": {
     "@types/splitpanes": "^2.2.1",

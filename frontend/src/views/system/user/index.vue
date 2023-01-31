@@ -50,7 +50,7 @@
           </el-col>
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-              v-hasPermi="['system:user:remove']">删除</el-button>
+              v-hasPermi="['system:user:delete']">删除</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button type="info" plain icon="Upload" @click="handleImport" v-hasPermi="['system:user:import']">导入
@@ -99,7 +99,7 @@
               </el-tooltip>
               <el-tooltip content="删除" placement="top" v-if="scope.row.id !== 1">
                 <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                  v-hasPermi="['system:user:remove']"></el-button>
+                  v-hasPermi="['system:user:delete']"></el-button>
               </el-tooltip>
               <el-tooltip content="重置密码" placement="top" v-if="scope.row.id !== 1">
                 <el-button link type="primary" icon="Key" @click="handleResetPwd(scope.row)"

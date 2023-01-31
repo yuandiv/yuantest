@@ -6,6 +6,6 @@ from rest_framework import routers
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('device/',include('api.oms.device.urls')),
+    path('device/', include('api.oms.device.urls')),
 ]
 urlpatterns += router.urls

@@ -25,7 +25,7 @@
          </el-col>
          <el-col :span="1.5">
             <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="cancelAuthUserAll"
-               v-hasPermi="['system:role:remove']">批量取消授权</el-button>
+               v-hasPermi="['system:role:delete']">批量取消授权</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
@@ -49,7 +49,7 @@
          <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
                <el-button link type="primary" icon="CircleClose" @click="cancelAuthUser(scope.row)"
-                  v-hasPermi="['system:role:remove']">取消授权</el-button>
+                  v-hasPermi="['system:role:delete']">取消授权</el-button>
             </template>
          </el-table-column>
       </el-table>

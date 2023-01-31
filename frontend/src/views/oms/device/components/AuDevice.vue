@@ -32,8 +32,8 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="登录类型" prop="loginType">
-                        <y-select v-model="form.loginType" placeholder="请选择登录类型" :options="sys_login_type" clearable />
+                    <el-form-item label="登录类型" prop="login_type">
+                        <y-select v-model="form.login_type" placeholder="请选择登录类型" :options="sys_login_type" clearable />
                     </el-form-item>
                 </el-col>
             </el-row>

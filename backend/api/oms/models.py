@@ -8,6 +8,10 @@ from api.utils.models import CoreModel, table_prefix
 
 
 class Device(CoreModel):
+    TYPE_CHOICES = (
+        (0, "密码验证"),
+        (1, "私钥验证"),
+    )
     owner = models.ForeignKey(
         null=True,
         blank=True,
@@ -35,6 +39,11 @@ class Device(CoreModel):
         verbose_name="设备IP",
         help_text="设备IP"
     )
+    port = models.IntegerField(
+        default=22,
+        verbose_name="端口号",
+        help_text="端口号"
+    )
     username = models.CharField(
         null=True,
         blank=True,
@@ -54,11 +63,29 @@ class Device(CoreModel):
         verbose_name="操作系统",
         help_text="操作系统"
     )
-    loginType = models.CharField(
+    login_type = models.CharField(
         max_length=50,
         default='0',
         verbose_name="登录类型",
         help_text="登录类型"
+    )
+    pkey = models.CharField(
+        null=True,
+        blank=True,
+        max_length=255,
+        verbose_name="私钥"
+    )
+    pkey_passwd = models.CharField(
+        null=True,
+        blank=True,
+        max_length=255,
+        verbose_name="私钥密码",
+    )
+    type = models.SmallIntegerField(
+        default=0,
+        choices=TYPE_CHOICES,
+        verbose_name="验证方式",
+        help_text="验证方式"
     )
 
     class Meta:

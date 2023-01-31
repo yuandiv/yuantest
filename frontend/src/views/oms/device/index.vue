@@ -35,7 +35,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['oms:device:remove']">删除</el-button>
+          v-hasPermi="['oms:device:delete']">删除</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -58,9 +58,9 @@
           <dict-tag :options="sys_oper_system" :value="scope.row.os" />
         </template>
       </el-table-column>
-      <el-table-column label="登录类型" align="center" prop="loginType" v-if="columns[4].visible" sortable>
+      <el-table-column label="登录类型" align="center" prop="login_type" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_login_type" :value="scope.row.loginType" />
+          <dict-tag :options="sys_login_type" :value="scope.row.login_type" />
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
@@ -78,6 +78,16 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
+          <el-tooltip content="终端" placement="top">
+            <el-button link type="primary" icon="Platform" @click="handleTerminal(scope.row)"
+              v-hasPermi="['oms:device:terminal']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="监控" placement="top">
+            <el-button link type="primary" icon="DataLine" @click="handleMonitor(scope.row)"
+              v-hasPermi="['oms:device:monitor']">
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
               v-hasPermi="['oms:device:edit']">
@@ -85,7 +95,7 @@
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['oms:device:remove']">
+              v-hasPermi="['oms:device:delete']">
             </el-button>
           </el-tooltip>
         </template>
@@ -95,6 +105,10 @@
     <!--列表分页-->
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
+
+    <!-- 添加或修改设备对话框 -->
+    <ssh :id="id" v-model="openssh" :title="title" @close="openssh = false">
+    </ssh>
 
     <!-- 添加或修改设备对话框 -->
     <au-device :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
@@ -112,6 +126,7 @@ import {
   updateDevice,
 } from "@/api/oms/device";
 import AuDevice from "./components/AuDevice"
+import Ssh from "./components/SSH"
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
@@ -120,6 +135,7 @@ const id = ref(null)
 const ids = ref([])
 const idsn = ref([])
 const open = ref(false)
+const openssh = ref(false)
 const title = ref("")
 const total = ref(0)
 const single = ref(true)
@@ -198,6 +214,13 @@ function handleUpdate(row) {
   operType.value = 'update'
   open.value = true;
   title.value = "修改设备";
+}
+
+/** 修改按钮操作 */
+function handleTerminal(row) {
+  id.value = row.id || ids.value;
+  openssh.value = true;
+  title.value = "设备终端";
 }
 
 /** 删除按钮操作 */

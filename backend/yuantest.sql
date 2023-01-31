@@ -1366,7 +1366,7 @@ CREATE TABLE public.api_ptms_device (
     username character varying(32),
     password character varying(128),
     os character varying(200),
-    loginType character varying(50) NOT NULL,
+    login_type character varying(50) NOT NULL,
     creator_id bigint
 );
 
@@ -1479,10 +1479,10 @@ COMMENT ON COLUMN public.api_ptms_device.os IS '操作系统';
 
 
 --
--- Name: COLUMN api_ptms_device.loginType; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_ptms_device.login_type; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_ptms_device.loginType IS '登录类型';
+COMMENT ON COLUMN public.api_ptms_device.login_type IS '登录类型';
 
 
 --
@@ -4320,7 +4320,7 @@ CREATE TABLE public.api_system_loginlog (
     country_code character varying(50),
     longitude character varying(50),
     latitude character varying(50),
-    loginType integer NOT NULL,
+    login_type integer NOT NULL,
     creator_id bigint
 );
 
@@ -4517,10 +4517,10 @@ COMMENT ON COLUMN public.api_system_loginlog.latitude IS '纬度';
 
 
 --
--- Name: COLUMN api_system_loginlog.loginType; Type: COMMENT; Schema: public; Owner: postgres
+-- Name: COLUMN api_system_loginlog.login_type; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.api_system_loginlog.loginType IS '登录类型';
+COMMENT ON COLUMN public.api_system_loginlog.login_type IS '登录类型';
 
 
 --
@@ -6217,7 +6217,7 @@ COPY public.api_ptms_bug_testcases (id, bug_id, testcase_id) FROM stdin;
 -- Data for Name: api_ptms_device; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_ptms_device (id, "create_time", "update_time", modifier, dept_belong_id, status, sort, "searchValue", params, remark, ip, username, password, os, loginType, creator_id) FROM stdin;
+COPY public.api_ptms_device (id, "create_time", "update_time", modifier, dept_belong_id, status, sort, "searchValue", params, remark, ip, username, password, os, login_type, creator_id) FROM stdin;
 \.
 
 
@@ -6485,7 +6485,7 @@ COPY public.api_system_filelist (id, "create_time", "update_time", modifier, dep
 -- Data for Name: api_system_loginlog; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.api_system_loginlog (id, "create_time", "update_time", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, loginType, creator_id) FROM stdin;
+COPY public.api_system_loginlog (id, "create_time", "update_time", modifier, dept_belong_id, status, sort, "searchValue", params, remark, username, ip, agent, browser, os, continent, country, province, city, district, isp, area_code, country_english, country_code, longitude, latitude, login_type, creator_id) FROM stdin;
 1	2022-08-31 20:28:38.432673+08	2022-08-31 20:28:38.432673+08	\N	1	0	1	\N	\N	\N	admin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	2
 2	2022-08-31 20:48:14.702412+08	2022-08-31 20:48:14.702412+08	\N	1	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
 3	2022-09-01 09:15:31.756723+08	2022-09-01 09:15:31.756723+08	\N	1	0	1	\N	\N	\N	superadmin	127.0.0.1	PC / Windows 10 / Chrome 104.0.0	Chrome 104.0.0	Windows 10												1	1
@@ -6532,7 +6532,7 @@ COPY public.api_system_menu (id, "create_time", "update_time", modifier, dept_be
 3	2022-08-31 19:33:08.44354+08	2022-08-31 19:33:08.44354+08	\N	1	0	1	\N	\N	\N	#	用户查询	F	\N	\N	\N	0	0	\N	system:user:query	\N	\N	1	2
 4	2022-08-31 19:33:08.445796+08	2022-08-31 19:33:08.445796+08	\N	1	0	2	\N	\N	\N	#	用户新增	F	\N	\N	\N	0	0	\N	system:user:add	\N	\N	1	2
 5	2022-08-31 19:33:08.448198+08	2022-08-31 19:33:08.448198+08	\N	1	0	3	\N	\N	\N	#	用户修改	F	\N	\N	\N	0	0	\N	system:user:edit	\N	\N	1	2
-6	2022-08-31 19:33:08.452186+08	2022-08-31 19:33:08.452186+08	\N	1	0	4	\N	\N	\N	#	用户删除	F	\N	\N	\N	0	0	\N	system:user:remove	\N	\N	1	2
+6	2022-08-31 19:33:08.452186+08	2022-08-31 19:33:08.452186+08	\N	1	0	4	\N	\N	\N	#	用户删除	F	\N	\N	\N	0	0	\N	system:user:delete	\N	\N	1	2
 7	2022-08-31 19:33:08.454181+08	2022-08-31 19:33:08.454181+08	\N	1	0	5	\N	\N	\N	#	用户导入	F	\N	\N	\N	0	0	\N	system:user:import	\N	\N	1	2
 8	2022-08-31 19:33:08.456615+08	2022-08-31 19:33:08.456615+08	\N	1	0	6	\N	\N	\N	#	用户导出	F	\N	\N	\N	0	0	\N	system:user:export	\N	\N	1	2
 9	2022-08-31 19:33:08.458862+08	2022-08-31 19:33:08.458862+08	\N	1	0	7	\N	\N	\N	#	重置密码	F	\N	\N	\N	0	0	\N	system:user:resetPwd	\N	\N	1	2
@@ -6540,41 +6540,41 @@ COPY public.api_system_menu (id, "create_time", "update_time", modifier, dept_be
 11	2022-08-31 19:33:08.463295+08	2022-08-31 19:33:08.463295+08	\N	1	0	1	\N	\N	\N	#	角色查询	F	\N	\N	\N	0	0	\N	system:role:query	\N	\N	1	10
 12	2022-08-31 19:33:08.466322+08	2022-08-31 19:33:08.466322+08	\N	1	0	2	\N	\N	\N	#	角色新增	F	\N	\N	\N	0	0	\N	system:role:add	\N	\N	1	10
 13	2022-08-31 19:33:08.468301+08	2022-08-31 19:33:08.468301+08	\N	1	0	3	\N	\N	\N	#	角色修改	F	\N	\N	\N	0	0	\N	system:role:edit	\N	\N	1	10
-14	2022-08-31 19:33:08.471451+08	2022-08-31 19:33:08.471451+08	\N	1	0	4	\N	\N	\N	#	角色删除	F	\N	\N	\N	0	0	\N	system:role:remove	\N	\N	1	10
+14	2022-08-31 19:33:08.471451+08	2022-08-31 19:33:08.471451+08	\N	1	0	4	\N	\N	\N	#	角色删除	F	\N	\N	\N	0	0	\N	system:role:delete	\N	\N	1	10
 15	2022-08-31 19:33:08.473713+08	2022-08-31 19:33:08.473713+08	\N	1	0	5	\N	\N	\N	#	角色导出	F	\N	\N	\N	0	0	\N	system:role:export	\N	\N	1	10
 16	2022-08-31 19:33:08.475938+08	2022-08-31 19:33:08.475938+08	\N	1	0	3	\N	\N	\N	tree-table	菜单管理	C	\N	menu	system/menu/index	0	0	\N	system:menu:list	\N	\N	1	1
 17	2022-08-31 19:33:08.47816+08	2022-08-31 19:33:08.47816+08	\N	1	0	1	\N	\N	\N	#	菜单查询	F	\N	\N	\N	0	0	\N	system:menu:query	\N	\N	1	16
 18	2022-08-31 19:33:08.480373+08	2022-08-31 19:33:08.480373+08	\N	1	0	2	\N	\N	\N	#	菜单新增	F	\N	\N	\N	0	0	\N	system:menu:add	\N	\N	1	16
 19	2022-08-31 19:33:08.483368+08	2022-08-31 19:33:08.483368+08	\N	1	0	3	\N	\N	\N	#	菜单编辑	F	\N	\N	\N	0	0	\N	system:menu:edit	\N	\N	1	16
-20	2022-08-31 19:33:08.48536+08	2022-08-31 19:33:08.48536+08	\N	1	0	4	\N	\N	\N	#	菜单删除	F	\N	\N	\N	0	0	\N	system:menu:remove	\N	\N	1	16
+20	2022-08-31 19:33:08.48536+08	2022-08-31 19:33:08.48536+08	\N	1	0	4	\N	\N	\N	#	菜单删除	F	\N	\N	\N	0	0	\N	system:menu:delete	\N	\N	1	16
 21	2022-08-31 19:33:08.487565+08	2022-08-31 19:33:08.487565+08	\N	1	0	4	\N	\N	\N	tree	部门管理	C	\N	dept	system/dept/index	0	0	\N	system:dept:list	\N	\N	1	1
 22	2022-08-31 19:33:08.489791+08	2022-08-31 19:33:08.489791+08	\N	1	0	1	\N	\N	\N	#	部门查询	F	\N	\N	\N	0	0	\N	system:dept:query	\N	\N	1	21
 23	2022-08-31 19:33:08.492013+08	2022-08-31 19:33:08.492013+08	\N	1	0	2	\N	\N	\N	#	部门新增	F	\N	\N	\N	0	0	\N	system:dept:add	\N	\N	1	21
 24	2022-08-31 19:33:08.494255+08	2022-08-31 19:33:08.494255+08	\N	1	0	3	\N	\N	\N	#	部门编辑	F	\N	\N	\N	0	0	\N	system:dept:edit	\N	\N	1	21
-25	2022-08-31 19:33:08.496486+08	2022-08-31 19:33:08.496486+08	\N	1	0	4	\N	\N	\N	#	部门删除	F	\N	\N	\N	0	0	\N	system:dept:remove	\N	\N	1	21
+25	2022-08-31 19:33:08.496486+08	2022-08-31 19:33:08.496486+08	\N	1	0	4	\N	\N	\N	#	部门删除	F	\N	\N	\N	0	0	\N	system:dept:delete	\N	\N	1	21
 26	2022-08-31 19:33:08.49848+08	2022-08-31 19:33:08.49848+08	\N	1	0	5	\N	\N	\N	post	岗位管理	C	\N	post	system/post/index	0	0	\N	system:post:list	\N	\N	1	1
 27	2022-08-31 19:33:08.501506+08	2022-08-31 19:33:08.501506+08	\N	1	0	1	\N	\N	\N	#	岗位查询	F	\N	\N	\N	0	0	\N	system:post:query	\N	\N	1	26
 28	2022-08-31 19:33:08.503359+08	2022-08-31 19:33:08.503359+08	\N	1	0	2	\N	\N	\N	#	岗位新增	F	\N	\N	\N	0	0	\N	system:post:add	\N	\N	1	26
 29	2022-08-31 19:33:08.505613+08	2022-08-31 19:33:08.505613+08	\N	1	0	3	\N	\N	\N	#	岗位编辑	F	\N	\N	\N	0	0	\N	system:post:edit	\N	\N	1	26
-30	2022-08-31 19:33:08.507859+08	2022-08-31 19:33:08.507859+08	\N	1	0	4	\N	\N	\N	#	岗位删除	F	\N	\N	\N	0	0	\N	system:post:remove	\N	\N	1	26
+30	2022-08-31 19:33:08.507859+08	2022-08-31 19:33:08.507859+08	\N	1	0	4	\N	\N	\N	#	岗位删除	F	\N	\N	\N	0	0	\N	system:post:delete	\N	\N	1	26
 31	2022-08-31 19:33:08.510127+08	2022-08-31 19:33:08.510127+08	\N	1	0	5	\N	\N	\N	#	岗位导出	F	\N	\N	\N	0	0	\N	system:post:export	\N	\N	1	26
 32	2022-08-31 19:33:08.51237+08	2022-08-31 19:33:08.51237+08	\N	1	0	6	\N	\N	\N	dict	字典管理	C	\N	dict	system/dict/index	0	0	\N	system:dict:list	\N	\N	1	1
 33	2022-08-31 19:33:08.5144+08	2022-08-31 19:33:08.5144+08	\N	1	0	1	\N	\N	\N	#	字典查询	F	\N	\N	\N	0	0	\N	system:dict:query	\N	\N	1	32
 34	2022-08-31 19:33:08.516901+08	2022-08-31 19:33:08.516901+08	\N	1	0	2	\N	\N	\N	#	字典新增	F	\N	\N	\N	0	0	\N	system:dict:add	\N	\N	1	32
 35	2022-08-31 19:33:08.519208+08	2022-08-31 19:33:08.519208+08	\N	1	0	3	\N	\N	\N	#	字典编辑	F	\N	\N	\N	0	0	\N	system:dict:edit	\N	\N	1	32
-36	2022-08-31 19:33:08.521439+08	2022-08-31 19:33:08.521439+08	\N	1	0	4	\N	\N	\N	#	字典删除	F	\N	\N	\N	0	0	\N	system:dict:remove	\N	\N	1	32
+36	2022-08-31 19:33:08.521439+08	2022-08-31 19:33:08.521439+08	\N	1	0	4	\N	\N	\N	#	字典删除	F	\N	\N	\N	0	0	\N	system:dict:delete	\N	\N	1	32
 37	2022-08-31 19:33:08.523696+08	2022-08-31 19:33:08.523696+08	\N	1	0	5	\N	\N	\N	#	字典导出	F	\N	\N	\N	0	0	\N	system:dict:export	\N	\N	1	32
 38	2022-08-31 19:33:08.525939+08	2022-08-31 19:33:08.525939+08	\N	1	0	7	\N	\N	\N	edit	配置管理	C	\N	config	system/config/index	0	0	\N	system:config:list	\N	\N	1	1
 39	2022-08-31 19:33:08.528189+08	2022-08-31 19:33:08.528189+08	\N	1	0	1	\N	\N	\N	#	配置查询	F	\N	\N	\N	0	0	\N	system:config:query	\N	\N	1	38
 40	2022-08-31 19:33:08.530187+08	2022-08-31 19:33:08.530187+08	\N	1	0	2	\N	\N	\N	#	配置新增	F	\N	\N	\N	0	0	\N	system:config:add	\N	\N	1	38
 41	2022-08-31 19:33:08.533209+08	2022-08-31 19:33:08.533209+08	\N	1	0	3	\N	\N	\N	#	配置编辑	F	\N	\N	\N	0	0	\N	system:config:edit	\N	\N	1	38
-42	2022-08-31 19:33:08.535115+08	2022-08-31 19:33:08.535115+08	\N	1	0	4	\N	\N	\N	#	配置删除	F	\N	\N	\N	0	0	\N	system:config:remove	\N	\N	1	38
+42	2022-08-31 19:33:08.535115+08	2022-08-31 19:33:08.535115+08	\N	1	0	4	\N	\N	\N	#	配置删除	F	\N	\N	\N	0	0	\N	system:config:delete	\N	\N	1	38
 43	2022-08-31 19:33:08.537357+08	2022-08-31 19:33:08.537357+08	\N	1	0	5	\N	\N	\N	#	配置导出	F	\N	\N	\N	0	0	\N	system:config:export	\N	\N	1	38
 44	2022-08-31 19:33:08.539618+08	2022-08-31 19:33:08.539618+08	\N	1	0	8	\N	\N	\N	message	通知公告	C	\N	notice	system/notice/index	0	0	\N	system:notice:list	\N	\N	1	1
 45	2022-08-31 19:33:08.541873+08	2022-08-31 19:33:08.541873+08	\N	1	0	1	\N	\N	\N	#	公告查询	F	\N	\N	\N	0	0	\N	system:notice:query	\N	\N	1	44
 46	2022-08-31 19:33:08.544096+08	2022-08-31 19:33:08.544096+08	\N	1	0	2	\N	\N	\N	#	公告新增	F	\N	\N	\N	0	0	\N	system:notice:add	\N	\N	1	44
 47	2022-08-31 19:33:08.546109+08	2022-08-31 19:33:08.546109+08	\N	1	0	3	\N	\N	\N	#	公告编辑	F	\N	\N	\N	0	0	\N	system:notice:edit	\N	\N	1	44
-48	2022-08-31 19:33:08.548613+08	2022-08-31 19:33:08.548613+08	\N	1	0	4	\N	\N	\N	#	公告删除	F	\N	\N	\N	0	0	\N	system:notice:remove	\N	\N	1	44
+48	2022-08-31 19:33:08.548613+08	2022-08-31 19:33:08.548613+08	\N	1	0	4	\N	\N	\N	#	公告删除	F	\N	\N	\N	0	0	\N	system:notice:delete	\N	\N	1	44
 50	2022-08-31 19:33:08.553128+08	2022-08-31 19:33:08.553128+08	\N	1	0	1	\N	\N	\N	form	操作日志	C	\N	operlog	system/operlog/index	0	0	\N	system:operlog:list	\N	\N	1	49
 51	2022-08-31 19:33:08.55512+08	2022-08-31 19:33:08.55512+08	\N	1	0	2	\N	\N	\N	form	登录日志	C	\N	loginlog	system/loginlog/index	0	0	\N	system:loginlog:list	\N	\N	1	49
 59	2022-09-03 16:21:37.835907+08	2022-09-03 16:21:37.835907+08	1	1	0	7	\N	\N	\N	textarea	缺陷管理	C	1	bug	ptms/bug/index	0	0	\N	ptms:bug:list	\N	\N	1	52

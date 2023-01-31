@@ -36,7 +36,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['system:role:remove']">删除</el-button>
+          v-hasPermi="['system:role:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:role:export']">导出
@@ -76,7 +76,7 @@
           </el-tooltip>
           <el-tooltip content="删除" placement="top" v-if="scope.row.id !== 1">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['system:role:remove']"></el-button>
+              v-hasPermi="['system:role:delete']"></el-button>
           </el-tooltip>
           <el-tooltip content="数据权限" placement="top" v-if="scope.row.id !== 1">
             <el-button link type="primary" icon="CircleCheck" @click="handleDataScope(scope.row)"

@@ -34,10 +34,10 @@
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['system:operlog:remove']">删除</el-button>
+          v-hasPermi="['system:operlog:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="handleClean" v-hasPermi="['system:operlog:remove']">清空
+        <el-button type="danger" plain icon="Delete" @click="handleClean" v-hasPermi="['system:operlog:delete']">清空
         </el-button>
       </el-col>
       <el-col :span="1.5">

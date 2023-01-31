@@ -9,7 +9,7 @@
         <el-button type="success" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:mod:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:remove']">删除
+        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:delete']">删除
         </el-button>
       </el-col>
     </el-row>

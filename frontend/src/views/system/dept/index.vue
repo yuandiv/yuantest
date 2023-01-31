@@ -46,7 +46,7 @@
           <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['system:dept:add']">新增
           </el-button>
           <el-button v-if="scope.row.parent != 0" link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['system:dept:remove']">删除</el-button>
+            v-hasPermi="['system:dept:delete']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

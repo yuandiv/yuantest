@@ -22,7 +22,7 @@
             </el-col>
             <el-col :span="1.5">
                 <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-                    v-hasPermi="['tms:job:remove']">删除</el-button>
+                    v-hasPermi="['tms:job:delete']">删除</el-button>
             </el-col>
             <el-col :span="1.5">
                 <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
@@ -72,7 +72,7 @@
                 <template #default="scope">
                     <el-tooltip content="删除" placement="top">
                         <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                            v-hasPermi="['tms:job:remove']"></el-button>
+                            v-hasPermi="['tms:job:delete']"></el-button>
                     </el-tooltip>
                 </template>
             </el-table-column>

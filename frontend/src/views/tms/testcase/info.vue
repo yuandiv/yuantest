@@ -11,7 +11,7 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:remove']">删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
           </el-button>
         </el-col>
       </el-row>
@@ -103,16 +103,16 @@
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="用例编号">{{
-                      form.number
+                    form.number
                   }}</el-descriptions-item>
                   <el-descriptions-item label="用例名称">{{
-                      form.name
+                    form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                      form.product_name
+                    form.product_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                      form.module_name
+                    form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="用例类型">
                     <dict-tag :options="tms_tc_type" :value="form.type" />
@@ -127,10 +127,10 @@
                     <dict-tag :options="sys_yes_no" :value="form.isauto" />
                   </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
-                      form.creator_name
+                    form.creator_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建时间">{{
-                      form.create_time
+                    form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
                     <dict-tag :options="sys_normal_disable" :value="form.status" />
@@ -140,13 +140,13 @@
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">{{
-                      form.reqs
+                    form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
-                      form.tcs
+                    form.tcs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
-                      form.bugs
+                    form.bugs
                   }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

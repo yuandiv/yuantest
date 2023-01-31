@@ -37,7 +37,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sms:protocol:remove']">删除</el-button>
+          v-hasPermi="['sms:protocol:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
@@ -92,7 +92,7 @@
           <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['sms:protocol:remove']">删除</el-button>
+            v-hasPermi="['sms:protocol:delete']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

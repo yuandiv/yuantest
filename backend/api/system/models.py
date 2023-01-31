@@ -563,7 +563,7 @@ class LoginLog(CoreModel):
         verbose_name="纬度",
         help_text="纬度"
     )
-    loginType = models.IntegerField(
+    login_type = models.IntegerField(
         default=1,
         choices=LOGIN_TYPE_CHOICES,
         verbose_name="登录类型",

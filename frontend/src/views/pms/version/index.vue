@@ -75,7 +75,7 @@
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['pms:ver:remove']">
+              v-hasPermi="['pms:ver:delete']">
             </el-button>
           </el-tooltip>
         </template>
