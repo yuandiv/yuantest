@@ -163,11 +163,11 @@ const listClassOptions = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     name: undefined,
     type: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     label: [{ required: true, message: "数据标签不能为空", trigger: "blur" }],

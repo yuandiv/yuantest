@@ -63,7 +63,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AuBug">
+<script setup name="Manual">
 
 const { proxy } = getCurrentInstance();
 

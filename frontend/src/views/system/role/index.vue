@@ -225,11 +225,11 @@ const dataScopeOptions = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     name: undefined,
     key: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     name: [{ required: true, message: "角色名称不能为空", trigger: "blur" }],

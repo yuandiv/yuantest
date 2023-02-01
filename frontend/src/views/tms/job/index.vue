@@ -192,10 +192,10 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
+    job: route.query.job,
+    status: undefined,
     page: 1,
     limit: 10,
-    status: undefined,
-    job: route.query.job,
   },
 });
 

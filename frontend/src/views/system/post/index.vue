@@ -131,11 +131,11 @@ const title = ref("");
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     code: undefined,
     name: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     name: [{ required: true, message: "岗位名称不能为空", trigger: "blur" }],

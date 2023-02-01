@@ -1,0 +1,68 @@
+<template>
+    <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
+        <el-table :data="records" border style="width: 100%">
+            <el-table-column type="expand">
+                <template #default="props">
+                    <div m="4">
+                        <el-table :data="props.row.steps" border>
+                            <el-table-column label="编号" prop="id" />
+                            <el-table-column label="步骤" prop="step" />
+                            <el-table-column label="预期值" prop="exp" />
+                            <el-table-column label="版本" prop="version" />
+                            <el-table-column label="测试结果" prop="result">
+                                <template #default="scope">
+                                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="实际值" prop="actual" />
+                        </el-table>
+                    </div>
+                </template>
+            </el-table-column>
+            <el-table-column label="开始执行时间" prop="run_time" />
+            <el-table-column label="结束执行时间" prop="finished" />
+            <el-table-column label="执行结果" prop="status">
+                <template #default="scope">
+                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                </template>
+            </el-table-column>
+        </el-table>
+    </y-dialog>
+</template>
+
+<script setup name="History">
+
+const { proxy } = getCurrentInstance();
+
+const emit = defineEmits(['close'])
+
+const { tms_job_status, tms_tc_result } = proxy.useDict(
+    "tms_job_status",
+    "tms_tc_result",
+);
+
+const records = ref([]);
+const testcase = ref();
+
+const props = defineProps({
+    id: { type: String, default: null },
+    getJobLog: { type: Function, default: undefined },
+    listTestRecord: { type: Function, default: undefined },
+});
+
+/** 打开对话框事件 */
+function open() {
+    props.getJobLog(props.id).then((res) => {
+        testcase.value = res.data.testcase
+    }).then(() => {
+        getRecord();
+    })
+}
+
+/** 获取历史结果 */
+function getRecord() {
+    props.listTestRecord({ 'testcase': testcase.value }).then((res) => {
+        records.value = res.data;
+    });
+}
+</script>

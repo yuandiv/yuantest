@@ -182,12 +182,12 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     modular: undefined,
     path: undefined,
     businessType: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 

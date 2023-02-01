@@ -306,12 +306,12 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     username: undefined,
     mobile: undefined,
     status: undefined,
     dept: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     username: [

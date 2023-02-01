@@ -107,8 +107,16 @@
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
             </el-button>
           </el-tooltip>
+          <el-tooltip content="分析" placement="top">
+            <el-button link type="primary" icon="DataAnalysis" @click="handleJobLog(scope.row)"
+              v-hasPermi="['tms:job:log']"></el-button>
+          </el-tooltip>
+          <el-tooltip content="历史" placement="top">
+            <el-button link type="primary" icon="DataLine" @click="handleHistory(scope.row)"
+              v-hasPermi="['tms:job:history']"></el-button>
+          </el-tooltip>
           <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="Operation" @click="handleJobLog(scope.row)"
+            <el-button link type="primary" icon="DataBoard" @click="handleJobLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -123,6 +131,11 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
+    <!-- 用例执行历史对话框 -->
+    <history :id="id" v-model="openHistory" :title="title" :getJobLog="getJobLog" :listTestRecord="listTestRecord"
+      @close="openHistory = false">
+    </history>
+
     <!-- 用例执行对话框 -->
     <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
       :listTestRecord="listTestRecord" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob"
@@ -130,17 +143,11 @@
     </manual>
 
     <!-- 用例日志详情展示 -->
-    <el-dialog title="用例执行详细" v-model="open" width="700px" append-to-body>
+    <el-dialog title="执行日志" v-model="open" width="1000px" @close="open = false" append-to-body>
       <el-form :model="form" label-width="100px">
         <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
           type="textarea" />
       </el-form>
-
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button @click="open = false">关 闭</el-button>
-        </div>
-      </template>
     </el-dialog>
   </div>
 </template>
@@ -154,9 +161,9 @@ import {
   delJobLog,
   updateJobLog,
   listTestRecord,
-  multipleDelJobLog,
 } from "@/api/tms/job/log";
 import Manual from "./components/Manual";
+import History from "./components/History";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -167,10 +174,11 @@ const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
 );
 
 const id = ref(null);
+const open = ref(false);
 const openManual = ref(false);
+const openHistory = ref(false);
 const title = ref("");
 const joblogList = ref([]);
-const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
@@ -180,7 +188,7 @@ const dateRange = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `日志编号`, visible: true },
+  { key: 0, label: `日志编号`, visible: false },
   { key: 1, label: `用例编号`, visible: true },
   { key: 2, label: `用例名称`, visible: true },
   { key: 3, label: `优先级`, visible: true },
@@ -265,6 +273,13 @@ function handleRun(row) {
   id.value = row.id
   openManual.value = true;
   title.value = "执行用例";
+}
+
+/**查看用例执行历史操作 */
+function handleHistory(row) {
+  id.value = row.id
+  openHistory.value = true;
+  title.value = "执行历史";
 }
 
 /** 详细按钮操作 */

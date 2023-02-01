@@ -85,8 +85,8 @@ class ProtocolFieldSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """
-    case_count = serializers.SerializerMethodField(read_only=True)
     proto_name = serializers.CharField(source='protocol.name')
+    case_count = serializers.SerializerMethodField(read_only=True)
 
     def get_case_count(self, instance):
         return len(JobLog.objects.filter(id=instance.id))
@@ -157,8 +157,8 @@ class ProtocolCaseSerializer(CustomModelSerializer):
     """
     协议用例-序列化器
     """
-    case_count = serializers.SerializerMethodField(read_only=True)
     field_name = serializers.CharField(source="field.name", read_only=True)
+    case_count = serializers.SerializerMethodField(read_only=True)
 
     def get_case_count(self, instance):
         return len(ProtocolCase.objects.filter(field=instance.id))

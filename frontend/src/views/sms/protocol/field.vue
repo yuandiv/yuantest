@@ -3,7 +3,12 @@
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
       <el-form-item label="协议名称" prop="protocol">
-        <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType" />
+        <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listType" :options="
+          queryParams.protocol ? proxy.initOptions(
+            queryParams.protocol,
+            queryParams.protoName
+          ) : []
+        " />
       </el-form-item>
       <el-form-item label="字段名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
@@ -151,7 +156,7 @@
 
 <script setup name="ProtocolField">
 import { getToken, tokenKey } from "@/utils/auth";
-import { listType as listProtocolType } from "@/api/sms/protocol/type";
+import { getType, listType } from "@/api/sms/protocol/type";
 import {
   listField,
   getField,
@@ -161,6 +166,7 @@ import {
 } from "@/api/sms/protocol/field";
 import AuField from "./components/AuField"
 
+const route = useRoute();
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict(
   "sys_yes_no",
@@ -216,7 +222,8 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    protocol: undefined,
+    protocol: route.params.id,
+    protoName: undefined,
     name: undefined,
     sdx: undefined,
     desc: undefined,
@@ -228,13 +235,20 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
+function getTypeInfo() {
+  getType(queryParams.value.protocol).then((res) => {
+    queryParams.value.protoName = res.data.name
+  })
+}
+
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
-  listField(proxy.addDateRange(queryParams.value, dateRange.value)).then((response) => {
-    fieldList.value = response.data;
-    total.value = response.total;
+  listField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+    fieldList.value = res.data;
+    total.value = res.total;
     loading.value = false;
+    getTypeInfo()
   });
 };
 
@@ -317,13 +331,13 @@ const handleFileUploadProgress = (event, file, fileList) => {
 };
 
 /** 文件上传成功处理 */
-const handleFileSuccess = (response, file, fileList) => {
+const handleFileSuccess = (res, file, fileList) => {
   upload.open = false;
   upload.isUploading = false;
   proxy.$refs["uploadRef"].handleRemove(file);
   proxy.$alert(
     "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-    response.msg +
+    res.msg +
     "</div>",
     "导入结果",
     { dangerouslyUseHTMLString: true }

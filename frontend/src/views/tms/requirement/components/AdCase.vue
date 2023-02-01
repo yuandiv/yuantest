@@ -44,7 +44,6 @@ const caseCheckStrictly = ref(true);
 const data = reactive({
   form: {},
   queryParams: {
-    nopaginate: true,
     showcase: true,
     product: undefined,
   },

@@ -18,6 +18,7 @@ class JobLogViewSet(CustomModelViewSet):
     """
     queryset = JobLog.objects.all()
     serializer_class = JobLogSerializer
+    list_serializer_class = JobLogListSerializer
     create_serializer_class = JobLogCreateUpdateSerializer
     update_serializer_class = JobLogCreateUpdateSerializer
     export_field_label = ['任务名称', '用例编号', '用例名称',

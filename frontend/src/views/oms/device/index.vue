@@ -143,10 +143,10 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    page: 1,
-    limit: 10,
     name: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
 });
 

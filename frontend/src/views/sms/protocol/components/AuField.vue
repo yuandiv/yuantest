@@ -10,13 +10,11 @@
                 <el-col :span="12">
                     <el-form-item label="协议名称">
                         <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(
-                                    form.protocol,
-                                    form.protocol_name
-                                )
-                                : []
-                        " :getOptions="listProtocolType" />
+                            props.operType === 'update' ? proxy.initOptions(
+                                form.protocol,
+                                form.proto_name
+                            ) : []
+                        " :getOptions="listType" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -103,7 +101,7 @@
 </template>
 
 <script setup name="AuField">
-import { listType as listProtocolType } from "@/api/sms/protocol/type";
+import { listType } from "@/api/sms/protocol/type";
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
@@ -113,11 +111,11 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
+        protocol: undefined,
         name: undefined,
         sdx: undefined,
         desc: undefined,
         status: undefined,
-        protocol: undefined,
         page: 1,
         limit: 10,
     },

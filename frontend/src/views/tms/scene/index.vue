@@ -198,11 +198,11 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     name: undefined,
     number: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     name: [{ required: true, message: "场景名称不能为空", trigger: "blur" }],

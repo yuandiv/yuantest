@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     # websocket
-    'channels',
+    # 'channels',
     # REST API
     'rest_framework',
     # model过滤

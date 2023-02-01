@@ -140,11 +140,11 @@ const title = ref("");
 const data = reactive({
   form: {},
   queryParams: {
-    page: 1,
-    limit: 10,
     title: undefined,
     creator: undefined,
     status: undefined,
+    page: 1,
+    limit: 10,
   },
   rules: {
     title: [{ required: true, message: "公告标题不能为空", trigger: "blur" }],
