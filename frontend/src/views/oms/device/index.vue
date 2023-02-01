@@ -78,16 +78,6 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-tooltip content="终端" placement="top">
-            <el-button link type="primary" icon="Platform" @click="handleTerminal(scope.row)"
-              v-hasPermi="['oms:device:terminal']">
-            </el-button>
-          </el-tooltip>
-          <el-tooltip content="监控" placement="top">
-            <el-button link type="primary" icon="DataLine" @click="handleMonitor(scope.row)"
-              v-hasPermi="['oms:device:monitor']">
-            </el-button>
-          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
               v-hasPermi="['oms:device:edit']">
@@ -107,10 +97,6 @@
       @pagination="getList" />
 
     <!-- 添加或修改设备对话框 -->
-    <ssh :id="id" v-model="openssh" :title="title" @close="openssh = false">
-    </ssh>
-
-    <!-- 添加或修改设备对话框 -->
     <au-device :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
       :updateMethod="updateDevice" @submited="submited" @close="open = false">
     </au-device>
@@ -126,7 +112,6 @@ import {
   updateDevice,
 } from "@/api/oms/device";
 import AuDevice from "./components/AuDevice"
-import Ssh from "./components/SSH"
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
@@ -135,7 +120,6 @@ const id = ref(null)
 const ids = ref([])
 const idsn = ref([])
 const open = ref(false)
-const openssh = ref(false)
 const title = ref("")
 const total = ref(0)
 const single = ref(true)
@@ -214,13 +198,6 @@ function handleUpdate(row) {
   operType.value = 'update'
   open.value = true;
   title.value = "修改设备";
-}
-
-/** 修改按钮操作 */
-function handleTerminal(row) {
-  id.value = row.id || ids.value;
-  openssh.value = true;
-  title.value = "设备终端";
 }
 
 /** 删除按钮操作 */
