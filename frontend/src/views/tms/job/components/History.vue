@@ -27,11 +27,10 @@
                 </template>
             </el-table-column>
         </el-table>
-        <template #footer>
-            <!--列表分页-->
-            <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page"
-                v-model:limit="queryParams.limit" @pagination="getList" />
-        </template>
+        <!--列表分页-->
+        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+            @pagination="getList" />
+        <br />
     </y-dialog>
 </template>
 

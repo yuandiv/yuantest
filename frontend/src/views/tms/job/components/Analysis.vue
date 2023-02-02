@@ -40,16 +40,21 @@ const { tms_job_status, tms_tc_analysis } = proxy.useDict(
 );
 
 const props = defineProps({
-    data: { type: Array, default: null },
+    data: { type: Array, default: undefined },
     updateJobLog: { type: Function, default: undefined },
 });
 
 /** 提交按钮事件 */
 function submit() {
-    props.data.forEach(val => {
-        props.updateJobLog(val)
-    })
-    submited()
+    try {
+        props.data.forEach(val => {
+            props.updateJobLog(val)
+        });
+        proxy.$modal.msgSuccess("操作成功");
+        submited()
+    } catch (err) {
+        proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`)
+    }
 }
 
 /** submited事件 */

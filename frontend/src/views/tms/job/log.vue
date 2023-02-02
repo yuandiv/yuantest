@@ -265,12 +265,14 @@ function handleQuery() {
   queryParams.value.page = 1;
   getList();
 }
+
 /** 重置操作 */
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
 }
+
 /**多选框选中数据操作 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
@@ -282,7 +284,7 @@ function handleSelectionChange(selection) {
 function handleRun(row) {
   id.value = row.id
   openManual.value = true;
-  title.value = "执行用例";
+  title.value = "手工执行";
 }
 
 /**查看用例执行历史操作 */
