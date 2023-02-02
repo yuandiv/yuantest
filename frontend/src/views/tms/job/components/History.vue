@@ -1,11 +1,11 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-        <el-table :data="records" border style="width: 100%">
+        <el-table v-loading="loading" :data="records" border style="width: 100%">
             <el-table-column type="expand">
                 <template #default="props">
                     <div m="4">
                         <el-table :data="props.row.steps" border>
-                            <el-table-column label="编号" prop="id" />
+                            <el-table-column label="序号" prop="id" />
                             <el-table-column label="步骤" prop="step" />
                             <el-table-column label="预期值" prop="exp" />
                             <el-table-column label="版本" prop="version" />
@@ -27,6 +27,11 @@
                 </template>
             </el-table-column>
         </el-table>
+        <template #footer>
+            <!--列表分页-->
+            <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page"
+                v-model:limit="queryParams.limit" @pagination="getList" />
+        </template>
     </y-dialog>
 </template>
 
@@ -41,28 +46,38 @@ const { tms_job_status, tms_tc_result } = proxy.useDict(
     "tms_tc_result",
 );
 
+const total = ref(0);
+const loading = ref(false);
 const records = ref([]);
-const testcase = ref();
 
 const props = defineProps({
     id: { type: String, default: null },
-    getJobLog: { type: Function, default: undefined },
     listTestRecord: { type: Function, default: undefined },
 });
 
+const data = reactive({
+    queryParams: {
+        testcase: undefined,
+        page: 1,
+        limit: 10,
+    },
+});
+
+const { queryParams } = toRefs(data);
+
 /** 打开对话框事件 */
 function open() {
-    props.getJobLog(props.id).then((res) => {
-        testcase.value = res.data.testcase
-    }).then(() => {
-        getRecord();
-    })
+    getList();
 }
 
 /** 获取历史结果 */
-function getRecord() {
-    props.listTestRecord({ 'testcase': testcase.value }).then((res) => {
+function getList() {
+    loading.value = true;
+    queryParams.value.testcase = props.id
+    props.listTestRecord(queryParams.value).then((res) => {
         records.value = res.data;
+        total.value = res.total;
+        loading.value = false;
     });
 }
 </script>

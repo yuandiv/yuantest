@@ -8,7 +8,7 @@
       <div>
         <h3><strong>操作步骤</strong></h3>
         <el-table :data="form.steps" border style="width: 100%">
-          <el-table-column prop="id" label="编号" width="100" align="center" />
+          <el-table-column prop="id" label="序号" width="100" align="center" />
           <el-table-column prop="step" label="步骤" />
           <el-table-column prop="exp" label="预期" />
           <el-table-column prop="result" label="测试结果">
@@ -23,36 +23,6 @@
           </el-table-column>
         </el-table>
       </div>
-    </div>
-    <div>
-      <h3><strong>执行历史</strong></h3>
-      <el-table :data="records" border style="width: 100%">
-        <el-table-column type="expand">
-          <template #default="props">
-            <div m="4">
-              <el-table :data="props.row.steps" border>
-                <el-table-column label="编号" prop="id" />
-                <el-table-column label="步骤" prop="step" />
-                <el-table-column label="预期值" prop="exp" />
-                <el-table-column label="版本" prop="version" />
-                <el-table-column label="测试结果" prop="result">
-                  <template #default="scope">
-                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
-                  </template>
-                </el-table-column>
-                <el-table-column label="实际值" prop="actual" />
-              </el-table>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column label="开始执行时间" prop="run_time" />
-        <el-table-column label="结束执行时间" prop="finished" />
-        <el-table-column label="执行结果" prop="status">
-          <template #default="scope">
-            <dict-tag :options="tms_job_status" :value="scope.row.status" />
-          </template>
-        </el-table-column>
-      </el-table>
     </div>
     <template #footer>
       <div class="dialog-footer">
@@ -69,12 +39,10 @@ const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
 
-const { tms_job_status, tms_tc_result } = proxy.useDict(
-  "tms_job_status",
+const { tms_tc_result } = proxy.useDict(
   "tms_tc_result",
 );
 
-const records = ref([]);
 const testcase = ref();
 
 const data = reactive({
@@ -87,7 +55,6 @@ const props = defineProps({
   id: { type: String, default: null },
   updateJob: { type: Function, default: undefined },
   getJobLog: { type: Function, default: undefined },
-  listTestRecord: { type: Function, default: undefined },
   updateJobLog: { type: Function, default: undefined },
   updateExecutionJob: { type: Function, default: undefined },
 });
@@ -99,17 +66,7 @@ function open() {
     testcase.value = res.data.testcase
     // 获取用例开始执行时间
     form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-  }).then(() => {
-    getList();
   })
-
-}
-
-/** 获取历史结果 */
-function getList() {
-  props.listTestRecord({ 'testcase': testcase.value }).then((res) => {
-    records.value = res.data;
-  });
 }
 
 /** 根据步骤结果，计算用例执行结果 */

@@ -1696,6 +1696,16 @@ class Initialize(CoreInitialize):
                 "type": "tms_tc_result",
                 "remark": "测试用例执行结果"
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "结果分析",
+                "type": "tms_tc_analysis",
+                "remark": "用例执行结果分析列表"
+            },
         ]
         dict_data = [
             {
@@ -2402,6 +2412,66 @@ class Initialize(CoreInitialize):
                 "tagType": "info",
                 "tagClass": "",
                 "remark": "忽略"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_analysis",
+                "sort": 1,
+                "label": "环境问题",
+                "value": "0",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "环境问题"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_analysis",
+                "sort": 2,
+                "label": "用例问题",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "用例问题"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_analysis",
+                "sort": 3,
+                "label": "脚本问题",
+                "value": "2",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "脚本问题"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_analysis",
+                "sort": 4,
+                "label": "产品缺陷",
+                "value": "3",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "产品缺陷"
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -3767,8 +3837,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

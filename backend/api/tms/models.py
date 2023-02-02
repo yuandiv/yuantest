@@ -600,6 +600,12 @@ class JobLog(CoreModel):
         help_text="结束时间",
         verbose_name="结束时间"
     )
+    analysis = models.CharField(
+        max_length=50,
+        default='0',
+        verbose_name="结果分析",
+        help_text="结果分析"
+    )
 
     @classmethod
     @util.retry_on_db_operational_error

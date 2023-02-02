@@ -11,6 +11,8 @@ class JobLogListSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """
+    job_type = serializers.CharField(source='job.type')
+
     class Meta:
         model = JobLog
         fields = "__all__"

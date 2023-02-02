@@ -33,11 +33,16 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:log:analysis']"
+          :disabled="multiple">分析
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
         <el-button type="primary" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Download" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
+        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
@@ -103,20 +108,16 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="200" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-tooltip content="执行" placement="top">
+          <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="分析" placement="top">
-            <el-button link type="primary" icon="DataAnalysis" @click="handleJobLog(scope.row)"
-              v-hasPermi="['tms:job:log']"></el-button>
-          </el-tooltip>
-          <el-tooltip content="历史" placement="top">
-            <el-button link type="primary" icon="DataLine" @click="handleHistory(scope.row)"
+          <el-tooltip content="历史结果" placement="top">
+            <el-button link type="primary" icon="ChatLineSquare" @click="handleHistory(scope.row)"
               v-hasPermi="['tms:job:history']"></el-button>
           </el-tooltip>
-          <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="DataBoard" @click="handleJobLog(scope.row)"
+          <el-tooltip v-if="scope.row.job_type === '1'" content="执行日志" placement="top">
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -131,16 +132,21 @@
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
+    <!-- 用例执行对话框 -->
+    <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
+      :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob" @submited="submited"
+      @close="openManual = false">
+    </manual>
+
     <!-- 用例执行历史对话框 -->
-    <history :id="id" v-model="openHistory" :title="title" :getJobLog="getJobLog" :listTestRecord="listTestRecord"
+    <history :id="id" v-model="openHistory" :title="title" :listTestRecord="listTestRecord"
       @close="openHistory = false">
     </history>
 
     <!-- 用例执行对话框 -->
-    <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
-      :listTestRecord="listTestRecord" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob"
-      @submited="submited" @close="openManual = false">
-    </manual>
+    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
+      @close="openAnalysis = false">
+    </analysis>
 
     <!-- 用例日志详情展示 -->
     <el-dialog title="执行日志" v-model="open" width="1000px" @close="open = false" append-to-body>
@@ -164,6 +170,7 @@ import {
 } from "@/api/tms/job/log";
 import Manual from "./components/Manual";
 import History from "./components/History";
+import Analysis from "./components/Analysis";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -174,17 +181,19 @@ const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
 );
 
 const id = ref(null);
+const ids = ref([]);
 const open = ref(false);
 const openManual = ref(false);
 const openHistory = ref(false);
+const openAnalysis = ref(false);
 const title = ref("");
 const joblogList = ref([]);
 const loading = ref(true);
 const showSearch = ref(false);
-const ids = ref([]);
 const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
+const selected = ref([]);
 
 // 列显隐信息
 const columns = ref([
@@ -266,6 +275,7 @@ function resetQuery() {
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
+  selected.value = selection.map((item) => item);
 }
 
 /**执行用例操作 */
@@ -276,10 +286,17 @@ function handleRun(row) {
 }
 
 /**查看用例执行历史操作 */
-function handleHistory(row) {
+function handleAnalysis(row) {
   id.value = row.id
+  openAnalysis.value = true;
+  title.value = "结果分析";
+}
+
+/**查看用例执行历史操作 */
+function handleHistory(row) {
+  id.value = row.testcase
   openHistory.value = true;
-  title.value = "执行历史";
+  title.value = "历史结果";
 }
 
 /** 详细按钮操作 */
