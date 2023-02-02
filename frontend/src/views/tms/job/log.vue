@@ -134,8 +134,8 @@
 
     <!-- 用例执行对话框 -->
     <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
-      :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob" @submited="submited"
-      @close="openManual = false">
+      :listJobLog="listJobLog" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob"
+      @submited="submited" @close="openManual = false">
     </manual>
 
     <!-- 用例执行历史对话框 -->

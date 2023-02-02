@@ -150,7 +150,7 @@
 </template>
 
 <script setup name="Job">
-import { getJob, addJob, updateJob, startJob, stopJob, stopJobAll, pauseJob, resumeJob, listJob, delJob, multipleDelJob } from "@/api/tms/job";
+import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 
 const router = useRouter();

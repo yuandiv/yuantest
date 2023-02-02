@@ -43,16 +43,6 @@ export function updateJob(data) {
   })
 }
 
-
-// 批量删除执行日志
-export function multipleDelJob(data) {
-  return request({
-    url: `/tms/job/multiple_delete/`,
-    method: 'delete',
-    data: data
-  })
-}
-
 // 启动定时任务，设置接口超时时间为36000000毫秒，10小时
 export function startJob(data) {
   return request({

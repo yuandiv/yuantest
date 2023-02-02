@@ -34,7 +34,6 @@
 </template>
 
 <script setup name="Manual">
-
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
@@ -47,14 +46,19 @@ const loading = ref(false);
 
 const data = reactive({
   form: {},
+  queryParams: {
+    job: undefined,
+    job_execution: undefined,
+  },
 });
 
-const { form } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: null },
   updateJob: { type: Function, default: undefined },
   getJobLog: { type: Function, default: undefined },
+  listJobLog: { type: Function, default: undefined },
   updateJobLog: { type: Function, default: undefined },
   updateExecutionJob: { type: Function, default: undefined },
 });
@@ -66,6 +70,8 @@ function open() {
     form.value = res.data;
     // 获取用例开始执行时间
     form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+    queryParams.value.job = form.value.job.id
+    queryParams.value.job_execution = form.value.job_execution.id
     loading.value = false
   })
 }
@@ -114,33 +120,37 @@ function submit() {
     form.value.status = changeCaseResultToStatus(form.value.result);
 
     // 更新用例执行记录
-    let percentage = form.value.job.percentage
-    const jobId = form.value.job.id
-    const tcCount = form.value.job.tcs.length
-    const jobExecutionId = form.value.job_execution.id
     const runTime = form.value.run_time
     const newJobLog = form.value
     newJobLog.job = newJobLog.job.id
     newJobLog.job_execution = newJobLog.job_execution.id
     props.updateJobLog(newJobLog)
 
-    // 更新任务进度和状态
-    if (percentage < 100) {
-      percentage = (((tcCount * (percentage / 100) + 1) / tcCount) * 100).toFixed(0)
-      props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
-        proxy.$modal.msgSuccess("执行成功");
-        submited()
+    props.listJobLog(queryParams.value).then(res => {
+      let finish = 0
+      res.data.forEach(tc => {
+        if (tc.status in ['3', '4', '5']) {
+          finish = finish + 1
+        }
       })
-    } else {
-      const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-      props.updateJob({ 'id': jobId, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
-        const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
-        props.updateExecutionJob({ 'id': jobExecutionId, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+      let percentage = (finish / res.total * 100).toFixed(0)
+      // 更新任务进度和状态
+      if (percentage < 100) {
+        props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'partial': true }).then(() => {
           proxy.$modal.msgSuccess("执行成功");
           submited()
         })
-      })
-    }
+      } else {
+        const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+        props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
+          const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
+          props.updateExecutionJob({ 'id': queryParams.value.job_execution, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+            proxy.$modal.msgSuccess("执行成功");
+            submited()
+          })
+        })
+      }
+    })
   }
 }
 

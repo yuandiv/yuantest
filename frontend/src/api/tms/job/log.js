@@ -43,12 +43,3 @@ export function updateJobLog(data) {
     data: data
   })
 }
-
-// 批量删除执行日志
-export function multipleDelJobLog(data) {
-  return request({
-    url: `/tms/joblog/multiple_delete/`,
-    method: 'delete',
-    data: data
-  })
-}
