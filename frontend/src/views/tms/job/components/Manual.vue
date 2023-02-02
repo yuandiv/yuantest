@@ -7,7 +7,7 @@
       </div>
       <div>
         <h3><strong>操作步骤</strong></h3>
-        <el-table :data="form.steps" border style="width: 100%">
+        <el-table v-loading="loading" :data="form.steps" border style="width: 100%">
           <el-table-column prop="id" label="序号" width="100" align="center" />
           <el-table-column prop="step" label="步骤" />
           <el-table-column prop="exp" label="预期" />
@@ -43,7 +43,7 @@ const { tms_tc_result } = proxy.useDict(
   "tms_tc_result",
 );
 
-const testcase = ref();
+const loading = ref(false);
 
 const data = reactive({
   form: {},
@@ -61,16 +61,17 @@ const props = defineProps({
 
 /** 打开对话框事件 */
 function open() {
+  loading.value = true
   props.getJobLog(props.id).then((res) => {
     form.value = res.data;
-    testcase.value = res.data.testcase
     // 获取用例开始执行时间
     form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+    loading.value = false
   })
 }
 
 /** 根据步骤结果，计算用例执行结果 */
-function getCaseStatus(val) {
+function changeCaseResultToStatus(val) {
   var rs = '1'
   switch (val) {
     case '0':
@@ -91,78 +92,56 @@ function getCaseStatus(val) {
 
 /** 提交按钮事件 */
 function submit() {
+  form.value.result = '0'
+  const stepUnFinishedList = ref([]);
   // 获取用例执行完成时间
   form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-  // 根据每一个步骤的执行结果，计算用例的执行结果
-  form.value.result = '0'
+  // 根据各步骤的执行结果，计算用例的执行结果
   form.value.steps.forEach((val) => {
-    if (val.result == '1') {
-      return form.value.result = '1';
-    } else if (val.result == '2') {
-      return form.value.result = '2';
+    if (val.result == null || val.result === '') {
+      stepUnFinishedList.value.push(val.step)
+    } else {
+      if (val.result == '1' || '2') {
+        return form.value.result = val.result
+      }
     }
   })
-  // 更新用例执行状态
-  form.value.status = getCaseStatus(form.value.result);
+  if (stepUnFinishedList.value.length != 0) {
+    proxy.$modal.msgWarning(`步骤"${stepUnFinishedList.value}"，尚未执行`)
+  }
+  else {
+    // 将用例执行结果，转换为用例执行状态
+    form.value.status = changeCaseResultToStatus(form.value.result);
 
-  // 更新用例执行记录
-  let percentage = form.value.job.percentage
-  const jobId = form.value.job.id
-  const jobExecutionId = form.value.job_execution.id
-  const runTime = form.value.run_time
-  const tcCount = form.value.job.tcs.length
-  const newJobLog = form.value
-  newJobLog.job = newJobLog.job.id
-  newJobLog.job_execution = newJobLog.job_execution.id
-  props.updateJobLog(newJobLog)
+    // 更新用例执行记录
+    let percentage = form.value.job.percentage
+    const jobId = form.value.job.id
+    const tcCount = form.value.job.tcs.length
+    const jobExecutionId = form.value.job_execution.id
+    const runTime = form.value.run_time
+    const newJobLog = form.value
+    newJobLog.job = newJobLog.job.id
+    newJobLog.job_execution = newJobLog.job_execution.id
+    props.updateJobLog(newJobLog)
 
-  // 更新任务进度和状态
-  if (percentage < 100) {
-    percentage = (((tcCount * (percentage / 100) + 1) / tcCount) * 100).toFixed(0)
-    props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
-      proxy.$modal.msgSuccess("执行成功");
-      submited()
-    })
-  } else {
-    const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-    props.updateJob({ 'id': jobId, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
-      const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
-      props.updateExecutionJob({ 'id': jobExecutionId, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+    // 更新任务进度和状态
+    if (percentage < 100) {
+      percentage = (((tcCount * (percentage / 100) + 1) / tcCount) * 100).toFixed(0)
+      props.updateJob({ 'id': jobId, 'percentage': percentage, 'partial': true }).then(() => {
         proxy.$modal.msgSuccess("执行成功");
         submited()
       })
-    })
+    } else {
+      const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+      props.updateJob({ 'id': jobId, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
+        const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
+        props.updateExecutionJob({ 'id': jobExecutionId, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+          proxy.$modal.msgSuccess("执行成功");
+          submited()
+        })
+      })
+    }
   }
-  // props.getJob(form.value.job).then((res) => {
-  //   const jData = res.data;
-  //   const tcCount = jData.tcs.length;
-  //   // 如果任务尚未完成，更新任务执行进度
-  //   if (jData.percentage < 100) {
-  //     jData.percentage = ((tcCount * (jData.percentage / 100) + 1) / tcCount) * 100
-  //     props.updateJob({ 'id': form.value.job, 'percentage': jData.percentage, 'partial': true }).then(() => {
-  //       proxy.$modal.msgSuccess("执行成功");
-  //       submited()
-  //     })
-  //   }
-  //   if (jData.percentage >= 100) {
-  //     // 更新任务执行结束时间
-  //     jData.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
-  //     // 更新任务执行状态
-  //     props.listJobLog({ 'job': jData.id }).then((res) => {
-  //       res.data.forEach((val) => {
-  //         if (val.status == ('4' || '5')) {
-  //           return jData.status = val.status
-  //         } else {
-  //           jData.status = '3'
-  //         }
-  //       });
-  //       props.updateJob({ 'id': form.value.job, 'status': jData.status, 'partial': true, 'finished': jData.finished }).then(() => {
-  //         proxy.$modal.msgSuccess("执行成功");
-  //         submited()
-  //       })
-  //     })
-  //   }
-  // });
 }
 
 /** submited事件 */
