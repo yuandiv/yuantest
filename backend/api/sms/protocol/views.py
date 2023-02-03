@@ -62,6 +62,7 @@ class ProtocolCaseViewSet(CustomModelViewSet):
     """
     queryset = ProtocolCase.objects.all()
     serializer_class = ProtocolCaseSerializer
+    list_serializer_class = ProtocolCaseListSerializer
     create_serializer_class = ProtocolCaseCreateUpdateSerializer
     update_serializer_class = ProtocolCaseCreateUpdateSerializer
     # import_field_dict = {'protocol': '协议名称', 'name': '字段名称', 'sdx': 'SDX别名', 'type': '字段类型', 'length': '字段长度',

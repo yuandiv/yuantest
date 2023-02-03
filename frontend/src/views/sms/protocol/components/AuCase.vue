@@ -1,6 +1,6 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-        <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+        <el-form v-loading="loading" ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="用例名称" prop="name">
@@ -118,6 +118,8 @@ const { sms_protocase_type, sys_normal_disable } = proxy.useDict("sms_protocase_
 
 const emit = defineEmits(['submited', 'close'])
 
+const loading = ref(false);
+
 const data = reactive({
     form: {},
     queryParams: {
@@ -169,9 +171,11 @@ function changeProductOptions(val) {
 function open() {
     switch (props.operType) {
         case "update":
+            loading.value = true
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
                 queryParams.value.protocol = form.value.protocol;
+                loading.value = false
             });
         default:
             reset()

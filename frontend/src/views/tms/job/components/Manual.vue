@@ -34,6 +34,7 @@
 </template>
 
 <script setup name="Manual">
+
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
@@ -98,6 +99,7 @@ function changeCaseResultToStatus(val) {
 
 /** 提交按钮事件 */
 function submit() {
+  loading.value = true
   form.value.result = '0'
   const stepUnFinishedList = ref([]);
   // 获取用例执行完成时间
@@ -114,8 +116,7 @@ function submit() {
   })
   if (stepUnFinishedList.value.length != 0) {
     proxy.$modal.msgWarning(`步骤"${stepUnFinishedList.value}"，尚未执行`)
-  }
-  else {
+  } else {
     // 将用例执行结果，转换为用例执行状态
     form.value.status = changeCaseResultToStatus(form.value.result);
 
@@ -129,7 +130,7 @@ function submit() {
     props.listJobLog(queryParams.value).then(res => {
       let finish = 0
       res.data.forEach(tc => {
-        if (tc.status in ['3', '4', '5']) {
+        if ('345'.indexOf(tc.status) != -1) {
           finish = finish + 1
         }
       })
@@ -137,6 +138,7 @@ function submit() {
       // 更新任务进度和状态
       if (percentage < 100) {
         props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'partial': true }).then(() => {
+          loading.value = false
           proxy.$modal.msgSuccess("执行成功");
           submited()
         })
@@ -145,6 +147,7 @@ function submit() {
         props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
           const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
           props.updateExecutionJob({ 'id': queryParams.value.job_execution, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+            loading.value = false
             proxy.$modal.msgSuccess("执行成功");
             submited()
           })

@@ -3,27 +3,28 @@ import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from requests import request
-from api.system.models import Users,Dept
+from api.system.models import Users, Dept
 from api.utils.serializers import CustomModelSerializer
 from api.utils.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from api.system.dept.serializers import DeptSerializer
 from api.system.role.serializers import RoleSerializer
 
+
 class UserSerializer(CustomModelSerializer):
     """
     用户管理-序列化器
     """
-    dept_id = serializers.IntegerField()
+    dept_id = serializers.CharField()
     dept = serializers.SerializerMethodField(read_only=True)
     roles = serializers.SerializerMethodField(read_only=True)
 
-    def get_dept(self,instance):
+    def get_dept(self, instance):
         queryset = Dept.objects.filter(id=instance.dept.id)
         serializer = DeptSerializer(queryset, many=True, request=self.request)
-        return serializer.data[0] 
+        return serializer.data[0]
 
-    def get_roles(self,instance):
+    def get_roles(self, instance):
         queryset = instance.role.all()
         serializer = RoleSerializer(queryset, many=True, request=self.request)
         return serializer.data
@@ -36,6 +37,7 @@ class UserSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
+
 class UserProfileSerializer(CustomModelSerializer):
     """个人中心序列化器"""
     class Meta:
@@ -46,12 +48,15 @@ class UserProfileSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
+
 class UserCreateSerializer(CustomModelSerializer):
     """
     用户新增-序列化器
     """
-    username = serializers.CharField(max_length=50, validators=[CustomUniqueValidator(queryset=Users.objects.all(), message="账号必须唯一")])
-    password = serializers.CharField(required=False, default=make_password(hashlib.md5('admin123456'.encode(encoding='UTF-8')).hexdigest()))
+    username = serializers.CharField(max_length=50, validators=[
+                                     CustomUniqueValidator(queryset=Users.objects.all(), message="账号必须唯一")])
+    password = serializers.CharField(required=False, default=make_password(
+        hashlib.md5('admin123456'.encode(encoding='UTF-8')).hexdigest()))
 
     def create(self, validated_data):
         user = super().create(validated_data)
@@ -67,11 +72,13 @@ class UserCreateSerializer(CustomModelSerializer):
             'post': {'required': False},
         }
 
+
 class UserUpdateSerializer(CustomModelSerializer):
     """
     用户修改-序列化器
     """
-    username = serializers.CharField(max_length=50, validators=[CustomUniqueValidator(queryset=Users.objects.all(), message="账号必须唯一")])
+    username = serializers.CharField(max_length=50, validators=[
+                                     CustomUniqueValidator(queryset=Users.objects.all(), message="账号必须唯一")])
     password = serializers.CharField(required=False, allow_blank=True)
 
     def save(self, **kwargs):
@@ -87,6 +94,7 @@ class UserUpdateSerializer(CustomModelSerializer):
             'post': {'required': False, 'read_only': True},
         }
 
+
 class ExportUserProfileSerializer(CustomModelSerializer):
     """
     用户导出 序列化器
@@ -101,6 +109,7 @@ class ExportUserProfileSerializer(CustomModelSerializer):
         model = Users
         fields = ('username', 'name', 'email', 'mobile', 'gender', 'is_active', 'last_login', 'dept__deptName',
                   'dept__owner')
+
 
 class UserProfileImportSerializer(CustomModelSerializer):
 

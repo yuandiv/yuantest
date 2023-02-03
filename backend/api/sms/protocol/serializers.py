@@ -153,15 +153,29 @@ class ProtocolFieldExportSerializer(CustomModelSerializer):
                   'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
 
 
-class ProtocolCaseSerializer(CustomModelSerializer):
+class ProtocolCaseListSerializer(CustomModelSerializer):
     """
     协议用例-序列化器
     """
+    module_name = serializers.CharField(source="module.name", read_only=True)
     field_name = serializers.CharField(source="field.name", read_only=True)
     case_count = serializers.SerializerMethodField(read_only=True)
 
     def get_case_count(self, instance):
         return len(ProtocolCase.objects.filter(field=instance.id))
+
+    class Meta:
+        model = ProtocolCase
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolCaseSerializer(CustomModelSerializer):
+    """
+    协议用例-序列化器
+    """
+    product_name = serializers.CharField(source="product.name", read_only=True)
+    module_name = serializers.CharField(source="module.name", read_only=True)
 
     class Meta:
         model = ProtocolCase
