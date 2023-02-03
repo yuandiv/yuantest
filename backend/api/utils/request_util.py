@@ -42,7 +42,8 @@ def get_request_ip(request):
     if x_forwarded_for:
         ip = x_forwarded_for.split(',')[-1].strip()
         return ip
-    ip = request.META.get('REMOTE_ADDR', '') or getattr(request, 'request_ip', None)
+    ip = request.META.get('REMOTE_ADDR', '') or getattr(
+        request, 'request_ip', None)
     return ip or 'unknown'
 
 
@@ -145,6 +146,7 @@ def get_os(request, ):
     ua_string = request.META['HTTP_USER_AGENT']
     user_agent = parse(ua_string)
     return user_agent.get_os()
+
 
 def get_login_location(request, *args, **kwargs):
     """

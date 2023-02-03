@@ -31,7 +31,7 @@ class ProtocolType(CoreModel):
 
     class Meta:
         db_table = table_prefix + "sms_protocol_type"
-        verbose_name = '产品模块信息表'
+        verbose_name = '协议信息表'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 

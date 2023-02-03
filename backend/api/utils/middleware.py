@@ -8,8 +8,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.utils.deprecation import MiddlewareMixin
 
 from api.system.models import OperLog
-from api.utils.request_util import get_request_user, get_request_ip, get_request_data, get_request_path, get_os, \
-    get_browser, get_verbose_name
+from api.utils.request_util import *
 
 
 class ApiLoggingMiddleware(MiddlewareMixin):
@@ -29,6 +28,12 @@ class ApiLoggingMiddleware(MiddlewareMixin):
         request.data = get_request_data(request)
         request.path = get_request_path(request)
 
+    def __process_view(self, request, view_func, view_args, view_kwargs):
+        # 1、在OperLog中记录操作日志
+        log = OperLog(modular=get_verbose_name(view_func.cls.queryset))
+        self.oper_log_id = log.id
+        log.save()
+
     def __handle_response(self, request, response):
         # data,ip由PermissionInterfaceMiddleware中间件中添加的属性
         body = getattr(request, 'data', {})
@@ -44,7 +49,7 @@ class ApiLoggingMiddleware(MiddlewareMixin):
         except Exception:
             return
         user = get_request_user(request)
-        info = {
+        log_info = {
             'ip': getattr(request, 'ip', 'unknown'),
             'creator': user if not isinstance(user, AnonymousUser) else None,
             'dept_belong_id': getattr(request.user, 'dept_id', None),
@@ -58,24 +63,27 @@ class ApiLoggingMiddleware(MiddlewareMixin):
             'status': "0" if response.data.get('code') in [200, ] else "1",
             'result': {"code": response.data.get('code'), "msg": response.data.get('msg')},
         }
-        oper_log, creat = OperLog.objects.update_or_create(defaults=info, id=self.oper_log_id)
+        oper_log, _ = OperLog.objects.update_or_create(
+            defaults=log_info, id=self.oper_log_id)
         if not oper_log.modular and settings.API_MODEL_MAP.get(request.path, None):
             oper_log.modular = settings.API_MODEL_MAP[request.path]
             oper_log.save()
 
-    def process_view(self, request, view_func, view_args, view_kwargs):
-        if hasattr(view_func, 'cls') and hasattr(view_func.cls, 'queryset'):
-            if self.enable:
-                if self.methods == 'ALL' or request.method in self.methods:
-                    log = OperLog(modular=get_verbose_name(view_func.cls.queryset))
-                    log.save()
-                    self.oper_log_id = log.id
-
-        return
+    # 在视图之前执行
 
     def process_request(self, request):
         self.__handle_request(request)
 
+    # 在视图之前执行顺序执行
+    def process_view(self, request, view_func, view_args, view_kwargs):
+        if hasattr(view_func, 'cls') and hasattr(view_func.cls, 'queryset'):
+            if self.enable:
+                if self.methods == 'ALL' or request.method in self.methods:
+                    self.__process_view(request, view_func,
+                                        view_args, view_kwargs)
+        return
+
+    # 基于请求响应，在视图之后
     def process_response(self, request, response):
         """
         主要请求处理完之后记录
