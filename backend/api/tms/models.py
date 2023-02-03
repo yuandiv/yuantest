@@ -508,8 +508,13 @@ class JobLog(CoreModel):
         help_text="执行日志"
     )
     testcase = models.ForeignKey(
-        to='TestCase', related_name="tms_jl_tc",
-        on_delete=models.CASCADE, db_constraint=False, verbose_name="关联用例", help_text="关联用例")
+        to='TestCase',
+        related_name="tms_jl_tc",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="关联用例",
+        help_text="关联用例"
+    )
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_jl_pro",
@@ -846,6 +851,7 @@ class JobExecution(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_job_executions"
+        verbose_name = '任务执行列表'
         ordering = ("-run_time",)
         constraints = [
             UniqueConstraint(

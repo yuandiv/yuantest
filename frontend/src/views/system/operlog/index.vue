@@ -95,36 +95,27 @@
       <el-form :model="form" label-width="100px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="操作模块：">{{ form.title }} / {{ typeFormat(form) }}</el-form-item>
-            <el-form-item label="登录信息：">{{ form.operName }} / {{ form.operIp }} /
-              {{ form.operLocation }}</el-form-item>
+            <el-form-item label="操作模块：">{{ form.modular }}</el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="请求地址：">{{ form.operUrl }}</el-form-item>
-            <el-form-item label="请求方式：">{{
-              form.requestMethod
-            }}</el-form-item>
-          </el-col>
-          <el-col :span="24">
             <el-form-item label="操作方法：">{{ form.method }}</el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="请求参数：">{{ form.operParam }}</el-form-item>
+            <el-form-item label="请求地址：">{{ form.path }}</el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="返回参数：">{{
-              form.jsonResult
+              form.body
             }}</el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作状态：">
-              <div v-if="form.status === 0">正常</div>
-              <div v-else-if="form.status === 1">失败</div>
+              <dict-tag :options="sys_common_status" :value="form.status" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作时间：">{{
-              parseTime(form.operTime)
+              parseTime(form.update_time)
             }}</el-form-item>
           </el-col>
           <el-col :span="24">
