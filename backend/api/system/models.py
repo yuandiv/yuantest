@@ -74,7 +74,7 @@ class Users(AbstractUser, CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_users"
-        verbose_name = '用户表'
+        verbose_name = '用户管理'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
@@ -94,7 +94,7 @@ class Post(CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_post"
-        verbose_name = '岗位表'
+        verbose_name = '岗位管理'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -189,7 +189,7 @@ class Menu(CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_menu"
-        verbose_name = '菜单表'
+        verbose_name = '菜单管理'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -210,7 +210,7 @@ class DictType(CoreModel):
 
     class Meta:
         db_table = table_prefix + 'system_dicttype'
-        verbose_name = "字典类型表"
+        verbose_name = "字典类型"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -267,7 +267,7 @@ class DictData(CoreModel):
 
     class Meta:
         db_table = table_prefix + 'system_dictdata'
-        verbose_name = "字典表"
+        verbose_name = "字典数据"
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -311,7 +311,7 @@ class Dept(CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_dept"
-        verbose_name = '部门表'
+        verbose_name = '部门管理'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -377,7 +377,7 @@ class Role(CoreModel):
 
     class Meta:
         db_table = table_prefix + 'system_role'
-        verbose_name = '角色表'
+        verbose_name = '角色管理'
         verbose_name_plural = verbose_name
         ordering = ('sort',)
 
@@ -410,7 +410,7 @@ class Config(CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_config"
-        verbose_name = '系统配置表'
+        verbose_name = '配置管理'
         verbose_name_plural = verbose_name
         ordering = ('id',)
 
@@ -578,7 +578,7 @@ class LoginLog(CoreModel):
 
 
 class OperLog(CoreModel):
-    modular = models.CharField(
+    module = models.CharField(
         null=True,
         blank=True,
         max_length=64,
@@ -710,6 +710,6 @@ class Notice(CoreModel):
 
     class Meta:
         db_table = table_prefix + "system_notice"
-        verbose_name = '系统公告表'
+        verbose_name = '系统公告'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)

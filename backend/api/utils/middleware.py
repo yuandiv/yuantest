@@ -30,7 +30,7 @@ class ApiLoggingMiddleware(MiddlewareMixin):
 
     def __process_view(self, request, view_func, view_args, view_kwargs):
         # 1、在OperLog中记录操作日志
-        log = OperLog(modular=get_verbose_name(view_func.cls.queryset))
+        log = OperLog(module=get_verbose_name(view_func.cls.queryset))
         self.oper_log_id = log.id
         log.save()
 
@@ -65,8 +65,8 @@ class ApiLoggingMiddleware(MiddlewareMixin):
         }
         oper_log, _ = OperLog.objects.update_or_create(
             defaults=log_info, id=self.oper_log_id)
-        if not oper_log.modular and settings.API_MODEL_MAP.get(request.path, None):
-            oper_log.modular = settings.API_MODEL_MAP[request.path]
+        if not oper_log.module and settings.API_MODEL_MAP.get(request.path, None):
+            oper_log.module = settings.API_MODEL_MAP[request.path]
             oper_log.save()
 
     # 在视图之前执行

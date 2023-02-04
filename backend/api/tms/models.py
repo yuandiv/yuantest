@@ -130,7 +130,7 @@ class Requirement(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_requirement"
-        verbose_name = '测试需求信息表'
+        verbose_name = '需求管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -230,7 +230,7 @@ class TestCase(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_testcase"
-        verbose_name = '测试用例信息表'
+        verbose_name = '用例管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -358,7 +358,7 @@ class Bug(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_bug"
-        verbose_name = '产品缺陷信息表'
+        verbose_name = '缺陷管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -478,7 +478,7 @@ class Job(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_job"
-        verbose_name = '执行日志表'
+        verbose_name = '日志管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -694,7 +694,7 @@ class JobLog(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_joblog"
-        verbose_name = '用例执行结果表'
+        verbose_name = '执行用例'
         verbose_name_plural = verbose_name
         ordering = ('-run_time',)
 
@@ -851,7 +851,7 @@ class JobExecution(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_job_executions"
-        verbose_name = '任务执行列表'
+        verbose_name = '任务管理'
         ordering = ("-run_time",)
         constraints = [
             UniqueConstraint(

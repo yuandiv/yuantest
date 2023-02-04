@@ -31,7 +31,7 @@ class ProtocolType(CoreModel):
 
     class Meta:
         db_table = table_prefix + "sms_protocol_type"
-        verbose_name = '协议信息表'
+        verbose_name = '协议管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -114,7 +114,7 @@ class ProtocolField(CoreModel):
 
     class Meta:
         db_table = table_prefix + "sms_protocol_field"
-        verbose_name = '字段信息表'
+        verbose_name = '字段管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
@@ -190,6 +190,6 @@ class ProtocolCase(CoreModel):
 
     class Meta:
         db_table = table_prefix + "sms_protocol_case"
-        verbose_name = '协议用例表'
+        verbose_name = '协议用例'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

@@ -42,7 +42,7 @@ def CustomExceptionHandler(ex, context):
         msg = "删除失败:该条数据与其他数据有相关绑定"
     elif isinstance(ex, DatabaseError):
         set_rollback()
-        msg = "操作失败：接口服务器异常,请联系管理员"
+        msg = "操作失败：接口服务器异常，请联系管理员"
     elif isinstance(ex, Exception):
         logger.error(traceback.format_exc())
         msg = str(ex)

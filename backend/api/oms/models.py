@@ -16,7 +16,7 @@ class Device(CoreModel):
         null=True,
         blank=True,
         to='system.Users',
-        related_name="dms_device",
+        related_name="oms_device_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
@@ -89,7 +89,7 @@ class Device(CoreModel):
     )
 
     class Meta:
-        db_table = table_prefix + "dms_device"
-        verbose_name = '测试环境信息表'
+        db_table = table_prefix + "oms_device"
+        verbose_name = '设备管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

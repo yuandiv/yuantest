@@ -2,8 +2,8 @@
   <div class="app-container">
     <!-- 查询条件 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="请求模块" prop="modular">
-        <el-input v-model="queryParams.modular" placeholder="请输入请求模块" clearable style="width: 240px"
+      <el-form-item label="请求模块" prop="module">
+        <el-input v-model="queryParams.module" placeholder="请输入请求模块" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="请求地址" prop="path">
@@ -52,7 +52,7 @@
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="日志编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable />
-      <el-table-column label="请求模块" align="center" prop="modular" :show-overflow-tooltip="true"
+      <el-table-column label="请求模块" align="center" prop="module" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable />
       <el-table-column label="请求地址" align="center" prop="path" :show-overflow-tooltip="true" v-if="columns[2].visible"
         sortable />
@@ -95,7 +95,7 @@
       <el-form :model="form" label-width="100px">
         <el-row>
           <el-col :span="12">
-            <el-form-item label="操作模块：">{{ form.modular }}</el-form-item>
+            <el-form-item label="操作模块：">{{ form.module }}</el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作方法：">{{ form.method }}</el-form-item>
@@ -173,7 +173,7 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    modular: undefined,
+    module: undefined,
     path: undefined,
     businessType: undefined,
     status: undefined,
