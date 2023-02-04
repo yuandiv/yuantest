@@ -14,7 +14,7 @@ from django_restql.mixins import DynamicFieldsMixin
 
 class CustomModelSerializer(DynamicFieldsMixin,ModelSerializer):
     """
-    增强DRF的ModelSerializer,可自动更新模型的审计字段记录
+    增强DRF的ModelSerializer，可自动更新模型的审计字段记录
     (1)self.request能获取到rest_framework.request.Request对象
     """
     # 修改人的审计字段名称, 默认modifier, 继承使用时可自定义覆盖
