@@ -491,11 +491,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "sys_oper_type",
                 "sort": 1,
-                "label": "新增",
-                "value": "0",
-                "tagType": "info",
+                "label": "GET",
+                "value": "GET",
+                "tagType": "primary",
                 "tagClass": "",
-                "remark": "新增操作"
+                "remark": "GET"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -506,11 +506,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "sys_oper_type",
                 "sort": 2,
-                "label": "修改",
-                "value": "1",
-                "tagType": "info",
+                "label": "POST",
+                "value": "POST",
+                "tagType": "primary",
                 "tagClass": "",
-                "remark": "修改操作"
+                "remark": "POST"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -521,11 +521,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "sys_oper_type",
                 "sort": 3,
-                "label": "删除",
-                "value": "2",
-                "tagType": "danger",
+                "label": "PUT",
+                "value": "PUT",
+                "tagType": "warning",
                 "tagClass": "",
-                "remark": "删除操作"
+                "remark": "PUT"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -536,11 +536,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "sys_oper_type",
                 "sort": 4,
-                "label": "授权",
-                "value": "3",
+                "label": "PATCH ",
+                "value": "PATCH",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "授权操作"
+                "remark": "PATCH"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -551,71 +551,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "sys_oper_type",
                 "sort": 5,
-                "label": "导入",
-                "value": "4",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "导入操作"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_oper_type",
-                "sort": 6,
-                "label": "导出",
-                "value": "5",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "导出操作"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_oper_type",
-                "sort": 7,
-                "label": "强退",
-                "value": "6",
+                "label": "DELETE",
+                "value": "DELETE",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "强退操作"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_oper_type",
-                "sort": 8,
-                "label": "生成代码",
-                "value": "7",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "生成代码操作"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_oper_type",
-                "sort": 9,
-                "label": "清空数据",
-                "value": "8",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "清空数据操作"
+                "remark": "DELETE"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3837,8 +3777,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

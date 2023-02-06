@@ -52,12 +52,16 @@
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="日志编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable />
-      <el-table-column label="请求模块" align="center" prop="module" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable />
+      <el-table-column label="请求模块" align="center" prop="module" :show-overflow-tooltip="true" v-if="columns[1].visible"
+        sortable />
       <el-table-column label="请求地址" align="center" prop="path" :show-overflow-tooltip="true" v-if="columns[2].visible"
         sortable />
       <el-table-column label="请求方法" align="center" prop="method" :show-overflow-tooltip="true" v-if="columns[3].visible"
-        sortable />
+        sortable>
+        <template #default="scope">
+          <dict-tag :options="sys_oper_type" :value="scope.row.method" />
+        </template>
+      </el-table-column>
       <el-table-column label="IP地址" align="center" prop="ip" :show-overflow-tooltip="true" v-if="columns[4].visible"
         sortable />
       <el-table-column label="请求浏览器" align="center" prop="browser" :show-overflow-tooltip="true"
@@ -98,7 +102,9 @@
             <el-form-item label="操作模块：">{{ form.module }}</el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="操作方法：">{{ form.method }}</el-form-item>
+            <el-form-item label="操作方法：">
+              <dict-tag :options="sys_oper_type" :value="form.method" />
+            </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="请求地址：">{{ form.path }}</el-form-item>
@@ -232,11 +238,11 @@ function handleView(row) {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const ids = row.id || ids.value;
+  ids.value = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除日志编号为"' + ids + '"的数据项?')
+    .confirm('是否确认删除日志编号为"' + ids.value + '"的数据项?')
     .then(function () {
-      return delOperlog(ids);
+      return delOperlog(ids.value);
     })
     .then(() => {
       getList();
