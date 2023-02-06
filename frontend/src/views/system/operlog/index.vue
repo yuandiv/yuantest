@@ -70,8 +70,8 @@
         sortable />
       <el-table-column label="返回消息" align="center" prop="result" :show-overflow-tooltip="true" v-if="columns[7].visible"
         sortable />
-      <el-table-column label="操作人" align="center" prop="creator" :show-overflow-tooltip="true" v-if="columns[8].visible"
-        sortable />
+      <el-table-column label="操作人" align="center" prop="creator_name" :show-overflow-tooltip="true"
+        v-if="columns[8].visible" sortable />
       <el-table-column label="操作状态" align="center" prop="status" :show-overflow-tooltip="true" v-if="columns[9].visible"
         sortable>
         <template #default="scope">
