@@ -24,7 +24,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         if not hasattr(instance, 'modifier'):
             return None
         queryset = Users.objects.filter(
-            username=instance.modifier).values_list('name', flat=True).first()
+            id=instance.modifier).values_list('name', flat=True).first()
         if queryset:
             return queryset
         return None
@@ -68,6 +68,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             if hasattr(self.instance, self.modifier_field_id):
                 setattr(self.instance, self.modifier_field_id,
                         self.get_request_user_id())
+                validated_data = self.set_validated_data(validated_data)
         return super().update(instance, validated_data)
 
     def get_request_username(self):
@@ -85,7 +86,29 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             return getattr(self.request.user, 'id', None)
         return None
 
-    @cached_property
+    def set_validated_data(self, validated_data):
+        sub_content = []
+        ori_data = self.data
+        new_data = self.request.data
+
+        diffs = [
+            (k, (v, ori_data[k]))
+            for k, v in validated_data.items()
+            if (str(v) not in str(ori_data[k]))
+        ]
+        for field, changes in diffs:
+            sub_content.append(
+                f'修改了 "{self.get_fields()[field].label}"，新值为 "{changes[0]}"，旧值为 "{changes[1]}"。')
+
+        content = {
+            "opertime": str(new_data['update_time']),
+            "operator": str(new_data['modifier_name']),
+            "content": sub_content,
+        }
+        validated_data['history'].append(content)
+        return validated_data
+
+    @ cached_property
     def fields(self):
         fields = BindingDict(self)
         for key, value in self.get_fields().items():

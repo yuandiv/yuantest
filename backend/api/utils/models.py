@@ -91,7 +91,7 @@ class CoreModel(models.Model):
         help_text="参数"
     )
     history = models.JSONField(
-        default=dict,
+        default=list,
         verbose_name="操作历史",
         help_text="操作历史"
     )

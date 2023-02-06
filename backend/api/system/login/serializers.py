@@ -12,6 +12,7 @@ from rest_framework import serializers, status
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from api.system.models import Users
 
+
 class LoginSerializer(TokenObtainPairSerializer):
     """
     登录的序列化器:
@@ -56,6 +57,7 @@ class LoginSerializer(TokenObtainPairSerializer):
             "msg": "操作成功",
             "data": data
         }
+
 
 class ApiLoginSerializer(CustomModelSerializer):
     """接口文档登录-序列化器"""
