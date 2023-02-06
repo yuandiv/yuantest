@@ -2,7 +2,7 @@
 
 from time import time
 from django.db import models, transaction
-from api.utils.models import CoreModel, table_prefix
+from api.utils.models import CoreModel, AuditModel, table_prefix
 from django.db.models import UniqueConstraint
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -13,7 +13,7 @@ from api.tms.job.scheduler.util import get_django_internal_datetime
 """产品需求对象"""
 
 
-class Requirement(CoreModel):
+class Requirement(AuditModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="pms_req_pro",
@@ -138,7 +138,7 @@ class Requirement(CoreModel):
 """测试用例管理"""
 
 
-class TestCase(CoreModel):
+class TestCase(AuditModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_tc_pro",
@@ -242,7 +242,7 @@ def timestamp_bug():
 """产品缺陷管理"""
 
 
-class Bug(CoreModel):
+class Bug(AuditModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_bug_pro",

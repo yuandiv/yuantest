@@ -56,15 +56,6 @@ class CoreModel(models.Model):
         help_text="修改人",
         verbose_name="修改人"
     )
-    # modifier = models.ForeignKey(
-    #     null=True,
-    #     blank=True,
-    #     to=settings.AUTH_USER_MODEL,
-    #     on_delete=models.SET_NULL,
-    #     db_constraint=False,
-    #     help_text="修改人",
-    #     verbose_name="修改人"
-    # )
     dept_belong_id = models.CharField(
         null=True,
         blank=True,
@@ -90,21 +81,27 @@ class CoreModel(models.Model):
         verbose_name="参数",
         help_text="参数"
     )
-    history = models.JSONField(
-        default=list,
-        verbose_name="操作历史",
-        help_text="操作历史"
-    )
     remark = models.TextField(
         null=True,
         blank=True,
         verbose_name="备注信息",
         help_text="备注信息"
     )
-
     class Meta:
         abstract = True
         verbose_name = '核心模型'
+        verbose_name_plural = verbose_name
+
+class AuditModel(CoreModel):
+    history = models.JSONField(
+        default=list,
+        verbose_name="操作日志",
+        help_text="操作日志"
+    )
+
+    class Meta:
+        abstract = True
+        verbose_name = '审计模型'
         verbose_name_plural = verbose_name
 
 

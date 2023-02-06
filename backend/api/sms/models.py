@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from api.utils.models import CoreModel, table_prefix
+from api.utils.models import AuditModel, table_prefix
 
 """协议类型对象"""
 
 
-class ProtocolType(CoreModel):
+class ProtocolType(AuditModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="sms_ptype_pro",
@@ -39,7 +39,7 @@ class ProtocolType(CoreModel):
 """协议字段对象"""
 
 
-class ProtocolField(CoreModel):
+class ProtocolField(AuditModel):
     protocol = models.ForeignKey(
         to='ProtocolType',
         related_name="sms_pfield_proto",
@@ -119,7 +119,7 @@ class ProtocolField(CoreModel):
         ordering = ('-update_time',)
 
 
-class ProtocolCase(CoreModel):
+class ProtocolCase(AuditModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="sms_pcase_product",

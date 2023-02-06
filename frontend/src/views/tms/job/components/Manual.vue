@@ -105,11 +105,11 @@ function submit() {
   // 获取用例执行完成时间
   form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
   // 根据各步骤的执行结果，计算用例的执行结果
-  form.value.steps.forEach((val) => {
+  form.value.steps.some((val) => {
     if (val.result == null || val.result === '') {
       stepUnFinishedList.value.push(val.step)
     } else {
-      if (val.result == '1' || '2') {
+      if (val.result == '2' || val.result == '1') {
         return form.value.result = val.result
       }
     }

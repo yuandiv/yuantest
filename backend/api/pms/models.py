@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from api.utils.models import CoreModel, table_prefix
+from api.utils.models import AuditModel, table_prefix
 
 """产品对象"""
 
 
-class Product(CoreModel):
+class Product(AuditModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
@@ -45,7 +45,7 @@ class Product(CoreModel):
 """产品版本对象"""
 
 
-class Version(CoreModel):
+class Version(AuditModel):
     product = models.ForeignKey(
         null=True,
         blank=True,
@@ -106,7 +106,7 @@ class Version(CoreModel):
 """产品模块对象"""
 
 
-class Module(CoreModel):
+class Module(AuditModel):
     product = models.ForeignKey(
         to='Product',
         related_name="pms_mod_pro",

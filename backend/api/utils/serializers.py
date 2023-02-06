@@ -68,7 +68,8 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             if hasattr(self.instance, self.modifier_field_id):
                 setattr(self.instance, self.modifier_field_id,
                         self.get_request_user_id())
-                validated_data = self.set_validated_data(validated_data)
+                if (validated_data.get('history') != None):
+                    validated_data = self.set_validated_data(validated_data)
         return super().update(instance, validated_data)
 
     def get_request_username(self):
