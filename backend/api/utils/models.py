@@ -14,11 +14,6 @@ class CoreModel(models.Model):
     核心标准抽象模型模型,可直接继承使用
     增加审计字段, 覆盖字段时, 字段名称请勿修改, 必须统一审计字段名称
     """
-    # id = models.BigAutoField(
-    #     primary_key=True,
-    #     help_text="Id",
-    #     verbose_name="Id"
-    # )
     id = models.UUIDField(
         primary_key=True,
         default=uuid.uuid4,
@@ -87,10 +82,12 @@ class CoreModel(models.Model):
         verbose_name="备注信息",
         help_text="备注信息"
     )
+
     class Meta:
         abstract = True
         verbose_name = '核心模型'
         verbose_name_plural = verbose_name
+
 
 class AuditModel(CoreModel):
     history = models.JSONField(
