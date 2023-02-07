@@ -46,33 +46,44 @@
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['system:config:delete']">
           刷新缓存</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="configList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="参数主键" align="center" prop="id" width="300" />
-      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" />
-      <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" />
-      <el-table-column label="参数键值" align="center" prop="value" />
-      <el-table-column label="系统内置" align="center" prop="type">
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
+      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" />
+      <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" v-if="columns[2].visible" />
+      <el-table-column label="参数键值" align="center" prop="value" v-if="columns[3].visible" />
+      <el-table-column label="系统内置" align="center" prop="type" v-if="columns[4].visible">
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180">
+      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"
+        v-if="columns[5].visible" />
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="150" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" width="120" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-            v-hasPermi="['system:config:edit']">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['system:config:delete']">删除</el-button>
+          <el-tooltip content="修改" placement="top">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+              v-hasPermi="['system:config:edit']" />
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['system:config:delete']" />
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -134,6 +145,17 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `编号`, visible: false },
+  { key: 1, label: `参数名称`, visible: true },
+  { key: 2, label: `参数键名`, visible: true },
+  { key: 3, label: `参数键值`, visible: true },
+  { key: 4, label: `系统内置`, visible: true },
+  { key: 5, label: `备注`, visible: true },
+  { key: 6, label: `创建时间`, visible: true },
+]);
 
 const data = reactive({
   form: {},

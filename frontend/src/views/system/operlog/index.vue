@@ -51,7 +51,12 @@
     <el-table ref="operlogRef" v-loading="loading" row-key="id" :data="operlogList"
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="日志编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable />
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable />
       <el-table-column label="请求模块" align="center" prop="module" :show-overflow-tooltip="true" v-if="columns[1].visible"
         sortable />
       <el-table-column label="请求地址" align="center" prop="path" :show-overflow-tooltip="true" v-if="columns[2].visible"
@@ -85,8 +90,10 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="View" @click="handleView(scope.row, scope.index)"
-            v-hasPermi="['system:operlog:query']">详细</el-button>
+          <el-tooltip content="详细" placement="top">
+            <el-button link type="primary" icon="View" @click="handleView(scope.row, scope.index)"
+              v-hasPermi="['system:operlog:detail']" />
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -163,7 +170,7 @@ const defaultSort = ref({ prop: "operTime", order: "descending" });
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `日志编号`, visible: true },
+  { key: 0, label: `编号`, visible: false },
   { key: 1, label: `请求模块`, visible: true },
   { key: 2, label: `请求地址`, visible: true },
   { key: 3, label: `请求方法`, visible: true },

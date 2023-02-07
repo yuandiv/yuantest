@@ -42,7 +42,7 @@
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:role:export']">导出
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!-- 对象列表 -->
@@ -53,17 +53,17 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="角色编号" prop="id" width="300" />
-      <el-table-column label="角色名称" prop="name" :show-overflow-tooltip="true" width="150" />
-      <el-table-column label="权限字符" prop="key" :show-overflow-tooltip="true" width="150" />
-      <el-table-column label="显示顺序" prop="sort" width="100" />
-      <el-table-column label="状态" align="center" width="100">
+      <el-table-column label="编号" prop="id" width="300" v-if="columns[0].visible" />
+      <el-table-column label="角色名称" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
+      <el-table-column label="权限字符" prop="key" :show-overflow-tooltip="true" v-if="columns[2].visible" />
+      <el-table-column label="显示顺序" prop="sort" width="100" v-if="columns[3].visible" />
+      <el-table-column label="状态" align="center" width="100" v-if="columns[4].visible">
         <template #default="scope">
           <el-switch v-model="scope.row.status" active-value="0" inactive-value="1"
             @change="handleStatusChange(scope.row)"></el-switch>
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -212,6 +212,16 @@ const openMenuScope = ref(false);
 const openDeptScope = ref(false);
 const menuRef = ref(null);
 const deptRef = ref(null);
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `编号`, visible: false },
+  { key: 1, label: `角色名称`, visible: true },
+  { key: 2, label: `权限字符`, visible: true },
+  { key: 3, label: `显示顺序`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
+]);
 
 /** 数据范围选项*/
 const dataScopeOptions = ref([

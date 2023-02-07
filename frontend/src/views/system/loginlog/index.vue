@@ -43,21 +43,27 @@
         <el-button type="warning" plain icon="Download" @click="handleExport"
           v-hasPermi="['system:loginlog:export']">导出</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!-- 列表展示 -->
     <el-table ref="loginLogRef" v-loading="loading" row-key="id" :data="loginLogList"
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="访问编号" align="center" prop="id" width="300" />
+      <el-table-column label="序号" width="100" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
       <el-table-column label="用户名称" align="center" prop="username" :show-overflow-tooltip="true" sortable="custom"
-        :sort-orders="['descending', 'ascending']" />
-      <el-table-column label="登录IP" align="center" prop="ip" :show-overflow-tooltip="true" />
-      <el-table-column label="操作系统" align="center" prop="os" :show-overflow-tooltip="true" />
-      <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true" />
+        :sort-orders="['descending', 'ascending']" v-if="columns[1].visible" />
+      <el-table-column label="登录IP" align="center" prop="ip" :show-overflow-tooltip="true" v-if="columns[2].visible" />
+      <el-table-column label="操作系统" align="center" prop="os" :show-overflow-tooltip="true" v-if="columns[3].visible" />
+      <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true"
+        v-if="columns[4].visible" />
       <el-table-column label="访问时间" align="center" prop="create_time" sortable="custom"
-        :sort-orders="['descending', 'ascending']" width="180">
+        :sort-orders="['descending', 'ascending']" width="180" v-if="columns[5].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -90,6 +96,16 @@ const selectName = ref("");
 const total = ref(0);
 const dateRange = ref([]);
 const defaultSort = ref({ prop: "loginTime", order: "descending" });
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `编号`, visible: false },
+  { key: 1, label: `用户名称`, visible: true },
+  { key: 2, label: `登录IP`, visible: true },
+  { key: 3, label: `操作系统`, visible: true },
+  { key: 4, label: `浏览器`, visible: true },
+  { key: 5, label: `访问时间`, visible: true },
+]);
 
 // 查询参数
 const queryParams = ref({

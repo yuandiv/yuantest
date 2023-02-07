@@ -71,7 +71,7 @@
               {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
             </template>
           </el-table-column>
-          <el-table-column label="用户编号" width="300" align="center" key="id" prop="id" v-if="columns[0].visible" />
+          <el-table-column label="编号" width="300" align="center" key="id" prop="id" v-if="columns[0].visible" />
           <el-table-column label="用户名称" align="center" key="username" prop="username" v-if="columns[1].visible"
             :show-overflow-tooltip="true" />
           <el-table-column label="用户昵称" align="center" key="name" prop="name" v-if="columns[2].visible"
@@ -292,9 +292,10 @@ const upload = reactive({
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/system/user/importData",
 });
+
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `用户编号`, visible: true },
+  { key: 0, label: `编号`, visible: false },
   { key: 1, label: `用户名称`, visible: true },
   { key: 2, label: `用户昵称`, visible: true },
   { key: 3, label: `部门`, visible: true },

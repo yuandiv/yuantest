@@ -36,7 +36,7 @@
         <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:post:export']">导出
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!-- 对象列表 -->
@@ -47,26 +47,30 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="岗位编号" width="300" align="center" prop="id" />
-      <el-table-column label="岗位编码" align="center" prop="code" />
-      <el-table-column label="岗位名称" align="center" prop="name" />
-      <el-table-column label="岗位排序" align="center" prop="sort" />
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column label="编号" width="300" align="center" prop="id" v-if="columns[0].visible" />
+      <el-table-column label="岗位编码" align="center" prop="code" v-if="columns[1].visible" />
+      <el-table-column label="岗位名称" align="center" prop="name" v-if="columns[2].visible" />
+      <el-table-column label="岗位排序" align="center" prop="sort" v-if="columns[3].visible" />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible">
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180">
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[5].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right" with="100" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:post:edit']">
-            修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['system:post:delete']">删除</el-button>
+          <el-tooltip content="修改" placement="top">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+              v-hasPermi="['system:post:edit']" />
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['system:post:delete']" />
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -127,6 +131,16 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `编号`, visible: false },
+  { key: 1, label: `岗位编码`, visible: true },
+  { key: 2, label: `岗位名称`, visible: true },
+  { key: 3, label: `岗位排序`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
+]);
 
 const data = reactive({
   form: {},

@@ -46,38 +46,47 @@
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['system:dict:delete']">
           刷新缓存</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
     <!-- 对象列表 -->
     <el-table v-loading="loading" row-key="id" :data="typeList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="字典编号" align="center" prop="id" width="300" />
-      <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true" />
-      <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true">
+      <el-table-column label="序号" width="50" align="center" type="index">
+        <template #default="scope">
+          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+        </template>
+      </el-table-column>
+      <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
+      <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" />
+      <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true" v-if="columns[2].visible">
         <template #default="scope">
           <router-link :to="'/system/dict-data/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.type }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status">
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible">
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180">
+      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"
+        v-if="columns[4].visible" />
+      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[5].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" with="100" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:dict:edit']">
-            修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['system:dict:delete']">删除</el-button>
+          <el-tooltip content="修改" placement="top"><el-button link type="primary" icon="Edit"
+              @click="handleUpdate(scope.row)" v-hasPermi="['system:dict:edit']" />
+          </el-tooltip>
+          <el-tooltip content="删除" placement="top"><el-button link type="primary" icon="Delete"
+              @click="handleDelete(scope.row)" v-hasPermi="['system:dict:delete']" />
+          </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
@@ -138,6 +147,16 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
+
+// 列显隐信息
+const columns = ref([
+  { key: 0, label: `编号`, visible: false },
+  { key: 1, label: `字典名称`, visible: true },
+  { key: 2, label: `字典类型`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `备注`, visible: false },
+  { key: 5, label: `创建时间`, visible: true },
+]);
 
 const data = reactive({
   form: {},
