@@ -290,6 +290,7 @@ const data = reactive({
   queryParams: {
     name: undefined,
     visible: undefined,
+    nopaginate: true,
   },
   rules: {
     name: [{ required: true, message: "菜单名称不能为空", trigger: "blur" }],
