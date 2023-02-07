@@ -6,17 +6,17 @@
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <test-bug ref="rightPaneRef" />
+          <bug-list ref="rightPaneRef" />
         </el-card>
       </pane>
     </splitpanes>
   </div>
 </template>
 
-<script setup name="TestBug">
+<script setup name="BugManager">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import TestBug from "./components/TestBug";
+import BugList from "./components/BugList";
 import ModuleSelect from "@/views/components/ModuleSelect"
 
 const { proxy } = getCurrentInstance();

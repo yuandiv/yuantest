@@ -28,7 +28,7 @@
     </y-dialog>
 </template>
     
-<script setup name="AuStep">
+<script setup name="StepInfo">
 
 const emit = defineEmits(['close'])
 

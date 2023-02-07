@@ -10,7 +10,7 @@
     </step-info>
 </template>
 
-<script setup name="StepsDefaultInfo">
+<script setup name="StepsInfo">
 import StepInfo from "./StepInfo";
 
 const open = ref(false);

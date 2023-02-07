@@ -6,17 +6,17 @@
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <testcase ref="rightPaneRef" />
+          <case-list ref="rightPaneRef" />
         </el-card>
       </pane>
     </splitpanes>
   </div>
 </template>
 
-<script setup name="TestCase">
+<script setup name="TestCaseManager">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import Testcase from "./components/Testcase";
+import CaseList from "./components/CaseList";
 import ModuleSelect from "@/views/components/ModuleSelect"
 
 const { proxy } = getCurrentInstance();

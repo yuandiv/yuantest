@@ -152,7 +152,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AuMod">
+<script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/system/user";
 import { listDevice } from "@/api/oms/device";

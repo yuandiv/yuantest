@@ -24,10 +24,29 @@
         <!--对象操作-->
         <el-row :gutter="10" class="mb8">
             <el-col :span="1.5">
-                <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:req:add']">新增
+                <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:requirement:add']">新增
                 </el-button>
             </el-col>
-            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+            <el-col :span="1.5">
+                <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
+                    v-hasPermi="['tms:requirement:edit']">修改</el-button>
+            </el-col>
+            <el-col :span="1.5">
+                <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+                    v-hasPermi="['tms:requirement:delete']">删除</el-button>
+            </el-col>
+            <el-col :span="1.5">
+                <el-button type="warning" plain icon="Upload" @click="handleImport"
+                    v-hasPermi="['tms:requirement:import']">导入
+                </el-button>
+            </el-col>
+            <el-col :span="1.5">
+                <el-button type="warning" plain icon="Download" @click="handleExport"
+                    v-hasPermi="['tms:requirement:export']">
+                    导出
+                </el-button>
+            </el-col>
+            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
         <!--对象列表-->
@@ -94,32 +113,32 @@
                 <template #default="scope">
                     <el-tooltip content="修改" placement="top">
                         <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit"
-                            @click="handleEdit(scope.row)" v-hasPermi="['pms:req:edit']">
+                            @click="handleEdit(scope.row)" v-hasPermi="['tms:requirement:edit']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="评审" placement="top">
                         <el-button :disabled="scope.row.status != ('0' && '1')" link type="primary" icon="Select"
-                            @click="handleReview(scope.row)" v-hasPermi="['pms:req:review']">
+                            @click="handleReview(scope.row)" v-hasPermi="['tms:requirement:review']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="变更" placement="top">
                         <el-button :disabled="scope.row.status != '2'" link type="primary" icon="Switch"
-                            @click="handleChange(scope.row)" v-hasPermi="['pms:req:change']">
+                            @click="handleChange(scope.row)" v-hasPermi="['tms:requirement:change']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="关联用例" placement="top">
-                        <el-button link type="primary" icon="Connection" @click="handleAddCase(scope.row)"
-                            v-hasPermi="['pms:req:addcase']">
+                        <el-button link type="primary" icon="Connection" @click="handleBindingCase(scope.row)"
+                            v-hasPermi="['tms:requirement:cases']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="关闭" placement="top">
                         <el-button :disabled="scope.row.status == '4'" link type="primary" icon="SwitchButton"
-                            @click="handleClose(scope.row)" v-hasPermi="['pms:req:close']">
+                            @click="handleClose(scope.row)" v-hasPermi="['tms:requirement:close']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="删除" placement="top">
                         <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                            v-hasPermi="['pms:req:delete']">
+                            v-hasPermi="['tms:requirement:delete']">
                         </el-button>
                     </el-tooltip>
                 </template>
@@ -158,7 +177,7 @@
     </div>
 </template>
 
-<script setup name="Requirement">
+<script setup name="ReqList">
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/tms/requirement";
 import { listProduct } from "@/api/pms/product";
 import AuReq from "./AuReq";
@@ -288,7 +307,7 @@ function handleChange(row) {
 }
 
 /** 关联用例操作 */
-function handleAddCase(row) {
+function handleBindingCase(row) {
     id.value = row.id || ids.value;
     openAdCase.value = true;
     title.value = "关联用例";

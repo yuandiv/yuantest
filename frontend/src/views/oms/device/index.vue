@@ -27,18 +27,29 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['oms:device:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['oms:device:add']">新增
+        </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Edit" :disabled="single" @click="handleUpdate"
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
           v-hasPermi="['oms:device:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['oms:device:delete']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['oms:device:import']">导入
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['oms:device:export']">
+          导出
+        </el-button>
+      </el-col>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
+
 
     <!--对象列表-->
     <el-table v-loading="loading" :data="deviceList" @selection-change="handleSelectionChange" border>
@@ -103,7 +114,7 @@
   </div>
 </template>
 
-<script setup name="Device">
+<script setup name="DeviceManager">
 import {
   listDevice,
   getDevice,

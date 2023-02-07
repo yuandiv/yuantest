@@ -27,7 +27,24 @@
         <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:mod:add']">新增
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <el-col :span="1.5">
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
+          v-hasPermi="['pms:mod:edit']">修改</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['pms:mod:delete']">删除</el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['pms:mod:import']">导入
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['pms:mod:export']">
+          导出
+        </el-button>
+      </el-col>
+      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -93,7 +110,7 @@
   </div>
 </template>
 
-<script setup name="Module">
+<script setup name="ModuleManager">
 import {
   listModule,
   getModule,

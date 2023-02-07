@@ -164,7 +164,7 @@
     </ad-case>
   </div>
 </template>
-<script setup name="RequirementInfo">
+<script setup name="ReqInfo">
 import {
   getRequirement,
   updateRequirement,

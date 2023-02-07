@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<script setup name="TestCase">
+<script setup name="ApiInfo">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import InterfaceList from "./components/InterfaceList";

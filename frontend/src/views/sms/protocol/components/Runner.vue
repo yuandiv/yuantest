@@ -54,7 +54,7 @@
     </y-dialog>
 </template>
 
-<script setup name="AuCase">
+<script setup name="Runner">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import { listProduct } from "@/api/pms/product";

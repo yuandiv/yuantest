@@ -132,7 +132,7 @@
   </div>
 </template>
 
-<script setup name="ProtocolType">
+<script setup name="ProtocolList">
 import { getToken, tokenKey } from "@/utils/auth";
 import {
   listType,

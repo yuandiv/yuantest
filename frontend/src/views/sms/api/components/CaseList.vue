@@ -117,7 +117,7 @@
     </div>
 </template>
 
-<script setup name="ProtocolCase">
+<script setup name="CaseList">
 import { getToken, tokenKey } from "@/utils/auth";
 import { listField } from "@/api/sms/protocol/field";
 import {

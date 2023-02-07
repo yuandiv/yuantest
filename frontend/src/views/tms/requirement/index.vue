@@ -13,7 +13,7 @@
   </div>
 </template>
 
-<script setup name="TestCase">
+<script setup name="ReqManager">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ReqList from "./components/ReqList";

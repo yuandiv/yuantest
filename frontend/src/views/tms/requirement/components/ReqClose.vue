@@ -27,7 +27,7 @@
     </y-dialog>
 </template>
 
-<script setup name="ClReq">
+<script setup name="ReqClose">
 
 const { proxy } = getCurrentInstance();
 const { pms_req_close } =

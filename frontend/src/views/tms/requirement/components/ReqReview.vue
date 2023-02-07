@@ -56,7 +56,7 @@
     </y-dialog>
 </template>
 
-<script setup name="ClReq">
+<script setup name="ReqReview">
 import { listUser } from "@/api/system/user";
 
 const { proxy } = getCurrentInstance();

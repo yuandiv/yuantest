@@ -149,7 +149,7 @@
   </div>
 </template>
 
-<script setup name="Job">
+<script setup name="JobManager">
 import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 
