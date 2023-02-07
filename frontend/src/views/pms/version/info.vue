@@ -31,6 +31,21 @@
             {{ form.remark }}
           </div>
         </el-card>
+        <br />
+        <el-card>
+          <div class="card-header">
+            <h4><strong>历史记录</strong></h4>
+          </div>
+          <div class="card-body">
+            <el-collapse>
+              <el-collapse-item v-for="record in form.history" :title=record.title>
+                <li v-for="sub in record.content">
+                  {{ sub }}
+                </li>
+              </el-collapse-item>
+            </el-collapse>
+          </div>
+        </el-card>
       </el-col>
 
       <!-- 右侧属性展示 -->
@@ -63,15 +78,6 @@
               </el-descriptions>
             </el-tab-pane>
           </el-tabs>
-        </el-card>
-        <br />
-        <el-card>
-          <div class="card-header">
-            <h4><strong>历史记录</strong></h4>
-          </div>
-          <div class="card-body">
-            <span>1、版本描述</span>
-          </div>
         </el-card>
       </el-col>
     </el-row>

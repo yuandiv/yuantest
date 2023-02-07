@@ -102,8 +102,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
                 f'修改了 "{self.get_fields()[field].label}"，旧值为 "{changes[0]}"，新值为 "{changes[1]}"。')
 
         content = {
-            "opertime": str(new_data['update_time']),
-            "operator": str(new_data['modifier_name']),
+            "title": '%s，由 %s 修改' % (str(new_data['update_time']), str(new_data['modifier_name'])),
             "content": sub_content,
         }
         return content

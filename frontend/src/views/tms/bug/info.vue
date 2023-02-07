@@ -112,7 +112,13 @@
               <h4><strong>历史记录</strong></h4>
             </div>
             <div class="card-body">
-              <span>1、缺陷描述</span>
+              <el-collapse>
+                <el-collapse-item v-for="record in form.history" :title=record.title>
+                  <li v-for="sub in record.content">
+                    {{ sub }}
+                  </li>
+                </el-collapse-item>
+              </el-collapse>
             </div>
           </el-card>
         </el-col>
