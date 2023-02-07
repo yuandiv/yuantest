@@ -1,11 +1,18 @@
 <template>
-  <el-dialog :fullscreen="fullscreen" :show-close=false>
+  <el-dialog class="y-dialog" :fullscreen="fullscreen">
     <template #header>
       <div>
         <slot name="title">
           {{ title }}
         </slot>
-        <el-button style="float:right" icon="FullScreen" @click="handleFullscreen" text></el-button>
+        <div class="full-screen" @click="fullscreen = !fullscreen">
+          <el-icon v-if="fullscreen">
+            <Minus />
+          </el-icon>
+          <el-icon v-else="fullscreen">
+            <FullScreen />
+          </el-icon>
+        </div>
       </div>
     </template>
     <el-scrollbar style="hight:{{maxhight}}">
@@ -32,7 +39,25 @@ const props = defineProps({
   }
 })
 
-function handleFullscreen() {
-  fullscreen.value = !fullscreen.value
-}
 </script>
+
+<style lang="scss" scoped>
+.y-dialog {
+  .full-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 4px;
+    right: 40px;
+    width: 54px;
+    height: 54px;
+    color: var(--el-color-info);
+    cursor: pointer;
+  }
+
+  .full-screen:hover {
+    color: var(--el-color-primary);
+  }
+}
+</style>
