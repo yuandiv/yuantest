@@ -12,7 +12,7 @@
       </el-form-item>
       <el-form-item label="请求方法" prop="method">
         <el-select v-model="queryParams.method" placeholder="请求方法" clearable style="width: 240px">
-          <el-option v-for="dict in sys_oper_type" :key="dict.value" :label="dict.label" :value="dict.value" />
+          <el-option v-for="dict in sys_req_method" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="状态" prop="status">
@@ -64,7 +64,7 @@
       <el-table-column label="请求方法" align="center" prop="method" :show-overflow-tooltip="true" v-if="columns[3].visible"
         sortable>
         <template #default="scope">
-          <dict-tag :options="sys_oper_type" :value="scope.row.method" />
+          <dict-tag :options="sys_req_method" :value="scope.row.method" />
         </template>
       </el-table-column>
       <el-table-column label="IP地址" align="center" prop="ip" :show-overflow-tooltip="true" v-if="columns[4].visible"
@@ -110,7 +110,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作方法：">
-              <dict-tag :options="sys_oper_type" :value="form.method" />
+              <dict-tag :options="sys_req_method" :value="form.method" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -151,8 +151,8 @@
 import { listOperlog, delOperlog, cleanOperlog } from "@/api/system/operlog";
 
 const { proxy } = getCurrentInstance();
-const { sys_oper_type, sys_common_status } = proxy.useDict(
-  "sys_oper_type",
+const { sys_req_method, sys_common_status } = proxy.useDict(
+  "sys_req_method",
   "sys_common_status"
 );
 
@@ -210,7 +210,7 @@ function getList() {
 }
 /** 操作日志类型字典翻译 */
 function typeFormat(row, column) {
-  return proxy.selectDictLabel(sys_oper_type.value, row.businessType);
+  return proxy.selectDictLabel(sys_req_method.value, row.businessType);
 }
 /** 搜索按钮操作 */
 function handleQuery() {

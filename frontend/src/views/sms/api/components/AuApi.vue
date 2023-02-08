@@ -2,9 +2,14 @@
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col>
-                    <el-form-item label="用例编号" prop="number">
-                        <el-input v-model="form.number" placeholder="请输入用例编号" />
+                <el-col :span="12">
+                    <el-form-item label="接口名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入接口名称" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="状态" prop="status">
+                        <y-radio v-model="form.status" :options="sys_normal_disable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -29,6 +34,19 @@
                 </el-col>
             </el-row>
             <el-row>
+                <el-col :span="12">
+                    <el-form-item label="请求方式" prop="method">
+                        <y-select v-model="form.method" placeholder="GET" :options="sys_req_method"
+                            style="width: 100%" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="请求地址" prop="url">
+                        <el-input v-model="form.url" placeholder="请输入请求地址" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
                 <el-col>
                     <el-form-item label="备注" prop="remark">
                         <md-editor v-model="form.remark" placeholder="请输入备注信息" />
@@ -45,13 +63,14 @@
         </template>
     </y-dialog>
 </template>
-
-<script setup name="AuCase">
+  
+<script setup name="AuInterface">
+import "splitpanes/dist/splitpanes.css";
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
+const { sys_normal_disable, sys_req_method } = proxy.useDict("sys_normal_disable", "sys_req_method");
 
 const emit = defineEmits(['submited', 'close'])
 
@@ -60,23 +79,16 @@ const data = reactive({
     queryParams: {
         product: undefined,
         module: undefined,
-        number: undefined,
-        status: undefined,
-        page: 1,
-        limit: 10,
+        name: undefined,
     },
     rules: {
-        number: [{ required: true, message: "用例编号不能为空", trigger: "blur" }],
-        status: [
-            { required: true, message: "用例状态不能为空", trigger: "blur" },
-        ],
-        product: [
-            { required: true, message: "所属产品不能为空", trigger: "blur" },
-        ],
-        module: [
-            { required: true, message: "所属模块不能为空", trigger: "blur" },
-        ],
-    },
+        name: [{ required: true, message: "接口名称不能为空", trigger: "blur" }],
+        status: [{ required: true, message: "接口状态不能为空", trigger: "blur" }],
+        method: [{ required: true, message: "请求方式不能为空", trigger: "blur" }],
+        url: [{ required: true, message: "请求地址不能为空", trigger: "blur" }],
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
+    }
 });
 
 const { queryParams, form, rules } = toRefs(data);
@@ -87,7 +99,7 @@ const props = defineProps({
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
-});
+})
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
@@ -101,7 +113,8 @@ function open() {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.value.protocol = form.value.protocol;
+                queryParams.value.product = form.value.product;
+                queryParams.value.module = form.value.model;
             });
         default:
             reset()
@@ -116,10 +129,9 @@ function reset() {
     proxy.resetForm("addRef");
 }
 
-
 /** 提交按钮事件 */
 function submit() {
-    proxy.$refs["addRef"].validate((valid) => {
+    proxy.$refs['addRef'].validate((valid) => {
         if (valid) {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {

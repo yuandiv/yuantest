@@ -6,17 +6,17 @@
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <interface-list ref="rightPaneRef" />
+          <api-list ref="rightPaneRef" />
         </el-card>
       </pane>
     </splitpanes>
   </div>
 </template>
 
-<script setup name="ApiInfo">
+<script setup name="ApiTest">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import InterfaceList from "./components/InterfaceList";
+import ApiList from "./components/ApiList";
 import ModuleSelect from "@/views/components/ModuleSelect"
 
 const { proxy } = getCurrentInstance();

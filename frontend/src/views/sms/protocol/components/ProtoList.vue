@@ -32,6 +32,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="Smoking" @click="handleRunner"
+          v-hasPermi="['sms:protocol:test']">测试</el-button>
+      </el-col>
+      <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
           v-hasPermi="['sms:protocol:edit']">修改</el-button>
       </el-col>
@@ -102,6 +106,9 @@
       :updateMethod="updateType" @submited="submited" @close="open = false">
     </au-proto>
 
+    <!-- 测试话框 -->
+    <runner v-model="openRunner" :title="title" @close="openRunner = false" />
+
     <!-- 导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
       <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
@@ -140,9 +147,9 @@ import {
   delType,
   addType,
   updateType,
-  refreshCache,
 } from "@/api/sms/protocol/type";
 import AuProto from "./AuProto";
+import Runner from "./Runner";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -151,6 +158,7 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
+const openRunner = ref(false);
 const title = ref("");
 const loading = ref(false);
 const operType = ref("add");
@@ -238,15 +246,22 @@ function resetQuery() {
 function handleAdd() {
   operType.value = "add";
   open.value = true;
-  title.value = "添加协议类型";
+  title.value = "添加协议";
 };
+
+/** 测试按钮操作 */
+function handleRunner() {
+  openRunner.value = true;
+  title.value = "协议测试";
+};
+
 
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
   open.value = true;
-  title.value = "修改协议类型";
+  title.value = "修改协议";
 };
 
 /** 删除按钮操作 */

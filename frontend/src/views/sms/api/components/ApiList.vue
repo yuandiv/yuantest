@@ -32,6 +32,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
+        <el-button type="primary" plain icon="Smoking" @click="handleRunner"
+          v-hasPermi="['sms:protocol:test']">测试</el-button>
+      </el-col>
+      <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
           v-hasPermi="['sms:protocol:edit']">修改</el-button>
       </el-col>
@@ -102,10 +106,12 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-interface :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
+    <au-api :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
       :updateMethod="updateType" @submited="submited" @close="open = false">
-    </au-interface>
+    </au-api>
 
+    <!-- 测试话框 -->
+    <runner v-model="openRunner" :title="title" @close="openRunner = false" />
 
     <!-- 导入对话框 -->
     <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
@@ -145,9 +151,9 @@ import {
   delType,
   addType,
   updateType,
-  refreshCache,
 } from "@/api/sms/protocol/type";
-import AuInterface from "./AuInterface";
+import AuApi from "./AuApi";
+import Runner from "./Runner";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -156,6 +162,7 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
+const openRunner = ref(false);
 const title = ref("");
 const loading = ref(false);
 const operType = ref("add");
@@ -244,6 +251,12 @@ function handleAdd() {
   operType.value = "add";
   open.value = true;
   title.value = "添加接口";
+};
+
+/** 新增按钮操作 */
+function handleRunner() {
+  openRunner.value = true;
+  title.value = "接口测试";
 };
 
 /** 修改按钮操作 */

@@ -1,6 +1,6 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-        <el-form ref="addRef" :model="form" :rules="rules" size="default" label-position="top" label-width="120px">
+        <el-form ref="runnerRef" :model="form" :rules="rules" size="default" label-position="top" label-width="120px">
             <el-row :gutter="10">
                 <el-col :span="22">
                     <el-form-item prop="pcap">
@@ -46,7 +46,7 @@
         </el-form>
         <template #footer>
             <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确定</el-button>
+                <el-button type="primary" @click="submit">保存</el-button>
                 <el-button type="warning" @click="reset">重置</el-button>
                 <el-button @click='emit("close")'>取消</el-button>
             </div>
@@ -57,15 +57,10 @@
 <script setup name="Runner">
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
-import { listType } from "@/api/sms/protocol/type";
-import { listField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
-const { sms_protocase_type, sys_normal_disable } = proxy.useDict("sms_protocase_type", "sys_normal_disable");
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(['close'])
 
 const response = ref(false);
 const reqTabsActive = ref('params');
@@ -73,95 +68,44 @@ const resTabsActive = ref('packet');
 
 const data = reactive({
     form: {},
-    queryParams: {
-        product: undefined,
-        module: undefined,
-        protocol: undefined,
-        field: undefined,
-        name: undefined,
-        status: undefined,
-        page: 1,
-        limit: 10,
-    },
     rules: {
         name: [{ required: true, message: "用例名称不能为空", trigger: "blur" }],
-        status: [
-            { required: true, message: "用例状态不能为空", trigger: "blur" },
-        ],
-        product: [
-            { required: true, message: "所属产品不能为空", trigger: "blur" },
-        ],
-        module: [
-            { required: true, message: "所属模块不能为空", trigger: "blur" },
-        ],
     },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
-const props = defineProps({
-    id: { type: String, default: "" },
-    operType: { type: String, default: "add" },
-    getMethod: { type: Function, default: undefined },
-    addMethod: { type: Function, default: undefined },
-    updateMethod: { type: Function, default: undefined },
-});
 
-/** 获取选中的产品对象信息 */
-function changeProductOptions(val) {
-    queryParams.value.product = val;
-    form.value.module = undefined;
-}
-
-/** 步骤详细对话框事件 */
-function handleSend() {
-    console.log('发送数据包')
-}
 
 /** 打开对话框事件 */
 function open() {
-    switch (props.operType) {
-        case "update":
-            props.getMethod(props.id).then((res) => {
-                form.value = res.data;
-                queryParams.value.protocol = form.value.protocol;
-            });
-        default:
-            reset()
-    }
 }
 
 /** 重置Form方法 */
 function reset() {
-    form.value = {
-        type: "0",
-        status: "0",
-    };
-    proxy.resetForm("addRef");
+    proxy.resetForm("runnerRef");
 }
 
 /** 提交按钮事件 */
 function submit() {
-    proxy.$refs["addRef"].validate((valid) => {
+    proxy.$refs["runnerRef"].validate((valid) => {
         if (valid) {
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
-                    submited()
                 });
             } else {
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
-                    submited()
                 });
             }
         }
     });
 }
 
-/** submited事件 */
-function submited() {
-    emit('submited')
-    emit('close')
+/** 发送按钮事件 */
+function handleSend() {
+    console.log('发送数据包')
 }
+
 </script>
