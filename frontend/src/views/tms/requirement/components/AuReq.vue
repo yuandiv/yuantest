@@ -135,6 +135,8 @@ const data = reactive({
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
         priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+        come_from: [{ required: true, message: "需求来源不能为空", trigger: "blur" }],
+        type: [{ required: true, message: "需求分类不能为空", trigger: "blur" }],
         desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
         criteria: [
             { required: true, message: "验收标准不能为空", trigger: "blur" },
