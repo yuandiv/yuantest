@@ -38,7 +38,7 @@ import ImageUpload from "@/components/ImageUpload"
 // 图片预览组件
 import ImagePreview from "@/components/ImagePreview"
 // 自定义树选择组件
-import TreeSelect from '@/components/TreeSelect'
+import YTreeSelect from '@/components/YTreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 // 文本编辑器组件
@@ -67,7 +67,6 @@ app.config.globalProperties.formatOptions = formatOptions
 // 全局组件挂载
 app.component('DictTag', DictTag)
 app.component('Pagination', Pagination)
-app.component('TreeSelect', TreeSelect)
 app.component('FileUpload', FileUpload)
 app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
@@ -75,6 +74,7 @@ app.component('RightToolbar', RightToolbar)
 app.component('MdEditor', MdEditor)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
+app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
 
 app.use(router)

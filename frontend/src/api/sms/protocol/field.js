@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询字典数据列表
+// 查询协议字段列表
 export function listField(query) {
   return request({
     url: '/sms/protocol/field/',
@@ -9,7 +9,7 @@ export function listField(query) {
   })
 }
 
-// 查询字典数据详细
+// 查询协议字段详细
 export function getField(id) {
   return request({
     url: `/sms/protocol/field/${id}/`,
@@ -17,7 +17,7 @@ export function getField(id) {
   })
 }
 
-// 根据字典类型查询字典数据信息
+// 根据字典类型查询协议字段信息
 export function getFields(protocol) {
   return request({
     url: `/sms/protocol/field/?protocol=${protocol}`,
@@ -25,7 +25,7 @@ export function getFields(protocol) {
   })
 }
 
-// 新增字典数据
+// 新增协议字段
 export function addField(data) {
   return request({
     url: '/sms/protocol/field/',
@@ -34,7 +34,7 @@ export function addField(data) {
   })
 }
 
-// 修改字典数据
+// 修改协议字段
 export function updateField(data) {
   return request({
     url: `/sms/protocol/field/${data.id}/`,
@@ -43,7 +43,7 @@ export function updateField(data) {
   })
 }
 
-// 删除字典数据
+// 删除协议字段
 export function delField(id) {
   return request({
     url: `/sms/protocol/field/${id}/`,

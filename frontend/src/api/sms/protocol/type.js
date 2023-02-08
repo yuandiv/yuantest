@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询字典类型列表
+// 查询协议类型列表
 export function listType(query) {
   return request({
     url: '/sms/protocol/type/',
@@ -9,7 +9,7 @@ export function listType(query) {
   })
 }
 
-// 查询字典类型详细
+// 查询协议类型详细
 export function getType(id) {
   return request({
     url: `/sms/protocol/type/${id}/`,
@@ -17,7 +17,7 @@ export function getType(id) {
   })
 }
 
-// 新增字典类型
+// 新增协议类型
 export function addType(data) {
   return request({
     url: '/sms/protocol/type/',
@@ -26,7 +26,7 @@ export function addType(data) {
   })
 }
 
-// 修改字典类型
+// 修改协议类型
 export function updateType(data) {
   return request({
     url: `/sms/protocol/type/${data.id}/`,
@@ -35,7 +35,7 @@ export function updateType(data) {
   })
 }
 
-// 删除字典类型
+// 删除协议类型
 export function delType(id) {
   return request({
     url: `/sms/protocol/type/${id}/`,
@@ -43,26 +43,11 @@ export function delType(id) {
   })
 }
 
-// 刷新字典缓存
-export function refreshCache() {
-  return request({
-    url: '/sms/protocol/type/refreshCache',
-    method: 'delete'
-  })
-}
-
-// 获取字典选择框列表
-export function optionselect() {
-  return request({
-    url: '/sms/protocol/type/optionselect',
-    method: 'get'
-  })
-}
-
 // 查询字段下拉树结构
-export function treeselect() {
+export function treeselect(query) {
   return request({
-    url: '/sms/protocol/type/treeselect',
-    method: 'get'
+    url: `/sms/protocol/type/treeselect`,
+    method: 'get',
+    params: query
   })
 }

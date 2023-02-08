@@ -7,9 +7,10 @@ from api.sms.protocol.views import *
 router = routers.SimpleRouter()
 router.register(r'type', ProtocolTypeViewSet)
 router.register(r'field', ProtocolFieldViewSet)
-router.register(r'case', ProtocolCaseViewSet)
 
 urlpatterns = [
+    path('type/treeselect',
+         ProtocolTypeViewSet.as_view({'get': 'treeselect'})),
     path('type/import',
          ProtocolTypeViewSet.as_view({'get': 'import_data', 'post': 'import_data'})),
     path('type/export',

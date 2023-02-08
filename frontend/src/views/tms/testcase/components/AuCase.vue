@@ -74,7 +74,7 @@
       <el-row>
         <el-col>
           <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <steps :binding="form.type == '8'" :steps="form.steps" />
+            <steps :module='form.module' :type='form.type' :steps="form.steps" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -115,6 +115,7 @@
 </template>
 
 <script setup name="AuCase">
+
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/tms/requirement";

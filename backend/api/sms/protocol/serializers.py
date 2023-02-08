@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from api.sms.models import ProtocolType, ProtocolField, ProtocolCase
+from api.sms.models import ProtocolType, ProtocolField
 from api.tms.models import JobLog
 from rest_framework import serializers
 
@@ -38,11 +38,7 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
     树型协议字段表的序列化器
     """
     label = serializers.CharField(source='name')
-    type = serializers.SerializerMethodField(read_only=True)
     children = serializers.SerializerMethodField(read_only=True)
-
-    def get_type(self, instance):
-        return instance._meta.object_name
 
     def get_children(self, instance):
         queryset = ProtocolField.objects.filter(protocol=instance.id)
@@ -50,7 +46,7 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolType
-        fields = ('id', 'label', 'type', 'children')
+        fields = ('id', 'label', 'children')
         read_only_fields = ["id"]
 
 
@@ -115,7 +111,7 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolField
-        fields = ('id', 'label', 'children')
+        fields = ('id', 'label')
         read_only_fields = ["id"]
 
 
@@ -151,43 +147,3 @@ class ProtocolFieldExportSerializer(CustomModelSerializer):
         model = ProtocolField
         fields = ('protoName', 'name', 'sdx', 'type', 'length', 'desc',
                   'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
-
-
-class ProtocolCaseListSerializer(CustomModelSerializer):
-    """
-    协议用例-序列化器
-    """
-    module_name = serializers.CharField(source="module.name", read_only=True)
-    field_name = serializers.CharField(source="field.name", read_only=True)
-    case_count = serializers.SerializerMethodField(read_only=True)
-
-    def get_case_count(self, instance):
-        return len(ProtocolCase.objects.filter(field=instance.id))
-
-    class Meta:
-        model = ProtocolCase
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProtocolCaseSerializer(CustomModelSerializer):
-    """
-    协议用例-序列化器
-    """
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
-
-    class Meta:
-        model = ProtocolCase
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProtocolCaseCreateUpdateSerializer(CustomModelSerializer):
-    """
-    网络协议字段-序列化器
-    """
-    class Meta:
-        model = ProtocolCase
-        fields = "__all__"
-        read_only_fields = ["id"]

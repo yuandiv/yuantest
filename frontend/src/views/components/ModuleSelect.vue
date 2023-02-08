@@ -40,6 +40,9 @@
                 <template #default="scope">
                     <div>
                         <!-- <svg-icon icon-class="module" /> -->
+                        <el-icon>
+                            <Folder />
+                        </el-icon>
                         <span>{{ scope.data.label }}</span>
                     </div>
                 </template>
