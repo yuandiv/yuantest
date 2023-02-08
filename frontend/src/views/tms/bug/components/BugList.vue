@@ -107,7 +107,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="操作" fixed="right" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" width="100" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['tms:bug:edit']">
