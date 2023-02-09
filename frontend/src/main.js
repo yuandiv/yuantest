@@ -49,6 +49,8 @@ import YDialog from "@/components/YDialog"
 import YSelect from "@/components/YSelect"
 // 文本编辑器组件
 import YRadio from "@/components/YRadio"
+// 文件导入组件
+import YImport from "@/components/YImport"
 
 const app = createApp(App)
 
@@ -76,6 +78,7 @@ app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
+app.component('YImport', YImport)
 
 app.use(router)
 app.use(store)

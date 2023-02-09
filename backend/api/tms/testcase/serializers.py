@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
+from api.pms.models import Product, Module
 from api.tms.models import TestCase
 from rest_framework import serializers
 
@@ -47,16 +48,15 @@ class TestCaseTreeSelectSerializer(CustomModelSerializer):
 
 class TestCaseImportSerializer(CustomModelSerializer):
     """
-    字段导入序列化器
+    产品导入序列化器
     """
-
-    def save(self, *args, **kwargs):
-        return super().save(*args, **kwargs)
+    import_field_dict = {'number': '用例编号', 'name': '用例名称', 'precondition': '预置条件', 'level': '用例级别',
+                         'steps': '操作步骤', 'expect': '期望结果', 'isauto': '是否可自动化', 'params': '自动化参数', 'remark': '备注'}
 
     def run_validation(self, data={}):
-        # 把excel 数据进行格式转换
         if type(data) is dict:
-            pass
+            data['number'] = Product.objects.filter(
+                number=data['number']).values_list('id', flat=True)[0]
         return super().run_validation(data)
 
     class Meta:
@@ -67,9 +67,17 @@ class TestCaseImportSerializer(CustomModelSerializer):
 
 class TestCaseExportSerializer(CustomModelSerializer):
     """
-    字段导出序列化器
+    产品导出序列化器
     """
+    export_field_label = ['用例编号', '用例名称', '预置条件', '用例级别', '操作步骤', '期望结果', '是否可自动化', '自动化参数',
+                          '用例描述', '备注']
+
+    product_number = serializers.CharField(
+        source="product.number", read_only=True)
+    product_name = serializers.CharField(source="product.name", read_only=True)
+    owner_name = serializers.CharField(source="owner.username", read_only=True)
+
     class Meta:
         model = TestCase
-        fields = ('number', 'name', 'precondition', 'level',
-                  'steps', 'expect', 'automation', 'autoparams', 'desc', 'remark')
+        fields = ('name', 'product_number', 'product_name', 'status',
+                  'owner_name', 'create_time', 'remark')

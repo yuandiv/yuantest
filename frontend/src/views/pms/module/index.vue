@@ -107,6 +107,9 @@
     <au-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule" :addMethod="addModule"
       :updateMethod="updateModule" @submited="submited" @close="open = false">
     </au-mod>
+
+    <!-- 导入对话框-->
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
@@ -137,6 +140,16 @@ const operType = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const moduleList = ref([]);
+
+/*** 字段导入参数 */
+const upload = reactive({
+  // 是否显示弹出层（字段导入）
+  open: false,
+  // 弹出层标题（字段导入）
+  title: "",
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + "/pms/module/import",
+});
 
 const columns = ref([
   { key: 0, label: `模块编号`, visible: false },
@@ -207,6 +220,23 @@ function handleEdit(row) {
   open.value = true;
   title.value = "修改模块";
 }
+
+/** 导入按钮操作 */
+function handleImport() {
+  upload.title = "模块导入";
+  upload.open = true;
+};
+
+/** 导出按钮操作 */
+function handleExport() {
+  proxy.download(
+    "pms/module/export",
+    {
+      ids,
+    },
+    `module_data_${new Date().getTime()}.xlsx`
+  );
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {

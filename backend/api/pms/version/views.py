@@ -21,14 +21,16 @@ class VersionViewSet(CustomModelViewSet):
     serializer_class = VersionSerializer
     create_serializer_class = VersionCerateUpdateSerializer
     update_serializer_class = VersionCerateUpdateSerializer
+    import_serializer_class = VersionImportSerializer
+    export_serializer_class = VersionExportSerializer
+    import_field_dict = VersionImportSerializer.import_field_dict
+    export_field_label = VersionExportSerializer.export_field_label
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
-        data = []
-        if ('product' in request.query_params):
-            queryset = Version.objects.filter(
-                product=request.query_params['product'])
-            serializer = VersionTreeSelectSerializer(
-                queryset, many=True, request=request)
-            data = list2tree(serializer.data)
+        queryset = self.filter_queryset(
+            self.get_queryset())
+        serializer = VersionTreeSelectSerializer(
+            queryset, many=True, request=request)
+        data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

@@ -20,6 +20,10 @@ class ProductViewSet(CustomModelViewSet):
     serializer_class = ProductSerializer
     create_serializer_class = ProductCreateUpdateSerializer
     update_serializer_class = ProductCreateUpdateSerializer
+    import_serializer_class = ProductImportSerializer
+    export_serializer_class = ProductExportSerializer
+    import_field_dict = ProductImportSerializer.import_field_dict
+    export_field_label = ProductExportSerializer.export_field_label
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def first(self, request, *args, **kwargs):

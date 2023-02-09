@@ -7,7 +7,9 @@ from api.oms.device.views import *
 router = routers.SimpleRouter()
 router.register(r'', DeviceViewSet)
 
-urlpatterns = [ 
- 
+urlpatterns = [
+    path('import', DeviceViewSet.as_view(
+        {'get': 'import_data', 'post': 'import_data'})),
+    path('export', DeviceViewSet.as_view({'post': 'export_data', })),
 ]
 urlpatterns += router.urls

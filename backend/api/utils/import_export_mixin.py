@@ -31,8 +31,8 @@ class ImportSerializerMixin:
         :return:
         """
         assert self.import_field_dict, (
-                "'%s' 请配置对应的导出模板字段。"
-                % self.__class__.__name__
+            "'%s' 请配置对应的导出模板字段。"
+            % self.__class__.__name__
         )
         # 导出模板
         if request.method == 'GET':
@@ -56,7 +56,8 @@ class ImportSerializerMixin:
             return response
 
         # updateSupport = request.data.get('updateSupport')
-        updateSupport = True if(request.query_params.get('updateSupport')=='true') else False
+        updateSupport = True if (request.query_params.get(
+            'updateSupport') == 'true') else False
         # 从excel中组织对应的数据结构，然后使用序列化器保存
         data = import_to_data(request.FILES['file'], self.import_field_dict)
         queryset = self.filter_queryset(self.get_queryset())
@@ -64,10 +65,9 @@ class ImportSerializerMixin:
                        hasattr(ele, 'unique') and ele.unique == True]
         for ele in data:
             # 获取 unique 字段
-            filter_dic = {i: ele.get(i) for i in list(set(self.import_field_dict.keys()) & set(unique_list))}
-            print("Data:", ele)
+            filter_dic = {i: ele.get(i) for i in list(
+                set(self.import_field_dict.keys()) & set(unique_list))}
             instance = filter_dic and queryset.filter(**filter_dic).first()
-            print("Obj:", instance)
             if instance and not updateSupport:
                 continue
             if not filter_dic:
@@ -96,12 +96,13 @@ class ExportSerializerMixin:
         :return:
         """
         assert self.export_field_label, (
-                "'%s' 请配置对应的导出模板字段。"
-                % self.__class__.__name__
+            "'%s' 请配置对应的导出模板字段。"
+            % self.__class__.__name__
         )
         # 如果el-table存在筛选项,则只导出筛选项,否则导出所有内容
         ids = request.data['ids[_value]'].split(',')
-        queryset = self.filter_queryset(self.get_queryset()) if(ids==['']) else self.filter_queryset(self.get_queryset().filter(id__in=list(map(int,ids)))) 
+        queryset = self.filter_queryset(self.get_queryset()) if (
+            ids == ['']) else self.filter_queryset(self.get_queryset().filter(id__in=list(map(int, ids))))
         data = self.export_serializer_class(queryset, many=True).data
         # 导出excel 表
         response = HttpResponse(content_type='application/msexcel')

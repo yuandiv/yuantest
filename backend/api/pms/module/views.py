@@ -21,12 +21,15 @@ class ModuleViewSet(CustomModelViewSet):
     serializer_class = ModuleSerializer
     create_serializer_class = ModuleCreateUpdateSerializer
     update_serializer_class = ModuleCreateUpdateSerializer
+    import_serializer_class = ModuleImportSerializer
+    export_serializer_class = ModuleExportSerializer
+    import_field_dict = ModuleImportSerializer.import_field_dict
+    export_field_label = ModuleExportSerializer.export_field_label
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
-        data = []
-        queryset = Module.objects.filter(
-            product=request.query_params['product'])
+        queryset = self.filter_queryset(
+            self.get_queryset())
         serializer = ModuleTreeSelectSerializer(
             queryset, many=True, request=request)
         data = list2tree(serializer.data)

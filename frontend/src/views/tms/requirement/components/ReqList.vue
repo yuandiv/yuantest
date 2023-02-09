@@ -174,6 +174,9 @@
         <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement"
             :updateMethod="updateRequirement" @submited="submited" @close="openAdCase = false">
         </ad-case>
+
+        <!-- 导入对话框-->
+        <y-import :upload="upload" @submited="submited" />
     </div>
 </template>
 
@@ -207,6 +210,16 @@ const openClReq = ref(false);
 const openAdCase = ref(false);
 const showSearch = ref(false);
 const requirementList = ref([]);
+
+/*** 字段导入参数 */
+const upload = reactive({
+    // 是否显示弹出层（字段导入）
+    open: false,
+    // 弹出层标题（字段导入）
+    title: "",
+    // 上传的地址
+    url: import.meta.env.VITE_APP_BASE_API + "/tms/requirement/import",
+});
 
 const columns = ref([
     { key: 0, label: `优先级`, visible: true },
@@ -286,6 +299,23 @@ function handleEdit(row) {
     openAuReq.value = true;
     title.value = "修改需求";
 }
+
+/** 导入按钮操作 */
+function handleImport() {
+    upload.title = "需求导入";
+    upload.open = true;
+};
+
+/** 导出按钮操作 */
+function handleExport() {
+    proxy.download(
+        "tms/requirement/export",
+        {
+            ids,
+        },
+        `requirement_data_${new Date().getTime()}.xlsx`
+    );
+};
 
 /** 评审按钮操作 */
 function handleReview(row) {

@@ -111,6 +111,9 @@
     <au-device :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
       :updateMethod="updateDevice" @submited="submited" @close="open = false">
     </au-device>
+
+    <!-- 导入对话框-->
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
@@ -140,6 +143,16 @@ const dateRange = ref([])
 const showSearch = ref(false)
 const deviceList = ref([])
 const operType = ref("add")
+
+/*** 字段导入参数 */
+const upload = reactive({
+  // 是否显示弹出层（字段导入）
+  open: false,
+  // 弹出层标题（字段导入）
+  title: "",
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + "/oms/device/import",
+});
 
 const columns = ref([
   { key: 0, label: `设备编号`, visible: false },
@@ -210,6 +223,23 @@ function handleUpdate(row) {
   open.value = true;
   title.value = "修改设备";
 }
+
+/** 导入按钮操作 */
+function handleImport() {
+  upload.title = "用例导入";
+  upload.open = true;
+};
+
+/** 导出按钮操作 */
+function handleExport() {
+  proxy.download(
+    "oms/device/export",
+    {
+      ids,
+    },
+    `device_data_${new Date().getTime()}.xlsx`
+  );
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {

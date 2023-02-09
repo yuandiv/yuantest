@@ -20,6 +20,10 @@ class RequirementViewSet(CustomModelViewSet):
     serializer_class = RequirementSerializer
     create_serializer_class = RequirementCreateUpdateSerializer
     update_serializer_class = RequirementCreateUpdateSerializer
+    import_serializer_class = RequirementImportSerializer
+    export_serializer_class = RequirementExportSerializer
+    import_field_dict = RequirementImportSerializer.import_field_dict
+    export_field_label = RequirementExportSerializer.export_field_label
 
     @action(methods=['PUT'], detail=True, permission_classes=[])
     def change_status(self, request, *args, **kwargs):

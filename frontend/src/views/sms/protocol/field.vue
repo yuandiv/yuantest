@@ -124,38 +124,12 @@
       :updateMethod="updateField" @submited="submited" @close="open = false">
     </au-field>
 
-    <!--导入对话框 -->
-    <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
-      <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
-        <el-icon class="el-icon--upload">
-          <upload-filled />
-        </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <template #tip>
-          <div class="el-upload__tip text-center">
-            <div class="el-upload__tip">
-              <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的字段数据
-            </div>
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-              @click="importTemplate">下载模板</el-link>
-          </div>
-        </template>
-      </el-upload>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
-          <el-button @click="upload.open = false">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
+    <!-- 导入对话框-->
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
 <script setup name="ProtocolField">
-import { getToken, tokenKey } from "@/utils/auth";
 import { getType, listType } from "@/api/sms/protocol/type";
 import {
   listField,
@@ -193,12 +167,6 @@ const upload = reactive({
   open: false,
   // 弹出层标题（字段导入）
   title: "",
-  // 是否禁用上传
-  isUploading: false,
-  // 是否更新已经存在的字段数据
-  updateSupport: 0,
-  // 设置上传的请求头部
-  headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import",
 });
@@ -276,7 +244,7 @@ function resetQuery() {
 function handleAdd() {
   operType.value = "add";
   open.value = true;
-  title.value = "添加协议字段";
+  title.value = "添加字段";
 };
 
 /** 修改按钮操作 */
@@ -284,7 +252,24 @@ function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
   open.value = true;
-  title.value = "修改协议字段";
+  title.value = "修改字段";
+};
+
+/** 导入按钮操作 */
+function handleImport() {
+  upload.title = "字段导入";
+  upload.open = true;
+};
+
+/** 导出按钮操作 */
+function handleExport() {
+  proxy.download(
+    "sms/protocol/field/export",
+    {
+      ids,
+    },
+    `field_data_${new Date().getTime()}.xlsx`
+  );
 };
 
 /** 删除按钮操作 */
@@ -308,57 +293,6 @@ function handleDelete(row) {
 /** 返回按钮操作 */
 function handleBack() {
   proxy.$router.back();
-};
-
-/** 导入按钮操作 */
-function handleImport() {
-  upload.title = "字段导入";
-  upload.open = true;
-};
-
-/** 下载模板操作 */
-function importTemplate() {
-  proxy.download(
-    "system/user/importTemplate",
-    {},
-    `user_template_${new Date().getTime()}.xlsx`
-  );
-};
-
-/**文件上传中处理 */
-const handleFileUploadProgress = (event, file, fileList) => {
-  upload.isUploading = true;
-};
-
-/** 文件上传成功处理 */
-const handleFileSuccess = (res, file, fileList) => {
-  upload.open = false;
-  upload.isUploading = false;
-  proxy.$refs["uploadRef"].handleRemove(file);
-  proxy.$alert(
-    "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-    res.msg +
-    "</div>",
-    "导入结果",
-    { dangerouslyUseHTMLString: true }
-  );
-  getList();
-};
-
-/** 提交上传文件 */
-function submitFileForm() {
-  proxy.$refs["uploadRef"].submit();
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sms/protocol/field/export",
-    {
-      ids,
-    },
-    `field_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 添加/修改对象后触发事件 */

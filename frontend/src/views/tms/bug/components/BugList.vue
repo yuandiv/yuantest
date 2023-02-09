@@ -130,6 +130,9 @@
     <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addBug"
       :updateMethod="updateBug" @submited="submited" @close="open = false">
     </au-bug>
+
+    <!-- 导入对话框-->
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
@@ -172,6 +175,16 @@ const operType = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const bugList = ref([]);
+
+/*** 字段导入参数 */
+const upload = reactive({
+  // 是否显示弹出层（字段导入）
+  open: false,
+  // 弹出层标题（字段导入）
+  title: "",
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + "/tms/bug/import",
+});
 
 const columns = ref([
   { key: 0, label: `缺陷编号`, visible: true },
@@ -250,6 +263,23 @@ function handleEdit(row) {
   open.value = true;
   title.value = "修改缺陷";
 }
+
+/** 导入按钮操作 */
+function handleImport() {
+  upload.title = "字段导入";
+  upload.open = true;
+};
+
+/** 导出按钮操作 */
+function handleExport() {
+  proxy.download(
+    "tms/bug/export",
+    {
+      ids,
+    },
+    `bug_data_${new Date().getTime()}.xlsx`
+  );
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {

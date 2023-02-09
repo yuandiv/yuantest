@@ -7,7 +7,9 @@ from api.tms.bug.views import *
 router = routers.SimpleRouter()
 router.register(r'', BugViewSet)
 
-urlpatterns = [ 
- 
+urlpatterns = [
+    path('import', BugViewSet.as_view(
+         {'get': 'import_data', 'post': 'import_data'})),
+    path('export', BugViewSet.as_view({'post': 'export_data', })),
 ]
 urlpatterns += router.urls

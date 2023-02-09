@@ -20,9 +20,7 @@ class TestCaseViewSet(CustomModelViewSet):
     serializer_class = TestCaseSerializer
     create_serializer_class = TestCaseCreateUpdateSerializer
     update_serializer_class = TestCaseCreateUpdateSerializer
-    export_field_label = ['用例编号', '用例名称', '预置条件', '用例级别', '操作步骤', '期望结果', '是否可自动化', '自动化参数',
-                          '用例描述', '备注']
-    export_serializer_class = TestCaseExportSerializer
     import_serializer_class = TestCaseImportSerializer
-    import_field_dict = {'number': '用例编号', 'name': '用例名称', 'precondition': '预置条件', 'level': '用例级别',
-                         'steps': '操作步骤', 'expect': '期望结果', 'isauto': '是否可自动化', 'params': '自动化参数', 'remark': '备注'}
+    export_serializer_class = TestCaseExportSerializer
+    import_field_dict = TestCaseImportSerializer.import_field_dict
+    export_field_label = TestCaseExportSerializer.export_field_label

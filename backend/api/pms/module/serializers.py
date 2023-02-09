@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from api.utils.serializers import CustomModelSerializer
-from rest_framework import serializers, status
-from api.pms.models import Module
+from rest_framework import serializers
+from api.pms.models import Module, Product
 from api.tms.models import TestCase
 from api.tms.testcase.serializers import TestCaseTreeSelectSerializer
 
@@ -44,17 +44,45 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
         return instance._meta.object_name
 
     def get_children(self, instance):
-        child = []
-        showcase = True if (self.request.query_params.get(
-            'showcase') == 'true') else False
-        tc_qs = TestCase.objects.filter(module=instance.id)
-        tcs = TestCaseTreeSelectSerializer(
-            tc_qs, many=True, request=self.request).data
-        if (showcase):
-            child = tcs
-        return child
+        children = []
+        if (self.request.query_params.get(
+                'showcase') == 'true'):
+            queryset = TestCase.objects.filter(module=instance.id)
+            children = TestCaseTreeSelectSerializer(
+                queryset, many=True, request=self.request).data
+        return children
 
     class Meta:
         model = Module
         fields = ('id', 'label', 'type', 'parent', 'children')
         read_only_fields = ["id"]
+
+
+class ModuleImportSerializer(CustomModelSerializer):
+    """
+    模块导入序列化器
+    """
+    import_field_dict = {'number': '产品编号',
+                         'name': '产品名称', 'type': '产品类型', 'status': '状态', 'remark': '备注'}
+
+    class Meta:
+        model = Product
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ModuleExportSerializer(CustomModelSerializer):
+    """
+    模块导出序列化器
+    """
+    export_field_label = ['模块名称', '产品编号', '产品名称', '状态', '负责人', '创建时间', '备注']
+
+    product_number = serializers.CharField(
+        source="product.number", read_only=True)
+    product_name = serializers.CharField(source="product.name", read_only=True)
+    owner_name = serializers.CharField(source="owner.username", read_only=True)
+
+    class Meta:
+        model = Module
+        fields = ('name', 'product_number', 'product_name', 'status',
+                  'owner_name', 'create_time', 'remark')
