@@ -18,12 +18,14 @@ class Product(AuditModel):
         help_text="负责人"
     )
     name = models.CharField(
+        unique=True,
         max_length=128,
         verbose_name="产品名称",
         help_text="产品名称"
     )
     number = models.CharField(
-        unique=True,
+        null=True,
+        blank=True,
         max_length=128,
         verbose_name="产品编号",
         help_text="产品编号"
@@ -97,6 +99,7 @@ class Version(AuditModel):
     )
 
     class Meta:
+        unique_together = (('product', 'name'))
         db_table = table_prefix + "pms_version"
         verbose_name = '版本管理'
         verbose_name_plural = verbose_name
@@ -142,6 +145,7 @@ class Module(AuditModel):
     )
 
     class Meta:
+        unique_together = (('product', 'name'))
         db_table = table_prefix + "pms_module"
         verbose_name = '模块管理'
         verbose_name_plural = verbose_name

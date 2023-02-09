@@ -42,8 +42,8 @@ class RequirementImportSerializer(CustomModelSerializer):
     """
     产品导入序列化器
     """
-    import_field_dict = {'name': '模块名称',
-                         'number': '产品编号', 'status': '状态', 'remark': '备注'}
+    import_field_dict = {'name': '需求名称',
+                         'product': '所属产品', 'module': '所属模块', 'owner': '负责人', 'reviewer': '评审人', 'priority': '优先级', 'come_from': '需求来源', 'type': '需求分类', 'desc': '需求描述', 'criteria': '验收标准', 'status': '状态', 'remark': '备注'}
 
     def run_validation(self, data={}):
         if type(data) is dict:

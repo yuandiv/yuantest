@@ -62,8 +62,14 @@ class ModuleImportSerializer(CustomModelSerializer):
     """
     模块导入序列化器
     """
-    import_field_dict = {'number': '产品编号',
-                         'name': '产品名称', 'type': '产品类型', 'status': '状态', 'remark': '备注'}
+    import_field_dict = {'name': '模块名称',
+                         'name': '产品名称', 'status': '状态', 'remark': '备注'}
+
+    def run_validation(self, data={}):
+        if type(data) is dict:
+            data['name'] = Product.objects.filter(
+                number=data['name']).values_list('id', flat=True)[0]
+        return super().run_validation(data)
 
     class Meta:
         model = Product
@@ -75,14 +81,12 @@ class ModuleExportSerializer(CustomModelSerializer):
     """
     模块导出序列化器
     """
-    export_field_label = ['模块名称', '产品编号', '产品名称', '状态', '负责人', '创建时间', '备注']
+    export_field_label = ['模块名称', '产品名称', '状态', '负责人', '创建时间', '备注']
 
-    product_number = serializers.CharField(
-        source="product.number", read_only=True)
     product_name = serializers.CharField(source="product.name", read_only=True)
     owner_name = serializers.CharField(source="owner.username", read_only=True)
 
     class Meta:
         model = Module
-        fields = ('name', 'product_number', 'product_name', 'status',
+        fields = ('name', 'product_name', 'status',
                   'owner_name', 'create_time', 'remark')
