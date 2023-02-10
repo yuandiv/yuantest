@@ -125,7 +125,7 @@
     </au-case>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" :template="downloadTemplate" @submited="submited" />
   </div>
 </template>
 
@@ -266,6 +266,15 @@ function handleExport() {
       ids,
     },
     `testcase_data_${new Date().getTime()}.xlsx`
+  );
+};
+
+/** 下载模板操作 */
+function downloadTemplate() {
+  proxy.download(
+    "sys/testcase/template",
+    {},
+    `testcase_template_${new Date().getTime()}.xlsx`
   );
 };
 

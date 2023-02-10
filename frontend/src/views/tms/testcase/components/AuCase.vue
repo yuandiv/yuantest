@@ -206,6 +206,7 @@ function reset() {
     stage: "2",
     isauto: "Y",
     status: "0",
+    params: {},
     steps: [{
       id: 1,
       step: '',

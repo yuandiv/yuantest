@@ -16,7 +16,7 @@
                     </div>
                     <span>仅允许导入xls、xlsx格式文件。</span>
                     <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-                        @click="downloadTemplate">下载模板</el-link>
+                        @click="props.template">下载模板</el-link>
                 </div>
             </template>
         </el-upload>
@@ -58,20 +58,11 @@ const props = defineProps({
             }
         },
     },
-    download: {
-        url: '',
-        name: ''
+    template: {
+        type: Function,
+        default: undefined
     }
 })
-
-/** 下载模板操作 */
-function downloadTemplate() {
-    proxy.download(
-        "sys/user/downloadTemplate",
-        {},
-        `user_template_${new Date().getTime()}.xlsx`
-    );
-};
 
 /**文件上传中处理 */
 const handleUploadProgress = (event, file, fileList) => {
