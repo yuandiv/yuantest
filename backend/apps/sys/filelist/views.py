@@ -21,7 +21,7 @@ class FileViewSet(CustomModelViewSet):
     filter_fields = ['name', ]
     permission_classes = []
 
-    @action(methods=['POST'], detail=False, permission_classes=[])
+    @action(methods=['POST'], detail=True, permission_classes=[])
     def download(self, request, pk=None, *args, **kwargs):
         file_obj = self.get_object()
         response = FileResponse(open(file_obj.file.path, 'rb'))
