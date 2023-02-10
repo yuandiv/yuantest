@@ -69,9 +69,8 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="上级菜单">
-              <el-tree-select v-model="form.parent" :data="menuOptions"
-                :props="{ value: 'id', label: 'name', children: 'children' }" value-key="id" placeholder="选择上级菜单"
-                check-strictly />
+              <y-tree-select v-model="form.parent" :options="menuOptions"
+                :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级菜单" />
             </el-form-item>
           </el-col>
           <el-col :span="24">

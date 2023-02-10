@@ -128,9 +128,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="归属部门" prop="dept">
-              <el-tree-select v-model="form.dept" :data="deptOptions"
-                :props="{ value: 'id', label: 'label', children: 'children' }" value-key="id" placeholder="请选择归属部门"
-                check-strictly />
+              <y-tree-select v-model="form.dept" :options="deptOptions" check-strictly placeholder="请选择归属部门" />
             </el-form-item>
           </el-col>
         </el-row>

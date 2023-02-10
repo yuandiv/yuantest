@@ -62,8 +62,8 @@
         <el-row>
           <el-col :span="24" v-if="form.parent !== 0">
             <el-form-item label="上级部门" prop="parent">
-              <tree-select v-model:value="form.parent" :options="deptOptions"
-                :objMap="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级部门" />
+              <y-tree-select v-model="form.parent" :options="deptOptions"
+                :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
