@@ -55,7 +55,7 @@
 
 <script setup>
 import { ElMessageBox } from "element-plus";
-import { getCodeImg, register } from "@/api/system/login";
+import { getCodeImg, register } from "@/api/sys/login";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();

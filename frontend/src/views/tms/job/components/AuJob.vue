@@ -154,7 +154,7 @@
 
 <script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 import { listDevice } from "@/api/oms/device";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";

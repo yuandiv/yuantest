@@ -6,7 +6,7 @@ import { tansParams, blobValidate } from '@/utils/base'
 import cache from '@/plugins/cache'
 import { saveAs } from 'file-saver'
 import useUserStore from '@/store/modules/user'
-import { refreshToken } from '@/api/system/login'
+import { refreshToken } from '@/api/sys/login'
 
 
 let downloadLoadingInstance;

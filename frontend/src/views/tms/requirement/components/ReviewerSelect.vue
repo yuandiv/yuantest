@@ -31,7 +31,7 @@
 </template>
 
 <script setup name="ReviewerSelect">
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 

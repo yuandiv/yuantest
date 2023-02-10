@@ -6,7 +6,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.db.models import F
 from rest_framework.permissions import BasePermission
 
-from apps.system.models import WhiteList
+from apps.sys.models import WhiteList
 
 
 def ValidationApi(reqApi, validApi):

@@ -14,7 +14,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from django_filters.utils import get_model_field
 from rest_framework.filters import BaseFilterBackend, SearchFilter, OrderingFilter
 
-from apps.system.models import Dept, WhiteList
+from apps.sys.models import Dept, WhiteList
 
 
 def get_dept(dept_id: int, dept_all_list=None, dept_list=None):

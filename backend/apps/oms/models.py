@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from pickle import TRUE
 from django.db import models
 from apps.utils.models import CoreModel, table_prefix
 
@@ -15,7 +14,7 @@ class Device(CoreModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to='system.Users',
+        to='sys.Users',
         related_name="oms_device_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

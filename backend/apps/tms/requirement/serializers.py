@@ -2,7 +2,7 @@
 
 from apps.utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
-from apps.system.models import DictData
+from apps.sys.models import DictData
 from apps.pms.models import Product, Module
 from apps.tms.models import Requirement
 from apps.utils.field_util import UserNameField

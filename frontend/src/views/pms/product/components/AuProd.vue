@@ -55,7 +55,7 @@
 </template>
 
 <script setup name="AuProd">
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 const { pms_product_type, sys_normal_disable } = proxy.useDict("pms_product_type", "sys_normal_disable");

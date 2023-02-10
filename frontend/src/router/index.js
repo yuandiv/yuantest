@@ -20,7 +20,7 @@ import Layout from '@/layout'
     title: 'title'                  // 设置该路由在侧边栏和面包屑中展示的名字
     icon: 'svg-name'                // 设置该路由的图标，对应路径src/assets/icons/svg
     breadcrumb: false               // 如果设置为false，则不会在breadcrumb面包屑中显示
-    activeMenu: '/system/user'      // 当路由设置了该属性，则会高亮相对应的侧边栏。
+    activeMenu: '/sys/user'      // 当路由设置了该属性，则会高亮相对应的侧边栏。
   }
  */
 
@@ -78,7 +78,7 @@ export const constantRoutes = [
     children: [
       {
         path: 'profile',
-        component: () => import('@/views/system/user/profile/index'),
+        component: () => import('@/views/sys/user/profile/index'),
         name: 'Profile',
         meta: { title: '个人中心', icon: 'user' }
       }
@@ -89,44 +89,44 @@ export const constantRoutes = [
 // 动态路由，基于用户权限动态去加载
 export const dynamicRoutes = [
   {
-    path: '/system/user-auth',
+    path: '/sys/user-auth',
     component: Layout,
     hidden: true,
-    permissions: ['system:user:edit'],
+    permissions: ['sys:user:edit'],
     children: [
       {
         path: 'role/:userId(\\S+)',
-        component: () => import('@/views/system/user/authRole'),
+        component: () => import('@/views/sys/user/authRole'),
         name: 'AuthRole',
-        meta: { title: '分配角色', activeMenu: '/system/user' }
+        meta: { title: '分配角色', activeMenu: '/sys/user' }
       }
     ]
   },
   {
-    path: '/system/role-auth',
+    path: '/sys/role-auth',
     component: Layout,
     hidden: true,
-    permissions: ['system:role:edit'],
+    permissions: ['sys:role:edit'],
     children: [
       {
         path: 'user/:roleId(\\S+)',
-        component: () => import('@/views/system/role/authUser'),
+        component: () => import('@/views/sys/role/authUser'),
         name: 'AuthUser',
-        meta: { title: '分配用户', activeMenu: '/system/role' }
+        meta: { title: '分配用户', activeMenu: '/sys/role' }
       }
     ]
   },
   {
-    path: '/system/dict-data',
+    path: '/sys/dict-data',
     component: Layout,
     hidden: true,
-    permissions: ['system:dict:list'],
+    permissions: ['sys:dict:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/system/dict/data'),
+        component: () => import('@/views/sys/dict/data'),
         name: 'Data',
-        meta: { title: '字典数据', activeMenu: '/system/dict' }
+        meta: { title: '字典数据', activeMenu: '/sys/dict' }
       }
     ]
   },

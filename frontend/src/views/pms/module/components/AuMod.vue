@@ -65,7 +65,7 @@
 <script setup name="AuMod">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

@@ -7,7 +7,7 @@ from rest_framework.serializers import ModelSerializer
 from django.utils.functional import cached_property
 from rest_framework.utils.serializer_helpers import BindingDict
 
-from apps.system.models import Users
+from apps.sys.models import Users
 from django_restql.mixins import DynamicFieldsMixin
 
 

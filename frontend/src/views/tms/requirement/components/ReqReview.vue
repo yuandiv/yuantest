@@ -57,7 +57,7 @@
 </template>
 
 <script setup name="ReqReview">
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 const { pms_req_review, sys_priority_level, pms_req_close } =

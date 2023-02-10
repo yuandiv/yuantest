@@ -1,5 +1,5 @@
 import useDictStore from '@/store/modules/dict'
-import { listData} from '@/api/system/dict/data'
+import { listData } from '@/api/sys/dict/data'
 
 /**
  * 获取字典数据

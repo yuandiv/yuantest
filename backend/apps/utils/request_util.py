@@ -12,7 +12,7 @@ from django.urls.resolvers import ResolverMatch
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from user_agents import parse
 
-from apps.system.models import LoginLog
+from apps.sys.models import LoginLog
 
 
 def get_request_user(request):

@@ -54,7 +54,7 @@ urlpatterns = [
     path('token', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
     path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
-    path('system/', include('apps.system.urls')),
+    path('sys/', include('apps.sys.urls')),
     path('pms/', include('apps.pms.urls')),
     path('oms/', include('apps.oms.urls')),
     path('tms/', include('apps.tms.urls')),

@@ -55,7 +55,7 @@ class Requirement(AuditModel):
         help_text="关联缺陷"
     )
     owner = models.ForeignKey(
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_req_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -63,7 +63,7 @@ class Requirement(AuditModel):
         help_text="负责人"
     )
     reviewer = models.ManyToManyField(
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_req_reviewer",
         db_constraint=False,
         verbose_name="评审人",
@@ -82,7 +82,7 @@ class Requirement(AuditModel):
     closed_by = models.ForeignKey(
         null=True,
         blank=True,
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_req_closed_by",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -282,7 +282,7 @@ class Bug(AuditModel):
         help_text="关联用例"
     )
     towner = models.ForeignKey(
-        to='system.Users',
+        to='sys.Users',
         related_name="tms_bug_towner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -290,7 +290,7 @@ class Bug(AuditModel):
         help_text="测试负责人"
     )
     downer = models.ForeignKey(
-        to='system.Users',
+        to='sys.Users',
         related_name="tms_bug_downer",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -392,7 +392,7 @@ class Job(CoreModel):
         help_text="执行环境"
     )
     owner = models.ForeignKey(
-        to='system.Users',
+        to='sys.Users',
         related_name="tms_job_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

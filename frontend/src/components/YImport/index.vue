@@ -67,7 +67,7 @@ const props = defineProps({
 /** 下载模板操作 */
 function downloadTemplate() {
     proxy.download(
-        "system/user/downloadTemplate",
+        "sys/user/downloadTemplate",
         {},
         `user_template_${new Date().getTime()}.xlsx`
     );

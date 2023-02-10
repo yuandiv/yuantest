@@ -63,7 +63,7 @@ INSTALLED_APPS = [
     # 导入导出
     'import_export',
     # Apps
-    'apps.system',
+    'apps.sys',
     'apps.pms',
     'apps.oms',
     'apps.tms',
@@ -114,7 +114,7 @@ DATABASES = {
         'PORT': DATABASE_PORT,
     }
 }
-AUTH_USER_MODEL = 'system.Users'
+AUTH_USER_MODEL = 'sys.Users'
 USERNAME_FIELD = 'username'
 
 # Password validation
@@ -346,7 +346,7 @@ SWAGGER_SETTINGS = {
     },
     # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
 
-    'LOGIN_URL': 'system/apiLogin',
+    'LOGIN_URL': 'sys/apiLogin',
     # 'LOGIN_URL': 'rest_framework:login',
     'LOGOUT_URL': 'rest_framework:logout',
     'SHOW_REQUEST_HEADERS': True,

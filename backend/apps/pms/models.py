@@ -10,7 +10,7 @@ class Product(AuditModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_pro_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -61,7 +61,7 @@ class Version(AuditModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_ver_owner",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
@@ -121,7 +121,7 @@ class Module(AuditModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to='system.Users',
+        to='sys.Users',
         related_name="pms_mod_owner",
         on_delete=models.CASCADE,
         db_constraint=False,

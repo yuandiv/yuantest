@@ -1,4 +1,4 @@
-import { login, logout, getInfo } from '@/api/system/login'
+import { login, logout, getInfo } from '@/api/sys/login'
 import { getToken, setToken, removeToken, tokenKey } from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
@@ -68,7 +68,7 @@ const useUserStore = defineStore(
       },
       // 前端退出系统
       async fadeOut() {
-          try {
+        try {
           return await new Promise((resolve, reject) => {
             this.token = ''
             this.roles = []
@@ -79,8 +79,8 @@ const useUserStore = defineStore(
           })
         } catch (error) {
           reject(error)
-        }   
-      }      
+        }
+      }
     }
   })
 

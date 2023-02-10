@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { getCodeImg } from "@/api/system/login";
+import { getCodeImg } from "@/api/sys/login";
 import Cookies from "js-cookie";
 import { encrypt, decrypt } from "@/utils/jsencrypt";
 import useUserStore from '@/store/modules/user'

@@ -124,7 +124,7 @@ import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { listModule } from "@/api/pms/module";
 import { listTestCase } from "@/api/tms/testcase";
-import { listUser } from "@/api/system/user";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 const { tms_bug_type, sys_gravity_level, sys_priority_level, sys_yes_no } =
