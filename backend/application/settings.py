@@ -60,6 +60,8 @@ INSTALLED_APPS = [
     'drf_yasg',
     # 验证码获取
     'captcha',
+    # 导入导出
+    'import_export',
     # Apps
     'api.system',
     'api.pms',
@@ -163,7 +165,7 @@ USE_TZ = False
 # Static files (CSS, JavaScript, Images)
 
 STATIC_URL = '/static/'
-# # 设置django的静态文件目录
+# 设置django的静态文件目录
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
