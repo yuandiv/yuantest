@@ -69,14 +69,15 @@ class BugExportSerializer(CustomModelSerializer):
     """
     产品导出序列化器
     """
-    export_field_label = ['模块名称', '产品编号', '产品名称', '状态', '负责人', '创建时间', '备注']
+    export_field_label = ['缺陷名称', '所属产品', '所属模块', '影响版本',
+                          '严重性', '优先级', '测试负责人', '开发负责人', '期望解决时间', '是否线上问题', '缺陷描述', '状态', '创建人', '创建时间', '备注']
 
-    product_number = serializers.CharField(
-        source="product.number", read_only=True)
     product_name = serializers.CharField(source="product.name", read_only=True)
+    module_name = serializers.CharField(source="module.name", read_only=True)
+    version_name = serializers.CharField(source="version.name", read_only=True)
     owner_name = serializers.CharField(source="owner.username", read_only=True)
 
     class Meta:
         model = Bug
-        fields = ('name', 'product_number', 'product_name', 'status',
-                  'owner_name', 'create_time', 'remark')
+        fields = ('name', 'product_name', 'product_name', 'module_name', 'version_name', 'gravity', 'towner_name', 'downer_name', 'expClosedTime', 'isOnline', 'status',
+                  'creator_name', 'create_time', 'remark')
