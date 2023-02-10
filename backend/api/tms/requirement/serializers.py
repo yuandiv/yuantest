@@ -43,12 +43,14 @@ class RequirementImportSerializer(CustomModelSerializer):
     产品导入序列化器
     """
     import_field_dict = {'name': '需求名称',
-                         'product': '所属产品', 'module': '所属模块', 'owner': '负责人', 'reviewer': '评审人', 'priority': '优先级', 'come_from': '需求来源', 'type': '需求分类', 'desc': '需求描述', 'criteria': '验收标准', 'status': '状态', 'remark': '备注'}
+                         'product': '所属产品', 'module': '所属模块', 'owner': '负责人', 'priority': '优先级', 'come_from': '需求来源', 'type': '需求分类', 'desc': '需求描述', 'criteria': '验收标准', 'status': '状态', 'remark': '备注'}
 
     def run_validation(self, data={}):
         if type(data) is dict:
-            data['number'] = Product.objects.filter(
-                number=data['number']).values_list('id', flat=True)[0]
+            data['product'] = Product.objects.filter(
+                id=data['product']).values_list('id', flat=True)[0]
+            data['module'] = Product.objects.filter(
+                id=data['module']).values_list('id', flat=True)[0]
         return super().run_validation(data)
 
     class Meta:
@@ -61,7 +63,7 @@ class RequirementExportSerializer(CustomModelSerializer):
     """
     产品导出序列化器
     """
-    export_field_label = ['需求名称', '所属产品', '所属模块', '负责人', '评审人', '优先级',
+    export_field_label = ['需求名称', '所属产品', '所属模块', '负责人', '优先级',
                           '需求来源', '需求分类', '需求描述', '验收标准', '状态', '创建人', '创建时间', '备注']
 
     product_name = serializers.CharField(source="product.name", read_only=True)
@@ -70,5 +72,5 @@ class RequirementExportSerializer(CustomModelSerializer):
 
     class Meta:
         model = Requirement
-        fields = ('name', 'product_name', 'module_name', 'owner_name', 'reviewer', 'priority', 'come_from', 'type', 'desc', 'criteria', 'status',
+        fields = ('name', 'product_name', 'module_name', 'owner_name', 'priority', 'come_from', 'type', 'desc', 'criteria', 'status',
                   'creator_name', 'create_time', 'remark')
