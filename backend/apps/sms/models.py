@@ -29,6 +29,9 @@ class ProtocolType(AuditModel):
         help_text="模块名称"
     )
 
+    def __str__(self) -> str:
+        return self.name
+
     class Meta:
         db_table = table_prefix + "sms_protocol_type"
         verbose_name = '协议管理'
@@ -111,6 +114,9 @@ class ProtocolField(AuditModel):
         verbose_name="是否筛选",
         help_text="是否筛选"
     )
+
+    def __str__(self) -> str:
+        return self.name
 
     class Meta:
         db_table = table_prefix + "sms_protocol_field"

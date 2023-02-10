@@ -87,6 +87,9 @@ class Device(CoreModel):
         help_text="验证方式"
     )
 
+    def __str__(self) -> str:
+        return '%s(%s)' % (self.name, self.ip)
+
     class Meta:
         db_table = table_prefix + "oms_device"
         verbose_name = '设备管理'

@@ -37,6 +37,9 @@ class Product(AuditModel):
         help_text="产品类型"
     )
 
+    def __str__(self) -> str:
+        return self.name
+
     class Meta:
         db_table = table_prefix + "pms_product"
         verbose_name = '产品管理'
@@ -98,6 +101,9 @@ class Version(AuditModel):
         help_text="下载地址"
     )
 
+    def __str__(self) -> str:
+        return self.name
+
     class Meta:
         unique_together = (('product', 'name'))
         db_table = table_prefix + "pms_version"
@@ -143,6 +149,9 @@ class Module(AuditModel):
         verbose_name="模块名称",
         help_text="模块名称"
     )
+
+    def __str__(self) -> str:
+        return self.name
 
     class Meta:
         unique_together = (('product', 'name'))

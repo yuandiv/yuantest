@@ -10,7 +10,7 @@ from datetime import timedelta, datetime
 from apps.tms.job.scheduler import util
 from apps.tms.job.scheduler.util import get_django_internal_datetime
 
-"""产品需求对象"""
+"""测试需求对象"""
 
 
 class Requirement(AuditModel):
@@ -134,6 +134,9 @@ class Requirement(AuditModel):
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
+    def __str__(self) -> str:
+        return self.name
+
 
 """测试用例管理"""
 
@@ -227,6 +230,9 @@ class TestCase(AuditModel):
         verbose_name="操作步骤",
         help_text="操作步骤"
     )
+
+    def __str__(self) -> str:
+        return self.number
 
     class Meta:
         db_table = table_prefix + "tms_testcase"
@@ -362,6 +368,9 @@ class Bug(AuditModel):
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 
+    def __str__(self) -> str:
+        return self.number
+
 
 """执行任务管理"""
 
@@ -475,6 +484,9 @@ class Job(CoreModel):
         verbose_name="详细日志",
         help_text="详细日志"
     )
+
+    def __str__(self) -> str:
+        return self.name
 
     class Meta:
         db_table = table_prefix + "tms_job"
@@ -611,6 +623,9 @@ class JobLog(CoreModel):
         verbose_name="结果分析",
         help_text="结果分析"
     )
+
+    def __str__(self) -> str:
+        return '%s(%s)' % (self.job, self.job_execution)
 
     @classmethod
     @util.retry_on_db_operational_error
