@@ -94,6 +94,7 @@ const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
+const urls = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
@@ -151,6 +152,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  urls.value = selection.map((item) => item.url);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -163,11 +165,11 @@ function handleUpload() {
 
 /** 删除按钮操作 */
 function handleDelete(row) {
-  const postIds = row.id || ids.value;
+  ids.value = row.id || ids.value;
   proxy.$modal
-    .confirm('是否确认删除岗位编号为"' + postIds + '"的数据项？')
+    .confirm('是否确认删除文件"' + ids.value + '"吗？')
     .then(function () {
-      return delFiles(postIds);
+      return delFiles(ids.value);
     })
     .then(() => {
       getList();
@@ -176,13 +178,13 @@ function handleDelete(row) {
     .catch(() => { });
 }
 /** 导出按钮操作 */
-function handleDownLoad() {
+function handleDownLoad(row) {
+  ids.value = row.id || ids.value;
   proxy.download(
-    "sys/file/",
+    "sys/file/download/",
     {
       ids,
-    },
-    `post_${new Date().getTime()}.xlsx`
+    }
   );
 }
 
