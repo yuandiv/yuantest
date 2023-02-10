@@ -25,7 +25,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from application import settings
-from api.utils.swagger import CustomOpenAPISchemaGenerator
+from apps.utils.swagger import CustomOpenAPISchemaGenerator
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -54,11 +54,11 @@ urlpatterns = [
     path('token', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
     path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
-    path('system/', include('api.system.urls')),
-    path('pms/', include('api.pms.urls')),
-    path('oms/', include('api.oms.urls')),
-    path('tms/', include('api.tms.urls')),
-    path('sms/', include('api.sms.urls')),
+    path('system/', include('apps.system.urls')),
+    path('pms/', include('apps.pms.urls')),
+    path('oms/', include('apps.oms.urls')),
+    path('tms/', include('apps.tms.urls')),
+    path('sms/', include('apps.sms.urls')),
 ] + \
     static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
     static(settings.STATIC_URL, document_root=settings.STATIC_URL)

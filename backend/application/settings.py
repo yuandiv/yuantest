@@ -63,11 +63,11 @@ INSTALLED_APPS = [
     # 导入导出
     'import_export',
     # Apps
-    'api.system',
-    'api.pms',
-    'api.oms',
-    'api.tms',
-    'api.sms',
+    'apps.system',
+    'apps.pms',
+    'apps.oms',
+    'apps.tms',
+    'apps.sms',
 ]
 
 MIDDLEWARE = [
@@ -80,7 +80,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'api.utils.middleware.ApiLoggingMiddleware',
+    'apps.utils.middleware.ApiLoggingMiddleware',
 ]
 
 ROOT_URLCONF = 'application.urls'
@@ -274,11 +274,11 @@ REST_FRAMEWORK = {
     'DATE_FORMAT': "%Y-%m-%d",
     'DEFAULT_FILTER_BACKENDS': (
         'django_filters.rest_framework.DjangoFilterBackend',
-        'api.utils.filters.CustomDjangoFilterBackend',
+        'apps.utils.filters.CustomDjangoFilterBackend',
         'rest_framework.filters.SearchFilter',
         'rest_framework.filters.OrderingFilter',
     ),
-    'DEFAULT_PAGINATION_CLASS': 'api.utils.pagination.CustomPagination',  # 自定义分页
+    'DEFAULT_PAGINATION_CLASS': 'apps.utils.pagination.CustomPagination',  # 自定义分页
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
@@ -289,14 +289,14 @@ REST_FRAMEWORK = {
         # 'rest_framework.permissions.AllowAny', # 允许所有
         # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', # 有身份 或者 只读访问(self.list,self.retrieve)
     ],
-    'EXCEPTION_HANDLER': 'api.utils.exception.CustomExceptionHandler',  # 自定义的异常处理
+    'EXCEPTION_HANDLER': 'apps.utils.exception.CustomExceptionHandler',  # 自定义的异常处理
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
 # ================================================= #
 
 AUTHENTICATION_BACKENDS = [
-    'api.utils.backends.CustomBackend'
+    'apps.utils.backends.CustomBackend'
 ]
 # ================================================= #
 # ****************** simplejwt配置 ***************** #
@@ -361,7 +361,7 @@ SWAGGER_SETTINGS = {
     'OPERATIONS_SORTER': 'alpha',
     'VALIDATOR_URL': None,
     'AUTO_SCHEMA_TYPE': 1,  # 分组根据url层级分，0、1 或 2 层
-    'DEFAULT_AUTO_SCHEMA_CLASS': 'api.utils.swagger.CustomSwaggerAutoSchema',
+    'DEFAULT_AUTO_SCHEMA_CLASS': 'apps.utils.swagger.CustomSwaggerAutoSchema',
 }
 
 # ================================================= #

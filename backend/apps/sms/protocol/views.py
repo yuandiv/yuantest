@@ -1,0 +1,52 @@
+# -*- coding: utf-8 -*-
+
+from apps.sms.protocol.serializers import *
+from apps.utils.json_response import JsonResponse
+from apps.sms.models import ProtocolType, ProtocolField
+from rest_framework.decorators import action
+from apps.utils.viewset import CustomModelViewSet
+
+
+class ProtocolTypeViewSet(CustomModelViewSet):
+    """
+    协议管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = ProtocolType.objects.all()
+    serializer_class = ProtocolTypeSerializer
+    create_serializer_class = ProtocolTypeCreateUpdateSerializer
+    update_serializer_class = ProtocolTypeCreateUpdateSerializer
+    import_serializer_class = ProtocolTypeImportSerializer
+    export_serializer_class = ProtocolTypeExportSerializer
+    import_field_dict = ProtocolTypeImportSerializer.import_field_dict
+    export_field_label = ProtocolTypeExportSerializer.export_field_label
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = ProtocolTypeTreeSelectSerializer(
+            queryset, many=True, request=request)
+        return JsonResponse(data=serializer.data, msg="获取成功")
+
+
+class ProtocolFieldViewSet(CustomModelViewSet):
+    """
+    协议字段管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = ProtocolField.objects.all()
+    serializer_class = ProtocolFieldSerializer
+    create_serializer_class = ProtocolFieldCreateUpdateSerializer
+    update_serializer_class = ProtocolFieldCreateUpdateSerializer
+    import_serializer_class = ProtocolFieldImportSerializer
+    export_serializer_class = ProtocolFieldExportSerializer
+    import_field_dict = ProtocolFieldImportSerializer.import_field_dict
+    export_field_label = ProtocolFieldExportSerializer.export_field_label
