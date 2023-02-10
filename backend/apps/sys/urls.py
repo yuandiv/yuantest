@@ -16,7 +16,7 @@ urlpatterns = [
     path('', include('apps.sys.menu.urls')),
     path('', include('apps.sys.config.urls')),
     path('', include('apps.sys.notice.urls')),
-    path('', include('apps.sys.file_list.urls')),
+    path('', include('apps.sys.filelist.urls')),
     path('', include('apps.sys.whitelist.urls')),
     path('', include('apps.sys.loginlog.urls')),
     path('', include('apps.sys.operlog.urls')),

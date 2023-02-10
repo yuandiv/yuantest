@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from apps.sys.models import FileList
-from apps.sys.file_list.serializers import FileSerializer
+from apps.sys.filelist.serializers import FileSerializer
 from utils.viewset import CustomModelViewSet
 
 

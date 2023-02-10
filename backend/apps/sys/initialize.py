@@ -2672,6 +2672,7 @@ class Initialize(CoreInitialize):
         sys_post = uuid.uuid4()
         sys_dict = uuid.uuid4()
         sys_config = uuid.uuid4()
+        sys_filelist = uuid.uuid4()
         sys_notice = uuid.uuid4()
         sys_log = uuid.uuid4()
         self.menu_sys_data = [
@@ -3257,6 +3258,21 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
+                "id": sys_filelist,
+                "name": "附件管理",
+                "type": "C",
+                "icon": "documentation",
+                "path": "filelist",
+                "component": "sys/filelist/index",
+                "perms": "sys:filelist:list",
+                "parent_id": sys,
+                "sort": 8,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
                 "id": sys_notice,
                 "name": "公告管理",
                 "type": "C",
@@ -3265,7 +3281,7 @@ class Initialize(CoreInitialize):
                 "component": "sys/notice/index",
                 "perms": "sys:notice:list",
                 "parent_id": sys,
-                "sort": 8,
+                "sort": 9,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3334,7 +3350,7 @@ class Initialize(CoreInitialize):
                 "nesting": True,
                 "redirect": "",
                 "parent_id": sys,
-                "sort": 9,
+                "sort": 10,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3711,8 +3727,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

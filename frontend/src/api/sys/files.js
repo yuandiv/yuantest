@@ -2,15 +2,14 @@ import request from '@/utils/request'
 
 export const urlPrefix = '/sys/file/'
 
-export function GetFileList(query) {
+export function listFiles(query) {
   return request({
     url: urlPrefix,
     method: 'get',
     params: query
   })
 }
-
-export function AddFileObj(data) {
+export function AddFiles(data) {
   return request({
     url: urlPrefix,
     method: 'post',
@@ -18,7 +17,7 @@ export function AddFileObj(data) {
   })
 }
 
-export function UpdateFileObj(data) {
+export function UpdateFiles(data) {
   return request({
     url: urlPrefix + data.id + '/',
     method: 'put',
@@ -26,7 +25,7 @@ export function UpdateFileObj(data) {
   })
 }
 
-export function DelFileObj(id) {
+export function delFiles(id) {
   return request({
     url: urlPrefix + id + '/',
     method: 'delete',

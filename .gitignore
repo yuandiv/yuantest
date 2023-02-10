@@ -47,3 +47,6 @@ selenium-debug.log
 
 package-lock.json
 yarn.lock
+
+# 资源文件
+media

@@ -2,11 +2,10 @@
 
 from rest_framework import routers
 from django.urls import path
-from apps.sys.file_list.views import FileViewSet
+from apps.sys.filelist.views import FileViewSet
 
 router = routers.SimpleRouter()
 router.register(r'file', FileViewSet)
 urlpatterns = [
-
 ]
 urlpatterns += router.urls
