@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from apps.utils.viewset import CustomModelViewSet
-from apps.utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
 from apps.pms.models import Product
 from apps.pms.product.serializers import *
 

@@ -7,8 +7,8 @@ from rest_framework.permissions import IsAuthenticated
 from apps.sys.models import Users, Menu, Role
 from apps.sys.user.serializers import *
 from apps.sys.role.serializers import RoleSerializer
-from apps.utils.viewset import CustomModelViewSet
-from apps.utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
 
 
 class UserViewSet(CustomModelViewSet):

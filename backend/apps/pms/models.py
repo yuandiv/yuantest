@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from apps.utils.models import AuditModel, table_prefix
+from utils.models import AuditModel, table_prefix
 
 """产品对象"""
 

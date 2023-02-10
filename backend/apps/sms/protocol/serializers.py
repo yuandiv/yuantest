@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from apps.sms.models import ProtocolType, ProtocolField
 from apps.tms.models import JobLog
 from rest_framework import serializers

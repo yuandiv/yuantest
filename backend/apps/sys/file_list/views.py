@@ -2,7 +2,7 @@
 
 from apps.sys.models import FileList
 from apps.sys.file_list.serializers import FileSerializer
-from apps.utils.viewset import CustomModelViewSet
+from utils.viewset import CustomModelViewSet
 
 
 class FileViewSet(CustomModelViewSet):

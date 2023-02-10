@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from apps.utils.viewset import CustomModelViewSet
-from apps.utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
 from apps.sys.models import Dept
 from apps.sys.dept.serializers import *
-from apps.utils.tree_utils import list2tree
+from utils.tree_utils import list2tree
 
 
 class DeptViewSet(CustomModelViewSet):

@@ -3,8 +3,8 @@
 import django_filters
 from rest_framework import serializers, status
 from django_filters.rest_framework import BooleanFilter
-from apps.utils.serializers import CustomModelSerializer
-from apps.utils.validator import CustomValidationError
+from utils.serializers import CustomModelSerializer
+from utils.validator import CustomValidationError
 from apps.sys.models import Config
 
 

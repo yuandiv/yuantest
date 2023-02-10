@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from apps.sys.models import LoginLog
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 
 
 class LoginLogSerializer(CustomModelSerializer):

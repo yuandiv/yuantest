@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.sys.models import DictData
 from apps.pms.models import Product, Module
 from apps.tms.models import Requirement
-from apps.utils.field_util import UserNameField
+from utils.field_util import UserNameField
 
 
 class RequirementSerializer(CustomModelSerializer):

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from apps.sys.models import OperLog
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 
 
 class OperLogSerializer(CustomModelSerializer):

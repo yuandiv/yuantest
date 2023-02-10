@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from apps.utils.viewset import CustomModelViewSet
+from utils.viewset import CustomModelViewSet
 from apps.tms.models import JobLog
 from apps.tms.joblog.serializers import *
 from rest_framework.decorators import action
-from apps.utils.json_response import JsonResponse
+from utils.json_response import JsonResponse
 
 
 class JobLogViewSet(CustomModelViewSet):

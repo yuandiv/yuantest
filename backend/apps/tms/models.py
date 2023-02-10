@@ -2,7 +2,7 @@
 
 from time import time
 from django.db import models, transaction
-from apps.utils.models import CoreModel, AuditModel, table_prefix
+from utils.models import CoreModel, AuditModel, table_prefix
 from django.db.models import UniqueConstraint
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _

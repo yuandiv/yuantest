@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
 from rest_framework import serializers

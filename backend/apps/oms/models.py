@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from apps.utils.models import CoreModel, table_prefix
+from utils.models import CoreModel, table_prefix
 
 """测试设备对象"""
 

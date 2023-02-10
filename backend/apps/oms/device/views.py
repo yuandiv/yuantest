@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from apps.utils.viewset import CustomModelViewSet
-from apps.utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
 from apps.oms.models import Device
 from apps.oms.device.serializers import *
 

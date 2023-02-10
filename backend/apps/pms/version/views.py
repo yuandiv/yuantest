@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from apps.utils.viewset import CustomModelViewSet
-from apps.utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
 from apps.pms.models import Version
-from apps.utils.tree_utils import list2tree
+from utils.tree_utils import list2tree
 from apps.pms.version.serializers import *
 
 

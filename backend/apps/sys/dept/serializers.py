@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from dataclasses import fields
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.sys.models import Dept
 

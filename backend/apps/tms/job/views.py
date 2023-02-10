@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from apps.utils.json_response import JsonResponse
-from apps.utils.viewset import CustomModelViewSet
+from utils.json_response import JsonResponse
+from utils.viewset import CustomModelViewSet
 from apps.tms.job.scheduler.runner import Runner
 from apps.tms.models import Job
 from apps.tms.job.serializers import *

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.tms.models import Job
 from apps.oms.device.serializers import DeviceSerializer

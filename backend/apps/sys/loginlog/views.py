@@ -2,7 +2,7 @@
 
 from apps.sys.models import LoginLog
 from apps.sys.loginlog.serializers import LoginLogSerializer
-from apps.utils.viewset import CustomModelViewSet
+from utils.viewset import CustomModelViewSet
 
 
 class LoginLogViewSet(CustomModelViewSet):

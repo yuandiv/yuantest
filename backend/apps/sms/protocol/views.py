@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
 from apps.sms.protocol.serializers import *
-from apps.utils.json_response import JsonResponse
+from utils.json_response import JsonResponse
 from apps.sms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
-from apps.utils.viewset import CustomModelViewSet
+from utils.viewset import CustomModelViewSet
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):

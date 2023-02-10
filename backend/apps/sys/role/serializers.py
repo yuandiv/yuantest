@@ -3,14 +3,14 @@
 from rest_framework import serializers
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
-from apps.utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer
 from apps.sys.menu.serializers import MenuSerializer, MenuTreeSelectSerializer
 from apps.sys.dept.serializers import DeptSerializer, DeptTreeSelectSerializer
-from apps.utils.validator import CustomUniqueValidator
-from apps.utils.serializers import CustomModelSerializer
-from apps.utils.json_response import JsonResponse
+from utils.validator import CustomUniqueValidator
+from utils.serializers import CustomModelSerializer
+from utils.json_response import JsonResponse
 from apps.sys.models import Menu, Role, Dept
-from apps.utils.tree_utils import list2tree
+from utils.tree_utils import list2tree
 
 
 class RoleSerializer(CustomModelSerializer):
