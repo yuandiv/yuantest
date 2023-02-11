@@ -24,11 +24,6 @@
           v-hasPermi="['sys:filelist:upload']">上传</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Download" :disabled="single" @click="handleDownLoad"
-          v-hasPermi="['sys:filelist:export']">下载
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['sys:filelist:delete']">删除</el-button>
       </el-col>
@@ -94,7 +89,6 @@ const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
-const urls = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
@@ -152,7 +146,6 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
-  urls.value = selection.map((item) => item.url);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -177,14 +170,15 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
-/** 导出按钮操作 */
+/** 下载按钮操作 */
 function handleDownLoad(row) {
-  ids.value = row.id || ids.value;
+  let url = row.url
   proxy.download(
     "sys/file/download/",
     {
-      ids,
-    }
+      url,
+    },
+    row.name
   );
 }
 

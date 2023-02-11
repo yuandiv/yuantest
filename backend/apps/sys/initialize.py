@@ -3727,8 +3727,8 @@ class Initialize(CoreInitialize):
         self.init_post()
         self.init_config()
         self.init_menu()
-        # self.init_role()
-        # self.init_users()
+        self.init_role()
+        self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 
