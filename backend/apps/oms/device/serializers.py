@@ -18,7 +18,7 @@ class DeviceSerializer(CustomModelSerializer):
 
 class DeviceImportSerializer(CustomModelSerializer):
     """
-    字段导入序列化器
+    设备导入序列化器
     """
 
     import_field_dict = {'protocol': '协议名称', 'name': '字段名称', 'sdx': 'SDX别名', 'type': '字段类型', 'length': '字段长度',

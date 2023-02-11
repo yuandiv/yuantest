@@ -45,9 +45,9 @@ const props = defineProps({
         type: Object,
         default: function () {
             return {
-                // 是否显示弹出层（字段导入）
+                // 是否显示弹出层
                 open: false,
-                // 弹出层标题（字段导入）
+                // 弹出层标题
                 title: "",
                 // 是否禁用上传
                 isUploading: false,

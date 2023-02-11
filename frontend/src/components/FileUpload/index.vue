@@ -2,17 +2,23 @@
   <div class="upload-file">
     <el-upload multiple :action="uploadFileUrl" :before-upload="handleBeforeUpload" :file-list="fileList" :limit="limit"
       :on-error="handleUploadError" :on-exceed="handleExceed" :on-success="handleUploadSuccess" :show-file-list="false"
-      :headers="headers" class="upload-file-uploader" ref="fileUpload">
+      :headers="headers" ref="fileUpload" drag>
       <!-- 上传按钮 -->
-      <el-button type="primary">选取文件</el-button>
+      <!-- <el-button type="primary">选取文件</el-button> -->
+      <el-icon class="el-icon--upload">
+                <upload-filled />
+            </el-icon>
+            <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+            <template #tip>
+                <div class="el-upload__tip text-center">
+                    <div class="el-upload__tip">
+                        <!-- <el-checkbox v-model="props.upload.updateSupport" />更新已存在的数据 -->
+                    </div>
+                    <span>大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>仅允许导入<b style="color: #f56c6c">{{ fileType.join("/") }}</b>格式文件。</span>
+                </div>
+            </template>
     </el-upload>
-    <!-- 上传提示 -->
-    <div class="el-upload__tip" v-if="showTip">
-      请上传
-      <template v-if="fileSize"> 大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b> </template>
-      <template v-if="fileType"> 格式为 <b style="color: #f56c6c">{{ fileType.join("/") }}</b> </template>
-      的文件
-    </div>
+
     <!-- 文件列表 -->
     <transition-group class="upload-file-list el-upload-list el-upload-list--text" name="el-fade-in-linear" tag="ul">
       <li :key="file.uid" class="el-upload-list__item ele-upload-list__item-content" v-for="(file, index) in fileList">
@@ -142,7 +148,6 @@ function handleDelete(index) {
 
 // 上传结束处理
 function uploadedSuccessfully() {
-  console.log('...')
   if (number.value > 0 && uploadList.value.length === number.value) {
     fileList.value = fileList.value.filter(f => f.url !== undefined).concat(uploadList.value);
     uploadList.value = [];

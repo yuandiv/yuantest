@@ -144,11 +144,11 @@ const total = ref(0);
 const typeList = ref([]);
 const dateRange = ref([]);
 
-/*** 字段导入参数 */
+/*** 导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（字段导入）
+  // 是否显示弹出层
   open: false,
-  // 弹出层标题（字段导入）
+  // 弹出层标题
   title: "",
   // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import",
