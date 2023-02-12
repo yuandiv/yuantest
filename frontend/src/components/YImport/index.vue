@@ -84,7 +84,8 @@ const handleUploadSuccess = (res, file, fileList) => {
 
 /** 提交上传文件 */
 function submit() {
-    proxy.$refs["uploadRef"].submit();
+    emit('submited')
+    emit('close')
 };
 
 </script>

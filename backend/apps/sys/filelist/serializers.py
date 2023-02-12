@@ -18,4 +18,5 @@ class FileSerializer(CustomModelSerializer):
     def create(self, validated_data):
         validated_data['name'] = str(self.initial_data.get('file'))
         validated_data['url'] = self.initial_data.get('file')
+        validated_data['size'] = self.initial_data.get('file').size
         return super().create(validated_data)

@@ -45,8 +45,14 @@
       <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
         v-if="columns[3].visible" />
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" />
-      <el-table-column label="上传时间" align="center" prop="create_time" width="180" v-if="columns[5].visible">
+      <el-table-column label="文件大小" align="center" prop="size" :show-overflow-tooltip="true"
+        v-if="columns[4].visible" >
+        <template #default="scope">
+          {{ `${scope.row.size}(字节)` }}
+        </template>
+      </el-table-column>
+      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[5].visible" />
+      <el-table-column label="上传时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -69,9 +75,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改岗位对话框 -->
-    <el-dialog :title="title" v-model="open" width="500px" append-to-body>
-      <file-upload />
-    </el-dialog>
+    <y-file-upload v-model="open" :title="title" @submited="submited" @close="open = false" />
   </div>
 </template>
 
@@ -98,10 +102,11 @@ const title = ref("");
 const columns = ref([
   { key: 0, label: `编号`, visible: false },
   { key: 1, label: `文件名称`, visible: true },
-  { key: 2, label: `文件地址`, visible: true },
+  { key: 2, label: `文件地址`, visible: false },
   { key: 3, label: `文件MD5`, visible: true },
-  { key: 4, label: `创建人`, visible: true },
-  { key: 5, label: `上传时间`, visible: true },
+  { key: 4, label: `文件大小`, visible: true },
+  { key: 5, label: `创建人`, visible: true },
+  { key: 6, label: `上传时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -150,7 +155,7 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 
-/** 新增按钮操作 */
+/** 上传按钮操作 */
 function handleUpload() {
   open.value = true;
   title.value = "文件上传";
@@ -170,6 +175,7 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
+
 /** 下载按钮操作 */
 function handleDownLoad(row) {
   let url = row.url
@@ -180,6 +186,11 @@ function handleDownLoad(row) {
     },
     row.name
   );
+}
+
+/** submited事件 */
+function submited() {
+  getList();
 }
 
 getList();

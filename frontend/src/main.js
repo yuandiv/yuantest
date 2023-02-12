@@ -31,8 +31,6 @@ import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, select
 import Pagination from '@/components/Pagination'
 // 自定义表格工具组件
 import RightToolbar from '@/components/RightToolbar'
-// 文件上传组件
-import FileUpload from "@/components/FileUpload"
 // 图片上传组件
 import ImageUpload from "@/components/ImageUpload"
 // 图片预览组件
@@ -51,6 +49,8 @@ import YSelect from "@/components/YSelect"
 import YRadio from "@/components/YRadio"
 // 文件导入组件
 import YImport from "@/components/YImport"
+// 文件上传组件
+import YFileUpload from "@/components/YFileUpload"
 
 const app = createApp(App)
 
@@ -69,7 +69,6 @@ app.config.globalProperties.formatOptions = formatOptions
 // 全局组件挂载
 app.component('DictTag', DictTag)
 app.component('Pagination', Pagination)
-app.component('FileUpload', FileUpload)
 app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
@@ -79,6 +78,7 @@ app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
 app.component('YImport', YImport)
+app.component('YFileUpload', YFileUpload)
 
 app.use(router)
 app.use(store)

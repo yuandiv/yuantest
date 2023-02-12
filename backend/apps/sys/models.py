@@ -667,7 +667,14 @@ class FileList(CoreModel):
         verbose_name="名称",
         help_text="名称"
     )
-    url = models.FileField(upload_to=media_file_name)
+    url = models.FileField(
+        upload_to=media_file_name
+    )
+    size = models.IntegerField(
+        default=0,
+        verbose_name="文件大小",
+        help_text="文件大小"
+    )
     md5sum = models.CharField(
         blank=True,
         max_length=36,
