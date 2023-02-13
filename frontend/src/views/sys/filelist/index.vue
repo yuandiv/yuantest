@@ -45,8 +45,7 @@
       <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
         v-if="columns[3].visible" />
-      <el-table-column label="文件大小" align="center" prop="size" :show-overflow-tooltip="true"
-        v-if="columns[4].visible" >
+      <el-table-column label="文件大小" align="center" prop="size" :show-overflow-tooltip="true" v-if="columns[4].visible">
         <template #default="scope">
           {{ `${scope.row.size}(字节)` }}
         </template>
@@ -93,6 +92,7 @@ const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
+const idsn = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
@@ -151,6 +151,7 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
+  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -159,18 +160,26 @@ function handleSelectionChange(selection) {
 function handleUpload() {
   open.value = true;
   title.value = "文件上传";
-}
+};
+
+/** 删除后同步选中项 */
+function afterDelSuccessed() {
+  ids.value = []
+  idsn.value = []
+};
 
 /** 删除按钮操作 */
 function handleDelete(row) {
   ids.value = row.id || ids.value;
+  idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('是否确认删除文件"' + ids.value + '"吗？')
+    .confirm('是否确认删除文件"' + idsn.value + '"吗？')
     .then(function () {
       return delFiles(ids.value);
     })
     .then(() => {
       getList();
+      afterDelSuccessed()
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
