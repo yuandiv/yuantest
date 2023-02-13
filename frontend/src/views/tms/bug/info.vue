@@ -60,7 +60,7 @@
                     form.module_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="影响版本">{{
-                    form.impactVer_name
+                    form.version_name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="缺陷类型">
                     <dict-tag :options="tms_bug_type" :value="form.type" />

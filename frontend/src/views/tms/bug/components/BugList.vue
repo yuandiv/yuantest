@@ -87,20 +87,22 @@
           <dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="线上问题" width="120" align="center" prop="isOnline" v-if="columns[7].visible"
+      <el-table-column label="影响版本" width="120" align="center" prop="version_name" v-if="columns[7].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="线上问题" width="120" align="center" prop="isOnline" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.isOnline" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[8].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[9].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[10].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[11].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -194,10 +196,11 @@ const columns = ref([
   { key: 4, label: `所属产品`, visible: true },
   { key: 5, label: `所属模块`, visible: true },
   { key: 6, label: `缺陷类型`, visible: true },
-  { key: 7, label: `是否线上问题`, visible: true },
-  { key: 8, label: `状态`, visible: true },
-  { key: 9, label: `创建人`, visible: true },
-  { key: 10, label: `创建时间`, visible: true },
+  { key: 7, label: `影响版本`, visible: true },
+  { key: 8, label: `线上问题`, visible: true },
+  { key: 9, label: `状态`, visible: true },
+  { key: 10, label: `创建人`, visible: true },
+  { key: 11, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

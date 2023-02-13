@@ -24,9 +24,10 @@ class ProtocolType(AuditModel):
         help_text="模块信息"
     )
     name = models.CharField(
+        unique=True,
         max_length=128,
-        verbose_name="模块名称",
-        help_text="模块名称"
+        verbose_name="协议名称",
+        help_text="协议名称"
     )
 
     def __str__(self) -> str:
@@ -52,6 +53,7 @@ class ProtocolField(AuditModel):
         help_text="协议类型"
     )
     name = models.CharField(
+        unique=True,
         max_length=256,
         verbose_name="字段名称",
         help_text="字段名称"

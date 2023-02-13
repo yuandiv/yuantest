@@ -90,7 +90,6 @@ class Requirement(AuditModel):
         help_text="关闭人"
     )
     name = models.CharField(
-        unique=True,
         max_length=128,
         verbose_name="需求名称",
         help_text="需求名称"
@@ -129,6 +128,7 @@ class Requirement(AuditModel):
     )
 
     class Meta:
+        unique_together = (('product', 'name'))
         db_table = table_prefix + "tms_requirement"
         verbose_name = '需求管理'
         verbose_name_plural = verbose_name

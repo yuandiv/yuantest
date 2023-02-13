@@ -1,6 +1,7 @@
 """
 列表转树函数-非递归方法
 """
+import os
 
 
 def list2tree(data: list, index: int = None) -> list:
@@ -30,4 +31,18 @@ def list_to_tree(data: list, index: int = None):
         if (str(x['parent']) == index):
             x['children'] = list_to_tree(x['id'], data)
             container.append(x)
+    return container
+
+
+"""
+获取指定目录数-非递归方法
+"""
+
+
+def get_folder_tree(folder, index: int = None) -> list:
+    container: list = []
+    for f in os.listdir(folder):
+        if (str(f['parent']) == index):
+            f['children'] = list_to_tree(f['id'], os.listdir(f))
+            container.append(f)
     return container

@@ -88,16 +88,8 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         return None
 
     def get_diffs(self, ori_data: dict, new_data: dict):
-        diffs = []
-        ori_data.pop('history')
-        for k, v in ori_data.items():
-            if (str(v) != str(new_data[k])):
-                if (type(v) == list):
-                    if (list(map(str, v)) != list(map(str, new_data[k]))):
-                        diffs.append({(v, new_data[k]), k})
-                else:
-                    diffs.append({(v, new_data[k]), k})
-        return diffs
+        return [(k, (v, new_data.get(k))) for k, v in ori_data.items() if (str(v).replace('UUID', '').replace(
+            '(', '').replace(')', '') != (str(new_data.get(k)).replace('UUID', '').replace('(', '').replace(')', '')))]
 
     def set_history(self):
         sub_content = []
