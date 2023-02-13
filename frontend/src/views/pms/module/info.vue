@@ -30,7 +30,7 @@
         <br />
         <el-card>
           <div class="card-header">
-            <h4><strong>历史记录</strong></h4>
+            <h4><strong>操作记录</strong></h4>
           </div>
           <div class="card-body">
             <el-collapse>

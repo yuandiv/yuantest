@@ -87,16 +87,24 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             return getattr(self.request.user, 'id', None)
         return None
 
+    def get_diffs(self, ori_data: dict, new_data: dict):
+        diffs = []
+        ori_data.pop('history')
+        for k, v in ori_data.items():
+            if (str(v) != str(new_data[k])):
+                if (type(v) == list):
+                    if (list(map(str, v)) != list(map(str, new_data[k]))):
+                        diffs.append({(v, new_data[k]), k})
+                else:
+                    diffs.append({(v, new_data[k]), k})
+        return diffs
+
     def set_history(self):
         sub_content = []
         ori_data = self.data
         new_data = self.request.data
 
-        diffs = [
-            (k, (v, new_data[k]))
-            for k, v in ori_data.items()
-            if (str(v) != str(new_data[k]))
-        ]
+        diffs = self.get_diffs(ori_data, new_data)
         for field, changes in diffs:
             sub_content.append(
                 f'修改了 "{self.get_fields()[field].label}"，旧值为 "{changes[0]}"，新值为 "{changes[1]}"。')
