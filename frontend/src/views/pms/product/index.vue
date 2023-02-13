@@ -238,7 +238,7 @@ function handleExport() {
 
 /** 下载模板操作 */
 function importTemplate() {
-  let url = 'media/files/9/b/9b6a4ee36e9ae1187d97918a10c2fa53.xlsx'
+  let url = 'media/files/9/b/9b6a4ee36e9ae1187d97918a10c2fa53_UVrfqD4.xlsx'
   proxy.download(
     "sys/file/download/",
     {

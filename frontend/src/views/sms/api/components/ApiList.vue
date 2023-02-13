@@ -71,22 +71,21 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="请求类型" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="请求类型" align="center" prop="status" v-if="columns[1].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="路径" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="请求路径" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="用例数" align="center" prop="field_count" v-if="columns[4].visible" sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -113,33 +112,6 @@
     <!-- 测试话框 -->
     <runner v-model="openRunner" :title="title" @close="openRunner = false" />
 
-    <!-- 导入对话框 -->
-    <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
-      <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
-        <el-icon class="el-icon--upload">
-          <upload-filled />
-        </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <template #tip>
-          <div class="el-upload__tip text-center">
-            <div class="el-upload__tip">
-              <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的数据
-            </div>
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-              @click="importTemplate">下载模板</el-link>
-          </div>
-        </template>
-      </el-upload>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
-          <el-button @click="upload.open = false">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -192,12 +164,11 @@ const upload = reactive({
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `接口名称`, visible: true },
-  { key: 1, label: `接口描述`, visible: true },
-  { key: 2, label: `状态`, visible: true },
-  { key: 3, label: `字段统计`, visible: true },
-  { key: 4, label: `用例统计`, visible: true },
-  { key: 5, label: `备注`, visible: false },
-  { key: 6, label: `创建时间`, visible: true },
+  { key: 1, label: `请求类型`, visible: true },
+  { key: 2, label: `请求路径`, visible: true },
+  { key: 3, label: `状态`, visible: true },
+  { key: 4, label: `备注`, visible: false },
+  { key: 5, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -296,31 +267,6 @@ function importTemplate() {
     {},
     `protocol_template_${new Date().getTime()}.xlsx`
   );
-};
-
-/**文件上传中处理 */
-const handleFileUploadProgress = (event, file, fileList) => {
-  upload.isUploading = true;
-};
-
-/** 文件上传成功处理 */
-const handleFileSuccess = (res, file, fileList) => {
-  upload.open = false;
-  upload.isUploading = false;
-  proxy.$refs["uploadRef"].handleRemove(file);
-  proxy.$alert(
-    "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-    res.msg +
-    "</div>",
-    "导入结果",
-    { dangerouslyUseHTMLString: true }
-  );
-  getList();
-};
-
-/** 提交上传文件 */
-function submitFileForm() {
-  proxy.$refs["uploadRef"].submit();
 };
 
 /** 导出按钮操作 */
