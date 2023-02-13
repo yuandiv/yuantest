@@ -109,7 +109,7 @@
     </au-prod>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" :importTemplate="importTemplate" @submited="submited" />
   </div>
 </template>
 
@@ -233,6 +233,18 @@ function handleExport() {
       ids,
     },
     `prodcut_data_${new Date().getTime()}.xlsx`
+  );
+};
+
+/** 下载模板操作 */
+function importTemplate() {
+  let url = 'media/files/9/b/9b6a4ee36e9ae1187d97918a10c2fa53.xlsx'
+  proxy.download(
+    "sys/file/download/",
+    {
+      url
+    },
+    `product_template_${new Date().getTime()}.xlsx`
   );
 };
 

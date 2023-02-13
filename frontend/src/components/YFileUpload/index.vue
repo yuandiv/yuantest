@@ -1,24 +1,26 @@
 <template>
   <y-dialog width="400px" append-to-body>
-    <el-upload multiple :action="uploadFileUrl" :file-list="fileList" :limit="limit" :before-upload="handleBeforeUpload" 
+    <el-upload multiple :action="uploadFileUrl" :file-list="fileList" :limit="limit" :before-upload="handleBeforeUpload"
       :on-error="handleUploadError" :on-exceed="handleExceed" :on-success="handleUploadSuccess" :show-file-list="true"
       :headers="headers" ref="uploadRef" drag>
       <el-icon class="el-icon--upload">
-                <upload-filled />
-            </el-icon>
-            <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-            <template #tip>
-                <div class="el-upload__tip text-center">
-                    <span>大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>仅允许导入<b style="color: #f56c6c">{{ fileType.join("/") }}</b>格式文件。</span>
-                </div>
-            </template>
+        <upload-filled />
+      </el-icon>
+      <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+      <template #tip>
+        <div class="el-upload__tip text-center">
+          <span>大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>仅允许导入<b style="color: #f56c6c">{{
+            fileType.join("/")
+          }}</b>格式文件。</span>
+        </div>
+      </template>
     </el-upload>
     <template #footer>
-            <div class="dialog-footer">
-                <el-button type="primary" @click="submit">确 定</el-button>
-                <el-button @click="emit('close')">取 消</el-button>
-            </div>
-        </template>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="submit">确 定</el-button>
+        <el-button @click="emit('close')">取 消</el-button>
+      </div>
+    </template>
   </y-dialog>
 </template>
 
@@ -27,7 +29,7 @@ import { getToken, tokenKey } from "@/utils/auth";
 
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(['submited','close'])
+const emit = defineEmits(['submited', 'close'])
 
 // 设置上传的请求头部
 const headers = { Authorization: "Bearer " + getToken(tokenKey.access) };
@@ -47,7 +49,7 @@ const props = defineProps({
   // 文件类型, 例如['png', 'jpg', 'jpeg']
   fileType: {
     type: Array,
-    default: () => ["doc", "xls", "ppt", "txt", "pdf"],
+    default: () => ["doc", "xls", 'xlsx', 'csv', "ppt", 'xml', "txt", "pdf"],
   },
 });
 
@@ -103,8 +105,8 @@ function handleUploadSuccess(res, file) {
 
 /** 提交上传文件 */
 function submit() {
-    emit('submited')
-    emit('close')
+  emit('submited')
+  emit('close')
 };
 
 </script>

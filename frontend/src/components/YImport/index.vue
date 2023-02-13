@@ -16,7 +16,7 @@
                     </div>
                     <span>仅允许导入xls、xlsx格式文件。</span>
                     <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-                        @click="props.template">下载模板</el-link>
+                        @click="props.importTemplate">下载模板</el-link>
                 </div>
             </template>
         </el-upload>
@@ -58,7 +58,7 @@ const props = defineProps({
             }
         },
     },
-    template: {
+    importTemplate: {
         type: Function,
         default: undefined
     }
