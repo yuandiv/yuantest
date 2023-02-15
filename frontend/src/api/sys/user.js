@@ -87,7 +87,7 @@ export function authRoleAdd(data) {
   return request({
     url: userPrefix + 'add_unrelated/',
     method: 'put',
-    params: data
+    data: data
   })
 }
 
