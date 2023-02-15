@@ -2,6 +2,7 @@
 列表转树函数-非递归方法
 """
 import os
+from pathlib import Path
 
 
 def list2tree(data: list, index: int = None) -> list:
@@ -39,10 +40,12 @@ def list_to_tree(data: list, index: int = None):
 """
 
 
-def get_folder_tree(folder, index: int = None) -> list:
+def get_folder_tree(folder, index: int = 0) -> list:
     container: list = []
-    for f in os.listdir(folder):
-        if (str(f['parent']) == index):
-            f['children'] = list_to_tree(f['id'], os.listdir(f))
-            container.append(f)
+    path_obj = Path(folder)
+    if (path_obj.is_dir()):
+        x = path_obj.relative_to(path_obj.parent) 
+        for cp in path_obj.iterdir():
+            x['children'] = get_folder_tree(cp, index+1)
+            container.append(x)
     return container

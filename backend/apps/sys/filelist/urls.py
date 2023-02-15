@@ -8,5 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'file', FileViewSet)
 urlpatterns = [
     path('download',FileViewSet.as_view({'post': 'download'})),
+    path('treeselect/', FileViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls
