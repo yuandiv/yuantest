@@ -128,7 +128,6 @@ function submit() {
     props.updateJobLog(newJobLog).then(() => {
       props.listJobLog(queryParams.value).then(res => {
         let finish = 0
-        console.log(res.data)
         res.data.forEach(tc => {
           if ('345'.indexOf(tc.status) != -1) {
             finish = finish + 1

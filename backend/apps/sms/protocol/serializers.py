@@ -1,9 +1,21 @@
 # -*- coding: utf-8 -*-
 
 from utils.serializers import CustomModelSerializer
-from apps.sms.models import ProtocolType, ProtocolField
+from apps.sms.models import ProtocolTest, ProtocolType, ProtocolField
 from apps.tms.models import JobLog
 from rest_framework import serializers
+
+
+class ProtocolTestSerializer(CustomModelSerializer):
+    """
+    网络协议-序列化器
+    """
+    field_name = serializers.CharField(source="field.name", read_only=True)
+
+    class Meta:
+        model = ProtocolTest
+        fields = "__all__"
+        read_only_fields = ["id"]
 
 
 class ProtocolTypeSerializer(CustomModelSerializer):

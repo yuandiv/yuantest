@@ -257,6 +257,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/sms/protocol-type',
+    component: Layout,
+    hidden: true,
+    permissions: ['sms:prototype:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/sms/protocol/type'),
+        name: 'ProtocolType',
+        meta: { title: '协议类型', activeMenu: '/sms/protocol' }
+      }
+    ]
+  },
+  {
     path: '/sms/protocol-field',
     component: Layout,
     hidden: true,

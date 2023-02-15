@@ -5,6 +5,7 @@ from django.urls import path
 from apps.sms.protocol.views import *
 
 router = routers.SimpleRouter()
+router.register(r'test', ProtocolTestViewSet)
 router.register(r'type', ProtocolTypeViewSet)
 router.register(r'field', ProtocolFieldViewSet)
 

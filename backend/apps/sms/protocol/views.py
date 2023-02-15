@@ -7,9 +7,22 @@ from rest_framework.decorators import action
 from utils.viewset import CustomModelViewSet
 
 
+class ProtocolTestViewSet(CustomModelViewSet):
+    """
+    协议用例接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = ProtocolTest.objects.all()
+    serializer_class = ProtocolTestSerializer
+
+
 class ProtocolTypeViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    协议类型接口
     list:查询
     create:新增
     update:修改

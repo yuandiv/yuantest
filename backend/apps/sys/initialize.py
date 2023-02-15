@@ -3544,7 +3544,7 @@ class Initialize(CoreInitialize):
 
     def init_menu_sms(self):
         """
-        初始化菜单表-专项管理
+        初始化菜单表-专项测试
         """
         sms = uuid.uuid4()
         self.menu_sms_data = [
@@ -3554,7 +3554,7 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": sms,
-                "name": "专项管理",
+                "name": "专项测试",
                 "type": "M",
                 "icon": "special",
                 "path": "/sms",
@@ -3571,12 +3571,12 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "协议管理",
+                "name": "协议测试",
                 "type": "C",
                 "icon": "protocol",
                 "path": "protocol",
-                "component": "sms/protocol/index",
-                "perms": "sms:protocol:list",
+                "component": "sms/protocol/test",
+                "perms": "sms:prototest:list",
                 "parent_id": sms,
                 "sort": 1,
             },
@@ -3586,7 +3586,7 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口管理",
+                "name": "接口测试",
                 "type": "C",
                 "icon": "api",
                 "path": "api",
@@ -3722,13 +3722,13 @@ class Initialize(CoreInitialize):
         self.save(Users, data, "用户表")
 
     def run(self):
-        self.init_dict()
-        self.init_dept()
-        self.init_post()
-        self.init_config()
+        # self.init_dict()
+        # self.init_dept()
+        # self.init_post()
+        # self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 
