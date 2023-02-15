@@ -27,7 +27,7 @@ export default defineConfig(({ mode, command }) => {
     server: {
       port: 80,
       host: true,
-      open: true,
+      open: false,
       // 为开发服务器配置自定义代理规则
       proxy: {
         '/api': {

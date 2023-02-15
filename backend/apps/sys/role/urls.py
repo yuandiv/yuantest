@@ -6,15 +6,18 @@ from apps.sys.role.views import *
 
 router = routers.SimpleRouter()
 router.register(r'role', RoleViewSet)
-router.register(r'role/authRole', AuthRoleViewSet)
 
 urlpatterns = [
-    path('<int:pk>/get_menus', RoleViewSet.as_view({'get': 'get_menus'})),
-    path('<int:pk>/get_depts', RoleViewSet.as_view({'get': 'get_depts'})),
-    path('allocated', AuthRoleViewSet.as_view({'get': 'allocated'})),
-    path('unallocated', AuthRoleViewSet.as_view({'get': 'unallocated'})),
-    path('cancel', AuthRoleViewSet.as_view({'put': 'cancel'})),
-    path('cancel_all', AuthRoleViewSet.as_view({'put': 'cancel_all'})),
-    path('select_all', AuthRoleViewSet.as_view({'put': 'select_all'})),
+    path('<str:pk>/get_menus', RoleViewSet.as_view({'get': 'get_menus'})),
+    path('<str:pk>/get_depts', RoleViewSet.as_view({'get': 'get_depts'})),
+    path('<str:pk>/change_status',
+         RoleViewSet.as_view({'put': 'change_status'})),
+    path('get_related', RoleViewSet.as_view({'get': 'get_related'})),
+    path('get_unrelated', RoleViewSet.as_view(
+        {'get': 'get_unrelated'})),
+    path('add_unrelated', RoleViewSet.as_view(
+        {'put': 'add_unrelated'})),
+    path('remove_related', RoleViewSet.as_view(
+        {'put': 'remove_related'})),
 ]
 urlpatterns += router.urls

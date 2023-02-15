@@ -286,6 +286,7 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
+
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
@@ -308,7 +309,7 @@ function handleStatusChange(row) {
   proxy.$modal
     .confirm('确认要"' + text + '""' + row.name + '"角色吗?')
     .then(function () {
-      return changeRoleStatus(row.id, row.status);
+      return changeRoleStatus(row);
     })
     .then(() => {
       proxy.$modal.msgSuccess(text + "成功");
@@ -317,22 +318,11 @@ function handleStatusChange(row) {
       row.status = row.status === "0" ? "1" : "0";
     });
 }
-/** 更多操作 */
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleDataScope":
-      handleDataScope(row);
-      break;
-    case "handleAuthUser":
-      handleAuthUser(row);
-      break;
-    default:
-      break;
-  }
-}
+
+
 /** 分配用户 */
 function handleAuthUser(row) {
-  router.push("/sys/role-auth/user/" + row.id);
+  router.push("/sys/role-auth/role/" + row.id);
 }
 /** 查询菜单树结构 */
 function getMenuTreeselect() {

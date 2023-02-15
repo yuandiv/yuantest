@@ -1694,10 +1694,10 @@ map-visit@^1.0.0:
   dependencies:
     object-visit "^1.0.0"
 
-md-editor-v3@^2.7.2:
-  version "2.7.2"
-  resolved "https://registry.npmmirror.com/md-editor-v3/-/md-editor-v3-2.7.2.tgz#433883f21b1133775c2d4433e38bc4833bd8201e"
-  integrity sha512-CyLG7yZhMyKplXO/MYIccpL0AOcnys74cMpbBG77rmXWlANAmzLrznUU++g6MohTv3DCRNTz+5Uh/w9h9P2sSA==
+md-editor-v3@^2.8.0:
+  version "2.8.0"
+  resolved "https://registry.npmmirror.com/md-editor-v3/-/md-editor-v3-2.8.0.tgz#4dea4d302aa6d504d4e9e1f7372a5d9b69a234bc"
+  integrity sha512-N5xjRssSZ1AEDYz3FohGYFCKV09ooecF4slZdSWuhcf+luHlYvFoG0UpYAIp8Y81YzWVfp0DJwgXOqtEJduehQ==
 
 mdn-data@2.0.14:
   version "2.0.14"
@@ -2632,21 +2632,6 @@ wildcard@^1.1.0:
   version "1.1.2"
   resolved "https://registry.npmjs.org/wildcard/-/wildcard-1.1.2.tgz"
   integrity sha512-DXukZJxpHA8LuotRwL0pP1+rS6CS7FF2qStDDE1C7DDg2rLud2PXRMuEDYIPhgEezwnlHNL4c+N6MfMTjCGTng==
-
-xterm-addon-attach@^0.8.0:
-  version "0.8.0"
-  resolved "https://registry.npmmirror.com/xterm-addon-attach/-/xterm-addon-attach-0.8.0.tgz#86e0ed08460efffb7d4bad74a57b600226594def"
-  integrity sha512-k8N5boSYn6rMJTTNCgFpiSTZ26qnYJf3v/nJJYexNO2sdAHDN3m1ivVQWVZ8CHJKKnZQw1rc44YP2NtgalWHfQ==
-
-xterm-addon-fit@^0.7.0:
-  version "0.7.0"
-  resolved "https://registry.npmmirror.com/xterm-addon-fit/-/xterm-addon-fit-0.7.0.tgz#b8ade6d96e63b47443862088f6670b49fb752c6a"
-  integrity sha512-tQgHGoHqRTgeROPnvmtEJywLKoC/V9eNs4bLLz7iyJr1aW/QFzRwfd3MGiJ6odJd9xEfxcW36/xRU47JkD5NKQ==
-
-xterm@^5.1.0:
-  version "5.1.0"
-  resolved "https://registry.npmmirror.com/xterm/-/xterm-5.1.0.tgz#3e160d60e6801c864b55adf19171c49d2ff2b4fc"
-  integrity sha512-LovENH4WDzpwynj+OTkLyZgJPeDom9Gra4DMlGAgz6pZhIDCQ+YuO7yfwanY+gVbn/mmZIStNOnVRU/ikQuAEQ==
 
 zrender@5.4.0:
   version "5.4.0"

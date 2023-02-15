@@ -17,15 +17,15 @@
 
       <el-row :gutter="10" class="mb8">
          <el-col :span="1.5">
-            <el-button type="primary" plain icon="Back" @click="handleReturn">返回</el-button>
+            <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
          </el-col>
          <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="openSelectUser" v-hasPermi="['sys:role:add']">添加用户
+            <el-button type="primary" plain icon="Plus" @click="handleAuthUserAdd" v-hasPermi="['sys:role:add']">添加用户
             </el-button>
          </el-col>
          <el-col :span="1.5">
-            <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="cancelAuthUserAll"
-               v-hasPermi="['sys:role:delete']">批量取消授权</el-button>
+            <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="handleAuthUserRemove"
+               v-hasPermi="['sys:role:delete']">取消授权</el-button>
          </el-col>
          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
       </el-row>
@@ -48,7 +48,7 @@
          </el-table-column>
          <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
             <template #default="scope">
-               <el-button link type="primary" icon="CircleClose" @click="cancelAuthUser(scope.row)"
+               <el-button link type="primary" icon="CircleClose" @click="handleAuthUserRemove(scope.row)"
                   v-hasPermi="['sys:role:delete']">取消授权</el-button>
             </template>
          </el-table-column>
@@ -62,7 +62,7 @@
 
 <script setup name="AuthUser">
 import selectUser from "./selectUser";
-import { allocatedUserList, authUserCancel, authUserCancelAll } from "@/api/sys/role";
+import { relatedUserList, authUserRemove } from "@/api/sys/role";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -74,71 +74,64 @@ const showSearch = ref(false);
 const multiple = ref(true);
 const total = ref(0);
 const userIds = ref([]);
+const userNames = ref([]);
 
 const queryParams = reactive({
-   page: 1,
-   limit: 10,
    roleId: route.params.roleId,
    username: undefined,
    mobile: undefined,
+   page: 1,
+   limit: 10,
 });
 
 /** 查询授权用户列表 */
 function getList() {
    loading.value = true;
-   allocatedUserList(queryParams).then(response => {
+   relatedUserList(queryParams).then(response => {
       userList.value = response.data;
       total.value = response.total;
-      //  nextTick(() => {
-      //      userList.value.forEach(row => {
-      //        proxy.$refs["userRef"].toggleRowSelection(row);
-      //      });
-      //    });
       loading.value = false;
    });
 }
+
 // 返回按钮
-function handleReturn() {
-   const obj = { path: "/sys/role" };
-   proxy.$tab.closeOpenPage(obj);
+function handleBack() {
+   proxy.$router.back();
 }
+
 /** 搜索按钮操作 */
 function handleQuery() {
    queryParams.page = 1;
    getList();
 }
+
 /** 重置按钮操作 */
 function resetQuery() {
    proxy.resetForm("queryRef");
    handleQuery();
 }
+
 // 多选框选中数据
 function handleSelectionChange(selection) {
-   userIds.value = selection.map(item => item.userId);
+   userIds.value = selection.map(item => item.id);
+   userNames.value = selection.map(item => item.name);
    multiple.value = !selection.length;
 }
+
 /** 打开授权用户表弹窗 */
-function openSelectUser() {
+function handleAuthUserAdd() {
    proxy.$refs["selectRef"].show();
 }
+
 /** 取消授权按钮操作 */
-function cancelAuthUser(row) {
-   proxy.$modal.confirm('确认要取消该用户"' + row.username + '"角色吗？').then(function () {
-      return authUserCancel({ userId: row.id, roleId: queryParams.roleId });
+function handleAuthUserRemove(row) {
+   userIds.value = [row.id] || userIds.value
+   userNames.value = row.name || userNames.value
+   proxy.$modal.confirm('确认要取消用户"' + userNames.value + '"的授权吗？').then(function () {
+      return authUserRemove({ roleId: queryParams.roleId, userIds: userIds.value, });
    }).then(() => {
-      getList();
       proxy.$modal.msgSuccess("取消授权成功");
-   }).catch(() => { });
-}
-/** 批量取消授权按钮操作 */
-function cancelAuthUserAll(row) {
-   const roleId = queryParams.roleId;
-   const uIds = userIds.value.join(",");
-   proxy.$modal.confirm("是否取消选中用户授权数据项?").then(function () {
-      return authUserCancelAll({ roleId: roleId, userIds: uIds });
-   }).then(() => {
       getList();
-      proxy.$modal.msgSuccess("取消授权成功");
    }).catch(() => { });
 }
 

@@ -95,7 +95,7 @@ export const dynamicRoutes = [
     permissions: ['sys:user:edit'],
     children: [
       {
-        path: 'role/:userId(\\S+)',
+        path: 'user/:userId(\\S+)',
         component: () => import('@/views/sys/user/authRole'),
         name: 'AuthRole',
         meta: { title: '分配角色', activeMenu: '/sys/user' }
@@ -109,7 +109,7 @@ export const dynamicRoutes = [
     permissions: ['sys:role:edit'],
     children: [
       {
-        path: 'user/:roleId(\\S+)',
+        path: 'role/:roleId(\\S+)',
         component: () => import('@/views/sys/role/authUser'),
         name: 'AuthUser',
         meta: { title: '分配用户', activeMenu: '/sys/role' }

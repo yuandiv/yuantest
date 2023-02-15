@@ -55,8 +55,7 @@ class ProtocolTypeImportSerializer(CustomModelSerializer):
     协议导入序列化器
     """
 
-    import_field_dict = {'name': '协议名称', 'type': '协议类型',
-                         'desc': '协议描述', 'status': '状态', 'remark': '备注'}
+    import_field_dict = {'name': '协议名称', 'status': '状态', 'remark': '备注'}
 
     def run_validation(self, data={}):
         # 把excel 数据进行格式转换
@@ -72,11 +71,11 @@ class ProtocolTypeExportSerializer(CustomModelSerializer):
     """
     协议表导出序列化器
     """
-    export_field_label = ['协议名称', '协议类型', '协议描述', '状态', '备注']
+    export_field_label = ['协议名称', '协议类型', '状态', '备注']
 
     class Meta:
         model = ProtocolType
-        fields = ('name', 'type', 'desc', 'status', 'remark')
+        fields = ('name', 'type',  'status', 'remark')
 
 
 class ProtocolFieldSerializer(CustomModelSerializer):

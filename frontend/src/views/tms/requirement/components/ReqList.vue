@@ -2,11 +2,11 @@
     <div>
         <!--对象搜索树型列表-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-            <el-form-item label="产品名称" prop="product">
-                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
-            </el-form-item>
             <el-form-item label="需求名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item label="需求类别" prop="status">
+                <y-select v-model="queryParams.type" placeholder="请选择需求类别" :options="pms_req_type" />
             </el-form-item>
             <el-form-item label="需求状态" prop="status">
                 <y-select v-model="queryParams.status" placeholder="请选择需求状态" :options="pms_req_status" />
@@ -77,7 +77,7 @@
                 :show-overflow-tooltip="true" sortable />
             <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
                 :show-overflow-tooltip="true" sortable />
-            <el-table-column label="类别" align="center" prop="type" v-if="columns[5].visible"
+            <el-table-column label="需求类别" align="center" prop="type" v-if="columns[5].visible"
                 :show-overflow-tooltip="true" sortable>
                 <template #default="scope">
                     <dict-tag :options="pms_req_type" :value="scope.row.type" />
@@ -181,8 +181,7 @@
 </template>
 
 <script setup name="ReqList">
-import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement, changeReqStatus } from "@/api/tms/requirement";
-import { listProduct } from "@/api/pms/product";
+import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/tms/requirement";
 import AuReq from "./AuReq";
 import AdCase from "./AdCase";
 import ReqClose from "./ReqClose";

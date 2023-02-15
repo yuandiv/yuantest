@@ -2,7 +2,6 @@ import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/base";
 export const userPrefix = '/sys/user/'
 export const userProfilePrefix = '/sys/user/profile/'
-export const authRolePrefix = '/sys/role/authRole/'
 
 // 查询用户列表
 export function listUser(query) {
@@ -31,9 +30,9 @@ export function addUser(data) {
 }
 
 // 修改用户
-export function updateUser(id, data) {
+export function updateUser(data) {
   return request({
-    url: userPrefix + id + '/',
+    url: userPrefix + `${data.id}/`,
     method: 'put',
     data: data
   })
@@ -57,11 +56,47 @@ export function resetUserPwd(data) {
 }
 
 // 用户状态修改
-export function changeUserStatus(id, status) {
+export function changeUserStatus(data) {
   return request({
-    url: userPrefix + `${id}/change_status/`,
+    url: userPrefix + `${data.id}/change_status/`,
     method: 'put',
-    data: status
+    data: data
+  })
+}
+
+// 查询用户已授权角色列表
+export function relatedRoleList(query) {
+  return request({
+    url: userPrefix + 'get_related/',
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询用户未授权角色列表
+export function unrelatedRoleList(query) {
+  return request({
+    url: userPrefix + 'get_unrelated/',
+    method: 'get',
+    params: query
+  })
+}
+
+// 添加用户对应角色的授权
+export function authRoleAdd(data) {
+  return request({
+    url: userPrefix + 'add_unrelated/',
+    method: 'put',
+    params: data
+  })
+}
+
+// 取消用户对应角色的授权
+export function authRoleRemove(data) {
+  return request({
+    url: userPrefix + 'remove_related/',
+    method: 'put',
+    data: data
   })
 }
 
@@ -101,50 +136,5 @@ export function uploadAvatar(data) {
     url: userProfilePrefix + 'avatar/',
     method: 'post',
     data: data
-  })
-}
-
-// 查询用户已授权角色列表
-export function allocatedRoleList(query) {
-  return request({
-    url: authRolePrefix + 'allocated/',
-    method: 'get',
-    params: query
-  })
-}
-
-// 查询用户未授权角色列表
-export function unallocatedRoleList(query) {
-  return request({
-    url: authRolePrefix + 'unallocated/',
-    method: 'get',
-    params: query
-  })
-}
-
-// 取消用户对应角色的授权
-export function authRoleCancel(data) {
-  return request({
-    url: authRolePrefix + 'cancel/',
-    method: 'put',
-    data: data
-  })
-}
-
-// 批量取消用户对应角色的授权
-export function authRoleCancelAll(data) {
-  return request({
-    url: authRolePrefix + 'cancel_all/',
-    method: 'put',
-    params: data
-  })
-}
-
-// 批量添加用户对应角色的授权
-export function authRoleSelectAll(data) {
-  return request({
-    url: authRolePrefix + 'select_all/',
-    method: 'put',
-    params: data
   })
 }

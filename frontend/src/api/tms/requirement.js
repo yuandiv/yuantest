@@ -44,10 +44,10 @@ export function delRequirement(id) {
 }
 
 // 需求状态修改
-export function changeReqStatus(id, status) {
+export function changeReqStatus(data) {
   return request({
-    url: `/tms/requirement/${id}/change_status/`,
+    url: `/tms/requirement/${data.id}/change_status/`,
     method: 'put',
-    data: status
+    data: data
   })
 }

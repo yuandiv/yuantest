@@ -108,10 +108,10 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="修改失败")
 
-    @action(methods=['PUT'], detail=False)
-    def reset_password(self, request, pk):
+    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    def reset_password(self, request, *args, **kwargs):
         """密码重置"""
-        instance = Users.objects.filter(id=pk).first()
+        instance = Users.objects.filter(id=kwargs.get('pk')).first()
         data = request.data
         new_pwd = data.get('newPassword')
         new_pwd2 = data.get('newPassword2')
@@ -121,9 +121,38 @@ class UserViewSet(CustomModelViewSet):
             else:
                 instance.password = make_password(new_pwd)
                 instance.save()
-                return JsonResponse(data=None, msg="修改成功")
+                return JsonResponse(msg="修改成功")
         else:
             return JsonResponse(msg="未获取到用户")
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def get_related(self, request, *args, **kwargs):
+        """通过用户id获取授权角色列表"""
+        qs1 = Users.objects.get(id=request.query_params['userId'])
+        qs2 = qs1.sys_role_users.all()
+        serializer = RoleSerializer(qs2, many=True)
+        return JsonResponse(data=serializer.data)
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def get_unrelated(self, request, *args, **kwargs):
+        """通过用户id获取未授权角色列表"""
+        qs = Role.objects.exclude(users=request.query_params['userId'])
+        serializer = RoleSerializer(qs, many=True)
+        return JsonResponse(data=serializer.data)
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def add_unrelated(self, request, *args, **kwargs):
+        """通过用户id为所选角色授权"""
+        qs = Users.objects.get(id=request.data.get('userId'))
+        qs.sys_role_users.add(*request.data.get("roleIds"))
+        return JsonResponse(msg="添加授权成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def remove_related(self, request, *args, **kwargs):
+        """通过用户id取消所有授权角色"""
+        qs = Users.objects.get(id=request.data.get('userId'))
+        qs.sys_role_users.remove(*request.data.get("roleIds"))
+        return JsonResponse(msg="取消授权成功")
 
 
 class UserProfileViewSet(CustomModelViewSet):
@@ -141,64 +170,9 @@ class UserProfileViewSet(CustomModelViewSet):
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def updatePwd(self, request, *args, **kwargs):
         """UserProfile更新用户密码"""
-        return JsonResponse(msg="批量取消授权成功")
+        return JsonResponse(msg="取消授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def avatar(self, request, *args, **kwargs):
         """UserProfile上传用户图像"""
-        return JsonResponse(msg="批量取消授权成功")
-
-
-class AuthUserViewSet(CustomModelViewSet):
-    """
-    用户接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Users.objects.exclude(is_superuser=1).all()
-    serializer_class = UserSerializer
-
-    @action(methods=['GET'], detail=False, permission_classes=[])
-    def allocated(self, request, *args, **kwargs):
-        """通过角色id获取该授权用户列表"""
-        queryset = Users.objects.filter(
-            role__id__contains=request.query_params['roleId'], is_superuser=False)
-        serializer = UserSerializer(queryset, many=True)
-        return JsonResponse(data=serializer.data)
-
-    @action(methods=['GET'], detail=False, permission_classes=[])
-    def unallocated(self, request, *args, **kwargs):
-        """通过角色id获取未授权用户列表"""
-        queryset = Users.objects.exclude(
-            role__id__contains=request.query_params['roleId']).exclude(is_superuser=True)
-        serializer = UserSerializer(queryset, many=True)
-        return JsonResponse(data=serializer.data)
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def cancel(self, request, *args, **kwargs):
-        """通过角色id取消当前用户授权"""
-        current_role = Role(id=request.data['roleId'])
-        selected_user = Users(id=request.data['userId'])
-        selected_user.role.remove(current_role)
         return JsonResponse(msg="取消授权成功")
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def cancel_all(self, request, *args, **kwargs):
-        """通过角色id取消所有用户授权"""
-        current_role = Role(id=request.GET.get("roleId"))
-        selected_users = Users(id=request.GET.get("userIds"))
-        selected_users_list = map(int, selected_users.id.split(','))
-        current_role.users.remove(*selected_users_list)
-        return JsonResponse(msg="批量取消授权成功")
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def select_all(self, request, *args, **kwargs):
-        """通过角色id为所选用户授权"""
-        current_role = Role(id=request.GET.get("roleId"))
-        selected_users = Users(id=request.GET.get("userIds"))
-        selected_users_list = map(int, selected_users.id.split(','))
-        current_role.users.add(*selected_users_list)
-        return JsonResponse(msg="批量添加授权成功")

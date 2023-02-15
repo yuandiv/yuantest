@@ -207,34 +207,6 @@
         </div>
       </template>
     </el-dialog>
-
-    <!-- 用户导入对话框 -->
-    <el-dialog :title="upload.title" v-model="upload.open" width="400px" append-to-body>
-      <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
-        <el-icon class="el-icon--upload">
-          <upload-filled />
-        </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-        <template #tip>
-          <div class="el-upload__tip text-center">
-            <div class="el-upload__tip">
-              <el-checkbox v-model="upload.updateSupport" />是否更新已经存在的用户数据
-            </div>
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-              @click="importTemplate">下载模板</el-link>
-          </div>
-        </template>
-      </el-upload>
-      <template #footer>
-        <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
-          <el-button @click="upload.open = false">取 消</el-button>
-        </div>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -275,6 +247,7 @@ const deptOptions = ref(undefined);
 const initPassword = ref(undefined);
 const postOptions = ref([]);
 const roleOptions = ref([]);
+
 /*** 用户导入参数 */
 const upload = reactive({
   // 是否显示弹出层（用户导入）
@@ -373,16 +346,19 @@ const filterNode = (value, data) => {
   if (!value) return true;
   return data.label.indexOf(value) !== -1;
 };
+
 /** 根据名称筛选部门树 */
 watch(deptName, (val) => {
   proxy.$refs["deptTreeRef"].filter(val);
 });
+
 /** 查询部门下拉树结构 */
 function getTreeselect() {
   treeselect().then((response) => {
     deptOptions.value = response.data;
   });
 }
+
 /** 查询用户列表 */
 function getList() {
   loading.value = true;
@@ -394,22 +370,26 @@ function getList() {
     }
   );
 }
+
 /** 节点单击事件 */
 function handleNodeClick(data) {
   queryParams.value.dept = data.id;
   handleQuery();
 }
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
   getList();
 }
+
 /** 重置按钮操作 */
 function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   handleQuery();
 }
+
 /** 删除按钮操作 */
 function handleDelete(row) {
   const userIds = row.id || ids.value;
@@ -424,6 +404,7 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
+
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
@@ -434,13 +415,14 @@ function handleExport() {
     `user_${new Date().getTime()}.xlsx`
   );
 }
+
 /** 用户状态修改  */
 function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用";
   proxy.$modal
     .confirm('确认要"' + text + '""' + row.username + '"用户吗?')
     .then(function () {
-      return changeUserStatus(row.id, row.status);
+      return changeUserStatus(row);
     })
     .then(() => {
       proxy.$modal.msgSuccess(text + "成功");
@@ -449,42 +431,39 @@ function handleStatusChange(row) {
       row.status = row.status === "0" ? "1" : "0";
     });
 }
-/** 更多操作 */
-function handleCommand(command, row) {
-  switch (command) {
-    case "handleResetPwd":
-      handleResetPwd(row);
-      break;
-    case "handleAuthRole":
-      handleAuthRole(row);
-      break;
-    default:
-      break;
-  }
-}
+
 /** 跳转角色分配 */
 function handleAuthRole(row) {
   const id = row.id;
-  router.push("/sys/user-auth/role/" + id);
+  router.push("/sys/user-auth/user/" + id);
 }
+
 /** 重置密码按钮操作 */
 function handleResetPwd(row) {
-  proxy
-    .$prompt('请输入"' + row.username + '"的新密码', "提示", {
+  proxy.$prompt('请输入"' + row.username + '"的新密码', "提示", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消",
+    closeOnClickModal: false,
+    inputPattern: /^.{5,20}$/,
+    inputErrorMessage: "用户密码长度必须介于 5 和 20 之间",
+  }).then(({ value }) => {
+    row.newPassword = value;
+    proxy.$prompt('请再次输入"' + row.username + '"的新密码', "提示", {
       confirmButtonText: "确定",
       cancelButtonText: "取消",
       closeOnClickModal: false,
       inputPattern: /^.{5,20}$/,
       inputErrorMessage: "用户密码长度必须介于 5 和 20 之间",
-    })
-    .then(({ value }) => {
-      row.password = value;
-      resetUserPwd(row).then((response) => {
-        proxy.$modal.msgSuccess("修改成功，新密码是：" + value);
+    }).then(({ value }) => {
+      row.newPassword2 = value;
+      resetUserPwd(row).then((res) => {
+        proxy.$modal.msgSuccess("修改成功");
       });
-    })
-    .catch(() => { });
+    }).catch(() => {
+    });
+  })
 }
+
 /** 选择条数  */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
@@ -496,6 +475,7 @@ function handleImport() {
   upload.title = "用户导入";
   upload.open = true;
 }
+
 /** 下载模板操作 */
 function importTemplate() {
   proxy.download(
@@ -504,28 +484,7 @@ function importTemplate() {
     `user_template_${new Date().getTime()}.xlsx`
   );
 }
-/**文件上传中处理 */
-const handleFileUploadProgress = (event, file, fileList) => {
-  upload.isUploading = true;
-};
-/** 文件上传成功处理 */
-const handleFileSuccess = (response, file, fileList) => {
-  upload.open = false;
-  upload.isUploading = false;
-  proxy.$refs["uploadRef"].handleRemove(file);
-  proxy.$alert(
-    "<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" +
-    response.msg +
-    "</div>",
-    "导入结果",
-    { dangerouslyUseHTMLString: true }
-  );
-  getList();
-};
-/** 提交上传文件 */
-function submitFileForm() {
-  proxy.$refs["uploadRef"].submit();
-}
+
 /** 初始化部门数据 */
 function initTreeData() {
   // 判断部门的数据是否存在，存在不获取，不存在则获取
@@ -535,29 +494,21 @@ function initTreeData() {
     });
   }
 }
+
 /** 重置操作表单 */
 function reset() {
   form.value = {
-    id: undefined,
-    dept: undefined,
-    username: undefined,
-    name: undefined,
-    password: undefined,
-    mobile: undefined,
-    email: undefined,
-    gender: undefined,
     status: "0",
-    remark: undefined,
-    post: [],
-    role: [],
   };
   proxy.resetForm("userRef");
 }
+
 /** 取消按钮 */
 function cancel() {
   open.value = false;
   reset();
 }
+
 /** 新增按钮操作 */
 function handleAdd() {
   reset();
@@ -570,6 +521,7 @@ function handleAdd() {
     form.value.password = initPassword.value;
   });
 }
+
 /** 修改按钮操作 */
 function handleUpdate(row) {
   reset();
@@ -586,12 +538,13 @@ function handleUpdate(row) {
     form.password = "";
   });
 }
+
 /** 提交按钮 */
 function submitForm() {
   proxy.$refs["userRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        updateUser(form.value.id, form.value).then((response) => {
+        updateUser(form.value).then((response) => {
           proxy.$modal.msgSuccess("修改成功");
           open.value = false;
           getList();

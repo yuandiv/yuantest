@@ -8,7 +8,7 @@ router = routers.SimpleRouter()
 router.register(r'', RequirementViewSet)
 
 urlpatterns = [
-    path('<int:pk>/change_status',
+    path('<str:pk>/change_status',
          RequirementViewSet.as_view({'put': 'change_status'})),
     path('import', RequirementViewSet.as_view(
         {'get': 'import_data', 'post': 'import_data'})),

@@ -6,10 +6,6 @@
         <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="协议描述" prop="desc">
-        <el-input v-model="queryParams.desc" placeholder="请输入协议描述" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
-      </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="协议状态" clearable style="width: 240px">
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
@@ -63,7 +59,9 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="协议名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
+      <el-table-column label="协议编号" width="300" align="center" prop="id" v-if="columns[0].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="协议名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <router-link :to="'/sms/protocol-field/index/' + scope.row.id" class="link-type">
@@ -71,17 +69,15 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="协议描述" align="center" prop="desc" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[2].visible" sortable />
+      <el-table-column label="用例统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
-      <el-table-column label="用例统计" align="center" prop="field_count" v-if="columns[4].visible" sortable />
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[5].visible" :show-overflow-tooltip="true"
-        sortable />
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -115,7 +111,6 @@
 </template>
 
 <script setup name="ProtocolList">
-import { getToken, tokenKey } from "@/utils/auth";
 import {
   listType,
   getType,
@@ -156,12 +151,12 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `协议名称`, visible: true },
-  { key: 1, label: `协议描述`, visible: true },
-  { key: 2, label: `状态`, visible: true },
-  { key: 3, label: `字段统计`, visible: true },
-  { key: 4, label: `用例统计`, visible: true },
-  { key: 5, label: `备注`, visible: false },
+  { key: 0, label: `协议编号`, visible: false },
+  { key: 1, label: `协议名称`, visible: true },
+  { key: 2, label: `字段统计`, visible: true },
+  { key: 3, label: `用例统计`, visible: true },
+  { key: 4, label: `备注`, visible: false },
+  { key: 5, label: `状态`, visible: true },
   { key: 6, label: `创建时间`, visible: true },
 ]);
 

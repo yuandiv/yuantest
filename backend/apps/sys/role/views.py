@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from utils.viewset import CustomModelViewSet
 from utils.json_response import JsonResponse
 from apps.sys.models import Role, Users
+from apps.sys.user.serializers import UserSerializer
 from apps.sys.role.serializers import *
 
 
@@ -35,58 +36,42 @@ class RoleViewSet(CustomModelViewSet):
         serializer = RoleDeptTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
-
-class AuthRoleViewSet(CustomModelViewSet):
-    """
-    角色管理接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Role.objects.all()
-    serializer_class = RoleSerializer
+    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    def change_status(self, request, *args, **kwargs):
+        """修改状态"""
+        instance = Role.objects.filter(id=kwargs.get('pk')).first()
+        if instance:
+            instance.status = request.data['status']
+            instance.save()
+            return JsonResponse(data={'status': instance.status}, msg="修改成功")
+        else:
+            return JsonResponse(msg="修改失败")
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def allocated(self, request, *args, **kwargs):
+    def get_related(self, request, *args, **kwargs):
         """通过用户id获取授权角色列表"""
-        queryset = Role.objects.filter(
-            users__id__contains=request.query_params['userId'])
-        serializer = RoleSerializer(queryset, many=True)
+        qs1 = Role.objects.get(id=request.query_params['roleId'])
+        qs2 = qs1.sys_users_role.all()
+        serializer = UserSerializer(qs2, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['GET'], detail=False, permission_classes=[])
-    def unallocated(self, request, *args, **kwargs):
+    def get_unrelated(self, request, *args, **kwargs):
         """通过用户id获取未授权角色列表"""
-        queryset = Role.objects.exclude(
-            users__id__contains=request.query_params['userId'])
-        serializer = RoleSerializer(queryset, many=True)
+        qs = Users.objects.exclude(role=request.query_params['roleId'])
+        serializer = UserSerializer(qs, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
-    def cancel(self, request, *args, **kwargs):
-        """通过用户id取消当前授权角色"""
-        current_user = Users(id=request.data['userId'])
-        selected_role = Role(id=request.data['roleId'])
-        # 单纯去掉用户和角色的多对多关系，不删除任意一方数据
-        current_user.role.remove(selected_role)
-        return JsonResponse(msg="取消授权成功")
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def cancel_all(self, request, *args, **kwargs):
-        """通过用户id取消所有授权角色"""
-        current_user = Users(id=request.GET.get("userId"))
-        selected_roles = Role(id=request.GET.get("roleIds"))
-        selected_roles_list = map(int, selected_roles.id.split(','))
-        current_user.role.remove(*selected_roles_list)
-        return JsonResponse(msg="批量取消授权成功")
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def select_all(self, request, *args, **kwargs):
+    def add_unrelated(self, request, *args, **kwargs):
         """通过用户id为所选角色授权"""
-        current_user = Users(id=request.GET.get("userId"))
-        selected_roles = Role(id=request.GET.get("roleIds"))
-        selected_roles_list = map(int, selected_roles.id.split(','))
-        current_user.role.add(*selected_roles_list)
-        return JsonResponse(msg="批量添加授权成功")
+        qs = Role.objects.get(id=request.data.get('roleId'))
+        qs.sys_users_role.add(*request.data.get("userIds"))
+        return JsonResponse(msg="添加授权成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def remove_related(self, request, *args, **kwargs):
+        """通过用户id取消所有授权角色"""
+        qs = Role.objects.get(id=request.data.get('roleId'))
+        qs.sys_users_role.remove(*request.data.get("userIds"))
+        return JsonResponse(msg="取消授权成功")

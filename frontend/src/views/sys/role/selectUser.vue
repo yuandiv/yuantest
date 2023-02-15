@@ -37,7 +37,7 @@
       </el-row>
       <template #footer>
          <div class="dialog-footer">
-            <el-button type="primary" @click="handleSelectUser">确 定</el-button>
+            <el-button type="primary" @click="submit">确 定</el-button>
             <el-button @click="visible = false">取 消</el-button>
          </div>
       </template>
@@ -45,7 +45,7 @@
 </template>
 
 <script setup name="SelectUser">
-import { authUserSelectAll, unallocatedUserList } from "@/api/sys/role";
+import { authUserAdd, unrelatedUserList } from "@/api/sys/role";
 
 const props = defineProps({
    roleId: {
@@ -62,11 +62,11 @@ const total = ref(0);
 const userIds = ref([]);
 
 const queryParams = reactive({
-   page: 1,
-   limit: 10,
    roleId: undefined,
    username: undefined,
-   mobile: undefined
+   mobile: undefined,
+   page: 1,
+   limit: 10,
 });
 
 // 显示弹框
@@ -86,7 +86,7 @@ function handleSelectionChange(selection) {
 }
 // 查询表数据
 function getList() {
-   unallocatedUserList(queryParams).then(response => {
+   unrelatedUserList(queryParams).then(response => {
       userList.value = response.data;
       total.value = response.total;
    });
@@ -96,21 +96,18 @@ function handleQuery() {
    queryParams.page = 1;
    getList();
 }
+
 /** 重置按钮操作 */
 function resetQuery() {
    proxy.resetForm("queryRef");
    handleQuery();
 }
+
 const emit = defineEmits(["ok"]);
+
 /** 选择授权用户操作 */
-function handleSelectUser() {
-   const roleId = queryParams.roleId;
-   const uIds = userIds.value.join(",");
-   if (uIds == "") {
-      proxy.$modal.msgError("请选择要分配的用户");
-      return;
-   }
-   authUserSelectAll({ roleId: roleId, userIds: uIds }).then(response => {
+function submit() {
+   authUserAdd({ roleId: queryParams.roleId, userIds: userIds.value }).then(response => {
       proxy.$modal.msgSuccess(response.msg);
       if (response.code === 200) {
          visible.value = false;
