@@ -2,7 +2,7 @@
   <div class="app-container">
     <splitpanes class="default-theme">
       <pane size="20" min-size="20">
-        <module-select @handleQuery="handleQuery" />
+        <folder-tree @handleQuery="handleQuery" />
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
@@ -17,7 +17,7 @@
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ProtoList from "./components/ProtoList";
-import ModuleSelect from "@/views/components/ModuleSelect"
+import FolderTree from "./components/FolderTree"
 
 const { proxy } = getCurrentInstance();
 

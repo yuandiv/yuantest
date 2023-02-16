@@ -14,7 +14,7 @@
         </template>
         <div title="" class="tree-container">
             <!-- 树右键菜单 -->
-            <context-menu :show="show" :offset="offset" @update:show="(update) => (show = update)">
+            <y-context-menu :show="show" :offset="offset" @update:show="(update) => (show = update)">
                 <div class="context-menu-item" @click="refreshTreeNodes">
                     <div>
                         <el-icon>
@@ -30,10 +30,10 @@
                         </el-icon>新增模块
                     </div>
                 </div>
-            </context-menu>
+            </y-context-menu>
             <!-- 模块树型菜单 -->
             <el-tree accordion node-key="id" ref="moduleRef" highlight-current :expand-on-click-node=false
-                :empty-text="emptyText" :v-loading="loadingTree" :data="moduleOptions"
+                :empty-text="emptyText" v-loading="loading" :data="moduleOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
                 :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"
                 @node-contextmenu="handleContextMenu">
@@ -58,7 +58,7 @@
 <script setup name="TestCase">
 import { listProduct } from "@/api/pms/product";
 import { treeselect, addModule } from "@/api/pms/module";
-import ContextMenu from "@/components/ContextMenu";
+import YContextMenu from "@/components/YContextMenu";
 import AuMod from "@/views/pms/module/components/AuMod";
 
 const emit = defineEmits(['handleQuery'])
@@ -69,7 +69,7 @@ const open = ref(false);
 const title = ref("");
 const pointerX = ref(0);
 const pointerY = ref(0);
-const loadingTree = ref(false);
+const loading = ref(false);
 const moduleOptions = ref([]);
 const defaultProduct = ref();
 const defaultExpandedKeys = ref([]);
@@ -122,10 +122,10 @@ function initTreeNodes() {
 /** 刷新树节点 */
 function refreshTreeNodes() {
     show.value = false;
-    loadingTree.value = true;
+    loading.value = true;
     treeselect(queryParams.value).then((res) => {
         moduleOptions.value = res.data;
-        loadingTree.value = false;
+        loading.value = false;
         emit('handleQuery', queryParams)
     });
 }

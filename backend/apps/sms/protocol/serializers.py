@@ -22,8 +22,6 @@ class ProtocolTypeSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
     field_count = serializers.SerializerMethodField(read_only=True)
 
     def get_field_count(self, instance):
@@ -49,7 +47,6 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
     """
     树型协议字段表的序列化器
     """
-    label = serializers.CharField(source='name')
     children = serializers.SerializerMethodField(read_only=True)
 
     def get_children(self, instance):
@@ -58,7 +55,7 @@ class ProtocolTypeTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolType
-        fields = ('id', 'label', 'children')
+        fields = ('id', 'name', 'children', 'parent')
         read_only_fields = ["id"]
 
 
@@ -67,11 +64,8 @@ class ProtocolTypeImportSerializer(CustomModelSerializer):
     协议导入序列化器
     """
 
-    import_field_dict = {'name': '协议名称', 'status': '状态', 'remark': '备注'}
-
-    def run_validation(self, data={}):
-        # 把excel 数据进行格式转换
-        return super().run_validation(data)
+    import_field_dict = {'name': '名称', 'type': '类型',
+                         'status': '状态', 'remark': '备注'}
 
     class Meta:
         model = ProtocolType
@@ -83,7 +77,7 @@ class ProtocolTypeExportSerializer(CustomModelSerializer):
     """
     协议表导出序列化器
     """
-    export_field_label = ['协议名称', '协议类型', '状态', '备注']
+    export_field_label = ['名称', '类型', '状态', '备注']
 
     class Meta:
         model = ProtocolType
@@ -120,11 +114,14 @@ class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     """
     网络协议字段-序列化器
     """
-    label = serializers.CharField(source='name')
+    type = serializers.SerializerMethodField(read_only=True)
+
+    def get_type(self, instance):
+        return 'K'
 
     class Meta:
         model = ProtocolField
-        fields = ('id', 'label')
+        fields = ('id', 'name', 'type')
         read_only_fields = ["id"]
 
 

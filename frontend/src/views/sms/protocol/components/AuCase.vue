@@ -41,28 +41,11 @@
                 </el-col>
             </el-row>
             <el-row v-if="form.type === '0'" :gutter="10">
-                <el-col :span="12">
-                    <el-form-item label="协议名称" prop="protocol">
-                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(
-                                    form.protocol,
-                                    form.protocol_name
-                                )
-                                : []
-                        " :getOptions="listType" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="字段名称" prop="field">
-                        <y-select v-model="form.field" placeholder="请选择字段名称" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(
-                                    form.field,
-                                    form.field_name
-                                )
-                                : []
-                        " :getOptions="listField" />
+                <el-col>
+                    <el-form-item label="协议字段" prop="field">
+                        <y-tree-select v-model="form.field"
+                            :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择协议字段"
+                            :getOptions="treeselect" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -117,8 +100,7 @@
 <script setup name="AuCase">
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
-import { listType } from "@/api/sms/protocol/type";
-import { listField } from "@/api/sms/protocol/field";
+import { treeselect } from "@/api/sms/protocol/type";
 
 const { proxy } = getCurrentInstance();
 const { sms_protocase_type, sys_normal_disable } = proxy.useDict("sms_protocase_type", "sys_normal_disable");
@@ -132,7 +114,6 @@ const data = reactive({
     queryParams: {
         product: undefined,
         module: undefined,
-        protocol: undefined,
         field: undefined,
         name: undefined,
         status: undefined,
@@ -148,7 +129,6 @@ const data = reactive({
         module: [
             { required: true, message: "所属模块不能为空", trigger: "blur" },
         ],
-        protocol: [{ required: true, message: "协议类型不能为空", trigger: "blur" }],
         field: [{ required: true, message: "协议字段不能为空", trigger: "blur" }],
         pcap: [{ required: true, message: "数据包路径不能为空", trigger: "blur" }],
         exp: [{ required: true, message: "期望值不能为空", trigger: "blur" }],

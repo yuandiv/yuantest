@@ -35,7 +35,6 @@ function open() {
 /** 提交按钮事件 */
 function submit() {
     let binding = proxy.$refs.caseBindRef.currentRow
-    console.log(binding)
     if (binding) {
         step.value = {
             id: props.id,

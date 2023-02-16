@@ -8,18 +8,6 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="协议名称">
-                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :options="
-                            props.operType === 'update' ? proxy.initOptions(
-                                form.protocol,
-                                form.proto_name
-                            ) : []
-                        " :getOptions="listType" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
                     <el-form-item label="SDX别名" prop="sdx">
                         <el-input v-model="form.sdx" placeholder="请输入sdx别名" />
                     </el-form-item>
@@ -77,13 +65,6 @@
             </el-row>
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="字段示例" prop="demo">
-                        <md-editor v-model="form.demo" placeholder="请输入字段示例" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="24">
                     <el-form-item label="备注" prop="remark">
                         <md-editor v-model="form.remark" placeholder="请输入备注信息" />
                     </el-form-item>
@@ -101,8 +82,7 @@
 </template>
 
 <script setup name="AuField">
-import { listType } from "@/api/sms/protocol/type";
-
+const route = useRoute();
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
 
@@ -111,7 +91,6 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        protocol: undefined,
         name: undefined,
         sdx: undefined,
         desc: undefined,
@@ -149,7 +128,6 @@ function open() {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.value.protocol = form.value.protocol;
             });
         default:
             reset()
@@ -179,6 +157,7 @@ function submit() {
                     submited()
                 });
             } else {
+                form.value.protocol = route.params.id
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

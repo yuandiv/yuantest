@@ -130,7 +130,6 @@ function getList() {
 
 /** 多选框选中数据 */
 function handleCurrentChange(row) {
-    console.log(row)
     currentRow.value = row
     radioId.value = row.id
 };

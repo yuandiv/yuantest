@@ -2,14 +2,6 @@
   <div class="app-container">
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
-      <el-form-item label="协议名称" prop="protocol">
-        <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listType" :options="
-          queryParams.protocol ? proxy.initOptions(
-            queryParams.protocol,
-            queryParams.protoName
-          ) : []
-        " />
-      </el-form-item>
       <el-form-item label="字段名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -130,7 +122,6 @@
 </template>
 
 <script setup name="ProtocolField">
-import { getType, listType } from "@/api/sms/protocol/type";
 import {
   listField,
   getField,
@@ -191,7 +182,6 @@ const columns = ref([
 const data = reactive({
   queryParams: {
     protocol: route.params.id,
-    protoName: undefined,
     name: undefined,
     sdx: undefined,
     desc: undefined,
@@ -203,12 +193,6 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-function getTypeInfo() {
-  getType(queryParams.value.protocol).then((res) => {
-    queryParams.value.protoName = res.data.name
-  })
-}
-
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
@@ -216,7 +200,6 @@ function getList() {
     fieldList.value = res.data;
     total.value = res.total;
     loading.value = false;
-    getTypeInfo()
   });
 };
 

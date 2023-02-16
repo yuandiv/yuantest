@@ -84,33 +84,33 @@ class ProtocolTest(AuditModel):
 
 
 class ProtocolType(AuditModel):
-    product = models.ForeignKey(
-        to='pms.Product',
-        related_name="sms_ptype_pro",
+    parent = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='ProtocolType',
+        related_name="sms_ptype_parent",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="产品信息",
-        help_text="产品信息"
+        verbose_name="父节点",
+        help_text="父节点"
     )
-    module = models.ForeignKey(
-        to='pms.Module',
-        related_name="sms_ptype_mod",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="模块信息",
-        help_text="模块信息"
+    type = models.CharField(
+        default='P',
+        max_length=64,
+        verbose_name="节点类型",
+        help_text="节点类型"
     )
     name = models.CharField(
-        unique=True,
         max_length=128,
-        verbose_name="协议名称",
-        help_text="协议名称"
+        verbose_name="节点名称",
+        help_text="节点名称"
     )
 
     def __str__(self) -> str:
         return self.name
 
     class Meta:
+        unique_together = (('parent', 'name'))
         db_table = table_prefix + "sms_protocol_type"
         verbose_name = '协议管理'
         verbose_name_plural = verbose_name
@@ -168,12 +168,6 @@ class ProtocolField(AuditModel):
         max_length=256,
         verbose_name="过滤条件",
         help_text="过滤条件"
-    )
-    demo = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="字段示例",
-        help_text="字段示例"
     )
     isjx = models.CharField(
         max_length=256,

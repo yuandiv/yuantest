@@ -2,34 +2,9 @@
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col :span="12">
-                    <el-form-item label="协议名称" prop="name">
-                        <el-input v-model="form.name" placeholder="请输入协议名称" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="状态" prop="status">
-                        <y-radio v-model="form.status" :options="sys_normal_disable" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.product, form.product_name)
-                                : []
-                        " :getOptions="listProduct" @change="changeProductOptions" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="所属模块" prop="module">
-                        <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.module, form.module_name)
-                                : []
-                        " :getOptions="listModule" :params="queryParams" />
+                <el-col>
+                    <el-form-item label="名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入名称" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -48,26 +23,18 @@
 </template>
   
 <script setup name="AuProto">
-import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const emit = defineEmits(['submited', 'close'])
 
 const data = reactive({
     form: {},
     queryParams: {
-        product: undefined,
-        module: undefined,
         name: undefined,
     },
     rules: {
-        name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
-        status: [{ required: true, message: "协议状态不能为空", trigger: "blur" }],
-        product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
-        module: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
+        name: [{ required: true, message: "名称不能为空", trigger: "blur" }],
     }
 });
 
@@ -75,17 +42,13 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
+    type: { type: String, default: "P" },
     operType: { type: String, default: "add" },
+    parentData: { type: Object, default: {} },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
 })
-
-/** 获取选中的产品对象信息 */
-function changeProductOptions(val) {
-    queryParams.value.product = val;
-    form.value.module = undefined;
-}
 
 /** 打开对话框事件 */
 function open() {
@@ -93,8 +56,6 @@ function open() {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.value.product = form.value.product;
-                queryParams.value.module = form.value.model;
             });
         default:
             reset()
@@ -119,6 +80,8 @@ function submit() {
                     submited()
                 });
             } else {
+                form.value.parent = props.parentData.id
+                form.value.type = props.type
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

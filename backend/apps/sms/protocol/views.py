@@ -2,6 +2,7 @@
 
 from apps.sms.protocol.serializers import *
 from utils.json_response import JsonResponse
+from utils.tree_utils import list2tree
 from apps.sms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
 from utils.viewset import CustomModelViewSet
@@ -43,7 +44,8 @@ class ProtocolTypeViewSet(CustomModelViewSet):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = ProtocolTypeTreeSelectSerializer(
             queryset, many=True, request=request)
-        return JsonResponse(data=serializer.data, msg="获取成功")
+        data = list2tree(serializer.data)
+        return JsonResponse(data=data, msg="获取成功")
 
 
 class ProtocolFieldViewSet(CustomModelViewSet):
