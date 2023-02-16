@@ -106,7 +106,7 @@
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[10].visible" :show-overflow-tooltip="true"
         sortable />
 
-      <el-table-column label="操作" fixed="right" align="center" width="200" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">

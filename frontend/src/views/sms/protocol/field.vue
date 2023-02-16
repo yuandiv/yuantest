@@ -105,7 +105,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="150" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" align="center" width="150">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>

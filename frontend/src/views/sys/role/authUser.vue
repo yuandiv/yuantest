@@ -46,7 +46,7 @@
                <span>{{ parseTime(scope.row.create_time) }}</span>
             </template>
          </el-table-column>
-         <el-table-column label="操作" fixed="right" align="center" class-name="small-padding fixed-width">
+         <el-table-column label="操作" fixed="right" align="center">
             <template #default="scope">
                <el-button link type="primary" icon="CircleClose" @click="handleAuthUserRemove(scope.row)"
                   v-hasPermi="['sys:role:delete']">取消授权</el-button>

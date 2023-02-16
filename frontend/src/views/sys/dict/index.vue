@@ -79,7 +79,7 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" with="100" align="center" class-name="small-padding fixed-width">
+      <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
           <el-tooltip content="修改" placement="top"><el-button link type="primary" icon="Edit"
               @click="handleUpdate(scope.row)" v-hasPermi="['sys:dict:edit']" />

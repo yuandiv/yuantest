@@ -109,7 +109,7 @@
             <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible"
                 sortable :show-overflow-tooltip="true" />
 
-            <el-table-column label="操作" fixed="right" align="center" width="250" class-name="small-padding fixed-width">
+            <el-table-column label="操作" fixed="right" align="center" width="250">
                 <template #default="scope">
                     <el-tooltip content="修改" placement="top">
                         <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit"

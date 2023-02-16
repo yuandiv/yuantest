@@ -74,6 +74,14 @@
 }
 
 .el-table {
+	.el-table__header {
+		margin-bottom:0em;
+		margin-top:0em;
+	}
+	.el-table__body{
+		margin-bottom: 0em; 
+    	margin-top: 0em;
+	}
 	.el-table__header-wrapper, .el-table__fixed-header-wrapper {
 		th {
 			word-break: break-word;
