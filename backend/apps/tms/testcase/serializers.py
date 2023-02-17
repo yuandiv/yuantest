@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer, WritableModelSerializer
+from utils.field_util import BaseNameField, UserNameField
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
 from rest_framework import serializers
 
 
-class TestCaseSerializer(CustomModelSerializer):
+class TestCaseSerializer(WritableModelSerializer):
     """
     用例详情-序列化器
     """
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
-    req_name = serializers.CharField(source="requirement.name", read_only=True)
+    product = BaseNameField(read_only=True)
+    module = BaseNameField(read_only=True)
+    reqs = BaseNameField(many=True, read_only=True)
 
     class Meta:
         model = TestCase
@@ -20,7 +21,7 @@ class TestCaseSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class TestCaseCreateUpdateSerializer(CustomModelSerializer):
+class TestCaseCreateSerializer(CustomModelSerializer):
     """
     用例创建-序列化器
     """

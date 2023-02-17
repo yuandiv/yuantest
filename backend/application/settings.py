@@ -50,7 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     # websocket
-    # 'channels',
+    'channels',
     # REST API
     'rest_framework',
     # model过滤
@@ -410,3 +410,4 @@ REGISTER_PLUGINS = (
 )
 
 ENABLE_LOGIN_ANALYSIS_LOG = True
+IMPORT_EXPORT_USE_TRANSACTIONS = True

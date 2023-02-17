@@ -47,6 +47,7 @@
 </template>
   
 <script setup name="ReqCard">
+
 import { listRequirement } from "@/api/tms/requirement";
 
 const { proxy } = getCurrentInstance();

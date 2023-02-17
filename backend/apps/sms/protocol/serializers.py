@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer, WritableModelSerializer
+from utils.field_util import BaseNameField, UserNameField, IPNameField
 from apps.sms.models import ProtocolTest, ProtocolType, ProtocolField
 from apps.tms.models import JobLog
 from rest_framework import serializers
 
 
-class ProtocolTestSerializer(CustomModelSerializer):
+class ProtocolTestSerializer(WritableModelSerializer):
     """
     网络协议-序列化器
     """
-    field_name = serializers.CharField(source="field.name", read_only=True)
+    field = BaseNameField(read_only=True)
 
     class Meta:
         model = ProtocolTest
@@ -18,7 +19,7 @@ class ProtocolTestSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolTypeSerializer(CustomModelSerializer):
+class ProtocolTypeSerializer(WritableModelSerializer):
     """
     网络协议-序列化器
     """
@@ -33,7 +34,7 @@ class ProtocolTypeSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProtocolTypeCreateUpdateSerializer(CustomModelSerializer):
+class ProtocolTypeCreateSerializer(CustomModelSerializer):
     """
     网络协议新增修改-序列化器
     """
@@ -84,11 +85,11 @@ class ProtocolTypeExportSerializer(CustomModelSerializer):
         fields = ('name', 'type',  'status', 'remark')
 
 
-class ProtocolFieldSerializer(CustomModelSerializer):
+class ProtocolFieldSerializer(WritableModelSerializer):
     """
     网络协议字段-序列化器
     """
-    proto_name = serializers.CharField(source='protocol.name')
+    protocol = BaseNameField(read_only=True)
     case_count = serializers.SerializerMethodField(read_only=True)
 
     def get_case_count(self, instance):

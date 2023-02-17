@@ -65,7 +65,7 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product.label" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">

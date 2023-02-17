@@ -6,6 +6,7 @@ from rest_framework.request import Request
 from rest_framework.serializers import ModelSerializer
 from django.utils.functional import cached_property
 from rest_framework.utils.serializer_helpers import BindingDict
+from drf_writable_nested.serializers import WritableNestedModelSerializer
 
 from apps.sys.models import Users
 from django_restql.mixins import DynamicFieldsMixin
@@ -106,6 +107,9 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             "content": sub_content,
         }
         return content
+
+
+class WritableModelSerializer(CustomModelSerializer, WritableNestedModelSerializer):
 
     @ cached_property
     def fields(self):

@@ -32,8 +32,7 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
-    create_serializer_class = ProtocolTypeCreateUpdateSerializer
-    update_serializer_class = ProtocolTypeCreateUpdateSerializer
+    create_serializer_class = ProtocolTypeCreateSerializer
     import_serializer_class = ProtocolTypeImportSerializer
     export_serializer_class = ProtocolTypeExportSerializer
     import_field_dict = ProtocolTypeImportSerializer.import_field_dict

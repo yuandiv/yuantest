@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
-from rest_framework import serializers, status
+from utils.serializers import CustomModelSerializer, WritableModelSerializer
+from utils.field_util import UserNameField
 from apps.pms.models import Product
 
 
-class ProductSerializer(CustomModelSerializer):
+class ProductSerializer(WritableModelSerializer):
     """
     执行日志-序列化器
     """
-    owner_name = serializers.CharField(source="owner.username", read_only=True)
+    owner = UserNameField(read_only=True)
 
     class Meta:
         model = Product
@@ -17,7 +17,7 @@ class ProductSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ProductCreateUpdateSerializer(CustomModelSerializer):
+class ProductCreateSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """

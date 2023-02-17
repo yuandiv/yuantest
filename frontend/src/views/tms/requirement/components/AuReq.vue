@@ -11,37 +11,26 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.product, form.product_name)
-                                : []
-                        " :getOptions="listProduct" @change="changeProductOptions" />
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+                            @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
-                        <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.module, form.module_name)
-                                : []
-                        " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
+                        <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule"
+                            @change="changeModuleOptions" :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
-                        <y-select v-model="form.owner" placeholder="请选择负责人" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.owner, form.owner_name)
-                                : []
-                        " :getOptions="listUser" />
+                        <y-select v-model="form.owner" placeholder="请选择负责人" :getOptions="listUser" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
-                        props.operType === 'update' ? form.reviewer : []" :getOptions="listUser" multiple />
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -53,11 +42,8 @@
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.parent, form.parent_name)
-                                : []
-                        " :getOptions="listRequirement" @change="handleParentChanged" />
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :getOptions="listRequirement"
+                            @change="handleParentChanged" />
                     </el-form-item>
                 </el-col>
             </el-row>

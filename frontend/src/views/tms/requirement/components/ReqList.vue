@@ -73,9 +73,9 @@
                     </router-link>
                 </template>
             </el-table-column>
-            <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[3].visible"
+            <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
                 :show-overflow-tooltip="true" sortable />
-            <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
+            <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
                 :show-overflow-tooltip="true" sortable />
             <el-table-column label="需求类别" align="center" prop="type" v-if="columns[5].visible"
                 :show-overflow-tooltip="true" sortable>
@@ -94,8 +94,8 @@
                     <dict-tag :options="pms_req_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="负责人" width="100" align="center" prop="owner_name" v-if="columns[8].visible" sortable
-                :show-overflow-tooltip="true" />
+            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible"
+                sortable :show-overflow-tooltip="true" />
             <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible"
                 sortable :show-overflow-tooltip="true" />
             <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160"

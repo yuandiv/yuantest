@@ -18,8 +18,7 @@ class ProductViewSet(CustomModelViewSet):
     """
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    create_serializer_class = ProductCreateUpdateSerializer
-    update_serializer_class = ProductCreateUpdateSerializer
+    create_serializer_class = ProductCreateSerializer
     import_serializer_class = ProductImportSerializer
     export_serializer_class = ProductExportSerializer
     import_field_dict = ProductImportSerializer.import_field_dict

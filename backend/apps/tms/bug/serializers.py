@@ -1,36 +1,22 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer, WritableModelSerializer
+from utils.field_util import BaseNameField, UserNameField
 from rest_framework import serializers, status
 from apps.pms.models import Product, Module
 from apps.tms.models import Bug
 from utils.field_util import BaseNameField
 
 
-class BugListSerializer(CustomModelSerializer):
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    version_name = serializers.CharField(source="version.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
-
-    class Meta:
-        model = Bug
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class BugSerializer(CustomModelSerializer):
+class BugSerializer(WritableModelSerializer):
     """
     执行日志-序列化器
     """
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    version_name = serializers.CharField(source="version.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
-    towner_name = serializers.CharField(
-        source="towner.username", read_only=True)
-    downer_name = serializers.CharField(
-        source="downer.username", read_only=True)
-    version_name = serializers.CharField(
-        source="version.name", read_only=True)
+    product = BaseNameField(read_only=True)
+    version = BaseNameField(read_only=True)
+    module = BaseNameField(read_only=True)
+    towner = UserNameField(read_only=True)
+    downer = UserNameField(read_only=True)
     tcs = BaseNameField(many=True, read_only=True)
 
     class Meta:
@@ -39,7 +25,7 @@ class BugSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class BugCreateUpdateSerializer(CustomModelSerializer):
+class BugCreateSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """

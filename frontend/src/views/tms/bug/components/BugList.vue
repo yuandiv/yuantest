@@ -77,9 +77,9 @@
       </el-table-column>
       <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[4].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[5].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="缺陷类型" width="120" align="center" prop="type" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable>
@@ -87,7 +87,7 @@
           <dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="影响版本" width="120" align="center" prop="version_name" v-if="columns[7].visible"
+      <el-table-column label="影响版本" width="120" align="center" prop="version.label" v-if="columns[7].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="线上问题" width="120" align="center" prop="isOnline" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>

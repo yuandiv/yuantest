@@ -4,11 +4,7 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :options="
-                            form.reviewer
-                                ? proxy.initOptions(form.reviewer, form.reviewer_name)
-                                : []
-                        " :getOptions="listUser" />
+                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :getOptions="listUser" />
                     </el-form-item>
                 </el-col>
             </el-row>

@@ -20,8 +20,7 @@ class JobViewSet(CustomModelViewSet):
     queryset = Job.objects.all()
     serializer_class = JobSerializer
     list_serializer_class = JobListSerializer
-    create_serializer_class = JobCreateUpdateSerializer
-    update_serializer_class = JobCreateUpdateSerializer
+    create_serializer_class = JobCreateSerializer
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def start(self, request, *args, **kwargs):
