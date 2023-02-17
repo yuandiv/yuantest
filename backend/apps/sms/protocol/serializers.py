@@ -19,15 +19,47 @@ class ProtocolTestSerializer(WritableModelSerializer):
         read_only_fields = ["id"]
 
 
+class ProtocolTestCreateSerializer(CustomModelSerializer):
+    """
+    网络协议新增修改-序列化器
+    """
+    class Meta:
+        model = ProtocolTest
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolTestImportSerializer(CustomModelSerializer):
+    """
+    协议导入序列化器
+    """
+
+    import_field_dict = {'name': '名称', 'type': '类型',
+                         'status': '状态', 'remark': '备注'}
+
+    class Meta:
+        model = ProtocolTest
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProtocolTestExportSerializer(CustomModelSerializer):
+    """
+    协议表导出序列化器
+    """
+    export_field_label = ['用例编号', '用例名称', '用例类型',
+                          '协议字段', '数据包', '规则文件', '期望值', '状态', '创建时间', '备注']
+
+    class Meta:
+        model = ProtocolTest
+        fields = ('number', 'name', 'type', 'field', 'pcap', 'rule', 'expect',
+                  'status', 'create_time', 'remark')
+
+
 class ProtocolTypeSerializer(WritableModelSerializer):
     """
     网络协议-序列化器
     """
-    field_count = serializers.SerializerMethodField(read_only=True)
-
-    def get_field_count(self, instance):
-        return len(ProtocolField.objects.filter(protocol=instance.id))
-
     class Meta:
         model = ProtocolType
         fields = "__all__"
@@ -153,10 +185,10 @@ class ProtocolFieldExportSerializer(CustomModelSerializer):
     字段导出序列化器
     """
     export_field_label = ['协议名称', '字段名称', 'SDX别名', '字段类型', '字段长度',
-                          '字段描述', '过滤条件', '字段示例', '是否解析', '是否通联', '是否筛选', '备注']
+                          '字段描述', '过滤条件', '是否解析', '是否通联', '是否筛选', '备注']
     protoName = serializers.CharField(source='protocol.name')
 
     class Meta:
         model = ProtocolField
         fields = ('protoName', 'name', 'sdx', 'type', 'length', 'desc',
-                  'tshark', 'demo', 'isjx', 'istl', 'issx', 'remark')
+                  'tshark', 'isjx', 'istl', 'issx', 'remark')
