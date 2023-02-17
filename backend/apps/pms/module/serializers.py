@@ -73,7 +73,7 @@ class ModuleImportSerializer(CustomModelSerializer):
         return super().run_validation(data)
 
     class Meta:
-        model = Product
+        model = Module
         fields = "__all__"
         read_only_fields = ["id"]
 

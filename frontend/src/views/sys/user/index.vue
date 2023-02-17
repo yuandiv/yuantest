@@ -476,15 +476,6 @@ function handleImport() {
   upload.open = true;
 }
 
-/** 下载模板操作 */
-function importTemplate() {
-  proxy.download(
-    "sys/user/importTemplate",
-    {},
-    `user_template_${new Date().getTime()}.xlsx`
-  );
-}
-
 /** 初始化部门数据 */
 function initTreeData() {
   // 判断部门的数据是否存在，存在不获取，不存在则获取

@@ -49,12 +49,12 @@ class VersionImportSerializer(CustomModelSerializer):
     版本导入序列化器
     """
     import_field_dict = {'name': '版本名称',
-                         'product': '产品名称', 'status': '状态', 'remark': '备注'}
+                         'product': '产品名称', 'source': '源码地址', 'download': '下载地址', 'status': '状态', 'remark': '备注'}
 
     def run_validation(self, data={}):
         if type(data) is dict:
             data['product'] = Product.objects.filter(
-                number=data['product']).values_list('id', flat=True)[0]
+                name=data['product']).values_list('id', flat=True)[0]
         return super().run_validation(data)
 
     class Meta:

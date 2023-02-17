@@ -109,7 +109,7 @@
     </au-prod>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" :importTemplate="importTemplate" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
@@ -142,12 +142,11 @@ const productList = ref([]);
 
 /*** 导入参数 */
 const upload = reactive({
-  // 是否显示弹出层
   open: false,
-  // 弹出层标题
   title: "",
-  // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/pms/product/import",
+  temp_url: 'media/files/5/8/581b061048df5921bc0ac935a3d1dcf1.xlsx',
+  temp_name: '产品导入模板'
 });
 
 const columns = ref([
@@ -233,18 +232,6 @@ function handleExport() {
       ids,
     },
     `prodcut_data_${new Date().getTime()}.xlsx`
-  );
-};
-
-/** 下载模板操作 */
-function importTemplate() {
-  let url = 'media/files/9/b/9b6a4ee36e9ae1187d97918a10c2fa53_UVrfqD4.xlsx'
-  proxy.download(
-    "sys/file/download/",
-    {
-      url
-    },
-    `product_template_${new Date().getTime()}.xlsx`
   );
 };
 
