@@ -57,9 +57,12 @@
                 <el-descriptions-item label="版本名称">{{
                   form.name
                 }}</el-descriptions-item>
-                <el-descriptions-item label="所属产品">{{
-                  form.product
-                }}</el-descriptions-item>
+                <el-descriptions-item label="所属产品">
+                  <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
+                      class="link-type">
+                      <span>{{ form.product.label }}</span>
+                    </router-link>
+                </el-descriptions-item>
                 <el-descriptions-item label="父版本">{{
                   form.parent
                 }}</el-descriptions-item>

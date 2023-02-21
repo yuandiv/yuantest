@@ -90,7 +90,7 @@
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
               v-hasPermi="['oms:device:edit']">
             </el-button>
           </el-tooltip>
@@ -217,7 +217,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-function handleUpdate(row) {
+function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = 'update'
   open.value = true;

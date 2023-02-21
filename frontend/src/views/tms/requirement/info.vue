@@ -80,12 +80,18 @@
                   <el-descriptions-item label="需求编号">{{
                     form.id
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="所属产品">{{
-                    form.product
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="所属模块">{{
-                    form.module
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="所属产品">
+                    <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
+                      class="link-type">
+                      <span>{{ form.product.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
+                  <el-descriptions-item label="所属模块">
+                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value"
+                      class="link-type">
+                      <span>{{ form.module.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
                   <el-descriptions-item label="优先级">
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
