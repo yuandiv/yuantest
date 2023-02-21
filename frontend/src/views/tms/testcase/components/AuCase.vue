@@ -16,22 +16,16 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.product, form.product_name)
-                : []
-            " :getOptions="listProduct" @change="changeProductOptions" />
+            <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+              @change="changeProductOptions" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.module, form.module_name)
-                : []
-            " :getOptions="listModule" @change="changeModuleOptions" :params="queryParams" />
+            <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" @change="changeModuleOptions"
+              :params="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -88,11 +82,8 @@
       <el-row>
         <el-col>
           <el-form-item label="关联需求" prop="reqs">
-            <y-select v-model="form.reqs" placeholder="请选择关联需求" :options="
-              props.operType === 'update'
-                ? proxy.initOptions(form.reqs, form.reqs_name)
-                : []
-            " :getOptions="listRequirement" :params=queryParams multiple />
+            <y-select v-model="form.reqs" placeholder="请选择关联需求" :getOptions="listRequirement" :params=queryParams
+              multiple />
           </el-form-item>
         </el-col>
       </el-row>

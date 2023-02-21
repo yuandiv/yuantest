@@ -16,7 +16,7 @@
                     </div>
                     <span>仅允许导入xls、xlsx格式文件。</span>
                     <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-                        @click="props.importTemplate">下载模板</el-link>
+                        @click="downloadTemplate">下载模板</el-link>
                 </div>
             </template>
         </el-upload>
@@ -55,14 +55,25 @@ const props = defineProps({
                 updateSupport: 0,
                 // 上传的地址
                 url: import.meta.env.VITE_APP_BASE_API + "",
+                // 模板地址
+                temp_url: "",
+                // 下载后保存的模板名称
+                temp_name: "template"
             }
         },
     },
-    importTemplate: {
-        type: Function,
-        default: undefined
-    }
 })
+
+/** 下载模板操作 */
+function downloadTemplate() {
+    let url = props.upload.temp_url
+    let name = props.upload.temp_name
+    proxy.download(
+        "sys/file/download/",
+        { url },
+        `${name}_${new Date().getTime()}.xlsx`
+    );
+};
 
 /**文件上传中处理 */
 const handleUploadProgress = (event, file, fileList) => {
@@ -84,8 +95,7 @@ const handleUploadSuccess = (res, file, fileList) => {
 
 /** 提交上传文件 */
 function submit() {
-    emit('submited')
-    emit('close')
+    proxy.$refs["uploadRef"].submit();
 };
 
 </script>

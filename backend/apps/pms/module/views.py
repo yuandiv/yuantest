@@ -19,8 +19,6 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
-    create_serializer_class = ModuleCreateUpdateSerializer
-    update_serializer_class = ModuleCreateUpdateSerializer
     import_serializer_class = ModuleImportSerializer
     export_serializer_class = ModuleExportSerializer
     import_field_dict = ModuleImportSerializer.import_field_dict

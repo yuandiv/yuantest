@@ -64,7 +64,7 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="协议名称" align="center" prop="proto_name" v-if="columns[0].visible" sortable />
+      <el-table-column label="协议名称" align="center" prop="protocol.label" v-if="columns[0].visible" sortable />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable />
       <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[2].visible" sortable />
       <el-table-column label="SDX别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />

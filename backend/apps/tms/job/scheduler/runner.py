@@ -69,7 +69,10 @@ class Runner(Operate):
 
     def stop(self):
         """停止执行"""
-        return self.__sched.shutdown(wait=True)
+        if (self.instance.type == '0'):
+            self.update_job(status=Status.CLOSED, finished=datetime.now())
+        else:
+            return self.__sched.shutdown(wait=True)
 
     def stop_no_wait(self):
         """停止执行，无等待"""

@@ -1,37 +1,25 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.sys.models import DictData
 from apps.pms.models import Product, Module
 from apps.tms.models import Requirement
-from utils.field_util import UserNameField
+from utils.serializers import CustomModelSerializer
+from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 
 
 class RequirementSerializer(CustomModelSerializer):
     """
     产品需求-查询序列化器
     """
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    version_name = serializers.CharField(source="version.name", read_only=True)
-    module_name = serializers.CharField(source="module.name", read_only=True)
-    parent_name = serializers.CharField(source="parent.name", read_only=True)
-    owner_name = serializers.SerializerMethodField(read_only=True)
-    reviewer = UserNameField(many=True, read_only=True)
+    product = BaseNameWritableRelatedField()
+    module = BaseNameWritableRelatedField()
+    parent = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
+    owner = UserNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
+    reviewer = UserNameWritableRelatedField(many=True)
 
-    def get_owner_name(self, instance):
-        return instance.owner.name + "(" + instance.owner.username + ")"
-
-    class Meta:
-        model = Requirement
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class RequirementCreateUpdateSerializer(CustomModelSerializer):
-    """
-    产品需求-新增修改序列化器
-    """
     class Meta:
         model = Requirement
         fields = "__all__"

@@ -65,7 +65,7 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product.label" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -137,12 +137,11 @@ const versionList = ref([]);
 
 /*** 导入参数 */
 const upload = reactive({
-  // 是否显示弹出层
   open: false,
-  // 弹出层标题
   title: "",
-  // 上传的地址
   url: import.meta.env.VITE_APP_BASE_API + "/pms/version/import",
+  temp_url: 'media/files/d/a/da53a6b2465807c71ae7dbe27ee5ab93.xlsx',
+  temp_name: '版本导入模板'
 });
 
 const columns = ref([

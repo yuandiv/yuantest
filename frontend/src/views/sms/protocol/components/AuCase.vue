@@ -43,9 +43,8 @@
             <el-row v-if="form.type === '0'" :gutter="10">
                 <el-col>
                     <el-form-item label="协议字段" prop="field">
-                        <y-tree-select v-model="form.field"
-                            :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择协议字段"
-                            :getOptions="treeselect" />
+                        <y-tree-select v-model="form.field" :props="{ value: 'id', label: 'name', children: 'children' }"
+                            placeholder="选择协议字段" :getOptions="treeselect" />
                     </el-form-item>
                 </el-col>
             </el-row>

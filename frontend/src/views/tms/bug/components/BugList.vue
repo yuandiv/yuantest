@@ -2,8 +2,8 @@
   <div>
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+      <el-form-item label="缺陷编号" prop="name">
+        <el-input v-model="queryParams.number" placeholder="请输入缺陷编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="缺陷名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入缺陷名称" clearable @keyup.enter="handleQuery" />
@@ -77,9 +77,9 @@
       </el-table-column>
       <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[4].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[5].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="缺陷类型" width="120" align="center" prop="type" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable>
@@ -87,7 +87,7 @@
           <dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="影响版本" width="120" align="center" prop="version_name" v-if="columns[7].visible"
+      <el-table-column label="影响版本" width="120" align="center" prop="version.label" v-if="columns[7].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="线上问题" width="120" align="center" prop="isOnline" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>
@@ -116,8 +116,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:bug:delete']">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['tms:bug:delete']">
             </el-button>
           </el-tooltip>
         </template>
@@ -146,7 +145,6 @@ import {
   updateBug,
   delBug,
 } from "@/api/tms/bug";
-import { listProduct } from "@/api/pms/product";
 import AuBug from "./AuBug";
 
 const { proxy } = getCurrentInstance();

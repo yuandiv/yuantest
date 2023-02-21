@@ -73,12 +73,12 @@
                     </router-link>
                 </template>
             </el-table-column>
-            <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[3].visible"
+            <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
                 :show-overflow-tooltip="true" sortable />
-            <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
+            <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
                 :show-overflow-tooltip="true" sortable />
-            <el-table-column label="需求类别" align="center" prop="type" v-if="columns[5].visible"
-                :show-overflow-tooltip="true" sortable>
+            <el-table-column label="需求类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
+                sortable>
                 <template #default="scope">
                     <dict-tag :options="pms_req_type" :value="scope.row.type" />
                 </template>
@@ -94,20 +94,20 @@
                     <dict-tag :options="pms_req_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="负责人" width="100" align="center" prop="owner_name" v-if="columns[8].visible" sortable
+            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
                 :show-overflow-tooltip="true" />
-            <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible"
-                sortable :show-overflow-tooltip="true" />
-            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160"
-                sortable :show-overflow-tooltip="true">
+            <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+                :show-overflow-tooltip="true" />
+            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
+                :show-overflow-tooltip="true">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.create_time) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible"
-                sortable :show-overflow-tooltip="true" />
-            <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible"
-                sortable :show-overflow-tooltip="true" />
+            <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
+                :show-overflow-tooltip="true" />
+            <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
+                :show-overflow-tooltip="true" />
 
             <el-table-column label="操作" fixed="right" align="center" width="250">
                 <template #default="scope">
@@ -151,8 +151,7 @@
 
         <!-- 添加或修改对话框 -->
         <au-req :id="id" v-model="openAuReq" :title="title" :operType="operType" :getMethod="getRequirement"
-            :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited"
-            @close="openAuReq = false">
+            :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openAuReq = false">
         </au-req>
 
         <!-- 选择评审人对话框 -->
@@ -166,13 +165,13 @@
         </req-review>
 
         <!-- 关闭需求对话框 -->
-        <req-close :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement"
-            :updateMethod="updateRequirement" @submited="submited" @close="openClReq = false">
+        <req-close :id="id" v-model="openClReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+            @submited="submited" @close="openClReq = false">
         </req-close>
 
         <!-- 添加用例对话框 -->
-        <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement"
-            :updateMethod="updateRequirement" @submited="submited" @close="openAdCase = false">
+        <ad-case :id="id" v-model="openAdCase" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
+            @submited="submited" @close="openAdCase = false">
         </ad-case>
 
         <!-- 导入对话框-->

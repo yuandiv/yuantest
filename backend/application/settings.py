@@ -50,7 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django_comment_migrate',
     # websocket
-    # 'channels',
+    'channels',
     # REST API
     'rest_framework',
     # model过滤
@@ -63,6 +63,8 @@ INSTALLED_APPS = [
     'captcha',
     # 导入导出
     'import_export',
+    # track change
+    'simple_history',
     # Apps
     'apps.sys',
     'apps.pms',
@@ -82,6 +84,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'utils.middleware.ApiLoggingMiddleware',  # 自定义日志中间件
+    'simple_history.middleware.HistoryRequestMiddleware',  # 审计日志中间件
 ]
 
 ROOT_URLCONF = 'application.urls'
@@ -410,3 +413,4 @@ REGISTER_PLUGINS = (
 )
 
 ENABLE_LOGIN_ANALYSIS_LOG = True
+IMPORT_EXPORT_USE_TRANSACTIONS = True

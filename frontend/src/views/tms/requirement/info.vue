@@ -81,16 +81,16 @@
                     form.id
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                    form.product_name
+                    form.product
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                    form.module_name
+                    form.module
                   }}</el-descriptions-item>
                   <el-descriptions-item label="优先级">
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
-                    form.parent_name
+                    form.parent
                   }}</el-descriptions-item>
                   <el-descriptions-item label="来源">
                     <dict-tag :options="pms_req_cfrom" :value="form.come_from" />
@@ -99,7 +99,7 @@
                     <dict-tag :options="pms_req_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                    form.owner_name
+                    form.owner
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name

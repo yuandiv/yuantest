@@ -36,8 +36,7 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="请求方式" prop="method">
-                        <y-select v-model="form.method" placeholder="GET" :options="sys_req_method"
-                            style="width: 100%" />
+                        <y-select v-model="form.method" placeholder="GET" :options="sys_req_method" style="width: 100%" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">

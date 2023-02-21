@@ -110,7 +110,7 @@
               icon="CaretRight" @click="handleStart(scope.row)" v-hasPermi="['tms:job:start']">
             </el-button>
           </el-tooltip>
-          <el-tooltip v-if="(scope.row.type == '1')" content="停止" placement="top">
+          <el-tooltip content="停止" placement="top">
             <el-button link type="primary" icon="SwitchButton" @click="handleStop(scope.row)"
               v-hasPermi="['tms:job:stop']">
             </el-button>
@@ -252,10 +252,12 @@ function handleUpdate(row) {
 
 /** 开始执行*/
 function handleStart(row) {
+  ids.value = row.id || ids.value
+  idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要开始执行"' + row.name + '"任务吗?')
+    .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      startJob(row.id).then(() => {
+      startJob(ids.value).then(() => {
         proxy.$modal.msgSuccess("任务已开始执行");
       })
     })
@@ -263,10 +265,12 @@ function handleStart(row) {
 
 /** 停止执行*/
 function handleStop(row) {
+  ids.value = row.id || ids.value
+  idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要停止执行"' + row.name + '"任务吗?')
+    .confirm('确认要停止执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      stopJob(row.id).then(() => {
+      stopJob(ids.value).then(() => {
         proxy.$modal.msgSuccess("任务已停止执行");
       })
     })
@@ -274,10 +278,12 @@ function handleStop(row) {
 
 /** 暂停执行*/
 function handlePause(row) {
+  ids.value = row.id || ids.value
+  idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要暂停"' + row.name + '"任务吗?')
+    .confirm('确认要暂停"' + idsn.value + '"任务吗?')
     .then(function () {
-      pauseJob(row.id).then(() => {
+      pauseJob(ids.value).then(() => {
         proxy.$modal.msgSuccess("任务已暂停");
       })
     })
@@ -285,10 +291,12 @@ function handlePause(row) {
 
 /** 恢复执行*/
 function handleResume(row) {
+  ids.value = row.id || ids.value
+  idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要恢复执行"' + row.name + '"任务吗?')
+    .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      resumeJob(row.id).then(() => {
+      resumeJob(ids.value).then(() => {
         proxy.$modal.msgSuccess("任务已恢复执行");
       })
     })

@@ -75,9 +75,9 @@
       </el-table-column>
       <el-table-column label="用例名称" width="200" align="center" prop="name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="类型" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable>
@@ -102,8 +102,7 @@
       <el-table-column label="操作" fixed="right" align="center" width="100">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
-              v-hasPermi="['tms:testcase:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['tms:testcase:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -120,8 +119,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
-      :addMethod="addTestCase" :updateMethod="updateTestCase" @submited="submited" @close="open = false">
+    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase" :addMethod="addTestCase"
+      :updateMethod="updateTestCase" @submited="submited" @close="open = false">
     </au-case>
 
     <!-- 导入对话框-->

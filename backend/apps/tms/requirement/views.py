@@ -18,8 +18,6 @@ class RequirementViewSet(CustomModelViewSet):
     """
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
-    create_serializer_class = RequirementCreateUpdateSerializer
-    update_serializer_class = RequirementCreateUpdateSerializer
     import_serializer_class = RequirementImportSerializer
     export_serializer_class = RequirementExportSerializer
     import_field_dict = RequirementImportSerializer.import_field_dict

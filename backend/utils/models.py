@@ -3,6 +3,7 @@
 import uuid
 from django.apps import apps
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 from application import settings
 
@@ -90,11 +91,7 @@ class CoreModel(models.Model):
 
 
 class AuditModel(CoreModel):
-    history = models.JSONField(
-        default=list,
-        verbose_name="操作日志",
-        help_text="操作日志"
-    )
+    history = HistoricalRecords(inherit=True)
 
     class Meta:
         abstract = True

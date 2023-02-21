@@ -260,15 +260,6 @@ function handleImport() {
   upload.open = true;
 };
 
-/** 下载模板操作 */
-function importTemplate() {
-  proxy.download(
-    "sms/protocol/importTemplate",
-    {},
-    `protocol_template_${new Date().getTime()}.xlsx`
-  );
-};
-
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(

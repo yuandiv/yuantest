@@ -54,10 +54,10 @@
                   form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">{{
-                  form.product_name
+                  form.product
                 }}</el-descriptions-item>
                 <el-descriptions-item label="父模块">{{
-                  form.parent_name
+                  form.parent
                 }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
                   form.creator_name

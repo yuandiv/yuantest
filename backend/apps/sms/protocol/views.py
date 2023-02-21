@@ -19,6 +19,10 @@ class ProtocolTestViewSet(CustomModelViewSet):
     """
     queryset = ProtocolTest.objects.all()
     serializer_class = ProtocolTestSerializer
+    import_serializer_class = ProtocolTestImportSerializer
+    export_serializer_class = ProtocolTestExportSerializer
+    import_field_dict = ProtocolTestImportSerializer.import_field_dict
+    export_field_label = ProtocolTestExportSerializer.export_field_label
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -32,8 +36,6 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
-    create_serializer_class = ProtocolTypeCreateUpdateSerializer
-    update_serializer_class = ProtocolTypeCreateUpdateSerializer
     import_serializer_class = ProtocolTypeImportSerializer
     export_serializer_class = ProtocolTypeExportSerializer
     import_field_dict = ProtocolTypeImportSerializer.import_field_dict
@@ -59,8 +61,6 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     """
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
-    create_serializer_class = ProtocolFieldCreateUpdateSerializer
-    update_serializer_class = ProtocolFieldCreateUpdateSerializer
     import_serializer_class = ProtocolFieldImportSerializer
     export_serializer_class = ProtocolFieldExportSerializer
     import_field_dict = ProtocolFieldImportSerializer.import_field_dict

@@ -18,8 +18,6 @@ class TestCaseViewSet(CustomModelViewSet):
     """
     queryset = TestCase.objects.all()
     serializer_class = TestCaseSerializer
-    create_serializer_class = TestCaseCreateUpdateSerializer
-    update_serializer_class = TestCaseCreateUpdateSerializer
     import_serializer_class = TestCaseImportSerializer
     export_serializer_class = TestCaseExportSerializer
     import_field_dict = TestCaseImportSerializer.import_field_dict

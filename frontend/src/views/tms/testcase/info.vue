@@ -109,10 +109,10 @@
                     form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">{{
-                    form.product_name
+                    form.product
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属模块">{{
-                    form.module_name
+                    form.module
                   }}</el-descriptions-item>
                   <el-descriptions-item label="用例类型">
                     <dict-tag :options="tms_tc_type" :value="form.type" />

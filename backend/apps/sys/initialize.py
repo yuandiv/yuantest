@@ -1779,7 +1779,7 @@ class Initialize(CoreInitialize):
                 "sort": 5,
                 "label": "失败",
                 "value": "4",
-                "tagType": "warning",
+                "tagType": "danger",
                 "tagClass": "",
                 "remark": "失败状态"
             },
@@ -1797,6 +1797,36 @@ class Initialize(CoreInitialize):
                 "tagType": "warning",
                 "tagClass": "",
                 "remark": "阻塞状态"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_status",
+                "sort": 7,
+                "label": "暂停",
+                "value": "6",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "暂停状态"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_status",
+                "sort": 8,
+                "label": "停止",
+                "value": "7",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "停止状态"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -3722,11 +3752,11 @@ class Initialize(CoreInitialize):
         self.save(Users, data, "用户表")
 
     def run(self):
-        # self.init_dict()
+        self.init_dict()
         # self.init_dept()
         # self.init_post()
         # self.init_config()
-        self.init_menu()
+        # self.init_menu()
         # self.init_role()
         # self.init_users()
 
