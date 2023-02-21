@@ -42,11 +42,8 @@
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.parent, form.parent_name)
-                                : []
-                        " :getOptions="listRequirement" @change="handleParentChanged" />
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :getOptions="listRequirement"
+                            @change="handleParentChanged" />
                     </el-form-item>
                 </el-col>
             </el-row>

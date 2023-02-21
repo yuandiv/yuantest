@@ -25,9 +25,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="影响版本" prop="version">
-            <y-select v-model="form.version" placeholder="请选择影响版本" :options="props.operType === 'update'
-              ? proxy.initOptions(form.version, form.version_name)
-              : []" :getOptions="listVersion" :params="queryParams" />
+            <y-select v-model="form.version" placeholder="请选择影响版本" :getOptions="listVersion" :params="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">

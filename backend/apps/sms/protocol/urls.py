@@ -10,6 +10,10 @@ router.register(r'type', ProtocolTypeViewSet)
 router.register(r'field', ProtocolFieldViewSet)
 
 urlpatterns = [
+    path('test/import',
+         ProtocolFieldViewSet.as_view({'get': 'import_data', 'post': 'import_data'})),
+    path('test/export',
+         ProtocolFieldViewSet.as_view({'post': 'export_data', })),
     path('type/treeselect',
          ProtocolTypeViewSet.as_view({'get': 'treeselect'})),
     path('type/import',

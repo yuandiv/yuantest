@@ -23,20 +23,14 @@
             <el-row :gutter="10">
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.product, form.product_name)
-                                : []
-                        " :getOptions="listProduct" @change="changeProductOptions" />
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+                            @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="所属模块" prop="module">
-                        <y-select v-model="form.module" placeholder="请选择所属模块" :options="
-                            props.operType === 'update'
-                                ? proxy.initOptions(form.module, form.module_name)
-                                : []
-                        " :getOptions="listModule" :params="queryParams" />
+                        <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule"
+                            :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
