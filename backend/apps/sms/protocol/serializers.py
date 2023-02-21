@@ -35,7 +35,6 @@ class ProtocolTestImportSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-
 class ProtocolTestExportSerializer(CustomModelSerializer):
     """
     协议表导出序列化器
@@ -120,6 +119,7 @@ class ProtocolFieldSerializer(CustomModelSerializer):
         model = ProtocolField
         fields = "__all__"
         read_only_fields = ["id"]
+
 
 class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     """

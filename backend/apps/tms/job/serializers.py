@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer, WritableModelSerializer
-from utils.field_util import BaseNameField, UserNameField, IPNameField
-from rest_framework import serializers, status
 from apps.tms.models import Job
-from apps.tms.testcase.serializers import TestCaseSerializer
+from utils.serializers import CustomModelSerializer
+from utils.relations import (BaseNameWritableRelatedField,
+                             UserNameWritableRelatedField, IPNameWritableRelatedField)
 
 
 class JobListSerializer(CustomModelSerializer):
@@ -17,26 +16,16 @@ class JobListSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class JobSerializer(WritableModelSerializer):
+class JobSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
-    tcs = TestCaseSerializer(many=True)
-    dut = IPNameField(read_only=True)
-    env = IPNameField(read_only=True)
-    product = BaseNameField(read_only=True)
-    owner = UserNameField(read_only=True)
+    product = BaseNameWritableRelatedField()
+    dut = IPNameWritableRelatedField()
+    env = IPNameWritableRelatedField()
+    owner = UserNameWritableRelatedField()
+    tcs = BaseNameWritableRelatedField(many=True)
 
-    class Meta:
-        model = Job
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class JobCreateSerializer(CustomModelSerializer):
-    """
-    执行日志-序列化器
-    """
     class Meta:
         model = Job
         fields = "__all__"

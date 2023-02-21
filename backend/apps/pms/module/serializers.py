@@ -5,10 +5,10 @@ from rest_framework import serializers
 from apps.pms.models import Module, Product
 from apps.tms.models import TestCase
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
-
 from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 
 
+class ModuleSerializer(CustomModelSerializer):
 
     """
     产品模块-查询序列化器
@@ -18,11 +18,11 @@ from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelate
         required=False, allow_empty=True, allow_null=True)
     owner = UserNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True)
+
     class Meta:
         model = Module
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 
 class ModuleTreeSelectSerializer(CustomModelSerializer):

@@ -2,7 +2,11 @@
 
 from rest_framework import serializers, status
 from apps.tms.models import Bug
-from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
+from utils.serializers import CustomModelSerializer
+from utils.relations import (
+    BaseNameWritableRelatedField, UserNameWritableRelatedField)
+
+
 class BugSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
@@ -18,7 +22,6 @@ class BugSerializer(CustomModelSerializer):
         model = Bug
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 
 class BugImportSerializer(CustomModelSerializer):
