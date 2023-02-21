@@ -62,21 +62,21 @@
             <el-row>
                 <el-col>
                     <el-form-item label="需求描述" prop="desc">
-                        <md-editor v-model="form.desc" placeholder="请输入需求描述" />
+                        <md-editor v-model="form.desc" editorId="reqDecs" placeholder="请输入需求描述" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col>
                     <el-form-item label="验收标准" prop="criteria">
-                        <md-editor v-model="form.criteria" placeholder="请输入验收标准" />
+                        <md-editor v-model="form.criteria" editorId="reqCriterria" placeholder="请输入验收标准" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col>
                     <el-form-item label="备注" prop="remark">
-                        <md-editor v-model="form.remark" placeholder="请输入备注信息" />
+                        <md-editor v-model="form.remark" editorId="reqRemark" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>
