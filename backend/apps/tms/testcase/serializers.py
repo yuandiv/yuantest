@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from utils.serializers import CustomModelSerializer
 from utils.relations import BaseNameWritableRelatedField
 from apps.pms.models import Product, Module
@@ -19,7 +18,6 @@ class TestCaseSerializer(CustomModelSerializer):
         model = TestCase
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 class TestCaseTreeSelectSerializer(CustomModelSerializer):
     """

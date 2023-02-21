@@ -11,6 +11,7 @@ class ProtocolTestSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
+
     field = BaseNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True)
 
@@ -32,6 +33,7 @@ class ProtocolTestImportSerializer(CustomModelSerializer):
         model = ProtocolTest
         fields = "__all__"
         read_only_fields = ["id"]
+
 
 
 class ProtocolTestExportSerializer(CustomModelSerializer):
@@ -118,7 +120,6 @@ class ProtocolFieldSerializer(CustomModelSerializer):
         model = ProtocolField
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 class ProtocolFieldTreeSelectSerializer(CustomModelSerializer):
     """

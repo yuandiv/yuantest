@@ -19,7 +19,7 @@ class ProtocolTestViewSet(CustomModelViewSet):
     """
     queryset = ProtocolTest.objects.all()
     serializer_class = ProtocolTestSerializer
-    import_serializer_class = ProtocolTestImportSerializer
+	import_serializer_class = ProtocolTestImportSerializer
     export_serializer_class = ProtocolTestExportSerializer
     import_field_dict = ProtocolTestImportSerializer.import_field_dict
     export_field_label = ProtocolTestExportSerializer.export_field_label

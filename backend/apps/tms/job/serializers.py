@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from utils.serializers import CustomModelSerializer, WritableModelSerializer
+from utils.field_util import BaseNameField, UserNameField, IPNameField
 from rest_framework import serializers, status
 from apps.tms.models import Job
 from apps.tms.testcase.serializers import TestCaseSerializer
@@ -16,15 +17,15 @@ class JobListSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class JobSerializer(CustomModelSerializer):
+class JobSerializer(WritableModelSerializer):
     """
     执行日志-序列化器
     """
     tcs = TestCaseSerializer(many=True)
-    dut_ip = serializers.CharField(source='dut.ip')
-    env_ip = serializers.CharField(source='env.ip')
-    product_name = serializers.CharField(source='product.name')
-    owner_name = serializers.CharField(source='owner.name')
+    dut = IPNameField(read_only=True)
+    env = IPNameField(read_only=True)
+    product = BaseNameField(read_only=True)
+    owner = UserNameField(read_only=True)
 
     class Meta:
         model = Job
@@ -32,7 +33,7 @@ class JobSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class JobCreateUpdateSerializer(CustomModelSerializer):
+class JobCreateSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """

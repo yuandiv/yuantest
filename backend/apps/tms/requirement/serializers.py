@@ -26,6 +26,7 @@ class RequirementSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
+
 class RequirementImportSerializer(CustomModelSerializer):
     """
     产品导入序列化器

@@ -94,8 +94,8 @@
                     <dict-tag :options="pms_req_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
-                :show-overflow-tooltip="true" />
+            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable :show-overflow-tooltip="true" />
+
             <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
                 :show-overflow-tooltip="true" />
             <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable

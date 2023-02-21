@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
 from utils.relations import UserNameWritableRelatedField
 from rest_framework import serializers, status
 from apps.pms.models import Product
@@ -17,6 +16,7 @@ class ProductSerializer(CustomModelSerializer):
         model = Product
         fields = "__all__"
         read_only_fields = ["id"]
+
 
 
 class ProductImportSerializer(CustomModelSerializer):
