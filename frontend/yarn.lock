@@ -401,10 +401,10 @@
   dependencies:
     vue-demi "*"
 
-"@wangeditor/basic-modules@^1.1.6":
-  version "1.1.6"
-  resolved "https://registry.npmjs.org/@wangeditor/basic-modules/-/basic-modules-1.1.6.tgz"
-  integrity sha512-wckcFm/kEAHpTn7dTmN0+7POFoygqt9bZdNHJUkdKObXtAerml8RdjrkHRcwJFCkSELbrNK63fvkwS0+FsabfA==
+"@wangeditor/basic-modules@^1.1.7":
+  version "1.1.7"
+  resolved "https://registry.npmmirror.com/@wangeditor/basic-modules/-/basic-modules-1.1.7.tgz#a9c3ccf4ef53332f29550d59d3676e15f395946f"
+  integrity sha512-cY9CPkLJaqF05STqfpZKWG4LpxTMeGSIIF1fHvfm/mz+JXatCagjdkbxdikOuKYlxDdeqvOeBmsUBItufDLXZg==
   dependencies:
     is-url "^1.2.4"
 
@@ -415,10 +415,10 @@
   dependencies:
     prismjs "^1.23.0"
 
-"@wangeditor/core@^1.1.17":
-  version "1.1.17"
-  resolved "https://registry.npmjs.org/@wangeditor/core/-/core-1.1.17.tgz"
-  integrity sha512-u0jThy5qrpZo969LNykhb2fpHxEO6p3eKIeouZVnWpA2k9WjbOwtG35bmsUSQhjI5eb316t0ijJhaO4aDfwpuw==
+"@wangeditor/core@^1.1.19":
+  version "1.1.19"
+  resolved "https://registry.npmmirror.com/@wangeditor/core/-/core-1.1.19.tgz#f9155f7fd92d03cb1982405b3b82e54c31f1c2b0"
+  integrity sha512-KevkB47+7GhVszyYF2pKGKtCSj/YzmClsD03C3zTt+9SR2XWT5T0e3yQqg8baZpcMvkjs1D8Dv4fk8ok/UaS2Q==
   dependencies:
     "@types/event-emitter" "^0.3.3"
     event-emitter "^0.3.5"
@@ -429,19 +429,19 @@
 
 "@wangeditor/editor-for-vue@^5.1.12":
   version "5.1.12"
-  resolved "https://registry.npmjs.org/@wangeditor/editor-for-vue/-/editor-for-vue-5.1.12.tgz"
+  resolved "https://registry.npmmirror.com/@wangeditor/editor-for-vue/-/editor-for-vue-5.1.12.tgz#f7d5f239b39cdfc01d31151488de8443fe6edc64"
   integrity sha512-0Ds3D8I+xnpNWezAeO7HmPRgTfUxHLMd9JKcIw+QzvSmhC5xUHbpCcLU+KLmeBKTR/zffnS5GQo6qi3GhTMJWQ==
 
-"@wangeditor/editor@^5.1.18":
-  version "5.1.21"
-  resolved "https://registry.npmjs.org/@wangeditor/editor/-/editor-5.1.21.tgz"
-  integrity sha512-fGMWXA3w/i72lRFvScQ/CaEiWE5nGlAzej6R33vOhJCArQZk8EMgCVEGh+jiqKA900NeXDTXRW+4mfuYjGv1ow==
+"@wangeditor/editor@^5.1.23":
+  version "5.1.23"
+  resolved "https://registry.npmmirror.com/@wangeditor/editor/-/editor-5.1.23.tgz#c9d2007b7cb0ceef6b72692b4ee87b01ee2367b3"
+  integrity sha512-0RxfeVTuK1tktUaPROnCoFfaHVJpRAIE2zdS0mpP+vq1axVQpLjM8+fCvKzqYIkH0Pg+C+44hJpe3VVroSkEuQ==
   dependencies:
     "@uppy/core" "^2.1.1"
     "@uppy/xhr-upload" "^2.0.3"
-    "@wangeditor/basic-modules" "^1.1.6"
+    "@wangeditor/basic-modules" "^1.1.7"
     "@wangeditor/code-highlight" "^1.0.3"
-    "@wangeditor/core" "^1.1.17"
+    "@wangeditor/core" "^1.1.19"
     "@wangeditor/list-module" "^1.0.5"
     "@wangeditor/table-module" "^1.1.4"
     "@wangeditor/upload-image-module" "^1.0.2"

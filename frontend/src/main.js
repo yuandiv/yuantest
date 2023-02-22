@@ -40,12 +40,14 @@ import YTreeSelect from '@/components/YTreeSelect'
 // 字典标签组件
 import DictTag from '@/components/DictTag'
 // 文本编辑器组件
+import BaseEditor from "@/components/BaseEditor"
+// Markdown编辑器组件
 import MdEditor from "@/components/MdEditor"
-// 文本编辑器组件
+// 对话框组件
 import YDialog from "@/components/YDialog"
-// 文本编辑器组件
+// 选择框组件
 import YSelect from "@/components/YSelect"
-// 文本编辑器组件
+// 按钮组件
 import YRadio from "@/components/YRadio"
 // 文件导入组件
 import YImport from "@/components/YImport"
@@ -72,6 +74,7 @@ app.component('Pagination', Pagination)
 app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
+app.component('BaseEditor', BaseEditor)
 app.component('MdEditor', MdEditor)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
