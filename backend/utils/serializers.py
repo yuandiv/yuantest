@@ -68,8 +68,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             if hasattr(self.instance, self.modifier_field_id):
                 setattr(self.instance, self.modifier_field_id,
                         self.get_request_user_id())
-                if (validated_data.get('history') != None):
-                    validated_data['history'].append(self.set_history())
+
         return super().update(instance, validated_data)
 
     def get_request_username(self):
@@ -87,22 +86,16 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             return getattr(self.request.user, 'id', None)
         return None
 
-    def get_diffs(self, ori_data: dict, new_data: dict):
-        return [(k, (v, new_data.get(k))) for k, v in ori_data.items() if (str(v).replace('UUID', '').replace(
-            '(', '').replace(')', '') != (str(new_data.get(k)).replace('UUID', '').replace('(', '').replace(')', '')))]
-
-    def set_history(self):
+    def gen_change_info(self):
         sub_content = []
-        ori_data = self.data
-        new_data = self.request.data
-
-        diffs = self.get_diffs(ori_data, new_data)
-        for field, changes in diffs:
+        new_record = self.instance.history.first()
+        old_record = new_record.prev_record
+        delta = new_record.diff_against(old_record)
+        for change in delta.changes:
             sub_content.append(
-                f'修改了 "{self.get_fields()[field].label}"，旧值为 "{changes[0]}"，新值为 "{changes[1]}"。')
-
+                f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
         content = {
-            "title": '%s，由 %s 修改' % (str(new_data['update_time']), str(new_data['modifier_name'])),
+            "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
             "content": sub_content,
         }
         return content
