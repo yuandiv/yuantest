@@ -1,31 +1,14 @@
 <template>
   <div class="top-right-btn" :style="style">
     <el-row>
-      <el-tooltip class="item" effect="dark" v-if="search" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top">
+      <el-tooltip class="item" effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top" v-if="search">
         <el-button circle icon="Search" @click="toggleSearch()" />
       </el-tooltip>
-      <el-tooltip class="item" effect="dark" v-if="refresh" content="刷新" placement="top">
-        <el-button circle icon="Refresh" @click="toggleRefresh()" />
+      <el-tooltip class="item" effect="dark" content="刷新" placement="top">
+        <el-button circle icon="Refresh" @click="refresh()" />
       </el-tooltip>
-      <el-tooltip class="item" effect="dark" v-if="columns" content="显隐列" placement="top">
+      <el-tooltip class="item" effect="dark" content="显隐列" placement="top" v-if="columns">
         <el-button circle icon="Menu" @click="showColumn()" />
-      </el-tooltip>
-      <el-tooltip class="item" effect="dark" v-if="versions" content="版本" placement="top">
-        <el-dropdown class="el-button" trigger="click">
-          <span>
-            #1<el-icon><arrow-down /></el-icon>
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item>#1</el-dropdown-item>
-              <el-dropdown-item>#1</el-dropdown-item>
-              <el-dropdown-item>#1</el-dropdown-item>
-              <el-dropdown-item>#1</el-dropdown-item>
-              <el-dropdown-item>#1</el-dropdown-item>
-              <el-dropdown-item>#1</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
       </el-tooltip>
     </el-row>
     <el-dialog :title="title" v-model="open" append-to-body>
@@ -40,19 +23,12 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-  search: {
-    type: Boolean,
-    default: true,
-  },
   columns: {
     type: Array,
   },
-  refresh: {
+  search: {
     type: Boolean,
     default: true,
-  },
-  versions: {
-    type: Array,
   },
   gutter: {
     type: Number,
@@ -83,7 +59,7 @@ function toggleSearch() {
 }
 
 // 刷新
-function toggleRefresh() {
+function refresh() {
   emits("queryTable");
 }
 
