@@ -32,3 +32,11 @@ class ModuleViewSet(CustomModelViewSet):
             queryset, many=True, request=request)
         data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def history(self, request, *args, **kwargs):
+        m = Module.objects.get(id=request.query_params['id'])
+        queryset = m.history.all().reverse()
+        data = ModuleSerializer(
+            queryset, many=True, request=self.request).data
+        return JsonResponse(data=data, msg="获取成功")

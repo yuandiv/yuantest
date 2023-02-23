@@ -51,3 +51,12 @@ export function treeselect(query) {
     params: query
   })
 }
+
+// 查询模块历史详细
+export function getHistory(query) {
+  return request({
+    url: `/pms/module/history/`,
+    method: 'get',
+    params: query
+  })
+}

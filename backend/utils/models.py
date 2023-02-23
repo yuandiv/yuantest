@@ -91,7 +91,18 @@ class CoreModel(models.Model):
 
 
 class AuditModel(CoreModel):
-    history = HistoricalRecords(inherit=True)
+    history = HistoricalRecords(
+        inherit=True, excluded_fields=['changes'])
+    prefix = models.IntegerField(
+        default=0,
+        verbose_name="版本序号",
+        help_text="版本序号"
+    )
+    # changes = models.JSONField(
+    #     default=list,
+    #     verbose_name="更新记录",
+    #     help_text="更新记录"
+    # )
 
     class Meta:
         abstract = True

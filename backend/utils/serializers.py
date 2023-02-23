@@ -68,8 +68,28 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             if hasattr(self.instance, self.modifier_field_id):
                 setattr(self.instance, self.modifier_field_id,
                         self.get_request_user_id())
-
+                if isinstance(validated_data.get('prefix'), int):
+                    validated_data['prefix'] += 1
         return super().update(instance, validated_data)
+
+    # 记录每次更新情况
+    def update_changes(self, validated_data):
+        if isinstance(validated_data.get('changes'), list):
+            sub_content = []
+            new_record = self.instance.history.first()
+            old_record = new_record.prev_record
+            delta = new_record.diff_against(
+                old_record, excluded_fields=['changes'])
+            for change in delta.changes:
+                sub_content.append(
+                    f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
+            content = {
+                "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
+                "content": sub_content,
+            }
+            validated_data['changes'].append(content)
+            super().update(self.instance, validated_data)
+        return self.instance
 
     def get_request_username(self):
         if getattr(self.request, 'user', None):
@@ -85,20 +105,6 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         if getattr(self.request, 'user', None):
             return getattr(self.request.user, 'id', None)
         return None
-
-    def gen_change_info(self):
-        sub_content = []
-        new_record = self.instance.history.first()
-        old_record = new_record.prev_record
-        delta = new_record.diff_against(old_record)
-        for change in delta.changes:
-            sub_content.append(
-                f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
-        content = {
-            "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
-            "content": sub_content,
-        }
-        return content
 
     @ cached_property
     def fields(self):

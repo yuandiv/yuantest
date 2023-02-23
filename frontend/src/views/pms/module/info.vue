@@ -12,6 +12,23 @@
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:delete']">删除
         </el-button>
       </el-col>
+      <div class="top-right-btn">
+        <el-row>
+          <el-tooltip class="item" effect="dark" content="版本" placement="top">
+            <el-dropdown @command="handleCommand" class="el-button" max-height="300px" trigger="click">
+              <span>
+                #{{ form.prefix }}<el-icon><arrow-down /></el-icon>
+              </span>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item :command="history" v-for="(history, index) in historys">#{{ index
+                  }}</el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+          </el-tooltip>
+        </el-row>
+      </div>
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
@@ -27,21 +44,6 @@
             {{ form.remark }}
           </div>
         </el-card>
-        <br />
-        <el-card>
-          <div class="card-header">
-            <h4><strong>操作记录</strong></h4>
-          </div>
-          <div class="card-body">
-            <el-collapse>
-              <el-collapse-item v-for="record in form.history" :title=record.title>
-                <li v-for="sub in record.content">
-                  {{ sub }}
-                </li>
-              </el-collapse-item>
-            </el-collapse>
-          </div>
-        </el-card>
       </el-col>
 
       <!-- 右侧属性展示 -->
@@ -54,14 +56,16 @@
                   form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">
-                   <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                      class="link-type">
-                      <span>{{ form.product.label }}</span>
-                    </router-link>
+                  <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
+                    class="link-type">
+                    <span>{{ form.product.label }}</span>
+                  </router-link>
                 </el-descriptions-item>
-                <el-descriptions-item label="父模块">{{
-                  form.parent
-                }}</el-descriptions-item>
+                <el-descriptions-item label="父模块">
+                  <router-link v-if="form.parent" :to="'/pms/product-info/index/' + form.parent.value" class="link-type">
+                    <span>{{ form.parent.label }}</span>
+                  </router-link>
+                </el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
                   form.creator_name
                 }}</el-descriptions-item>
@@ -101,7 +105,7 @@
 </template>
 
 <script setup name="ModuleInfo">
-import { getModule, updateModule, delModule } from "@/api/pms/module";
+import { getModule, getHistory, updateModule, delModule } from "@/api/pms/module";
 import ReqCard from "@/views/tms/requirement/components/ReqCard";
 import AuMod from "./components/AuMod";
 
@@ -114,6 +118,7 @@ const title = ref("");
 const operType = ref("update");
 const loading = ref(true);
 const activeName = ref("1");
+const historys = ref([]);
 
 const data = reactive({
   form: {},
@@ -127,6 +132,13 @@ function getInfo() {
     form.value = res.data;
     loading.value = false;
   });
+  getHistory({ id: id }).then((res) => {
+    historys.value = res.data
+  });
+}
+
+function handleCommand(command) {
+  form.value = command
 }
 
 /** 返回按钮操作 */
