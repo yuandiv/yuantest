@@ -134,13 +134,12 @@
 
     <!-- 用例执行对话框 -->
     <manual :id="id" v-model="openManual" :title="title" :updateJob="updateJob" :getJobLog="getJobLog"
-      :listJobLog="listJobLog" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob"
-      @submited="submited" @close="openManual = false">
+      :listJobLog="listJobLog" :updateJobLog="updateJobLog" :updateExecutionJob="updateExecutionJob" @submited="submited"
+      @close="openManual = false">
     </manual>
 
     <!-- 用例执行历史对话框 -->
-    <history :id="id" v-model="openHistory" :title="title" :listTestRecord="listTestRecord"
-      @close="openHistory = false">
+    <history :id="id" v-model="openHistory" :title="title" :listTestRecord="listTestRecord" @close="openHistory = false">
     </history>
 
     <!-- 用例执行对话框 -->
@@ -151,8 +150,7 @@
     <!-- 用例日志详情展示 -->
     <el-dialog title="执行日志" v-model="open" width="1000px" @close="open = false" append-to-body>
       <el-form :model="form" label-width="100px">
-        <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
-          type="textarea" />
+        <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail" type="textarea" />
       </el-form>
     </el-dialog>
   </div>
@@ -327,7 +325,7 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "tms/joblog/export",
+    "tms/joblog/export/",
     {
       ids,
     },

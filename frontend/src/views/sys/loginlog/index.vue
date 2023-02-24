@@ -200,7 +200,7 @@ function handleUnlock() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sys/loginlog/export",
+    "sys/loginlog/export/",
     {
       ids,
     },

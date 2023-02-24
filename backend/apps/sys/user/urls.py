@@ -17,8 +17,6 @@ urlpatterns = [
          UserViewSet.as_view({'put': 'reset_password'})),
     path('get_info', UserViewSet.as_view({'get': 'get_info'})),
     path('update_info', UserViewSet.as_view({'put': 'update_info'})),
-    path('export', UserViewSet.as_view({'post': 'export', })),
-    path('import', UserViewSet.as_view({'get': 'import', 'post': 'import'})),
     path('get_related', UserViewSet.as_view({'get': 'get_related'})),
     path('get_unrelated', UserViewSet.as_view(
         {'get': 'get_unrelated'})),

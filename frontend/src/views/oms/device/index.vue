@@ -90,8 +90,7 @@
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:device:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['oms:device:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -151,7 +150,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/oms/device/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/oms/device/import/",
 });
 
 const columns = ref([
@@ -233,7 +232,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "oms/device/export",
+    "oms/device/export/",
     {
       ids,
     },

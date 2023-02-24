@@ -270,7 +270,7 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sys/dict/type/export",
+    "sys/dict/type/export/",
     {
       ids,
     },

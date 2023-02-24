@@ -69,8 +69,8 @@
       </el-table-column>
       <el-table-column label="IP地址" align="center" prop="ip" :show-overflow-tooltip="true" v-if="columns[4].visible"
         sortable />
-      <el-table-column label="请求浏览器" align="center" prop="browser" :show-overflow-tooltip="true"
-        v-if="columns[5].visible" sortable />
+      <el-table-column label="请求浏览器" align="center" prop="browser" :show-overflow-tooltip="true" v-if="columns[5].visible"
+        sortable />
       <el-table-column label="响应码" align="center" prop="code" :show-overflow-tooltip="true" v-if="columns[6].visible"
         sortable />
       <el-table-column label="返回消息" align="center" prop="result" :show-overflow-tooltip="true" v-if="columns[7].visible"
@@ -273,7 +273,7 @@ function handleClean() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sys/operlog/export",
+    "sys/operlog/export/",
     {
       ids,
     },

@@ -159,7 +159,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import/",
 });
 
 // 列显隐信息
@@ -247,7 +247,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sms/protocol/field/export",
+    "sms/protocol/field/export/",
     {
       ids,
     },

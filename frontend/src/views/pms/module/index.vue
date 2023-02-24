@@ -144,7 +144,7 @@ const moduleList = ref([]);
 const upload = reactive({
   open: false,
   title: "",
-  url: import.meta.env.VITE_APP_BASE_API + "/pms/module/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/pms/module/import/",
   temp_url: 'media/files/b/5/b572b9ad48c3fe0404fcf09fb0edd021.xlsx',
   temp_name: '模块导入模板'
 });
@@ -228,7 +228,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "pms/module/export",
+    "pms/module/export/",
     {
       ids,
     },

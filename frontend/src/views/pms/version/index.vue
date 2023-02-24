@@ -139,7 +139,7 @@ const versionList = ref([]);
 const upload = reactive({
   open: false,
   title: "",
-  url: import.meta.env.VITE_APP_BASE_API + "/pms/version/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/pms/version/import/",
   temp_url: 'media/files/d/a/da53a6b2465807c71ae7dbe27ee5ab93.xlsx',
   temp_name: '版本导入模板'
 });
@@ -223,7 +223,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "pms/version/export",
+    "pms/version/export/",
     {
       ids,
     },

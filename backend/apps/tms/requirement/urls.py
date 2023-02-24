@@ -10,8 +10,5 @@ router.register(r'', RequirementViewSet)
 urlpatterns = [
     path('<str:pk>/change_status',
          RequirementViewSet.as_view({'put': 'change_status'})),
-    path('import', RequirementViewSet.as_view(
-        {'get': 'import_data', 'post': 'import_data'})),
-    path('export', RequirementViewSet.as_view({'post': 'export_data', })),
 ]
 urlpatterns += router.urls

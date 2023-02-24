@@ -145,7 +145,7 @@ const productList = ref([]);
 const upload = reactive({
   open: false,
   title: "",
-  url: import.meta.env.VITE_APP_BASE_API + "/pms/product/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/pms/product/import/",
   temp_url: 'media/files/5/8/581b061048df5921bc0ac935a3d1dcf1.xlsx',
   temp_name: '产品导入模板'
 });
@@ -228,7 +228,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "pms/product/export",
+    "pms/product/export//",
     {
       ids,
     },

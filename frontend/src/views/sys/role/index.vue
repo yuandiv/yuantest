@@ -290,7 +290,7 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sys/role/export",
+    "sys/role/export/",
     {
       ids,
     },

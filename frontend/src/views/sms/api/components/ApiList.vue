@@ -158,7 +158,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import/",
 });
 
 // 列显隐信息
@@ -263,7 +263,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "/sms/protocol/type/export",
+    "/sms/protocol/type/export/",
     {
       ids,
     },

@@ -37,6 +37,7 @@ class ImportSerializerMixin:
     import_serializer_class = None
 
     @transaction.atomic  # Django 事务,防止出错
+    @action(methods=['GET', 'POST'], detail=False, url_path='import')
     def import_data(self, request: Request, *args, **kwargs):
         """
         导入模板
@@ -102,6 +103,7 @@ class ExportSerializerMixin:
     # 导出序列化器
     export_serializer_class = None
 
+    @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
         """
         导出功能

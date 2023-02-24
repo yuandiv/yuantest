@@ -94,7 +94,8 @@
                     <dict-tag :options="pms_req_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable :show-overflow-tooltip="true" />
+            <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
+                :show-overflow-tooltip="true" />
 
             <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
                 :show-overflow-tooltip="true" />
@@ -216,7 +217,7 @@ const upload = reactive({
     // 弹出层标题
     title: "",
     // 上传的地址
-    url: import.meta.env.VITE_APP_BASE_API + "/tms/requirement/import",
+    url: import.meta.env.VITE_APP_BASE_API + "/tms/requirement/import/",
 });
 
 const columns = ref([
@@ -307,7 +308,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
     proxy.download(
-        "tms/requirement/export",
+        "tms/requirement/export/",
         {
             ids,
         },

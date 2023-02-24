@@ -271,7 +271,7 @@ function handleDelete(row) {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "sys/config/export",
+    "sys/config/export/",
     {
       ids,
     },

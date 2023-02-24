@@ -183,7 +183,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/tms/bug/import",
+  url: import.meta.env.VITE_APP_BASE_API + "/tms/bug/import/",
 });
 
 const columns = ref([
@@ -274,7 +274,7 @@ function handleImport() {
 /** 导出按钮操作 */
 function handleExport() {
   proxy.download(
-    "tms/bug/export",
+    "tms/bug/export/",
     {
       ids,
     },
