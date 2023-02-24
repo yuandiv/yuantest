@@ -19,10 +19,10 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
-    import_serializer_class = ModuleImportSerializer
-    export_serializer_class = ModuleExportSerializer
-    import_field_dict = ModuleImportSerializer.import_field_dict
-    export_field_label = ModuleExportSerializer.export_field_label
+    # import_serializer_class = ModuleImportSerializer
+    # export_serializer_class = ModuleExportSerializer
+    # import_field_dict = ModuleImportSerializer.import_field_dict
+    # export_field_label = ModuleExportSerializer.export_field_label
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):

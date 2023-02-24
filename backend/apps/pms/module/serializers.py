@@ -51,35 +51,35 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class ModuleImportSerializer(CustomModelSerializer):
-    """
-    模块导入序列化器
-    """
-    import_field_dict = {'name': '模块名称',
-                         'product': '产品名称', 'status': '状态', 'remark': '备注'}
+# class ModuleImportSerializer(CustomModelSerializer):
+#     """
+#     模块导入序列化器
+#     """
+#     import_field_dict = {'name': '模块名称',
+#                          'product': '产品名称', 'status': '状态', 'remark': '备注'}
 
-    def run_validation(self, data={}):
-        if type(data) is dict:
-            data['product'] = Product.objects.filter(
-                name=data['product']).values_list('id', flat=True)[0]
-        return super().run_validation(data)
+#     def run_validation(self, data={}):
+#         if type(data) is dict:
+#             data['product'] = Product.objects.filter(
+#                 name=data['product']).values_list('id', flat=True)[0]
+#         return super().run_validation(data)
 
-    class Meta:
-        model = Module
-        fields = "__all__"
-        read_only_fields = ["id"]
+#     class Meta:
+#         model = Module
+#         fields = "__all__"
+#         read_only_fields = ["id"]
 
 
-class ModuleExportSerializer(CustomModelSerializer):
-    """
-    模块导出序列化器
-    """
-    export_field_label = ['模块名称', '产品名称', '状态', '负责人', '创建时间', '备注']
+# class ModuleExportSerializer(CustomModelSerializer):
+#     """
+#     模块导出序列化器
+#     """
+#     export_field_label = ['模块名称', '产品名称', '状态', '负责人', '创建时间', '备注']
 
-    product_name = serializers.CharField(source="product.name", read_only=True)
-    owner_name = serializers.CharField(source="owner.username", read_only=True)
+#     product_name = serializers.CharField(source="product.name", read_only=True)
+#     owner_name = serializers.CharField(source="owner.username", read_only=True)
 
-    class Meta:
-        model = Module
-        fields = ('name', 'product_name', 'status',
-                  'owner_name', 'create_time', 'remark')
+#     class Meta:
+#         model = Module
+#         fields = ('name', 'product_name', 'status',
+#                   'owner_name', 'create_time', 'remark')

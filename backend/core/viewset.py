@@ -33,10 +33,14 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
     search_fields = ()
     filter_class = None
     filter_fields = '__all__'
-    import_field_dict = {}
-    export_field_label = []
     extra_filter_backends = [DataLevelPermissionsFilter]
     retrieve_serializer_class = None
+    import_resources = None
+    import_field_dict = {}
+    import_serializer_class = None
+    export_resources = None
+    export_field_label = []
+    export_serializer_class = None
     # permission_classes = [CustomPermission]  # TODO：待完善
 
     def filter_queryset(self, queryset):

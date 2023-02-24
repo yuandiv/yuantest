@@ -11,6 +11,7 @@ from rest_framework.request import Request
 from core.import_export import import_to_data
 from core.request import get_verbose_name
 from core.response import JsonResponse
+from import_export import resources
 
 
 class HistoryModelMixin:
@@ -35,6 +36,8 @@ class ImportSerializerMixin:
     import_field_dict = {}
     # 导入序列化器
     import_serializer_class = None
+    # ModelResource模型
+    import_resources = None
 
     @transaction.atomic  # Django 事务,防止出错
     @action(methods=['GET', 'POST'], detail=False, url_path='import')
@@ -102,6 +105,8 @@ class ExportSerializerMixin:
     export_field_label = []
     # 导出序列化器
     export_serializer_class = None
+    # ModelResource模型
+    export_resources = None
 
     @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
@@ -112,31 +117,54 @@ class ExportSerializerMixin:
         :param kwargs:
         :return:
         """
-        assert self.export_field_label, (
-            "'%s' 请配置对应的导出模板字段。"
-            % self.__class__.__name__
-        )
-        # 如果el-table存在筛选项,则只导出筛选项,否则导出所有内容
+
+        # 如果el-table存在筛选项，则只导出筛选项,否则导出所有内容
         ids = request.data['ids[_value]'].split(',')
         queryset = self.filter_queryset(self.get_queryset()) if (
             ids == ['']) else self.filter_queryset(self.get_queryset().filter(id__in=list(map(str, ids))))
-        data = self.export_serializer_class(queryset, many=True).data
-        # 导出excel 表
-        response = HttpResponse(content_type='application/msexcel')
-        response['Access-Control-Expose-Headers'] = f'Content-Disposition'
-        response['Content-Disposition'] = f'attachment;filename={quote(str(f"导出{get_verbose_name(queryset)}.xlsx"))}'
-        wb = Workbook()
-        ws = wb.active
-        row = get_column_letter(len(self.export_field_label) + 1)
-        column = 1
-        ws.append(['序号', *self.export_field_label])
-        for index, results in enumerate(data):
-            ws.append([index + 1, *list(results.values())])
-            column += 1
-        tab = Table(displayName="Table2", ref=f"A1:{row}{column}")  # 名称管理器
-        style = TableStyleInfo(name='TableStyleLight11', showFirstColumn=True,
-                               showLastColumn=True, showRowStripes=True, showColumnStripes=True)
-        tab.tableStyleInfo = style
-        ws.add_table(tab)
-        wb.save(response)
+
+        if (self.export_serializer_class):
+            assert self.export_field_label, (
+                "'%s' 请配置对应的导出模板字段。"
+                % self.__class__.__name__
+            )
+            data = self.export_serializer_class(queryset, many=True).data
+            # 导出excel 表
+            response = HttpResponse(content_type='application/msexcel')
+            response['Access-Control-Expose-Headers'] = f'Content-Disposition'
+            response['Content-Disposition'] = f'attachment;filename={quote(str(f"导出{get_verbose_name(queryset)}.xlsx"))}'
+            wb = Workbook()
+            ws = wb.active
+            row = get_column_letter(len(self.export_field_label) + 1)
+            column = 1
+            ws.append(['序号', *self.export_field_label])
+            for index, results in enumerate(data):
+                ws.append([index + 1, *list(results.values())])
+                column += 1
+            tab = Table(displayName="Table2", ref=f"A1:{row}{column}")  # 名称管理器
+            style = TableStyleInfo(name='TableStyleLight11', showFirstColumn=True,
+                                   showLastColumn=True, showRowStripes=True, showColumnStripes=True)
+            tab.tableStyleInfo = style
+            ws.add_table(tab)
+            wb.save(response)
+            return response
+        else:
+            dataset = self.export_resources().export() if self.export_resources else resources.modelresource_factory(
+                model=queryset.model)().export()
+            file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
+            # return self.export_to_csv(dataset, file_name)
+            res = dataset.json
+            return JsonResponse(data=res, msg='导出成功')
+
+    # 导出到CSV视图
+    def export_to_csv(self, dataset, file_name):
+        response = HttpResponse(dataset.csv, content_type='text/csv')
+        response['Content-Disposition'] = f'attachment; filename="{file_name}.csv"'
+        return response
+
+    # 导出到Excel视图
+    def export_to_excel(self, dataset, file_name):
+        response = HttpResponse(
+            dataset.xls, content_type='application/vnd.ms-excel')
+        response['Content-Disposition'] = f'attachment; filename="{file_name}.xls"'
         return response
