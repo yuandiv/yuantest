@@ -58,8 +58,7 @@
         </template>
       </el-table-column>
       <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
-      <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" />
+      <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
       <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true" v-if="columns[2].visible">
         <template #default="scope">
           <router-link :to="'/sys/dict-data/index/' + scope.row.id" class="link-type">
@@ -72,8 +71,7 @@
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"
-        v-if="columns[4].visible" />
+      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" v-if="columns[4].visible" />
       <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[5].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -110,7 +108,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <md-editor v-model="form.remark" placeholder="请输入备注信息" />
+          <base-editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

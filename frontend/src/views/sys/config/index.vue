@@ -58,8 +58,7 @@
         </template>
       </el-table-column>
       <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
-      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" />
+      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
       <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="参数键值" align="center" prop="value" v-if="columns[3].visible" />
       <el-table-column label="系统内置" align="center" prop="type" v-if="columns[4].visible">
@@ -67,8 +66,7 @@
           <dict-tag :options="sys_yes_no" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"
-        v-if="columns[5].visible" />
+      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" v-if="columns[5].visible" />
       <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -109,7 +107,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <md-editor v-model="form.remark" placeholder="请输入备注信息" />
+          <base-editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

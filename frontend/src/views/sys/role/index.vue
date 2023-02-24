@@ -131,7 +131,7 @@
             :props="{ label: 'label', children: 'children' }"></el-tree>
         </el-form-item>
         <el-form-item label="备注">
-          <md-editor v-model="form.remark" placeholder="请输入备注信息" />
+          <base-editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

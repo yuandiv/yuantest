@@ -41,8 +41,7 @@
         </template>
       </el-table-column>
       <el-table-column label="编号" width="300" align="center" key="id" prop="id" v-if="columns[0].visible" />
-      <el-table-column label="公告标题" align="center" prop="title" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" />
+      <el-table-column label="公告标题" align="center" prop="title" :show-overflow-tooltip="true" v-if="columns[1].visible" />
       <el-table-column label="公告类型" align="center" prop="type" v-if="columns[2].visible">
         <template #default="scope">
           <dict-tag :options="sys_notice_type" :value="scope.row.type" />
@@ -103,7 +102,7 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="内容">
-              <md-editor v-model="form.remark" placeholder="请输入公告内容" />
+              <base-editor v-model="form.remark" placeholder="请输入公告内容" />
             </el-form-item>
           </el-col>
         </el-row>
