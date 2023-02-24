@@ -132,7 +132,7 @@ function getInfo() {
     form.value = res.data;
     loading.value = false;
   });
-  getHistory({ id: id }).then((res) => {
+  getHistory(id).then((res) => {
     historys.value = res.data
   });
 }

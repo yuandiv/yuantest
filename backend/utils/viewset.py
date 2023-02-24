@@ -10,10 +10,11 @@ from utils.json_response import JsonResponse
 from utils.filters import DataLevelPermissionsFilter
 from utils.import_export_mixin import ExportSerializerMixin, ImportSerializerMixin
 from utils.permission import CustomPermission
+from utils.mixins import HistoryModelMixin
 from django_restql.mixins import QueryArgumentsMixin
 
 
-class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMixin, QueryArgumentsMixin):
+class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMixin, QueryArgumentsMixin, HistoryModelMixin):
     """
     自定义的ModelViewSet:
     统一标准的返回格式;新增,查询,修改可使用不同序列化器

@@ -12,6 +12,5 @@ urlpatterns = [
     path('import', ModuleViewSet.as_view(
         {'get': 'import_data', 'post': 'import_data'})),
     path('export', ModuleViewSet.as_view({'post': 'export_data', })),
-    path('history', ModuleViewSet.as_view({'post': 'history', })),
 ]
 urlpatterns += router.urls
