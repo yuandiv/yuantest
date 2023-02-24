@@ -12,23 +12,7 @@
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:delete']">删除
         </el-button>
       </el-col>
-      <div class="top-right-btn">
-        <el-row>
-          <el-tooltip class="item" effect="dark" content="版本" placement="top">
-            <el-dropdown @command="handleCommand" class="el-button" max-height="300px" trigger="click">
-              <span>
-                #{{ form.prefix }}<el-icon><arrow-down /></el-icon>
-              </span>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item :command="history" v-for="(history, index) in historys">#{{ index
-                  }}</el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
-          </el-tooltip>
-        </el-row>
-      </div>
+      <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
@@ -62,7 +46,7 @@
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="父模块">
-                  <router-link v-if="form.parent" :to="'/pms/product-info/index/' + form.parent.value" class="link-type">
+                  <router-link v-if="form.parent" :to="'/pms/module-info/index/' + form.parent.value" class="link-type">
                     <span>{{ form.parent.label }}</span>
                   </router-link>
                 </el-descriptions-item>
@@ -137,6 +121,7 @@ function getInfo() {
   });
 }
 
+/** 查询某条历史记录 */
 function handleCommand(command) {
   form.value = command
 }

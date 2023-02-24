@@ -17,6 +17,14 @@ export function getModule(id) {
   })
 }
 
+// 查询模块详细历史
+export function getHistory(id) {
+  return request({
+    url: `/pms/module/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增模块信息
 export function addModule(data) {
   return request({
@@ -49,13 +57,5 @@ export function treeselect(query) {
     url: '/pms/module/treeselect/',
     method: 'get',
     params: query
-  })
-}
-
-// 查询模块历史详细
-export function getHistory(id) {
-  return request({
-    url: `/pms/module/${id}/history/`,
-    method: 'get',
   })
 }

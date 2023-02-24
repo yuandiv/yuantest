@@ -17,6 +17,14 @@ export function getType(id) {
   })
 }
 
+// 查询协议类型详细历史
+export function getHistory(id) {
+  return request({
+    url: `/sms/protocol/test/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增协议类型
 export function addType(data) {
   return request({

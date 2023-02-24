@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from core.serializers import CustomModelSerializer
 from apps.sys.models import Notice
 
 

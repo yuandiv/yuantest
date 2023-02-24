@@ -17,6 +17,14 @@ export function getField(id) {
   })
 }
 
+// 查询协议字段详细历史
+export function getHistory(id) {
+  return request({
+    url: `/sms/protocol/field/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 根据字典类型查询协议字段信息
 export function getFields(protocol) {
   return request({

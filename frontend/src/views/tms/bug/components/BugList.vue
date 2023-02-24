@@ -89,10 +89,10 @@
       </el-table-column>
       <el-table-column label="影响版本" width="120" align="center" prop="version.label" v-if="columns[7].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="线上问题" width="120" align="center" prop="isOnline" v-if="columns[8].visible"
+      <el-table-column label="线上问题" width="120" align="center" prop="is_online" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.isOnline" />
+          <dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[9].visible" sortable>

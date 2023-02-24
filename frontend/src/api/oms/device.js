@@ -17,6 +17,14 @@ export function getDevice(id) {
   })
 }
 
+// 查询设备详细历史
+export function getHistory(id) {
+  return request({
+    url: `/oms/device/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增设备信息
 export function addDevice(data) {
   return request({

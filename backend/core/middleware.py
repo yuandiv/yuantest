@@ -8,7 +8,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.utils.deprecation import MiddlewareMixin
 
 from apps.sys.models import OperLog
-from utils.request_util import *
+from core.request import *
 
 
 class ApiLoggingMiddleware(MiddlewareMixin):

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from core.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.tms.job.serializers import JobSerializer
 from apps.tms.jobexecution.serializers import JobExecutionSerializer

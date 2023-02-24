@@ -5,9 +5,9 @@ from datetime import datetime, timedelta
 from captcha.views import CaptchaStore
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
-from utils.request_util import save_login_log
-from utils.serializers import CustomModelSerializer
-from utils.validator import CustomValidationError
+from core.request import save_login_log
+from core.serializers import CustomModelSerializer
+from core.validator import CustomValidationError
 from rest_framework import serializers, status
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from apps.sys.models import Users

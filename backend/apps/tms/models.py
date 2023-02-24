@@ -2,7 +2,7 @@
 
 from time import time
 from django.db import models, transaction
-from utils.models import CoreModel, AuditModel, table_prefix
+from core.models import CoreModel, HistoricalRecords, table_prefix
 from django.db.models import UniqueConstraint
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -13,7 +13,7 @@ from apps.tms.job.scheduler.util import get_django_internal_datetime
 """测试需求对象"""
 
 
-class Requirement(AuditModel):
+class Requirement(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="pms_req_pro",
@@ -62,7 +62,7 @@ class Requirement(AuditModel):
         verbose_name="负责人",
         help_text="负责人"
     )
-    reviewer = models.ManyToManyField(
+    reviewers = models.ManyToManyField(
         to='sys.Users',
         related_name="pms_req_reviewer",
         db_constraint=False,
@@ -126,6 +126,8 @@ class Requirement(AuditModel):
         verbose_name="验收标准",
         help_text="验收标准"
     )
+    history = HistoricalRecords(
+        m2m_fields=[tcs, bugs, reqs, reviewers])
 
     class Meta:
         unique_together = (('product', 'name'))
@@ -141,7 +143,7 @@ class Requirement(AuditModel):
 """测试用例管理"""
 
 
-class TestCase(AuditModel):
+class TestCase(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_tc_pro",
@@ -230,6 +232,8 @@ class TestCase(AuditModel):
         verbose_name="操作步骤",
         help_text="操作步骤"
     )
+    history = HistoricalRecords(
+        m2m_fields=[bugs, reqs, tcs])
 
     def __str__(self) -> str:
         return self.number
@@ -241,7 +245,7 @@ class TestCase(AuditModel):
         ordering = ('-update_time',)
 
 
-# class TestStep(AuditModel):
+# class TestStep(CoreModel):
 #     name = models.CharField(
 #         null=True,
 #         blank=True,
@@ -279,7 +283,7 @@ def timestamp_bug():
 """产品缺陷管理"""
 
 
-class Bug(AuditModel):
+class Bug(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_bug_pro",
@@ -341,7 +345,7 @@ class Bug(AuditModel):
         verbose_name="缺陷编号",
         help_text="缺陷编号"
     )
-    isOnline = models.CharField(
+    is_online = models.CharField(
         max_length=50,
         default="N",
         verbose_name="是否线上缺陷",
@@ -376,13 +380,13 @@ class Bug(AuditModel):
         verbose_name="严重性",
         help_text="严重性"
     )
-    expClosedTime = models.DateTimeField(
+    finished_expect = models.DateTimeField(
         help_text="期望关闭时间",
         null=True,
         blank=True,
         verbose_name="期望关闭时间"
     )
-    closedTime = models.DateTimeField(
+    finished = models.DateTimeField(
         null=True,
         blank=True,
         help_text="实际关闭时间",
@@ -392,6 +396,8 @@ class Bug(AuditModel):
         verbose_name="缺陷描述",
         help_text="缺陷描述"
     )
+    history = HistoricalRecords(
+        m2m_fields=[reqs, tcs])
 
     class Meta:
         db_table = table_prefix + "tms_bug"

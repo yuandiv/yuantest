@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from core.serializers import CustomModelSerializer
 from rest_framework import serializers
 from apps.pms.models import Module, Product
 from apps.tms.models import TestCase
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
-from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
+from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 
 
 class ModuleSerializer(CustomModelSerializer):

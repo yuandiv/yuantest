@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from django.db.models import Q
-from utils.viewset import CustomModelViewSet
-from utils.json_response import JsonResponse
-from utils.models import get_all_models_objects
+from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
+from core.models import get_all_models_objects
 from apps.sys.config.serializers import *
 from apps.sys.models import Config
 

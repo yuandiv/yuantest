@@ -29,8 +29,8 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :getOptions="listUser" multiple />
+                    <el-form-item label="评审人" prop="reviewers">
+                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :getOptions="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -191,7 +191,7 @@ function submit(value, type) {
             if (form.value.id != undefined) {
                 // 修改修改后，进入评审状态
                 form.value.status = '1'
-                form.value.reviewer = proxy.formatOptions(form.value.reviewer)
+                form.value.reviewers = proxy.formatOptions(form.value.reviewers)
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");
                     submited()

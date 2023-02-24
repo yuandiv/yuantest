@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
 from apps.sms.protocol.serializers import *
-from utils.json_response import JsonResponse
-from utils.tree_utils import list2tree
+from core.response import JsonResponse
+from utils.formatter import list2tree
 from apps.sms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
-from utils.viewset import CustomModelViewSet
+from core.viewset import CustomModelViewSet
 
 
 class ProtocolTestViewSet(CustomModelViewSet):

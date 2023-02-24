@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
-from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
+from core.serializers import CustomModelSerializer
+from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 from rest_framework import serializers, status
 from apps.pms.models import Version, Product
 
@@ -20,7 +20,6 @@ class VersionSerializer(CustomModelSerializer):
         model = Version
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 
 class VersionTreeSelectSerializer(CustomModelSerializer):

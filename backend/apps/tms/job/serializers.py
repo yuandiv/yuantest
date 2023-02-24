@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from apps.tms.models import Job
-from utils.serializers import CustomModelSerializer
-from utils.relations import (BaseNameWritableRelatedField,
-                             UserNameWritableRelatedField, IPNameWritableRelatedField)
+from core.serializers import CustomModelSerializer
+from core.relations import (BaseNameWritableRelatedField,
+                            UserNameWritableRelatedField, IPNameWritableRelatedField)
 
 
 class JobListSerializer(CustomModelSerializer):

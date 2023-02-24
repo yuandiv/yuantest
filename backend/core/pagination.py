@@ -6,7 +6,7 @@ from django.core import paginator
 from django.core.paginator import Paginator as DjangoPaginator
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
-from utils.json_response import JsonResponse
+from core.response import JsonResponse
 
 
 class CustomPagination(PageNumberPagination):

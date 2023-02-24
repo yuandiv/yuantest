@@ -2,8 +2,8 @@
 
 from rest_framework import serializers, status
 from apps.tms.models import Bug
-from utils.serializers import CustomModelSerializer
-from utils.relations import (
+from core.serializers import CustomModelSerializer
+from core.relations import (
     BaseNameWritableRelatedField, UserNameWritableRelatedField)
 
 
@@ -57,5 +57,5 @@ class BugExportSerializer(CustomModelSerializer):
 
     class Meta:
         model = Bug
-        fields = ('name', 'product_name', 'product_name', 'module_name', 'version_name', 'gravity', 'towner_name', 'downer_name', 'expClosedTime', 'isOnline', 'status',
+        fields = ('name', 'product_name', 'product_name', 'module_name', 'version_name', 'gravity', 'towner_name', 'downer_name', 'finished_expect', 'is_online', 'status',
                   'creator_name', 'create_time', 'remark')

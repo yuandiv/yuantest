@@ -40,10 +40,10 @@
               <dict-tag :options="tms_bug_type" :value="scope.row.type" />
             </template>
           </el-table-column>
-          <el-table-column label="是否线上问题" width="200" align="center" prop="isOnline" v-if="columns[8].visible"
+          <el-table-column label="是否线上问题" width="200" align="center" prop="is_online" v-if="columns[8].visible"
             :show-overflow-tooltip="true" sortable>
             <template #default="scope">
-              <dict-tag :options="sys_yes_no" :value="scope.row.isOnline" />
+              <dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
             </template>
           </el-table-column>
           <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[9].visible" sortable>

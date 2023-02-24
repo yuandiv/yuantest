@@ -83,7 +83,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'utils.middleware.ApiLoggingMiddleware',  # 自定义日志中间件
+    'core.middleware.ApiLoggingMiddleware',  # 自定义日志中间件
     'simple_history.middleware.HistoryRequestMiddleware',  # 审计日志中间件
 ]
 
@@ -278,11 +278,11 @@ REST_FRAMEWORK = {
     'DATE_FORMAT': "%Y-%m-%d",
     'DEFAULT_FILTER_BACKENDS': (
         'django_filters.rest_framework.DjangoFilterBackend',
-        'utils.filters.CustomDjangoFilterBackend',
+        'core.filters.CustomDjangoFilterBackend',
         'rest_framework.filters.SearchFilter',
         'rest_framework.filters.OrderingFilter',
     ),
-    'DEFAULT_PAGINATION_CLASS': 'utils.pagination.CustomPagination',  # 自定义分页
+    'DEFAULT_PAGINATION_CLASS': 'core.pagination.CustomPagination',  # 自定义分页
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
@@ -293,14 +293,14 @@ REST_FRAMEWORK = {
         # 'rest_framework.permissions.AllowAny', # 允许所有
         # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', # 有身份 或者 只读访问(self.list,self.retrieve)
     ],
-    'EXCEPTION_HANDLER': 'utils.exception.CustomExceptionHandler',  # 自定义的异常处理
+    'EXCEPTION_HANDLER': 'core.exception.CustomExceptionHandler',  # 自定义的异常处理
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
 # ================================================= #
 
 AUTHENTICATION_BACKENDS = [
-    'utils.backends.CustomBackend'
+    'core.backends.CustomBackend'
 ]
 # ================================================= #
 # ****************** simplejwt配置 ***************** #
@@ -365,7 +365,7 @@ SWAGGER_SETTINGS = {
     'OPERATIONS_SORTER': 'alpha',
     'VALIDATOR_URL': None,
     'AUTO_SCHEMA_TYPE': 1,  # 分组根据url层级分，0、1 或 2 层
-    'DEFAULT_AUTO_SCHEMA_CLASS': 'utils.swagger.CustomSwaggerAutoSchema',
+    'DEFAULT_AUTO_SCHEMA_CLASS': 'core.swagger.CustomSwaggerAutoSchema',
 }
 
 # ================================================= #

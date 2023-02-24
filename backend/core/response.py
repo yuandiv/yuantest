@@ -14,9 +14,9 @@ class JsonResponse(Response):
             "code": code,
             "data": data,
             "msg": msg,
-            "total":len(data)
+            "total": len(data)
         }
-        if(paginate):
+        if (paginate):
             data['msg'] = msg
             data['page'] = page
             data['limit'] = limit

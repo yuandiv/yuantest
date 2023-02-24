@@ -2,7 +2,7 @@
 
 from apps.sys.models import FileList
 from apps.sys.filelist.serializers import FileSerializer
-from utils.viewset import CustomModelViewSet
+from core.viewset import CustomModelViewSet
 from rest_framework.decorators import action
 from django.http import FileResponse
 

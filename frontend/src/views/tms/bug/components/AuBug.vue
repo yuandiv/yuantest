@@ -60,13 +60,13 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="期望解决时间" prop="expClosedTime">
-            <el-date-picker v-model="form.expClosedTime" type="datetime" placeholder="请选择期望解决时间" style="width: 100%" />
+          <el-form-item label="期望解决时间" prop="finished_expect">
+            <el-date-picker v-model="form.finished_expect" type="datetime" placeholder="请选择期望解决时间" style="width: 100%" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="是否线上缺陷" prop="isOnline">
-            <y-radio v-model="form.isOnline" :options="sys_yes_no" />
+          <el-form-item label="是否线上缺陷" prop="is_online">
+            <y-radio v-model="form.is_online" :options="sys_yes_no" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -138,7 +138,7 @@ const data = reactive({
     type: [{ required: true, message: "缺陷类型不能为空", trigger: "blur" }],
     gravity: [{ required: true, message: "严重性不能为空", trigger: "blur" }],
     priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-    expClosedTime: [
+    finished_expect: [
       { required: true, message: "期望解决时间不能为空", trigger: "blur" },
     ],
     towner: [
@@ -148,7 +148,7 @@ const data = reactive({
       { required: true, message: "开发负责人不能为空", trigger: "blur" },
     ],
     tcs: [{ required: true, message: "关联用例不能为空", trigger: "blur" }],
-    isOnline: [
+    is_online: [
       { required: true, message: "是否线上缺陷不能为空", trigger: "blur" },
     ],
     desc: [{ required: true, message: "缺陷描述不能为空", trigger: "blur" }],
@@ -195,7 +195,7 @@ function open() {
 /** 重置Form方法 */
 function reset() {
   form.value = {
-    isOnline: "N",
+    is_online: "N",
     status: "0",
     priority: "0",
   };

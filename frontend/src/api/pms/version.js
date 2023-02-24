@@ -17,6 +17,14 @@ export function getVersion(id) {
   })
 }
 
+// 查询版本信息历史
+export function getHistory(id) {
+  return request({
+    url: `/pms/version/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增版本信息
 export function addVersion(data) {
   return request({

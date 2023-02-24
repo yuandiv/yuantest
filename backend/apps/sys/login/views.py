@@ -11,7 +11,7 @@ from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
-from utils.json_response import JsonResponse
+from core.response import JsonResponse
 from apps.sys.login.serializers import *
 from rest_framework.permissions import AllowAny
 from captcha.views import CaptchaStore, captcha_image

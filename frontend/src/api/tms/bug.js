@@ -18,6 +18,14 @@ export function getBug(id) {
   })
 }
 
+// 查询缺陷详细历史
+export function getHistory(id) {
+  return request({
+    url: `/tms/bug/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增缺陷
 export function addBug(data) {
   return request({

@@ -18,6 +18,14 @@ export function getTestCase(id) {
   })
 }
 
+// 查询用例详细历史
+export function getHistory(id) {
+  return request({
+    url: `/tms/testcase/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增用例
 export function addTestCase(data) {
   return request({

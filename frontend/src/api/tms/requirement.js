@@ -17,6 +17,14 @@ export function getRequirement(id) {
   })
 }
 
+// 查询需求详细历史
+export function getHistory(id) {
+  return request({
+    url: `/tms/requirement/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 新增需求信息
 export function addRequirement(data) {
   return request({

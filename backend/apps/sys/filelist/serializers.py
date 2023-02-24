@@ -2,7 +2,7 @@
 
 from rest_framework import serializers
 from apps.sys.models import FileList
-from utils.serializers import CustomModelSerializer
+from core.serializers import CustomModelSerializer
 
 
 class FileSerializer(CustomModelSerializer):

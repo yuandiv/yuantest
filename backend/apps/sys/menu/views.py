@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from utils.viewset import CustomModelViewSet
-from utils.json_response import JsonResponse
+from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
 from apps.sys.models import Menu
 from apps.sys.menu.serializers import *
 from rest_framework.response import Response
-from utils.tree_utils import list2tree
+from utils.formatter import list2tree
 
 
 class MenuViewSet(CustomModelViewSet):

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from utils.models import AuditModel, table_prefix
+from core.models import CoreModel, HistoricalRecords, table_prefix
 
 """产品对象"""
 
 
-class Product(AuditModel):
+class Product(CoreModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
@@ -50,7 +50,7 @@ class Product(AuditModel):
 """产品版本对象"""
 
 
-class Version(AuditModel):
+class Version(CoreModel):
     product = models.ForeignKey(
         null=True,
         blank=True,
@@ -100,6 +100,7 @@ class Version(AuditModel):
         verbose_name="下载地址",
         help_text="下载地址"
     )
+    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name
@@ -115,7 +116,7 @@ class Version(AuditModel):
 """产品模块对象"""
 
 
-class Module(AuditModel):
+class Module(CoreModel):
     product = models.ForeignKey(
         to='Product',
         related_name="pms_mod_pro",
@@ -149,6 +150,7 @@ class Module(AuditModel):
         verbose_name="模块名称",
         help_text="模块名称"
     )
+    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name

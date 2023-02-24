@@ -14,6 +14,7 @@
           <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
           </el-button>
         </el-col>
+        <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
       </el-row>
 
       <!-- 信息展示 -->
@@ -115,8 +116,7 @@
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="所属模块">
-                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value"
-                      class="link-type">
+                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
@@ -185,7 +185,7 @@
 </template>
 
 <script setup name="TestCaseInfo">
-import { getTestCase, updateTestCase, delTestCase } from "@/api/tms/testcase";
+import { getTestCase, getHistory, updateTestCase, delTestCase } from "@/api/tms/testcase";
 import { listTestRecord } from "@/api/tms/job/log";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
@@ -216,6 +216,7 @@ const loading = ref(false);
 const records = ref([]);
 const operType = ref("update");
 const activeName = ref("1");
+const historys = ref([]);
 
 const data = reactive({
   form: {},
@@ -234,6 +235,14 @@ function getInfo() {
       loading.value = false;
     });
   });
+  getHistory(id).then((res) => {
+    historys.value = res.data
+  });
+}
+
+/** 查询某条历史记录 */
+function handleCommand(command) {
+  form.value = command
 }
 
 /** 返回操作 */

@@ -17,6 +17,14 @@ export function getProduct(id) {
   })
 }
 
+// 查询产品详细历史
+export function getHistory(id) {
+  return request({
+    url: `/pms/product/${id}/history/`,
+    method: 'get',
+  })
+}
+
 // 查询产品信息详细
 export function getFirstProduct() {
   return request({

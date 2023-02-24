@@ -4,7 +4,7 @@ import os
 import hashlib
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from utils.models import CoreModel, table_prefix
+from core.models import CoreModel, table_prefix
 
 
 class Users(AbstractUser, CoreModel):

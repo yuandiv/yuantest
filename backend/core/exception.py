@@ -5,7 +5,7 @@ import traceback
 
 from django.db.models import ProtectedError
 from django.db.utils import DatabaseError
-from utils.json_response import JsonResponse
+from core.response import JsonResponse
 from rest_framework import exceptions
 from rest_framework.exceptions import APIException as DRFAPIException, AuthenticationFailed
 from rest_framework_simplejwt.exceptions import InvalidToken

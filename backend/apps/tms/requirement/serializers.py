@@ -4,8 +4,8 @@ from rest_framework import serializers, status
 from apps.sys.models import DictData
 from apps.pms.models import Product, Module
 from apps.tms.models import Requirement
-from utils.serializers import CustomModelSerializer
-from utils.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
+from core.serializers import CustomModelSerializer
+from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 
 
 class RequirementSerializer(CustomModelSerializer):
@@ -18,13 +18,12 @@ class RequirementSerializer(CustomModelSerializer):
         required=False, allow_empty=True, allow_null=True)
     owner = UserNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True)
-    reviewer = UserNameWritableRelatedField(many=True)
+    reviewers = UserNameWritableRelatedField(many=True)
 
     class Meta:
         model = Requirement
         fields = "__all__"
         read_only_fields = ["id"]
-
 
 
 class RequirementImportSerializer(CustomModelSerializer):

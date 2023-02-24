@@ -25,7 +25,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from application import settings
-from utils.swagger import CustomOpenAPISchemaGenerator
+from core.swagger import CustomOpenAPISchemaGenerator
 
 schema_view = get_schema_view(
     openapi.Info(

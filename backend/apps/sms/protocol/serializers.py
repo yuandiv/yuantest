@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
-from utils.relations import BaseNameWritableRelatedField
+from core.serializers import CustomModelSerializer
+from core.relations import BaseNameWritableRelatedField
 from apps.sms.models import ProtocolTest, ProtocolType, ProtocolField
 from apps.tms.models import JobLog
 from rest_framework import serializers

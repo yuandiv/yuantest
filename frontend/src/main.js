@@ -53,6 +53,8 @@ import YRadio from "@/components/YRadio"
 import YImport from "@/components/YImport"
 // 文件上传组件
 import YFileUpload from "@/components/YFileUpload"
+// 历史信息展示组件
+import HistoryToolbar from "@/components/HistoryToolbar"
 
 const app = createApp(App)
 
@@ -82,6 +84,7 @@ app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
 app.component('YImport', YImport)
 app.component('YFileUpload', YFileUpload)
+app.component('HistoryToolbar', HistoryToolbar)
 
 app.use(router)
 app.use(store)

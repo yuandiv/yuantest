@@ -3,8 +3,8 @@
         <el-form ref="closeReqRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="评审人" prop="reviewer">
-                        <y-select v-model="form.reviewer" placeholder="请选择评审人" :getOptions="listUser" />
+                    <el-form-item label="评审人" prop="reviewers">
+                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :getOptions="listUser" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -36,7 +36,7 @@ const emit = defineEmits(["submited", "close"]);
 const data = reactive({
     form: {},
     rules: {
-        reviewer: [{ required: true, message: "需求评审人不能为空", trigger: "blur" }],
+        reviewers: [{ required: true, message: "需求评审人不能为空", trigger: "blur" }],
     },
 });
 
@@ -52,7 +52,7 @@ const props = defineProps({
 function open() {
     props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        form.value.reviewer = null
+        form.value.reviewers = null
     });
 }
 

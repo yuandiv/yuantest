@@ -4,8 +4,8 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from requests import request
 from apps.sys.models import Users, Dept
-from utils.serializers import CustomModelSerializer
-from utils.validator import CustomValidationError, CustomUniqueValidator
+from core.serializers import CustomModelSerializer
+from core.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from apps.sys.dept.serializers import DeptSerializer
 from apps.sys.role.serializers import RoleSerializer

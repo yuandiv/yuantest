@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
+from core.serializers import CustomModelSerializer
 from rest_framework import serializers, status
 from apps.sys.models import WhiteList
 

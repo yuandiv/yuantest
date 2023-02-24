@@ -11,8 +11,7 @@
             <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
             </el-checkbox>
             <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候"
-              :props="{ label: 'label', children: 'children' }">
+              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'label', children: 'children' }">
             </el-tree>
           </el-form-item>
         </el-col>
@@ -88,7 +87,7 @@ function reset() {
 function submit() {
   proxy.$refs["addCaseRef"].validate((valid) => {
     if (valid) {
-      form.value.reviewer = proxy.formatOptions(form.value.reviewer)
+      form.value.reviewers = proxy.formatOptions(form.value.reviewers)
       form.value.tcs = getCaseAllCheckedKeys();
       props.updateMethod(form.value).then((res) => {
         proxy.$modal.msgSuccess("修改成功");

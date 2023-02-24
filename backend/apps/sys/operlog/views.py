@@ -2,7 +2,7 @@
 
 from apps.sys.models import OperLog
 from apps.sys.operlog.serializers import OperLogSerializer
-from utils.viewset import CustomModelViewSet
+from core.viewset import CustomModelViewSet
 
 
 class OperLogViewSet(CustomModelViewSet):

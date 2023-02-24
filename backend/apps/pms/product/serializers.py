@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from utils.serializers import CustomModelSerializer
-from utils.relations import UserNameWritableRelatedField
+from core.serializers import CustomModelSerializer
+from core.relations import UserNameWritableRelatedField
 from apps.pms.models import Product
 
 

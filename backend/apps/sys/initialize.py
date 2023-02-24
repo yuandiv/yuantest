@@ -5,7 +5,7 @@ import os
 import uuid
 import django
 from datetime import datetime
-from utils.core_initialize import CoreInitialize
+from core.core_initialize import CoreInitialize
 from apps.sys.models import Users, Post, Menu, DictType, DictData, Dept, Role, Config
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework.decorators import action
-from utils.viewset import CustomModelViewSet
-from utils.json_response import JsonResponse
+from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
 from apps.tms.models import Bug
 from apps.tms.bug.serializers import *
 

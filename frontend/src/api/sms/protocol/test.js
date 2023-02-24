@@ -17,6 +17,14 @@ export function getTest(id) {
     })
 }
 
+// 查询协议用例详细历史
+export function getHistory(id) {
+    return request({
+        url: `/sms/protocol/test/${id}/history/`,
+        method: 'get',
+    })
+}
+
 // 新增协议用例
 export function addTest(data) {
     return request({

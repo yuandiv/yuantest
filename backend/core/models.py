@@ -22,6 +22,11 @@ class CoreModel(models.Model):
         help_text="Id",
         verbose_name="Id"
     )
+    prefix = models.IntegerField(
+        default=0,
+        verbose_name="版本序号",
+        help_text="版本序号"
+    )
     creator = models.ForeignKey(
         null=True,
         to=settings.AUTH_USER_MODEL,
@@ -87,26 +92,6 @@ class CoreModel(models.Model):
     class Meta:
         abstract = True
         verbose_name = '核心模型'
-        verbose_name_plural = verbose_name
-
-
-class AuditModel(CoreModel):
-    history = HistoricalRecords(
-        inherit=True, excluded_fields=['changes'])
-    prefix = models.IntegerField(
-        default=0,
-        verbose_name="版本序号",
-        help_text="版本序号"
-    )
-    # changes = models.JSONField(
-    #     default=list,
-    #     verbose_name="更新记录",
-    #     help_text="更新记录"
-    # )
-
-    class Meta:
-        abstract = True
-        verbose_name = '审计模型'
         verbose_name_plural = verbose_name
 
 

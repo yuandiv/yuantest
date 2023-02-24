@@ -15,6 +15,7 @@
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
         </el-button>
       </el-col>
+      <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
     </el-row>
 
     <!-- 信息展示 -->
@@ -31,21 +32,6 @@
             {{ form.remark }}
           </div>
         </el-card>
-        <br />
-        <el-card>
-          <div class="card-header">
-            <h4><strong>操作记录</strong></h4>
-          </div>
-          <div class="card-body">
-            <el-collapse>
-              <el-collapse-item v-for="record in form.history" :title=record.title>
-                <li v-for="sub in record.content">
-                  {{ sub }}
-                </li>
-              </el-collapse-item>
-            </el-collapse>
-          </div>
-        </el-card>
       </el-col>
 
       <!-- 右侧属性展示 -->
@@ -59,13 +45,15 @@
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">
                   <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                      class="link-type">
-                      <span>{{ form.product.label }}</span>
-                    </router-link>
+                    class="link-type">
+                    <span>{{ form.product.label }}</span>
+                  </router-link>
                 </el-descriptions-item>
-                <el-descriptions-item label="父版本">{{
-                  form.parent
-                }}</el-descriptions-item>
+                <el-descriptions-item label="父版本">
+                  <router-link v-if="form.parent" :to="'/pms/version-info/index/' + form.parent.value" class="link-type">
+                    <span>{{ form.parent.label }}</span>
+                  </router-link>
+                </el-descriptions-item>
                 <el-descriptions-item label="负责人">{{
                   form.owner
                 }}</el-descriptions-item>
@@ -91,8 +79,9 @@
     </au-ver>
   </div>
 </template>
+
 <script setup name="VersionInfo">
-import { getVersion, updateVersion, delVersion } from "@/api/pms/version";
+import { getVersion, getHistory, updateVersion, delVersion } from "@/api/pms/version";
 import ReqCard from "@/views/tms/requirement/components/ReqCard";
 import AuVer from "./components/AuVer";
 
@@ -110,6 +99,7 @@ const title = ref("");
 const operType = ref("update");
 const loading = ref(false);
 const activeName = ref("1");
+const historys = ref([]);
 
 /** 获取版本详情 */
 function getInfo() {
@@ -118,6 +108,14 @@ function getInfo() {
     form.value = response.data;
     loading.value = false;
   });
+  getHistory(id).then((res) => {
+    historys.value = res.data
+  });
+}
+
+/** 查询某条历史记录 */
+function handleCommand(command) {
+  form.value = command
 }
 
 /** 返回按钮操作 */

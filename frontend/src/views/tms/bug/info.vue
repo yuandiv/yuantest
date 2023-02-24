@@ -16,6 +16,7 @@
           <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
           </el-button>
         </el-col>
+        <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
       </el-row>
 
       <!-- 信息展示 -->
@@ -60,8 +61,7 @@
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="所属模块">
-                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value"
-                      class="link-type">
+                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
@@ -78,10 +78,10 @@
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
-                    form.expClosedTime
+                    form.finished_expect
                   }}</el-descriptions-item>
                   <el-descriptions-item label="是否线上缺陷">
-                    <dict-tag :options="sys_yes_no" :value="form.isOnline" />
+                    <dict-tag :options="sys_yes_no" :value="form.is_online" />
                   </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name
@@ -139,7 +139,7 @@
 </template>
 
 <script setup name="BugInfo">
-import { getBug, updateBug, delBug } from "@/api/tms/bug";
+import { getBug, getHistory, updateBug, delBug } from "@/api/tms/bug";
 import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
@@ -163,6 +163,7 @@ const title = ref("");
 const loading = ref(false);
 const operType = ref("update");
 const activeName = ref("1");
+const historys = ref([]);
 
 const data = reactive({
   form: {},
@@ -178,6 +179,14 @@ function getInfo() {
     form.value = response.data;
     loading.value = false;
   });
+  getHistory(id).then((res) => {
+    historys.value = res.data
+  });
+}
+
+/** 查询某条历史记录 */
+function handleCommand(command) {
+  form.value = command
 }
 
 /** 返回按钮操作 */

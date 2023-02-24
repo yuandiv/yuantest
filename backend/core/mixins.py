@@ -1,15 +1,30 @@
 # -*- coding: utf-8 -*-
-from urllib.parse import quote
 
+from rest_framework.decorators import action
+from urllib.parse import quote
 from django.db import transaction
 from django.http import HttpResponse
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 from rest_framework.request import Request
-from utils.import_export import import_to_data
-from utils.request_util import get_verbose_name
-from utils.json_response import JsonResponse
+from core.import_export import import_to_data
+from core.request import get_verbose_name
+from core.response import JsonResponse
+
+
+class HistoryModelMixin:
+    """
+    Retrieve a model instance.
+    """
+
+    @action(methods=['GET'], detail=True, url_path='history')
+    def history(self, request, *args, **kwargs):
+        instance = self.get_object()
+        queryset = instance.history.all().reverse()
+        data = self.get_serializer(
+            queryset, many=True, request=self.request).data
+        return JsonResponse(data=data, msg="获取成功")
 
 
 class ImportSerializerMixin:
