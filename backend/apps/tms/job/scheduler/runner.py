@@ -19,6 +19,8 @@ class Runner(Operate):
         register_events(self.__sched)
         self.__sched.start()
         self.__jobstore = None
+        if (isinstance(data, list)):
+            data = data[0]
         if (data):
             self.instance = Job.objects.filter(id__in=data.split(',')).first()
             super().__init__(self.instance)

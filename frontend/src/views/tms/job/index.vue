@@ -270,8 +270,8 @@ function handleStop(row) {
   proxy.$modal
     .confirm('确认要停止执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      stopJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess("任务已停止执行");
+      stopJob(ids.value).then((res) => {
+        proxy.$modal.msgSuccess(res.msg);
       })
     })
 };
@@ -283,8 +283,8 @@ function handlePause(row) {
   proxy.$modal
     .confirm('确认要暂停"' + idsn.value + '"任务吗?')
     .then(function () {
-      pauseJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess("任务已暂停");
+      pauseJob(ids.value).then((res) => {
+        proxy.$modal.msgSuccess(res.msg);
       })
     })
 };
