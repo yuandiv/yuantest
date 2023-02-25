@@ -19,11 +19,6 @@ class ProductViewSet(CustomModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
 
-    import_serializer_class = ProductImportSerializer
-    export_serializer_class = ProductExportSerializer
-    import_field_dict = ProductImportSerializer.import_field_dict
-    export_field_label = ProductExportSerializer.export_field_label
-
     @action(methods=['GET'], detail=False, permission_classes=[])
     def first(self, request, *args, **kwargs):
         instance = Product.objects.all().first()

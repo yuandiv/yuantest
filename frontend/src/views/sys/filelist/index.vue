@@ -74,7 +74,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改岗位对话框 -->
-    <y-file-upload v-model="open" :title="title" @submited="submited" @close="open = false" />
+    <Y-upload v-model="open" :title="title" @submited="submited" @close="open = false" />
   </div>
 </template>
 

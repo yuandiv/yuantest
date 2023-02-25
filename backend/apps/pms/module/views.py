@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.pms.models import Module
 from apps.pms.module.serializers import *
+from apps.pms.module.resources import *
 from utils.formatter import list2tree
 
 
@@ -19,10 +20,7 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
-    # import_serializer_class = ModuleImportSerializer
-    # export_serializer_class = ModuleExportSerializer
-    # import_field_dict = ModuleImportSerializer.import_field_dict
-    # export_field_label = ModuleExportSerializer.export_field_label
+    import_export_resources = ModuleResouces
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):

@@ -12,6 +12,7 @@ from core.import_export import import_to_data
 from core.request import get_verbose_name
 from core.response import JsonResponse
 from import_export import resources
+from tablib import Dataset
 
 
 class HistoryModelMixin:
@@ -32,12 +33,8 @@ class ImportSerializerMixin:
     """
     自定义导出模板、导入功能
     """
-    # 导入字段
-    import_field_dict = {}
-    # 导入序列化器
-    import_serializer_class = None
     # ModelResource模型
-    import_resources = None
+    import_export_resources = None
 
     @transaction.atomic  # Django 事务,防止出错
     @action(methods=['GET', 'POST'], detail=False, url_path='import')
@@ -49,11 +46,6 @@ class ImportSerializerMixin:
         :param kwargs:
         :return:
         """
-        assert self.import_field_dict, (
-            "'%s' 请配置对应的导出模板字段。"
-            % self.__class__.__name__
-        )
-        # 导出模板
         if request.method == 'GET':
             # 示例数据
             queryset = self.filter_queryset(self.get_queryset())
@@ -74,39 +66,29 @@ class ImportSerializerMixin:
             wb.save(response)
             return response
 
-        # updateSupport = request.data.get('updateSupport')
-        updateSupport = True if (request.query_params.get(
-            'updateSupport') == 'true') else False
+        override = True if (request.query_params.get(
+            'override') == 'true') else False
         # 从excel中组织对应的数据结构，然后使用序列化器保存
-        data = import_to_data(request.FILES['file'], self.import_field_dict)
+
+        dataset = Dataset()
+        import_file = request.FILES['file']
         queryset = self.filter_queryset(self.get_queryset())
-        unique_list = [ele.attname for ele in queryset.model._meta.get_fields() if
-                       hasattr(ele, 'unique') and ele.unique == True]
-        for ele in data:
-            # 获取 unique 字段
-            filter_dic = {i: ele.get(i) for i in list(
-                set(self.import_field_dict.keys()) & set(unique_list))}
-            instance = filter_dic and queryset.filter(**filter_dic).first()
-            if instance and not updateSupport:
-                continue
-            if not filter_dic:
-                instance = None
-            serializer = self.import_serializer_class(instance, data=ele)
-            serializer.is_valid(raise_exception=True)
-            serializer.save()
-        return JsonResponse(msg=f"导入成功！")
+        dataset.load(import_file.read().decode('gbk'), format='csv')
+        import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
+            model=queryset.model)
+        result = import_export_resources().import_data(
+            dataset, dry_run=False, raise_errors=True)
+        if(result.has_errors()):
+            return JsonResponse(msg=f"导入失败！")
+        else:
+            return JsonResponse(msg=f"导入成功！")
 
 
 class ExportSerializerMixin:
     """
     自定义导出功能
     """
-    # 导出字段
-    export_field_label = []
-    # 导出序列化器
-    export_serializer_class = None
-    # ModelResource模型
-    export_resources = None
+    
 
     @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
@@ -123,38 +105,11 @@ class ExportSerializerMixin:
         queryset = self.filter_queryset(self.get_queryset()) if (
             ids == ['']) else self.filter_queryset(self.get_queryset().filter(id__in=list(map(str, ids))))
 
-        if (self.export_serializer_class):
-            assert self.export_field_label, (
-                "'%s' 请配置对应的导出模板字段。"
-                % self.__class__.__name__
-            )
-            data = self.export_serializer_class(queryset, many=True).data
-            # 导出excel 表
-            response = HttpResponse(content_type='application/msexcel')
-            response['Access-Control-Expose-Headers'] = f'Content-Disposition'
-            response['Content-Disposition'] = f'attachment;filename={quote(str(f"导出{get_verbose_name(queryset)}.xlsx"))}'
-            wb = Workbook()
-            ws = wb.active
-            row = get_column_letter(len(self.export_field_label) + 1)
-            column = 1
-            ws.append(['序号', *self.export_field_label])
-            for index, results in enumerate(data):
-                ws.append([index + 1, *list(results.values())])
-                column += 1
-            tab = Table(displayName="Table2", ref=f"A1:{row}{column}")  # 名称管理器
-            style = TableStyleInfo(name='TableStyleLight11', showFirstColumn=True,
-                                   showLastColumn=True, showRowStripes=True, showColumnStripes=True)
-            tab.tableStyleInfo = style
-            ws.add_table(tab)
-            wb.save(response)
-            return response
-        else:
-            dataset = self.export_resources().export() if self.export_resources else resources.modelresource_factory(
-                model=queryset.model)().export()
-            file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
-            # return self.export_to_csv(dataset, file_name)
-            res = dataset.json
-            return JsonResponse(data=res, msg='导出成功')
+        import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
+                model=queryset.model)
+        dataset = import_export_resources().export()
+        file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
+        return self.export_to_csv(dataset, file_name)
 
     # 导出到CSV视图
     def export_to_csv(self, dataset, file_name):

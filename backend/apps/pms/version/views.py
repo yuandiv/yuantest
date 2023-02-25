@@ -21,10 +21,6 @@ class VersionViewSet(CustomModelViewSet):
     queryset = Version.objects.all()
     serializer_class = VersionSerializer
     import_export_resources = VersionResouces
-    import_serializer_class = VersionImportSerializer
-    export_serializer_class = VersionExportSerializer
-    import_field_dict = VersionImportSerializer.import_field_dict
-    export_field_label = VersionExportSerializer.export_field_label
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):

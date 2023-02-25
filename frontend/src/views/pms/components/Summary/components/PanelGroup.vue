@@ -54,19 +54,19 @@ export default {
   },
   props:{
     requirementCount:{
-      type:Object,
+      type:Number,
       default:0
     },
     moduleCount:{
-      type:Object,
+      type:Number,
       default:0
     },
     iterateCount:{
-      type:Object,
+      type:Number,
       default:0
     },
     versionCount:{
-      type:Object,
+      type:Number,
       default:0
     }
   },

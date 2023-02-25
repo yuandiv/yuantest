@@ -232,7 +232,7 @@ function handleExport() {
     {
       ids,
     },
-    `module_data_${new Date().getTime()}.xlsx`
+    `module_data_${new Date().getTime()}.csv`
   );
 };
 

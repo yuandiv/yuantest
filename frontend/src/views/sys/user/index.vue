@@ -253,9 +253,9 @@ const upload = reactive({
   // 弹出层标题（用户导入）
   title: "",
   // 是否禁用上传
-  isUploading: false,
+  disable: false,
   // 是否更新已经存在的用户数据
-  updateSupport: 0,
+  override: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址

@@ -2,8 +2,8 @@
     <!--导入对话框 -->
     <el-dialog :title="props.upload.title" v-model="props.upload.open" width="400px" append-to-body>
         <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="headers"
-            :action="props.upload.url + '?updateSupport=' + props.upload.updateSupport"
-            :disabled="props.upload.isUploading" :on-progress="handleUploadProgress" :on-success="handleUploadSuccess"
+            :action="props.upload.url + '?override=' + props.upload.override"
+            :disabled="props.upload.disable" :on-progress="handleUploadProgress" :on-success="handleUploadSuccess"
             :auto-upload="false" drag>
             <el-icon class="el-icon--upload">
                 <upload-filled />
@@ -12,7 +12,7 @@
             <template #tip>
                 <div class="el-upload__tip text-center">
                     <div class="el-upload__tip">
-                        <el-checkbox v-model="props.upload.updateSupport" />更新已存在的数据
+                        <el-checkbox v-model="props.upload.override" />更新已存在的数据
                     </div>
                     <span>仅允许导入xls、xlsx格式文件。</span>
                     <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
@@ -50,9 +50,9 @@ const props = defineProps({
                 // 弹出层标题
                 title: "",
                 // 是否禁用上传
-                isUploading: false,
+                disable: false,
                 // 是否更新已经存在的字段数据
-                updateSupport: 0,
+                override: 0,
                 // 上传的地址
                 url: import.meta.env.VITE_APP_BASE_API + "",
                 // 模板地址
@@ -77,13 +77,13 @@ function downloadTemplate() {
 
 /**文件上传中处理 */
 const handleUploadProgress = (event, file, fileList) => {
-    props.upload.isUploading = true;
+    props.upload.disable = true;
 };
 
 /** 文件上传成功处理 */
 const handleUploadSuccess = (res, file, fileList) => {
     props.upload.open = false;
-    props.upload.isUploading = false;
+    props.upload.disable = false;
     proxy.$refs["uploadRef"].handleRemove(file);
     if (res.code == 200) {
         proxy.$modal.msgSuccess("导入成功");

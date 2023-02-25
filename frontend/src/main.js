@@ -52,7 +52,7 @@ import YRadio from "@/components/YRadio"
 // 文件导入组件
 import YImport from "@/components/YImport"
 // 文件上传组件
-import YFileUpload from "@/components/YFileUpload"
+import YUpload from "@/components/YUpload"
 // 历史信息展示组件
 import HistoryToolbar from "@/components/HistoryToolbar"
 
@@ -83,7 +83,7 @@ app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
 app.component('YImport', YImport)
-app.component('YFileUpload', YFileUpload)
+app.component('YUpload', YUpload)
 app.component('HistoryToolbar', HistoryToolbar)
 
 app.use(router)
