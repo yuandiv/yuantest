@@ -40,8 +40,7 @@
           v-hasPermi="['sys:loginlog:unlock']">解锁</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport"
-          v-hasPermi="['sys:loginlog:export']">导出</el-button>
+        <y-export :url="'sys/loginlog/export/'" :filename="'operlog_data'" v-hasPermi="['sys:loginlog:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -196,16 +195,6 @@ function handleUnlock() {
       proxy.$modal.msgSuccess("用户" + username + "解锁成功");
     })
     .catch(() => { });
-}
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/loginlog/export/",
-    {
-      ids,
-    },
-    `loginlog_${new Date().getTime()}.xlsx`
-  );
 }
 
 getList();

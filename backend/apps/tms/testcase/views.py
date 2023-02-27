@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.tms.models import TestCase
 from apps.tms.testcase.serializers import *
+from apps.tms.testcase.resources import *
 
 
 class TestCaseViewSet(CustomModelViewSet):
@@ -18,7 +19,4 @@ class TestCaseViewSet(CustomModelViewSet):
     """
     queryset = TestCase.objects.all()
     serializer_class = TestCaseSerializer
-    import_serializer_class = TestCaseImportSerializer
-    export_serializer_class = TestCaseExportSerializer
-    import_field_dict = TestCaseImportSerializer.import_field_dict
-    export_field_label = TestCaseExportSerializer.export_field_label
+    import_export_resources = TestCaseResouces

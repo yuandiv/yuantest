@@ -1,9 +1,9 @@
 <template>
     <!--导入对话框 -->
     <el-dialog :title="props.upload.title" v-model="props.upload.open" width="400px" append-to-body>
-        <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="headers"
-            :action="props.upload.url + '?override=' + props.upload.override"
-            :disabled="props.upload.disable" :on-progress="handleUploadProgress" :on-success="handleUploadSuccess"
+        <el-upload ref="uploadRef" :limit="1" :accept="fileType" :headers="headers"
+            :action="props.upload.url + '?override=' + props.upload.override" :disabled="props.upload.disable"
+            :before-upload="handleBeforeUpload" :on-progress="handleUploadProgress" :on-success="handleUploadSuccess"
             :auto-upload="false" drag>
             <el-icon class="el-icon--upload">
                 <upload-filled />
@@ -11,12 +11,13 @@
             <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
             <template #tip>
                 <div class="el-upload__tip text-center">
-                    <div class="el-upload__tip">
+                    <!-- <div class="el-upload__tip">
                         <el-checkbox v-model="props.upload.override" />更新已存在的数据
-                    </div>
-                    <span>仅允许导入xls、xlsx格式文件。</span>
-                    <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
-                        @click="downloadTemplate">下载模板</el-link>
+                    </div> -->
+                    <span>仅允许导入<b style="color: #f56c6c">{{ fileType }}</b>格式文件。
+                    </span>
+                    <!-- <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline"
+                        @click="downloadTemplate">下载模板</el-link> -->
                 </div>
             </template>
         </el-upload>
@@ -38,7 +39,6 @@ const emit = defineEmits(['sumbited'])
 
 // 设置上传的请求头部
 const headers = { Authorization: "Bearer " + getToken(tokenKey.access) };
-
 
 const props = defineProps({
     upload: {
@@ -62,6 +62,11 @@ const props = defineProps({
             }
         },
     },
+    // 文件类型, 例如".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
+    fileType: {
+        type: String,
+        default: ".csv,.json,.xls"
+    },
 })
 
 /** 下载模板操作 */
@@ -74,6 +79,21 @@ function downloadTemplate() {
         `${name}_${new Date().getTime()}.xlsx`
     );
 };
+
+// 上传前校检格式和大小
+function handleBeforeUpload(file) {
+    // 校检文件类型
+    if (props.fileType.length) {
+        const fileName = file.name.split('.');
+        const fileExt = fileName[fileName.length - 1];
+        const isTypeOk = props.fileType.indexOf(fileExt) >= 0;
+        if (!isTypeOk) {
+            proxy.$modal.msgError(`文件格式不正确, 请上传${props.fileType}格式文件!`);
+            return false;
+        }
+    }
+    return true;
+}
 
 /**文件上传中处理 */
 const handleUploadProgress = (event, file, fileList) => {

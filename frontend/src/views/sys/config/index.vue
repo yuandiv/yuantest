@@ -39,8 +39,7 @@
           v-hasPermi="['sys:config:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:config:export']">导出
-        </el-button>
+        <y-export :url="'sys/config/export/'" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:config:delete']">
@@ -268,16 +267,8 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/config/export/",
-    {
-      ids,
-    },
-    `config_${new Date().getTime()}.xlsx`
-  );
-}
+
+
 /** 刷新缓存按钮操作 */
 function handleRefreshCache() {
   refreshCache().then(() => {

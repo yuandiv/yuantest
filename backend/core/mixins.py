@@ -13,6 +13,7 @@ from core.request import get_verbose_name
 from core.response import JsonResponse
 from import_export import resources
 from tablib import Dataset
+from pathlib import Path
 
 
 class HistoryModelMixin:
@@ -73,12 +74,20 @@ class ImportSerializerMixin:
         dataset = Dataset()
         import_file = request.FILES['file']
         queryset = self.filter_queryset(self.get_queryset())
-        dataset.load(import_file.read().decode('gbk'), format='csv')
         import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
             model=queryset.model)
+        file_format = Path(import_file.name).suffix.lstrip('.')
+        if file_format == 'csv':
+            dataset.load(import_file.read().decode('gbk'), format=file_format)
+        elif file_format == 'xls':
+            dataset.load(import_file.read().decode('gbk'), format=file_format)
+        elif file_format == 'json':
+            dataset.load(import_file.read().decode(
+                'utf-8'), format=file_format)
+
         result = import_export_resources().import_data(
             dataset, dry_run=False, raise_errors=True)
-        if(result.has_errors()):
+        if (result.has_errors()):
             return JsonResponse(msg=f"导入失败！")
         else:
             return JsonResponse(msg=f"导入成功！")
@@ -88,7 +97,6 @@ class ExportSerializerMixin:
     """
     自定义导出功能
     """
-    
 
     @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
@@ -99,27 +107,35 @@ class ExportSerializerMixin:
         :param kwargs:
         :return:
         """
-
-        # 如果el-table存在筛选项，则只导出筛选项,否则导出所有内容
-        ids = request.data['ids[_value]'].split(',')
-        queryset = self.filter_queryset(self.get_queryset()) if (
-            ids == ['']) else self.filter_queryset(self.get_queryset().filter(id__in=list(map(str, ids))))
-
+        queryset = self.filter_queryset(self.get_queryset())
         import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
-                model=queryset.model)
+            model=queryset.model)
         dataset = import_export_resources().export()
         file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
-        return self.export_to_csv(dataset, file_name)
+        file_format = request.data.get('format')
+        if file_format == 'csv':
+            return self.export_to_csv(dataset, file_name)
+        elif file_format == 'json':
+            return self.export_to_json(dataset, file_name)
+        elif file_format == 'xls':
+            return self.export_to_excel(dataset, file_name)
 
-    # 导出到CSV视图
+            # 导出到CSV视图
     def export_to_csv(self, dataset, file_name):
-        response = HttpResponse(dataset.csv, content_type='text/csv')
-        response['Content-Disposition'] = f'attachment; filename="{file_name}.csv"'
+        response = HttpResponse(
+            dataset.csv, content_type='text/csv', charset='utf-8-sig')
+        response['Content-Disposition'] = f'attachment;'
+        return response
+
+    # 导出到json视图
+    def export_to_json(self, dataset, file_name):
+        response = HttpResponse(dataset.json, content_type='application/json')
+        response['Content-Disposition'] = f'attachment;'
         return response
 
     # 导出到Excel视图
     def export_to_excel(self, dataset, file_name):
         response = HttpResponse(
             dataset.xls, content_type='application/vnd.ms-excel')
-        response['Content-Disposition'] = f'attachment; filename="{file_name}.xls"'
+        response['Content-Disposition'] = f'attachment;'
         return response

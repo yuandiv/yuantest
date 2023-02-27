@@ -47,11 +47,6 @@
         <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
         </el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sms:protocol:export']">
-          导出
-        </el-button>
-      </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
 
@@ -258,17 +253,6 @@ function handleDelete(row) {
 function handleImport() {
   upload.title = "接口导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "/sms/protocol/type/export/",
-    {
-      ids,
-    },
-    `protocol_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 添加/修改对象后触发事件 */

@@ -40,9 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:bug:export']">
-          导出
-        </el-button>
+        <y-export :url="'tms/bug/export/'" :filename="'bug_data'" v-hasPermi="['pms:bug:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -269,17 +267,6 @@ function handleEdit(row) {
 function handleImport() {
   upload.title = "缺陷导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "tms/bug/export/",
-    {
-      ids,
-    },
-    `bug_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 删除按钮操作 */

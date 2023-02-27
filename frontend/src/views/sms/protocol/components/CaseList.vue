@@ -23,33 +23,31 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protocol:add']">新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:prototest:add']">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Files" @click="handleProtocolType"
-          v-hasPermi="['sms:protocol:test']">协议</el-button>
+          v-hasPermi="['sms:prototest:protocol']">协议</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Smoking" @click="handleRunner"
-          v-hasPermi="['sms:protocol:test']">测试</el-button>
+          v-hasPermi="['sms:prototest:test']">测试</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['sms:protocol:edit']">修改</el-button>
+          v-hasPermi="['sms:prototest:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sms:protocol:delete']">删除</el-button>
+          v-hasPermi="['sms:prototest:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:prototest:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sms:protocol:export']">
-          导出
-        </el-button>
+        <y-export :url="'sms/protocol/test/export/'" :filename="'protocol_test'" v-hasPermi="['sms:prototest:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -247,17 +245,6 @@ function handleEdit(row) {
 function handleImport() {
   upload.title = "用例导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sms/protocol/test/export/",
-    {
-      ids,
-    },
-    `prototest_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 删除按钮操作 */

@@ -51,6 +51,8 @@ import YSelect from "@/components/YSelect"
 import YRadio from "@/components/YRadio"
 // 文件导入组件
 import YImport from "@/components/YImport"
+// 文件导出组件
+import YExport from "@/components/YExport"
 // 文件上传组件
 import YUpload from "@/components/YUpload"
 // 历史信息展示组件
@@ -83,6 +85,7 @@ app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
 app.component('YImport', YImport)
+app.component('YExport', YExport)
 app.component('YUpload', YUpload)
 app.component('HistoryToolbar', HistoryToolbar)
 

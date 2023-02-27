@@ -38,8 +38,7 @@
           v-hasPermi="['sys:dict:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:dict:export']">导出
-        </el-button>
+        <y-export :url="'sys/dict/data/export/'" :filename="'dict_data'" v-hasPermi="['sys:dict:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -326,17 +325,6 @@ function handleDelete(row) {
       useDictStore().removeDict(queryParams.value.type);
     })
     .catch(() => { });
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/dict/data/export/",
-    {
-      ids,
-    },
-    `dict_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 getTypes(route.params && route.params.id);

@@ -33,8 +33,7 @@
           v-hasPermi="['sys:post:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:post:export']">导出
-        </el-button>
+        <y-export :url="'sys/post/export/'" :filename="'post_data'" v-hasPermi="['sys:post:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -250,16 +249,6 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
-}
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/post/export/",
-    {
-      ids,
-    },
-    `post_${new Date().getTime()}.xlsx`
-  );
 }
 
 getList();

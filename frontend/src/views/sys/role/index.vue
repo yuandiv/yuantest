@@ -39,8 +39,7 @@
           v-hasPermi="['sys:role:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:role:export']">导出
-        </el-button>
+        <y-export :url="'sys/role/export/'" :filename="'role_data'" v-hasPermi="['sys:role:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -287,16 +286,6 @@ function handleDelete(row) {
     .catch(() => { });
 }
 
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/role/export/",
-    {
-      ids,
-    },
-    `role_${new Date().getTime()}.xlsx`
-  );
-}
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);

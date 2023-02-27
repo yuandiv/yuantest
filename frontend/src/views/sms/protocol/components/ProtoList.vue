@@ -39,9 +39,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sms:protocol:export']">
-          导出
-        </el-button>
+        <y-export :url="'sms/protocol/type/export/'" :filename="'protocol_type'" v-hasPermi="['sys:protocol:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -222,17 +220,6 @@ function handleEdit(row) {
 function handleImport() {
   upload.title = "协议导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sms/protocol/type/export/",
-    {
-      ids,
-    },
-    `protocol_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 删除按钮操作 */

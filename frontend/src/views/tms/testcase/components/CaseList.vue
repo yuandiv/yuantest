@@ -44,9 +44,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['tms:testcase:export']">
-          导出
-        </el-button>
+        <y-export :url="'tms/testcase/export/'" :filename="'testcase_data'" v-hasPermi="['pms:testcase:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -124,7 +122,7 @@
     </au-case>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" :template="downloadTemplate" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
@@ -255,26 +253,6 @@ function handleEdit(row) {
 function handleImport() {
   upload.title = "用例导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "tms/testcase/export/",
-    {
-      ids,
-    },
-    `testcase_data_${new Date().getTime()}.xlsx`
-  );
-};
-
-/** 下载模板操作 */
-function downloadTemplate() {
-  proxy.download(
-    "sys/testcase/template",
-    {},
-    `testcase_template_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 删除按钮操作 */

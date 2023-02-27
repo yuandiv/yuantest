@@ -39,8 +39,7 @@
           v-hasPermi="['sys:dict:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:dict:export']">导出
-        </el-button>
+        <y-export :url="'sys/dict/type/export/'" :filename="'dict_type'" v-hasPermi="['sys:dict:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:dict:delete']">
@@ -267,16 +266,7 @@ function handleDelete(row) {
     })
     .catch(() => { });
 }
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/dict/type/export/",
-    {
-      ids,
-    },
-    `dict_${new Date().getTime()}.xlsx`
-  );
-}
+
 /** 刷新缓存按钮操作 */
 function handleRefreshCache() {
   refreshCache().then(() => {

@@ -38,8 +38,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Download" @click="handleExport" v-hasPermi="['tms:log:export']">导出
-        </el-button>
+        <y-export :url="'tms/joblog/export/'" :filename="'joblog_data'" v-hasPermi="['tms:log:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
@@ -320,17 +319,6 @@ function handleDelete(row) {
     .catch(() => {
 
     });
-}
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "tms/joblog/export/",
-    {
-      ids,
-    },
-    `joblog_${new Date().getTime()}.xlsx`
-  );
 }
 
 /** 添加/修改对象后触发事件 */

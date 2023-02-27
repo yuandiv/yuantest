@@ -40,12 +40,8 @@
                     v-hasPermi="['tms:requirement:import']">导入
                 </el-button>
             </el-col>
-            <el-col :span="1.5">
-                <el-button type="warning" plain icon="Download" @click="handleExport"
-                    v-hasPermi="['tms:requirement:export']">
-                    导出
-                </el-button>
-            </el-col>
+            <y-export :url="'tms/requirement/export/'" :filename="'requirement_data'"
+                v-hasPermi="['pms:requirement:export']" />
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
@@ -303,17 +299,6 @@ function handleEdit(row) {
 function handleImport() {
     upload.title = "需求导入";
     upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-    proxy.download(
-        "tms/requirement/export/",
-        {
-            ids,
-        },
-        `requirement_data_${new Date().getTime()}.xlsx`
-    );
 };
 
 /** 评审按钮操作 */

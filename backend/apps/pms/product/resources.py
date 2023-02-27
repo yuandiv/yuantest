@@ -7,3 +7,6 @@ from apps.pms.models import Product
 class ProductResouces(resources.ModelResource):
     class Meta:
         model = Product
+        fields = ('name', 'number', 'type', 'remark')
+        import_id_fields = ('name')
+        export_order = fields

@@ -34,6 +34,7 @@ class Device(CoreModel):
         help_text="设备型号"
     )
     ip = models.CharField(
+        unique=True,
         max_length=32,
         verbose_name="设备IP",
         help_text="设备IP"

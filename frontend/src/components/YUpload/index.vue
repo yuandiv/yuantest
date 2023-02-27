@@ -1,8 +1,8 @@
 <template>
   <y-dialog width="400px" append-to-body>
-    <el-upload multiple :action="uploadFileUrl" :file-list="fileList" :limit="limit" :before-upload="handleBeforeUpload"
-      :on-error="handleUploadError" :on-exceed="handleExceed" :on-success="handleUploadSuccess" :show-file-list="true"
-      :headers="headers" ref="uploadRef" drag>
+    <el-upload multiple :action="uploadFileUrl" :file-list="fileList" :limit="limit" :accept="fileType"
+      :before-upload="handleBeforeUpload" :on-error="handleUploadError" :on-exceed="handleExceed"
+      :on-success="handleUploadSuccess" :show-file-list="true" :headers="headers" ref="uploadRef" drag>
       <el-icon class="el-icon--upload">
         <upload-filled />
       </el-icon>
@@ -46,10 +46,10 @@ const props = defineProps({
     type: Number,
     default: 5,
   },
-  // 文件类型, 例如['png', 'jpg', 'jpeg']
+  // 文件类型, 例如".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
   fileType: {
-    type: Array,
-    default: () => ["doc", "xls", 'xlsx', 'csv', "ppt", 'xml', "txt", "pdf"],
+    type: String,
+    default: ".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf",
   },
 });
 

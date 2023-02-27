@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.tms.models import Requirement
 from apps.tms.requirement.serializers import *
+from apps.tms.requirement.resources import *
 
 
 class RequirementViewSet(CustomModelViewSet):
@@ -18,10 +19,7 @@ class RequirementViewSet(CustomModelViewSet):
     """
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
-    import_serializer_class = RequirementImportSerializer
-    export_serializer_class = RequirementExportSerializer
-    import_field_dict = RequirementImportSerializer.import_field_dict
-    export_field_label = RequirementExportSerializer.export_field_label
+    import_export_resources = RequirementResouces
 
     @action(methods=['PUT'], detail=True, permission_classes=[])
     def change_status(self, request, *args, **kwargs):

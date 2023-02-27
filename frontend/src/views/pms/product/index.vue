@@ -41,9 +41,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['pms:product:export']">
-          导出
-        </el-button>
+        <y-export :url="'pms/product/export/'" :filename="'product_data'" v-hasPermi="['pms:product:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -223,17 +221,6 @@ function handleEdit(row) {
 function handleImport() {
   upload.title = "产品导入";
   upload.open = true;
-};
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "pms/product/export//",
-    {
-      ids,
-    },
-    `prodcut_data_${new Date().getTime()}.xlsx`
-  );
 };
 
 /** 删除按钮操作 */

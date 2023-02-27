@@ -56,8 +56,7 @@
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['sys:user:export']">导出
-            </el-button>
+            <y-export :url="'sys/user/export/'" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -401,17 +400,6 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
     })
     .catch(() => { });
-}
-
-/** 导出按钮操作 */
-function handleExport() {
-  proxy.download(
-    "sys/user/export/",
-    {
-      ids,
-    },
-    `user_${new Date().getTime()}.xlsx`
-  );
 }
 
 /** 用户状态修改  */

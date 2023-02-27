@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.oms.models import Device
 from apps.oms.device.serializers import *
+from apps.oms.device.resources import *
 
 
 class DeviceViewSet(CustomModelViewSet):
@@ -18,7 +19,4 @@ class DeviceViewSet(CustomModelViewSet):
     """
     queryset = Device.objects.all()
     serializer_class = DeviceSerializer
-    import_serializer_class = DeviceImportSerializer
-    export_serializer_class = DeviceExportSerializer
-    import_field_dict = DeviceImportSerializer.import_field_dict
-    export_field_label = DeviceExportSerializer.export_field_label
+    import_export_resources = DeviceResouces
