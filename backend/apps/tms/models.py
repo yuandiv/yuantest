@@ -127,7 +127,7 @@ class Requirement(CoreModel):
         help_text="验收标准"
     )
     history = HistoricalRecords(
-        m2m_fields=[tcs, bugs, reqs, reviewers])
+        m2m_fields=[tcs, bugs, reviewers])
 
     class Meta:
         unique_together = (('product', 'name'))
@@ -233,7 +233,7 @@ class TestCase(CoreModel):
         help_text="操作步骤"
     )
     history = HistoricalRecords(
-        m2m_fields=[bugs, reqs, tcs])
+        m2m_fields=[bugs, reqs])
 
     def __str__(self) -> str:
         return self.number

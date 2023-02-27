@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.tms.models import Bug
 from apps.tms.bug.serializers import *
+from apps.tms.bug.resources import *
 
 
 class BugViewSet(CustomModelViewSet):
@@ -18,7 +19,8 @@ class BugViewSet(CustomModelViewSet):
     """
     queryset = Bug.objects.all()
     serializer_class = BugSerializer
-    import_serializer_class = BugImportSerializer
-    export_serializer_class = BugExportSerializer
-    import_field_dict = BugImportSerializer.import_field_dict
-    export_field_label = BugExportSerializer.export_field_label
+    import_export_resources = BugResouces
+    # import_serializer_class = BugImportSerializer
+    # export_serializer_class = BugExportSerializer
+    # import_field_dict = BugImportSerializer.import_field_dict
+    # export_field_label = BugExportSerializer.export_field_label
