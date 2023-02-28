@@ -1,7 +1,7 @@
 <template>
   <div :class="{ 'show': show }" class="header-search">
     <y-tree-select v-model="defaultProduct" :props="{ value: 'id', label: 'name', children: 'children' }"
-      placeholder="请选择产品" :getOptions="treeselect" />
+      placeholder="请选择产品" :getOptions="listProduct" />
   </div>
 </template>
 
