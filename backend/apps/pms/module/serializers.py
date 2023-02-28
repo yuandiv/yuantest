@@ -29,7 +29,6 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
     """
     产品模块-树型菜单表的序列化器
     """
-    label = serializers.CharField(source='name')
     type = serializers.SerializerMethodField(read_only=True)
     children = serializers.SerializerMethodField(read_only=True)
 
@@ -47,5 +46,5 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = Module
-        fields = ('id', 'label', 'type', 'parent', 'children')
+        fields = ('id', 'name', 'type', 'parent', 'children')
         read_only_fields = ["id"]

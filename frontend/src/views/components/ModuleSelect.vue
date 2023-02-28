@@ -34,7 +34,7 @@
             <!-- 模块树型菜单 -->
             <el-tree accordion node-key="id" ref="moduleRef" highlight-current :expand-on-click-node=false
                 :empty-text="emptyText" v-loading="loading" :data="moduleOptions"
-                :props="{ value: 'id', label: 'label', children: 'children' }" :filter-node-method="handleFilterNode"
+                :props="{ value: 'id', label: 'name', children: 'children' }" :filter-node-method="handleFilterNode"
                 :default-expanded-keys="defaultExpandedKeys" @node-click="handleNodeClick"
                 @node-contextmenu="handleContextMenu">
                 <template #default="scope">
@@ -43,7 +43,7 @@
                         <el-icon>
                             <Folder />
                         </el-icon>
-                        <span>{{ scope.data.label }}</span>
+                        <span>{{ scope.data.name }}</span>
                     </div>
                 </template>
             </el-tree>

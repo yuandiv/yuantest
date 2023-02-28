@@ -8,6 +8,5 @@ router = routers.SimpleRouter()
 router.register(r'', ProductViewSet)
 
 urlpatterns = [
-    path('first', ProductViewSet.as_view({'get': 'first'})),
 ]
 urlpatterns += router.urls
