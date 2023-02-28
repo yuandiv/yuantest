@@ -148,9 +148,6 @@
                   <el-descriptions-item label="关联需求">{{
                     form.reqs
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="关联用例">{{
-                    form.tcs
-                  }}</el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
                     form.bugs
                   }}</el-descriptions-item>

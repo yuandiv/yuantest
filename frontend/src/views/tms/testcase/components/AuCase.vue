@@ -147,6 +147,7 @@ const data = reactive({
       { required: true, message: "需求状态不能为空", trigger: "blur" },
     ],
     steps: [{ required: true, message: "用例描述不能为空", trigger: "blur" }],
+    reqs: [{ required: true, message: "关联需求不能为空", trigger: "blur" }],
   }
 });
 

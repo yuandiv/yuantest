@@ -120,9 +120,6 @@
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
-                  <el-descriptions-item label="关联需求">{{
-                    form.reqs
-                  }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">{{
                     form.tcs
                   }}</el-descriptions-item>

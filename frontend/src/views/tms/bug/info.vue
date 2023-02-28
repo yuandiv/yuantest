@@ -105,9 +105,6 @@
                       <span>[{{ item.label }}]</span>
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="关联缺陷" :span="2">{{
-                    form.bugs
-                  }}</el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
             </el-tabs>

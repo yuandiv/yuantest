@@ -21,9 +21,6 @@ class JobLogViewSet(CustomModelViewSet):
     list_serializer_class = JobLogListSerializer
     create_serializer_class = JobLogCreateUpdateSerializer
     update_serializer_class = JobLogCreateUpdateSerializer
-    export_field_label = ['任务名称', '用例编号', '用例名称',
-                          '执行结果', '初始化时间', '开始时间', '结束时间', '备注']
-    export_serializer_class = JobLogExportSerializer
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def record(self, request, *args, **kwargs):

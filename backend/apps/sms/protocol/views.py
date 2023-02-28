@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 
-from apps.sms.protocol.serializers import *
+from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from utils.formatter import list2tree
 from apps.sms.models import ProtocolType, ProtocolField
 from rest_framework.decorators import action
-from core.viewset import CustomModelViewSet
+from apps.sms.protocol.serializers import *
+from apps.sms.protocol.resources import *
 
 
 class ProtocolTestViewSet(CustomModelViewSet):
@@ -19,10 +20,7 @@ class ProtocolTestViewSet(CustomModelViewSet):
     """
     queryset = ProtocolTest.objects.all()
     serializer_class = ProtocolTestSerializer
-    import_serializer_class = ProtocolTestImportSerializer
-    export_serializer_class = ProtocolTestExportSerializer
-    import_field_dict = ProtocolTestImportSerializer.import_field_dict
-    export_field_label = ProtocolTestExportSerializer.export_field_label
+    import_export_resources = ProtocolTestResouces
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -36,10 +34,7 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
-    import_serializer_class = ProtocolTypeImportSerializer
-    export_serializer_class = ProtocolTypeExportSerializer
-    import_field_dict = ProtocolTypeImportSerializer.import_field_dict
-    export_field_label = ProtocolTypeExportSerializer.export_field_label
+    import_export_resources = ProtocolTypeResouces
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
@@ -61,7 +56,4 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     """
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
-    import_serializer_class = ProtocolFieldImportSerializer
-    export_serializer_class = ProtocolFieldExportSerializer
-    import_field_dict = ProtocolFieldImportSerializer.import_field_dict
-    export_field_label = ProtocolFieldExportSerializer.export_field_label
+    import_export_resources = ProtocolFieldResouces

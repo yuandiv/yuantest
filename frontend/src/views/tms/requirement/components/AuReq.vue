@@ -127,6 +127,9 @@ const data = reactive({
         criteria: [
             { required: true, message: "验收标准不能为空", trigger: "blur" },
         ],
+        reviewers: [
+            { required: true, message: "评审人不能为空", trigger: "blur" },
+        ],
     },
 });
 

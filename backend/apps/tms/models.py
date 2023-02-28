@@ -30,30 +30,6 @@ class Requirement(CoreModel):
         verbose_name="模块信息",
         help_text="模块信息"
     )
-    reqs = models.ManyToManyField(
-        blank=True,
-        to='Requirement',
-        related_name="tms_req_reqs",
-        db_constraint=False,
-        verbose_name='关联需求',
-        help_text="关联需求"
-    )
-    tcs = models.ManyToManyField(
-        blank=True,
-        to='TestCase',
-        related_name="tms_req_tcs",
-        db_constraint=False,
-        verbose_name="关联用例",
-        help_text="关联用例"
-    )
-    bugs = models.ManyToManyField(
-        blank=True,
-        to='Bug',
-        related_name="tms_req_bugs",
-        db_constraint=False,
-        verbose_name="关联缺陷",
-        help_text="关联缺陷"
-    )
     owner = models.ForeignKey(
         to='sys.Users',
         related_name="pms_req_owner",
@@ -127,7 +103,7 @@ class Requirement(CoreModel):
         help_text="验收标准"
     )
     history = HistoricalRecords(
-        m2m_fields=[tcs, bugs, reviewers])
+        m2m_fields=[reviewers])
 
     class Meta:
         unique_together = (('product', 'name'))
@@ -160,29 +136,13 @@ class TestCase(CoreModel):
         verbose_name="所属模块",
         help_text="所属模块"
     )
-    bugs = models.ManyToManyField(
-        to='Bug',
-        related_name="tms_tc_bugs",
-        blank=True,
-        verbose_name='关联缺陷',
-        db_constraint=False,
-        help_text="关联缺陷"
-    )
     reqs = models.ManyToManyField(
         to='Requirement',
+        blank=True,
         related_name="tms_tc_reqs",
-        blank=True,
-        verbose_name='关联需求',
         db_constraint=False,
+        verbose_name="关联需求",
         help_text="关联需求"
-    )
-    tcs = models.ManyToManyField(
-        to='TestCase',
-        related_name="tms_tc_tcs",
-        blank=True,
-        verbose_name='关联用例',
-        db_constraint=False,
-        help_text="关联用例"
     )
     number = models.CharField(
         unique=True,
@@ -232,8 +192,7 @@ class TestCase(CoreModel):
         verbose_name="操作步骤",
         help_text="操作步骤"
     )
-    history = HistoricalRecords(
-        m2m_fields=[bugs, reqs])
+    history = HistoricalRecords(m2m_fields=[reqs])
 
     def __str__(self) -> str:
         return self.number
@@ -306,14 +265,6 @@ class Bug(CoreModel):
         db_constraint=False,
         verbose_name="影响版本",
         help_text="影响版本"
-    )
-    reqs = models.ManyToManyField(
-        to='Requirement',
-        blank=True,
-        related_name="tms_bug_reqs",
-        db_constraint=False,
-        verbose_name="关联需求",
-        help_text="关联需求"
     )
     tcs = models.ManyToManyField(
         to='TestCase',
@@ -397,7 +348,7 @@ class Bug(CoreModel):
         help_text="缺陷描述"
     )
     history = HistoricalRecords(
-        m2m_fields=[reqs, tcs])
+        m2m_fields=[tcs])
 
     class Meta:
         db_table = table_prefix + "tms_bug"

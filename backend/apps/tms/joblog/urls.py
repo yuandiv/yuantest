@@ -8,7 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', JobLogViewSet)
 
 urlpatterns = [
-    path('export', JobLogViewSet.as_view({'post': 'export_data', })),
     path('record', JobLogViewSet.as_view({'post': 'record', })),
 ]
 urlpatterns += router.urls

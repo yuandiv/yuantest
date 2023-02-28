@@ -78,7 +78,8 @@ class ImportSerializerMixin:
             model=queryset.model)
         file_format = Path(import_file.name).suffix.lstrip('.')
         if file_format == 'csv':
-            dataset.load(import_file.read().decode('gbk'), format=file_format)
+            dataset.load(import_file.read().decode(
+                'gbk'), format=file_format)
         elif file_format == 'xls':
             dataset.load(import_file.read().decode('gbk'), format=file_format)
         elif file_format == 'json':
