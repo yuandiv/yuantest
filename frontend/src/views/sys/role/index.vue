@@ -79,11 +79,11 @@
           </el-tooltip>
           <el-tooltip content="数据权限" placement="top" v-if="scope.row.id !== 1">
             <el-button link type="primary" icon="CircleCheck" @click="handleDataScope(scope.row)"
-              v-hasPermi="['sys:role:edit']"></el-button>
+              v-hasPermi="['sys:role:dataScope']"></el-button>
           </el-tooltip>
           <el-tooltip content="分配用户" placement="top" v-if="scope.row.id !== 1">
             <el-button link type="primary" icon="User" @click="handleAuthUser(scope.row)"
-              v-hasPermi="['sys:role:edit']"></el-button>
+              v-hasPermi="['sys:role:authUser']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -93,7 +93,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改角色配置对话框 -->
-    <el-dialog :title="title" v-model="openMenuScope" width="500px" append-to-body>
+    <el-dialog :title="title" v-model="openMenuScope" width="1000px" append-to-body>
       <el-form ref="roleRef" :model="form" :rules="rules" label-width="100px">
         <el-form-item label="角色名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入角色名称" />

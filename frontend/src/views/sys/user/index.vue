@@ -104,7 +104,7 @@
               </el-tooltip>
               <el-tooltip content="分配角色" placement="top" v-if="scope.row.id !== 1">
                 <el-button link type="primary" icon="CircleCheck" @click="handleAuthRole(scope.row)"
-                  v-hasPermi="['sys:user:edit']"></el-button>
+                  v-hasPermi="['sys:user:authRole']"></el-button>
               </el-tooltip>
             </template>
           </el-table-column>
@@ -115,7 +115,7 @@
     </el-row>
 
     <!-- 添加或修改用户配置对话框 -->
-    <el-dialog :title="title" v-model="open" width="600px" append-to-body>
+    <el-dialog :title="title" v-model="open" width="1000px" append-to-body>
       <el-form :model="form" :rules="rules" ref="userRef" label-width="80px">
         <el-row>
           <el-col :span="12">
