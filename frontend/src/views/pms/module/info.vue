@@ -123,7 +123,6 @@ function getInfo() {
 
 /** 查询某条历史记录 */
 function handleCommand(command) {
-  console.log(command)
   form.value = command
 }
 
