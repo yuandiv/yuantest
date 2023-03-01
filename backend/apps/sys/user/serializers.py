@@ -38,17 +38,6 @@ class UserSerializer(CustomModelSerializer):
         }
 
 
-class UserProfileSerializer(CustomModelSerializer):
-    """个人中心序列化器"""
-    class Meta:
-        model = Users
-        read_only_fields = ["id"]
-        exclude = ['password']
-        extra_kwargs = {
-            'post': {'required': False},
-        }
-
-
 class UserCreateSerializer(CustomModelSerializer):
     """
     用户新增-序列化器
@@ -93,46 +82,3 @@ class UserUpdateSerializer(CustomModelSerializer):
         extra_kwargs = {
             'post': {'required': False, 'read_only': True},
         }
-
-
-class ExportUserProfileSerializer(CustomModelSerializer):
-    """
-    用户导出 序列化器
-    """
-    last_login = serializers.DateTimeField(
-        format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
-    dept__deptName = serializers.CharField(source='dept.deptName', default='')
-    dept__owner = serializers.CharField(source='dept.owner', default='')
-    gender = serializers.CharField(source='get_gender_display', read_only=True)
-
-    class Meta:
-        model = Users
-        fields = ('username', 'name', 'email', 'mobile', 'gender', 'is_active', 'last_login', 'dept__deptName',
-                  'dept__owner')
-
-
-class UserProfileImportSerializer(CustomModelSerializer):
-
-    def save(self, **kwargs):
-        data = super().save(**kwargs)
-        password = hashlib.new('md5', str(self.initial_data.get(
-            'password', '')).encode(encoding='UTF-8')).hexdigest()
-        data.set_password(password)
-        data.save()
-        return data
-
-    def run_validation(self, data={}):
-        # 把excel 数据进行格式转换
-        if type(data) is dict:
-            data['role'] = str(data['role']).split(',')
-            data['dept_id'] = str(data['dept']).split(',')
-            data['gender'] = {'男': '1', '女': '0',
-                              '未知': '2'}.get(data['gender'])
-            data['is_active'] = {'启用': True,
-                                 '禁用': False}.get(data['is_active'])
-        return super().run_validation(data)
-
-    class Meta:
-        model = Users
-        exclude = ('password', 'post', 'user_permissions',
-                   'groups', 'is_superuser', 'date_joined')

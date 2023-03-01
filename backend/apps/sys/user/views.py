@@ -25,23 +25,7 @@ class UserViewSet(CustomModelViewSet):
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
     filter_fields = ['name', 'username', 'gender', 'is_active', 'dept', ]
-    # filter_fields = {
-    #     'name': ['icontains'],
-    #     'username': ['icontains'],
-    #     'gender': ['icontains'],
-    #     'is_active': ['icontains'],
-    #     'dept': ['exact'],
-    # }
     search_fields = ['username', 'name', 'gender', 'dept__name', 'role__name']
-    # 导出
-    export_field_label = ['用户账号', '用户名称', '用户邮箱', '手机号码',
-                          '用户性别', '帐号状态', '最后登录时间', '部门名称', '部门负责人']
-    export_serializer_class = ExportUserProfileSerializer
-    # 导入
-    import_serializer_class = UserProfileImportSerializer
-    import_field_dict = {'username': '登录账号', 'name': '用户名称', 'email': '用户邮箱', 'mobile': '手机号码',
-                         'gender': '用户性别(男/女/未知)',
-                         'is_active': '帐号状态(启用/禁用)', 'password': '登录密码', 'dept': '部门ID', 'role': '角色ID'}
 
     @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
     def get_info(self, request):
@@ -70,12 +54,23 @@ class UserViewSet(CustomModelViewSet):
             data['user'] = UserSerializer(user, request=request).data
         return JsonResponse(data=data, msg="获取成功")
 
+    @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
+    def get_profile(self, request):
+        """获取当前用户信息"""
+        data = UserSerializer(request.user, request=request).data
+        return JsonResponse(data=data, msg="获取成功")
+
     @action(methods=['PUT'], detail=False, permission_classes=[IsAuthenticated])
-    def update_info(self, request):
+    def update_profile(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
         return JsonResponse(data=None, msg="修改成功")
+
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def avatar(self, request, *args, **kwargs):
+        """UserProfile上传用户图像"""
+        return JsonResponse(msg="上传成功")
 
     @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
     def change_password(self, request, *args, **kwargs):
@@ -152,27 +147,4 @@ class UserViewSet(CustomModelViewSet):
         """通过用户id取消所有授权角色"""
         qs = Users.objects.get(id=request.data.get('userId'))
         qs.sys_role_users.remove(*request.data.get("roleIds"))
-        return JsonResponse(msg="取消授权成功")
-
-
-class UserProfileViewSet(CustomModelViewSet):
-    """
-    用户接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = Users.objects.all()
-    serializer_class = UserProfileSerializer
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def updatePwd(self, request, *args, **kwargs):
-        """UserProfile更新用户密码"""
-        return JsonResponse(msg="取消授权成功")
-
-    @action(methods=['PUT'], detail=False, permission_classes=[])
-    def avatar(self, request, *args, **kwargs):
-        """UserProfile上传用户图像"""
         return JsonResponse(msg="取消授权成功")

@@ -1,7 +1,6 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/base";
 export const userPrefix = '/sys/user/'
-export const userProfilePrefix = '/sys/user/profile/'
 
 // 查询用户列表
 export function listUser(query) {
@@ -99,41 +98,25 @@ export function authRoleRemove(data) {
     data: data
   })
 }
-
 // 查询用户个人信息
 export function getUserProfile() {
   return request({
-    url: userProfilePrefix,
+    url: userPrefix + 'get_profile/',
     method: 'get'
   })
 }
-
 // 修改用户个人信息
 export function updateUserProfile(data) {
   return request({
-    url: userProfilePrefix,
+    url: userPrefix + 'update_profile/',
     method: 'put',
     data: data
   })
 }
-
-// 用户密码重置
-export function updateUserPwd(oldPassword, newPassword) {
-  const data = {
-    oldPassword,
-    newPassword
-  }
-  return request({
-    url: userProfilePrefix + 'updatePwd/',
-    method: 'put',
-    params: data
-  })
-}
-
 // 用户头像上传
 export function uploadAvatar(data) {
   return request({
-    url: userProfilePrefix + 'avatar/',
+    url: userPrefix + 'avatar/',
     method: 'post',
     data: data
   })
