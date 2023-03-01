@@ -3,8 +3,8 @@
     <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col :span="24">
-          <el-form-item label="任务/模板" prop="name">
-            <el-input v-model="form.name" placeholder="请输入任务/模板名称" />
+          <el-form-item label="任务名称" prop="name">
+            <el-input v-model="form.name" placeholder="请输入任务名称" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -55,7 +55,7 @@
             <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
             </el-checkbox>
             <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'label', children: 'children' }">
+              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'name', children: 'children' }">
             </el-tree>
           </el-form-item>
         </el-col>

@@ -3,7 +3,6 @@
 import uuid
 from django.apps import apps
 from django.db import models
-from simple_history.models import HistoricalRecords
 
 from application import settings
 

@@ -8,12 +8,12 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 from rest_framework.request import Request
-from core.import_export import import_to_data
 from core.request import get_verbose_name
 from core.response import JsonResponse
 from import_export import resources
 from tablib import Dataset
 from pathlib import Path
+from reversion.models import Version
 
 
 class HistoryModelMixin:
@@ -24,7 +24,8 @@ class HistoryModelMixin:
     @action(methods=['GET'], detail=True, url_path='history')
     def history(self, request, *args, **kwargs):
         instance = self.get_object()
-        queryset = instance.history.all().reverse()
+        versions = Version.objects.get_for_object(instance).reverse()
+        queryset = list(map(lambda x: x._object_version.object, versions))
         data = self.get_serializer(
             queryset, many=True, request=self.request).data
         return JsonResponse(data=data, msg="获取成功")

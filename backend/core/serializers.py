@@ -6,6 +6,7 @@ from rest_framework.request import Request
 from rest_framework.serializers import ModelSerializer
 from django.utils.functional import cached_property
 from rest_framework.utils.serializer_helpers import BindingDict
+import reversion
 
 from apps.sys.models import Users
 from django_restql.mixins import DynamicFieldsMixin
@@ -45,6 +46,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         super().__init__(instance, data, **kwargs)
         self.request: Request = request or self.context.get('request', None)
 
+    @reversion.create_revision(manage_manually=False, atomic=True)
     def save(self, **kwargs):
         return super().save(**kwargs)
 
@@ -63,6 +65,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
                         self.request.user, 'dept_id', None)
         return super().create(validated_data)
 
+    # @reversion.create_revision(manage_manually=False, atomic=True)
     def update(self, instance, validated_data):
         if self.request:
             if hasattr(self.instance, self.modifier_field_id):

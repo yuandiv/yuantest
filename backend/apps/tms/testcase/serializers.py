@@ -23,7 +23,6 @@ class TestCaseTreeSelectSerializer(CustomModelSerializer):
     """
     用例选择-序列化器
     """
-    label = serializers.CharField(source='name')
     type = serializers.SerializerMethodField(read_only=True)
 
     def get_type(self, instance):
@@ -31,5 +30,5 @@ class TestCaseTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = TestCase
-        fields = ('id', 'label', 'type')
+        fields = ('id', 'name', 'type')
         read_only_fields = ["id"]

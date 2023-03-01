@@ -145,9 +145,14 @@
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
-                  <el-descriptions-item label="关联需求">{{
-                    form.reqs
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="关联需求">
+                    <router-link v-for="item in form.reqs" :to="'/tms/requirement-info/index/' + item.value"
+                      class="link-type">
+                      <span>
+                        [{{ item.label }}]
+                      </span>
+                    </router-link>
+                  </el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
                     form.bugs
                   }}</el-descriptions-item>

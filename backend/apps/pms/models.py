@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from core.models import CoreModel, HistoricalRecords, table_prefix
+from core.models import CoreModel, table_prefix
+import reversion
 
 """产品对象"""
 
@@ -50,6 +51,7 @@ class Product(CoreModel):
 """产品版本对象"""
 
 
+@reversion.register()
 class Version(CoreModel):
     product = models.ForeignKey(
         null=True,
@@ -100,7 +102,6 @@ class Version(CoreModel):
         verbose_name="下载地址",
         help_text="下载地址"
     )
-    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name
@@ -116,6 +117,7 @@ class Version(CoreModel):
 """产品模块对象"""
 
 
+@reversion.register()
 class Module(CoreModel):
     product = models.ForeignKey(
         to='Product',
@@ -150,7 +152,6 @@ class Module(CoreModel):
         verbose_name="模块名称",
         help_text="模块名称"
     )
-    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name

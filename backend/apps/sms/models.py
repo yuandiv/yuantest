@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 
 from django.db import models
-from core.models import CoreModel, HistoricalRecords, table_prefix
-
+from core.models import CoreModel, table_prefix
+import reversion
 
 """协议测试对象"""
 
 
+@reversion.register()
 class ProtocolTest(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
@@ -25,6 +26,8 @@ class ProtocolTest(CoreModel):
         help_text="模块信息"
     )
     field = models.ForeignKey(
+        null=True,
+        blank=True,
         to='ProtocolField',
         related_name="sms_ptest_field",
         on_delete=models.CASCADE,
@@ -69,7 +72,6 @@ class ProtocolTest(CoreModel):
         verbose_name="期望值",
         help_text="期望值"
     )
-    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name
@@ -84,6 +86,7 @@ class ProtocolTest(CoreModel):
 """协议类型对象"""
 
 
+@reversion.register()
 class ProtocolType(CoreModel):
     parent = models.ForeignKey(
         null=True,
@@ -106,7 +109,6 @@ class ProtocolType(CoreModel):
         verbose_name="节点名称",
         help_text="节点名称"
     )
-    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name
@@ -122,6 +124,7 @@ class ProtocolType(CoreModel):
 """协议字段对象"""
 
 
+@reversion.register()
 class ProtocolField(CoreModel):
     protocol = models.ForeignKey(
         to='ProtocolType',
@@ -189,7 +192,6 @@ class ProtocolField(CoreModel):
         verbose_name="是否筛选",
         help_text="是否筛选"
     )
-    history = HistoricalRecords()
 
     def __str__(self) -> str:
         return self.name

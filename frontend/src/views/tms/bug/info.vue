@@ -65,9 +65,12 @@
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="影响版本">{{
-                    form.version
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="影响版本">
+                    <router-link v-if="form.version" :to="'/pms/version-info/index/' + form.version.value"
+                      class="link-type">
+                      <span>{{ form.version.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
                   <el-descriptions-item label="缺陷类型">
                     <dict-tag :options="tms_bug_type" :value="form.type" />
                   </el-descriptions-item>
@@ -102,7 +105,9 @@
                   <el-descriptions-item label="关联用例">
                     <router-link v-for="item in form.tcs" :to="'/tms/testcase-info/index/' + item.value"
                       class="link-type">
-                      <span>[{{ item.label }}]</span>
+                      <span>
+                        [{{ item.label }}]
+                      </span>
                     </router-link>
                   </el-descriptions-item>
                 </el-descriptions>
@@ -214,8 +219,8 @@ function handleDelete() {
 
 /** 添加/修改对象后触发事件 */
 function submited() {
-  getList();
-  open.value = false;
+  getInfo();
+  // open.value = false;
 }
 getInfo();
 </script>

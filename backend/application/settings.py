@@ -63,8 +63,8 @@ INSTALLED_APPS = [
     'captcha',
     # 导入导出
     'import_export',
-    # track change
-    'simple_history',
+    # 版本跟踪
+    'reversion',
     # Apps
     'apps.sys',
     'apps.pms',
@@ -84,7 +84,6 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'core.middleware.ApiLoggingMiddleware',  # 自定义日志中间件
-    'simple_history.middleware.HistoryRequestMiddleware',  # 审计日志中间件
 ]
 
 ROOT_URLCONF = 'application.urls'

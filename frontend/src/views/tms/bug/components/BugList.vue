@@ -135,7 +135,8 @@
   </div>
 </template>
 
-<script setup name="TestBug">
+<script setup name="BugList">
+
 import {
   listBug,
   getBug,

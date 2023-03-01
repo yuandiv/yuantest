@@ -7,33 +7,33 @@
           <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button :disabled="form.status != '4'" type="primary" plain icon="MagicStick" @click="handleActive"
-            v-hasPermi="['pms:req:active']">
+          <el-button type="success" plain icon="MagicStick" @click="handleActive" v-hasPermi="['pms:req:active']"
+            :disabled="form.status != '4'">
             激活
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:addcase']">
+          <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:addcase']">
             关联用例
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button :disabled="form.status != '2'" type="primary" plain icon="Switch" @click="handleChange"
-            v-hasPermi="['pms:req:change']">
+          <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:change']"
+            :disabled="form.status != '2'">
             变更
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button :disabled="form.status == '4'" type="primary" plain icon="SwitchButton" @click="handleClose"
-            v-hasPermi="['pms:req:close']">关闭
+          <el-button type="info" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:req:close']"
+            :disabled="form.status == '4'">关闭
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
           </el-button>
         </el-col>
         <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
@@ -105,7 +105,7 @@
                     <dict-tag :options="pms_req_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
-                    form.owner
+                    form.owner ? form.owner.label : ''
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name

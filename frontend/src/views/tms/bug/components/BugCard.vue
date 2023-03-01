@@ -69,7 +69,7 @@
   </div>
 </template>
 
-<script setup name="BugList">
+<script setup name="BugCard">
 import { listBug } from "@/api/pms/bug";
 
 const { proxy } = getCurrentInstance();
