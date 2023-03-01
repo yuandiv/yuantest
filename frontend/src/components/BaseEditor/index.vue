@@ -21,7 +21,6 @@ const mode = 'simple'
 const valueHtml = ref('')
 const toolbarConfig = {}
 const editorConfig = {
-
     placeholder: props.placeholder
 }
 
@@ -34,15 +33,12 @@ const handleChange = (editor) => {
     emit('update:modelValue', editor.getHtml())
 }
 
-// 模拟 ajax 异步获取内容
-onMounted(() => {
-    setTimeout(() => {
-        watch(() => props.modelValue, (val) => {
-            if (val && val !== valueHtml.value) {
-                valueHtml.value = val
-            }
-        })
-    }, 1500)
+watch(() => props.modelValue, (val) => {
+    if (val && val !== valueHtml.value) {
+        valueHtml.value = val
+    }
+}, {
+    immediate: true
 })
 
 // 组件销毁时，也及时销毁编辑器，重要！
@@ -67,7 +63,7 @@ const customPaste = (editor, event, callback) => {
 </script>
 
 <template>
-    <div>
+    <div style="width: 100%;">
         <div style="border: 1px solid #ccc">
             <Toolbar :editor="editorRef" :defaultConfig="toolbarConfig" :mode="mode"
                 style="border-bottom: 1px solid #ccc" />
