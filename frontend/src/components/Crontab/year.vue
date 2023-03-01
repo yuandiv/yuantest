@@ -27,8 +27,7 @@
             <el-radio :label="4" v-model='radioValue'>
                 指定
                 <el-select clearable v-model="checkboxList" placeholder="可多选" multiple :multiple-limit="8">
-                    <el-option v-for="item in 9" :key="item" :value="item - 1 + fullYear"
-                        :label="item - 1 + fullYear" />
+                    <el-option v-for="item in 9" :key="item" :value="item - 1 + fullYear" :label="item - 1 + fullYear" />
                 </el-select>
             </el-radio>
         </el-form-item>
@@ -130,7 +129,6 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-.el-input-number--small,
 .el-input-number--small,
 .el-select,
 .el-select--small {
