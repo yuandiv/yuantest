@@ -50,8 +50,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sms/protocol/field/export/'" :filename="'protocol_field'"
-          v-hasPermi="['sms:prototest:export']" />
+        <y-export :url="'sms/protocol/export/'" :filename="'protocol_field'" v-hasPermi="['sms:prototest:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -64,7 +63,7 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="协议名称" align="center" prop="protocol.label" v-if="columns[0].visible" sortable />
+      <el-table-column label="协议名称" align="center" prop="parent.label" v-if="columns[0].visible" sortable />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable />
       <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[2].visible" sortable />
       <el-table-column label="SDX别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />
@@ -86,13 +85,12 @@
           <dict-tag :options="sys_yes_no" :value="scope.row.issx" />
         </template>
       </el-table-column>
-      <el-table-column label="用例统计" align="center" prop="case_count" v-if="columns[10].visible" sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[11].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[10].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[12].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[11].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -112,8 +110,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-field :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getField" :addMethod="addField"
-      :updateMethod="updateField" @submited="submited" @close="open = false">
+    <au-field :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProtocol"
+      :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="open = false">
     </au-field>
 
     <!-- 导入对话框-->
@@ -122,13 +120,14 @@
 </template>
 
 <script setup name="ProtocolField">
+
 import {
-  listField,
-  getField,
-  delField,
-  addField,
-  updateField,
-} from "@/api/sms/protocol/field";
+  listProtocol,
+  getProtocol,
+  delProtocol,
+  addProtocol,
+  updateProtocol,
+} from "@/api/sms/protocol";
 import AuField from "./components/AuField"
 
 const route = useRoute();
@@ -159,7 +158,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/import/",
 });
 
 // 列显隐信息
@@ -174,14 +173,14 @@ const columns = ref([
   { key: 7, label: `是否解析`, visible: true },
   { key: 8, label: `是否通联`, visible: true },
   { key: 9, label: `是否筛选`, visible: true },
-  { key: 10, label: `用例统计`, visible: true },
-  { key: 11, label: `状态`, visible: true },
-  { key: 12, label: `创建时间`, visible: true },
+  { key: 10, label: `状态`, visible: true },
+  { key: 11, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
   queryParams: {
     protocol: route.params.id,
+    mode: 'Z',
     name: undefined,
     sdx: undefined,
     desc: undefined,
@@ -196,7 +195,7 @@ const { queryParams } = toRefs(data);
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
-  listField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listProtocol(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     fieldList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -251,7 +250,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除字段名称为"' + idsn.value + '"的字段项？')
     .then(function () {
-      return delField(ids.value);
+      return delProtocol(ids.value);
     })
     .then(() => {
       getList();

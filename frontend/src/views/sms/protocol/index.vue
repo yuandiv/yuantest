@@ -13,7 +13,8 @@
   </div>
 </template>
 
-<script setup name="ProtocolType">
+<script setup name="Protocol">
+
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import ProtoList from "./components/ProtoList";

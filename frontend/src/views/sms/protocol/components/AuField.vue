@@ -116,6 +116,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
+    mode: { type: String, default: "Z" },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
@@ -157,7 +158,8 @@ function submit() {
                     submited()
                 });
             } else {
-                form.value.protocol = route.params.id
+                form.value.parent = route.params.id
+                form.value.mode = props.mode
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

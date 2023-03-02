@@ -24,6 +24,7 @@
   
 <script setup name="AuProto">
 
+
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
@@ -42,7 +43,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    type: { type: String, default: "P" },
+    mode: { type: String, default: "X" },
     operType: { type: String, default: "add" },
     parentData: { type: Object, default: {} },
     getMethod: { type: Function, default: undefined },
@@ -81,7 +82,7 @@ function submit() {
                 });
             } else {
                 form.value.parent = props.parentData.id
-                form.value.type = props.type
+                form.value.mode = props.mode
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

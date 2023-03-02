@@ -110,7 +110,7 @@
   </div>
 </template>
 
-<script setup name="ProtocolType">
+<script setup name="Protocol">
 import { getToken, tokenKey } from "@/utils/auth";
 import {
   listType,
@@ -118,7 +118,7 @@ import {
   delType,
   addType,
   updateType,
-} from "@/api/sms/protocol/type";
+} from "@/api/sms/protocol";
 import AuApi from "./AuApi";
 import Runner from "./Runner";
 
@@ -153,7 +153,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/import/",
 });
 
 // 列显隐信息

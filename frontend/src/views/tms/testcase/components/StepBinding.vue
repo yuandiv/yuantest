@@ -1,7 +1,7 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-card>
-            <case-bind ref="caseBindRef" />
+            <field-bind ref="caseBindRef" />
         </el-card>
         <template #footer>
             <div class="dialog-footer">
@@ -13,7 +13,7 @@
 </template>
   
 <script setup name="StepBinding">
-import CaseBind from "@/views/sms/protocol/components/CaseBind"
+import FieldBind from "@/views/sms/protocol/components/FieldBind"
 
 const { proxy } = getCurrentInstance();
 

@@ -41,22 +41,21 @@
     </el-card>
 
     <!-- 添加或修改对话框 -->
-    <au-proto v-model="open" :type="type" :title="title" :parentData="parentData" :getMethod="getType"
-        :addMethod="addType" :updateMethod="updateType" @submited="submited" @close="open = false">
+    <au-proto v-model="open" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
+        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="open = false">
     </au-proto>
-
 </template>
 
 <script setup name="FolderTree">
 import YContextMenu from "@/components/YContextMenu";
 import AuProto from "./AuProto";
 import {
-    listType,
-    getType,
-    delType,
-    addType,
-    updateType,
-} from "@/api/sms/protocol/type";
+    listProtocol,
+    getProtocol,
+    delProtocol,
+    addProtocol,
+    updateProtocol,
+} from "@/api/sms/protocol";
 
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(['handleQuery'])
@@ -70,7 +69,7 @@ const treeOptions = ref([]);
 const emptyText = ref("数据加载中，请稍后");
 const parentData = ref();
 const parentNode = ref();
-const type = ref('P');
+const mode = ref('X');
 const filterText = ref('')
 
 const data = reactive({
@@ -93,7 +92,7 @@ function refreshTreeNodes() {
     treeOptions.value = []
     closeContextMenu()
     loading.value = true;
-    listType({ type: 'F' }).then((response) => {
+    listProtocol({ mode: 'W' }).then((response) => {
         const root = { id: null, name: "主类目", children: [] };
         root.children = proxy.handleTree(response.data, "id");
         treeOptions.value.push(root);
@@ -133,14 +132,14 @@ watch(filterText, (val) => {
 
 /** 添加协议 */
 function AddProtocol() {
-    type.value = 'P'
+    mode.value = 'X'
     open.value = true;
     title.value = "添加协议";
 }
 
 /** 添加文件夹 */
 function AddFolder() {
-    type.value = 'F'
+    mode.value = 'W'
     open.value = true;
     title.value = "添加文件夹";
 }
