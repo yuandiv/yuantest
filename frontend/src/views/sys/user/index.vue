@@ -182,7 +182,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="角色">
-              <el-select v-model="form.role" multiple placeholder="请选择">
+              <el-select v-model="form.roles" multiple placeholder="请选择">
                 <el-option v-for="item in roleOptions" :key="item.id" :label="item.name" :value="item.id"
                   :disabled="item.status == 1"></el-option>
               </el-select>
@@ -509,7 +509,7 @@ function handleUpdate(row) {
     getRoles();
     getPosts();
     form.value.post = response.data.post;
-    form.value.role = response.data.role;
+    form.value.roles = response.data.roles;
     open.value = true;
     title.value = "修改用户";
     form.password = "";

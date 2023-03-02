@@ -28,7 +28,7 @@ class RouterSerializer(CustomModelSerializer):
         user = self.request.user
         allocated_menus = Menu.objects.all()
         if not user.is_superuser:
-            menu_ids = user.role.values_list('menu__id', flat=True)
+            menu_ids = user.roles.values_list('menu__id', flat=True)
             allocated_menus = Menu.objects.filter(id__in=menu_ids, status=0)
         queryset = allocated_menus.filter(
             parent=instance.id, type__in=['M', 'C'])

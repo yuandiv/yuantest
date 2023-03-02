@@ -53,9 +53,9 @@ class Users(AbstractUser, CoreModel):
         db_constraint=False,
         help_text="关联岗位"
     )
-    role = models.ManyToManyField(
+    roles = models.ManyToManyField(
         to='Role',
-        related_name="sys_users_role",
+        related_name="sys_users_roles",
         verbose_name='关联角色',
         db_constraint=False,
         help_text="关联角色"
@@ -318,13 +318,6 @@ class Dept(CoreModel):
 
 
 class Role(CoreModel):
-    users = models.ManyToManyField(
-        to='Users',
-        related_name="sys_role_users",
-        verbose_name='关联用户',
-        db_constraint=False,
-        help_text="关联用户"
-    )
     name = models.CharField(
         max_length=64,
         verbose_name="角色名称",

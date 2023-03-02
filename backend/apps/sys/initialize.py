@@ -4474,6 +4474,7 @@ class Initialize(CoreInitialize):
                 "key": "superadmin",
                 "admin": True,
                 "data_scope": 0,
+                'sort': 1,
                 "menu": [str(ele.get("id")) for ele in self.menu_data],
                 "remark": "超级管理员",
             },
@@ -4487,6 +4488,7 @@ class Initialize(CoreInitialize):
                 "key": "admin",
                 "admin": True,
                 "data_scope": 0,
+                'sort': 2,
                 "menu": [str(ele.get("id")) for ele in self.menu_data],
                 "remark": "管理员",
             },
@@ -4535,7 +4537,7 @@ class Initialize(CoreInitialize):
                 "name": "管理员",
                 "gender": 1,
                 "dept_id": self.test_dept_id,
-                "role": [str(self.superadmin_role_id)],
+                "roles": [str(self.superadmin_role_id)],
             },
         ]
         self.save(Users, data, "用户表")

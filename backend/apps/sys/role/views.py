@@ -49,29 +49,30 @@ class RoleViewSet(CustomModelViewSet):
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def get_related(self, request, *args, **kwargs):
-        """通过用户id获取授权角色列表"""
-        qs1 = Role.objects.get(id=request.query_params['roleId'])
-        qs2 = qs1.sys_users_role.all()
-        serializer = UserSerializer(qs2, many=True)
+        """通过角色id获取授权用户列表"""
+        role = Role.objects.get(id=request.query_params['roleId'])
+        users = role.sys_users_roles.all(is_superuser=False)
+        serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def get_unrelated(self, request, *args, **kwargs):
-        """通过用户id获取未授权角色列表"""
-        qs = Users.objects.exclude(role=request.query_params['roleId'])
-        serializer = UserSerializer(qs, many=True)
+        """通过角色id获取未授权用户列表"""
+        users = Users.objects.exclude(
+            roles=request.query_params['roleId'], is_superuser=False)
+        serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def add_unrelated(self, request, *args, **kwargs):
-        """通过用户id为所选角色授权"""
-        qs = Role.objects.get(id=request.data.get('roleId'))
-        qs.sys_users_role.add(*request.data.get("userIds"))
+        """通过角色id为所选用户授权"""
+        role = Role.objects.get(id=request.data.get('roleId'))
+        role.sys_users_roles.add(*request.data.get("userIds"))
         return JsonResponse(msg="添加授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def remove_related(self, request, *args, **kwargs):
-        """通过用户id取消所有授权角色"""
-        qs = Role.objects.get(id=request.data.get('roleId'))
-        qs.sys_users_role.remove(*request.data.get("userIds"))
+        """通过角色id取消所有授权用户"""
+        role = Role.objects.get(id=request.data.get('roleId'))
+        role.sys_users_roles.remove(*request.data.get("userIds"))
         return JsonResponse(msg="取消授权成功")

@@ -24,23 +24,23 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:mod:add']">新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['pms:module:add']">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['pms:mod:edit']">修改</el-button>
+          v-hasPermi="['pms:module:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['pms:mod:delete']">删除</el-button>
+          v-hasPermi="['pms:module:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['pms:mod:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['pms:module:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'pms/module/export/'" :filename="'module_data'" v-hasPermi="['pms:mod:export']" />
+        <y-export :url="'pms/module/export/'" :filename="'module_data'" v-hasPermi="['pms:module:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -85,11 +85,12 @@
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:mod:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['pms:module:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['pms:mod:delete']">
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['pms:module:delete']">
             </el-button>
           </el-tooltip>
         </template>

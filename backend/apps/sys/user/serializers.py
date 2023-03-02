@@ -8,7 +8,6 @@ from core.serializers import CustomModelSerializer
 from core.validator import CustomValidationError, CustomUniqueValidator
 from rest_framework import serializers, status
 from apps.sys.dept.serializers import DeptSerializer
-from apps.sys.role.serializers import RoleSerializer
 
 
 class UserSerializer(CustomModelSerializer):
@@ -17,17 +16,11 @@ class UserSerializer(CustomModelSerializer):
     """
     dept_id = serializers.CharField()
     dept = serializers.SerializerMethodField(read_only=True)
-    roles = serializers.SerializerMethodField(read_only=True)
 
     def get_dept(self, instance):
         queryset = Dept.objects.filter(id=instance.dept.id)
         serializer = DeptSerializer(queryset, many=True, request=self.request)
         return serializer.data[0]
-
-    def get_roles(self, instance):
-        queryset = instance.role.all()
-        serializer = RoleSerializer(queryset, many=True, request=self.request)
-        return serializer.data
 
     class Meta:
         model = Users
