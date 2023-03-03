@@ -68,7 +68,7 @@
       <el-row>
         <el-col>
           <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <steps :binding="form.type == '8'" :module='form.module' :steps="form.steps" />
+            <steps :type="form.type" :module='form.module' :steps="form.steps" />
           </el-form-item>
         </el-col>
       </el-row>

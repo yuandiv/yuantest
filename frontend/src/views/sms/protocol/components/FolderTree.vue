@@ -41,14 +41,20 @@
     </el-card>
 
     <!-- 添加或修改对话框 -->
-    <au-proto v-model="open" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
-        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="open = false">
+    <au-proto v-model="openAuProto" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
+        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="openAuProto = false">
     </au-proto>
+
+    <au-folder v-model="openAuFolder" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
+        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="openAuFolder = false">
+    </au-folder>
 </template>
 
 <script setup name="FolderTree">
-import YContextMenu from "@/components/YContextMenu";
 import AuProto from "./AuProto";
+import YContextMenu from "@/components/YContextMenu";
+import AuFolder from "@/views/components/AuFolder";
+
 import {
     listProtocol,
     getProtocol,
@@ -60,7 +66,8 @@ import {
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(['handleQuery'])
 const show = ref(false);
-const open = ref(false);
+const openAuProto = ref(false);
+const openAuFolder = ref(false);
 const title = ref("");
 const pointerX = ref(0);
 const pointerY = ref(0);
@@ -133,14 +140,14 @@ watch(filterText, (val) => {
 /** 添加协议 */
 function AddProtocol() {
     mode.value = 'X'
-    open.value = true;
+    openAuProto.value = true;
     title.value = "添加协议";
 }
 
 /** 添加文件夹 */
 function AddFolder() {
     mode.value = 'W'
-    open.value = true;
+    openAuFolder.value = true;
     title.value = "添加文件夹";
 }
 

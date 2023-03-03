@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 
-// 查询协议类型列表
+// 查询协议列表
 export function listProtocol(query) {
   return request({
     url: '/sms/protocol/',
@@ -9,7 +9,7 @@ export function listProtocol(query) {
   })
 }
 
-// 查询协议类型详细
+// 查询协议详细
 export function getProtocol(id) {
   return request({
     url: `/sms/protocol/${id}/`,
@@ -17,7 +17,7 @@ export function getProtocol(id) {
   })
 }
 
-// 查询协议类型详细历史
+// 查询协议详细历史
 export function getHistory(id) {
   return request({
     url: `/sms/protocol/${id}/history/`,
@@ -25,7 +25,7 @@ export function getHistory(id) {
   })
 }
 
-// 新增协议类型
+// 新增协议
 export function addProtocol(data) {
   return request({
     url: '/sms/protocol/',
@@ -34,7 +34,7 @@ export function addProtocol(data) {
   })
 }
 
-// 修改协议类型
+// 修改协议
 export function updateProtocol(data) {
   return request({
     url: `/sms/protocol/${data.id}/`,
@@ -43,7 +43,7 @@ export function updateProtocol(data) {
   })
 }
 
-// 删除协议类型
+// 删除协议
 export function delProtocol(id) {
   return request({
     url: `/sms/protocol/${id}/`,

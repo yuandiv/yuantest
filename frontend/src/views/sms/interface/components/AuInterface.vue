@@ -15,20 +15,6 @@
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
-                            @change="changeProductOptions" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="所属模块" prop="module">
-                        <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule"
-                            :params="queryParams" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
                     <el-form-item label="请求方式" prop="method">
                         <y-select v-model="form.method" placeholder="GET" :options="sys_req_method" style="width: 100%" />
                     </el-form-item>
@@ -59,8 +45,6 @@
   
 <script setup name="AuInterface">
 import "splitpanes/dist/splitpanes.css";
-import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, sys_req_method } = proxy.useDict("sys_normal_disable", "sys_req_method");
@@ -70,8 +54,6 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        product: undefined,
-        module: undefined,
         name: undefined,
     },
     rules: {
@@ -88,17 +70,13 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
+    mode: { type: String, default: "X" },
     operType: { type: String, default: "add" },
+    parentData: { type: Object, default: {} },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
 })
-
-/** 获取选中的产品对象信息 */
-function changeProductOptions(val) {
-    queryParams.value.product = val;
-    form.value.module = undefined;
-}
 
 /** 打开对话框事件 */
 function open() {
@@ -106,8 +84,6 @@ function open() {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
-                queryParams.value.product = form.value.product;
-                queryParams.value.module = form.value.model;
             });
         default:
             reset()
@@ -132,6 +108,8 @@ function submit() {
                     submited()
                 });
             } else {
+                form.value.parent = props.parentData.id
+                form.value.mode = props.mode
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

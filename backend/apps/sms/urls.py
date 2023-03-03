@@ -7,5 +7,6 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path('protocol/', include('apps.sms.protocol.urls')),
+    path('interface/', include('apps.sms.interface.urls')),
 ]
 urlpatterns += router.urls

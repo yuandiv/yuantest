@@ -10,7 +10,8 @@ class ProtocolSerializer(CustomModelSerializer):
     """
     网络协议-序列化器
     """
-    parent = BaseNameWritableRelatedField()
+    parent = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
     field_count = serializers.SerializerMethodField(read_only=True)
 
     def get_field_count(self, instance):

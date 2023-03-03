@@ -4156,7 +4156,7 @@ class Initialize(CoreInitialize):
         """
         sms = uuid.uuid4()
         sms_protocol = uuid.uuid4()
-        sms_api = uuid.uuid4()
+        sms_interface = uuid.uuid4()
         self.menu_sms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4273,13 +4273,13 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": sms_api,
+                "id": sms_interface,
                 "name": "接口管理",
                 "type": "C",
                 "icon": "api",
-                "path": "api",
-                "component": "sms/api/index",
-                "perms": "sms:apitest:list",
+                "path": "interface",
+                "component": "sms/interface/index",
+                "perms": "sms:interface:list",
                 "parent_id": sms,
                 "sort": 1,
             },
@@ -4292,8 +4292,8 @@ class Initialize(CoreInitialize):
                 "name": "接口查询",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:query",
-                "parent_id": sms_api,
+                "perms": "sms:interface:query",
+                "parent_id": sms_interface,
                 "sort": 1,
             },
             {
@@ -4305,8 +4305,8 @@ class Initialize(CoreInitialize):
                 "name": "接口新增",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:add",
-                "parent_id": sms_api,
+                "perms": "sms:interface:add",
+                "parent_id": sms_interface,
                 "sort": 2,
             },
             {
@@ -4318,8 +4318,8 @@ class Initialize(CoreInitialize):
                 "name": "接口修改",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:edit",
-                "parent_id": sms_api,
+                "perms": "sms:interface:edit",
+                "parent_id": sms_interface,
                 "sort": 3,
             },
             {
@@ -4331,8 +4331,8 @@ class Initialize(CoreInitialize):
                 "name": "接口删除",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:delete",
-                "parent_id": sms_api,
+                "perms": "sms:interface:delete",
+                "parent_id": sms_interface,
                 "sort": 4,
             },
             {
@@ -4344,8 +4344,8 @@ class Initialize(CoreInitialize):
                 "name": "接口导入",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:import",
-                "parent_id": sms_api,
+                "perms": "sms:interface:import",
+                "parent_id": sms_interface,
                 "sort": 5,
             },
             {
@@ -4357,8 +4357,8 @@ class Initialize(CoreInitialize):
                 "name": "接口导出",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:apitest:export",
-                "parent_id": sms_api,
+                "perms": "sms:interface:export",
+                "parent_id": sms_interface,
                 "sort": 6,
             },
         ]

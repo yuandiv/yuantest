@@ -2,22 +2,23 @@
   <div class="app-container">
     <splitpanes class="default-theme">
       <pane size="20" min-size="20">
-        <module-select @handleQuery="handleQuery" />
+        <folder-tree @handleQuery="handleQuery" />
       </pane>
       <pane min-size="40">
         <el-card shaow="always">
-          <api-list ref="rightPaneRef" />
+          <interface-list ref="rightPaneRef" />
         </el-card>
       </pane>
     </splitpanes>
   </div>
 </template>
 
-<script setup name="ApiTest">
+<script setup name="Interface">
+
 import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
-import ApiList from "./components/ApiList";
-import ModuleSelect from "@/views/components/ModuleSelect"
+import InterfaceList from "./components/InterfaceList";
+import FolderTree from "./components/FolderTree"
 
 const { proxy } = getCurrentInstance();
 

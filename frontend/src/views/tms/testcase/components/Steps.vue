@@ -2,18 +2,28 @@
     <el-table :data="props.steps" border style="width: 100%">
         <el-table-column prop="id" label="编号" width="60" />
         <el-table-column label="步骤" align="center" prop="step" :show-overflow-tooltip="true">
-            <template v-if="!props.binding" #default="scope">
+            <template #default="scope">
                 <el-input v-model="scope.row.step" type="textarea" :rows="1" />
             </template>
         </el-table-column>
         <el-table-column label="预期" align="center" prop="exp" :show-overflow-tooltip="true">
-            <template v-if="!props.binding" #default="scope">
+            <template #default="scope">
                 <el-input v-model="scope.row.exp" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
+        <el-table-column v-if="props.type === '8'" label="数据包" align="center" prop="pcap" :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
+        <el-table-column v-if="props.type === '8'" label="规则" align="center" prop="rule" :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
             </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <el-tooltip v-if="props.binding" content="绑定" placement="top">
+                <el-tooltip v-if="props.type" content="绑定" placement="top">
                     <el-button link type="primary" icon="MagicStick" @click="handleStepBinding(scope.row)"></el-button>
                 </el-tooltip>
                 <el-tooltip content="添加" placement="top">
@@ -43,7 +53,7 @@ const title = ref("");
 
 const props = defineProps({
     steps: {},
-    binding: false,
+    type: undefined,
     module: undefined,
 })
 
@@ -51,7 +61,7 @@ const props = defineProps({
 function handleStepBinding(row) {
     id.value = row.id
     open.value = true
-    title.value = "绑定协议用例"
+    title.value = "绑定协议字段"
 }
 
 /** 添加测试用例步骤 */

@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container">
+  <div>
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="接口名称" prop="name">
@@ -28,23 +28,19 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:apitest:add']">新增
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
         <el-button type="primary" plain icon="Smoking" @click="handleRunner"
-          v-hasPermi="['sms:apitest:test']">测试</el-button>
+          v-hasPermi="['sms:interface:test']">测试</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['sms:apitest:edit']">修改</el-button>
+          v-hasPermi="['sms:interface:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sms:apitest:delete']">删除</el-button>
+          v-hasPermi="['sms:interface:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:apitest:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:interface:import']">导入
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
@@ -59,13 +55,7 @@
         </template>
       </el-table-column>
       <el-table-column label="接口名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
-        sortable>
-        <template #default="scope">
-          <router-link :to="'/sms/protocol-field/index/' + scope.row.id" class="link-type">
-            <span>{{ scope.row.name }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
+        sortable />
       <el-table-column label="请求类型" align="center" prop="status" v-if="columns[1].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
@@ -87,10 +77,10 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" width="150" align="center">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:apitest:edit']">
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:interface:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['sms:apitest:delete']">删除</el-button>
+            v-hasPermi="['sms:interface:delete']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -100,9 +90,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-api :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getType" :addMethod="addType"
-      :updateMethod="updateType" @submited="submited" @close="open = false">
-    </au-api>
+    <au-interface :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getInterface"
+      :addMethod="addInterface" :updateMethod="updateInterface" @submited="submited" @close="open = false">
+    </au-interface>
 
     <!-- 测试话框 -->
     <runner v-model="openRunner" :title="title" @close="openRunner = false" />
@@ -110,16 +100,16 @@
   </div>
 </template>
 
-<script setup name="Protocol">
+<script setup name="InterfaceList">
 import { getToken, tokenKey } from "@/utils/auth";
 import {
-  listType,
-  getType,
-  delType,
-  addType,
-  updateType,
-} from "@/api/sms/protocol";
-import AuApi from "./AuApi";
+  listInterface,
+  getInterface,
+  delInterface,
+  addInterface,
+  updateInterface,
+} from "@/api/sms/interface";
+import AuInterface from "./AuInterface";
 import Runner from "./Runner";
 
 const { proxy } = getCurrentInstance();
@@ -153,7 +143,7 @@ const upload = reactive({
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/interface/import/",
 });
 
 // 列显隐信息
@@ -169,8 +159,7 @@ const columns = ref([
 const data = reactive({
   queryParams: {
     name: undefined,
-    desc: undefined,
-    status: undefined,
+    mode: 'X',
     page: 1,
     limit: 10,
   },
@@ -181,7 +170,7 @@ const { queryParams } = toRefs(data);
 /** 查询接口列表 */
 function getList() {
   loading.value = true;
-  listType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listInterface(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -213,13 +202,6 @@ function resetQuery() {
 };
 
 /** 新增按钮操作 */
-function handleAdd() {
-  operType.value = "add";
-  open.value = true;
-  title.value = "添加接口";
-};
-
-/** 新增按钮操作 */
 function handleRunner() {
   openRunner.value = true;
   title.value = "接口测试";
@@ -240,7 +222,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除接口名称为"' + idsn.value + '"的数据项？')
     .then(function () {
-      return delType(ids.value);
+      return delInterface(ids.value);
     })
     .then(() => {
       getList();
