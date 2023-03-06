@@ -42,7 +42,7 @@ import DictTag from '@/components/DictTag'
 // 文本编辑器组件
 import BaseEditor from "@/components/BaseEditor"
 // Markdown编辑器组件
-import MdEditor from "@/components/MdEditor"
+import YMdEditor from "@/components/YMdEditor"
 // 对话框组件
 import YDialog from "@/components/YDialog"
 // 选择框组件
@@ -79,7 +79,7 @@ app.component('ImageUpload', ImageUpload)
 app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('BaseEditor', BaseEditor)
-app.component('MdEditor', MdEditor)
+app.component('YMdEditor', YMdEditor)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
