@@ -54,6 +54,9 @@ export default defineConfig(({ mode, command }) => {
           }
         ]
       }
+    },
+    commonjsOptions: {
+      esmExternals: true,
     }
   }
 })

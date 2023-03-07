@@ -45,6 +45,8 @@ import BaseEditor from "@/components/BaseEditor"
 import YMdEditor from "@/components/YMdEditor"
 // 对话框组件
 import YDialog from "@/components/YDialog"
+// Form组件
+import YForm from "@/components/YForm"
 // 选择框组件
 import YSelect from "@/components/YSelect"
 // 按钮组件
@@ -81,6 +83,7 @@ app.component('RightToolbar', RightToolbar)
 app.component('BaseEditor', BaseEditor)
 app.component('YMdEditor', YMdEditor)
 app.component('YDialog', YDialog)
+app.component('YForm', YForm)
 app.component('YSelect', YSelect)
 app.component('YTreeSelect', YTreeSelect)
 app.component('YRadio', YRadio)
