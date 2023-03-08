@@ -84,9 +84,9 @@ class CustomPermission(BasePermission):
                 str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
                 item in white_list if item.get('permission__api')]
             # ********#
-            if not hasattr(request.user, "role"):
+            if not hasattr(request.user, "roles"):
                 return False
-            userApiList = request.user.role.values(
+            userApiList = request.user.roles.values(
                 'permission__api', 'permission__method')  # 获取当前用户的角色拥有的所有接口
             ApiList = [
                 str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
