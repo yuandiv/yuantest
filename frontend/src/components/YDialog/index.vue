@@ -1,9 +1,13 @@
 <template>
-  <el-dialog class="y-dialog" :fullscreen="fullscreen">
+  <el-dialog class="y-dialog" :fullscreen="fullscreen" width="1000px" append-to-body>
     <template #header>
       <div>
         <slot name="title">
-          {{ title }}
+          <div v-if="history" class="history-toolbar">
+            <history-toolbar :prefix="prefix" :historys="historys" :command="command" />
+            <div class="title">{{ title }}</div>
+          </div>
+          <div v-else>{{ title }}</div>
         </slot>
         <div class="full-screen" @click="fullscreen = !fullscreen">
           <el-icon v-if="fullscreen">
@@ -26,17 +30,16 @@
 
 <script setup name="YDialog">
 
-const fullscreen = ref(false)
+const fullscreen = ref(false);
 
 const props = defineProps({
-  title: {
-    type: String,
-    default: "Dialog"
-  },
-  maxhight: {
-    type: String,
-    default: "100px"
-  }
+
+  title: { type: String, default: "Dialog" },
+  maxhight: { type: String, default: "100px" },
+  history: { type: Boolean, default: false },
+  prefix: { type: Number, default: 0 },
+  historys: { type: Array, default: [] },
+  command: { type: Function, default: undefined },
 })
 
 </script>
@@ -58,6 +61,18 @@ const props = defineProps({
 
   .full-screen:hover {
     color: var(--el-color-primary);
+  }
+
+  .history-toolbar {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 4px;
+    height: 54px;
+
+    .title {
+      left: 100px;
+    }
   }
 }
 </style>

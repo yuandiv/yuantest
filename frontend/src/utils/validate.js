@@ -3,7 +3,7 @@
  * @param {string} path
  * @returns {Boolean}
  */
- export function isHttp(url) {
+export function isHttp(url) {
   return url.indexOf('http://') !== -1 || url.indexOf('https://') !== -1
 }
 
@@ -12,7 +12,7 @@
  * @param {string} path
  * @returns {Boolean}
  */
- export function isExternal(path) {
+export function isExternal(path) {
   return /^(https?:|mailto:|tel:)/.test(path)
 }
 
@@ -81,7 +81,7 @@ export function validEmail(email) {
  * @param {string} ip
  * @returns {Boolean}
  */
-export function isIpAddress(ip){
+export function isIpAddress(ip) {
   const reg = /^((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3}$/
   return reg.test(ip)
 }
@@ -108,4 +108,15 @@ export function isArray(arg) {
     return Object.prototype.toString.call(arg) === '[object Array]'
   }
   return Array.isArray(arg)
+}
+
+
+/**
+ * 判断是否为uuid
+ * @param {string} str
+ * @returns {Boolean}
+ */
+export function isUUID(str) {
+  const reg = /^[0-9A-F]{8}-[0-9A-F]{4}-[4][0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$/i
+  return reg.test(str)
 }

@@ -204,37 +204,6 @@ class TestCase(CoreModel):
         ordering = ('-update_time',)
 
 
-# class TestStep(CoreModel):
-#     name = models.CharField(
-#         null=True,
-#         blank=True,
-#         max_length=256,
-#         verbose_name="步骤描述",
-#         help_text="步骤描述"
-#     )
-#     expect = models.TextField(
-#         null=True,
-#         blank=True,
-#         verbose_name="预期结果",
-#         help_text="预期结果"
-#     )
-#     testcase  = models.ManyToManyField(
-#         to='TestCase',
-#         blank=True,
-#         related_name="tms_bug_reqs",
-#         db_constraint=False,
-#         verbose_name="关联用例",
-#         help_text="关联用例")
-#     def __str__(self) -> str:
-#         return self.name
-
-#     class Meta:
-#         db_table = table_prefix + "tms_teststep"
-#         verbose_name = '用例步骤'
-#         verbose_name_plural = verbose_name
-#         ordering = ('-update_time',)
-
-
 def timestamp_bug():
     return 'BUG' + str(round(time()*100000))
 
