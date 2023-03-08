@@ -85,7 +85,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
                 return queryset
 
             # 2. 如果用户没有关联角色则返回本部门数据
-            if not hasattr(request.user, 'role'):
+            if not hasattr(request.user, 'roles'):
                 return queryset.filter(dept_belong_id=user_dept_id)
 
             # 3. 根据所有角色 获取所有权限范围
@@ -94,7 +94,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             # (2, "本部门数据权限"),
             # (3, "全部数据权限"),
             # (4, "自定数据权限")
-            role_list = request.user.role.filter(
+            role_list = request.user.roles.filter(
                 status=0).values('admin', 'data_scope')
             dataScope_list = []  # 权限范围列表
             for ele in role_list:
@@ -112,7 +112,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
             dept_list = []
             for ele in dataScope_list:
                 if ele == 4:
-                    dept_list.extend(request.user.role.filter(
+                    dept_list.extend(request.user.roles.filter(
                         status=0).values_list('dept__id', flat=True))
                 elif ele == 2:
                     dept_list.append(user_dept_id)

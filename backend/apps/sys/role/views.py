@@ -51,7 +51,7 @@ class RoleViewSet(CustomModelViewSet):
     def get_related(self, request, *args, **kwargs):
         """通过角色id获取授权用户列表"""
         role = Role.objects.get(id=request.query_params['roleId'])
-        users = role.sys_users_roles.all(is_superuser=False)
+        users = role.sys_users_roles.filter(is_superuser=False)
         serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 

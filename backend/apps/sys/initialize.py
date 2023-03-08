@@ -2478,14 +2478,13 @@ class Initialize(CoreInitialize):
         """
         初始化部门信息
         """
-        dept = uuid.uuid4()
         self.dept_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": dept,
+                "id": self.dept_belong_id,
                 "name": "研发部门",
                 "owner": "",
                 "phone": "",
@@ -2500,7 +2499,7 @@ class Initialize(CoreInitialize):
                 "name": "测试部门",
                 "owner": "",
                 "phone": "",
-                "parent_id": dept
+                "parent_id": self.dept_belong_id
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -2511,7 +2510,7 @@ class Initialize(CoreInitialize):
                 "name": "运维部门",
                 "owner": "",
                 "phone": "",
-                "parent_id": dept
+                "parent_id": self.dept_belong_id
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -2522,7 +2521,7 @@ class Initialize(CoreInitialize):
                 "name": "开发一部",
                 "owner": "",
                 "phone": "",
-                "parent_id": dept
+                "parent_id": self.dept_belong_id
             },
         ]
         self.save(Dept, self.dept_data, "部门信息")
