@@ -87,7 +87,7 @@ function handleAddStep() {
 
 /** 添加测试用例步骤 */
 function handleStepUpdate(row) {
-    props.steps[row.id - 1] = row
+    props.steps[row.id - 1].binding = row.binding
 }
 
 /** 删除测试用例步骤 */

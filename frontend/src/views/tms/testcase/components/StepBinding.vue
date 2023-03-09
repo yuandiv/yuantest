@@ -38,8 +38,6 @@ function submit() {
     if (binding) {
         step.value = {
             id: props.id,
-            step: binding.name,
-            exp: binding.expect,
             binding: binding
         }
         proxy.$modal.msgSuccess("绑定成功");
