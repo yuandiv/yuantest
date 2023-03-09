@@ -7,11 +7,11 @@
           <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['tms:requirement:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:requirement:delete']">删除
           </el-button>
         </el-col>
         <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />

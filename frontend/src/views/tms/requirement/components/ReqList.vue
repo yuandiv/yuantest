@@ -41,7 +41,7 @@
                 </el-button>
             </el-col>
             <y-export :url="'tms/requirement/export/'" :filename="'requirement_data'"
-                v-hasPermi="['pms:requirement:export']" />
+                v-hasPermi="['tms:requirement:export']" />
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
@@ -125,7 +125,7 @@
                     </el-tooltip>
                     <el-tooltip content="关联用例" placement="top">
                         <el-button link type="primary" icon="Connection" @click="handleBindingCase(scope.row)"
-                            v-hasPermi="['tms:requirement:cases']">
+                            v-hasPermi="['tms:requirement:edit']">
                         </el-button>
                     </el-tooltip>
                     <el-tooltip content="关闭" placement="top">

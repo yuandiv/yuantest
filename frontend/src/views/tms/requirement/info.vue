@@ -7,33 +7,33 @@
           <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="success" plain icon="MagicStick" @click="handleActive" v-hasPermi="['pms:req:active']"
+          <el-button type="success" plain icon="MagicStick" @click="handleActive" v-hasPermi="['tms:requirement:active']"
             :disabled="form.status != '4'">
             激活
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['pms:req:addcase']">
+          <el-button type="success" plain icon="Connection" @click="handleAddCase" v-hasPermi="['tms:requirement:edit']">
             关联用例
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['tms:requirement:edit']">修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:req:change']"
+          <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['tms:requirement:change']"
             :disabled="form.status != '2'">
             变更
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="info" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:req:close']"
+          <el-button type="info" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['tms:requirement:close']"
             :disabled="form.status == '4'">关闭
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
+          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:requirement:delete']">删除
           </el-button>
         </el-col>
         <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />

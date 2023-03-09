@@ -40,7 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'tms/bug/export/'" :filename="'bug_data'" v-hasPermi="['pms:bug:export']" />
+        <y-export :url="'tms/bug/export/'" :filename="'bug_data'" v-hasPermi="['tms:bug:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>

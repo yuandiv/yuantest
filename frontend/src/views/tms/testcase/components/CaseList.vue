@@ -44,7 +44,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'tms/testcase/export/'" :filename="'testcase_data'" v-hasPermi="['pms:testcase:export']" />
+        <y-export :url="'tms/testcase/export/'" :filename="'testcase_data'" v-hasPermi="['tms:testcase:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>

@@ -35,22 +35,22 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protofield:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protocol:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['sms:protofield:edit']">修改</el-button>
+          v-hasPermi="['sms:protocol:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sms:protofield:delete']">删除</el-button>
+          v-hasPermi="['sms:protocol:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protofield:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:protocol:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sms/protocol/export/'" :filename="'protocol_field'" v-hasPermi="['sms:prototest:export']" />
+        <y-export :url="'sms/protocol/export/'" :filename="'protocol_field'" v-hasPermi="['sms:protocol:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -97,10 +97,10 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" align="center" width="150">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protofield:edit']">
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:protocol:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['sms:protofield:delete']">删除</el-button>
+            v-hasPermi="['sms:protocol:delete']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

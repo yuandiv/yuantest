@@ -34,16 +34,16 @@ class TestCaseResouces(resources.ModelResource):
         import_id_fields = ('number',)
         export_order = fields
 
-    # @staticmethod
-    # def dehydrate_step(instance: TestCase):
-    #     content = ''
-    #     for s in instance.steps:
-    #         content = content + '%s.%s\n' % (s['id'], s['step'])
-    #     return content
+    @staticmethod
+    def dehydrate_step(instance: TestCase):
+        content = ''
+        for s in instance.steps:
+            content = content + '%s.%s\n' % (s['id'], s['step'])
+        return content
 
-    # @staticmethod
-    # def dehydrate_exp(instance: TestCase):
-    #     content = ''
-    #     for s in instance.steps:
-    #         content = content + '%s.%s\n' % (s['id'], s['exp'])
-    #     return content
+    @staticmethod
+    def dehydrate_exp(instance: TestCase):
+        content = ''
+        for s in instance.steps:
+            content = content + '%s.%s\n' % (s['id'], s['exp'])
+        return content

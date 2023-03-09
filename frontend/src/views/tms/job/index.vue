@@ -99,7 +99,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="240">
+      <el-table-column label="操作" fixed="right" align="center" width="250">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -127,7 +127,7 @@
           </el-tooltip>
           <el-tooltip content="历史" placement="top">
             <el-button link type="primary" icon="ChatLineSquare" @click="handleHistory(scope.row)"
-              v-hasPermi="['tms:job:detail']">
+              v-hasPermi="['tms:job:log']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">

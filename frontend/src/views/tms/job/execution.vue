@@ -24,11 +24,6 @@
                 <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
                     v-hasPermi="['tms:job:delete']">删除</el-button>
             </el-col>
-            <el-col :span="1.5">
-                <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-                    v-hasPermi="['tms:job:remove_all']">删除所有</el-button>
-            </el-col>
-
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
 

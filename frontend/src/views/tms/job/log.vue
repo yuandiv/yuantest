@@ -33,15 +33,15 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:log:analysis']"
+        <el-button type="primary" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
           :disabled="multiple">分析
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'tms/joblog/export/'" :filename="'joblog_data'" v-hasPermi="['tms:log:export']" />
+        <y-export :url="'tms/joblog/export/'" :filename="'joblog_data'" v-hasPermi="['tms:job:export']" />
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:log:delete']">删除
+        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:job:delete']">删除
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
@@ -108,12 +108,12 @@
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
-            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:run']">
+            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:strat']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="历史结果" placement="top">
             <el-button link type="primary" icon="ChatLineSquare" @click="handleHistory(scope.row)"
-              v-hasPermi="['tms:job:history']"></el-button>
+              v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip v-if="scope.row.job_type === '1'" content="执行日志" placement="top">
             <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"

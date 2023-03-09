@@ -16,6 +16,6 @@ class ModuleResouces(resources.ModelResource):
 
     class Meta:
         model = Module
-        fields = ('name', 'product', 'parent' 'owner', 'remark')
+        fields = ('name', 'product', 'parent', 'owner', 'remark')
         import_id_fields = ('name', 'product')
         export_order = fields

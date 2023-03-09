@@ -148,7 +148,7 @@ export const dynamicRoutes = [
     path: '/tms/requirement-info',
     component: Layout,
     hidden: true,
-    permissions: ['pms:requirement:list'],
+    permissions: ['tms:requirement:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
