@@ -3,11 +3,11 @@ import hashlib
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from requests import request
-from apps.sys.models import Users, Dept
+from apps.sys.models import Users
 from core.serializers import CustomModelSerializer
 from core.validator import CustomValidationError, CustomUniqueValidator
+from core.relations import BaseNameWritableRelatedField
 from rest_framework import serializers, status
-from apps.sys.dept.serializers import DeptSerializer
 from apps.sys.role.serializers import RoleSerializer
 
 
@@ -15,14 +15,9 @@ class UserSerializer(CustomModelSerializer):
     """
     用户管理-序列化器
     """
-    dept_id = serializers.CharField()
-    dept = serializers.SerializerMethodField(read_only=True)
+    dept = BaseNameWritableRelatedField()
+    roles = BaseNameWritableRelatedField(many=True)
     roles = serializers.SerializerMethodField(read_only=True)
-
-    def get_dept(self, instance):
-        queryset = Dept.objects.filter(id=instance.dept.id)
-        serializer = DeptSerializer(queryset, many=True, request=self.request)
-        return serializer.data[0]
 
     def get_roles(self, instance):
         queryset = instance.roles.all()
@@ -69,6 +64,9 @@ class UserUpdateSerializer(CustomModelSerializer):
     username = serializers.CharField(max_length=50, validators=[
                                      CustomUniqueValidator(queryset=Users.objects.all(), message="账号必须唯一")])
     password = serializers.CharField(required=False, allow_blank=True)
+
+    dept = BaseNameWritableRelatedField()
+    roles = BaseNameWritableRelatedField(many=True)
 
     def save(self, **kwargs):
         data = super().save(**kwargs)
