@@ -8,7 +8,6 @@ from core.serializers import CustomModelSerializer
 from core.validator import CustomValidationError, CustomUniqueValidator
 from core.relations import BaseNameWritableRelatedField
 from rest_framework import serializers, status
-from apps.sys.role.serializers import RoleSerializer
 
 
 class UserSerializer(CustomModelSerializer):
@@ -17,12 +16,6 @@ class UserSerializer(CustomModelSerializer):
     """
     dept = BaseNameWritableRelatedField()
     roles = BaseNameWritableRelatedField(many=True)
-    roles = serializers.SerializerMethodField(read_only=True)
-
-    def get_roles(self, instance):
-        queryset = instance.roles.all()
-        serializer = RoleSerializer(queryset, many=True, request=self.request)
-        return serializer.data
 
     class Meta:
         model = Users
