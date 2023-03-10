@@ -6,8 +6,12 @@ from apps.sms.models import Protocol
 
 
 class ProtocolResouces(resources.ModelResource):
+    parent = fields.Field(column_name='parent', attribute='parent',
+                          widget=ForeignKeyWidget(Protocol, field='name'))
+
     class Meta:
         model = Protocol
-        fields = ('name', 'remark')
-        import_id_fields = ('name',)
+        fields = ('name', 'mode', 'parent', 'sdx', 'type', 'length', 'desc', 'tshark', 'isjx',
+                  'istl', 'issx', 'remark')
+        import_id_fields = ('name', 'parent')
         export_order = fields

@@ -12,20 +12,17 @@ class TestCaseResouces(resources.ModelResource):
                            widget=ForeignKeyWidget(Product, field='name'))
     module = fields.Field(column_name='module', attribute='module',
                           widget=ForeignKeyWidget(Module, field='name'))
-    # step = fields.Field()
-    # exp = fields.Field()
+    step = fields.Field()
+    exp = fields.Field()
 
-    # def before_import_row(self, row, **kwargs):
-    #     step = row['step'].split('/n')
-    #     exp = row['exp'].split('/n')
-    #     row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i]}
-    #                     for i in range(0, len(step))]
-    #     row.pop('step')
-    #     row.pop('exp')
-
-    # def get_import_fields(self):
-    #     return ('number', 'name', 'product', 'module', 'level',
-    #             'type', 'stage', 'isauto', 'precondition', 'steps', 'remark')
+    def before_import_row(self, row, **kwargs):
+        step = row['step'].split('/n')
+        exp = row['exp'].split('/n')
+        row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i]}
+                        for i in range(0, len(step))]
+        row.pop('step')
+        row.pop('exp')
+        return super().before_import_row(row, **kwargs)
 
     class Meta:
         model = TestCase

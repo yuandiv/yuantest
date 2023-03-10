@@ -5,9 +5,10 @@
     </el-button>
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item command="csv">CSV</el-dropdown-item>
         <el-dropdown-item command="json">JSON</el-dropdown-item>
+        <el-dropdown-item command="xlsx">XLSX</el-dropdown-item>
         <el-dropdown-item command="xls">XLS</el-dropdown-item>
+        <el-dropdown-item command="csv">CSV</el-dropdown-item>
       </el-dropdown-menu>
     </template>
   </el-dropdown>

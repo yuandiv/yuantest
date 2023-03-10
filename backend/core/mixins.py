@@ -79,19 +79,16 @@ class ImportSerializerMixin:
             model=queryset.model)
         file_format = Path(import_file.name).suffix.lstrip('.')
         if file_format == 'csv':
-            dataset.load(import_file.read().decode(
-                'gbk'), format=file_format)
-        elif file_format == 'xls':
-            dataset.load(import_file.read().decode('gbk'), format=file_format)
-        elif file_format == 'json':
-            dataset.load(import_file.read().decode(
-                'utf-8'), format=file_format)
-
+            dataset.load(import_file.read().decode(), format='csv')
+        else:
+            dataset.load(import_file.read(), format=file_format)
         result = import_export_resources().import_data(
-            dataset, dry_run=False, raise_errors=True)
+            dataset, dry_run=True, raise_errors=True)
         if (result.has_errors()):
             return JsonResponse(msg=f"导入失败！")
         else:
+            import_export_resources().import_data(
+                dataset, dry_run=False)
             return JsonResponse(msg=f"导入成功！")
 
 
@@ -115,14 +112,17 @@ class ExportSerializerMixin:
         dataset = import_export_resources().export()
         file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
         file_format = request.data.get('format')
-        if file_format == 'csv':
-            return self.export_to_csv(dataset, file_name)
-        elif file_format == 'json':
+        if file_format == 'json':
             return self.export_to_json(dataset, file_name)
+        elif file_format == 'xlsx':
+            return self.export_to_xlsx(dataset, file_name)
         elif file_format == 'xls':
-            return self.export_to_excel(dataset, file_name)
+            return self.export_to_xls(dataset, file_name)
+        elif file_format == 'csv':
+            return self.export_to_csv(dataset, file_name)
 
-            # 导出到CSV视图
+    # 导出到CSV视图
+
     def export_to_csv(self, dataset, file_name):
         response = HttpResponse(
             dataset.csv, content_type='text/csv', charset='utf-8-sig')
@@ -135,9 +135,16 @@ class ExportSerializerMixin:
         response['Content-Disposition'] = f'attachment;'
         return response
 
-    # 导出到Excel视图
-    def export_to_excel(self, dataset, file_name):
+    # 导出到XLS视图
+    def export_to_xls(self, dataset, file_name):
         response = HttpResponse(
             dataset.xls, content_type='application/vnd.ms-excel')
+        response['Content-Disposition'] = f'attachment;'
+        return response
+
+    # 导出到XLSX视图
+    def export_to_xlsx(self, dataset, file_name):
+        response = HttpResponse(
+            dataset.xlsx, content_type='application/msexcel')
         response['Content-Disposition'] = f'attachment;'
         return response
