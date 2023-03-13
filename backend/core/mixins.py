@@ -79,17 +79,19 @@ class ImportSerializerMixin:
             model=queryset.model)
         file_format = Path(import_file.name).suffix.lstrip('.')
         if file_format == 'csv':
-            dataset.load(import_file.read().decode(), format='csv')
+            dataset.load(import_file.read().decode('utf-8').replace(
+                '\t', ','), format='csv')
         else:
-            dataset.load(import_file.read(), format=file_format)
+            dataset.load(import_file.read())
         result = import_export_resources().import_data(
             dataset, dry_run=True, raise_errors=True)
-        if (result.has_errors()):
-            return JsonResponse(msg=f"导入失败！")
-        else:
+        if not result.has_errors():
             import_export_resources().import_data(
                 dataset, dry_run=False)
             return JsonResponse(msg=f"导入成功！")
+
+        else:
+            return JsonResponse(msg=f"导入失败！")
 
 
 class ExportSerializerMixin:
