@@ -40,7 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sms/protocol/export/'" :filename="'protocol_type'" v-hasPermi="['sys:protocol:export']" />
+        <y-export :url="'sms/protocol/export/'" :filename="'protocol_type'" v-hasPermi="['sms:protocol:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
