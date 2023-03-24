@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询需求信息列表
 export function listRequirement(query) {
   return request({
-    url: '/tms/requirement/',
+    url: '/pms/requirement/',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listRequirement(query) {
 // 查询需求信息详细
 export function getRequirement(id) {
   return request({
-    url: `/tms/requirement/${id}/`,
+    url: `/pms/requirement/${id}/`,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getRequirement(id) {
 // 查询需求详细历史
 export function getHistory(id) {
   return request({
-    url: `/tms/requirement/${id}/history/`,
+    url: `/pms/requirement/${id}/history/`,
     method: 'get',
   })
 }
@@ -28,7 +28,7 @@ export function getHistory(id) {
 // 新增需求信息
 export function addRequirement(data) {
   return request({
-    url: '/tms/requirement/',
+    url: '/pms/requirement/',
     method: 'post',
     data: data
   })
@@ -37,7 +37,7 @@ export function addRequirement(data) {
 // 修改需求信息
 export function updateRequirement(data) {
   return request({
-    url: `/tms/requirement/${data.id}/`,
+    url: `/pms/requirement/${data.id}/`,
     method: 'put',
     data: data
   })
@@ -46,7 +46,7 @@ export function updateRequirement(data) {
 // 删除需求信息
 export function delRequirement(id) {
   return request({
-    url: `/tms/requirement/${id}/`,
+    url: `/pms/requirement/${id}/`,
     method: 'delete'
   })
 }
@@ -54,7 +54,7 @@ export function delRequirement(id) {
 // 需求状态修改
 export function changeReqStatus(data) {
   return request({
-    url: `/tms/requirement/${data.id}/change_status/`,
+    url: `/pms/requirement/${data.id}/change_status/`,
     method: 'put',
     data: data
   })

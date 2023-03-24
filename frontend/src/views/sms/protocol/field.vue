@@ -50,7 +50,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sms/protocol/export/'" :filename="'protocol_field'" v-hasPermi="['sms:protocol:export']" />
+        <y-export :url="'sms/protocol/field/export/'" :filename="'protocol_field'" v-hasPermi="['sms:protocol:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -110,8 +110,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-field :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProtocol"
-      :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="open = false">
+    <au-field :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProtocolField"
+      :addMethod="addProtocolField" :updateMethod="updateProtocolField" @submited="submited" @close="open = false">
     </au-field>
 
     <!-- 导入对话框-->
@@ -122,12 +122,12 @@
 <script setup name="ProtocolField">
 
 import {
-  listProtocol,
-  getProtocol,
-  delProtocol,
-  addProtocol,
-  updateProtocol,
-} from "@/api/sms/protocol";
+  listProtocolField,
+  getProtocolField,
+  delProtocolField,
+  addProtocolField,
+  updateProtocolField,
+} from "@/api/sms/protocol/field";
 import AuField from "./components/AuField"
 
 const route = useRoute();
@@ -158,7 +158,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/field/import/",
 });
 
 // 列显隐信息
@@ -179,7 +179,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    protocol: route.params.id,
+    parent: route.params.id,
     mode: 'Z',
     name: undefined,
     sdx: undefined,
@@ -195,7 +195,7 @@ const { queryParams } = toRefs(data);
 /** 查询协议字段列表 */
 function getList() {
   loading.value = true;
-  listProtocol(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listProtocolField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     fieldList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -250,7 +250,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除字段名称为"' + idsn.value + '"的字段项？')
     .then(function () {
-      return delProtocol(ids.value);
+      return delProtocolField(ids.value);
     })
     .then(() => {
       getList();

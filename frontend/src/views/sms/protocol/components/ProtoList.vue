@@ -40,7 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sms/protocol/export/'" :filename="'protocol_type'" v-hasPermi="['sms:protocol:export']" />
+        <y-export :url="'sms/protocol/type/export/'" :filename="'protocol_type'" v-hasPermi="['sms:protocol:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -97,8 +97,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProtocol"
-      :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="open = false">
+    <au-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getProtocolType"
+      :addMethod="addProtocolType" :updateMethod="updateProtocolType" @submited="submited" @close="open = false">
     </au-proto>
 
     <!-- 测试话框 -->
@@ -111,12 +111,12 @@
 
 <script setup name="ProtocolList">
 import {
-  listProtocol,
-  getProtocol,
-  delProtocol,
-  addProtocol,
-  updateProtocol,
-} from "@/api/sms/protocol";
+  listProtocolType,
+  getProtocolType,
+  delProtocolType,
+  addProtocolType,
+  updateProtocolType,
+} from "@/api/sms/protocol/type";
 import AuProto from "./AuProto";
 import Runner from "./Runner";
 
@@ -145,7 +145,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/protocol/type/import/",
 });
 
 // 列显隐信息
@@ -175,7 +175,7 @@ const { queryParams } = toRefs(data);
 /** 查询协议类型列表 */
 function getList() {
   loading.value = true;
-  listProtocol(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listProtocolType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -231,7 +231,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除协议名称为"' + idsn.value + '"的数据项？')
     .then(function () {
-      return delProtocol(ids.value);
+      return delProtocolType(ids.value);
     })
     .then(() => {
       getList();

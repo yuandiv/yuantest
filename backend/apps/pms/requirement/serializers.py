@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-
-from rest_framework import serializers, status
-from apps.sys.models import DictData
-from apps.pms.models import Product, Module
-from apps.tms.models import Requirement
+from apps.pms.models import Requirement
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 

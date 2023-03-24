@@ -9,5 +9,6 @@ urlpatterns = [
     path('product/', include('apps.pms.product.urls')),
     path('version/', include('apps.pms.version.urls')),
     path('module/', include('apps.pms.module.urls')),
+    path('requirement/', include('apps.pms.requirement.urls')),
 ]
 urlpatterns += router.urls

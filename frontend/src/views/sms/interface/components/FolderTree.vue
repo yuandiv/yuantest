@@ -99,7 +99,7 @@ function refreshTreeNodes() {
     treeOptions.value = []
     closeContextMenu()
     loading.value = true;
-    listInterface({ mode: 'W' }).then((response) => {
+    listInterface().then((response) => {
         const root = { id: null, name: "主类目", children: [] };
         root.children = proxy.handleTree(response.data, "id");
         treeOptions.value.push(root);

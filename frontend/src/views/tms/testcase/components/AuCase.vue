@@ -109,7 +109,7 @@
 
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
-import { listRequirement } from "@/api/tms/requirement";
+import { listRequirement } from "@/api/pms/requirement";
 import Steps from './Steps'
 
 const { proxy } = getCurrentInstance();

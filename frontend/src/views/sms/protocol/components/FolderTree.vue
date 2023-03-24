@@ -41,12 +41,13 @@
     </el-card>
 
     <!-- 添加或修改对话框 -->
-    <au-proto v-model="openAuProto" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
-        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="openAuProto = false">
+    <au-proto v-model="openAuProto" :title="title" :parentData="parentData" :getMethod="getProtocolType"
+        :addMethod="addProtocolType" :updateMethod="updateProtocolType" @submited="submited" @close="openAuProto = false">
     </au-proto>
 
-    <au-folder v-model="openAuFolder" :mode="mode" :title="title" :parentData="parentData" :getMethod="getProtocol"
-        :addMethod="addProtocol" :updateMethod="updateProtocol" @submited="submited" @close="openAuFolder = false">
+    <au-folder v-model="openAuFolder" :title="title" :parentData="parentData" :getMethod="getProtocolFolder"
+        :addMethod="addProtocolFolder" :updateMethod="updateProtocolFolder" @submited="submited"
+        @close="openAuFolder = false">
     </au-folder>
 </template>
 
@@ -56,12 +57,13 @@ import YContextMenu from "@/components/YContextMenu";
 import AuFolder from "@/views/components/AuFolder";
 
 import {
-    listProtocol,
-    getProtocol,
-    delProtocol,
-    addProtocol,
-    updateProtocol,
-} from "@/api/sms/protocol";
+    listProtocolType,
+    getProtocolType,
+    delProtocolType,
+    addProtocolType,
+    updateProtocolType,
+} from "@/api/sms/protocol/type";
+import { listProtocolFolder, getProtocolFolder, addProtocolFolder, updateProtocolFolder, delProtocolFolder } from "@/api/sms/protocol/folder";
 
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(['handleQuery'])
@@ -76,7 +78,6 @@ const treeOptions = ref([]);
 const emptyText = ref("数据加载中，请稍后");
 const parentData = ref();
 const parentNode = ref();
-const mode = ref('X');
 const filterText = ref('')
 
 const data = reactive({
@@ -99,9 +100,9 @@ function refreshTreeNodes() {
     treeOptions.value = []
     closeContextMenu()
     loading.value = true;
-    listProtocol({ mode: 'W' }).then((response) => {
+    listProtocolFolder().then((response) => {
         const root = { id: null, name: "主类目", children: [] };
-        root.children = proxy.handleTree(response.data, "id");
+        root.children = proxy.handleTree(response.data);
         treeOptions.value.push(root);
         loading.value = false;
     });
@@ -139,14 +140,12 @@ watch(filterText, (val) => {
 
 /** 添加协议 */
 function AddProtocol() {
-    mode.value = 'X'
     openAuProto.value = true;
     title.value = "添加协议";
 }
 
 /** 添加文件夹 */
 function AddFolder() {
-    mode.value = 'W'
     openAuFolder.value = true;
     title.value = "添加文件夹";
 }

@@ -82,7 +82,7 @@
 
 <script setup name="VersionInfo">
 import { getVersion, getHistory, updateVersion, delVersion } from "@/api/pms/version";
-import ReqCard from "@/views/tms/requirement/components/ReqCard";
+import ReqCard from "@/views/pms/requirement/components/ReqCard";
 import AuVer from "./components/AuVer";
 
 const { proxy } = getCurrentInstance();

@@ -82,7 +82,6 @@ function submit() {
                 });
             } else {
                 form.value.parent = props.parentData.id
-                form.value.mode = props.mode
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

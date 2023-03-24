@@ -2,8 +2,7 @@
 
 from import_export import resources, fields
 from import_export.widgets import ForeignKeyWidget, ManyToManyWidget
-from apps.pms.models import Product, Module
-from apps.tms.models import Requirement
+from apps.pms.models import Product, Module, Requirement
 from apps.sys.models import Users
 
 

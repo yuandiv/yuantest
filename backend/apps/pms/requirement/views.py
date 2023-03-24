@@ -3,9 +3,9 @@
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from apps.tms.models import Requirement
-from apps.tms.requirement.serializers import *
-from apps.tms.requirement.resources import *
+from apps.pms.models import Requirement
+from apps.pms.requirement.serializers import *
+from apps.pms.requirement.resources import *
 
 
 class RequirementViewSet(CustomModelViewSet):

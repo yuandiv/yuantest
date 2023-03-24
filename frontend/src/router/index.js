@@ -145,16 +145,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/requirement-info',
+    path: '/pms/requirement-info',
     component: Layout,
     hidden: true,
-    permissions: ['tms:requirement:list'],
+    permissions: ['pms:requirement:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/tms/requirement/info'),
+        component: () => import('@/views/pms/requirement/info'),
         name: 'RequirementInfo',
-        meta: { title: '需求详情', activeMenu: '/tms/requirement' }
+        meta: { title: '需求详情', activeMenu: '/pms/requirement' }
       }
     ]
   },

@@ -18,7 +18,7 @@
 
         <el-table-column label="需求名称" width="300" align="center" prop="name" sortable :show-overflow-tooltip="true">
           <template #default="scope">
-            <router-link :to="'/tms/requirement-info/index/' + scope.row.id" class="link-type">
+            <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
               <span>{{ scope.row.name }}</span>
             </router-link>
           </template>
@@ -47,7 +47,7 @@
   
 <script setup name="ReqCard">
 
-import { listRequirement } from "@/api/tms/requirement";
+import { listRequirement } from "@/api/pms/requirement";
 
 const { proxy } = getCurrentInstance();
 const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_cfrom", "pms_req_type");

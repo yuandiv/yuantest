@@ -5,10 +5,12 @@ from django.urls import path
 from apps.sms.protocol.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', ProtocolViewSet)
+router.register(r'type', ProtocolTypeViewSet)
+router.register(r'field', ProtocolFieldViewSet)
+router.register(r'folder', ProtocolFolderViewSet)
 
 urlpatterns = [
-    path('treeselect',
-         ProtocolViewSet.as_view({'get': 'treeselect'})),
+    path('protocol/folder/treeselect',
+         ProtocolFolderViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls

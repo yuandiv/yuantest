@@ -90,7 +90,7 @@
 
 <script setup name="ModuleInfo">
 import { getModule, getHistory, updateModule, delModule } from "@/api/pms/module";
-import ReqCard from "@/views/tms/requirement/components/ReqCard";
+import ReqCard from "@/views/pms/requirement/components/ReqCard";
 import AuMod from "./components/AuMod";
 
 const { proxy } = getCurrentInstance();

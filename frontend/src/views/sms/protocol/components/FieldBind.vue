@@ -3,8 +3,8 @@
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
             <el-form-item label="协议名称" prop="parent">
-                <y-select v-model="queryParams.parent" placeholder="请选择协议名称" :getOptions="listProtocol"
-                    :params="{ mode: 'X' }" @change="handleQuery" />
+                <y-select v-model="queryParams.parent" placeholder="请选择协议名称" :getOptions="listProtocolField"
+                    @change="handleQuery" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"
@@ -65,7 +65,7 @@
 </template>
 
 <script setup name="ProtocolList">
-import { listProtocol } from "@/api/sms/protocol";
+import { listProtocolField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
 const { sys_yes_no } = proxy.useDict(
@@ -104,7 +104,7 @@ const { queryParams } = toRefs(data);
 /** 查询协议类型列表 */
 function getList() {
     loading.value = true;
-    listProtocol(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+    listProtocolField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
         fieldList.value = res.data;
         total.value = res.total;
         loading.value = false;
