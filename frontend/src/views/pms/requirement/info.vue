@@ -87,11 +87,6 @@
                       <span>{{ form.product.label }}</span>
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="所属模块">
-                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
-                      <span>{{ form.module.label }}</span>
-                    </router-link>
-                  </el-descriptions-item>
                   <el-descriptions-item label="优先级">
                     <dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>

@@ -11,7 +11,7 @@
             <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
             </el-checkbox>
             <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'label', children: 'children' }">
+              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'name', children: 'children' }">
             </el-tree>
           </el-form-item>
         </el-col>

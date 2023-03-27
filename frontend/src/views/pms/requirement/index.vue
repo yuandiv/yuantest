@@ -1,15 +1,15 @@
 <template>
   <div class="app-container">
-    <splitpanes class="default-theme">
+    <!-- <splitpanes class="default-theme">
       <pane size="20" min-size="20">
         <module-select @handleQuery="handleQuery" />
       </pane>
       <pane min-size="40">
-        <el-card shaow="always">
-          <req-list ref="rightPaneRef" />
-        </el-card>
+        <el-card shaow="always"> -->
+    <req-list ref="rightPaneRef" />
+    <!-- </el-card>
       </pane>
-    </splitpanes>
+    </splitpanes> -->
   </div>
 </template>
 

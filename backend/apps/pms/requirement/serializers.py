@@ -9,7 +9,6 @@ class RequirementSerializer(CustomModelSerializer):
     产品需求-查询序列化器
     """
     product = BaseNameWritableRelatedField()
-    module = BaseNameWritableRelatedField()
     parent = BaseNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True)
     owner = UserNameWritableRelatedField(

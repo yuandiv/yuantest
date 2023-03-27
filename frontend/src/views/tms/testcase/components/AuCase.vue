@@ -24,8 +24,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" @change="changeModuleOptions"
-              :params="queryParams" />
+            <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" :params="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -121,7 +120,6 @@ const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
-    module: undefined,
     name: undefined,
     type: undefined,
     status: undefined,
@@ -168,11 +166,6 @@ function changeProductOptions(val) {
   form.value.reqs = undefined;
 }
 
-/** 获取选中的模块对象信息 */
-function changeModuleOptions(val) {
-  queryParams.value.module = val;
-}
-
 /** 打开对话框事件 */
 function open() {
   switch (props.operType) {
@@ -181,7 +174,6 @@ function open() {
         form.value = res.data;
         form.value.params = JSON.stringify(form.value.params) == '{}' ? undefined : form.value.params
         queryParams.value.product = form.value.product;
-        queryParams.value.module = form.value.model;
       });
       break;
     default:

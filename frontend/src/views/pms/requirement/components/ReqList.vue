@@ -363,4 +363,6 @@ function submited() {
 defineExpose({
     handleQuery,
 });
+
+getList()
 </script>

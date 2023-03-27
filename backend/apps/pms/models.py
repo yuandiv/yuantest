@@ -177,14 +177,6 @@ class Requirement(CoreModel):
         verbose_name="产品信息",
         help_text="产品信息"
     )
-    module = models.ForeignKey(
-        to='Module',
-        related_name="pms_req_mod",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="模块信息",
-        help_text="模块信息"
-    )
     owner = models.ForeignKey(
         to='sys.Users',
         related_name="pms_req_owner",

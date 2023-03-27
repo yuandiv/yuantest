@@ -2,25 +2,19 @@
     <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col>
+                <el-col :span="12">
                     <el-form-item label="需求名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入需求名称" clearable />
                     </el-form-item>
                 </el-col>
-            </el-row>
-            <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
                             @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
-                <el-col :span="12">
-                    <el-form-item label="所属模块" prop="module">
-                        <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule"
-                            @change="changeModuleOptions" :params="queryParams" />
-                    </el-form-item>
-                </el-col>
+            </el-row>
+            <el-row>
             </el-row>
             <el-row>
                 <el-col :span="12">
@@ -112,12 +106,11 @@ const data = reactive({
     form: {},
     queryParams: {
         product: undefined,
-        module: undefined,
+        // module: undefined,
         name: undefined,
     },
     rules: {
         product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-        module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
         priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
@@ -146,15 +139,15 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
     queryParams.value.product = val;
-    form.value.module = undefined;
+    // form.value.module = undefined;
     form.value.parent = undefined;
 }
 
-/** 获取选中的模块对象信息 */
-function changeModuleOptions(val) {
-    queryParams.value.module = val;
-    form.value.parent = undefined;
-}
+// /** 获取选中的模块对象信息 */
+// function changeModuleOptions(val) {
+//     queryParams.value.module = val;
+//     form.value.parent = undefined;
+// }
 
 /** 限制父需求非当前需求 */
 function handleParentChanged(val) {
@@ -171,7 +164,7 @@ function open() {
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
                 queryParams.value.product = form.value.product;
-                queryParams.value.module = form.value.model;
+                // queryParams.value.module = form.value.model;
             });
         default:
             reset();

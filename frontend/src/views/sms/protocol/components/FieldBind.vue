@@ -3,7 +3,7 @@
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
             <el-form-item label="协议名称" prop="parent">
-                <y-select v-model="queryParams.parent" placeholder="请选择协议名称" :getOptions="listProtocolField"
+                <y-select v-model="queryParams.parent" placeholder="请选择协议名称" :getOptions="listProtocolType"
                     @change="handleQuery" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
@@ -64,7 +64,8 @@
     </div>
 </template>
 
-<script setup name="ProtocolList">
+<script setup name="FieldBind">
+import { listProtocolType } from "@/api/sms/protocol/type";
 import { listProtocolField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
