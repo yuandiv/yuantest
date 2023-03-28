@@ -4509,7 +4509,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
+                "id": oms_device,
                 "name": "设备管理",
                 "type": "C",
                 "icon": "device",
