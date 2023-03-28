@@ -130,7 +130,8 @@ class UserViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=False, permission_classes=[])
     def get_unrelated(self, request, *args, **kwargs):
         """通过用户id获取未授权角色列表"""
-        roles = Role.objects.exclude(users=request.query_params['userId'])
+        roles = Role.objects.exclude(
+            system_users_roles=request.query_params['userId'])
         serializer = RoleSerializer(roles, many=True)
         return JsonResponse(data=serializer.data)
 
