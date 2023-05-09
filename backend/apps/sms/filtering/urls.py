@@ -2,13 +2,11 @@
 
 from rest_framework import routers
 from django.urls import path
-from apps.sms.interface.views import *
+from apps.sms.filtering.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', InterfaceViewSet)
+router.register(r'', FilteringViewSet)
 
 urlpatterns = [
-    path('treeselect',
-         InterfaceViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls

@@ -4272,7 +4272,7 @@ class Initialize(CoreInitialize):
         """
         sms = uuid.uuid4()
         sms_protocol = uuid.uuid4()
-        sms_interface = uuid.uuid4()
+        sms_parsing = uuid.uuid4()
         self.menu_sms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4389,13 +4389,13 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": sms_interface,
-                "name": "接口管理",
+                "id": sms_parsing,
+                "name": "解析测试",
                 "type": "C",
                 "icon": "api",
-                "path": "interface",
-                "component": "sms/interface/index",
-                "perms": "sms:interface:list",
+                "path": "parsing",
+                "component": "sms/parsing/index",
+                "perms": "sms:parsing:list",
                 "parent_id": sms,
                 "sort": 1,
             },
@@ -4405,11 +4405,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口查询",
+                "name": "用例查询",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:query",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:query",
+                "parent_id": sms_parsing,
                 "sort": 1,
             },
             {
@@ -4418,11 +4418,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口新增",
+                "name": "用例新增",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:add",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:add",
+                "parent_id": sms_parsing,
                 "sort": 2,
             },
             {
@@ -4431,11 +4431,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口修改",
+                "name": "用例修改",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:edit",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:edit",
+                "parent_id": sms_parsing,
                 "sort": 3,
             },
             {
@@ -4444,11 +4444,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口删除",
+                "name": "用例删除",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:delete",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:delete",
+                "parent_id": sms_parsing,
                 "sort": 4,
             },
             {
@@ -4457,11 +4457,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口导入",
+                "name": "用例导入",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:import",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:import",
+                "parent_id": sms_parsing,
                 "sort": 5,
             },
             {
@@ -4470,11 +4470,11 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "接口导出",
+                "name": "用例导出",
                 "type": "F",
                 "icon": "#",
-                "perms": "sms:interface:export",
-                "parent_id": sms_interface,
+                "perms": "sms:parsing:export",
+                "parent_id": sms_parsing,
                 "sort": 6,
             },
         ]
@@ -4685,13 +4685,13 @@ class Initialize(CoreInitialize):
         self.save(Users, data, "用户表")
 
     def run(self):
-        self.init_dict()
-        self.init_dept()
-        self.init_post()
-        self.init_config()
+        # self.init_dict()
+        # self.init_dept()
+        # self.init_post()
+        # self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

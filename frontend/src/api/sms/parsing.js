@@ -1,18 +1,18 @@
 import request from '@/utils/request'
 
 // 查询接口列表
-export function listInterface(query) {
+export function listParsing(query) {
   return request({
-    url: '/sms/interface/',
+    url: '/sms/parsing/',
     method: 'get',
     params: query
   })
 }
 
 // 查询接口详细
-export function getInterface(id) {
+export function getParsing(id) {
   return request({
-    url: `/sms/interface/${id}/`,
+    url: `/sms/parsing/${id}/`,
     method: 'get'
   })
 }
@@ -20,33 +20,33 @@ export function getInterface(id) {
 // 查询接口详细历史
 export function getHistory(id) {
   return request({
-    url: `/sms/interface/${id}/history/`,
+    url: `/sms/parsing/${id}/history/`,
     method: 'get',
   })
 }
 
 // 新增接口
-export function addInterface(data) {
+export function addParsing(data) {
   return request({
-    url: '/sms/interface/',
+    url: '/sms/parsing/',
     method: 'post',
     data: data
   })
 }
 
 // 修改接口
-export function updateInterface(data) {
+export function updateParsing(data) {
   return request({
-    url: `/sms/interface/${data.id}/`,
+    url: `/sms/parsing/${data.id}/`,
     method: 'put',
     data: data
   })
 }
 
 // 删除接口
-export function delInterface(id) {
+export function delParsing(id) {
   return request({
-    url: `/sms/interface/${id}/`,
+    url: `/sms/parsing/${id}/`,
     method: 'delete'
   })
 }
@@ -54,7 +54,7 @@ export function delInterface(id) {
 // 查询字段下拉树结构
 export function treeselect(query) {
   return request({
-    url: `/sms/interface/treeselect`,
+    url: `/sms/parsing/treeselect`,
     method: 'get',
     params: query
   })

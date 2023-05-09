@@ -2,6 +2,9 @@
     <div>
         <!--对象搜索树型列表-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+            <el-form-item label="产品名称" prop="product">
+                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+            </el-form-item>
             <el-form-item label="需求名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
@@ -40,8 +43,10 @@
                     v-hasPermi="['pms:requirement:import']">导入
                 </el-button>
             </el-col>
-            <y-export :url="'pms/requirement/export/'" :filename="'requirement_data'"
-                v-hasPermi="['pms:requirement:export']" />
+            <el-col :span="1.5">
+                <y-export :url="'pms/requirement/export/'" :filename="'requirement_data'"
+                    v-hasPermi="['pms:requirement:export']" />
+            </el-col>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
@@ -177,6 +182,7 @@
 </template>
 
 <script setup name="ReqList">
+import { listProduct } from "@/api/pms/product"
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/pms/requirement";
 import AuReq from "./AuReq";
 import AdCase from "./AdCase";

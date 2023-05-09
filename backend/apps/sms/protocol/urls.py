@@ -7,10 +7,7 @@ from apps.sms.protocol.views import *
 router = routers.SimpleRouter()
 router.register(r'type', ProtocolTypeViewSet)
 router.register(r'field', ProtocolFieldViewSet)
-router.register(r'folder', ProtocolFolderViewSet)
 
 urlpatterns = [
-    path('protocol/folder/treeselect',
-         ProtocolFolderViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls

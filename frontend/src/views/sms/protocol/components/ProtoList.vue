@@ -2,6 +2,9 @@
   <div>
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="产品名称" prop="product">
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+      </el-form-item>
       <el-form-item label="协议名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
@@ -24,8 +27,8 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Smoking" @click="handleRunner"
-          v-hasPermi="['sms:protocol:test']">测试</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:protocol:add']">新增
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
@@ -53,6 +56,8 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
+      <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
       <el-table-column label="协议编号" width="300" align="center" prop="id" v-if="columns[0].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
@@ -101,9 +106,6 @@
       :addMethod="addProtocolType" :updateMethod="updateProtocolType" @submited="submited" @close="open = false">
     </au-proto>
 
-    <!-- 测试话框 -->
-    <runner v-model="openRunner" :title="title" @close="openRunner = false" />
-
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
   </div>
@@ -117,8 +119,8 @@ import {
   addProtocolType,
   updateProtocolType,
 } from "@/api/sms/protocol/type";
+import { listProduct } from "@/api/pms/product"
 import AuProto from "./AuProto";
-import Runner from "./Runner";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -127,7 +129,6 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
-const openRunner = ref(false);
 const title = ref("");
 const loading = ref(false);
 const operType = ref("add");
@@ -161,10 +162,10 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
+    product: undefined,
     name: undefined,
     desc: undefined,
     status: undefined,
-    mode: 'X',
     page: 1,
     limit: 10,
   },
@@ -205,10 +206,11 @@ function resetQuery() {
 };
 
 /** 新增按钮操作 */
-function handleRunner() {
-  openRunner.value = true;
-  title.value = "协议测试";
-};
+function handleAdd() {
+  operType.value = "add";
+  open.value = true;
+  title.value = "添加协议";
+}
 
 /** 修改按钮操作 */
 function handleEdit(row) {
@@ -250,4 +252,5 @@ defineExpose({
   handleQuery,
 });
 
+getList();
 </script>

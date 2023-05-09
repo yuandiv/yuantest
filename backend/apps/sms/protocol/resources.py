@@ -2,27 +2,30 @@
 
 from import_export import resources, fields
 from import_export.widgets import ForeignKeyWidget
-from apps.sms.models import ProtocolType, ProtocolFolder, ProtocolField
+from apps.sms.models import ProtocolType, ProtocolField
+from apps.pms.models import Product
 
 
 class ProtocolTypeResouces(resources.ModelResource):
-    parent = fields.Field(column_name='parent', attribute='parent',
-                          widget=ForeignKeyWidget(ProtocolFolder, field='name'))
+    product = fields.Field(column_name='product', attribute='product',
+                           widget=ForeignKeyWidget(Product, field='name'))
 
     class Meta:
         model = ProtocolType
-        fields = ('name', 'parent', 'desc', 'remark')
-        import_id_fields = ('name', 'parent')
+        fields = ('name', 'product', 'desc', 'remark')
+        import_id_fields = ('product', 'name')
         export_order = fields
 
 
 class ProtocolFieldResouces(resources.ModelResource):
-    parent = fields.Field(column_name='parent', attribute='parent',
-                          widget=ForeignKeyWidget(ProtocolType, field='name'))
+    product = fields.Field(column_name='product', attribute='product',
+                           widget=ForeignKeyWidget(Product, field='name'))
+    protocol = fields.Field(column_name='protocol', attribute='protocol',
+                            widget=ForeignKeyWidget(ProtocolType, field='name'))
 
     class Meta:
         model = ProtocolField
-        fields = ('name', 'parent', 'sdx', 'type', 'length', 'desc', 'tshark', 'isjx',
+        fields = ('name', 'product', 'protocol', 'sdx', 'type', 'length', 'desc', 'tshark', 'isjx',
                   'istl', 'issx', 'remark')
-        import_id_fields = ('name', 'parent')
+        import_id_fields = ('product', 'protocol', 'name')
         export_order = fields

@@ -2,16 +2,16 @@
   <div>
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="接口名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入接口名称" clearable style="width: 240px"
+      <el-form-item label="用例名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="接口描述" prop="desc">
-        <el-input v-model="queryParams.desc" placeholder="请输入接口描述" clearable style="width: 240px"
+      <el-form-item label="用例描述" prop="desc">
+        <el-input v-model="queryParams.desc" placeholder="请输入用例描述" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="接口状态" clearable style="width: 240px">
+        <el-select v-model="queryParams.status" placeholder="用例状态" clearable style="width: 240px">
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
@@ -28,19 +28,19 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Smoking" @click="handleRunner"
-          v-hasPermi="['sms:interface:test']">测试</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sms:testcase:add']">新增
+        </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
-          v-hasPermi="['sms:interface:edit']">修改</el-button>
+          v-hasPermi="['sms:parsing:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sms:interface:delete']">删除</el-button>
+          v-hasPermi="['sms:parsing:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:interface:import']">导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['sms:parsing:import']">导入
         </el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
@@ -54,14 +54,18 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="接口名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
+      <el-table-column label="用例编号" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="请求类型" align="center" prop="status" v-if="columns[1].visible" sortable>
+      <el-table-column label="用例名称" align="center" prop="status" v-if="columns[1].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="请求路径" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+      <el-table-column label="协议名称" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="字段名称" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="期望值" align="center" prop="desc" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -77,10 +81,10 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" width="150" align="center">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:interface:edit']">
+          <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['sms:parsing:edit']">
             修改</el-button>
           <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-            v-hasPermi="['sms:interface:delete']">删除</el-button>
+            v-hasPermi="['sms:parsing:delete']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -90,27 +94,23 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-interface :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getInterface"
-      :addMethod="addInterface" :updateMethod="updateInterface" @submited="submited" @close="open = false">
-    </au-interface>
-
-    <!-- 测试话框 -->
-    <runner v-model="openRunner" :title="title" @close="openRunner = false" />
+    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getParsing" :addMethod="addParsing"
+      :updateMethod="updateParsing" @submited="submited" @close="open = false">
+    </au-case>
 
   </div>
 </template>
 
-<script setup name="InterfaceList">
+<script setup name="CaseList">
 import { getToken, tokenKey } from "@/utils/auth";
 import {
-  listInterface,
-  getInterface,
-  delInterface,
-  addInterface,
-  updateInterface,
-} from "@/api/sms/interface";
-import AuInterface from "./AuInterface";
-import Runner from "./Runner";
+  listParsing,
+  getParsing,
+  delParsing,
+  addParsing,
+  updateParsing,
+} from "@/api/sms/parsing";
+import AuCase from "./AuCase";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -119,7 +119,6 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
-const openRunner = ref(false);
 const title = ref("");
 const loading = ref(false);
 const operType = ref("add");
@@ -130,25 +129,25 @@ const total = ref(0);
 const typeList = ref([]);
 const dateRange = ref([]);
 
-/*** 接口导入参数 */
+/*** 用例导入参数 */
 const upload = reactive({
-  // 是否显示弹出层（接口导入）
+  // 是否显示弹出层（用例导入）
   open: false,
-  // 弹出层标题（接口导入）
+  // 弹出层标题（用例导入）
   title: "",
   // 是否禁用上传
   disable: false,
-  // 是否更新已经存在的接口数据
+  // 是否更新已经存在的用例数据
   override: 0,
   // 设置上传的请求头部
   headers: { Authorization: "Bearer " + getToken(tokenKey.access) },
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/sms/interface/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/sms/parsing/import/",
 });
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `接口名称`, visible: true },
+  { key: 0, label: `用例名称`, visible: true },
   { key: 1, label: `请求类型`, visible: true },
   { key: 2, label: `请求路径`, visible: true },
   { key: 3, label: `状态`, visible: true },
@@ -159,7 +158,6 @@ const columns = ref([
 const data = reactive({
   queryParams: {
     name: undefined,
-    mode: 'X',
     page: 1,
     limit: 10,
   },
@@ -167,10 +165,10 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-/** 查询接口列表 */
+/** 查询用例列表 */
 function getList() {
   loading.value = true;
-  listInterface(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listParsing(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -202,17 +200,18 @@ function resetQuery() {
 };
 
 /** 新增按钮操作 */
-function handleRunner() {
-  openRunner.value = true;
-  title.value = "接口测试";
-};
+function handleAdd() {
+  operType.value = "add";
+  open.value = true;
+  title.value = "添加用例";
+}
 
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
   operType.value = "update";
   open.value = true;
-  title.value = "修改接口";
+  title.value = "修改用例";
 };
 
 /** 删除按钮操作 */
@@ -220,9 +219,9 @@ function handleDelete(row) {
   ids.value = row.id || ids.value;
   idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除接口名称为"' + idsn.value + '"的数据项？')
+    .confirm('是否确认删除用例名称为"' + idsn.value + '"的数据项？')
     .then(function () {
-      return delInterface(ids.value);
+      return delParsing(ids.value);
     })
     .then(() => {
       getList();
@@ -233,7 +232,7 @@ function handleDelete(row) {
 
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "接口导入";
+  upload.title = "用例导入";
   upload.open = true;
 };
 
@@ -247,4 +246,5 @@ defineExpose({
   handleQuery,
 });
 
+getList();
 </script>

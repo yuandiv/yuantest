@@ -4,47 +4,17 @@ from django.db import models
 from core.models import CoreModel, table_prefix
 import reversion
 
-"""协议文件夹"""
-
-
-class ProtocolFolder(CoreModel):
-    parent = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='ProtocolFolder',
-        related_name="sms_protocol_folder_parent",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="父文件夹",
-        help_text="父文件夹"
-    )
-    name = models.CharField(
-        max_length=128,
-        verbose_name="文件夹名称",
-        help_text="文件夹名称"
-    )
-
-    class Meta:
-        unique_together = (('parent', 'name'))
-        db_table = table_prefix + "sms_protocol_folder"
-        verbose_name = '协议文件夹'
-        verbose_name_plural = verbose_name
-        ordering = ('-update_time',)
-
 
 """协议类型"""
 
 
 class ProtocolType(CoreModel):
-    parent = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='ProtocolFolder',
-        related_name="sms_protocol_type_parent",
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_ptype_prodcut",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="文件夹",
-        help_text="文件夹"
+        verbose_name="所属产品"
     )
     name = models.CharField(
         max_length=128,
@@ -63,7 +33,7 @@ class ProtocolType(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('parent', 'name'))
+        unique_together = (('product', 'name'))
         db_table = table_prefix + "sms_protocol_type"
         verbose_name = '协议类型'
         verbose_name_plural = verbose_name
@@ -75,13 +45,19 @@ class ProtocolType(CoreModel):
 
 @reversion.register()
 class ProtocolField(CoreModel):
-    parent = models.ForeignKey(
-        to='ProtocolType',
-        related_name="sms_protocol_field_parent",
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_pfield_prodcut",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="协议名称",
-        help_text="协议名称"
+        verbose_name="所属产品"
+    )
+    protocol = models.ForeignKey(
+        to='ProtocolType',
+        related_name="sms_pfield_protocol",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议名称"
     )
     name = models.CharField(
         max_length=128,
@@ -145,7 +121,7 @@ class ProtocolField(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('parent', 'name'))
+        unique_together = (('product', 'protocol', 'name'))
         db_table = table_prefix + "sms_protocol_field"
         verbose_name = '协议字段'
         verbose_name_plural = verbose_name
@@ -156,47 +132,194 @@ class ProtocolField(CoreModel):
 
 
 @reversion.register()
-class Interface(CoreModel):
-    parent = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='Interface',
-        related_name="sms_interface_parent",
+class Parsing(CoreModel):
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_prsing_prodcut",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="父节点",
-        help_text="父节点"
+        verbose_name="所属产品"
     )
-    mode = models.CharField(
-        default='X',
-        max_length=64,
-        verbose_name="节点模型",
-        help_text="节点模型"
+    protocol = models.ForeignKey(
+        to='ProtocolType',
+        related_name="sms_prsing_protocol",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议名称"
+    )
+    field = models.ForeignKey(
+        to='ProtocolField',
+        related_name="sms_prsing_field",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议字段"
+    )
+    number = models.CharField(
+        max_length=128,
+        unique=True,
+        verbose_name="用例编号"
     )
     name = models.CharField(
-        max_length=128,
-        verbose_name="节点名称",
-        help_text="节点名称"
-    )
-    method = models.CharField(
-        default='GET',
+        default='',
         max_length=256,
-        verbose_name="请求方式",
-        help_text="请求方式"
+        verbose_name="用例名称"
     )
-    url = models.CharField(
-        default='localhost',
+    pcap = models.CharField(
+        null=True,
+        blank=True,
         max_length=256,
-        verbose_name="请求地址",
-        help_text="请求地址"
+        verbose_name="样本数据"
+    )
+    rule = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="样本规则"
+    )
+    expect = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="期望值"
     )
 
     def __str__(self) -> str:
         return self.name
 
     class Meta:
-        unique_together = (('parent', 'name'))
-        db_table = table_prefix + "sms_interface"
-        verbose_name = '接口管理'
+        db_table = table_prefix + "sms_parsing"
+        verbose_name = '解析测试'
+        verbose_name_plural = verbose_name
+        ordering = ('-update_time',)
+
+
+@reversion.register()
+class Linking(CoreModel):
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_linking_prodcut",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="所属产品"
+    )
+    protocol = models.ForeignKey(
+        to='ProtocolType',
+        related_name="sms_linking_protocol",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议名称"
+    )
+    field = models.ForeignKey(
+        to='ProtocolField',
+        related_name="sms_linking_field",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议字段"
+    )
+    number = models.CharField(
+        max_length=128,
+        unique=True,
+        verbose_name="用例编号"
+    )
+    name = models.CharField(
+        default='',
+        max_length=256,
+        verbose_name="用例名称"
+    )
+    pcap = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="样本数据"
+    )
+    rule = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="样本规则"
+    )
+    expect = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="期望值"
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+    class Meta:
+        db_table = table_prefix + "sms_linking"
+        verbose_name = '通联测试'
+        verbose_name_plural = verbose_name
+        ordering = ('-update_time',)
+
+
+@reversion.register()
+class Filtering(CoreModel):
+    product = models.ForeignKey(
+        to='pms.Product',
+        related_name="sms_filtering_prodcut",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="所属产品"
+    )
+    protocol = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='ProtocolType',
+        related_name="sms_filtering_protocol",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议名称"
+    )
+    field = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='ProtocolField',
+        related_name="sms_filtering_field",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="协议字段"
+    )
+    number = models.CharField(
+        max_length=128,
+        unique=True,
+        verbose_name="用例编号"
+    )
+    name = models.CharField(
+        default='',
+        max_length=256,
+        verbose_name="用例名称"
+    )
+    pcap = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="样本数据"
+    )
+    rule = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="样本规则"
+    )
+    expect = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="期望值"
+    )
+    desc = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="规则描述",
+        help_text="规则描述"
+    )
+
+    def __str__(self) -> str:
+        return self.name
+
+    class Meta:
+        db_table = table_prefix + "sms_filtering"
+        verbose_name = '筛选测试'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

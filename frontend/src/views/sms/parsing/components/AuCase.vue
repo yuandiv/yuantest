@@ -3,25 +3,54 @@
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="接口名称" prop="name">
-                        <el-input v-model="form.name" placeholder="请输入接口名称" />
+                    <el-form-item label="所属产品" prop="product">
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="状态" prop="status">
-                        <y-radio v-model="form.status" :options="sys_normal_disable" />
+                    <el-form-item label="字段名称" prop="protocol">
+                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
+                            :params="queryParams" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="请求方式" prop="method">
-                        <y-select v-model="form.method" placeholder="GET" :options="sys_req_method" style="width: 100%" />
+                    <el-form-item label="用例编号" prop="number">
+                        <el-input v-model="form.number" placeholder="请输入用例编号" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="请求地址" prop="url">
-                        <el-input v-model="form.url" placeholder="请输入请求地址" />
+                    <el-form-item label="用例状态" prop="status">
+                        <y-radio v-model="form.status" :options="sys_normal_disable" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="用例名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入用例名称" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="样本数据" prop="pcap">
+                        <el-input v-model="form.pcap" placeholder="请输入样本数据" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="样本规则" prop="rule">
+                        <el-input v-model="form.rule" placeholder="请输入样本规则" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="期望值" prop="expect">
+                        <el-input v-model="form.expect" placeholder="请输入期望值" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -43,11 +72,11 @@
     </y-dialog>
 </template>
   
-<script setup name="AuInterface">
-import "splitpanes/dist/splitpanes.css";
+<script setup name="AuCase">
+import { listProduct } from "@/api/pms/product";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_req_method } = proxy.useDict("sys_normal_disable", "sys_req_method");
+const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const emit = defineEmits(['submited', 'close'])
 

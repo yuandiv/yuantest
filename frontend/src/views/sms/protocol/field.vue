@@ -8,8 +8,8 @@
       <el-form-item label="字段描述" prop="desc">
         <el-input v-model="queryParams.desc" placeholder="请输入字段描述" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="SDX别名" prop="sdx">
-        <el-input v-model="queryParams.sdx" placeholder="请输入SDX别名" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="字段别名" prop="sdx">
+        <el-input v-model="queryParams.sdx" placeholder="请输入字段别名" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="是否解析" prop="isjx">
         <y-select v-model="queryParams.isjx" placeholder="是否解析" :options="sys_yes_no" />
@@ -63,13 +63,14 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="协议名称" align="center" prop="parent.label" v-if="columns[0].visible" sortable />
+      <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[0].visible" sortable />
+      <el-table-column label="协议名称" align="center" prop="protocol.label" v-if="columns[0].visible" sortable />
       <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable />
       <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[2].visible" sortable />
-      <el-table-column label="SDX别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />
+      <el-table-column label="字段别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />
       <el-table-column label="字段类型" align="center" prop="type" v-if="columns[4].visible" sortable />
       <el-table-column label="字段长度" align="center" prop="length" v-if="columns[5].visible" sortable />
-      <el-table-column label="过滤条件" align="center" prop="tshark" v-if="columns[6].visible" sortable />
+      <el-table-column label="TShark" align="center" prop="tshark" v-if="columns[6].visible" sortable />
       <el-table-column label="是否解析" align="center" prop="isjx" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
@@ -166,10 +167,10 @@ const columns = ref([
   { key: 0, label: `协议名称`, visible: true },
   { key: 1, label: `字段名称`, visible: true },
   { key: 2, label: `字段描述`, visible: true },
-  { key: 3, label: `SDX别名`, visible: true },
+  { key: 3, label: `字段别名`, visible: true },
   { key: 4, label: `字段类型`, visible: false },
   { key: 5, label: `字段长度`, visible: false },
-  { key: 6, label: `过滤条件`, visible: false },
+  { key: 6, label: `TShark`, visible: false },
   { key: 7, label: `是否解析`, visible: true },
   { key: 8, label: `是否通联`, visible: true },
   { key: 9, label: `是否筛选`, visible: true },
@@ -179,12 +180,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    parent: route.params.id,
-    mode: 'Z',
-    name: undefined,
-    sdx: undefined,
-    desc: undefined,
-    status: undefined,
+    protocol: route.params.id,
     page: 1,
     limit: 10,
   },

@@ -35,7 +35,7 @@
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+            <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
           </el-form-item>
         </el-col>
       </el-row>

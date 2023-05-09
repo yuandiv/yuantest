@@ -2,6 +2,9 @@
   <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="产品名称" prop="product">
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+      </el-form-item>
       <el-form-item label="任务名称" prop="job">
         <el-input v-model="queryParams.name" placeholder="请输入任务名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -150,6 +153,7 @@
 </template>
 
 <script setup name="JobManager">
+import { listProduct } from "@/api/pms/product"
 import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 

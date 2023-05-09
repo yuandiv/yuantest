@@ -22,19 +22,7 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="被测设备" prop="dut">
-            <y-select v-model="form.dut" placeholder="请选择被测设备" :getOptions="listDevice" descKey="ip" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="执行环境" prop="env">
-            <y-select v-model="form.env" placeholder="请选择执行环境" :getOptions="listDevice" descKey="ip" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="被测产品" prop="product">
+          <el-form-item label="所属产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
@@ -139,7 +127,6 @@
 <script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
-import { listDevice } from "@/api/oms/device";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
@@ -176,9 +163,7 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     group: [{ required: true, message: "任务分组不能为空", trigger: "blur" }],
-    dut: [{ required: true, message: "被测设备不能为空", trigger: "blur" }],
-    env: [{ required: true, message: "执行环境不能为空", trigger: "blur" }],
-    product: [{ required: true, message: "被测产品不能为空", trigger: "blur" }],
+    product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
   },

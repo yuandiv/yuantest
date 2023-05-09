@@ -35,24 +35,3 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
     import_export_resources = ProtocolFieldResouces
-
-
-class ProtocolFolderViewSet(CustomModelViewSet):
-    """
-    协议字段接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-    queryset = ProtocolFolder.objects.all()
-    serializer_class = ProtocolFolderSerializer
-
-    @action(methods=['GET'], detail=False, permission_classes=[])
-    def treeselect(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(self.get_queryset())
-        serializer = ProtocolFolderTreeSelectSerializer(
-            queryset, many=True, request=request)
-        data = list2tree(serializer.data)
-        return JsonResponse(data=data, msg="获取成功")

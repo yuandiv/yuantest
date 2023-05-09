@@ -3,12 +3,25 @@
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
+                    <el-form-item label="所属产品" prop="product">
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="协议名称" prop="protocol">
+                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
+                            :params="queryParams" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="12">
                     <el-form-item label="字段名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入字段名称" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="SDX别名" prop="sdx">
+                    <el-form-item label="字段别名" prop="sdx">
                         <el-input v-model="form.sdx" placeholder="请输入sdx别名" />
                     </el-form-item>
                 </el-col>
@@ -27,8 +40,8 @@
             </el-row>
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="过滤条件" prop="tshark">
-                        <el-input v-model="form.tshark" placeholder="请输入过滤条件" />
+                    <el-form-item label="TShark" prop="tshark">
+                        <el-input v-model="form.tshark" placeholder="请输入TShark过滤条件" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -66,7 +79,7 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="备注" prop="remark">
-                        <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+                        <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -82,6 +95,8 @@
 </template>
 
 <script setup name="AuField">
+import { listProduct } from "@/api/pms/product";
+import { listProtocolType } from "@/api/sms/protocol/type";
 const route = useRoute();
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
@@ -91,10 +106,8 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        name: undefined,
-        sdx: undefined,
-        desc: undefined,
-        status: undefined,
+        product: undefined,
+        protocol: undefined,
         page: 1,
         limit: 10,
     },

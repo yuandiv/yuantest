@@ -2,14 +2,26 @@
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
+                <el-col :span="12">
+                    <el-form-item label="所属产品" prop="product">
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="协议名称" prop="name">
+                        <el-input v-model="form.name" placeholder="请输入协议名称" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
                 <el-col>
-                    <el-form-item label="名称" prop="name">
-                        <el-input v-model="form.name" placeholder="请输入名称" />
+                    <el-form-item label="描述" prop="desc">
+                        <el-input v-model="form.desc" placeholder="请输入描述" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-form-item label="备注" prop="remark">
-                <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+                <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
             </el-form-item>
         </el-form>
         <template #footer>
@@ -23,8 +35,7 @@
 </template>
   
 <script setup name="AuProto">
-
-
+import { listProduct } from "@/api/pms/product";
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
@@ -32,6 +43,7 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
+        product: undefined,
         name: undefined,
     },
     rules: {

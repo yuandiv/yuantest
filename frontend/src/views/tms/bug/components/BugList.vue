@@ -2,6 +2,9 @@
   <div>
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="产品名称" prop="product">
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+      </el-form-item>
       <el-form-item label="缺陷编号" prop="name">
         <el-input v-model="queryParams.number" placeholder="请输入缺陷编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -145,6 +148,7 @@ import {
   delBug,
 } from "@/api/tms/bug";
 import AuBug from "./AuBug";
+import { listProduct } from "@/api/pms/product"
 
 const { proxy } = getCurrentInstance();
 const {
@@ -295,4 +299,6 @@ function submited() {
 defineExpose({
   handleQuery,
 });
+
+getList();
 </script>
