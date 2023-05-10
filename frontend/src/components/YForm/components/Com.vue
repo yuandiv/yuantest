@@ -1,21 +1,30 @@
 
 <script setup name="Com">
+import YRadio from "@/components/YRadio"
+import YButton from "@/components/YButton"
+import YInput from "@/components/YInput"
+import YInputNumber from "@/components/YInputNumber"
+import YSelect from "@/components/YSelect"
+import YTreeSelect from "@/components/YTreeSelect"
+import YDatePicker from "@/components/YDatePicker"
+import YTree from "@/components/YTree"
 
 const props = defineProps({
-    component: {
-        type: Object,
-        default: {},
-    },
+    // 表单元素对象
+    component: { type: Object, default: {} },
 });
+
+const components = {
+    YRadio,
+    YInput,
+    YInputNumber,
+    YSelect,
+    YButton,
+    YTreeSelect,
+    YDatePicker,
+    YTree,
+}
 </script>
 <template>
-    <y-select v-if="component.name === 'Select'" v-model="component.model" :getOptions="component.getOptions"
-        :options="component.options" :params="component.params" @change="component.change"
-        :placeholder="component.placeholder" :multiple="component.multiple ? component.multiple : false" />
-    <y-radio v-else-if="component.name === 'Radio'" v-model="component.model" :options="component.options" />
-    <el-input v-else-if="component.name === 'Input'" v-model="component.model" :type="component.type"
-        :placeholder="component.placeholder" />
-    <base-editor v-else-if="component.name === 'BaseEditor'" v-model="component.model"
-        :placeholder="component.placeholder" />
+    <component :is="components[props.component.name]" v-bind="props.component" />
 </template>
-  

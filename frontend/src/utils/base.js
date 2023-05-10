@@ -2,10 +2,15 @@
 
 /**
  * 通用js方法封装处理
- * Copyright (c) 2019 ruoyi
+ * Copyright (c) 2019 devdiv
  */
 
-// 日期格式化
+/**
+ * 日期格式化
+ * @param {*} time 
+ * @param {*} pattern 
+ * @returns 
+ */
 export function parseTime(time, pattern) {
   if (arguments.length === 0 || !time) {
     return null
@@ -46,14 +51,23 @@ export function parseTime(time, pattern) {
   return time_str
 }
 
-// 表单重置
+/**
+ * 表单重置
+ * @param {*} refName 
+ */
 export function resetForm(refName) {
   if (this.$refs[refName]) {
     this.$refs[refName].resetFields();
   }
 }
 
-// 添加日期范围
+/**
+ * 添加日期范围
+ * @param {*} params 
+ * @param {*} dateRange 
+ * @param {*} propName 
+ * @returns 
+ */
 export function addDateRange(params, dateRange, propName) {
   let search = params;
   search.params = typeof (search.params) === 'object' && search.params !== null && !Array.isArray(search.params) ? search.params : {};
@@ -68,7 +82,12 @@ export function addDateRange(params, dateRange, propName) {
   return search;
 }
 
-// 回显数据字典
+/**
+ * 回显数据字典
+ * @param {*} datas 
+ * @param {*} value 
+ * @returns 
+ */
 export function selectDictLabel(datas, value) {
   if (value === undefined) {
     return "";
@@ -86,7 +105,13 @@ export function selectDictLabel(datas, value) {
   return actions.join('');
 }
 
-// 回显数据字典（字符串数组）
+/**
+ * 回显数据字典（字符串数组）
+ * @param {*} datas 
+ * @param {*} value 
+ * @param {*} separator 
+ * @returns 
+ */
 export function selectDictLabels(datas, value, separator) {
   if (value === undefined || value.length === 0) {
     return "";
@@ -112,7 +137,11 @@ export function selectDictLabels(datas, value, separator) {
   return actions.join('').substring(0, actions.join('').length - 1);
 }
 
-// 字符串格式化(%s )
+/**
+ * 字符串格式化(%s )
+ * @param {*} str 
+ * @returns 
+ */
 export function sprintf(str) {
   var args = arguments, flag = true, i = 1;
   str = str.replace(/%s/g, function () {
@@ -126,7 +155,11 @@ export function sprintf(str) {
   return flag ? str : '';
 }
 
-// 转换字符串，undefined,null等转化为""
+/**
+ * 转换字符串，undefined,null等转化为""
+ * @param {*} str 
+ * @returns 
+ */
 export function parseStrEmpty(str) {
   if (!str || str == "undefined" || str == "null") {
     return "";
@@ -134,7 +167,12 @@ export function parseStrEmpty(str) {
   return str;
 }
 
-// 数据合并
+/**
+ * 数据合并
+ * @param {*} source 
+ * @param {*} target 
+ * @returns 
+ */
 export function mergeRecursive(source, target) {
   for (var p in target) {
     try {
@@ -228,7 +266,11 @@ export function tansParams(params) {
 }
 
 
-// 返回项目路径
+/**
+ * 返回项目路径
+ * @param {*} p 
+ * @returns 
+ */
 export function getNormalPath(p) {
   if (p.length === 0 || !p || p == 'undefined') {
     return p
@@ -240,12 +282,22 @@ export function getNormalPath(p) {
   return res;
 }
 
-// 验证是否为blob格式
+/**
+ * 验证是否为blob格式
+ * @param {*} data 
+ * @returns 
+ */
 export async function blobValidate(data) {
   return data.type !== 'application/json'
 }
 
-// 初始化Select对象为可见字符
+/**
+ * 初始化Select对象为可见字符
+ * @param {*} x 
+ * @param {*} y 
+ * @param {*} t 
+ * @returns 
+ */
 export function initOptions(x, y, t = "name") {
   let r = []
   if (x) {
@@ -256,7 +308,52 @@ export function initOptions(x, y, t = "name") {
   return r;
 }
 
-// 由对象获取对象UUID信息
+/**
+ * 由对象获取对象UUID信息
+ * @param {*} items 
+ * @returns 
+ */
 export function formatOptions(items) {
   return items.map(function (item) { return typeof (item) === "object" ? item.value : item })
+}
+
+/**
+ * 穿梭框数据生成器
+ * @param {*} tableSchema 
+ * @returns Object
+ */
+export function genTransferData(tableSchema) {
+  let tdata = []
+  tableSchema.map((item, index) => {
+    if ('visible' in item) {
+      let obj = {}
+      obj.key = index
+      obj.label = item.label
+      obj.visible = item.visible
+      tdata.push(obj)
+    }
+  })
+  return tdata
+}
+
+/**
+ * 驼峰命名与短横线命名的转换
+ * @param {驼峰命名} str 
+ * @returns 
+ */
+export function getKebabCase(str) {
+  return str.replace(/A-Z/g, function (item) {
+    return '-' + item.toLowerCase()
+  })
+}
+
+/**
+ * 驼峰命名与短横线命名的转换
+ * @param {短横线命名} str 
+ * @returns 
+ */
+export function getCamelCase(str) {
+  return str.replace(/-([a-z])/g, function (keb, item) {
+    return item.toUpperCase()
+  })
 }

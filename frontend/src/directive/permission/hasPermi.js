@@ -1,8 +1,8 @@
- /**
- * v-hasPermi 操作权限处理
- * Copyright (c) 2019 ruoyi
- */
- 
+/**
+* v-hasPermi 操作权限处理
+* Copyright (c) 2019 devdiv
+*/
+
 import useUserStore from '@/store/modules/user'
 
 export default {

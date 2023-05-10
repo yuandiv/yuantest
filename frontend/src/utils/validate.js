@@ -99,15 +99,17 @@ export function isString(str) {
 }
 
 /**
- * 判断是否为数组
- * @param {Array} arg
- * @returns {Boolean}
+ * 判断对象是否为空
+ * @param {对象} obj 
+ * @returns 
  */
-export function isArray(arg) {
-  if (typeof Array.isArray === 'undefined') {
-    return Object.prototype.toString.call(arg) === '[object Array]'
-  }
-  return Array.isArray(arg)
+export function isEmpty(obj) {
+  if (obj === "") return true; //校验空字符串
+  if (obj === "null") return true; //校验字符串类型是否为null
+  if (obj === "undefined") return true; // 校验字符串类型的undefined
+  if (!obj && obj !== 0 && obj != "") return true; // 校验undefined 和null
+  if (Array.isArray(obj) && obj.length === 0) return true; // 校验undefined 和null
+  if (Object.prototype.isPrototypeOf(obj) && Object.keys(obj).length === 0) return true; //校验空对象
 }
 
 
