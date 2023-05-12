@@ -50,3 +50,12 @@ export function delProtocolType(id) {
     method: 'delete'
   })
 }
+
+// 获取协议树型节点数据
+export function treeselect(query) {
+  return request({
+    url: '/sms/protocol/type/treeselect/',
+    method: 'get',
+    params: query
+  })
+}

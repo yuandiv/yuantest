@@ -187,7 +187,7 @@ class Parsing(CoreModel):
 
     class Meta:
         db_table = table_prefix + "sms_parsing"
-        verbose_name = '解析测试'
+        verbose_name = '解析专项'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)
 

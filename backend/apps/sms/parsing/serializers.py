@@ -10,6 +10,9 @@ class ParsingSerializer(CustomModelSerializer):
     """
     解析用例-序列化器
     """
+    product = BaseNameWritableRelatedField()
+    protocol = BaseNameWritableRelatedField()
+    field = BaseNameWritableRelatedField()
 
     class Meta:
         model = Parsing

@@ -4,25 +4,34 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="字段名称" prop="protocol">
-                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
-                            :params="queryParams" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="用例编号" prop="number">
-                        <el-input v-model="form.number" placeholder="请输入用例编号" />
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+                            @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="用例状态" prop="status">
                         <y-radio v-model="form.status" :options="sys_normal_disable" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :span="12">
+                    <el-form-item label="协议名称" prop="protocol">
+                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
+                            :params="queryParams" @change="changeProtocolTypeOptions" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="字段名称" prop="field">
+                        <y-select v-model="form.field" placeholder="请选择字段名称" :getOptions="listProtocolField"
+                            :params="queryParams" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="用例编号" prop="number">
+                        <el-input v-model="form.number" placeholder="请输入用例编号" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -74,6 +83,8 @@
   
 <script setup name="AuCase">
 import { listProduct } from "@/api/pms/product";
+import { listProtocolType } from "@/api/sms/protocol/type";
+import { listProtocolField } from "@/api/sms/protocol/field";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
@@ -83,15 +94,15 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        name: undefined,
+        product: undefined,
     },
     rules: {
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        protocol: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
+        field: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
+        number: [{ required: true, message: "用例编号不能为空", trigger: "blur" }],
         name: [{ required: true, message: "接口名称不能为空", trigger: "blur" }],
         status: [{ required: true, message: "接口状态不能为空", trigger: "blur" }],
-        method: [{ required: true, message: "请求方式不能为空", trigger: "blur" }],
-        url: [{ required: true, message: "请求地址不能为空", trigger: "blur" }],
-        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-        module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
     }
 });
 
@@ -99,13 +110,24 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    mode: { type: String, default: "X" },
     operType: { type: String, default: "add" },
-    parentData: { type: Object, default: {} },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
 })
+
+/** 获取选中的产品对象信息 */
+function changeProductOptions(val) {
+    queryParams.value.product = val;
+    form.value.protocol = undefined;
+    form.value.field = undefined;
+}
+
+/** 获取选中的产品对象信息 */
+function changeProtocolTypeOptions(val) {
+    queryParams.value.protocol = val;
+    form.value.field = undefined;
+}
 
 /** 打开对话框事件 */
 function open() {
@@ -137,8 +159,6 @@ function submit() {
                     submited()
                 });
             } else {
-                form.value.parent = props.parentData.id
-                form.value.mode = props.mode
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()

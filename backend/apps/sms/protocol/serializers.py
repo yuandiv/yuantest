@@ -33,3 +33,18 @@ class ProtocolFieldSerializer(CustomModelSerializer):
         model = ProtocolField
         fields = "__all__"
         read_only_fields = ["id"]
+
+class ProtocolTreeSelectSerializer(CustomModelSerializer):
+    """
+    树型协议字段-序列化器
+    """
+    children=serializers.SerializerMethodField()
+
+    def get_children(self,instance):
+        queryset = ProtocolField.objects.filter(protocol=instance.id)
+        return ProtocolFieldSerializer(queryset,many=True,request=self.request).data
+
+    class Meta:
+        model=ProtocolType
+        fields=('id','name','children')
+        read_only_fields=["id"]
