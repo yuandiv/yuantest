@@ -146,16 +146,6 @@ export function download(url, params, filename, config) {
     ...config
   }).then(async (data) => {
     saveAs(data, filename)
-    // const isBlob = await blobValidate(data);
-    // if (isBlob) {
-    //   const blob = new Blob([data])
-    //   saveAs(blob, filename)
-    // } else {
-    //   const resText = await data.text();
-    //   const rspObj = JSON.parse(resText);
-    //   const errMsg = errorCode[rspObj.code] || rspObj.msg || errorCode['default']
-    //   ElMessage.error(errMsg);
-    // }
     downloadLoadingInstance.close();
   }).catch((r) => {
     console.error(r)

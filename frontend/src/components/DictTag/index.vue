@@ -2,11 +2,22 @@
   <div>
     <template v-for="(item, index) in options">
       <template v-if="values.includes(item.value)">
-        <span v-if="item.elTagType == 'default' || item.elTagType == ''" :key="item.value" :index="index"
-          :class="item.elTagClass">{{ item.label + " " }}</span>
-        <el-tag v-else :disable-transitions="true" :key="item.value + ''" :index="index"
-          :type="item.elTagType === 'primary' ? '' : item.elTagType" :class="item.elTagClass">{{ item.label + " "
-          }}</el-tag>
+        <span
+          v-if="item.elTagType == 'default' || item.elTagType == ''"
+          :key="item.value"
+          :index="index"
+          :class="item.elTagClass"
+          >{{ item.label + " " }}</span
+        >
+        <el-tag
+          v-else
+          :disable-transitions="true"
+          :key="item.value + ''"
+          :index="index"
+          :type="item.elTagType === 'primary' ? '' : item.elTagType"
+          :class="item.elTagClass"
+          >{{ item.label + " " }}</el-tag
+        >
       </template>
     </template>
     <template v-if="unmatch && showValue">
@@ -71,7 +82,7 @@ function handleArray(array) {
 </script>
 
 <style scoped>
-.el-tag+.el-tag {
+.el-tag + .el-tag {
   margin-left: 10px;
 }
 </style>
