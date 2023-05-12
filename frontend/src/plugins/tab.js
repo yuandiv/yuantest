@@ -33,7 +33,11 @@ export default {
   closePage(obj) {
     if (obj === undefined) {
       return useTagsViewStore().delView(router.currentRoute.value).then(({ lastPath }) => {
-        return router.push(lastPath || '/index');
+        const latestView = visitedViews.slice(-1)[0]
+        if (latestView) {
+          return router.push(latestView.fullPath)
+        }
+        return router.push('/');
       });
     }
     return useTagsViewStore().delView(obj);
