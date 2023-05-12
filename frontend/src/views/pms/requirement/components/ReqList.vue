@@ -44,7 +44,7 @@
                 </el-button>
             </el-col>
             <el-col :span="1.5">
-                <y-export :url="'pms/requirement/export/'" :filename="'requirement_data'"
+                <export :url="'pms/requirement/export/'" :filename="'requirement_data'"
                     v-hasPermi="['pms:requirement:export']" />
             </el-col>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
@@ -177,7 +177,7 @@
         </ad-case>
 
         <!-- 导入对话框-->
-        <y-import :upload="upload" @submited="submited" />
+        <import :upload="upload" @submited="submited" />
     </div>
 </template>
 

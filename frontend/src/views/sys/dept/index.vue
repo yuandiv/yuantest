@@ -42,8 +42,7 @@
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-              v-hasPermi="['sys:dept:edit']" />
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['sys:dept:edit']" />
           </el-tooltip>
           <el-tooltip content="新增" placement="top">
             <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['sys:dept:add']" />
@@ -62,7 +61,7 @@
         <el-row>
           <el-col :span="24" v-if="form.parent !== 0">
             <el-form-item label="上级部门" prop="parent">
-              <y-tree-select v-model="form.parent" :options="deptOptions"
+              <tree-select v-model="form.parent" :options="deptOptions"
                 :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级部门" />
             </el-form-item>
           </el-col>

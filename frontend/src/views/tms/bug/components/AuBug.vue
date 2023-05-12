@@ -81,14 +81,14 @@
       <el-row>
         <el-col>
           <el-form-item label="缺陷描述" prop="desc">
-            <base-editor v-model="form.desc" editorId="bugDesc" placeholder="请输入缺陷描述" />
+            <editor v-model="form.desc" editorId="bugDesc" placeholder="请输入缺陷描述" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <base-editor v-model="form.remark" editorId="bugRemark" placeholder="请输入备注信息" />
+            <editor v-model="form.remark" editorId="bugRemark" placeholder="请输入备注信息" />
           </el-form-item>
         </el-col>
       </el-row>

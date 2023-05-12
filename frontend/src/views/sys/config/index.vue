@@ -39,7 +39,7 @@
           v-hasPermi="['sys:config:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sys/config/export/'" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
+        <export :url="'sys/config/export/'" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:config:delete']">
@@ -106,7 +106,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+          <editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

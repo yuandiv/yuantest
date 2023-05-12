@@ -33,7 +33,7 @@
           v-hasPermi="['sys:post:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sys/post/export/'" :filename="'post_data'" v-hasPermi="['sys:post:export']" />
+        <export :url="'sys/post/export/'" :filename="'post_data'" v-hasPermi="['sys:post:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
@@ -95,7 +95,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+          <editor v-model="form.remark" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

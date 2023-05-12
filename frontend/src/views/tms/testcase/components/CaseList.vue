@@ -47,7 +47,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'tms/testcase/export/'" :filename="'testcase_data'" v-hasPermi="['tms:testcase:export']" />
+        <export :url="'tms/testcase/export/'" :filename="'testcase_data'" v-hasPermi="['tms:testcase:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -125,7 +125,7 @@
     </au-case>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" @submited="submited" />
+    <import :upload="upload" @submited="submited" />
   </div>
 </template>
 

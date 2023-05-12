@@ -49,8 +49,7 @@
       <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-              v-hasPermi="['sys:menu:edit']" />
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['sys:menu:edit']" />
           </el-tooltip>
           <el-tooltip content="新增" placement="top">
             <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['sys:menu:add']" />
@@ -69,7 +68,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="上级菜单">
-              <y-tree-select v-model="form.parent" :options="menuOptions"
+              <tree-select v-model="form.parent" :options="menuOptions"
                 :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级菜单" />
             </el-form-item>
           </el-col>

@@ -56,7 +56,7 @@
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <y-export :url="'sys/user/export/'" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
+            <export :url="'sys/user/export/'" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -125,7 +125,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="归属部门" prop="dept">
-              <y-tree-select v-model="form.dept" :options="deptOptions" check-strictly placeholder="请选择归属部门" />
+              <tree-select v-model="form.dept" :options="deptOptions" check-strictly placeholder="请选择归属部门" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -192,7 +192,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="备注">
-              <base-editor v-model="form.remark" placeholder="请输入备注信息" />
+              <editor v-model="form.remark" placeholder="请输入备注信息" />
             </el-form-item>
           </el-col>
         </el-row>

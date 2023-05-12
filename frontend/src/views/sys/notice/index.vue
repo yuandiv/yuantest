@@ -102,7 +102,7 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="内容">
-              <base-editor v-model="form.remark" placeholder="请输入公告内容" />
+              <editor v-model="form.remark" placeholder="请输入公告内容" />
             </el-form-item>
           </el-col>
         </el-row>

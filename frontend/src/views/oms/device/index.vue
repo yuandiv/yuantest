@@ -43,7 +43,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'oms/device/export/'" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
+        <export :url="'oms/device/export/'" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -110,7 +110,7 @@
     </au-device>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" @submited="submited" />
+    <import :upload="upload" @submited="submited" />
   </div>
 </template>
 

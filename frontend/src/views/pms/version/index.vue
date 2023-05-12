@@ -40,7 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'pms/version/export/'" :filename="'version_data'" v-hasPermi="['pms:version:export']" />
+        <export :url="'pms/version/export/'" :filename="'version_data'" v-hasPermi="['pms:version:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
@@ -107,7 +107,7 @@
     </au-ver>
 
     <!-- 导入对话框-->
-    <y-import :upload="upload" @submited="submited" />
+    <import :upload="upload" @submited="submited" />
   </div>
 </template>
 
