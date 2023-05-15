@@ -10,6 +10,7 @@ class FilteringSerializer(CustomModelSerializer):
     """
     解析用例-序列化器
     """
+    product = BaseNameWritableRelatedField()
 
     class Meta:
         model = Filtering

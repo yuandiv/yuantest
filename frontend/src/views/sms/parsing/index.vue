@@ -81,18 +81,16 @@
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="样本数据" align="center" prop="pcap" v-if="columns[5].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="样本规则" align="center" prop="rule" v-if="columns[6].visible" :show-overflow-tooltip="true"
+      <el-table-column label="期望值" align="center" prop="expect" v-if="columns[6].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="期望值" align="center" prop="expect" v-if="columns[7].visible" :show-overflow-tooltip="true"
-        sortable />
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[8].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[9].visible" :show-overflow-tooltip="true"
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[8].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -173,11 +171,10 @@ const columns = ref([
   { key: 3, label: `协议名称`, visible: true },
   { key: 4, label: `字段名称`, visible: true },
   { key: 5, label: `样本数据`, visible: false },
-  { key: 6, label: `样本规则`, visible: false },
-  { key: 7, label: `期望值`, visible: true },
-  { key: 8, label: `状态`, visible: true },
-  { key: 9, label: `备注`, visible: false },
-  { key: 10, label: `创建时间`, visible: true },
+  { key: 6, label: `期望值`, visible: true },
+  { key: 7, label: `状态`, visible: true },
+  { key: 8, label: `备注`, visible: false },
+  { key: 9, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

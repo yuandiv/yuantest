@@ -2,10 +2,10 @@
 
 from rest_framework import routers
 from django.urls import path
-from apps.sms.parsing.views import *
+from apps.sms.postfix.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', ParsingViewSet)
+router.register(r'', PostfixViewSet)
 
 urlpatterns = [
 ]

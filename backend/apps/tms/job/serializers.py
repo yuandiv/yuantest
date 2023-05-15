@@ -3,7 +3,7 @@
 from apps.tms.models import Job
 from core.serializers import CustomModelSerializer
 from core.relations import (BaseNameWritableRelatedField,
-                            UserNameWritableRelatedField, IPNameWritableRelatedField)
+                            UserNameWritableRelatedField)
 
 
 class JobListSerializer(CustomModelSerializer):
@@ -21,8 +21,6 @@ class JobSerializer(CustomModelSerializer):
     执行日志-序列化器
     """
     product = BaseNameWritableRelatedField()
-    dut = IPNameWritableRelatedField()
-    env = IPNameWritableRelatedField()
     owner = UserNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
 

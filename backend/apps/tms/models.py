@@ -236,22 +236,6 @@ class Job(CoreModel):
         verbose_name="被测产品",
         help_text="被测产品"
     )
-    dut = models.ForeignKey(
-        to='oms.Device',
-        related_name="tms_job_dut",
-        on_delete=models.PROTECT,
-        verbose_name="被测设备",
-        db_constraint=False,
-        help_text="被测设备"
-    )
-    env = models.ForeignKey(
-        to='oms.Device',
-        related_name="tms_job_env",
-        on_delete=models.PROTECT,
-        verbose_name="执行环境",
-        db_constraint=False,
-        help_text="执行环境"
-    )
     owner = models.ForeignKey(
         to='sys.Users',
         related_name="tms_job_owner",

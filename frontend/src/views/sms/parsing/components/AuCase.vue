@@ -51,13 +51,6 @@
             </el-row>
             <el-row>
                 <el-col>
-                    <el-form-item label="样本规则" prop="rule">
-                        <el-input v-model="form.rule" placeholder="请输入样本规则" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
                     <el-form-item label="期望值" prop="expect">
                         <el-input v-model="form.expect" placeholder="请输入期望值" />
                     </el-form-item>

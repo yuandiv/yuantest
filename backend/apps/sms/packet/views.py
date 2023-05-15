@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+
+from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
+from utils.formatter import list2tree
+from apps.sms.models import PacketType
+from rest_framework.decorators import action
+from apps.sms.packet.serializers import *
+from apps.sms.packet.resources import *
+
+
+class PacketTypeViewSet(CustomModelViewSet):
+    """
+    协议管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = PacketType.objects.all()
+    serializer_class = PacketTypeSerializer
+    import_export_resources = PacketTypeResouces
+
+    @action(methods=['GET'],detail=False,permission_classes=[])
+    def treeselect(self,request,*args,**kwargs):
+        queryset = PacketType.objects.all()
+        serializer = PacketTreeSelectSerializer(queryset,many=True,request=request)
+        return JsonResponse(data=serializer.data,msg="获取成功")
+
+
+class PacketFieldViewSet(CustomModelViewSet):
+    """
+    协议字段接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = PacketField.objects.all()
+    serializer_class = PacketFieldSerializer
+    import_export_resources = PacketFieldResouces

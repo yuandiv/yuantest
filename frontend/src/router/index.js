@@ -270,6 +270,20 @@ export const dynamicRoutes = [
       }
     ]
   },
+  {
+    path: '/sms/packet-field',
+    component: Layout,
+    hidden: true,
+    permissions: ['sms:packet:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/sms/packet/field'),
+        name: 'PacketField',
+        meta: { title: '报文字段', activeMenu: '/sms/packet' }
+      }
+    ]
+  },
 ];
 
 const router = createRouter({
