@@ -68,9 +68,11 @@ INSTALLED_APPS = [
     # Apps
     'apps.sys',
     'apps.pms',
-    'apps.oms',
     'apps.tms',
+    'apps.pts',
     'apps.sms',
+    'apps.oms',
+    
 ]
 
 MIDDLEWARE = [

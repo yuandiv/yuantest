@@ -56,9 +56,10 @@ urlpatterns = [
     path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
     path('sys/', include('apps.sys.urls')),
     path('pms/', include('apps.pms.urls')),
-    path('oms/', include('apps.oms.urls')),
     path('tms/', include('apps.tms.urls')),
+    path('pts/', include('apps.pts.urls')),
     path('sms/', include('apps.sms.urls')),
+    path('oms/', include('apps.oms.urls')),
 ] + \
     static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
     static(settings.STATIC_URL, document_root=settings.STATIC_URL)
