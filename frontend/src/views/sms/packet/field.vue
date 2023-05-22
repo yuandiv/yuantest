@@ -8,18 +8,6 @@
       <el-form-item label="字段描述" prop="desc">
         <el-input v-model="queryParams.desc" placeholder="请输入字段描述" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="字段别名" prop="sdx">
-        <el-input v-model="queryParams.sdx" placeholder="请输入字段别名" clearable @keyup.enter="handleQuery" />
-      </el-form-item>
-      <el-form-item label="是否解析" prop="isjx">
-        <y-select v-model="queryParams.isjx" placeholder="是否解析" :options="sys_yes_no" />
-      </el-form-item>
-      <el-form-item label="是否通联" prop="istl">
-        <y-select v-model="queryParams.istl" placeholder="是否通联" :options="sys_yes_no" />
-      </el-form-item>
-      <el-form-item label="是否筛选" prop="issx">
-        <y-select v-model="queryParams.issx" placeholder="是否筛选" :options="sys_yes_no" />
-      </el-form-item>
       <el-form-item label="状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="字段状态" :options="sys_normal_disable" />
       </el-form-item>

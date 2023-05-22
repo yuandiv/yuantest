@@ -21,8 +21,8 @@
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="字段别名" prop="sdx">
-                        <el-input v-model="form.sdx" placeholder="请输入sdx别名" />
+                    <el-form-item label="字段状态" prop="status">
+                        <y-radio v-model="form.status" :options="sys_normal_disable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -40,39 +40,8 @@
             </el-row>
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="TShark" prop="tshark">
-                        <el-input v-model="form.tshark" placeholder="请输入TShark过滤条件" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="24">
                     <el-form-item label="字段描述" prop="desc">
                         <el-input v-model="form.desc" placeholder="请输入字段描述" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="是否解析" prop="isjx">
-                        <y-radio v-model="form.isjx" :options="sys_yes_no" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="是否通联" prop="istl">
-                        <y-radio v-model="form.istl" :options="sys_yes_no" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="是否筛选" prop="issx">
-                        <y-radio v-model="form.issx" :options="sys_yes_no" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="字段状态" prop="status">
-                        <y-radio v-model="form.status" :options="sys_normal_disable" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -99,7 +68,7 @@ import { listProduct } from "@/api/pms/product";
 import { listPacketType } from "@/api/sms/packet/type";
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_yes_no, sys_normal_disable } = proxy.useDict("sys_yes_no", "sys_normal_disable");
+const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 
 const emit = defineEmits(['submited', 'close'])
 
@@ -112,16 +81,10 @@ const data = reactive({
         limit: 10,
     },
     rules: {
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        packet: [{ required: true, message: "报文名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
-        isjx: [
-            { required: true, message: "字段是否解析不能为空", trigger: "blur" },
-        ],
-        istl: [
-            { required: true, message: "字段是否通联不能为空", trigger: "blur" },
-        ],
-        issx: [
-            { required: true, message: "字段是否筛选不能为空", trigger: "blur" },
-        ],
+        status: [{ required: true, message: "字段状态不能为空", trigger: "blur" }],
     },
 });
 
@@ -129,7 +92,6 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    mode: { type: String, default: "Z" },
     operType: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
@@ -151,10 +113,6 @@ function open() {
 /** 重置Form方法 */
 function reset() {
     form.value = {
-        isjx: "Y",
-        istl: "N",
-        issx: "N",
-        sort: 0,
         status: "0",
     };
     proxy.resetForm("addRef");
