@@ -29,7 +29,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="任务分组" prop="group">
-            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group" @change="handleGroupChange" />
+            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group"/>
           </el-form-item>
         </el-col>
       </el-row>
@@ -127,11 +127,7 @@
 <script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
-import { treeselect as moduleTree } from "@/api/pms/module";
-import { treeselect as filteringTree } from "@/api/pts/filtering";
-import { treeselect as linkingTree } from "@/api/pts/linking";
-import { treeselect as parsingTree } from "@/api/pts/parsing";
-import { treeselect as postfixTree } from "@/api/pts/postfix";
+import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
 const { proxy } = getCurrentInstance();
@@ -185,43 +181,15 @@ const props = defineProps({
 
 /** 切换手动/自动化任务/自动化专项任务类型 */
 function handleTypeChange(val) {
-  automate.value = (val === "1" | val === "2") ? true : false;
-}
-
-/** 切换基线/全量/解析/筛选/通联/后置任务分组 */
-function handleGroupChange(val) {
-  switch (val) {
-    case "2":
-      parsingTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-      break;
-    case "3":
-      filteringTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-      break;
-    case "4":
-      linkingTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-      break;
-    case "5":
-      postfixTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-      break;
-    default:
-      moduleTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-  }
+  automate.value = val === "1" ? true : false;
 }
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
-  form.value.group = undefined;
+  treeselect(queryParams.value).then((response) => {
+        caseOptions.value = response.data;
+      });
 }
 
 /** cron表达式按钮操作 */
@@ -255,22 +223,7 @@ function open() {
         nextTick(() => {
           handleTypeChange(form.value.type)
           queryParams.value.product = form.value.product
-          switch (form.value.group) {
-            case "2":
-              getTreeNodes(parsingTree, form.value.tcs_parsing)
-              break;
-            case "3":
-              getTreeNodes(filteringTree, form.value.tcs_filtering)
-              break;
-            case "4":
-              getTreeNodes(linkingTree, form.value.tcs_linking)
-              break;
-            case "5":
-              getTreeNodes(postfixTree, form.value.tcs_postfix)
-              break;
-            default:
-              getTreeNodes(moduleTree, form.value.tcs)
-          }
+          getTreeNodes(treeselect, form.value.tcs)
         });
       });
     default:
@@ -287,6 +240,7 @@ function reset() {
   form.value = {
     type: "0",
     status: "0",
+    group:"0",
     tcs: [],
   };
   proxy.resetForm("addRef");

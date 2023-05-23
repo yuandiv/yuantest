@@ -57,7 +57,6 @@ urlpatterns = [
     path('sys/', include('apps.sys.urls')),
     path('pms/', include('apps.pms.urls')),
     path('tms/', include('apps.tms.urls')),
-    path('pts/', include('apps.pts.urls')),
     path('sms/', include('apps.sms.urls')),
     path('oms/', include('apps.oms.urls')),
 ] + \

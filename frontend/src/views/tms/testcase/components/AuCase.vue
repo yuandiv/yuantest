@@ -29,7 +29,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="用例类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" />
+            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" @change="handleTypeChange"/>
           </el-form-item>
         </el-col>
       </el-row>
@@ -57,7 +57,8 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
+      <div v-if="isjx">
+        <el-row>
         <el-col>
           <el-form-item label="预置条件" prop="precondition">
             <el-input v-model="form.precondition" placeholder="请输入预置条件" type="textarea" />
@@ -86,6 +87,7 @@
           </el-form-item>
         </el-col>
       </el-row>
+      </div>   
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
@@ -115,6 +117,12 @@ const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
 
 const emit = defineEmits(['submited', 'close'])
+
+
+const isjx = ref(false);
+const issx = ref(false);
+const istl = ref(false);
+const ishz = ref(false);
 
 const data = reactive({
   form: {},
@@ -164,6 +172,13 @@ function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.module = undefined;
   form.value.reqs = undefined;
+}
+
+function handleTypeChange(val){
+  isjx.value = val === "8" ? true : false;
+  issx.value = val === "9" ? true : false;
+  istl.value = val === "10" ? true : false;
+  ishz.value = val === "11" ? true : false;
 }
 
 /** 打开对话框事件 */
