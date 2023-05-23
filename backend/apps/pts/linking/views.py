@@ -21,3 +21,11 @@ class LinkingViewSet(CustomModelViewSet):
     queryset = Linking.objects.all()
     serializer_class = LinkingSerializer
     import_export_resources = LinkingResouces
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(
+            self.get_queryset())
+        serializer = LinkingTreeSelectSerializer(
+            queryset, many=True, request=request)
+        return JsonResponse(data=serializer.data, msg="获取成功")

@@ -70,8 +70,8 @@
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" align="center" prop="group" :show-overflow-tooltip="true" v-if="columns[3].visible"
-        sortable>
+      <el-table-column label="任务分组" width="100" align="center" prop="group" :show-overflow-tooltip="true"
+        v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_group" :value="scope.row.group" />
         </template>

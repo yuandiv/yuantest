@@ -8,5 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', PostfixViewSet)
 
 urlpatterns = [
+    path('treeselect', PostfixViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls

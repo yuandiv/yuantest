@@ -8,7 +8,7 @@ from rest_framework import serializers
 
 class LinkingSerializer(CustomModelSerializer):
     """
-    解析用例-序列化器
+    通联用例-序列化器
     """
     product = BaseNameWritableRelatedField()
     protocol = BaseNameWritableRelatedField()
@@ -17,4 +17,19 @@ class LinkingSerializer(CustomModelSerializer):
     class Meta:
         model = Linking
         fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class LinkingTreeSelectSerializer(CustomModelSerializer):
+    """
+    通联用例-树型菜单表的序列化器
+    """
+    type = serializers.SerializerMethodField(read_only=True)
+
+    def get_type(self, instance):
+        return instance._meta.object_name
+
+    class Meta:
+        model = Linking
+        fields = ('id', 'name', 'type')
         read_only_fields = ["id"]

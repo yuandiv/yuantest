@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.pts.models import Parsing
@@ -19,3 +20,11 @@ class ParsingViewSet(CustomModelViewSet):
     queryset = Parsing.objects.all()
     serializer_class = ParsingSerializer
     import_export_resources = ParsingResouces
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(
+            self.get_queryset())
+        serializer = ParsingTreeSelectSerializer(
+            queryset, many=True, request=request)
+        return JsonResponse(data=serializer.data, msg="获取成功")

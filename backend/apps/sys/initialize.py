@@ -1685,13 +1685,28 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
+                "type": "tms_job_type",
+                "sort": 3,
+                "label": "自动化专项",
+                "value": "2",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "自动化专项"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 1,
-                "label": "基线任务",
+                "label": "基线测试",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "基线任务"
+                "remark": "基线测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1702,11 +1717,71 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 2,
-                "label": "全量任务",
+                "label": "全量测试",
                 "value": "1",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "全量测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 3,
+                "label": "解析测试",
+                "value": "2",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "全量任务"
+                "remark": "解析测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 4,
+                "label": "筛选测试",
+                "value": "3",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "筛选测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 5,
+                "label": "通联测试",
+                "value": "4",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "通联测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 6,
+                "label": "后置测试",
+                "value": "5",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "后置测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -5087,11 +5162,11 @@ class Initialize(CoreInitialize):
         self.save(Users, data, "用户表")
 
     def run(self):
-        # self.init_dict()
+        self.init_dict()
         # self.init_dept()
         # self.init_post()
         # self.init_config()
-        self.init_menu()
+        # self.init_menu()
         # self.init_role()
         # self.init_users()
 
