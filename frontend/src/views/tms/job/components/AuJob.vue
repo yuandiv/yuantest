@@ -191,6 +191,11 @@ function handleTypeChange(val) {
 /** 切换基线/全量/解析/筛选/通联/后置任务分组 */
 function handleGroupChange(val) {
   switch (val) {
+    case "2":
+      parsingTree(queryParams.value).then((response) => {
+        caseOptions.value = response.data;
+      });
+      break;
     case "3":
       filteringTree(queryParams.value).then((response) => {
         caseOptions.value = response.data;
@@ -202,11 +207,6 @@ function handleGroupChange(val) {
       });
       break;
     case "5":
-      parsingTree(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
-      break;
-    case "6":
       postfixTree(queryParams.value).then((response) => {
         caseOptions.value = response.data;
       });
@@ -235,13 +235,12 @@ function submitCronTab(value) {
   form.value.cron = value;
 }
 
-function handleSetChecked(casesNodes) {
-  casesNodes.then((response) => {
+function getTreeNodes(treeNodes, checkedKeys) {
+  treeNodes(queryParams.value).then((response) => {
     caseOptions.value = response.data;
-    let checkedKeys = form.value.tcs;
     checkedKeys.forEach((v) => {
       nextTick(() => {
-        caseRef.value.setChecked(v, true, false);
+        caseRef.value.setChecked(v.value, true, true);
       });
     });
   });
@@ -256,24 +255,22 @@ function open() {
         nextTick(() => {
           handleTypeChange(form.value.type)
           queryParams.value.product = form.value.product
-          let casesNodes
           switch (form.value.group) {
+            case "2":
+              getTreeNodes(parsingTree, form.value.tcs_parsing)
+              break;
             case "3":
-              casesNodes = filteringTree(queryParams.value)
+              getTreeNodes(filteringTree, form.value.tcs_filtering)
               break;
             case "4":
-              casesNodes = linkingTree(queryParams.value)
+              getTreeNodes(linkingTree, form.value.tcs_linking)
               break;
             case "5":
-              casesNodes = parsingTree(queryParams.value)
-              break;
-            case "6":
-              casesNodes = postfixTree(queryParams.value)
+              getTreeNodes(postfixTree, form.value.tcs_postfix)
               break;
             default:
-              casesNodes = moduleTree(queryParams.value)
+              getTreeNodes(moduleTree, form.value.tcs)
           }
-          handleSetChecked(casesNodes)
         });
       });
     default:
@@ -339,16 +336,15 @@ function getCaseAllCheckedKeys() {
 
 /** 提交按钮事件 */
 function submit() {
-  proxy.$refs["addRef"].validate((valid) => {
+  form.value.tcs = getCaseAllCheckedKeys();
+  proxy.$refs.addRef.validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        form.value.tcs = getCaseAllCheckedKeys();
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited();
         });
       } else {
-        form.value.tcs = getCaseAllCheckedKeys();
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
           submited();

@@ -11,21 +11,11 @@
                 <el-input v-model="scope.row.exp" type="textarea" :rows="1" />
             </template>
         </el-table-column>
-        <el-table-column v-if="props.type === '8'" label="数据包" align="center" prop="pcap" :show-overflow-tooltip="true">
-            <template #default="scope">
-                <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
-            </template>
-        </el-table-column>
-        <el-table-column v-if="props.type === '8'" label="规则" align="center" prop="rule" :show-overflow-tooltip="true">
-            <template #default="scope">
-                <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
-            </template>
-        </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <el-tooltip v-if="props.type" content="绑定" placement="top">
+                <!-- <el-tooltip v-if="props.type === '8'" content="绑定" placement="top">
                     <el-button link type="primary" icon="MagicStick" @click="handleStepBinding(scope.row)"></el-button>
-                </el-tooltip>
+                </el-tooltip> -->
                 <el-tooltip content="添加" placement="top">
                     <el-button link type="primary" icon="Plus" @click="handleStepAdd(scope.row)"></el-button>
                 </el-tooltip>
