@@ -217,17 +217,17 @@ class Requirement(CoreModel):
         verbose_name="需求名称",
         help_text="需求名称"
     )
-    come_from = models.CharField(
+    origin = models.CharField(
         max_length=50,
         default="0",
         verbose_name="需求来源",
         help_text="需求来源"
     )
-    type = models.CharField(
+    classify = models.CharField(
         max_length=50,
         default="0",
-        verbose_name="需求类型",
-        help_text="需求类型"
+        verbose_name="需求分类",
+        help_text="需求分类"
     )
     priority = models.CharField(
         max_length=50,

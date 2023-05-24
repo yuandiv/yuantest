@@ -101,7 +101,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-proto :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getPacketType"
+    <au-proto :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getPacketType"
       :addMethod="addPacketType" :updateMethod="updatePacketType" @submited="submited" @close="open = false">
     </au-proto>
 
@@ -130,7 +130,7 @@ const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const loading = ref(false);
-const operType = ref("add");
+const operate = ref("add");
 const showSearch = ref(false);
 const single = ref(true);
 const multiple = ref(true);
@@ -207,7 +207,7 @@ function resetQuery() {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = "add";
+  operate.value = "add";
   open.value = true;
   title.value = "添加报文";
 }
@@ -215,7 +215,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value[0];
-  operType.value = "update";
+  operate.value = "update";
   open.value = true;
   title.value = "修改报文";
 };

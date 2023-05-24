@@ -180,7 +180,7 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase"
+    <au-case :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getTestCase"
       :updateMethod="updateTestCase" @submited="submited" @close="open = false">
     </au-case>
   </div>
@@ -216,7 +216,7 @@ const open = ref(false);
 const title = ref("");
 const loading = ref(false);
 const records = ref([]);
-const operType = ref("update");
+const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
 

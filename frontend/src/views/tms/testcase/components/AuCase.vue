@@ -29,7 +29,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="用例类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" @change="handleTypeChange"/>
+            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -45,6 +45,54 @@
           </el-form-item>
         </el-col>
       </el-row>
+      <el-row v-if="['8', '10'].includes(form.type)">
+        <el-col :span="12">
+          <el-form-item label="协议名称" prop="protocol">
+            <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType" :params="queryParams"
+              @change="changeProtocolTypeOptions" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="协议字段" prop="ptfield">
+            <y-select v-model="form.ptfield" placeholder="请选择协议字段" :getOptions="listProtocolField"
+              :params="queryParams" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row v-if="['11'].includes(form.type)">
+        <el-col :span="12">
+          <el-form-item label="报文名称" prop="packet">
+            <y-select v-model="form.packet" placeholder="请选择报文名称" :getOptions="listPacketType" :params="queryParams"
+              @change="changePacketTypeOptions" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="报文字段" prop="pkfield">
+            <y-select v-model="form.pkfield" placeholder="请选择报文字段" :getOptions="listPacketField" :params="queryParams" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row v-if="['8', '9', '10', '11'].includes(form.type)">
+        <el-col>
+          <el-form-item label="样本数据" prop="pcap">
+            <el-input v-model="form.pcap" placeholder="请输入样本数据" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row v-if="['9', '10', '11'].includes(form.type)">
+        <el-col>
+          <el-form-item label="样本规则" prop="rule">
+            <el-input v-model="form.rule" placeholder="请输入样本规则" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row v-if="['8', '9', '10', '11'].includes(form.type)">
+        <el-col>
+          <el-form-item label="期望值" prop="expect">
+            <el-input v-model="form.expect" type="textarea" placeholder="请输入期望值" />
+          </el-form-item>
+        </el-col>
+      </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="状态" prop="status">
@@ -57,37 +105,44 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <div v-if="isjx">
+      <div v-if="!(['8', '9', '10', '11'].includes(form.type))">
         <el-row>
-        <el-col>
-          <el-form-item label="预置条件" prop="precondition">
-            <el-input v-model="form.precondition" placeholder="请输入预置条件" type="textarea" />
-          </el-form-item>
-        </el-col>
-      </el-row>
+          <el-col>
+            <el-form-item label="预置条件" prop="precondition">
+              <el-input v-model="form.precondition" placeholder="请输入预置条件" type="textarea" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col>
+            <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
+              <steps :type="form.type" :module='form.module' :steps="form.steps" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col>
+            <el-form-item label="自动化参数" prop="params">
+              <el-input v-model="form.params" placeholder="请输入自动化参数" type="textarea" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col>
+            <el-form-item label="关联需求" prop="reqs">
+              <y-select v-model="form.reqs" placeholder="请选择关联需求" :getOptions="listRequirement" :params=queryParams
+                multiple />
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </div>
       <el-row>
         <el-col>
-          <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-            <steps :type="form.type" :module='form.module' :steps="form.steps" />
+          <el-form-item label="描述信息" prop="desc">
+            <el-input v-model="form.desc" type="textarea" placeholder="请输入描述信息" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
-        <el-col>
-          <el-form-item label="自动化参数" prop="params">
-            <el-input v-model="form.params" placeholder="请输入自动化参数" type="textarea" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
-          <el-form-item label="关联需求" prop="reqs">
-            <y-select v-model="form.reqs" placeholder="请选择关联需求" :getOptions="listRequirement" :params=queryParams
-              multiple />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      </div>   
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
@@ -111,6 +166,10 @@
 import { listProduct } from "@/api/pms/product";
 import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
+import { listProtocolType } from "@/api/sms/protocol/type";
+import { listProtocolField } from "@/api/sms/protocol/field";
+import { listPacketType } from "@/api/sms/packet/type";
+import { listPacketField } from "@/api/sms/packet/field";
 import Steps from './Steps'
 
 const { proxy } = getCurrentInstance();
@@ -118,16 +177,12 @@ const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_
 
 const emit = defineEmits(['submited', 'close'])
 
-
-const isjx = ref(false);
-const issx = ref(false);
-const istl = ref(false);
-const ishz = ref(false);
-
 const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
+    protocol: undefined,
+    packet: undefined,
     name: undefined,
     type: undefined,
     status: undefined,
@@ -146,6 +201,13 @@ const data = reactive({
     type: [{ required: true, message: "用例类型不能为空", trigger: "blur" }],
     level: [{ required: true, message: "用例级别不能为空", trigger: "blur" }],
     stage: [{ required: true, message: "适用阶段不能为空", trigger: "blur" }],
+    protocol: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
+    ptfield: [{ required: true, message: "协议字段不能为空", trigger: "blur" }],
+    packet: [{ required: true, message: "报文名称不能为空", trigger: "blur" }],
+    pkfield: [{ required: true, message: "报文字段不能为空", trigger: "blur" }],
+    pcap: [{ required: true, message: "样本数据不能为空", trigger: "blur" }],
+    rule: [{ required: true, message: "样本规则不能为空", trigger: "blur" }],
+    expect: [{ required: true, message: "预期值不能为空", trigger: "blur" }],
     isauto: [
       { required: true, message: "是否可自动化不能为空", trigger: "blur" },
     ],
@@ -161,34 +223,42 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: "" },
-  operType: { type: String, default: "add" },
+  operate: { type: String, default: "add" },
   getMethod: { type: Function, default: undefined },
   addMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 })
 
-/** 获取选中的产品对象信息 */
+/** 切换产品对象事件 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.module = undefined;
   form.value.reqs = undefined;
 }
 
-function handleTypeChange(val){
-  isjx.value = val === "8" ? true : false;
-  issx.value = val === "9" ? true : false;
-  istl.value = val === "10" ? true : false;
-  ishz.value = val === "11" ? true : false;
+/** 切换协议对象事件 */
+function changeProtocolTypeOptions(val) {
+  queryParams.value.protocol = val;
+  form.value.field = undefined;
+}
+
+/** 切换报文对象事件 */
+function changePacketTypeOptions(val) {
+  queryParams.value.packet = val;
+  form.value.pkfield = undefined;
 }
 
 /** 打开对话框事件 */
 function open() {
-  switch (props.operType) {
+  switch (props.operate) {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        console.log(form.value)
         form.value.params = JSON.stringify(form.value.params) == '{}' ? undefined : form.value.params
         queryParams.value.product = form.value.product;
+        queryParams.value.protocol = form.value.protocol;
+        queryParams.value.packet = form.value.packet;
       });
       break;
     default:

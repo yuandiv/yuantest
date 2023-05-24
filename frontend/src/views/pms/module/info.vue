@@ -81,7 +81,7 @@
       </el-col>
 
       <!-- 添加或修改对话框 -->
-      <au-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule"
+      <au-mod :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getModule"
         :updateMethod="updateModule" @submited="submited" @close="open = false">
       </au-mod>
     </el-row>
@@ -99,7 +99,7 @@ const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
 const id = proxy.$route.params.id;
 const open = ref(false);
 const title = ref("");
-const operType = ref("update");
+const operate = ref("update");
 const loading = ref(true);
 const activeName = ref("1");
 const historys = ref([]);

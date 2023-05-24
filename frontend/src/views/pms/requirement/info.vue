@@ -93,11 +93,11 @@
                   <el-descriptions-item label="父需求">{{
                     form.parent
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="来源">
-                    <dict-tag :options="pms_req_cfrom" :value="form.come_from" />
+                  <el-descriptions-item label="需求来源">
+                    <dict-tag :options="pms_req_origin" :value="form.origin" />
                   </el-descriptions-item>
-                  <el-descriptions-item label="类别">
-                    <dict-tag :options="pms_req_type" :value="form.type" />
+                  <el-descriptions-item label="需求类别">
+                    <dict-tag :options="pms_req_classify" :value="form.classify" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
                     form.owner ? form.owner.label : ''
@@ -147,7 +147,7 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <au-req :id="id" v-model="openAuReq" :title="title" :operType="operType" :getMethod="getRequirement"
+    <au-req :id="id" v-model="openAuReq" :title="title" :operate="operate" :getMethod="getRequirement"
       :updateMethod="updateRequirement" @submited="getInfo" @close="openAuReq = false">
     </au-req>
 
@@ -174,12 +174,12 @@ import AdCase from "./components/AdCase";
 import ReqClose from "./components/ReqClose";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } =
+const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
   proxy.useDict(
     "pms_req_status",
     "sys_priority_level",
-    "pms_req_cfrom",
-    "pms_req_type"
+    "pms_req_origin",
+    "pms_req_classify"
   );
 
 const data = reactive({
@@ -190,7 +190,7 @@ const { form } = toRefs(data);
 
 const id = proxy.$route.params.id;
 const title = ref("");
-const operType = ref("update");
+const operate = ref("update");
 const loading = ref(false);
 const activeName = ref("1");
 const openAuReq = ref(false);
@@ -244,7 +244,7 @@ function handleEdit() {
 function handleChange() {
   openAuReq.value = true;
   title.value = "变更需求";
-  operType.value = 'change'
+  operate.value = 'change'
 }
 
 /** 关闭操作 */

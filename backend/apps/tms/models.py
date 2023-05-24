@@ -40,15 +40,15 @@ class TestCase(CoreModel):
         help_text="用例编号"
     )
     name = models.CharField(
-        max_length=256,
         null=True,
         blank=True,
+        max_length=256,
         verbose_name="用例名称",
         help_text="用例名称"
     )
     reqs = models.ManyToManyField(
-        to='pms.Requirement',
         blank=True,
+        to='pms.Requirement',
         related_name="tms_tc_reqs",
         db_constraint=False,
         verbose_name="关联需求",
@@ -90,6 +90,8 @@ class TestCase(CoreModel):
         help_text="操作步骤"
     )
     protocol = models.ForeignKey(
+        null=True,
+        blank=True,
         to='sms.ProtocolType',
         related_name="tms_tc_protocol",
         on_delete=models.CASCADE,
@@ -97,6 +99,8 @@ class TestCase(CoreModel):
         verbose_name="协议名称"
     )
     ptfield = models.ForeignKey(
+        null=True,
+        blank=True,
         to='sms.ProtocolField',
         related_name="tms_tc_ptfield",
         on_delete=models.CASCADE,
@@ -104,6 +108,8 @@ class TestCase(CoreModel):
         verbose_name="协议字段"
     )
     packet = models.ForeignKey(
+        null=True,
+        blank=True,
         to='sms.PacketType',
         related_name="tms_tc_packet",
         on_delete=models.CASCADE,
@@ -111,6 +117,8 @@ class TestCase(CoreModel):
         verbose_name="报文名称"
     )
     pkfield = models.ForeignKey(
+        null=True,
+        blank=True,
         to='sms.PacketField',
         related_name="tms_tc_pkfield",
         on_delete=models.CASCADE,

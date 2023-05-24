@@ -23,14 +23,14 @@
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="需求来源" width="100" align="center" prop="come_from" :show-overflow-tooltip="true" sortable>
+        <el-table-column label="需求来源" width="100" align="center" prop="origin" :show-overflow-tooltip="true" sortable>
           <template #default="scope">
-            <dict-tag :options="pms_req_cfrom" :value="scope.row.come_from" />
+            <dict-tag :options="pms_req_origin" :value="scope.row.origin" />
           </template>
         </el-table-column>
-        <el-table-column label="类别" align="center" prop="type" :show-overflow-tooltip="true" sortable>
+        <el-table-column label="需求分类" align="center" prop="classify" :show-overflow-tooltip="true" sortable>
           <template #default="scope">
-            <dict-tag :options="pms_req_type" :value="scope.row.type" />
+            <dict-tag :options="pms_req_classify" :value="scope.row.classify" />
           </template>
         </el-table-column>
         <el-table-column label="状态" align="center" prop="status" sortable>
@@ -50,7 +50,7 @@
 import { listRequirement } from "@/api/pms/requirement";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
+const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_origin", "pms_req_classify");
 
 const total = ref(0);
 const loading = ref(false);

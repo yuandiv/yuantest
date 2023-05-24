@@ -11,7 +11,16 @@ class TestCaseSerializer(CustomModelSerializer):
     """
     product = BaseNameWritableRelatedField()
     module = BaseNameWritableRelatedField()
-    reqs = BaseNameWritableRelatedField(many=True)
+    reqs = BaseNameWritableRelatedField(many=True,
+                                        required=False, allow_empty=True, allow_null=True)
+    protocol = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
+    ptfield = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
+    packet = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
+    pkfield = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True)
 
     class Meta:
         model = TestCase

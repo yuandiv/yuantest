@@ -146,7 +146,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-job :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getJob" :addMethod="addJob"
+    <au-job :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getJob" :addMethod="addJob"
       :updateMethod="updateJob" @submited="submited" @close="open = false">
     </au-job>
   </div>
@@ -177,7 +177,7 @@ const showSearch = ref(false);
 const single = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);
-const operType = ref('add')
+const operate = ref('add')
 const jobList = ref([]);
 
 // 列显隐信息
@@ -241,7 +241,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = 'add'
+  operate.value = 'add'
   open.value = true;
   title.value = "添加任务";
 };
@@ -249,7 +249,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleUpdate(row) {
   id.value = row.id || ids.value;
-  operType.value = 'update'
+  operate.value = 'update'
   open.value = true;
   title.value = "修改任务";
 };

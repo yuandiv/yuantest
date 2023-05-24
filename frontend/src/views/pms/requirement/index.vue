@@ -8,8 +8,8 @@
       <el-form-item label="需求名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="需求类别" prop="status">
-        <y-select v-model="queryParams.type" placeholder="请选择需求类别" :options="pms_req_type" />
+      <el-form-item label="需求分类" prop="classify">
+        <y-select v-model="queryParams.classify" placeholder="请选择需求分类" :options="pms_req_classify" />
       </el-form-item>
       <el-form-item label="需求状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择需求状态" :options="pms_req_status" />
@@ -74,39 +74,37 @@
       </el-table-column>
       <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
-        :show-overflow-tooltip="true" sortable />
-      <el-table-column label="需求类别" align="center" prop="type" v-if="columns[5].visible" :show-overflow-tooltip="true"
-        sortable>
-        <template #default="scope">
-          <dict-tag :options="pms_req_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-      <el-table-column label="需求来源" width="120" align="center" prop="come_from" v-if="columns[6].visible"
+      <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_cfrom" :value="scope.row.come_from" />
+          <dict-tag :options="pms_req_origin" :value="scope.row.origin" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
+      <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[5].visible"
+        :show-overflow-tooltip="true" sortable>
+        <template #default="scope">
+          <dict-tag :options="pms_req_classify" :value="scope.row.classify" />
+        </template>
+      </el-table-column>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
           <dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
+      <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[7].visible" sortable
         :show-overflow-tooltip="true" />
 
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
+      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[10].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
+      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[11].visible" sortable
         :show-overflow-tooltip="true" />
 
       <el-table-column label="操作" fixed="right" align="center" width="250">
@@ -150,7 +148,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-req :id="id" v-model="openAuReq" :title="title" :operType="operType" :getMethod="getRequirement"
+    <au-req :id="id" v-model="openAuReq" :title="title" :operate="operate" :getMethod="getRequirement"
       :addMethod="addRequirement" :updateMethod="updateRequirement" @submited="submited" @close="openAuReq = false">
     </au-req>
 
@@ -190,7 +188,7 @@ import ReviewerSelect from "./components/ReviewerSelect";
 
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_cfrom, pms_req_type } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_cfrom", "pms_req_type");
+const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_origin", "pms_req_classify");
 
 const id = ref(null);
 const ids = ref([]);
@@ -200,7 +198,7 @@ const total = ref(0);
 const single = ref(true);
 const loading = ref(false);
 const multiple = ref(true);
-const operType = ref("add");
+const operate = ref("add");
 const dateRange = ref([]);
 const openAuReq = ref(false);
 const openReReq = ref(false);
@@ -225,15 +223,14 @@ const columns = ref([
   { key: 1, label: `需求编号`, visible: false },
   { key: 2, label: `需求名称`, visible: true },
   { key: 3, label: `所属产品`, visible: true },
-  { key: 4, label: `所属模块`, visible: true },
-  { key: 5, label: `类别`, visible: true },
-  { key: 6, label: `来源`, visible: true },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `负责人`, visible: true },
-  { key: 9, label: `创建人`, visible: true },
-  { key: 10, label: `创建时间`, visible: true },
-  { key: 11, label: `缺陷数`, visible: true },
-  { key: 12, label: `用例数`, visible: true },
+  { key: 4, label: `需求来源`, visible: true },
+  { key: 5, label: `需求分类`, visible: true },
+  { key: 6, label: `状态`, visible: true },
+  { key: 7, label: `负责人`, visible: true },
+  { key: 8, label: `创建人`, visible: true },
+  { key: 9, label: `创建时间`, visible: true },
+  { key: 10, label: `缺陷数`, visible: true },
+  { key: 11, label: `用例数`, visible: true },
 ]);
 
 const data = reactive({
@@ -286,7 +283,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = "add";
+  operate.value = "add";
   openAuReq.value = true;
   title.value = "添加需求";
 }
@@ -294,7 +291,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
-  operType.value = "update";
+  operate.value = "update";
   openAuReq.value = true;
   title.value = "修改需求";
 }
@@ -321,7 +318,7 @@ function handleChange(row) {
   id.value = row.id || ids.value;
   openAuReq.value = true;
   title.value = "变更需求";
-  operType.value = 'change'
+  operate.value = 'change'
 }
 
 /** 关联用例操作 */

@@ -120,7 +120,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-case :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getTestCase" :addMethod="addTestCase"
+    <au-case :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getTestCase" :addMethod="addTestCase"
       :updateMethod="updateTestCase" @submited="submited" @close="open = false">
     </au-case>
 
@@ -164,7 +164,7 @@ const total = ref(0);
 const single = ref(true);
 const loading = ref(false);
 const multiple = ref(true);
-const operType = ref("add");
+const operate = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const testcaseList = ref([]);
@@ -240,7 +240,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = "add";
+  operate.value = "add";
   open.value = true;
   title.value = "添加用例";
 }
@@ -248,7 +248,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
-  operType.value = "update";
+  operate.value = "update";
   open.value = true;
   title.value = "修改用例";
 }

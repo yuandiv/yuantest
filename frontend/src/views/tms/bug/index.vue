@@ -129,7 +129,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :addMethod="addBug"
+    <au-bug :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getBug" :addMethod="addBug"
       :updateMethod="updateBug" @submited="submited" @close="open = false">
     </au-bug>
 
@@ -174,7 +174,7 @@ const total = ref(0);
 const single = ref(true);
 const loading = ref(false);
 const multiple = ref(true);
-const operType = ref("add");
+const operate = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const bugList = ref([]);
@@ -255,7 +255,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = "add";
+  operate.value = "add";
   open.value = true;
   title.value = "添加缺陷";
 }
@@ -263,7 +263,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
-  operType.value = "update";
+  operate.value = "update";
   open.value = true;
   title.value = "修改缺陷";
 }

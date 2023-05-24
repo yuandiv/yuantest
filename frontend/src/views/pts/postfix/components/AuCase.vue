@@ -110,7 +110,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    operType: { type: String, default: "add" },
+    operate: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
@@ -131,7 +131,7 @@ function changePacketTypeOptions(val) {
 
 /** 打开对话框事件 */
 function open() {
-    switch (props.operType) {
+    switch (props.operate) {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;

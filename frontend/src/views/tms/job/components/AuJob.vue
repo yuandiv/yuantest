@@ -29,7 +29,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="任务分组" prop="group">
-            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group"/>
+            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -173,7 +173,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: "" },
-  operType: { type: String, default: "add" },
+  operate: { type: String, default: "add" },
   getMethod: { type: Function, default: undefined },
   addMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
@@ -188,8 +188,8 @@ function handleTypeChange(val) {
 function changeProductOptions(val) {
   queryParams.value.product = val;
   treeselect(queryParams.value).then((response) => {
-        caseOptions.value = response.data;
-      });
+    caseOptions.value = response.data;
+  });
 }
 
 /** cron表达式按钮操作 */
@@ -216,7 +216,7 @@ function getTreeNodes(treeNodes, checkedKeys) {
 
 /** 打开对话框事件 */
 function open() {
-  switch (props.operType) {
+  switch (props.operate) {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
@@ -240,7 +240,7 @@ function reset() {
   form.value = {
     type: "0",
     status: "0",
-    group:"0",
+    group: "0",
     tcs: [],
   };
   proxy.resetForm("addRef");

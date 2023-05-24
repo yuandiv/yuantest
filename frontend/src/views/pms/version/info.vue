@@ -74,7 +74,7 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <au-ver :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getVersion"
+    <au-ver :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getVersion"
       :updateMethod="updateVersion" @submited="submited" @close="open = false">
     </au-ver>
   </div>
@@ -96,7 +96,7 @@ const { form } = toRefs(data);
 const id = proxy.$route.params.id;
 const open = ref(false);
 const title = ref("");
-const operType = ref("update");
+const operate = ref("update");
 const loading = ref(false);
 const activeName = ref("1");
 const historys = ref([]);

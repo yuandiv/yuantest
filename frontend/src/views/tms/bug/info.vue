@@ -134,7 +134,7 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <au-bug :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getBug" :updateMethod="updateBug"
+    <au-bug :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getBug" :updateMethod="updateBug"
       @submited="submited" @close="open = false">
     </au-bug>
   </div>
@@ -163,7 +163,7 @@ const id = ref(null);
 const open = ref(false);
 const title = ref("");
 const loading = ref(false);
-const operType = ref("update");
+const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
 

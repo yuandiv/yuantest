@@ -43,13 +43,13 @@
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="需求来源" prop="come_from">
-                        <y-select v-model="form.come_from" placeholder="请选择需求来源" :options="pms_req_cfrom" />
+                    <el-form-item label="需求来源" prop="origin">
+                        <y-select v-model="form.origin" placeholder="请选择需求来源" :options="pms_req_origin" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
-                    <el-form-item label="需求分类" prop="type">
-                        <y-select v-model="form.type" placeholder="请选择需求分类" :options="pms_req_type" />
+                    <el-form-item label="需求分类" prop="classify">
+                        <y-select v-model="form.classify" placeholder="请选择需求分类" :options="pms_req_classify" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -87,16 +87,15 @@
 
 <script setup name="AuReq">
 import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_priority_level, pms_req_cfrom, pms_req_type, sys_normal_disable } =
+const { sys_priority_level, pms_req_origin, pms_req_classify, sys_normal_disable } =
     proxy.useDict(
         "sys_priority_level",
-        "pms_req_cfrom",
-        "pms_req_type",
+        "pms_req_origin",
+        "pms_req_classify",
         "sys_normal_disable"
     );
 
@@ -106,7 +105,6 @@ const data = reactive({
     form: {},
     queryParams: {
         product: undefined,
-        // module: undefined,
         name: undefined,
     },
     rules: {
@@ -114,8 +112,8 @@ const data = reactive({
         name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
         owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
         priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-        come_from: [{ required: true, message: "需求来源不能为空", trigger: "blur" }],
-        type: [{ required: true, message: "需求分类不能为空", trigger: "blur" }],
+        origin: [{ required: true, message: "需求来源不能为空", trigger: "blur" }],
+        classify: [{ required: true, message: "需求分类不能为空", trigger: "blur" }],
         desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
         criteria: [
             { required: true, message: "验收标准不能为空", trigger: "blur" },
@@ -130,7 +128,7 @@ const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    operType: { type: String, default: "add" },
+    operate: { type: String, default: "add" },
     getMethod: { type: Function, default: undefined },
     addMethod: { type: Function, default: undefined },
     updateMethod: { type: Function, default: undefined },
@@ -139,15 +137,8 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
     queryParams.value.product = val;
-    // form.value.module = undefined;
     form.value.parent = undefined;
 }
-
-// /** 获取选中的模块对象信息 */
-// function changeModuleOptions(val) {
-//     queryParams.value.module = val;
-//     form.value.parent = undefined;
-// }
 
 /** 限制父需求非当前需求 */
 function handleParentChanged(val) {
@@ -159,12 +150,11 @@ function handleParentChanged(val) {
 
 /** 打开对话框事件 */
 function open() {
-    switch (props.operType) {
+    switch (props.operate) {
         case "update":
             props.getMethod(props.id).then((res) => {
                 form.value = res.data;
                 queryParams.value.product = form.value.product;
-                // queryParams.value.module = form.value.model;
             });
         default:
             reset();
@@ -176,6 +166,8 @@ function reset() {
     form.value = {
         status: "0",
         priority: "0",
+        origin: "0",
+        classify: "0"
     };
     proxy.resetForm("addRef");
 }

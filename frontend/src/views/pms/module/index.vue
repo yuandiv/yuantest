@@ -102,7 +102,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-mod :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getModule" :addMethod="addModule"
+    <au-mod :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getModule" :addMethod="addModule"
       :updateMethod="updateModule" @submited="submited" @close="open = false">
     </au-mod>
 
@@ -134,7 +134,7 @@ const total = ref(0);
 const single = ref(true);
 const loading = ref(false);
 const multiple = ref(true);
-const operType = ref("add");
+const operate = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const moduleList = ref([]);
@@ -205,7 +205,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = "add";
+  operate.value = "add";
   open.value = true;
   title.value = "添加模块";
 }
@@ -213,7 +213,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
-  operType.value = "update";
+  operate.value = "update";
   open.value = true;
   title.value = "修改模块";
 }

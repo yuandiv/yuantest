@@ -105,7 +105,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改设备对话框 -->
-    <au-device :id="id" v-model="open" :title="title" :operType="operType" :getMethod="getDevice" :addMethod="addDevice"
+    <au-device :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getDevice" :addMethod="addDevice"
       :updateMethod="updateDevice" @submited="submited" @close="open = false">
     </au-device>
 
@@ -139,7 +139,7 @@ const multiple = ref(true)
 const dateRange = ref([])
 const showSearch = ref(false)
 const deviceList = ref([])
-const operType = ref("add")
+const operate = ref("add")
 
 /*** 导入参数 */
 const upload = reactive({
@@ -208,7 +208,7 @@ function handleSelectionChange(selection) {
 
 /** 新增按钮操作 */
 function handleAdd() {
-  operType.value = 'add'
+  operate.value = 'add'
   open.value = true;
   title.value = "添加设备";
 }
@@ -216,7 +216,7 @@ function handleAdd() {
 /** 修改按钮操作 */
 function handleEdit(row) {
   id.value = row.id || ids.value;
-  operType.value = 'update'
+  operate.value = 'update'
   open.value = true;
   title.value = "修改设备";
 }

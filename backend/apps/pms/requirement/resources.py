@@ -17,6 +17,6 @@ class RequirementResouces(resources.ModelResource):
     class Meta:
         model = Requirement
         fields = ('name', 'product', 'module', 'owner', 'priority',
-                  'come_from', 'type', 'desc', 'criteria', 'remark')
+                  'origin', 'classify', 'desc', 'criteria', 'remark')
         import_id_fields = ('name', 'product')
         export_order = fields
