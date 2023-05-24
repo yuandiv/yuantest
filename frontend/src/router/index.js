@@ -257,29 +257,29 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/sms/protocol-field',
+    path: '/sms/protocol-info',
     component: Layout,
     hidden: true,
     permissions: ['sms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/protocol/field'),
-        name: 'ProtocolField',
+        component: () => import('@/views/sms/protocol/info'),
+        name: 'ProtocolInfo',
         meta: { title: '协议字段', activeMenu: '/sms/protocol' }
       }
     ]
   },
   {
-    path: '/sms/packet-field',
+    path: '/sms/packet-info',
     component: Layout,
     hidden: true,
     permissions: ['sms:packet:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/packet/field'),
-        name: 'PacketField',
+        component: () => import('@/views/sms/packet/info'),
+        name: 'PacketInfo',
         meta: { title: '报文字段', activeMenu: '/sms/packet' }
       }
     ]

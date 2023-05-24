@@ -63,7 +63,7 @@
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <router-link :to="'/sms/protocol-field/index/' + scope.row.id" class="link-type">
+          <router-link :to="'/sms/protocol-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
