@@ -1,19 +1,26 @@
 <template>
-    <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-        <el-descriptions direction="vertical" :column="1" border>
-            <el-descriptions-item label="步骤描述">{{
-                form.step
-            }}</el-descriptions-item>
-            <el-descriptions-item label="协议名称">{{
-                form.proto
-            }}</el-descriptions-item>
-            <el-descriptions-item label="字段名称">{{
-                form.field
-            }}</el-descriptions-item>
-            <el-descriptions-item label="数据文件">{{
+    <y-dialog @open="open" :title="form.step" @close='emit("close")' width="1000px" append-to-body>
+        <el-descriptions direction="vertical" :column="2" border>
+            <div v-if="form.binding">
+                <el-descriptions-item label="协议名称" v-if="form.binding.protocol">
+                    <router-link :to="'/sms/protocol-info/index/' + form.binding.protocol.value" class="link-type">
+                        <span>{{ form.binding.protocol.label }}</span>
+                    </router-link>
+                </el-descriptions-item>
+                <el-descriptions-item label="报文名称" v-if="form.binding.packet">
+                    <router-link v-if="form.binding.packet" :to="'/sms/packet-info/index/' + form.binding.packet.value"
+                        class="link-type">
+                        <span>{{ form.binding.packet.label }}</span>
+                    </router-link>
+                </el-descriptions-item>
+                <el-descriptions-item label="字段名称" v-if="form.binding.name">{{
+                    form.binding.name
+                }}</el-descriptions-item>
+            </div>
+            <el-descriptions-item label="样本数据">{{
                 form.pcap
             }}</el-descriptions-item>
-            <el-descriptions-item label="规则文件">
+            <el-descriptions-item label="样本规则">
                 {{ form.rule }}
             </el-descriptions-item>
             <el-descriptions-item label="期望值">

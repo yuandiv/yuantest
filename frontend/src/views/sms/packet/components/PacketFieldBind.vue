@@ -2,8 +2,8 @@
     <div>
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
-            <el-form-item label="协议名称" prop="parent">
-                <y-select v-model="queryParams.parent" placeholder="请选择协议名称" :getOptions="listProtocolType"
+            <el-form-item label="报文名称" prop="parent">
+                <y-select v-model="queryParams.parent" placeholder="请选择报文名称" :getOptions="listPacketType"
                     @change="handleQuery" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
@@ -34,23 +34,11 @@
                     {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
                 </template>
             </el-table-column>
-            <el-table-column label="协议名称" align="center" prop="parent.label" v-if="columns[0].visible" sortable />
+            <el-table-column label="报文名称" align="center" prop="packet.label" v-if="columns[0].visible" sortable />
             <el-table-column label="字段名称" align="center" prop="name" v-if="columns[1].visible" sortable />
-            <el-table-column label="是否解析" align="center" prop="isjx" v-if="columns[2].visible" sortable>
-                <template #default="scope">
-                    <dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
-                </template>
-            </el-table-column>
-            <el-table-column label="是否通联" align="center" prop="istl" v-if="columns[3].visible" sortable>
-                <template #default="scope">
-                    <dict-tag :options="sys_yes_no" :value="scope.row.istl" />
-                </template>
-            </el-table-column>
-            <el-table-column label="是否筛选" align="center" prop="issx" v-if="columns[4].visible" sortable>
-                <template #default="scope">
-                    <dict-tag :options="sys_yes_no" :value="scope.row.issx" />
-                </template>
-            </el-table-column>
+            <el-table-column label="字段描述" align="center" prop="desc" v-if="columns[2].visible" sortable />
+            <el-table-column label="字段类型" align="center" prop="type" v-if="columns[3].visible" sortable />
+            <el-table-column label="字段长度" align="center" prop="length" v-if="columns[4].visible" sortable />
             <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -64,14 +52,11 @@
     </div>
 </template>
 
-<script setup name="FieldBind">
-import { listProtocolType } from "@/api/sms/protocol/type";
-import { listProtocolField } from "@/api/sms/protocol/field";
+<script setup name="PacketFieldBind">
+import { listPacketType } from "@/api/sms/packet/type";
+import { listPacketField } from "@/api/sms/packet/field";
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no } = proxy.useDict(
-    "sys_yes_no",
-);
 
 const currentRow = ref(null);
 const radioId = ref(null)
@@ -83,18 +68,17 @@ const dateRange = ref([]);
 
 // 列显隐信息
 const columns = ref([
-    { key: 0, label: `协议名称`, visible: true },
+    { key: 0, label: `报文名称`, visible: true },
     { key: 1, label: `字段名称`, visible: true },
-    { key: 2, label: `是否解析`, visible: true },
-    { key: 3, label: `是否通联`, visible: true },
-    { key: 4, label: `是否筛选`, visible: true },
+    { key: 2, label: `字段描述`, visible: true },
+    { key: 3, label: `字段类型`, visible: true },
+    { key: 4, label: `字段长度`, visible: true },
     { key: 5, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
     queryParams: {
         parent: undefined,
-        mode: 'Z',
         page: 1,
         limit: 10,
     },
@@ -102,10 +86,10 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-/** 查询协议类型列表 */
+/** 查询报文类型列表 */
 function getList() {
     loading.value = true;
-    listProtocolField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+    listPacketField(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
         fieldList.value = res.data;
         total.value = res.total;
         loading.value = false;

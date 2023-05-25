@@ -11,11 +11,31 @@
                 <el-input v-model="scope.row.exp" type="textarea" :rows="1" />
             </template>
         </el-table-column>
+        <el-table-column v-if="['8', '9', '10', '11'].includes(props.type)" label="样本数据" align="center" prop="pcap"
+            :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
+        <el-table-column v-if="['9', '10', '11'].includes(props.type)" label="样本规则" align="center" prop="rule"
+            :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <!-- <el-tooltip v-if="props.type === '8'" content="绑定" placement="top">
-                    <el-button link type="primary" icon="MagicStick" @click="handleStepBinding(scope.row)"></el-button>
-                </el-tooltip> -->
+                <el-tooltip v-if="['8', '10', '11'].includes(props.type)"
+                    :content="scope.row.binding ? scope.row.binding : '未绑定'" placement="top">
+                    <el-button link type="primary" @click="handleStepBinding(scope.row)">
+                        <el-icon v-if="scope.row.binding">
+                            <Connection />
+                        </el-icon>
+                        <el-icon v-else="fullscreen">
+                            <MagicStick />
+                        </el-icon>
+                    </el-button>
+                </el-tooltip>
                 <el-tooltip content="添加" placement="top">
                     <el-button link type="primary" icon="Plus" @click="handleStepAdd(scope.row)"></el-button>
                 </el-tooltip>
@@ -26,7 +46,7 @@
             </template>
         </el-table-column>
         <!-- 步骤编辑对话框 -->
-        <step-binding ref="stepBindingRef" :id="id" v-model="open" :title="title" @submited="submited"
+        <step-binding ref="stepBindingRef" :id="id" v-model="open" :title="title" :type="props.type" @submited="submited"
             @close="open = false" />
     </el-table>
     <el-button icon="ArrowDownBold" class="mt-4" style="width: 100%" @click="handleAddStep">添加步骤</el-button>

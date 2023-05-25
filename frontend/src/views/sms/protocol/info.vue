@@ -70,7 +70,7 @@
       <el-table-column label="字段别名" align="center" prop="sdx" v-if="columns[3].visible" sortable />
       <el-table-column label="字段类型" align="center" prop="type" v-if="columns[4].visible" sortable />
       <el-table-column label="字段长度" align="center" prop="length" v-if="columns[5].visible" sortable />
-      <el-table-column label="TShark" align="center" prop="tshark" v-if="columns[6].visible" sortable />
+      <el-table-column label="过滤条件" align="center" prop="tshark" v-if="columns[6].visible" sortable />
       <el-table-column label="是否解析" align="center" prop="isjx" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
@@ -170,7 +170,7 @@ const columns = ref([
   { key: 3, label: `字段别名`, visible: true },
   { key: 4, label: `字段类型`, visible: false },
   { key: 5, label: `字段长度`, visible: false },
-  { key: 6, label: `TShark`, visible: false },
+  { key: 6, label: `过滤条件`, visible: false },
   { key: 7, label: `是否解析`, visible: true },
   { key: 8, label: `是否通联`, visible: true },
   { key: 9, label: `是否筛选`, visible: true },

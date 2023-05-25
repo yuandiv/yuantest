@@ -43,41 +43,7 @@
             </el-card>
             <br />
           </div>
-          <div v-if="form.pcap">
-            <el-card>
-              <div class="card-header">
-                <h4><strong>样本数据</strong></h4>
-              </div>
-              <div class="card-body">
-                {{ form.pcap }}
-              </div>
-            </el-card>
-          <br />
-          </div>
-          <div v-if="form.rule">
-            <el-card>
-              <div class="card-header">
-                <h4><strong>样本规则</strong></h4>
-              </div>
-              <div class="card-body">
-                {{ form.rule }}
-              </div>
-            </el-card>
-          <br />
-          </div>
-          <div v-if="form.expect">
-            <el-card>
-              <div class="card-header">
-                <h4><strong>期望值</strong></h4>
-              </div>
-              <div class="card-body">
-                {{ form.expect }}
-              </div>
-            </el-card>
-          <br />
-          </div>
-          <div v-if="!(['8', '9', '10', '11'].includes(form.type))">
-            <el-card>
+          <el-card>
             <div class="card-header">
               <h4><strong>用例步骤</strong></h4>
             </div>
@@ -86,7 +52,6 @@
             </div>
           </el-card>
           <br />
-          </div>
           <el-card>
             <div class="card-header">
               <h4><strong>执行历史</strong></h4>
@@ -155,24 +120,6 @@
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="协议名称" v-if="form.protocol">
-                    <router-link v-if="form.protocol" :to="'/sms/protocol-info/index/' + form.protocol.value"
-                      class="link-type">
-                      <span>{{ form.protocol.label }}</span>
-                    </router-link>
-                  </el-descriptions-item>
-                  <el-descriptions-item label="协议字段" v-if="form.ptfield">{{
-                    form.ptfield
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="报文名称" v-if="form.packet">
-                    <router-link v-if="form.packet" :to="'/sms/packet-info/index/' + form.packet.value"
-                      class="link-type">
-                      <span>{{ form.packet.label }}</span>
-                    </router-link>
-                  </el-descriptions-item>
-                  <el-descriptions-item label="报文字段" v-if="form.pkfield">{{
-                    form.pkfield
-                  }}</el-descriptions-item>
                   <el-descriptions-item label="用例类型">
                     <dict-tag :options="tms_tc_type" :value="form.type" />
                   </el-descriptions-item>

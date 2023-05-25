@@ -11,6 +11,8 @@
           <el-table-column prop="id" label="序号" width="100" align="center" />
           <el-table-column prop="step" label="步骤" />
           <el-table-column prop="exp" label="预期" />
+          <el-table-column prop="pcap" label="样本数据" v-if="['8', '9', '10', '11'].includes(form.type)" />
+          <el-table-column prop="rule" label="样本规则" v-if="['9', '10', '11'].includes(form.type)" />
           <el-table-column prop="result" label="测试结果">
             <template #default="scope">
               <y-select v-model="scope.row.result" placeholder="请选择执行结果" :options="tms_tc_result" />
@@ -18,7 +20,7 @@
           </el-table-column>
           <el-table-column prop="actual" label="实际值">
             <template #default="scope">
-              <el-input type="textarea" v-model="scope.row.actual"></el-input>
+              <el-input v-model="scope.row.actual" type="textarea" :rows="1" />
             </template>
           </el-table-column>
         </el-table>

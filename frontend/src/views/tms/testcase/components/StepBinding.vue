@@ -1,7 +1,7 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-card>
-            <field-bind ref="caseBindRef" />
+            <component :is='currentComp' ref="caseBindRef" />
         </el-card>
         <template #footer>
             <div class="dialog-footer">
@@ -13,16 +13,21 @@
 </template>
   
 <script setup name="StepBinding">
-import FieldBind from "@/views/sms/protocol/components/FieldBind"
+import ProtocolFieldBind from "@/views/sms/protocol/components/ProtocolFieldBind"
+import PacketFieldBind from "@/views/sms/packet/components/PacketFieldBind"
 
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
 
 const step = ref({});
+const currentComp = computed(() => {
+    return ['11'].includes(props.type) ? PacketFieldBind : ProtocolFieldBind
+})
 
 const props = defineProps({
-    id: 1
+    id: 1,
+    type: '0'
 })
 
 /** 打开对话框事件 */

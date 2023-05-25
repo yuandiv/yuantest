@@ -40,14 +40,11 @@ class TestCase(CoreModel):
         help_text="用例编号"
     )
     name = models.CharField(
-        null=True,
-        blank=True,
         max_length=256,
         verbose_name="用例名称",
         help_text="用例名称"
     )
     reqs = models.ManyToManyField(
-        blank=True,
         to='pms.Requirement',
         related_name="tms_tc_reqs",
         db_constraint=False,
@@ -88,66 +85,6 @@ class TestCase(CoreModel):
         default=dict,
         verbose_name="操作步骤",
         help_text="操作步骤"
-    )
-    protocol = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='sms.ProtocolType',
-        related_name="tms_tc_protocol",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="协议名称"
-    )
-    ptfield = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='sms.ProtocolField',
-        related_name="tms_tc_ptfield",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="协议字段"
-    )
-    packet = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='sms.PacketType',
-        related_name="tms_tc_packet",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="报文名称"
-    )
-    pkfield = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='sms.PacketField',
-        related_name="tms_tc_pkfield",
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="报文字段"
-    )
-    pcap = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
-        verbose_name="样本数据"
-    )
-    rule = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
-        verbose_name="样本规则"
-    )
-    expect = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="期望值"
-    )
-    desc = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
-        verbose_name="规则描述",
-        help_text="规则描述"
     )
 
     def __str__(self) -> str:

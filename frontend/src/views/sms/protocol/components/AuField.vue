@@ -40,7 +40,7 @@
             </el-row>
             <el-row>
                 <el-col :span="24">
-                    <el-form-item label="TShark" prop="tshark">
+                    <el-form-item label="过滤条件" prop="tshark">
                         <el-input v-model="form.tshark" placeholder="请输入TShark过滤条件" />
                     </el-form-item>
                 </el-col>
