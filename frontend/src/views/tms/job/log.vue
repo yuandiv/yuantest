@@ -108,7 +108,7 @@
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
           <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
-            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:strat']">
+            <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:start']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="历史结果" placement="top">
