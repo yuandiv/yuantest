@@ -222,7 +222,7 @@ function open() {
         form.value = res.data;
         nextTick(() => {
           handleTypeChange(form.value.type)
-          queryParams.value.product = form.value.product
+          queryParams.value.product = form.value.product.value
           getTreeNodes(treeselect, form.value.tcs)
         });
       });
