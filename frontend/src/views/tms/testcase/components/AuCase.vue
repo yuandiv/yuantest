@@ -10,21 +10,21 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="用例编号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入用例编号" clearable />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
             <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" :params="queryParams" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="用例编号" prop="number">
+            <el-input v-model="form.number" placeholder="请输入用例编号" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="12">

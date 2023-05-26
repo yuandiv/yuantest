@@ -54,9 +54,7 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="产品编号" align="center" prop="number" v-if="columns[0].visible" :show-overflow-tooltip="true"
-        sortable />
-      <el-table-column label="产品名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="产品名称" align="center" prop="name" v-if="columns[0].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <router-link :to="'/pms/product-info/index/' + scope.row.id" class="link-type">
@@ -64,6 +62,8 @@
           </router-link>
         </template>
       </el-table-column>
+      <el-table-column label="产品编号" align="center" prop="number" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable />
       <el-table-column label="产品类型" align="center" prop="type" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
@@ -149,8 +149,8 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 0, label: `产品编号`, visible: true },
-  { key: 1, label: `产品名称`, visible: true },
+  { key: 0, label: `产品名称`, visible: true },
+  { key: 1, label: `产品编号`, visible: true },
   { key: 2, label: `产品类型`, visible: true },
   { key: 3, label: `备注`, visible: false },
   { key: 4, label: `状态`, visible: true },

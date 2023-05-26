@@ -1646,6 +1646,16 @@ class Initialize(CoreInitialize):
                 "type": "tms_tc_analysis",
                 "remark": "用例执行结果分析列表"
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "用例级别",
+                "type": "tms_tc_level",
+                "remark": "用例级别"
+            },
         ]
         dict_data = [
             {
@@ -2487,6 +2497,81 @@ class Initialize(CoreInitialize):
                 "tagType": "danger",
                 "tagClass": "",
                 "remark": "产品缺陷"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_level",
+                "sort": 1,
+                "label": "L1",
+                "value": "0",
+                "tagType": "danger",
+                "tagClass": "",
+                "remark": "L1级别"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_level",
+                "sort": 2,
+                "label": "L2",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "L2级别"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_level",
+                "sort": 3,
+                "label": "L3",
+                "value": "2",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "L3级别"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_level",
+                "sort": 4,
+                "label": "L4",
+                "value": "3",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "L4级别"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_tc_level",
+                "sort": 5,
+                "label": "L5",
+                "value": "4",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "L5级别"
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -4731,12 +4816,12 @@ class Initialize(CoreInitialize):
 
     def run(self):
         self.init_dict()
-        self.init_dept()
-        self.init_post()
-        self.init_config()
-        self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_dept()
+        # self.init_post()
+        # self.init_config()
+        # self.init_menu()
+        # self.init_role()
+        # self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

@@ -25,8 +25,6 @@ class Product(CoreModel):
         help_text="产品名称"
     )
     number = models.CharField(
-        null=True,
-        blank=True,
         max_length=128,
         verbose_name="产品编号",
         help_text="产品编号"
@@ -148,9 +146,15 @@ class Module(CoreModel):
         help_text="父模块"
     )
     name = models.CharField(
+        unique=True,
         max_length=128,
         verbose_name="模块名称",
         help_text="模块名称"
+    )
+    number = models.CharField(
+        max_length=128,
+        verbose_name="模块编号",
+        help_text="模块编号"
     )
 
     def __str__(self) -> str:

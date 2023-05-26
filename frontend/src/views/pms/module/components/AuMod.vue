@@ -2,9 +2,14 @@
   <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
     <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
-        <el-col>
+        <el-col :span="12">
           <el-form-item label="模块名称" prop="name">
             <el-input v-model="form.name" placeholder="请输入模块名称" clearable />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="模块编号" prop="number">
+            <el-input v-model="form.number" placeholder="请输入模块编号" clearable />
           </el-form-item>
         </el-col>
       </el-row>
@@ -68,10 +73,11 @@ const data = reactive({
     product: undefined,
   },
   rules: {
+    name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
+    number: [{ required: true, message: "模块编号不能为空", trigger: "blur" }],
     product: [
       { required: true, message: "产品名称不能为空", trigger: "blur" },
     ],
-    name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
   }
 });
 

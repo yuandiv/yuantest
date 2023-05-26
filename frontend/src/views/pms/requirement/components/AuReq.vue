@@ -2,15 +2,22 @@
     <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
-                <el-col :span="12">
+                <el-col>
                     <el-form-item label="需求名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入需求名称" clearable />
                     </el-form-item>
                 </el-col>
+            </el-row>
+            <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
                         <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
                             @change="changeProductOptions" />
+                    </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                    <el-form-item label="优先级" prop="priority">
+                        <y-select v-model="form.priority" placeholder="请选择优先级" :options="sys_priority_level" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -30,19 +37,6 @@
             </el-row>
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="优先级" prop="priority">
-                        <y-select v-model="form.priority" placeholder="请选择优先级" :options="sys_priority_level" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :getOptions="listRequirement"
-                            @change="handleParentChanged" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
                     <el-form-item label="需求来源" prop="origin">
                         <y-select v-model="form.origin" placeholder="请选择需求来源" :options="pms_req_origin" />
                     </el-form-item>
@@ -50,6 +44,14 @@
                 <el-col :span="12">
                     <el-form-item label="需求分类" prop="classify">
                         <y-select v-model="form.classify" placeholder="请选择需求分类" :options="pms_req_classify" />
+                    </el-form-item>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col>
+                    <el-form-item label="父需求" prop="parent">
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :getOptions="listRequirement"
+                            @change="handleParentChanged" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -167,7 +169,9 @@ function reset() {
         status: "0",
         priority: "0",
         origin: "0",
-        classify: "0"
+        classify: "0",
+        desc: "",
+        criteria: "",
     };
     proxy.resetForm("addRef");
 }

@@ -5,8 +5,14 @@
       <el-form-item label="产品名称" prop="product">
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
       </el-form-item>
+      <el-form-item label="模块名称" prop="module">
+        <el-input v-model="queryParams.module" placeholder="请输入模块名称" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
       <el-form-item label="用例名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="用例编号" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入用例编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
         <el-select v-model="queryParams.type" placeholder="请选择用例状态" clearable>
@@ -16,6 +22,11 @@
       <el-form-item label="用例状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择用例状态" clearable>
           <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="用例级别" prop="level">
+        <el-select v-model="queryParams.level" placeholder="请选择优先级" clearable>
+          <el-option v-for="dict in tms_tc_level" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
@@ -60,10 +71,10 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
+      <el-table-column label="用例级别" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="sys_priority_level" :value="scope.row.level" />
+          <dict-tag :options="tms_tc_level" :value="scope.row.level" />
         </template>
       </el-table-column>
       <el-table-column label="用例编号" width="200" align="center" prop="number" v-if="columns[1].visible" sortable
@@ -143,13 +154,13 @@ import AuCase from "./components/AuCase";
 const { proxy } = getCurrentInstance();
 const {
   sys_normal_disable,
-  sys_priority_level,
+  tms_tc_level,
   tms_tc_stage,
   tms_tc_type,
   sys_yes_no,
 } = proxy.useDict(
   "sys_normal_disable",
-  "sys_priority_level",
+  "tms_tc_level",
   "tms_tc_stage",
   "tms_tc_type",
   "sys_yes_no"
@@ -180,7 +191,7 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 0, label: `优先级`, visible: true },
+  { key: 0, label: `用例级别`, visible: true },
   { key: 1, label: `用例编号`, visible: true },
   { key: 2, label: `用例名称`, visible: true },
   { key: 3, label: `所属产品`, visible: true },
