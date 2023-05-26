@@ -40,8 +40,7 @@
       </el-table-column>
       <el-table-column label="编号" width="300" align="center" prop="id" :show-overflow-tooltip="true"
         v-if="columns[0].visible" />
-      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" />
+      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
       <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
         v-if="columns[3].visible" />
@@ -74,7 +73,7 @@
       @pagination="getList" />
 
     <!-- 添加或修改岗位对话框 -->
-    <Y-upload v-model="open" :title="title" @submited="submited" @close="open = false" />
+    <file-upload v-model="open" :title="title" @submited="submited" @close="open = false" />
   </div>
 </template>
 

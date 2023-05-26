@@ -42,7 +42,7 @@ import Import from "@/components/Import"
 // 文件导出组件
 import Export from "@/components/Export"
 // 文件上传组件
-import Upload from "@/components/Upload"
+import FileUpload from "@/components/FileUpload"
 // 文本编辑器组件
 import Editor from "@/components/Editor"
 // Markdown编辑器组件
@@ -82,7 +82,7 @@ app.component('ImagePreview', ImagePreview)
 app.component('RightToolbar', RightToolbar)
 app.component('Import', Import)
 app.component('Export', Export)
-app.component('Upload', Upload)
+app.component('FileUpload', FileUpload)
 app.component('Editor', Editor)
 app.component('MdEditor', MdEditor)
 app.component('TreeSelect', TreeSelect)

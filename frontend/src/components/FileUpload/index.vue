@@ -10,7 +10,7 @@
       <template #tip>
         <div class="el-upload__tip text-center">
           <span>大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>仅允许导入<b style="color: #f56c6c">{{
-            fileType.join("/")
+            fileType
           }}</b>格式文件。</span>
         </div>
       </template>
@@ -24,7 +24,7 @@
   </y-dialog>
 </template>
 
-<script setup name="YFileList">
+<script setup name="FileUpload">
 import { getToken, tokenKey } from "@/utils/auth";
 
 const { proxy } = getCurrentInstance();
@@ -65,7 +65,7 @@ function handleBeforeUpload(file) {
     const fileExt = fileName[fileName.length - 1];
     const isTypeOk = props.fileType.indexOf(fileExt) >= 0;
     if (!isTypeOk) {
-      proxy.$modal.msgError(`文件格式不正确, 请上传${props.fileType.join("/")}格式文件!`);
+      proxy.$modal.msgError(`文件格式不正确, 请上传${props.fileType}格式文件!`);
       return false;
     }
   }
