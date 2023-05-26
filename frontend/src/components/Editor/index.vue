@@ -51,8 +51,8 @@ onBeforeUnmount(() => {
 
 const customPaste = (editor, event, callback) => {
     // 自定义插入内容
-    const html = event.clipboardData.getData('text/html') // 获取粘贴的 html
-    editor.insertText(html)
+    const text = event.clipboardData.getData('text/plain') // 获取粘贴的纯文本
+    editor.insertText(text)
     event.preventDefault()
     // 返回值（注意，vue 事件的返回值，不能用 return）
     // 返回 true ，继续默认的粘贴行为 

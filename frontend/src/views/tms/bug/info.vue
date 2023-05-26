@@ -28,7 +28,7 @@
               <h4><strong>缺陷描述</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.desc }}
+              <div v-html="form.desc"></div>
             </div>
           </el-card>
           <br />
@@ -37,7 +37,7 @@
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.remark }}
+              <div v-html="form.remark"></div>
             </div>
           </el-card>
         </el-col>

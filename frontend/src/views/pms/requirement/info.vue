@@ -48,14 +48,14 @@
               <h4><strong>需求描述</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.desc }}
+              <div v-html="form.desc"></div>
             </div>
             <el-divider />
             <div class="card-header">
               <h4><strong>验收标准</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.criteria }}
+              <div v-html="form.criteria"></div>
             </div>
           </el-card>
           <br />
