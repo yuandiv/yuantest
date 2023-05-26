@@ -15,8 +15,8 @@
             </el-row>
             <el-row>
                 <el-col>
-                    <el-form-item label="描述" prop="desc">
-                        <el-input v-model="form.desc" placeholder="请输入描述" />
+                    <el-form-item label="协议类别" prop="type">
+                        <el-input v-model="form.type" placeholder="请输入协议类别" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -47,7 +47,8 @@ const data = reactive({
         name: undefined,
     },
     rules: {
-        name: [{ required: true, message: "名称不能为空", trigger: "blur" }],
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        name: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
     }
 });
 

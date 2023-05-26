@@ -5,6 +5,10 @@
       <el-form-item label="产品名称" prop="product">
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
       </el-form-item>
+      <el-form-item label="协议类别" prop="type">
+        <el-input v-model="queryParams.type" placeholder="请输入协议类别" clearable style="width: 240px"
+          @keyup.enter="handleQuery" />
+      </el-form-item>
       <el-form-item label="协议名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
@@ -56,11 +60,11 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[3].visible"
+      <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[0].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="协议编号" width="300" align="center" prop="id" v-if="columns[0].visible"
+      <el-table-column label="协议类别" width="300" align="center" prop="type" v-if="columns[1].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="协议名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="协议名称" align="center" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
           <router-link :to="'/sms/protocol-info/index/' + scope.row.id" class="link-type">
@@ -68,8 +72,6 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[2].visible" :show-overflow-tooltip="true"
-        sortable />
       <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
@@ -151,9 +153,9 @@ const upload = reactive({
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `协议编号`, visible: false },
-  { key: 1, label: `协议名称`, visible: true },
-  { key: 2, label: `备注`, visible: false },
+  { key: 0, label: `所属产品`, visible: true },
+  { key: 1, label: `协议类别`, visible: true },
+  { key: 2, label: `协议名称`, visible: true },
   { key: 3, label: `字段统计`, visible: true },
   { key: 4, label: `状态`, visible: true },
   { key: 5, label: `创建人`, visible: true },
@@ -164,7 +166,7 @@ const data = reactive({
   queryParams: {
     product: undefined,
     name: undefined,
-    desc: undefined,
+    type: undefined,
     status: undefined,
     page: 1,
     limit: 10,

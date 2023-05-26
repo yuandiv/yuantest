@@ -107,7 +107,7 @@ class Version(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('product', 'name'))
+        unique_together = (('product', 'name'),)
         db_table = table_prefix + "pms_version"
         verbose_name = '版本管理'
         verbose_name_plural = verbose_name
@@ -157,7 +157,7 @@ class Module(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('product', 'name'))
+        unique_together = (('product', 'name'),)
         db_table = table_prefix + "pms_module"
         verbose_name = '模块管理'
         verbose_name_plural = verbose_name
@@ -251,7 +251,7 @@ class Requirement(CoreModel):
     )
 
     class Meta:
-        unique_together = (('product', 'name'))
+        unique_together = (('product', 'name'),)
         db_table = table_prefix + "pms_requirement"
         verbose_name = '需求管理'
         verbose_name_plural = verbose_name

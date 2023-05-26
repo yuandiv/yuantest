@@ -13,7 +13,7 @@ class ProtocolTypeResouces(resources.ModelResource):
     class Meta:
         model = ProtocolType
         fields = ('name', 'product', 'desc', 'remark')
-        import_id_fields = ('product', 'name')
+        import_id_fields = ('name', 'product', )
         export_order = fields
 
 
@@ -27,5 +27,5 @@ class ProtocolFieldResouces(resources.ModelResource):
         model = ProtocolField
         fields = ('name', 'product', 'protocol', 'sdx', 'type', 'length', 'desc', 'tshark', 'isjx',
                   'istl', 'issx', 'remark')
-        import_id_fields = ('product', 'protocol', 'name')
+        import_id_fields = ('name', 'protocol', 'product', )
         export_order = fields

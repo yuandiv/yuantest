@@ -11,7 +11,7 @@ import reversion
 class ProtocolType(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="sms_protocol_prodcut",
+        related_name="sms_protocol_product",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -21,19 +21,19 @@ class ProtocolType(CoreModel):
         verbose_name="协议名称",
         help_text="协议名称"
     )
-    desc = models.CharField(
+    type = models.CharField(
         null=True,
         blank=True,
         max_length=256,
-        verbose_name="协议描述",
-        help_text="协议描述"
+        verbose_name="协议类别",
+        help_text="协议类别"
     )
 
     def __str__(self) -> str:
         return self.name
 
     class Meta:
-        unique_together = (('product', 'name'))
+        unique_together = (('product', 'name'),)
         db_table = table_prefix + "sms_protocol_type"
         verbose_name = '协议类型'
         verbose_name_plural = verbose_name
@@ -47,7 +47,7 @@ class ProtocolType(CoreModel):
 class ProtocolField(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="sms_protocol_field_prodcut",
+        related_name="sms_protocol_field_product",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -121,7 +121,7 @@ class ProtocolField(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('product', 'protocol', 'name'))
+        unique_together = (('product', 'protocol', 'name'),)
         db_table = table_prefix + "sms_protocol_field"
         verbose_name = '协议字段'
         verbose_name_plural = verbose_name
@@ -134,7 +134,7 @@ class ProtocolField(CoreModel):
 class PacketType(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="sms_packet_prodcut",
+        related_name="sms_packet_product",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -154,7 +154,7 @@ class PacketType(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('product', 'name'))
+        unique_together = (('product', 'name'),)
         db_table = table_prefix + "sms_packet_type"
         verbose_name = '报文类型'
         verbose_name_plural = verbose_name
@@ -168,7 +168,7 @@ class PacketType(CoreModel):
 class PacketField(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="sms_packet_field_prodcut",
+        related_name="sms_packet_field_product",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -210,7 +210,7 @@ class PacketField(CoreModel):
         return self.name
 
     class Meta:
-        unique_together = (('product', 'packet', 'name'))
+        unique_together = (('product', 'packet', 'name'),)
         db_table = table_prefix + "sms_packet_field"
         verbose_name = '报文字段'
         verbose_name_plural = verbose_name
