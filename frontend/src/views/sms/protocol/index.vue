@@ -62,8 +62,8 @@
       </el-table-column>
       <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[0].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="协议类别" width="300" align="center" prop="type" v-if="columns[1].visible"
-        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="协议类别" align="center" prop="type" v-if="columns[1].visible" :show-overflow-tooltip="true"
+        sortable />
       <el-table-column label="协议名称" align="center" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">

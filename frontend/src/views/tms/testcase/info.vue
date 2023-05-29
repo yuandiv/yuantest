@@ -124,7 +124,7 @@
                     <dict-tag :options="tms_tc_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="用例级别">
-                    <dict-tag :options="sys_priority_level" :value="form.level" />
+                    <dict-tag :options="tms_tc_level" :value="form.level" />
                   </el-descriptions-item>
                   <el-descriptions-item label="适用阶段">
                     <dict-tag :options="tms_tc_stage" :value="form.stage" />
@@ -195,7 +195,7 @@ import StepsInfo from "./components/StepsInfo";
 const { proxy } = getCurrentInstance();
 const {
   sys_normal_disable,
-  sys_priority_level,
+  tms_tc_level,
   tms_tc_type,
   tms_tc_stage,
   sys_yes_no,
@@ -203,7 +203,7 @@ const {
   tms_tc_result,
 } = proxy.useDict(
   "sys_normal_disable",
-  "sys_priority_level",
+  "tms_tc_level",
   "tms_tc_type",
   "tms_tc_stage",
   "sys_yes_no",

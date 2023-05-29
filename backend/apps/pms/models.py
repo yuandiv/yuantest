@@ -146,7 +146,6 @@ class Module(CoreModel):
         help_text="父模块"
     )
     name = models.CharField(
-        unique=True,
         max_length=128,
         verbose_name="模块名称",
         help_text="模块名称"

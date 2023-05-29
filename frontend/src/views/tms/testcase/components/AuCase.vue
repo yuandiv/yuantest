@@ -36,7 +36,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="用例级别" prop="level">
-            <y-select v-model="form.level" placeholder="请选择用例级别" :options="sys_priority_level" />
+            <y-select v-model="form.level" placeholder="请选择用例级别" :options="tms_tc_level" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -114,7 +114,7 @@ import { listRequirement } from "@/api/pms/requirement";
 import Steps from './Steps'
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no, sys_priority_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "sys_priority_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
+const { sys_yes_no, tms_tc_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "tms_tc_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
 
 const emit = defineEmits(['submited', 'close'])
 

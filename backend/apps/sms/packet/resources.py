@@ -12,7 +12,7 @@ class PacketTypeResouces(resources.ModelResource):
 
     class Meta:
         model = PacketType
-        fields = ('name', 'product', 'desc', 'remark')
+        fields = ('name', 'product', 'type', 'remark')
         import_id_fields = ('product', 'name')
         export_order = fields
 

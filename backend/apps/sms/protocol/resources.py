@@ -12,7 +12,7 @@ class ProtocolTypeResouces(resources.ModelResource):
 
     class Meta:
         model = ProtocolType
-        fields = ('name', 'product', 'desc', 'remark')
+        fields = ('name', 'product', 'type', 'remark')
         import_id_fields = ('name', 'product', )
         export_order = fields
 
