@@ -70,8 +70,8 @@
           <dict-tag :options="pms_product_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[3].visible" :show-overflow-tooltip="true"
-        sortable />
+      <el-table-column label="负责人" align="center" prop="owner.label" v-if="columns[3].visible"
+        :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
@@ -152,7 +152,7 @@ const columns = ref([
   { key: 0, label: `产品名称`, visible: true },
   { key: 1, label: `产品编号`, visible: true },
   { key: 2, label: `产品类型`, visible: true },
-  { key: 3, label: `备注`, visible: false },
+  { key: 3, label: `负责人`, visible: true },
   { key: 4, label: `状态`, visible: true },
   { key: 5, label: `创建时间`, visible: true },
 ]);
