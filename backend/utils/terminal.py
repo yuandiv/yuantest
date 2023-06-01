@@ -34,7 +34,7 @@ class SSH:
             self.channel.send(cmd+"\n")
             while count < times:
                 time.sleep(0.5)
-                recv = self.channel.recv(100*100*100*100).decode('utf-8')
+                recv = self.channel.recv(100*100*100*100).decode(encoding='utf-8',errors="ignore")
                 recv = recv.replace('\x1b[0m', '')
                 recv = recv.replace('\x1b[01;34m', '')
                 recv = recv.replace('\x1b[01;31m', '')
@@ -43,8 +43,9 @@ class SSH:
                 rrecv = rrecv + recv
                 if re.search(keywords, recv):
                     break
-        except:
+        except Exception as ex:
             logging.error('Error:Command Error!')
+            recv +=str(ex)
         return recv
 
     def upload(self, localpath, remotepath):
@@ -55,22 +56,15 @@ class SSH:
 
     def read_file(self, file):
         content = ''
-        with self.sftp.open(file) as f:
-            for line in f:
-                content += line
-        return content
-
-    def send_pcap(self, pcap):
-        res = self.cmd(f'tcpreplay -i enp61s0f0 -t -l 1 {pcap}')
-        search_obj = re.search('Successful packets:\s+(\d*)', res)
-        if (search_obj and int(search_obj.group(1)) > 0):
-            return True
-        else:
-            raise FileNotFoundError(f"Send {pcap} failed!")
+        with self.sftp.open(file,'rb') as f:
+            content=f.read()
+            try:
+                return content.decode(encoding='utf-8',errors='ignore')
+            except(UnicodeError,AttributeError):
+                return content
 
     def ll(self, dir):
-        self.cmd('cd %s' % (dir))
-        res = self.cmd('ll')
+        res = self.cmd('ll %s' % (dir))
         return re.sub('.*\d+:\d+\s', '', res).split('\r\n')
 
     def __exit__(self, exc_type, exc_val, exc_tb):
