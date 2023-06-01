@@ -6,11 +6,10 @@ from datetime import datetime
 from pathlib import Path
 from utils.shell import SSH
 from deepdiff import DeepDiff
-import json
 import pandas as pd
 import traceback
 
-TEST_PARAMS={
+PARAMS_TMEPLATE={
     "test_mode":"jx",
     "input":{
         "network":"",
@@ -46,9 +45,6 @@ STEP_RESULT={
     "block":"2",
     "ignore":"3",
 }
-
-
-
 
 class CoreTest():
     def __init__(self, instance) -> None:
