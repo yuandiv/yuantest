@@ -25,7 +25,7 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <el-tooltip v-if="['8', '10', '11'].includes(props.type)"
+                <el-tooltip v-if="['8', '9', '10', '11'].includes(props.type)"
                     :content="scope.row.binding ? scope.row.binding : '未绑定'" placement="top">
                     <el-button link type="primary" @click="handleStepBinding(scope.row)">
                         <el-icon v-if="scope.row.binding">

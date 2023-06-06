@@ -2,9 +2,12 @@
     <div>
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
+            <el-form-item label="产品名称" prop="product">
+                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+            </el-form-item>
             <el-form-item label="报文名称" prop="parent">
                 <y-select v-model="queryParams.parent" placeholder="请选择报文名称" :getOptions="listPacketType"
-                    @change="handleQuery" />
+                    :params="queryParams" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"
@@ -53,6 +56,7 @@
 </template>
 
 <script setup name="PacketFieldBind">
+import { listProduct } from "@/api/pms/product";
 import { listPacketType } from "@/api/sms/packet/type";
 import { listPacketField } from "@/api/sms/packet/field";
 

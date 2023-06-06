@@ -3,12 +3,11 @@
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
             <el-form-item label="产品名称" prop="product">
-                <y-select v-model="queryParams.product" placeholder="请选择协议名称" :getOptions="listProduct"
-                    @change="handleQuery" />
+                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
             </el-form-item>
             <el-form-item label="协议名称" prop="protocol">
                 <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
-                    @change="handleQuery" />
+                    :params="queryParams" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"
@@ -106,7 +105,6 @@ const columns = ref([
 
 const data = reactive({
     queryParams: {
-        protocol: undefined,
         page: 1,
         limit: 10,
     },
