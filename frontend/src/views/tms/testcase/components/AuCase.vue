@@ -17,7 +17,8 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" :params="queryParams" />
+            <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
+              :props="{ value: 'id', label: 'name', children: 'children' }" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -109,7 +110,7 @@
 <script setup name="AuCase">
 
 import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
+import { treeselect } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import Steps from './Steps'
 

@@ -17,8 +17,8 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-select v-model="form.module" placeholder="请选择所属模块" :getOptions="listModule" :params="queryParams"
-              @change="changeModuleOptions" />
+            <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
+              @change="changeModuleOptions" :props="{ value: 'id', label: 'name', children: 'children' }" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -107,7 +107,7 @@
 
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
-import { listModule } from "@/api/pms/module";
+import { treeselect } from "@/api/pms/module";
 import { listTestCase } from "@/api/tms/testcase";
 import { listUser } from "@/api/sys/user";
 
@@ -183,9 +183,9 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.value.product = form.value.product;
-        queryParams.value.version = form.value.version;
-        queryParams.value.module = form.value.model;
+        queryParams.value.product = form.value.product.value;
+        queryParams.value.version = form.value.version.value;
+        queryParams.value.module = form.value.module.value;
       });
     default:
       reset()

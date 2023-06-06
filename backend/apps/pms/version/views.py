@@ -4,7 +4,7 @@ from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.pms.models import Version
-from utils.formatter import list2tree
+from utils.tree import list2tree
 from apps.pms.version.serializers import *
 from apps.pms.version.resources import VersionResouces
 

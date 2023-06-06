@@ -1,8 +1,5 @@
-"""
-列表转树函数-非递归方法
-"""
-
 def list2tree(data: list, index: int = None) -> list:
+    """列表转树函数-非递归方法"""
     mapping: dict = dict(zip([i['id'] for i in data], data))
     container: list = []
     for d in data:
@@ -18,10 +15,8 @@ def list2tree(data: list, index: int = None) -> list:
     return container
 
 
-"""
-列表转树函数-递归方法
-"""
 def list_to_tree(data: list, index: int = None):
+    """列表转树函数-递归方法"""
     container: list = []
     for x in data:
         if (str(x['parent']) == index):

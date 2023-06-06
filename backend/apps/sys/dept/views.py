@@ -5,7 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.sys.models import Dept
 from apps.sys.dept.serializers import *
-from utils.formatter import list2tree
+from utils.tree import list2tree
 
 
 class DeptViewSet(CustomModelViewSet):

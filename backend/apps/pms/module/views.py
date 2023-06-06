@@ -6,7 +6,7 @@ from core.response import JsonResponse
 from apps.pms.models import Module
 from apps.pms.module.serializers import *
 from apps.pms.module.resources import *
-from utils.formatter import list2tree
+from utils.tree import list2tree
 
 
 class ModuleViewSet(CustomModelViewSet):

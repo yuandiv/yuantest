@@ -1,34 +1,17 @@
 # -*- coding: utf-8 -*-
 
-import time,re
-from inspect import isfunction, getmembers
+import re
+import json
+import time
 from datetime import datetime
 from pathlib import Path
 from utils.shell import SSH
 from deepdiff import DeepDiff
+from jsonpath import jsonpath
 import pandas as pd
 import traceback
 
-PARAMS_TMEPLATE={
-    "test_mode":"jx",
-    "input":{
-        "network":"",
-        "speed":"",
-    },
-    "output":{
-        "output_path":"",
-        "backup":False,
-        "backup_path":"",
-    },
-    "checking":{
-        "resources":"", 
-        "ignore_string_case":True,
-        "ignore_order":True,
-        "report_repetition":True
-    }
-}
-
-JOB_OR_CASE_STATUS={
+STATUS={
     "norun":"0",
     "init":"1",
     "running":"2",
@@ -39,7 +22,7 @@ JOB_OR_CASE_STATUS={
     "stopped":"7",
 }
 
-STEP_RESULT={
+RESULT={
     "success":"0",
     "failed":"1",
     "block":"2",
@@ -48,76 +31,133 @@ STEP_RESULT={
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.instance = instance,
-        self.params = instance.params
-        # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
-        self.sr=SSH(host=instance.input.host,username=instance.input.username,password=instance.input.password)
+        self.params = json.loads(instance.params)
+         # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
+        self.sr=SSH(**jsonpath(self.params,'$..dut')[0])
         # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
-        self.sc=SSH(host=instance.output.host,username=instance.output.username,password=instance.output.password)
-        # 是否备份  "backup":{}
-        self.backup = instance.backup
-        # 原输出目录
-        self.output_path = instance.output_path
-        # 目标备份目录
-        self.backup_path = instance.backup_path
+        self.sc=SSH(**jsonpath(self.params,'$..dut')[1])
+
         # 资源文件路径
         self.resources = instance.resource
-        # 网卡地址
-        self.network = instance.network
-        # 发包速率、
-        self.speed = instance.speed
+        # 任务日志信息
+        self.JOBLOG = ''
+        # 用例日志信息
+        self.CASELOG = ''
 
-    def handle_expect(expect):
-        return expect
-    
-    def handle_actual(actual):
+    def get_proto(self,step):
+        pcap = step['pcap']
+        proto = step['binding']['protocol']['value'].lower()
+        parent_path = Path(pcap).parent.name.lower()
+        proto_dict = {
+            "x509cer":"x509",
+            "ssl_tls":"ssl",
+            "email":parent_path,
+            "dbbasic":parent_path,
+            "dcerpc_bind":"dcerpc",
+            "igmp":parent_path,
+            "smb_login":"smb",
+            "net_login":"net"
+            }
+        if proto in proto_dict.keys():
+            proto = proto_dict[proto]
+        return proto
+
+    def get_content_offline(self,pcap):
+        resources = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+        for file in self.sc.ll(resources):
+            if(file.endwith('.json')):
+                try:
+                    log_file = Path(resources).joinpath(file).as_posix()
+                    contnet = self.sc.read_file(log_file)
+                    yield json.loads(contnet)
+                except:
+                    raise Exception(f'{log_file} 文件读取失败，请检查文件是否为标准JSON格式。\n')
+            else:
+                continue
+
+    def get_actual(self,step):
+        pcap = step['pcap']
+        field = step['binding']['name']
+
+        def get_field(x):
+            return x.get(field)
+
+        return list(filter(lambda x:x is not None, list(map(get_field,self.get_content_offline(pcap)))))
+        
+    def handle_actual(self,step):
+        actual = self.get_actual(step)
         return actual
 
-    def basic_test(self,step,timeout=30, times=1000):
+    def handle_expect(self, step,is_split=False,is_fhex=True,is_lower=False,is_upper=False,is_int=False,is_timestamp=False,is_float=True):
+        expect = step['exp']
+        ftype = step['binding']['type']
+        is_int = True if(ftype in ['INT','BIGINT','BOOLEAN']) else False
+        is_timestamp = True if(ftype in ['TIMESTAMP']) else False
+        is_float = True if(ftype in ['FLOAT']) else False
+        expect = list(map(lambda x: format_value(x,is_split,is_fhex,is_lower,is_upper,is_int,is_timestamp,is_float),expect))
+        return expect
+
+    def step_test(self, case, step, timeout=30, times=1000):
         count = 0
-        current_size = ""
+        total = 0
+        # 当前时间戳
+        stuff = datetime.strftime(datetime.now(),"%Y%m%d%H%M%S")
+        # 网卡地址
+        network = jsonpath(self.params,'$..network')[0]
+        # 发包速率
+        speed = jsonpath(self.params,'$..speed')[0]
+        # 输出目录
+        output_path = jsonpath(self.params,'$..output_path')[0]
+        # 备份目录，备份目录默认关闭，设置备份目录后则开启备份功能
+        backup_path = jsonpath(self.params,'$..backup_path')[0]
+        # 单个用例或步骤的数据备份目录为：
+        backup_path = Path(backup_path).joinpath("%s_%s"%(case.number,stuff)).as_posix() if backup_path else None
+        # 规则上传方式：txt/rule/xml/sql/api
+        rule_update = jsonpath(self.params,'$..rule_update')[0]
+        # 规则上传路径
+        rule_path = jsonpath(self.params,'$..rule_path')[0]
 
         # 先清理历史输出信息
-        self.sc.rm(self.output_path)
+        self.sc.rm(output_path)
 
         # 上传样本规则
-        self.sr.cp()
+        if(rule_update in 'api'):
+            pass
+        else:
+            self.sr.cp(step['rule'],rule_path)
 
         # 回放样本数据
-        self.sr.send_pcap(network=self.network,speed=self.speed,pcap=step.pcap)
+        self.sr.send_pcap(network=network,speed=speed,pcap=step['pcap'])
 
         # 等待被测件处理完成
-        if(self.backup):
+        if(Path(backup_path).exists()):
             while count<times:
                 count = count +1
                 time.sleep(timeout)
                 size = self.sc.dusb()
-                if(current_size==size):
+                if(total==size):
                     break
                 else:
-                    current_size=size
+                    total=size
             self.sc.cp(self.output_path,self.backup_path)
 
-    def basic_match(self,case=None,step=None):
-        deep_diff = self.params.get("deep_diff")
-        state = JOB_OR_CASE_STATUS["runing"]
-
+    def step_match(self, step=None):
+        compare = jsonpath(self.params,'$..compare')[0]
         try:
-            expect = self.handle_expect(step.expect)
-            actual = self.handle_actual()
-            step["actual"] = actual
-            if diff:=DeepDiff(expect,actual,**deep_diff):
-                case["detail"] = case["detail"] + str(diff)
-                step["result"] = STEP_RESULT["failed"]
+            actual = self.handle_actual(step)
+            expect = self.handle_expect(step)
+            if diff:=DeepDiff(expect,actual,**compare):
+                self.CASELOG = self.CASELOG + str(diff)
+                step['result'] = RESULT["failed"]
             else:
-                case["result"]= STEP_RESULT["success"]
+                step['result'] = RESULT["success"]
         except:
-            step["result"]=STEP_RESULT["block"]
-            case["detail"]=case["detail"] + traceback.format_exc()
-        
-        case[""]
+            step["result"]=RESULT["block"]
+            self.CASELOG = self.CASELOG + traceback.format_exc()
+        finally:
+            step['actual'] = actual
             
-    def main(self,case):
+    def run_step(self,step):
         # 测试模式，默认为pbp。pbp表示逐包测试，mix表示混杂测试，link表示
         """
         1、清空网盘
@@ -125,9 +165,4 @@ class CoreTest():
         3、回放样本数据
         4、比对内容
         """
-        stuff = datetime.strftime(datetime.now(),"%Y%m%d%H%M%S")
-        backup_path = Path(self.backup_path).joinpath("%s_%s"%(case.number,stuff)).as_posix()
-        for step in case.steps:
-            self.basic_test(case,step)
-            self.basic_match(case,step)
-        return self.case
+        return self.step_match(step)

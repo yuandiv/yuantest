@@ -6,15 +6,7 @@ import paramiko
 import subprocess
 from pathlib import Path 
 
-class Client():
-
-    def cmd(self, cmd):
-        """执行命令"""
-        ret = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE, encoding='utf-8')
-        return ret.stdout if (ret.returncode == 0) else ret.stderr
-
-
+# 远程模式
 class SSH:
     def __init__(self, host, username, password, port=22) -> None:
         self.ssh = paramiko.SSHClient()
@@ -39,7 +31,7 @@ class SSH:
                 # 处理特殊字符和 ANSI 控制字符
                 buf = re.sub(r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
                 # 处理Last login
-                buf = re.sub(r'Last login:.*from\s\(?:[0-9]{1,3}\.){3}[0-9]{1,3}\r\r\n','',buf)
+                buf = re.sub(r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n','', buf)
                 count = count + 1
                 logging.info(buf)
                 rrecv = rrecv + buf
@@ -62,14 +54,14 @@ class SSH:
         self.cmd('mv -n %s* %s'%(src,dst))
 
     def ll(self, dir:str):
-        res = self.cmd('ll %s' % (dir))
-        return re.findall(r'.*\d+:\d+\s(.*)\r\n',res)
+        rs = self.cmd('ll %s' % (dir))
+        return re.findall(r'.*\d+:\d+\s(.*)\r\n',rs)
     
     def dusb(self,exclude=None):
         command = 'du -sb --exclude %s'%(exclude) if exclude else 'du -sb'
         rs = self.cmd(command)
         rs = re.search(r'\r\n(\d*)\s+',rs)
-        return rs.group(1)
+        return int(rs.group(1))
     
     def upload(self, localpath, remotepath):
         self.sftp.put(localpath=localpath, remotepath=remotepath)
@@ -104,3 +96,11 @@ class SSH:
         
     def __enter__(self):
         return self
+
+# 本地模式
+class Client():
+    def cmd(self, cmd):
+        """执行命令"""
+        ret = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, encoding='utf-8')
+        return ret.stdout if (ret.returncode == 0) else ret.stderr

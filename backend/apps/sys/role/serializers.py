@@ -10,7 +10,7 @@ from core.validator import CustomUniqueValidator
 from core.serializers import CustomModelSerializer
 from core.response import JsonResponse
 from apps.sys.models import Menu, Role, Dept
-from utils.formatter import list2tree
+from utils.tree import list2tree
 
 
 class RoleSerializer(CustomModelSerializer):

@@ -6,7 +6,7 @@ from core.response import JsonResponse
 from apps.sys.models import Menu
 from apps.sys.menu.serializers import *
 from rest_framework.response import Response
-from utils.formatter import list2tree
+from utils.tree import list2tree
 
 
 class MenuViewSet(CustomModelViewSet):

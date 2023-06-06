@@ -2,7 +2,7 @@
 
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from utils.formatter import list2tree
+from utils.tree import list2tree
 from apps.sms.models import ProtocolType
 from rest_framework.decorators import action
 from apps.sms.protocol.serializers import *
