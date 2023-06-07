@@ -51,7 +51,16 @@ export function delModule(id) {
   })
 }
 
-// 查询部门下拉树结构
+// 查询模块前缀
+export function prefix(query) {
+  return request({
+    url: `/pms/module/prefix/`,
+    method: 'get',
+    params: query
+  })
+}
+
+// 查询模块下拉树结构
 export function treeselect(query) {
   return request({
     url: '/pms/module/treeselect/',

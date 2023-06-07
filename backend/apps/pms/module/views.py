@@ -24,6 +24,12 @@ class ModuleViewSet(CustomModelViewSet):
     export_resources = ModuleResouces
 
     @action(methods=['GET'], detail=False, permission_classes=[])
+    def prefix(self, request, *args, **kwargs):
+        module = Module.objects.get(id=request.query_params['id'])
+        data = module.product.number + '_' + module.number +  '_'
+        return JsonResponse(data=data, msg="获取成功")
+
+    @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = self.filter_queryset(
             self.get_queryset())

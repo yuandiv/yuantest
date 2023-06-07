@@ -18,7 +18,7 @@
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
-              :props="{ value: 'id', label: 'name', children: 'children' }" />
+              :props="{ value: 'id', label: 'name', children: 'children' }" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -110,7 +110,7 @@
 <script setup name="AuCase">
 
 import { listProduct } from "@/api/pms/product";
-import { treeselect } from "@/api/pms/module";
+import { prefix, treeselect } from "@/api/pms/module";
 import { listRequirement } from "@/api/pms/requirement";
 import Steps from './Steps'
 
@@ -169,6 +169,13 @@ function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.module = undefined;
   form.value.reqs = undefined;
+}
+
+/** 切换模块对象事件 */
+function changeModuleOptions(val) {
+  prefix({ 'id': val }).then((res) => {
+    form.value.number = res.data
+  })
 }
 
 /** 打开对话框事件 */
