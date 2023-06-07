@@ -19,7 +19,8 @@ class RequirementViewSet(CustomModelViewSet):
     """
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
-    import_export_resources = RequirementResouces
+    import_resources = RequirementResouces
+    export_resources = RequirementResouces
 
     @action(methods=['PUT'], detail=True, permission_classes=[])
     def change_status(self, request, *args, **kwargs):

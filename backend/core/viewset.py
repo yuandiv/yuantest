@@ -20,7 +20,7 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
     (1)ORM性能优化, 尽可能使用values_queryset形式
     (2)xxx_serializer_class 某个方法下使用的序列化器(xxx=create|update|list|retrieve|destroy)
     (3)filter_fields = '__all__' 默认支持全部model中的字段查询(除json字段外)
-    (4)import_export_resources 导入导出ResourceModule
+    (4)xxxx_resources 导入导出ResourceModule
     """
     values_queryset = None
     ordering_fields = '__all__'
@@ -34,7 +34,8 @@ class CustomModelViewSet(ModelViewSet, ImportSerializerMixin, ExportSerializerMi
     filter_fields = '__all__'
     extra_filter_backends = [DataLevelPermissionsFilter]
     retrieve_serializer_class = None
-    import_export_resources = None
+    import_resources = None
+    export_resources = None
     # permission_classes = [CustomPermission]  # TODO：待完善
 
     def filter_queryset(self, queryset):

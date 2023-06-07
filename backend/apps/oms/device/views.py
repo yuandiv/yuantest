@@ -19,4 +19,5 @@ class DeviceViewSet(CustomModelViewSet):
     """
     queryset = Device.objects.all()
     serializer_class = DeviceSerializer
-    import_export_resources = DeviceResouces
+    import_resources = DeviceResouces
+    export_resources = DeviceResouces

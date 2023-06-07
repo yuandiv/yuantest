@@ -20,7 +20,8 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
-    import_export_resources = ModuleResouces
+    import_resources = ModuleResouces
+    export_resources = ModuleResouces
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
