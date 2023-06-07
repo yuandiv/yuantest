@@ -5,14 +5,11 @@
       <el-form-item label="产品名称" prop="product">
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
       </el-form-item>
-      <el-form-item label="模块名称" prop="module">
-        <el-input v-model="queryParams.module" placeholder="请输入模块名称" clearable @keyup.enter="handleQuery" />
-      </el-form-item>
       <el-form-item label="用例名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="用例编号" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入用例编号" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="用例编号" prop="number">
+        <el-input v-model="queryParams.number" placeholder="请输入用例编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
         <el-select v-model="queryParams.type" placeholder="请选择用例状态" clearable>
