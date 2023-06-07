@@ -35,8 +35,7 @@ class ImportSerializerMixin:
     """
     自定义导出模板、导入功能
     """
-    # ModelResource模型
-    import_export_resources = None
+    import_resources = None
 
     @transaction.atomic  # Django 事务,防止出错
     @action(methods=['GET', 'POST'], detail=False, url_path='import')
@@ -75,7 +74,7 @@ class ImportSerializerMixin:
         dataset = Dataset()
         import_file = request.FILES['file']
         queryset = self.filter_queryset(self.get_queryset())
-        import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
+        import_resources = self.import_resources if self.import_resources else resources.modelresource_factory(
             model=queryset.model)
         file_format = Path(import_file.name).suffix.lstrip('.')
         if file_format == 'csv':
@@ -83,10 +82,11 @@ class ImportSerializerMixin:
                 '\t', ','), format='csv')
         else:
             dataset.load(import_file.read())
-        result = import_export_resources().import_data(
+        dataset.headers = import_resources().set_import_headers(dataset.headers)
+        result = import_resources().import_data(
             dataset, dry_run=True, raise_errors=True)
         if not result.has_errors():
-            import_export_resources().import_data(
+            import_resources().import_data(
                 dataset, dry_run=False)
             return JsonResponse(msg=f"导入成功！")
 
@@ -98,6 +98,7 @@ class ExportSerializerMixin:
     """
     自定义导出功能
     """
+    export_resources =None
 
     @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
@@ -108,10 +109,10 @@ class ExportSerializerMixin:
         :param kwargs:
         :return:
         """
-        queryset = self.filter_queryset(self.get_queryset())
-        import_export_resources = self.import_export_resources if self.import_export_resources else resources.modelresource_factory(
+        queryset = self.filter_queryset(self.get_queryset().filter(id__in=request.data['ids'].split(',')))
+        export_resources = self.export_resources if self.export_resources else resources.modelresource_factory(
             model=queryset.model)
-        dataset = import_export_resources().export()
+        dataset = export_resources().export(queryset)
         file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
         file_format = request.data.get('format')
         if file_format == 'json':

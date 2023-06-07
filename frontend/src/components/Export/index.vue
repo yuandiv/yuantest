@@ -13,24 +13,28 @@
     </template>
   </el-dropdown>
 </template>
-<script setup name="YExport">
+<script setup name="Export">
 const { proxy } = getCurrentInstance();
 
 const props = defineProps({
   url: { type: String, default: '' },
-  params: { type: Object, default: {} },
+  ids: { type: Object, default: {} },
   filename: { type: String, default: 'data' },
   config: { type: Object, default: {} },
 })
 
 function handleCommand(format) {
   let url = props.url
-  let params = { format: format }
-  let filename = `${props.filename}_${new Date().getTime()}.${format}`
-  let config = props.config
-  proxy.download(
-    url, params, filename, config
-  );
+  if (props.ids.length > 0) {
+    let params = { 'ids': props.ids, 'format': format }
+    let filename = `${props.filename}_${new Date().getTime()}.${format}`
+    let config = props.config
+    proxy.download(
+      url, params, filename, config
+    );
+  } else {
+    proxy.$modal.msg("请勾选需要导出的数据项！");
+  }
 }
 
 </script>

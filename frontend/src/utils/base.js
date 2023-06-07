@@ -245,14 +245,13 @@ export function handleTree(data, id, parent, children) {
 */
 export function tansParams(params) {
   let result = ''
-  for (const propName of Object.keys(params)) {
-    const value = params[propName];
-    var part = encodeURIComponent(propName) + "=";
+  for (const [key, value] of Object.entries(params)) {
+    var part = encodeURIComponent(key) + "=";
     if (value !== null && value !== "" && typeof (value) !== "undefined") {
       if (typeof value === 'object') {
         for (const key of Object.keys(value)) {
           if (value[key] !== null && value[key] !== "" && typeof (value[key]) !== 'undefined') {
-            let params = propName + '[' + key + ']';
+            let params = key + '[' + key + ']';
             var subPart = encodeURIComponent(params) + "=";
             result += subPart + encodeURIComponent(value[key]) + "&";
           }
@@ -265,6 +264,17 @@ export function tansParams(params) {
   return result
 }
 
+/**
+* Download参数处理
+* @param {*} params  参数
+*/
+export function tansDownloadParams(params) {
+  let formData = new FormData()
+  for (const [key, value] of Object.entries(params)) {
+    formData.append(key, value)
+  }
+  return formData
+}
 
 /**
  * 返回项目路径

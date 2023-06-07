@@ -112,6 +112,8 @@ const data = reactive({
         limit: 10,
     },
     rules: {
+        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+        protocol: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
         isjx: [
             { required: true, message: "字段是否解析不能为空", trigger: "blur" },

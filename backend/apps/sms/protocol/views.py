@@ -2,7 +2,6 @@
 
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from utils.tree import list2tree
 from apps.sms.models import ProtocolType
 from rest_framework.decorators import action
 from apps.sms.protocol.serializers import *
@@ -20,7 +19,8 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
-    import_export_resources = ProtocolTypeResouces
+    import_resources = ProtocolTypeResouces
+    export_resources = ProtocolTypeResouces
 
     @action(methods=['GET'],detail=False,permission_classes=[])
     def treeselect(self,request,*args,**kwargs):
@@ -40,4 +40,5 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     """
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
-    import_export_resources = ProtocolFieldResouces
+    import_resources = ProtocolFieldResouces
+    export_resources = ProtocolFieldResouces
