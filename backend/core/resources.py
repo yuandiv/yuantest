@@ -9,6 +9,9 @@ class CustomerModelResource(resources.ModelResource):
     
 
     def set_import_headers(self,headers):
+        # 获取对象中字段描述及字段
         vnames = {i.verbose_name:i.name for i in self.Meta.model._meta.fields}
-        return [vnames.get(i) for i in headers]
+        # 获取自定义字段描述及字段
+        # vnames.update({v.column_name:k for (k,v) in self.fields.items()})
+        return [vnames.get(i,i) for i in headers]
     

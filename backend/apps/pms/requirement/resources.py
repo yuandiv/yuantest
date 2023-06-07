@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget, ManyToManyWidget
+from core.resources import CustomerModelResource
+from import_export.fields import Field
+from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module, Requirement
 from apps.sys.models import Users
 
 
-class RequirementResouces(resources.ModelResource):
-    product = fields.Field(column_name='product', attribute='product',
+class RequirementResouces(CustomerModelResource):
+    product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
-    module = fields.Field(column_name='module', attribute='module',
+    module = Field(attribute='module',
                           widget=ForeignKeyWidget(Module, field='name'))
-    owner = fields.Field(column_name='owner', attribute='owner',
+    owner = Field(attribute='owner',
                          widget=ForeignKeyWidget(Users, field='name'))
 
     class Meta:

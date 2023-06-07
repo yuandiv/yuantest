@@ -1,22 +1,23 @@
 # -*- coding: utf-8 -*-
 
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget, ManyToManyWidget
+from core.resources import CustomerModelResource
+from import_export.fields import Field
+from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module, Version
 from apps.tms.models import Bug
 from apps.sys.models import Users
 
 
-class BugResouces(resources.ModelResource):
-    product = fields.Field(column_name='product', attribute='product',
+class BugResouces(CustomerModelResource):
+    product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
-    module = fields.Field(column_name='module', attribute='module',
+    module = Field(attribute='module',
                           widget=ForeignKeyWidget(Module, field='name'))
-    version = fields.Field(column_name='version', attribute='version',
+    version = Field(attribute='version',
                            widget=ForeignKeyWidget(Version, field='name'))
-    towner = fields.Field(column_name='towner', attribute='towner',
+    towner = Field(attribute='towner',
                           widget=ForeignKeyWidget(Users, field='name'))
-    downer = fields.Field(column_name='downer', attribute='downer',
+    downer = Field(attribute='downer',
                           widget=ForeignKeyWidget(Users, field='name'))
 
     class Meta:

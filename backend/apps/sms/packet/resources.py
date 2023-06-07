@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 
-from import_export import resources, fields
+from core.resources import CustomerModelResource
+from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.sms.models import PacketType, PacketField
 from apps.pms.models import Product
+from apps.sms.packet.widget import *
 
 
-class PacketTypeResouces(resources.ModelResource):
-    product = fields.Field(column_name='product', attribute='product',
+class PacketTypeResouces(CustomerModelResource):
+    product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
 
     class Meta:
@@ -17,11 +19,11 @@ class PacketTypeResouces(resources.ModelResource):
         export_order = fields
 
 
-class PacketFieldResouces(resources.ModelResource):
-    product = fields.Field(column_name='product', attribute='product',
+class PacketFieldResouces(CustomerModelResource):
+    product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
-    packet = fields.Field(column_name='packet', attribute='packet',
-                          widget=ForeignKeyWidget(PacketType, field='name'))
+    packet = Field(attribute='packet',
+                          widget=PacketTypeForeignKeyWidget(PacketType, field='name'))
 
     class Meta:
         model = PacketField

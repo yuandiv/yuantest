@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from import_export import resources
+from core.resources import CustomerModelResource
 from apps.pms.models import Product
 
 
-class ProductResouces(resources.ModelResource):
+class ProductResouces(CustomerModelResource):
     class Meta:
         model = Product
         fields = ('name', 'number', 'type', 'remark')

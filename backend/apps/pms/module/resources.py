@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 
-from import_export import resources, fields
+from core.resources import CustomerModelResource
+from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Module, Product
 from apps.sys.models import Users
 
 
-class ModuleResouces(resources.ModelResource):
-    product = fields.Field(column_name='product', attribute='product',
+class ModuleResouces(CustomerModelResource):
+    product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
-    parent = fields.Field(column_name='parent', attribute='parent',
+    parent = Field(attribute='parent',
                           widget=ForeignKeyWidget(Module, field='name'))
-    owner = fields.Field(column_name='owner', attribute='owner',
+    owner = Field(attribute='owner',
                          widget=ForeignKeyWidget(Users, field='name'))
 
     class Meta:
