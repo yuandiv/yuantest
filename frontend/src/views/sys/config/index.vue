@@ -39,7 +39,7 @@
           v-hasPermi="['sys:config:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/config/export/'" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
+        <export :url="'sys/config/export/'" :ids="ids" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:config:delete']">

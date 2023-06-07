@@ -56,7 +56,7 @@
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <export :url="'sys/user/export/'" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
+            <export :url="'sys/user/export/'" :ids="ids" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>

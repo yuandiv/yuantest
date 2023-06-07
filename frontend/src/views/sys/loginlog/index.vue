@@ -40,7 +40,8 @@
           v-hasPermi="['sys:loginlog:unlock']">解锁</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/loginlog/export/'" :filename="'operlog_data'" v-hasPermi="['sys:loginlog:export']" />
+        <export :url="'sys/loginlog/export/'" :ids="ids" :filename="'operlog_data'"
+          v-hasPermi="['sys:loginlog:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>

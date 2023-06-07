@@ -40,7 +40,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'pms/version/export/'" :filename="'version_data'" v-hasPermi="['pms:version:export']" />
+        <export :url="'pms/version/export/'" :ids="ids" :filename="'version_data'" v-hasPermi="['pms:version:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>

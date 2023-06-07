@@ -38,7 +38,7 @@
           v-hasPermi="['sys:dict:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/dict/data/export/'" :filename="'dict_data'" v-hasPermi="['sys:dict:export']" />
+        <export :url="'sys/dict/data/export/'" :ids="ids" :filename="'dict_data'" v-hasPermi="['sys:dict:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>

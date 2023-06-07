@@ -43,7 +43,8 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'pms/requirement/export/'" :filename="'requirement_data'" v-hasPermi="['pms:requirement:export']" />
+        <export :url="'pms/requirement/export/'" :ids="ids" :filename="'requirement_data'"
+          v-hasPermi="['pms:requirement:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>

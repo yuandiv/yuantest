@@ -43,7 +43,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'oms/device/export/'" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
+        <export :url="'oms/device/export/'" :ids="ids" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>

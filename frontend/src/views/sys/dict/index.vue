@@ -39,7 +39,7 @@
           v-hasPermi="['sys:dict:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/dict/type/export/'" :filename="'dict_type'" v-hasPermi="['sys:dict:export']" />
+        <export :url="'sys/dict/type/export/'" :ids="ids" :filename="'dict_type'" v-hasPermi="['sys:dict:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:dict:delete']">

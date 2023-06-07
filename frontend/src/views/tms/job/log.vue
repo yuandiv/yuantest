@@ -38,7 +38,7 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'tms/joblog/export/'" :filename="'joblog_data'" v-hasPermi="['tms:job:export']" />
+        <export :url="'tms/joblog/export/'" :ids="ids" :filename="'joblog_data'" v-hasPermi="['tms:job:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:job:delete']">删除

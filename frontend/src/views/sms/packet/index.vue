@@ -43,7 +43,8 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sms/packet/type/export/'" :filename="'packet_type'" v-hasPermi="['sms:packet:export']" />
+        <export :url="'sms/packet/type/export/'" :ids="ids" :filename="'packet_type'"
+          v-hasPermi="['sms:packet:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>

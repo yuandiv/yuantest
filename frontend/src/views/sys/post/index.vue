@@ -33,7 +33,7 @@
           v-hasPermi="['sys:post:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/post/export/'" :filename="'post_data'" v-hasPermi="['sys:post:export']" />
+        <export :url="'sys/post/export/'" :ids="ids" :filename="'post_data'" v-hasPermi="['sys:post:export']" />
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
     </el-row>
