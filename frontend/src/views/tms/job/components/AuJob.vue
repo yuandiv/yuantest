@@ -168,7 +168,7 @@ const data = reactive({
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-  },
+  }
 });
 
 const { queryParams, form, rules } = toRefs(data);
@@ -244,7 +244,39 @@ function reset() {
     status: "0",
     group: "0",
     tcs: [],
+    params: {
+      "mode": 'jx',
+      "input": {
+        "dut": {
+          "host": "",
+          "username": "",
+          "password": ""
+        },
+        "rule": {
+          "update_mode": "",
+          "rule_path": ""
+        },
+        "network": "",
+        "speed": 5000
+      },
+      "output": {
+        "dut": {
+          "host": "",
+          "username": "",
+          "password": ""
+        },
+        "output_path": "",
+        "backup_path": "",
+        "resources": "",
+        "compare": {
+          "ignore_string_case": true,
+          "ignore_order": true,
+          "report_repetition": true
+        }
+      }
+    }
   };
+  console.log(form.value)
   proxy.resetForm("addRef");
 }
 
