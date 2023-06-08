@@ -1,7 +1,9 @@
 <template>
     <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
         <el-card>
-            <component :is='currentComp' ref="caseBindRef" />
+            <keep-alive>
+                <component :is='currentComp' ref="caseBindRef" />
+            </keep-alive>
         </el-card>
         <template #footer>
             <div class="dialog-footer">

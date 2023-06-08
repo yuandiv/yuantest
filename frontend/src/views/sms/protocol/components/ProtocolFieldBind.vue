@@ -105,6 +105,9 @@ const columns = ref([
 
 const data = reactive({
     queryParams: {
+        product: undefined,
+        protocol: undefined,
+        name: undefined,
         page: 1,
         limit: 10,
     },
@@ -129,10 +132,7 @@ function handleCurrentChange(row) {
 };
 
 /** 搜索按钮操作 */
-function handleQuery(params = {}) {
-    if (params.value) {
-        queryParams.value = params.value
-    }
+function handleQuery() {
     queryParams.value.page = 1;
     getList();
 }

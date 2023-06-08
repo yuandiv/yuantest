@@ -29,12 +29,12 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="字段类型" prop="type">
-                        <el-input v-model="form.type" placeholder="请输入字段类型" />
+                        <y-select v-model="form.type" placeholder="请选择字段类型" :options="sms_field_type" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="字段长度" prop="length">
-                        <el-input v-model="form.length" placeholder="请输入字段长度" />
+                        <el-input-number v-model="form.length" placeholder="请输入字段长度" />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -68,7 +68,8 @@ import { listProduct } from "@/api/pms/product";
 import { listPacketType } from "@/api/sms/packet/type";
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_normal_disable, sms_field_type } = proxy.useDict("sys_normal_disable", "sms_field_type");
+
 
 const emit = defineEmits(['submited', 'close'])
 

@@ -89,7 +89,8 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.params" type="textarea" placeholder='请输入执行参数，如：{"path":"XXXX"}' />
+            <json-editor v-model="form.params" />
+            <!-- <el-input v-model="form.params" type="textarea" placeholder='请输入执行参数，如：{"path":"XXXX"}' /> -->
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -129,6 +130,7 @@ import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
+import JsonEditor from "@/components/JsonEditor";
 
 const { proxy } = getCurrentInstance();
 const { tms_job_group, tms_job_type } = proxy.useDict(

@@ -21,10 +21,10 @@ class TestCaseImportResouces(CustomerModelResource):
     rule = Field(attribute='rule', column_name='样本规则')
 
     def import_row(self, row, instance, **kwargs):
-        step = row['steps'].split('\n')[0:-1]
-        exp = row['预期结果'].split('\n')[0:-1]
-        pcap = row['样本数据'].split('\n')[0:-1] if row['样本数据'] else None
-        rule = row['样本规则'].split('\n')[0:-1] if row['样本规则'] else None
+        step = [i for i in row['steps'].split('\n') if(i != '')]
+        exp = [i for i in row['预期结果'].split('\n') if(i != '')]
+        pcap = [i for i in row['样本数据'].split('\n') if(i != '')] if row['样本数据'] else None
+        rule = [i for i in row['样本规则'].split('\n') if(i != '')] if row['样本规则'] else None
         if(pcap and rule):
             row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i], 'pcap': pcap[i], 'rule': rule[i] }
                             for i in range(0, len(step))]

@@ -5,8 +5,8 @@
             <el-form-item label="产品名称" prop="product">
                 <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
             </el-form-item>
-            <el-form-item label="报文名称" prop="parent">
-                <y-select v-model="queryParams.parent" placeholder="请选择报文名称" :getOptions="listPacketType"
+            <el-form-item label="报文名称" prop="packet">
+                <y-select v-model="queryParams.packet" placeholder="请选择报文名称" :getOptions="listPacketType"
                     :params="queryParams" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
@@ -82,7 +82,9 @@ const columns = ref([
 
 const data = reactive({
     queryParams: {
-        parent: undefined,
+        product: undefined,
+        packet: undefined,
+        name: undefined,
         page: 1,
         limit: 10,
     },
@@ -107,10 +109,7 @@ function handleCurrentChange(row) {
 };
 
 /** 搜索按钮操作 */
-function handleQuery(params = {}) {
-    if (params.value) {
-        queryParams.value = params.value
-    }
+function handleQuery() {
     queryParams.value.page = 1;
     getList();
 }
