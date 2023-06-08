@@ -20,20 +20,22 @@ def datetimeA_to_datetimeB(k:str,datetime_A='%Y-%m-%d %H:%M:%S (utc)',datetime_B
     return datetime.datetime.strptime(k,datetime_A).__format__(datetime_B)
 
 def time2int(k:str):
-    time_formats = [
-        '%a, %d %b %Y %H:%M:%S %z (CST)',
-        '%a, %d %b %Y %H:%M:%S GMT',
-        '%Y-%m-%d %H:%M:%S (UTC)',
-        '(0)%b %d, %Y %H:%M:%S.000000000 UTC',
-        '(0)%b %d, %Y %H:%M:%S.000000000 %Z',
-        '%b %d, %Y %H:%M:%S.000000000 %Z',
-        '%a, %d %b, %Y %H:%M:%S %z',
-        '%Y-%m-%d %H:%M:%S'
-    ]
-    for tf in time_formats:
-        try:
-            return int(time.mktime(time.strptime(k,tf)))
-        except OverflowError: # 1970 8:00 之前的事件转换时会抛出OverflowError异常
-            return 0
-        except:
-            continue
+    if(isinstance(k,str)):
+        time_formats = [
+            '%a, %d %b %Y %H:%M:%S %z (CST)',
+            '%a, %d %b %Y %H:%M:%S GMT',
+            '%Y-%m-%d %H:%M:%S (UTC)',
+            '(0)%b %d, %Y %H:%M:%S.000000000 UTC',
+            '(0)%b %d, %Y %H:%M:%S.000000000 %Z',
+            '%b %d, %Y %H:%M:%S.000000000 %Z',
+            '%a, %d %b, %Y %H:%M:%S %z',
+            '%Y-%m-%d %H:%M:%S'
+        ]
+        for tf in time_formats:
+            try:
+                return int(time.mktime(time.strptime(k,tf)))
+            except OverflowError: # 1970 8:00 之前的事件转换时会抛出OverflowError异常
+                return 0
+            except:
+                continue
+    return k

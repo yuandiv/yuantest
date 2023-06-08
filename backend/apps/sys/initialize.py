@@ -2579,10 +2579,138 @@ class Initialize(CoreInitialize):
 
     def init_dict_sms(self):
         dict_type = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "字段类型",
+                "type": "sms_field_type",
+                "remark": "字段类型"
+            },
         ]
         dict_data = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 1,
+                "label": "BIGINT",
+                "value": "BIGINT",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "BIGINT"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 2,
+                "label": "BOOLEAN",
+                "value": "BOOLEAN",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "BOOLEAN"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 3,
+                "label": "FLOAT",
+                "value": "FLOAT",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "FLOAT"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 4,
+                "label": "INT",
+                "value": "INT",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "INT"
+            },    
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 5,
+                "label": "IPV4",
+                "value": "IPV4",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "IPV4"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 6,
+                "label": "IPV6",
+                "value": "IPV6",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "IPV6"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 7,
+                "label": "TIMESTAMP",
+                "value": "TIMESTAMP",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "TIMESTAMP"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sms_field_type",
+                "sort": 8,
+                "label": "VARCHAR",
+                "value": "VARCHAR",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "VARCHAR"
+            }  
         ]
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")

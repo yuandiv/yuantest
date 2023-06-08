@@ -13,6 +13,15 @@ CHAR_SET = ("2", "3", "4", "5",
             "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V",
             "W", "X", "Y", "Z")
 
+def literal_eval(k:str):
+    """
+    将字符串转换为Python对象
+    """
+    try:
+        return ast.literal_eval(k)
+    except Exception as e:
+        return (k)
+
 def list_str2int(k:list):
     """
     将列表中的字符串型数值，转换为整型数值
@@ -56,13 +65,13 @@ def format_scientific(k:str):
             k = int(float(k))
     return k
 
-def format_digit(k:str, is_int=True,is_fhex=True):
+def format_digit(k:str, is_fhex=True):
     """
     格式化数值型值
     """
     if(isinstance(k,list)):
-        k = list(map(lambda x: format_digit(x,is_int,is_fhex)))
-    elif(isinstance(k,str) and is_int):
+        k = list(map(lambda x: format_digit(x,is_fhex)))
+    elif(isinstance(k,str)):
         if(k.strip(' ').isdigit()):
             k = int(k)
         elif(re.match(r'^\w+:\w+:\w+:\w+:\w+:\w+:$',k)):
@@ -74,24 +83,43 @@ def format_digit(k:str, is_int=True,is_fhex=True):
         k = hexstr2oct(k,is_fhex)
     return k
 
-def format_float(k:str,is_float=True):
+def format_float(k):
     """
     将浮点型数值转换为整型数值
     """
     if(isinstance(k,list)):
-        k = list(map(lambda x: format_digit(x,is_float),k))
-    if is_float:
+        k = list(map(lambda x: format_digit(x),k))
+    if(isinstance(k,str)):
         k = float(k) if '.' in k else int(k)
     return k
 
-def literal_eval(k:str):
+def format_float64(k:np.float64):
     """
-    将字符串转换为Python对象
+    格式化 float64 类型
     """
-    try:
-        return ast.literal_eval(k)
-    except Exception as e:
-        return (k)
+    if(isinstance(k,np.float64)):
+        if k == 0:
+            k = int(k)
+        d = np.fmod(k,int(k))
+        if(not np.isnan(d)):
+            if(d==0):
+                k = int(k)
+    return k
+
+def format_str(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=False,is_float=False):
+    """
+    处理任意字符串类型
+    """
+    if(isinstance(k,str)):
+        k = k.strip(' ')
+        if(',' in k):
+            k = [str(hexstr2oct(x,is_fhex)) for x in k.split(',')]
+            if(not is_split):
+                k = ','.join(k)
+        k = format_scientific(k)
+        k = format_digit(k) if(is_int) else k
+        k = format_float(k) if(is_float) else k
+        k = time2int(k) if(is_timestamp) else k
 
 def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=False,is_float=False):
     """
@@ -108,21 +136,7 @@ def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=Fals
     """
     if(isinstance(k,list)):
         k = list(map(lambda x: format_value(x,is_split,is_fhex,is_int,is_timestamp,is_float)))
-    elif(isinstance(k,np.float64)):
-        if k == 0:
-            k = int(k)
-        d = np.fmod(k,int(k))
-        if(not np.isnan(d)):
-            if(d==0):
-                k = int(k)
-    elif(isinstance(k,str)):
-        k = k.strip(' ')
-        if(',' in k):
-            k = [str(hexstr2oct(x,is_fhex)) for x in k.split(',')]
-            if(not is_split):
-                k = ','.join(k)
-        k = format_scientific(k) if(isinstance(k,str)) else k
-        k = format_digit(k,is_int) if(isinstance(k,str)) else k
-        k = format_float(k,is_float) if(isinstance(k,str)) else k
-        k = time2int(k) if(isinstance(k,str) and is_timestamp) else k
+    else:
+        k = format_float64(k)
+        k = format_str(k,is_split,is_fhex,is_int,is_timestamp,is_float)
     return k
