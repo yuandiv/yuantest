@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import re
 import json
 import time
 from datetime import datetime
@@ -10,6 +9,7 @@ from deepdiff import DeepDiff
 from jsonpath import jsonpath
 import pandas as pd
 import traceback
+from utils.string import *
 
 STATUS={
     "norun":"0",
@@ -22,12 +22,21 @@ STATUS={
     "stopped":"7",
 }
 
-RESULT={
-    "success":"0",
-    "failed":"1",
-    "block":"2",
-    "ignore":"3",
-}
+class Status:
+    NORUN = '0' # 未执行
+    INIT = '1' # 初始化
+    RUNNIG = '2' # 执行中
+    SUCCESS ='3' # 执行成功
+    FAILED = '4' # 执行失败
+    BLOCK = '5' # 执行阻塞
+    PAUSED = '6' # 暂停执行
+    STOPPED = '7' # 停止执行
+
+class Result:
+    SUCCESS = '0' # 结果成功
+    FAILED = '1' # 结果失败
+    BLOCK = '2' # 结果阻塞
+    IGNORE = '3' # 结果忽略
 
 class CoreTest():
     def __init__(self, instance) -> None:
@@ -36,9 +45,8 @@ class CoreTest():
         self.sr=SSH(**jsonpath(self.params,'$..dut')[0])
         # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
         self.sc=SSH(**jsonpath(self.params,'$..dut')[1])
-
         # 资源文件路径
-        self.resources = instance.resource
+        self.resources = jsonpath(self.params,'$..resources')[0]
         # 任务日志信息
         self.JOBLOG = ''
         # 用例日志信息
@@ -65,7 +73,7 @@ class CoreTest():
     def get_content_offline(self,pcap):
         resources = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
         for file in self.sc.ll(resources):
-            if(file.endwith('.json')):
+            if(file.endswith('.json')):
                 try:
                     log_file = Path(resources).joinpath(file).as_posix()
                     contnet = self.sc.read_file(log_file)
@@ -88,13 +96,13 @@ class CoreTest():
         actual = self.get_actual(step)
         return actual
 
-    def handle_expect(self, step,is_split=False,is_fhex=True,is_lower=False,is_upper=False,is_int=False,is_timestamp=False,is_float=True):
-        expect = step['exp']
+    def handle_expect(self, step,is_split=False,is_fhex=True,is_int=False,is_timestamp=False,is_float=True):
+        expect = literal_eval(step['exp'])
         ftype = step['binding']['type']
         is_int = True if(ftype in ['INT','BIGINT','BOOLEAN']) else False
         is_timestamp = True if(ftype in ['TIMESTAMP']) else False
         is_float = True if(ftype in ['FLOAT']) else False
-        expect = list(map(lambda x: format_value(x,is_split,is_fhex,is_lower,is_upper,is_int,is_timestamp,is_float),expect))
+        expect = list(map(lambda x: format_value(x,is_split,is_fhex,is_int,is_timestamp,is_float),expect))
         return expect
 
     def step_test(self, case, step, timeout=30, times=1000):
@@ -148,14 +156,15 @@ class CoreTest():
             expect = self.handle_expect(step)
             if diff:=DeepDiff(expect,actual,**compare):
                 self.CASELOG = self.CASELOG + str(diff)
-                step['result'] = RESULT["failed"]
+                step['result'] = Result.FAILED
             else:
-                step['result'] = RESULT["success"]
+                step['result'] = Result.SUCCESS
         except:
-            step["result"]=RESULT["block"]
+            step["result"]= Result.BLOCK
             self.CASELOG = self.CASELOG + traceback.format_exc()
         finally:
             step['actual'] = actual
+        return step
             
     def run_step(self,step):
         # 测试模式，默认为pbp。pbp表示逐包测试，mix表示混杂测试，link表示

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import re
+import ast
 import hashlib
 import random
 import numpy as np
@@ -51,13 +52,13 @@ def format_scientific(k:str):
     :return: 整型值
     """
     if(isinstance(k,str)):
-        if(re.match(r'^\d+\.\d+e\+\d+$'),k,re.I):
+        if(re.match(r'^\d+\.\d+e\+\d+$',k,re.I)):
             k = int(float(k))
     return k
 
 def format_digit(k:str, is_int=True,is_fhex=True):
     """
-    
+    格式化数值型值
     """
     if(isinstance(k,list)):
         k = list(map(lambda x: format_digit(x,is_int,is_fhex)))
@@ -82,6 +83,15 @@ def format_float(k:str,is_float=True):
     if is_float:
         k = float(k) if '.' in k else int(k)
     return k
+
+def literal_eval(k:str):
+    """
+    将字符串转换为Python对象
+    """
+    try:
+        return ast.literal_eval(k)
+    except Exception as e:
+        return (k)
 
 def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=False,is_float=False):
     """
@@ -114,5 +124,5 @@ def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=Fals
         k = format_scientific(k) if(isinstance(k,str)) else k
         k = format_digit(k,is_int) if(isinstance(k,str)) else k
         k = format_float(k,is_float) if(isinstance(k,str)) else k
-        k = time2int(k,is_timestamp) if(isinstance(k,str)) else k
+        k = time2int(k) if(isinstance(k,str) and is_timestamp) else k
     return k

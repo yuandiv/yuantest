@@ -3,7 +3,7 @@
 import json
 from datetime import datetime
 from .operate import Operate
-from .core_test import CoreTest,STATUS,RESULT
+from .core_test import CoreTest,Status,Result
 from .cron import RichCronTigger
 from apps.tms.models import Job
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -31,44 +31,43 @@ class Runner(Operate):
             if (job):
                 i = 0
                 for tc in tcs:
-                    case_status = STATUS['running']
+                    # 用例步骤失败数
+                    sfcount = 0
+                    # 用例步骤阻塞数
+                    sbcount = 0
                     try:
                         # 更新用例执行状态
-                        self.update_log(tc, status=STATUS['success'],
+                        self.update_log(tc, status=Status.SUCCESS,
                                         run_time=datetime.now())
                         # 支持步骤级自动化执行
                         steps=tc.steps
-                        # 用例步骤失败数
-                        sfcount = 0
-                        # 用例步骤阻塞数
-                        sbcount = 0
                         for k,v in enumerate(steps):
                             step = job.run_step(v)
                             tc.steps[k]=step
                             # 步骤执行完成后，立即更新用例状态
                             self.update_log(tc,steps=steps,detail=job.CASELOG)
                             # 统计失败级阻塞步骤数量
-                            sfcount = sfcount + 1 if(step['result'] == RESULT['failed']) else sfcount
-                            sbcount = sbcount + 1 if(step['result'] == RESULT['block']) else sbcount
+                            sfcount = sfcount + 1 if(step['result'] == Result.FAILED) else sfcount
+                            sbcount = sbcount + 1 if(step['result'] == Result.BLOCK) else sbcount
+                        
+                    except Exception as ex:
+                        self.update_log(tc,status=Status.BLOCK,detail=job.CASELOG + str(ex),finished=datetime.now())
+                    finally:
                         # 更新任务进度
                         i += 1
                         percentage = (i/len(tcs))*100
                         self.update_job(percentage=percentage)
-                    except Exception as e:
-                        self.update_log(tc,status=STATUS['block'],finished=datetime.now())
-                    finally:
-                        status = tc.status
-                        status = STATUS['failed'] if(sfcount>0) else status
-                        status = STATUS['block'] if(sbcount>0) else status
-                        status = STATUS['success'] if(sfcount+sbcount>0) else status
-                        self.update_log(tc, status=status, finished=datetime.now())
+                    status = tc.status
+                    status = Status.FAILED if(sfcount>0) else status
+                    status = Status.BLOCK if(sbcount>0) else status
+                    status = Status.SUCCESS if((sfcount+sbcount)==0) else status
+                    self.update_log(tc, status=status, finished=datetime.now())
+                self.update_job(status=Status.SUCCESS, finished=datetime.now())
             else:
-                self.update_job(status=STATUS['failed'],finished=datetime.now())
+                self.update_job(status=Status.FAILED,finished=datetime.now())
         except Exception as e:
-            self.update_job(status=STATUS['block'], finished=datetime.now())
+            self.update_job(status=Status.BLOCK, finished=datetime.now())
             self.__sched.shutdown()
-        else:
-            self.update_job(status=STATUS['success'], finished=datetime.now())
 
     def autotest(self):
         try:
@@ -78,11 +77,11 @@ class Runner(Operate):
             self.__sched.add_job(func=self.run_job,
                                  trigger=trigger, id=str(self.instance.id))
         except Exception as e:
-            self.update_job(status=STATUS['block'], finished=datetime.now())
+            self.update_job(status=Status.BLOCK, finished=datetime.now())
 
     def strat(self):
         """任务执行"""
-        self.update_job(status=STATUS['running'], percentage=0,
+        self.update_job(status=Status.RUNNIG, percentage=0,
                         run_time=datetime.now(), finished=None)
         if (self.instance.type == '0'):
             # 手工任务
@@ -94,7 +93,7 @@ class Runner(Operate):
     def stop(self):
         """停止执行"""
         if (self.instance.type == '0'):
-            self.update_job(status=STATUS['stopped'], finished=datetime.now())
+            self.update_job(status=Status.STOPPED, finished=datetime.now())
         else:
             return self.__sched.shutdown(wait=True)
 

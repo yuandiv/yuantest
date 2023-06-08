@@ -6,13 +6,15 @@ from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
 from apps.sys.models import Users
+from apps.tms.testcase.widget import *
+import json
 
 
 class TestCaseImportResouces(CustomerModelResource):
     product = Field(attribute='product',
                            widget=ForeignKeyWidget(Product, field='name'))
     module = Field(attribute='module',
-                          widget=ForeignKeyWidget(Module, field='name'))
+                          widget=ModuleForeignKeyWidget(Module, field='name'))
     step = Field(attribute='step', column_name='操作步骤')
     exp = Field(attribute='exp', column_name='预期结果')
     pcap = Field(attribute='pcap', column_name='样本数据')
@@ -21,12 +23,19 @@ class TestCaseImportResouces(CustomerModelResource):
     def import_row(self, row, instance, **kwargs):
         step = row['steps'].split('\n')[0:-1]
         exp = row['预期结果'].split('\n')[0:-1]
-        pcap = row['样本数据'].split('\n')[0:-1]
-        rule = row['样本规则'].split('\n')[0:-1]
-        row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i], 'pcap': pcap[i], 'rule': rule[i] }
-                        for i in range(0, len(step))]
+        pcap = row['样本数据'].split('\n')[0:-1] if row['样本数据'] else None
+        rule = row['样本规则'].split('\n')[0:-1] if row['样本规则'] else None
+        if(pcap and rule):
+            row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i], 'pcap': pcap[i], 'rule': rule[i] }
+                            for i in range(0, len(step))]
+        elif(pcap):
+            row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i], 'pcap': pcap[i]}
+                            for i in range(0, len(step))]
+        else:
+            row['steps'] = [{'id': i+1, 'step': step[i], 'exp': exp[i]}
+                            for i in range(0, len(step))]
         # widgets采用json.loads()方法以字符串形式加载该字段内容
-        row['steps'] = str(row['steps']).replace("'", "\"")
+        row['steps'] = json.dumps(row['steps'])
         row.pop('预期结果')
         row.pop('样本数据')
         row.pop('样本规则')
