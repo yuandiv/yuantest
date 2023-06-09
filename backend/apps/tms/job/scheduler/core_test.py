@@ -154,8 +154,9 @@ class CoreTest():
         try:
             actual = self.handle_actual(step)
             expect = self.handle_expect(step)
-            if diff:=DeepDiff(expect,actual,**compare):
-                self.CASELOG = self.CASELOG + str(diff)
+            if diff:=DeepDiff(expect, actual, **compare):
+                diff_str = str(diff).replace('old_','期望值：').replace('new_','实际值：').replace('iterable_item_removed','实际值缺失：').replace('iterable_item_added','实际值新增：')
+                step['detail'] = diff_str
                 step['result'] = Result.FAILED
             else:
                 step['result'] = Result.SUCCESS

@@ -61,9 +61,10 @@ def hexstr2oct(k: str, is_fhex=True):
     """
     带有0x的十六进制字符串转十进制
     """
-    if (k.startswith('0x')):
-        if (is_fhex):
-            k = int(k, 16)
+    if(isinstance(k,str)):
+        if ( k.startswith('0x')):
+            if (is_fhex):
+                k = int(k, 16)
     return k
 
 def oct2hex(k: str):

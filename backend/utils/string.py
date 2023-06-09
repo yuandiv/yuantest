@@ -135,7 +135,7 @@ def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=Fals
     :return:
     """
     if(isinstance(k,list)):
-        k = list(map(lambda x: format_value(x,is_split,is_fhex,is_int,is_timestamp,is_float)))
+        k = list(map(lambda x: format_value(x,is_split,is_fhex,is_int,is_timestamp,is_float),k))
     else:
         k = format_float64(k)
         k = format_str(k,is_split,is_fhex,is_int,is_timestamp,is_float)

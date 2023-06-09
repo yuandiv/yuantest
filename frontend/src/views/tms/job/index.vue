@@ -102,7 +102,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="250">
+      <el-table-column label="操作" fixed="right" align="center" width="280">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -133,6 +133,10 @@
               v-hasPermi="['tms:job:log']">
             </el-button>
           </el-tooltip>
+          <el-tooltip v-if="scope.row.type === '1'" content="日志" placement="top">
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
+              v-hasPermi="['tms:job:log']"></el-button>
+          </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
               v-hasPermi="['tms:job:delete']"></el-button>
@@ -149,6 +153,13 @@
     <au-job :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getJob" :addMethod="addJob"
       :updateMethod="updateJob" @submited="submited" @close="open = false">
     </au-job>
+
+    <!-- 用例日志详情展示 -->
+    <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
+      <el-form :model="form" label-width="100px">
+        <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail" type="textarea" />
+      </el-form>
+    </el-dialog>
   </div>
 </template>
 
@@ -170,6 +181,7 @@ const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
 const open = ref(false);
+const openLog = ref(false);
 const title = ref("");
 const total = ref(0);
 const loading = ref(true);
@@ -203,7 +215,7 @@ const data = reactive({
   },
 });
 
-const { queryParams } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
 
 /** 查询执行日志列表 */
@@ -333,6 +345,12 @@ function handleHistory(row) {
     });
   }
 };
+
+/** 详细日志按钮操作 */
+function handleJobLog(row) {
+  openLog.value = true;
+  form.value = row;
+}
 
 /** 添加/修改对象后触发事件 */
 function submited() {

@@ -8,13 +8,13 @@
                             <el-table-column label="序号" prop="id" />
                             <el-table-column label="步骤" prop="step" />
                             <el-table-column label="预期值" prop="exp" />
-                            <el-table-column label="版本" prop="version" />
+                            <el-table-column label="实际值" prop="actual" />
                             <el-table-column label="测试结果" prop="result">
                                 <template #default="scope">
                                     <dict-tag :options="tms_tc_result" :value="scope.row.result" />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="实际值" prop="actual" />
+                            <el-table-column label="详细日志" prop="detail" />
                         </el-table>
                     </div>
                 </template>

@@ -277,7 +277,6 @@ function reset() {
       }
     }
   };
-  console.log(form.value)
   proxy.resetForm("addRef");
 }
 

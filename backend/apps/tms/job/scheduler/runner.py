@@ -34,8 +34,10 @@ class Runner(Operate):
                     # 用例步骤失败数
                     sfcount = 0
                     # 用例步骤阻塞数
-                    sbcount = 0
+                    sbcount = 0     
                     try:
+                        # 清空用例执行日志信息
+                        job.CASELOG = ''
                         # 更新用例执行状态
                         self.update_log(tc, status=Status.SUCCESS,
                                         run_time=datetime.now())

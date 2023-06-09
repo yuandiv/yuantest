@@ -147,7 +147,7 @@
     </analysis>
 
     <!-- 用例日志详情展示 -->
-    <el-dialog title="执行日志" v-model="open" width="1000px" @close="open = false" append-to-body>
+    <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
       <el-form :model="form" label-width="100px">
         <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail" type="textarea" />
       </el-form>
@@ -179,7 +179,7 @@ const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
 
 const id = ref(null);
 const ids = ref([]);
-const open = ref(false);
+const openLog = ref(false);
 const openManual = ref(false);
 const openHistory = ref(false);
 const openAnalysis = ref(false);
@@ -300,7 +300,7 @@ function handleHistory(row) {
 
 /** 详细按钮操作 */
 function handleJobLog(row) {
-  open.value = true;
+  openLog.value = true;
   form.value = row;
 }
 
