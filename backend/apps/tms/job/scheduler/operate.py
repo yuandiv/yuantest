@@ -6,9 +6,10 @@ from .core_init import CoreInit
 
 
 class Operate(CoreInit):
-    def __init__(self, instance: object, job_execution: str = None) -> None:
+    def __init__(self, instance: object) -> None:
         self.instance = instance
-        self.job_execution = job_execution if job_execution else self.init_execution()
+        self.job_execution = self.init_execution()
+        self.init_log()
 
     def init_log(self):
         """新增用例日志"""

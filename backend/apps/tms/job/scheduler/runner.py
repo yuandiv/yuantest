@@ -18,11 +18,9 @@ class Runner(Operate):
         register_events(self.__sched)
         self.__sched.start()
         self.__jobstore = None
-        if (isinstance(data, list)):
-            data = data[0]
+        data = data[0] if (isinstance(data, list)) else data
         if (data):
             self.instance = Job.objects.filter(id__in=data.split(',')).first()
-            super().__init__(self.instance)
 
     def run_job(self):
         tcs = self.instance.tcs.all()
@@ -87,7 +85,7 @@ class Runner(Operate):
                         run_time=datetime.now(), finished=None)
         if (self.instance.type == '0'):
             # 手工任务
-            self.init_log()
+            super().__init__(self.instance)
         else:
             # 自动化任务
             self.autotest()
