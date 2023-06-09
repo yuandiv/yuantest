@@ -54,7 +54,7 @@ class CoreTest():
 
     def get_proto(self,step):
         pcap = step['pcap']
-        proto = step['binding']['protocol']['value'].lower()
+        proto = step['binding'][0]['protocol']['value'].lower()
         parent_path = Path(pcap).parent.name.lower()
         proto_dict = {
             "x509cer":"x509",
@@ -85,7 +85,7 @@ class CoreTest():
 
     def get_actual(self,step):
         pcap = step['pcap']
-        field = step['binding']['name']
+        field = step['binding'][0]['name']
 
         def get_field(x):
             return x.get(field)
@@ -98,7 +98,7 @@ class CoreTest():
 
     def handle_expect(self, step,is_split=False,is_fhex=True,is_int=False,is_timestamp=False,is_float=True):
         expect = literal_eval(step['exp'])
-        ftype = step['binding']['type']
+        ftype = step['binding'][0]['type']
         is_int = True if(ftype in ['INT','BIGINT','BOOLEAN']) else False
         is_timestamp = True if(ftype in ['TIMESTAMP']) else False
         is_float = True if(ftype in ['FLOAT']) else False

@@ -26,12 +26,8 @@
 
         <!--对象列表-->
         <el-table ref="bindTableRef" v-loading="loading" row-key="id" :data="fieldList"
-            @current-change="handleCurrentChange" border highlight-current-row>
-            <el-table-column width="50" align="center">
-                <template #default="scope">
-                    <el-radio :label="scope.row.name" v-model="radioId">{{ '' }}</el-radio>
-                </template>
-            </el-table-column>
+            @selection-change="handleSelectionChange" border highlight-current-row>
+            <el-table-column type="selection" width="50" align="center" reserve-selection />
             <el-table-column label="序号" width="100" align="center" type="index">
                 <template #default="scope">
                     {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
@@ -81,8 +77,7 @@ const { sys_yes_no } = proxy.useDict(
     "sys_yes_no",
 );
 
-const currentRow = ref(null);
-const radioId = ref(null)
+const binding = ref([]);
 const loading = ref(false);
 const showSearch = ref(false);
 const total = ref(0);
@@ -126,9 +121,8 @@ function getList() {
 };
 
 /** 多选框选中数据 */
-function handleCurrentChange(row) {
-    currentRow.value = row
-    radioId.value = row.id
+function handleSelectionChange(selection) {
+    binding.value = selection.map((item) => item);
 };
 
 /** 搜索按钮操作 */
@@ -147,7 +141,7 @@ function resetQuery() {
 /** Expose方法 */
 defineExpose({
     handleQuery,
-    currentRow,
+    binding,
 });
 
 </script>
