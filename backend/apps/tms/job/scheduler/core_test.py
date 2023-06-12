@@ -40,7 +40,7 @@ class Result:
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.params = json.loads(instance.params)
+        self.params = instance.params 
          # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
         self.sr=SSH(**jsonpath(self.params,'$..dut')[0])
         # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等

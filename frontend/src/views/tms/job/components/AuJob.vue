@@ -68,7 +68,7 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.script" placeholder="请输入调用目标脚本" />
+            <el-input v-model="form.script" placeholder="请输入脚本内容或路径" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -79,7 +79,37 @@
                 <el-tooltip placement="top">
                   <template #content>
                     <div>
-                      执行参数示例：{"ppath":"XXXX"}
+                      任务参数示例: {
+                      "mode": 'jx',
+                      "input": {
+                      "dut": {
+                      "host": "",
+                      "username": "",
+                      "password": ""
+                      },
+                      "rule": {
+                      "update_mode": "",
+                      "rule_path": ""
+                      },
+                      "network": "",
+                      "speed": 5000
+                      },
+                      "output": {
+                      "dut": {
+                      "host": "",
+                      "username": "",
+                      "password": ""
+                      },
+                      "output_path": "",
+                      "backup_path": "",
+                      "resources": "",
+                      "compare": {
+                      "ignore_string_case": true,
+                      "ignore_order": true,
+                      "report_repetition": true
+                      }
+                      }
+                      }
                       <br />参数说明：参数请采用JSON格式
                     </div>
                   </template>
@@ -89,8 +119,7 @@
                 </el-tooltip>
               </span>
             </template>
-            <vue-json-pretty :editable="true" :show-line="true" :deep="4" editable-trigger="click"
-              v-model:data="form.params" />
+            <el-input v-model="form.params" :rows="10" type="textarea" placeholder="请输入参数信息" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -130,8 +159,6 @@ import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
-import VueJsonPretty from 'vue-json-pretty';
-import 'vue-json-pretty/lib/styles.css';
 
 const { proxy } = getCurrentInstance();
 const { tms_job_group, tms_job_type } = proxy.useDict(
@@ -244,38 +271,7 @@ function reset() {
     type: "0",
     status: "0",
     group: "0",
-    tcs: [],
-    params: {
-      "mode": 'jx',
-      "input": {
-        "dut": {
-          "host": "",
-          "username": "",
-          "password": ""
-        },
-        "rule": {
-          "update_mode": "",
-          "rule_path": ""
-        },
-        "network": "",
-        "speed": 5000
-      },
-      "output": {
-        "dut": {
-          "host": "",
-          "username": "",
-          "password": ""
-        },
-        "output_path": "",
-        "backup_path": "",
-        "resources": "",
-        "compare": {
-          "ignore_string_case": true,
-          "ignore_order": true,
-          "report_repetition": true
-        }
-      }
-    }
+    tcs: []
   };
   proxy.resetForm("addRef");
 }

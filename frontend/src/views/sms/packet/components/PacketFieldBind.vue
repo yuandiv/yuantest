@@ -81,7 +81,7 @@ const data = reactive({
         packet: undefined,
         name: undefined,
         page: 1,
-        limit: 10,
+        limit: 10
     },
 });
 

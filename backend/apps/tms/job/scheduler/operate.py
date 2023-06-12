@@ -6,10 +6,9 @@ from .core_init import CoreInit
 
 
 class Operate(CoreInit):
-    def __init__(self, instance: object) -> None:
+    def __init__(self, instance: object,job_execution_id:str=None) -> None:
         self.instance = instance
-        self.job_execution = self.init_execution()
-        self.init_log()
+        self.job_execution_id = job_execution_id if job_execution_id else self.init_execution(self.instance.id)
 
     def init_log(self):
         """新增用例日志"""
@@ -19,7 +18,7 @@ class Operate(CoreInit):
             joblog_data = {
                 "testcase_id": tc.id,
                 "job_id": self.instance.id,
-                "job_execution_id": self.job_execution,
+                "job_execution_id": self.job_execution_id,
                 "product_id": tc.product_id,
                 "module_id": tc.module_id,
                 "number": tc.number,

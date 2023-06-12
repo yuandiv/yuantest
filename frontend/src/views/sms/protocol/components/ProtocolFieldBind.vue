@@ -104,7 +104,7 @@ const data = reactive({
         protocol: undefined,
         name: undefined,
         page: 1,
-        limit: 10,
+        limit: 10
     },
 });
 

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import json
+import traceback
 from datetime import datetime
 from .operate import Operate
 from .core_test import CoreTest,Status,Result
@@ -52,21 +53,23 @@ class Runner(Operate):
                         
                     except Exception as ex:
                         self.update_log(tc,status=Status.BLOCK,detail=job.CASELOG + str(ex),finished=datetime.now())
+                    else:
+                        status = tc.status
+                        status = Status.FAILED if(sfcount>0) else status
+                        status = Status.BLOCK if(sbcount>0) else status
+                        status = Status.SUCCESS if((sfcount+sbcount)==0) else status
+                        self.update_log(tc, status=status, finished=datetime.now())
                     finally:
                         # 更新任务进度
                         i += 1
                         percentage = (i/len(tcs))*100
                         self.update_job(percentage=percentage)
-                    status = tc.status
-                    status = Status.FAILED if(sfcount>0) else status
-                    status = Status.BLOCK if(sbcount>0) else status
-                    status = Status.SUCCESS if((sfcount+sbcount)==0) else status
-                    self.update_log(tc, status=status, finished=datetime.now())
+                    
                 self.update_job(status=Status.SUCCESS, finished=datetime.now())
             else:
                 self.update_job(status=Status.FAILED,finished=datetime.now())
         except Exception as e:
-            self.update_job(status=Status.BLOCK, finished=datetime.now())
+            self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
             self.__sched.shutdown()
 
     def autotest(self):
@@ -85,7 +88,7 @@ class Runner(Operate):
                         run_time=datetime.now(), finished=None)
         if (self.instance.type == '0'):
             # 手工任务
-            super().__init__(self.instance)
+            self.init_log()
         else:
             # 自动化任务
             self.autotest()
