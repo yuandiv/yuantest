@@ -189,7 +189,7 @@ class ManyWritableRelatedField(Field):
 class BaseNameWritableRelatedField(WritableRelatedField):
     def to_representation(self, value):
         return {
-            'value': value.id,
+            'value': str(value.id),
             'label': value.name
         }
 
@@ -197,7 +197,7 @@ class BaseNameWritableRelatedField(WritableRelatedField):
 class UserNameWritableRelatedField(WritableRelatedField):
     def to_representation(self, value):
         return {
-            'value': value.id,
+            'value': str(value.id),
             'label': value.name + "(" + value.username + ")"
         }
 
@@ -205,6 +205,6 @@ class UserNameWritableRelatedField(WritableRelatedField):
 class IPNameWritableRelatedField(WritableRelatedField):
     def to_representation(self, value):
         return {
-            'value': value.id,
+            'value': str(value.id),
             'label': value.name + "(" + value.ip + ")"
         }

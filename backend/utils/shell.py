@@ -4,8 +4,7 @@ import time
 import logging
 import paramiko
 import subprocess
-from pathlib import Path 
-
+from pathlib import Path
 # 远程模式
 class SSH:
     def __init__(self, host, username, password, port=22) -> None:
@@ -69,10 +68,13 @@ class SSH:
     def download(self, localpath, remotepath):
         self.sftp.get(remotepath=remotepath, localpath=localpath)
 
-    def read_file(self, file=None):
+    def read_file(self, file=None,mode='content'):
         content = ''
-        with self.sftp.open(file,'rb') as f:
-            content=f.read()
+        with self.sftp.open(file,'r') as f:
+            if(mode=='content'):
+                content=f.read()
+            else:
+                content=f.readlines()
             try:
                 return content.decode(encoding='utf-8',errors='ignore')
             except(UnicodeError,AttributeError):
@@ -104,3 +106,4 @@ class Client():
         ret = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, encoding='utf-8')
         return ret.stdout if (ret.returncode == 0) else ret.stderr
+    

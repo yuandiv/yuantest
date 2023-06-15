@@ -27,6 +27,7 @@ class Runner(Operate):
         tcs = self.instance.tcs.all()
         try:
             job = CoreTest(self.instance)
+            job.run_script()
             if (job):
                 i = 0
                 for tc in tcs:

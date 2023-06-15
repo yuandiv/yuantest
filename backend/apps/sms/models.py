@@ -28,6 +28,20 @@ class ProtocolType(CoreModel):
         verbose_name="协议类别",
         help_text="协议类别"
     )
+    name_cn = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="中文名称",
+        help_text="中文名称"
+    )
+    name_en = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="英文名称",
+        help_text="英文名称"
+    )
 
     def __str__(self) -> str:
         return self.name
@@ -58,6 +72,20 @@ class ProtocolField(CoreModel):
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="协议名称"
+    )
+    name_cn = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="中文名称",
+        help_text="中文名称"
+    )
+    name_en = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        verbose_name="英文名称",
+        help_text="英文名称"
     )
     name = models.CharField(
         max_length=128,

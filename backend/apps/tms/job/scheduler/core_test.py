@@ -40,72 +40,57 @@ class Result:
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.params = instance.params 
+        self.script = instance.script
+        self.params = json.loads(instance.params)
          # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
         self.sr=SSH(**jsonpath(self.params,'$..dut')[0])
         # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
         self.sc=SSH(**jsonpath(self.params,'$..dut')[1])
         # 资源文件路径
         self.resources = jsonpath(self.params,'$..resources')[0]
+        # JSON资源读取方式
+        self.read_json_mode = 'content'
         # 任务日志信息
         self.JOBLOG = ''
         # 用例日志信息
         self.CASELOG = ''
 
-    def get_proto(self,step):
-        pcap = step['pcap']
-        proto = step['binding'][0]['protocol']['value'].lower()
-        parent_path = Path(pcap).parent.name.lower()
-        proto_dict = {
-            "x509cer":"x509",
-            "ssl_tls":"ssl",
-            "email":parent_path,
-            "dbbasic":parent_path,
-            "dcerpc_bind":"dcerpc",
-            "igmp":parent_path,
-            "smb_login":"smb",
-            "net_login":"net"
-            }
-        if proto in proto_dict.keys():
-            proto = proto_dict[proto]
-        return proto
-
-    def get_content_offline(self,pcap):
-        resources = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
-        for file in self.sc.ll(resources):
-            if(file.endswith('.json')):
-                try:
-                    log_file = Path(resources).joinpath(file).as_posix()
-                    contnet = self.sc.read_file(log_file)
-                    yield json.loads(contnet)
-                except:
-                    raise Exception(f'{log_file} 文件读取失败，请检查文件是否为标准JSON格式。\n')
-            else:
-                continue
-
     def get_actual(self,step):
-        pcap = step['pcap']
-        field = step['binding'][0]['name']
+        actual = []
 
-        def get_field(x):
-            return x.get(field)
+        try:
+            pcap = step['pcap']
+            field = step['binding'][0]['name']
 
-        return list(filter(lambda x:x is not None, list(map(get_field,self.get_content_offline(pcap)))))
+            def get_field(x):
+                if(isinstance(x,list)):
+                     yield from get_field(x)
+                else:
+                    return x.get(field)
+
+            def get_content():
+                resources = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+                for f in self.sc.ll(resources):
+                    try:
+                        file = Path(resources).joinpath(f).as_posix()
+                        contnet = self.sc.read_file(file,self.read_json_mode)
+                        if(self.read_json_mode =='content'):
+                            yield json.loads(contnet)
+                        else:
+                            yield json.loads('[' + ','.join(contnet) +']')
+                        yield json.loads(contnet)
+                    except:
+                        raise Exception(f'{file} 文件读取失败，请检查文件是否为标准JSON格式。\n')
+                    else:
+                        continue
+        except:
+            pass
+        return list(filter(lambda x:(x is not None and x!=[]), list(map(get_field, get_content()))))
         
-    def handle_actual(self,step):
-        actual = self.get_actual(step)
-        return actual
+    def get_expect(self,step):
+        return literal_eval(step['exp'])
 
-    def handle_expect(self, step,is_split=False,is_fhex=True,is_int=False,is_timestamp=False,is_float=True):
-        expect = literal_eval(step['exp'])
-        ftype = step['binding'][0]['type']
-        is_int = True if(ftype in ['INT','BIGINT','BOOLEAN']) else False
-        is_timestamp = True if(ftype in ['TIMESTAMP']) else False
-        is_float = True if(ftype in ['FLOAT']) else False
-        expect = list(map(lambda x: format_value(x,is_split,is_fhex,is_int,is_timestamp,is_float),expect))
-        return expect
-
-    def step_test(self, case, step, timeout=30, times=1000):
+    def step_exec(self, case, step, timeout=30, times=1000):
         count = 0
         total = 0
         # 当前时间戳
@@ -151,24 +136,24 @@ class CoreTest():
 
     def step_match(self, step=None):
         compare = jsonpath(self.params,'$..compare')[0]
-        try:
-            actual = self.handle_actual(step)
-            expect = self.handle_expect(step)
-            if diff:=DeepDiff(expect, actual, **compare):
-                diff_str = str(diff).replace('old_','期望值：').replace('new_','实际值：').replace('iterable_item_removed','实际值缺失：').replace('iterable_item_added','实际值新增：')
-                step['detail'] = diff_str
-                step['result'] = Result.FAILED
-            else:
-                step['result'] = Result.SUCCESS
-        except:
-            step["result"]= Result.BLOCK
-            self.CASELOG = self.CASELOG + traceback.format_exc()
-        finally:
-            step['actual'] = actual
+        if(step.get('exp')):
+            try:
+                actual = self.get_actual(step)
+                expect = self.get_expect(step)
+                if diff:=DeepDiff(expect, actual, **compare):
+                    diff_str = str(diff).replace('old_','期望值：').replace('new_','实际值：').replace('iterable_item_removed','实际值缺失：').replace('iterable_item_added','实际值新增：')
+                    step['detail'] = diff_str
+                    step['result'] = Result.FAILED
+                else:
+                    step['result'] = Result.SUCCESS
+            except:
+                step["result"]= Result.BLOCK
+                self.CASELOG = self.CASELOG + traceback.format_exc()
+            finally:
+                step['actual'] = str(actual)
         return step
             
     def run_step(self,step):
-        # 测试模式，默认为pbp。pbp表示逐包测试，mix表示混杂测试，link表示
         """
         1、清空网盘
         2、上传样本规则
@@ -176,3 +161,6 @@ class CoreTest():
         4、比对内容
         """
         return self.step_match(step)
+    
+    def run_script(self):
+        exec(self.script)

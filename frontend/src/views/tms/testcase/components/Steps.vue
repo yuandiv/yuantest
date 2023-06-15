@@ -31,7 +31,7 @@
                         <el-icon v-if="scope.row.binding">
                             <Connection />
                         </el-icon>
-                        <el-icon v-else="fullscreen">
+                        <el-icon>
                             <MagicStick />
                         </el-icon>
                     </el-button>

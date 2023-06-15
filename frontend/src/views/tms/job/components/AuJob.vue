@@ -57,9 +57,8 @@
                 <el-tooltip placement="top">
                   <template #content>
                     <div>
-                      Bean调用示例：ryTask.ryParams('ry')
-                      <br />Class类调用示例：com.ruoyi.quartz.task.RyTask.ryParams('ry')
-                      <br />参数说明：支持字符串，布尔类型，长整型，浮点型，整型
+                      调用示例：print("Hello World")
+                      <br />参数说明：字符串或 code 对象
                     </div>
                   </template>
                   <el-icon>
@@ -68,7 +67,7 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.script" placeholder="请输入脚本内容或路径" />
+            <el-input v-model="form.script" :rows="5" type="textarea" placeholder="请输入脚本内容" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -79,37 +78,7 @@
                 <el-tooltip placement="top">
                   <template #content>
                     <div>
-                      任务参数示例: {
-                      "mode": 'jx',
-                      "input": {
-                      "dut": {
-                      "host": "",
-                      "username": "",
-                      "password": ""
-                      },
-                      "rule": {
-                      "update_mode": "",
-                      "rule_path": ""
-                      },
-                      "network": "",
-                      "speed": 5000
-                      },
-                      "output": {
-                      "dut": {
-                      "host": "",
-                      "username": "",
-                      "password": ""
-                      },
-                      "output_path": "",
-                      "backup_path": "",
-                      "resources": "",
-                      "compare": {
-                      "ignore_string_case": true,
-                      "ignore_order": true,
-                      "report_repetition": true
-                      }
-                      }
-                      }
+                      调用示例：{"username":"admin"}
                       <br />参数说明：参数请采用JSON格式
                     </div>
                   </template>
@@ -119,7 +88,7 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.params" :rows="10" type="textarea" placeholder="请输入参数信息" />
+            <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -176,6 +145,39 @@ const caseRef = ref(null);
 const caseExpand = ref(true);
 const caseNodeAll = ref(false);
 const caseCheckStrictly = ref(true);
+const defaultParams = ref(
+  {
+    "mode": 'jx',
+    "input": {
+      "dut": {
+        "host": "",
+        "username": "",
+        "password": ""
+      },
+      "rule": {
+        "update_mode": "",
+        "rule_path": ""
+      },
+      "network": "",
+      "speed": 5000
+    },
+    "output": {
+      "dut": {
+        "host": "",
+        "username": "",
+        "password": ""
+      },
+      "output_path": "",
+      "backup_path": "",
+      "resources": "",
+      "compare": {
+        "ignore_string_case": true,
+        "ignore_order": true,
+        "report_repetition": true
+      }
+    }
+  }
+)
 
 const data = reactive({
   form: {},
@@ -271,7 +273,8 @@ function reset() {
     type: "0",
     status: "0",
     group: "0",
-    tcs: []
+    tcs: [],
+    params: JSON.stringify(defaultParams.value)
   };
   proxy.resetForm("addRef");
 }
