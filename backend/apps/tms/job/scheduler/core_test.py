@@ -2,14 +2,15 @@
 
 import json
 import time
+import traceback
+import pandas as pd
 from datetime import datetime
 from pathlib import Path
-from utils.shell import SSH
+from utils.terminal import Remote
 from deepdiff import DeepDiff
 from jsonpath import jsonpath
-import pandas as pd
-import traceback
-from utils.string import *
+from utils.converter import *
+from utils.jsonsearch import JsonSearch
 
 STATUS={
     "norun":"0",
@@ -43,9 +44,9 @@ class CoreTest():
         self.script = instance.script
         self.params = json.loads(instance.params)
          # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
-        self.sr=SSH(**jsonpath(self.params,'$..dut')[0])
+        self.sr=Remote(**jsonpath(self.params,'$..dut')[0])
         # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
-        self.sc=SSH(**jsonpath(self.params,'$..dut')[1])
+        self.sc=Remote(**jsonpath(self.params,'$..dut')[1])
         # 资源文件路径
         self.resources = jsonpath(self.params,'$..resources')[0]
         # JSON资源读取方式
@@ -56,39 +57,26 @@ class CoreTest():
         self.CASELOG = ''
 
     def get_actual(self,step):
-        actual = []
-
         try:
-            pcap = step['pcap']
-            field = step['binding'][0]['name']
-
-            def get_field(x):
-                if(isinstance(x,list)):
-                     yield from get_field(x)
+            step['detail'] = ''
+            step['actual'] = []
+            pcap = step.get('pcap')
+            binding = step.get('binding')
+            if(pcap):
+                if(binding):
+                    field = binding[0]['name']
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
+                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+                    content = self.sc.read_json_folder(folder_path)
+                    json_data = JsonSearch(content)
+                    step['actual'] = str(json_data.serach_all_value(field))
                 else:
-                    return x.get(field)
-
-            def get_content():
-                resources = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
-                for f in self.sc.ll(resources):
-                    try:
-                        file = Path(resources).joinpath(f).as_posix()
-                        contnet = self.sc.read_file(file,self.read_json_mode)
-                        if(self.read_json_mode =='content'):
-                            yield json.loads(contnet)
-                        else:
-                            yield json.loads('[' + ','.join(contnet) +']')
-                        yield json.loads(contnet)
-                    except:
-                        raise Exception(f'{file} 文件读取失败，请检查文件是否为标准JSON格式。\n')
-                    else:
-                        continue
-        except:
-            pass
-        return list(filter(lambda x:(x is not None and x!=[]), list(map(get_field, get_content()))))
-        
-    def get_expect(self,step):
-        return literal_eval(step['exp'])
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            else:
+                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{ex}')
+        return step
 
     def step_exec(self, case, step, timeout=30, times=1000):
         count = 0
@@ -138,9 +126,8 @@ class CoreTest():
         compare = jsonpath(self.params,'$..compare')[0]
         if(step.get('exp')):
             try:
-                actual = self.get_actual(step)
-                expect = self.get_expect(step)
-                if diff:=DeepDiff(expect, actual, **compare):
+                step = self.get_actual(step)
+                if diff:=DeepDiff(literal_eval(step.get('exp')), literal_eval(step.get('actual')), **compare):
                     diff_str = str(diff).replace('old_','期望值：').replace('new_','实际值：').replace('iterable_item_removed','实际值缺失：').replace('iterable_item_added','实际值新增：')
                     step['detail'] = diff_str
                     step['result'] = Result.FAILED
@@ -149,8 +136,6 @@ class CoreTest():
             except:
                 step["result"]= Result.BLOCK
                 self.CASELOG = self.CASELOG + traceback.format_exc()
-            finally:
-                step['actual'] = str(actual)
         return step
             
     def run_step(self,step):
