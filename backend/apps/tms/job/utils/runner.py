@@ -8,7 +8,7 @@ from .core_test import CoreTest,Status,Result
 from ..scheduler.cron import RichCronTigger
 from apps.tms.models import Job
 from apscheduler.schedulers.background import BackgroundScheduler
-from ..scheduler.jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore, register_events, register_job
+from ..scheduler.jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore
 from django.conf import settings
 
 
@@ -16,14 +16,12 @@ class Runner(Operate):
     def __init__(self, data: object) -> None:
         self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
-        register_events(self.__sched)
-        self.__sched.start()
         self.__jobstore = None
         data = data[0] if (isinstance(data, list)) else data
         if (data):
             self.instance = Job.objects.filter(id__in=data.split(',')).first()
 
-    def run_job(self):
+    def __run(self):
         tcs = self.instance.tcs.all()
         try:
             job = CoreTest(self.instance)
@@ -73,13 +71,14 @@ class Runner(Operate):
             self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
             self.__sched.shutdown()
 
-    def autotest(self):
+    def __autorun(self):
         try:
             cron = self.instance.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
             JobExecutionStoreMixin.instance = self.instance
-            self.__sched.add_job(func=self.run_job,
+            self.__sched.add_job(func=self.__run,
                                  trigger=trigger, id=str(self.instance.id))
+            self.__sched.start()
         except Exception as e:
             self.update_job(status=Status.BLOCK, finished=datetime.now())
 
@@ -89,10 +88,10 @@ class Runner(Operate):
                         run_time=datetime.now(), finished=None)
         if (self.instance.type == '0'):
             # 手工任务
-            self.init_log()
+            self.init_testlog()
         else:
             # 自动化任务
-            self.autotest()
+            self.__autorun()
 
     def stop(self):
         """停止执行"""
@@ -114,11 +113,11 @@ class Runner(Operate):
         return self.__sched.resume_job(self.instance.id, jobstore=self.__jobstore)
 
     def remove(self):
-        """暂停执行"""
+        """删除任务"""
         return self.__sched.remove_job(self.instance.id, jobstore=self.__jobstore)
 
     def remove_all(self):
-        """暂停执行"""
+        """删除所有任务"""
         return self.__sched.remove_all_jobs()
 
     def __exit__(self,exc_type,exc_val,exc_tb):

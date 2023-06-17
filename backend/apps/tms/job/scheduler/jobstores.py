@@ -70,9 +70,10 @@ class JobExecutionStoreMixin:
             )
             return None
 
+        # 自动化任务在任务开始执行后，还需要初始化测试用例
         if (job_execution.id):
             operate = Operate(cls.instance, job_execution.id)
-            operate.init_log()
+            operate.init_testlog()
 
         return job_execution.id
 
@@ -188,46 +189,3 @@ class DefaultMemoryJobStore(JobExecutionStoreMixin, MemoryJobStore):
     """
 
     pass
-
-
-def register_events(scheduler, result_storage=None):
-    # TODO: Remove this deprecated function in release 1.0
-    # JobExecutionStoreMixin now takes care of registering event listeners automatically when the scheduler is started.
-    warnings.warn(
-        "'register_events' is deprecated since version 0.4.0. Please remove all references from your code.",
-        DeprecationWarning,
-    )
-    pass
-
-
-def register_job(scheduler: BaseScheduler, *args, **kwargs) -> callable:
-    """
-    Helper decorator for job registration.
-
-    Automatically fills id parameter to prevent jobs duplication.
-    See this comment for explanation: https://github.com/jcass77/django-apscheduler/pull/9#issuecomment-342074372
-
-    Usage example::
-
-        @register_job(scheduler, "interval", seconds=1)
-        def dummy_job():
-            print("I'm a job!")
-
-    :param scheduler: Scheduler instance
-    :param args, kwargs: Params, will be passed to scheduler.add_job method. See :func:`BaseScheduler.add_job`
-    """
-
-    def wrapper_register_job(func):
-        # TODO: Remove this deprecated function in release 1.0
-        warnings.warn(
-            "The 'register_job' decorator is deprecated since version 0.5.0. Please use APScheduler's add_job() method "
-            "or @scheduled_job decorator instead.",
-            DeprecationWarning,
-        )
-
-        kwargs.setdefault("id", f"{func.__module__}.{func.__name__}")
-        scheduler.add_job(func, *args, **kwargs)
-
-        return func
-
-    return wrapper_register_job

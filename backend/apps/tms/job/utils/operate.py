@@ -10,8 +10,8 @@ class Operate(CoreInit):
         self.instance = instance
         self.job_execution_id = job_execution_id if job_execution_id else self.init_execution(self.instance.id)
 
-    def init_log(self):
-        """新增用例日志"""
+    def init_testlog(self):
+        """初始化用例日志"""
         joblog_list = []
         tcs = self.instance.tcs.all()
         for tc in tcs:
@@ -47,6 +47,7 @@ class Operate(CoreInit):
         """更新执行日志"""
         return Job.objects.filter(id=self.instance.id).update(**kwargs)
 
-    def update_log(self, tc, **kwargs):
+    def update_testlog(self, tc, **kwargs):
         """更新用例日志"""
-        return JobLog.objects.filter(job=self.instance.id).filter(testcase=tc.id).update(**kwargs)
+        # job_execution_id = JobExecution.objects.filter(job=self.instance.id).filter(testcase=tc.id).order_by('-create_time').first().id
+        return JobLog.objects.filter(job_execution=self.job_execution_id).update(**kwargs)
