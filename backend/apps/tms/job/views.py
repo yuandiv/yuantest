@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
-from apps.tms.job.scheduler.runner import Runner
+from apps.tms.job.utils.runner import Runner
 from apps.tms.models import Job
 from apps.tms.job.serializers import *
 

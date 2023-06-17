@@ -7,7 +7,7 @@ from apscheduler.jobstores.memory import MemoryJobStore
 from apscheduler.schedulers.base import BaseScheduler
 from django.db import IntegrityError
 from apps.tms.models import JobExecution
-from .operate import Operate
+from ..utils.operate import Operate
 
 logger = logging.getLogger(__name__)
 

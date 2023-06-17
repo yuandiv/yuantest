@@ -5,10 +5,10 @@ import traceback
 from datetime import datetime
 from .operate import Operate
 from .core_test import CoreTest,Status,Result
-from .cron import RichCronTigger
+from ..scheduler.cron import RichCronTigger
 from apps.tms.models import Job
 from apscheduler.schedulers.background import BackgroundScheduler
-from .jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore, register_events, register_job
+from ..scheduler.jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore, register_events, register_job
 from django.conf import settings
 
 
