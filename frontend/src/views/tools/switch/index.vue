@@ -1,7 +1,8 @@
 <script setup name="Switch">
 import { Splitpanes, Pane } from 'splitpanes'
 import 'splitpanes/dist/splitpanes.css'
-
+import { getRes } from "@/api/tools/switch";
+ 
 const value = ref()
 
 const data = [
