@@ -210,7 +210,7 @@ def format_str(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=False,
 
 def format_value(k:str,is_split=True,is_fhex=True, is_int=True,is_timestamp=False,is_float=False):
     """
-    后置格式化处理
+    还原格式化处理
     :param k:
     :param is_split:
     :param is_fhex:
