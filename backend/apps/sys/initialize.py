@@ -2938,6 +2938,7 @@ class Initialize(CoreInitialize):
         self.init_menu_tms()
         self.init_menu_sms()
         self.init_menu_oms()
+        self.init_menu_tools()
 
     def init_menu_sys(self):
         """
@@ -4903,6 +4904,48 @@ class Initialize(CoreInitialize):
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")
 
+    def init_menu_tools(self):
+        """
+        初始化菜单表-工具管理
+        """
+        tools = uuid.uuid4()
+        tools_switch = uuid.uuid4()
+        self.menu_oms_data = [
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": tools,
+                "name": "工具管理",
+                "type": "M",
+                "icon": "tools",
+                "path": "/tools",
+                "component": "Layout",
+                "perms": None,
+                "nesting": True,
+                "redirect": "noRedirect",
+                "parent_id": None,
+                "sort": 5,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": tools_switch,
+                "name": "类型转换",
+                "type": "C",
+                "icon": "switch",
+                "path": "switch",
+                "component": "tools/switch/index",
+                "perms": "tools:switch:list",
+                "parent_id": tools,
+                "sort": 1,
+            }
+        ]
+        self.save(Menu, self.menu_oms_data, "菜单表")
+
     def init_role(self):
         """
         初始化角色表
@@ -4992,7 +5035,7 @@ class Initialize(CoreInitialize):
         # self.init_dept()
         # self.init_post()
         # self.init_config()
-        # self.init_menu()
+        self.init_menu()
         # self.init_role()
         # self.init_users()
 
