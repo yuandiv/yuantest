@@ -2,9 +2,10 @@ import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/base";
 
 // 查询缺陷详细
-export function getRes(id) {
+export function getSwitch(data) {
   return request({
-    url: `/tools/switch/${id}/`,
-    method: 'get'
+    url: `/tools/switch`,
+    method: 'post',
+    data: data
   })
 }

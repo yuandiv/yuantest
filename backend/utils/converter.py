@@ -33,7 +33,7 @@ def is_ipv6(k: str):
         return False
     return True
 
-def ip2int(k: str):
+def ipv42int(k: str):
     """
     点分格式IPv4地址转十进制格式
     """
@@ -42,7 +42,7 @@ def ip2int(k: str):
         k = int(struct.unpack("!L", k)[0])
     return k
 
-def int2ip(k: str | int):
+def int2ipv4(k: str | int):
     """
     十进制IP地址转点分格式IP地址
     """
