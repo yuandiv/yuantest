@@ -16,7 +16,7 @@ class JobExecutionStoreMixin:
     """Mixin class that adds the ability for a JobStore to store job execution results in the Django database"""
 
     lock = None
-    instance = None
+    job_execution = None
 
     def start(self, scheduler, alias):
         super().start(scheduler, alias)
@@ -71,9 +71,10 @@ class JobExecutionStoreMixin:
             return None
 
         # 自动化任务在任务开始执行后，还需要初始化测试用例
-        if (job_execution.id):
-            operate = Operate(cls.instance, job_execution.id)
-            operate.init_testlog()
+        # if (job_execution.id):
+        #     operate = Operate(cls.instance, job_execution.id)
+        #     operate.init_testlog()
+        job_execution = job_execution
 
         return job_execution.id
 

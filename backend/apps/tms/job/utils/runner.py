@@ -14,17 +14,35 @@ from django.conf import settings
 
 class Runner(Operate):
     def __init__(self, data: object) -> None:
-        self.__sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
-        self.__sched.add_jobstore(DefaultMemoryJobStore(), 'default')
-        self.__jobstore = None
-        data = data[0] if (isinstance(data, list)) else data
-        if (data):
-            self.instance = Job.objects.filter(id__in=data.split(',')).first()
+        self.__job = self.get_instance(data)
+        self.__job_execution = None
+        super().__init__(self.__job, self.__job_execution)
+        self.__sche = BackgroundScheduler(timezone=settings.TIME_ZONE)
+        self.__sche.add_jobstore(DefaultMemoryJobStore(), 'default')
+        
 
-    def __run(self):
-        tcs = self.instance.tcs.all()
+    def get_instance(self,data):
+        data = data[0] if (isinstance(data, list)) else data
+        return Job.objects.filter(id__in=data.split(',')).first() if(data) else None
+
+    def __test(self):
+        print('GGGGGGGGGOOOOOOOOOOO')
+
+    def init_testauto(self):
         try:
-            job = CoreTest(self.instance)
+            cron = self.__job.cron
+            trigger = RichCronTigger.from_crontab(cron) if cron else None
+            self.__sche.add_job(func=self.__test,
+                                 trigger=trigger, id=str(self.__job.id))
+            self.__sche.start()
+            self.__job_execution = JobExecutionStoreMixin.job_execution
+        except Exception as e:
+            self.update_job(status=Status.BLOCK, finished=datetime.now())
+
+    def run_job(self):
+        tcs = self.__job.tcs.all()
+        try:
+            job = CoreTest(self.__job)
             job.run_script()
             if (job):
                 i = 0
@@ -69,56 +87,43 @@ class Runner(Operate):
                 self.update_job(status=Status.FAILED,finished=datetime.now())
         except Exception as e:
             self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
-            self.__sched.shutdown()
-
-    def __autorun(self):
-        try:
-            cron = self.instance.cron
-            trigger = RichCronTigger.from_crontab(cron) if cron else None
-            JobExecutionStoreMixin.instance = self.instance
-            self.__sched.add_job(func=self.__run,
-                                 trigger=trigger, id=str(self.instance.id))
-            self.__sched.start()
-        except Exception as e:
-            self.update_job(status=Status.BLOCK, finished=datetime.now())
+            self.__sche.shutdown()
 
     def strat(self):
         """任务执行"""
         self.update_job(status=Status.RUNNIG, percentage=0,
                         run_time=datetime.now(), finished=None)
-        if (self.instance.type == '0'):
+        if (self.__job.type == '0'):
             # 手工任务
             self.init_testlog()
         else:
             # 自动化任务
-            self.__autorun()
+            self.init_testauto()
 
     def stop(self):
         """停止执行"""
-        if (self.instance.type == '0'):
-            self.update_job(status=Status.STOPPED, finished=datetime.now())
-        else:
-            return self.__sched.shutdown(wait=True)
+        self.update_job(status=Status.STOPPED, finished=datetime.now())
+        return True if (self.__job.type == '0') else self.__sche.shutdown(wait=False)
 
     def stop_no_wait(self):
         """停止执行，无等待"""
-        return self.__sched.shutdown(wait=False)
+        return self.__sche.shutdown(wait=False)
 
     def pause(self):
         """暂停执行"""
-        return self.__sched.pause_job(self.instance.id, jobstore=self.__jobstore)
+        return self.__sche.pause_job(self.__job.id, jobstore=self.__jobstore)
 
     def resume(self):
         """恢复执行"""
-        return self.__sched.resume_job(self.instance.id, jobstore=self.__jobstore)
+        return self.__sche.resume_job(self.__job.id, jobstore=self.__jobstore)
 
     def remove(self):
         """删除任务"""
-        return self.__sched.remove_job(self.instance.id, jobstore=self.__jobstore)
+        return self.__sche.remove_job(self.__job.id, jobstore=self.__jobstore)
 
     def remove_all(self):
         """删除所有任务"""
-        return self.__sched.remove_all_jobs()
+        return self.__sche.remove_all_jobs()
 
     def __exit__(self,exc_type,exc_val,exc_tb):
-        return self.__sched.shutdown(wait=False)
+        return self.__sche.shutdown(wait=False)
