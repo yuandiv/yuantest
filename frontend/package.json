@@ -16,15 +16,12 @@
     "url": "https://gitee.com/colewort/yuantest.git"
   },
   "dependencies": {
-    "@codemirror/lang-javascript": "^6.1.9",
-    "@codemirror/lang-json": "^6.0.1",
     "@element-plus/icons-vue": "2.0.10",
     "@toast-ui/editor": "^3.2.2",
     "@vueuse/core": "9.5.0",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",
     "axios": "1.1.2",
-    "codemirror": "^6.0.1",
     "echarts": "5.4.0",
     "element-plus": "2.2.27",
     "file-saver": "2.0.5",
@@ -35,7 +32,6 @@
     "pinia": "2.0.23",
     "splitpanes": "^3.1.5",
     "vue": "3.2.45",
-    "vue-codemirror": "^6.1.1",
     "vue-cropper": "1.0.3",
     "vue-router": "4.1.5",
     "vuedraggable": "^4.1.0",

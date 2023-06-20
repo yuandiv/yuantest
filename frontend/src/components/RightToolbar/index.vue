@@ -1,5 +1,5 @@
 <template>
-  <div class="top-right-btn" :style="style">
+  <div class="right-toolbar" :style="style">
     <el-row>
       <el-tooltip class="item" effect="dark" :content="showSearch ? '隐藏搜索' : '显示搜索'" placement="top" v-if="search">
         <el-button circle icon="Search" @click="toggleSearch()" />

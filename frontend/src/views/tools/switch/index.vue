@@ -33,12 +33,18 @@ const data = reactive({
 
 const { queryParams } = toRefs(data);
 
-/** 查询列表 */
+/** 转换类型切换事件 */
 function handleSelectChange(val) {
+  convertor.value = val;
+}
+
+/** 转换按钮 */
+function handleSwitch() {
   loading.value = true;
   getSwitch(queryParams.value).then(
     (res) => {
       loading.value = false;
+      output.value = res.data
     }
   );
 }
@@ -62,9 +68,11 @@ function handleSelectChange(val) {
           <template #header>
             <div class="card-header">
               <span>输出</span>
-              <el-tree-select v-model="convertor" :data="switchOptions" check-strictly :render-after-expand="false"
-                placeholder="请选择转换模式" @change="handleSelectChange" />
-                <el-button >运行</el-button>
+              <div class="right-toolbar">
+                <el-tree-select v-model="convertor" :data="switchOptions" check-strictly :render-after-expand="false"
+                  placeholder="请选择转换模式" @change="handleSelectChange" />
+                <el-button @click="handleSwitch">运行</el-button>
+              </div>
             </div>
           </template>
           <el-input v-model="output" type="textarea" :rows="15" />

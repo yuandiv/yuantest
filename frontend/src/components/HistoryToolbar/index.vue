@@ -1,5 +1,5 @@
 <template>
-    <div class="top-right-btn">
+    <div class="right-toolbar">
         <el-tooltip class="item" effect="dark" content="版本" placement="top">
             <el-dropdown @command="command" class="el-button" max-height="300px" trigger="click">
                 <span>
