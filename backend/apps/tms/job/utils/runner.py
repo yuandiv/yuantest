@@ -14,11 +14,11 @@ from django.conf import settings
 
 class Runner(Operate):
     def __init__(self, data: object) -> None:
-        self.__job = self.get_instance(data)
-        self.__job_execution = None
-        super().__init__(self.__job, self.__job_execution)
-        self.__sche = BackgroundScheduler(timezone=settings.TIME_ZONE)
-        self.__sche.add_jobstore(DefaultMemoryJobStore(), 'default')
+        self.job = self.get_instance(data)
+        self.job_execution = None
+        super().__init__(self.job)
+        self.scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
+        self.scheduler.add_jobstore(DefaultMemoryJobStore(), 'default')
         
 
     def get_instance(self,data):
@@ -30,19 +30,18 @@ class Runner(Operate):
 
     def init_testauto(self):
         try:
-            cron = self.__job.cron
+            cron = self.job.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
-            self.__sche.add_job(func=self.__test,
-                                 trigger=trigger, id=str(self.__job.id))
-            self.__sche.start()
-            self.__job_execution = JobExecutionStoreMixin.job_execution
+            self.scheduler.add_job(func=self.__test,
+                                 trigger=trigger, id=str(self.job.id))
+            self.scheduler.start()
         except Exception as e:
             self.update_job(status=Status.BLOCK, finished=datetime.now())
 
     def run_job(self):
-        tcs = self.__job.tcs.all()
+        tcs = self.job.tcs.all()
         try:
-            job = CoreTest(self.__job)
+            job = CoreTest(self.job)
             job.run_script()
             if (job):
                 i = 0
@@ -87,13 +86,13 @@ class Runner(Operate):
                 self.update_job(status=Status.FAILED,finished=datetime.now())
         except Exception as e:
             self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
-            self.__sche.shutdown()
+            self.scheduler.shutdown()
 
     def strat(self):
         """任务执行"""
         self.update_job(status=Status.RUNNIG, percentage=0,
                         run_time=datetime.now(), finished=None)
-        if (self.__job.type == '0'):
+        if (self.job.type == '0'):
             # 手工任务
             self.init_testlog()
         else:
@@ -103,27 +102,28 @@ class Runner(Operate):
     def stop(self):
         """停止执行"""
         self.update_job(status=Status.STOPPED, finished=datetime.now())
-        return True if (self.__job.type == '0') else self.__sche.shutdown(wait=False)
+        return True if (self.job.type == '0') else self.scheduler.shutdown(wait=False)
 
     def stop_no_wait(self):
         """停止执行，无等待"""
-        return self.__sche.shutdown(wait=False)
+        return self.scheduler.shutdown(wait=False)
 
     def pause(self):
         """暂停执行"""
-        return self.__sche.pause_job(self.__job.id, jobstore=self.__jobstore)
+        self.scheduler.get_jobs
+        return self.scheduler.pause_job(str(self.job.id))
 
     def resume(self):
         """恢复执行"""
-        return self.__sche.resume_job(self.__job.id, jobstore=self.__jobstore)
+        return self.scheduler.resume_job(str(self.job.id))
 
     def remove(self):
         """删除任务"""
-        return self.__sche.remove_job(self.__job.id, jobstore=self.__jobstore)
+        return self.scheduler.remove_job(str(self.job.id))
 
     def remove_all(self):
         """删除所有任务"""
-        return self.__sche.remove_all_jobs()
+        return self.scheduler.remove_all_jobs()
 
     def __exit__(self,exc_type,exc_val,exc_tb):
-        return self.__sche.shutdown(wait=False)
+        return self.scheduler.shutdown(wait=False)

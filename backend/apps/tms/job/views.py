@@ -27,10 +27,12 @@ class JobViewSet(CustomModelViewSet):
         开始执行任务
         """
         try:
-            Runner(request.data).strat()
+            global job
+            job = Runner(request.data)
+            job.strat()
             return JsonResponse(msg="执行成功")
         except Exception as e:
-            return JsonResponse(msg="执行失败")
+            return JsonResponse(msg=f"执行失败：{str(e)}")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop(self, request, *args, **kwargs):
@@ -38,10 +40,10 @@ class JobViewSet(CustomModelViewSet):
         开始执行任务
         """
         try:
-            Runner(request.data).stop()
+            job.stop()
             return JsonResponse(msg="停止成功")
         except Exception as e:
-            return JsonResponse(msg="停止失败")
+            return JsonResponse(code=500, msg=f"停止失败：{str(e)}" )
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop_no_wait(self, request, *args, **kwargs):
@@ -49,23 +51,24 @@ class JobViewSet(CustomModelViewSet):
         开始执行任务
         """
         try:
-            Runner(request.data).stop_no_wait()
+            job.stop_no_wait()
             return JsonResponse(msg="停止成功")
         except Exception as e:
-            return JsonResponse(msg="停止失败")
+            return JsonResponse(code=500, msg=f"停止失败：{str(e)}" )
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def pause(self, request, *args, **kwargs):
         try:
-            Runner(request.data).pause()
+            job.pause()
             return JsonResponse(msg="暂停成功")
         except Exception as e:
-            return JsonResponse(msg="暂停失败")
+            return JsonResponse(code=500, msg=f"暂停失败：{str(e)}" )
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def resume(self, request, *args, **kwargs):
         try:
-            Runner(request.data).resume()
+            job.resume()
             return JsonResponse(msg="恢复成功")
         except Exception as e:
-            return JsonResponse(msg="恢复失败")
+            return JsonResponse(code=500, msg=f"恢复失败：{str(e)}" )
+        
