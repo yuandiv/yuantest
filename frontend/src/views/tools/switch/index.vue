@@ -17,6 +17,10 @@ const switchOptions = [
         label: 'IPv4转十进制',
       },
       {
+        value: 'int2ipv4',
+        label: '十进制转IPv4',
+      },
+      {
         value: 'ipv62int',
         label: 'IPv6转十进制',
       },

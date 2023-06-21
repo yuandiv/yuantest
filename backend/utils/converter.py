@@ -164,7 +164,7 @@ def format_digit(k:str, is_fhex=True):
         elif(re.match(r'^\w+:\w+:\w+:\w+:\w+:\w+:$',k)):
             k = int(k.replace(':',''),16)
         elif(is_ipv4(k)):
-            k = ip2int(k)
+            k = ipv42int(k)
         elif(is_ipv6(k)):
             k= ipv62int(k)
         k = hexstr2oct(k,is_fhex)
