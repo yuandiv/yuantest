@@ -273,9 +273,16 @@ function handleStart(row) {
   proxy.$modal
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
+      startRefreshTable();
       startJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess("任务已开始执行");
-      })
+        setTimeout(() => {
+          stopRefreshTable();
+        }, 2000);
+      });
+    }).then(() => {
+      proxy.$modal.msgSuccess("任务已开始执行");
+    }).catch((err) => {
+      proxy.$modal.msgError(`任务执行失败：${err}`);
     })
 };
 
@@ -350,6 +357,20 @@ function handleHistory(row) {
 function handleJobLog(row) {
   openLog.value = true;
   form.value = row;
+}
+
+/** 开始定时更新表格数据，间隔2秒 */
+let nIntervId;
+function startRefreshTable() {
+  if (!nIntervId) {
+    nIntervId = setInterval(getList, 2000);
+  }
+}
+
+/** 取消定时更新表格数据 */
+function stopRefreshTable() {
+  clearInterval(nIntervId);
+  nIntervId = null;
 }
 
 /** 添加/修改对象后触发事件 */

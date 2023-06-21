@@ -25,14 +25,11 @@ class Runner(Operate):
         data = data[0] if (isinstance(data, list)) else data
         return Job.objects.filter(id__in=data.split(',')).first() if(data) else None
 
-    def __test(self):
-        print('GGGGGGGGGOOOOOOOOOOO')
-
     def init_testauto(self):
         try:
             cron = self.job.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
-            self.scheduler.add_job(func=self.__test,
+            self.scheduler.add_job(func=self.run_job,
                                  trigger=trigger, id=str(self.job.id))
             self.scheduler.start()
         except Exception as e:
@@ -54,7 +51,7 @@ class Runner(Operate):
                         # 清空用例执行日志信息
                         job.CASELOG = ''
                         # 更新用例执行状态
-                        self.update_log(tc, status=Status.SUCCESS,
+                        self.update_testlog(tc, status=Status.SUCCESS,
                                         run_time=datetime.now())
                         # 支持步骤级自动化执行
                         steps=tc.steps
@@ -62,19 +59,19 @@ class Runner(Operate):
                             step = job.run_step(v)
                             tc.steps[k]=step
                             # 步骤执行完成后，立即更新用例状态
-                            self.update_log(tc,steps=steps,detail=job.CASELOG)
+                            self.update_testlog(tc,steps=steps,detail=job.CASELOG)
                             # 统计失败级阻塞步骤数量
                             sfcount = sfcount + 1 if(step['result'] == Result.FAILED) else sfcount
                             sbcount = sbcount + 1 if(step['result'] == Result.BLOCK) else sbcount
                         
                     except Exception as ex:
-                        self.update_log(tc,status=Status.BLOCK,detail=job.CASELOG + str(ex),finished=datetime.now())
+                        self.update_testlog(tc,status=Status.BLOCK,detail=job.CASELOG + str(ex),finished=datetime.now())
                     else:
                         status = tc.status
                         status = Status.FAILED if(sfcount>0) else status
                         status = Status.BLOCK if(sbcount>0) else status
                         status = Status.SUCCESS if((sfcount+sbcount)==0) else status
-                        self.update_log(tc, status=status, finished=datetime.now())
+                        self.update_testlog(tc, status=status, finished=datetime.now())
                     finally:
                         # 更新任务进度
                         i += 1

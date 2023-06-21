@@ -90,7 +90,7 @@ class Remote(SSH):
             json_obj = self.read_json_file(file_path)
             if(isinstance(json_obj,list)):
                 json_obj_list = json_obj_list + json_obj
-            elif(isinstance(json_obj,list)):
+            elif(isinstance(json_obj,dict)):
                 json_obj_list.append(json_obj)
         return json_obj_list
                     

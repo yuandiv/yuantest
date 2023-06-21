@@ -148,4 +148,5 @@ class CoreTest():
         return self.step_match(step)
     
     def run_script(self):
-        exec(self.script)
+        if(self.script):
+            exec(self.script)

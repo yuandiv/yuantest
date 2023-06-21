@@ -51,4 +51,4 @@ class Operate(CoreInit):
 
     def update_testlog(self, tc, **kwargs):
         """更新用例日志"""
-        return JobLog.objects.filter(job_execution=self.job_execution.id).update(**kwargs)
+        return JobLog.objects.filter(job_execution=self.job_execution.id).filter(testcase=tc.id).update(**kwargs)

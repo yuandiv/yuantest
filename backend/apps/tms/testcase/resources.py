@@ -37,7 +37,7 @@ class TestCaseImportResouces(CustomerModelResource):
             if(pcap):
                 item['pcap'] = re.sub('^\d+.','',pcap[i])
             if(binding):
-                curr_binding = json.loads(re.sub('^\d+.','',pcap[i]).replace("'",'"'))
+                curr_binding = json.loads(re.sub('^\d+.','',binding[i]).replace("'",'"'))
                 queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
                 item['binding'] = ProtocolFieldSerializer(queryset, many=True).data
             step_info.append(item)
@@ -71,7 +71,7 @@ class TestCaseExportResouces(CustomerModelResource):
     class Meta:
         model = TestCase
         fields = ('number', 'name', 'product', 'module', 'level',
-                  'type', 'stage', 'isauto', 'precondition', 'step', 'exp', 'pcap', 'rule','binding' 'remark')
+                  'type', 'stage', 'isauto', 'precondition', 'step', 'exp', 'pcap', 'rule','binding','remark')
         import_id_fields = ('number',)
         export_order = fields
 
@@ -111,7 +111,7 @@ class TestCaseExportResouces(CustomerModelResource):
                 binding = {
                     "product":s.get('binding')[0]['product']['label'],
                     "protocol":s.get('binding')[0]['protocol']['label'],
-                    "field":s.get('binding')[0]['name'],
+                    "field":s.get('binding')[0]['name']
                 }
             content = content + '%s.%s\n' % (s.get('id'), binding)
         return content
