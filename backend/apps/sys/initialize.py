@@ -1697,11 +1697,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 1,
-                "label": "常规测试",
+                "label": "界面测试",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "常规测试"
+                "remark": "界面测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1712,11 +1712,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 2,
-                "label": "解析专项",
+                "label": "接口测试",
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "解析专项"
+                "remark": "接口测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1727,11 +1727,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 3,
-                "label": "还原专项",
+                "label": "性能测试",
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "还原专项"
+                "remark": "性能测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1742,11 +1742,11 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 4,
-                "label": "筛选专项",
+                "label": "解析测试",
                 "value": "3",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "筛选专项"
+                "remark": "解析测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1757,11 +1757,41 @@ class Initialize(CoreInitialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_group",
                 "sort": 5,
-                "label": "通联专项",
+                "label": "还原测试",
                 "value": "4",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "通联专项"
+                "remark": "还原测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 6,
+                "label": "筛选测试",
+                "value": "5",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "筛选测试"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_group",
+                "sort": 7,
+                "label": "通联测试",
+                "value": "6",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "通联测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
