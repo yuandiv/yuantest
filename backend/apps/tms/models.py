@@ -285,12 +285,17 @@ class Job(CoreModel):
         verbose_name="任务进度",
         help_text="任务进度"
     )
-    script = models.CharField(
+    prescript = models.TextField(
         null=True,
         blank=True,
-        max_length=256,
-        verbose_name="执行脚本",
-        help_text="执行脚本"
+        verbose_name="前置脚本",
+        help_text="前置脚本"
+    )
+    postscript = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="后置脚本",
+        help_text="后置脚本"
     )
     cron = models.CharField(
         max_length=256,

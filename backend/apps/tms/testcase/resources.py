@@ -7,7 +7,7 @@ from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
-from apps.sms.protocol.serializers import ProtocolField,ProtocolFieldSerializer
+from apps.rms.protocol.serializers import ProtocolField,ProtocolFieldSerializer
 from apps.tms.testcase.widget import *
 
 

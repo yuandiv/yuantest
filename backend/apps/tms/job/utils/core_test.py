@@ -41,7 +41,8 @@ class Result:
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.script = instance.script
+        self.prescript = instance.prescript
+        self.postscript = instance.postscript
         self.params = json.loads(instance.params)
          # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
         self.sr=Remote(**jsonpath(self.params,'$..dut')[0])
@@ -147,6 +148,6 @@ class CoreTest():
         """
         return self.step_match(step)
     
-    def run_script(self):
-        if(self.script):
-            exec(self.script)
+    def run_script(self,script):
+        if(script):
+            exec(script)

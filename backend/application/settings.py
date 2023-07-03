@@ -69,7 +69,7 @@ INSTALLED_APPS = [
     'apps.sys',
     'apps.pms',
     'apps.tms',
-    'apps.sms',
+    'apps.rms',
     'apps.oms',
     'apps.tools'
     

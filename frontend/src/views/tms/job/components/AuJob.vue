@@ -50,15 +50,15 @@
       </el-row>
       <el-row v-if="automate">
         <el-col :span="24">
-          <el-form-item prop="script">
+          <el-form-item prop="prescript">
             <template #label>
               <span>
-                执行脚本
+                前置脚本
                 <el-tooltip placement="top">
                   <template #content>
                     <div>
                       调用示例：print("Hello World")
-                      <br />参数说明：字符串或 code 对象
+                      <br />参数说明：Python字符串或 code 对象
                     </div>
                   </template>
                   <el-icon>
@@ -67,14 +67,14 @@
                 </el-tooltip>
               </span>
             </template>
-            <el-input v-model="form.script" :rows="5" type="textarea" placeholder="请输入脚本内容" />
+            <el-input v-model="form.prescript" :rows="5" type="textarea" placeholder="请输入脚本内容" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
           <el-form-item prop="params">
             <template #label>
               <span>
-                执行参数
+                任务参数
                 <el-tooltip placement="top">
                   <template #content>
                     <div>
@@ -89,6 +89,27 @@
               </span>
             </template>
             <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item prop="postscript">
+            <template #label>
+              <span>
+                后置脚本
+                <el-tooltip placement="top">
+                  <template #content>
+                    <div>
+                      调用示例：print("Hello World")
+                      <br />参数说明：Python字符串或 code 对象
+                    </div>
+                  </template>
+                  <el-icon>
+                    <question-filled />
+                  </el-icon>
+                </el-tooltip>
+              </span>
+            </template>
+            <el-input v-model="form.postscript" :rows="5" type="textarea" placeholder="请输入脚本内容" />
           </el-form-item>
         </el-col>
         <el-col :span="24">

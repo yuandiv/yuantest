@@ -39,7 +39,7 @@ class Runner(Operate):
         tcs = self.job.tcs.all()
         try:
             job = CoreTest(self.job)
-            job.run_script()
+            job.run_script(job.prescript)
             if (job):
                 i = 0
                 for tc in tcs:
@@ -84,6 +84,8 @@ class Runner(Operate):
         except Exception as e:
             self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
             self.scheduler.shutdown()
+        finally:
+            job.run_script(job.postscript)
 
     def strat(self):
         """任务执行"""

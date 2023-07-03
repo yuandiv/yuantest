@@ -3,12 +3,12 @@
         <el-descriptions direction="vertical" :column="2" border>
             <div v-if="form.binding">
                 <el-descriptions-item label="协议名称" v-if="form.binding.protocol">
-                    <router-link :to="'/sms/protocol-info/index/' + form.binding.protocol.value" class="link-type">
+                    <router-link :to="'/rms/protocol-info/index/' + form.binding.protocol.value" class="link-type">
                         <span>{{ form.binding.protocol.label }}</span>
                     </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="报文名称" v-if="form.binding.packet">
-                    <router-link v-if="form.binding.packet" :to="'/sms/packet-info/index/' + form.binding.packet.value"
+                    <router-link v-if="form.binding.packet" :to="'/rms/packet-info/index/' + form.binding.packet.value"
                         class="link-type">
                         <span>{{ form.binding.packet.label }}</span>
                     </router-link>

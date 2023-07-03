@@ -257,30 +257,30 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/sms/protocol-info',
+    path: '/rms/protocol-info',
     component: Layout,
     hidden: true,
-    permissions: ['sms:protocol:list'],
+    permissions: ['rms:protocol:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/protocol/info'),
+        component: () => import('@/views/rms/protocol/info'),
         name: 'ProtocolInfo',
-        meta: { title: '协议字段', activeMenu: '/sms/protocol' }
+        meta: { title: '协议字段', activeMenu: '/rms/protocol' }
       }
     ]
   },
   {
-    path: '/sms/packet-info',
+    path: '/rms/packet-info',
     component: Layout,
     hidden: true,
-    permissions: ['sms:packet:list'],
+    permissions: ['rms:packet:list'],
     children: [
       {
         path: 'index/:id(\\S+)',
-        component: () => import('@/views/sms/packet/info'),
+        component: () => import('@/views/rms/packet/info'),
         name: 'PacketInfo',
-        meta: { title: '报文字段', activeMenu: '/sms/packet' }
+        meta: { title: '报文字段', activeMenu: '/rms/packet' }
       }
     ]
   },

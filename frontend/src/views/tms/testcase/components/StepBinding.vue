@@ -15,8 +15,8 @@
 </template>
   
 <script setup name="StepBinding">
-import ProtocolFieldBind from "@/views/sms/protocol/components/ProtocolFieldBind"
-import PacketFieldBind from "@/views/sms/packet/components/PacketFieldBind"
+import ProtocolFieldBind from "@/views/rms/protocol/components/ProtocolFieldBind"
+import PacketFieldBind from "@/views/rms/packet/components/PacketFieldBind"
 
 const { proxy } = getCurrentInstance();
 
