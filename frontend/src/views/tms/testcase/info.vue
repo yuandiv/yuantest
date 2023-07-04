@@ -73,6 +73,15 @@
                         </el-table-column>
                         <el-table-column label="详细日志" prop="detail" />
                       </el-table>
+                      <el-table-column label="操作" fixed="right" align="center" width="80">
+                        <template @default="scope">
+                          <el-tooltip content="日志" placement="top">
+                            <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
+                              v-hasPermi="['tms:job:log']">
+                            </el-button>
+                          </el-tooltip>
+                        </template>
+                      </el-table-column>
                     </div>
                   </template>
                 </el-table-column>

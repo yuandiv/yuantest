@@ -191,11 +191,12 @@ const defaultParams = ref(
       "output_path": "",
       "backup_path": "",
       "resources": "",
-      "compare": {
-        "ignore_string_case": true,
-        "ignore_order": true,
-        "report_repetition": true
-      }
+    },
+    "compare": {
+      "compare_mode": "==",
+      "ignore_order": true,
+      "ignore_string_case": true,
+      "report_repetition": true
     }
   }
 )

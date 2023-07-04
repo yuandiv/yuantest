@@ -7,10 +7,10 @@ import pandas as pd
 from datetime import datetime
 from pathlib import Path
 from utils.terminal import Remote
-from deepdiff import DeepDiff
 from jsonpath import jsonpath
 from utils.converter import *
 from utils.jsonsearch import JsonSearch
+from .core_diff import CoreDiff
 
 STATUS={
     "norun":"0",
@@ -128,12 +128,9 @@ class CoreTest():
         if(step.get('exp')):
             try:
                 step = self.get_actual(step)
-                if diff:=DeepDiff(literal_eval(step.get('exp')), literal_eval(step.get('actual')), **compare):
-                    diff_str = str(diff).replace('old_','期望值：').replace('new_','实际值：').replace('iterable_item_removed','实际值缺失：').replace('iterable_item_added','实际值新增：')
-                    step['detail'] = diff_str
-                    step['result'] = Result.FAILED
-                else:
-                    step['result'] = Result.SUCCESS
+                diff = CoreDiff(literal_eval(step.get('exp')), literal_eval(step.get('actual')), **compare)
+                step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
+                # step['detail'] = str(diff) if(diff) else ''
             except:
                 step["result"]= Result.BLOCK
                 self.CASELOG = self.CASELOG + traceback.format_exc()

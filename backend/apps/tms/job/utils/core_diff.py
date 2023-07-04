@@ -1,0 +1,30 @@
+from deepdiff import DeepDiff
+from deepdiff.helper import CannotCompare
+
+
+class CoreDiff(DeepDiff):
+    def __init__(self, t1, t2, compare_mode='==', **kwargs) -> None:
+        self.item_added = 'iterable_item_added'
+        self.item_removed = 'iterable_item_removed'
+        self.compare_mode = compare_mode
+        super().__init__(t1, t2, **kwargs)
+
+    def compare(self):
+        try:
+            if (self.compare_mode == '>'):
+                return True if (not self.get(self.item_added) and self.get(self.item_removed)) else False
+            elif (self.compare_mode == '<'):
+                return True if (not self.get(self.item_removed) and self.get(self.item_added)) else False
+            elif (self.compare_mode == '>='):
+                return True if (not self.get(self.item_added) or self.get(self.item_removed)) else False
+            elif (self.compare_mode == '<='):
+                return True if (not self.get(self.item_removed) or self.get(self.item_added)) else False
+            elif (self.compare_mode == '!='):
+                return True if (self) else False
+            else:
+                return False if (self) else True
+        except Exception:
+            raise CannotCompare() from None
+
+    def __str__(self) -> str:
+        return super().__str__()
