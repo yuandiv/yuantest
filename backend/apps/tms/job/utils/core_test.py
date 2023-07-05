@@ -41,6 +41,7 @@ class Result:
 
 class CoreTest():
     def __init__(self, instance) -> None:
+        self.group = instance.group
         self.prescript = instance.prescript
         self.postscript = instance.postscript
         self.params = json.loads(instance.params)
@@ -57,7 +58,107 @@ class CoreTest():
         # 用例日志信息
         self.CASELOG = ''
 
-    def get_actual(self,step):
+    def _step_exec(self, step=None, handle_step_func=None):
+        compare = jsonpath(self.params,'$..compare')[0]
+        if(step.get('exp')):
+            try:
+                step = handle_step_func(step) if(handle_step_func) else self._handle_step_default(step)
+                diff = CoreDiff(literal_eval(step.get('exp')), literal_eval(step.get('actual')), **compare)
+                step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
+                step['detail'] = step['detail'] + str(diff)
+            except:
+                step["result"]= Result.BLOCK
+                self.CASELOG = self.CASELOG + traceback.format_exc()
+        return step
+
+    def _handle_step_default(self,step):
+        try:
+            step['detail'] = ''
+            step['actual'] = []
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{ex}')
+        return step
+
+    def _handle_step_jx(self,step):
+        try:
+            step['detail'] = ''
+            step['actual'] = []
+            pcap = step.get('pcap')
+            binding = step.get('binding')
+            if(pcap):
+                if(binding):
+                    field = binding[0]['name']
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
+                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+                    content = self.sc.read_json_folder(folder_path)
+                    json_data = JsonSearch(content)
+                    step['actual'] = str(json_data.serach_all_value(field))
+                else:
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            else:
+                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{ex}')
+        return step
+    
+    def _handle_step_hy(self,step):
+        try:
+            step['detail'] = ''
+            step['actual'] = []
+            pcap = step.get('pcap')
+            binding = step.get('binding')
+            if(pcap):
+                if(binding):
+                    field = binding[0]['name']
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
+                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+                    content = self.sc.read_json_folder(folder_path)
+                    json_data = JsonSearch(content)
+                    step['actual'] = str(json_data.serach_all_value(field))
+                else:
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            else:
+                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{ex}')
+        return step
+    
+    def _handle_step_sx(self,step):
+        """
+            筛选测试：
+            1、上传规则
+            2、发送数据包
+            3、获取包数
+            4、开始比对
+        """
+        try:
+            step['detail'] = ''
+            step['actual'] = []
+            pcap = step.get('pcap')
+            binding = step.get('binding')
+            if(pcap):
+                if(binding):
+                    field = binding[0]['name']
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
+                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
+                    content = self.sc.read_json_folder(folder_path)
+                    json_data = JsonSearch(content)
+                    step['actual'] = str(json_data.serach_all_value(field))
+                else:
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            else:
+                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{ex}')
+        return step
+    
+    def _handle_step_tl(self,step):
+        """
+            通联测试：
+            1、上传规则
+            2、发送数据包
+            4、获取通联
+        """
         try:
             step['detail'] = ''
             step['actual'] = []
@@ -79,72 +180,20 @@ class CoreTest():
             raise Exception(f'实际值提取异常：{ex}')
         return step
 
-    def step_exec(self, case, step, timeout=30, times=1000):
-        count = 0
-        total = 0
-        # 当前时间戳
-        stuff = datetime.strftime(datetime.now(),"%Y%m%d%H%M%S")
-        # 网卡地址
-        network = jsonpath(self.params,'$..network')[0]
-        # 发包速率
-        speed = jsonpath(self.params,'$..speed')[0]
-        # 输出目录
-        output_path = jsonpath(self.params,'$..output_path')[0]
-        # 备份目录，备份目录默认关闭，设置备份目录后则开启备份功能
-        backup_path = jsonpath(self.params,'$..backup_path')[0]
-        # 单个用例或步骤的数据备份目录为：
-        backup_path = Path(backup_path).joinpath("%s_%s"%(case.number,stuff)).as_posix() if backup_path else None
-        # 规则上传方式：txt/rule/xml/sql/api
-        rule_update = jsonpath(self.params,'$..rule_update')[0]
-        # 规则上传路径
-        rule_path = jsonpath(self.params,'$..rule_path')[0]
-
-        # 先清理历史输出信息
-        self.sc.rm(output_path)
-
-        # 上传样本规则
-        if(rule_update in 'api'):
-            pass
-        else:
-            self.sr.cp(step['rule'],rule_path)
-
-        # 回放样本数据
-        self.sr.send_pcap(network=network,speed=speed,pcap=step['pcap'])
-
-        # 等待被测件处理完成
-        if(Path(backup_path).exists()):
-            while count<times:
-                count = count +1
-                time.sleep(timeout)
-                size = self.sc.dusb()
-                if(total==size):
-                    break
-                else:
-                    total=size
-            self.sc.cp(self.output_path,self.backup_path)
-
-    def step_match(self, step=None):
-        compare = jsonpath(self.params,'$..compare')[0]
-        if(step.get('exp')):
-            try:
-                step = self.get_actual(step)
-                diff = CoreDiff(literal_eval(step.get('exp')), literal_eval(step.get('actual')), **compare)
-                step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
-                # step['detail'] = str(diff) if(diff) else ''
-            except:
-                step["result"]= Result.BLOCK
-                self.CASELOG = self.CASELOG + traceback.format_exc()
-        return step
-            
     def run_step(self,step):
-        """
-        1、清空网盘
-        2、上传样本规则
-        3、回放样本数据
-        4、比对内容
-        """
-        return self.step_match(step)
-    
+        if(self.group=='3'):
+            return self._step_exec(step,handle_step_func=self._handle_step_jx)
+        elif(self.group=='4'):
+            return self._step_exec(step,handle_step_func=self._handle_step_hy)
+        elif(self.group=='5'):
+            return self._step_exec(step,handle_step_func=self._handle_step_sx)
+        elif(self.group=='6'):
+            return self._step_exec(step,handle_step_func=self._handle_step_tl)
+        else:
+            return step
+        
     def run_script(self,script):
         if(script):
             exec(script)
+
+    

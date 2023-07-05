@@ -75,7 +75,7 @@ function handleSwitch() {
               <div class="right-toolbar">
                 <el-tree-select v-model="convertor" :data="switchOptions" check-strictly :render-after-expand="false"
                   placeholder="请选择转换模式" @change="handleSelectChange" />
-                <el-button @click="handleSwitch">运行</el-button>
+                <el-button plain type="primary" @click="handleSwitch">运行</el-button>
               </div>
             </div>
           </template>
