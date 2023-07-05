@@ -45,18 +45,12 @@ class CoreTest():
         self.prescript = instance.prescript
         self.postscript = instance.postscript
         self.params = json.loads(instance.params)
-         # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
-        self.sr=Remote(**jsonpath(self.params,'$..dut')[0])
-        # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
-        self.sc=Remote(**jsonpath(self.params,'$..dut')[1])
         # 资源文件路径
         self.resources = jsonpath(self.params,'$..resources')[0]
-        # JSON资源读取方式
-        self.read_json_mode = 'content'
-        # 任务日志信息
-        self.JOBLOG = ''
-        # 用例日志信息
-        self.CASELOG = ''
+        # 任务执行日志详细信息
+        self.jldetail = ''
+        # 用例执行日志详细信息
+        self.tldetail = ''
 
     def _step_exec(self, step=None, handle_step_func=None):
         compare = jsonpath(self.params,'$..compare')[0]
@@ -68,7 +62,7 @@ class CoreTest():
                 step['detail'] = step['detail'] + str(diff)
             except:
                 step["result"]= Result.BLOCK
-                self.CASELOG = self.CASELOG + traceback.format_exc()
+                self.tldetail = self.tldetail + traceback.format_exc()
         return step
 
     def _handle_step_default(self,step):
@@ -80,6 +74,10 @@ class CoreTest():
         return step
 
     def _handle_step_jx(self,step):
+        # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
+        self.sr=Remote(**jsonpath(self.params,'$..dut')[0])
+        # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
+        self.sc=Remote(**jsonpath(self.params,'$..dut')[1])
         try:
             step['detail'] = ''
             step['actual'] = []
@@ -180,6 +178,9 @@ class CoreTest():
             raise Exception(f'实际值提取异常：{ex}')
         return step
 
+    def run_prescript(self):
+        return exec(self.prescript) if(self.prescript) else None
+    
     def run_step(self,step):
         if(self.group=='3'):
             return self._step_exec(step,handle_step_func=self._handle_step_jx)
@@ -191,9 +192,8 @@ class CoreTest():
             return self._step_exec(step,handle_step_func=self._handle_step_tl)
         else:
             return step
-        
-    def run_script(self,script):
-        if(script):
-            exec(script)
+    
+    def run_postscript(self):
+        return exec(self.postscript) if(self.postscript) else None
 
     

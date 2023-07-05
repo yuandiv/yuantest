@@ -39,9 +39,12 @@ class Runner(Operate):
         tcs = self.job.tcs.all()
         try:
             job = CoreTest(self.job)
-            job.run_script(job.prescript)
             if (job):
                 i = 0
+                # 前置脚本
+                job.run_prescript()
+
+                # 串行执行用例
                 for tc in tcs:
                     # 用例步骤失败数
                     sfcount = 0
@@ -49,7 +52,7 @@ class Runner(Operate):
                     sbcount = 0     
                     try:
                         # 清空用例执行日志信息
-                        job.CASELOG = ''
+                        job.tldetail = ''
                         # 更新用例执行状态
                         self.update_testlog(tc, status=Status.SUCCESS,
                                         run_time=datetime.now())
@@ -59,13 +62,13 @@ class Runner(Operate):
                             step = job.run_step(v)
                             tc.steps[k]=step
                             # 步骤执行完成后，立即更新用例状态
-                            self.update_testlog(tc,steps=steps,detail=job.CASELOG)
+                            self.update_testlog(tc,steps=steps,detail=job.tldetail)
                             # 统计失败级阻塞步骤数量
                             sfcount = sfcount + 1 if(step['result'] == Result.FAILED) else sfcount
                             sbcount = sbcount + 1 if(step['result'] == Result.BLOCK) else sbcount
                         
                     except Exception as ex:
-                        self.update_testlog(tc,status=Status.BLOCK,detail=job.CASELOG + str(ex),finished=datetime.now())
+                        self.update_testlog(tc,status=Status.BLOCK,detail=job.tldetail + str(ex),finished=datetime.now())
                     else:
                         status = tc.status
                         status = Status.FAILED if(sfcount>0) else status
@@ -79,13 +82,13 @@ class Runner(Operate):
                         self.update_job(percentage=percentage)
                     
                 self.update_job(status=Status.SUCCESS, finished=datetime.now())
+                # 后置脚本
+                job.run_postscript()
             else:
                 self.update_job(status=Status.FAILED,finished=datetime.now())
         except Exception as e:
             self.update_job(status=Status.BLOCK,percentage=100,detail=traceback.format_exc(), finished=datetime.now())
             self.scheduler.shutdown()
-        finally:
-            job.run_script(job.postscript)
 
     def strat(self):
         """任务执行"""
