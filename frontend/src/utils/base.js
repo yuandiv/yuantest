@@ -367,3 +367,22 @@ export function getCamelCase(str) {
     return item.toUpperCase()
   })
 }
+
+/**
+ * 定时刷新数据，间隔3秒
+ */
+let nIntervId;
+export function startRefresh(func) {
+  if (!nIntervId) {
+    nIntervId = setInterval(func, 3000)
+  }
+}
+
+/**
+ * 取消定时刷新数据
+ */
+
+export function stopRefresh() {
+  clearInterval(nIntervId);
+  nIntervId = null;
+}

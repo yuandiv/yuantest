@@ -230,6 +230,16 @@ function getList() {
   );
 }
 
+/** 查询执行日志列表 */
+function refreshList() {
+  listJob().then(
+    (response) => {
+      jobList.value = response.data;
+      total.value = response.total;
+    }
+  );
+}
+
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
@@ -273,17 +283,12 @@ function handleStart(row) {
   proxy.$modal
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      startRefreshTable();
       startJob(ids.value).then(() => {
-        setTimeout(() => {
-          stopRefreshTable();
-        }, 2000);
+        proxy.$modal.msgSuccess("任务已开始执行");
+      }).catch((err) => {
+        proxy.$modal.msgError(`任务执行失败：${err}`);
       });
-    }).then(() => {
-      proxy.$modal.msgSuccess("任务已开始执行");
-    }).catch((err) => {
-      proxy.$modal.msgError(`任务执行失败：${err}`);
-    })
+    });
 };
 
 /** 停止执行*/
@@ -295,8 +300,10 @@ function handleStop(row) {
     .then(function () {
       stopJob(ids.value).then((res) => {
         proxy.$modal.msgSuccess(res.msg);
-      })
-    })
+      }).catch((err) => {
+        proxy.$modal.msgError(`任务停止失败：${err}`);
+      });
+    });
 };
 
 /** 暂停执行*/
@@ -308,7 +315,9 @@ function handlePause(row) {
     .then(function () {
       pauseJob(ids.value).then((res) => {
         proxy.$modal.msgSuccess(res.msg);
-      })
+      }).catch((err) => {
+        proxy.$modal.msgError(`任务暂停失败：${err}`);
+      });
     })
 };
 
@@ -321,7 +330,9 @@ function handleResume(row) {
     .then(function () {
       resumeJob(ids.value).then(() => {
         proxy.$modal.msgSuccess("任务已恢复执行");
-      })
+      }).catch((err) => {
+        proxy.$modal.msgError(`任务恢复失败：${err}`);
+      });
     })
 };
 
@@ -338,8 +349,8 @@ function handleDelete(row) {
       proxy.$modal.msgSuccess("删除成功");
       getList();
     })
-    .catch(() => {
-
+    .catch((err) => {
+      proxy.$modal.msgError(`任务删除失败：${err}`);
     });
 }
 
@@ -359,23 +370,18 @@ function handleJobLog(row) {
   form.value = row;
 }
 
-/** 开始定时更新表格数据，间隔2秒 */
-let nIntervId;
-function startRefreshTable() {
-  if (!nIntervId) {
-    nIntervId = setInterval(getList, 2000);
-  }
-}
-
-/** 取消定时更新表格数据 */
-function stopRefreshTable() {
-  clearInterval(nIntervId);
-  nIntervId = null;
-}
-
 /** 添加/修改对象后触发事件 */
 function submited() {
   getList();
 }
-getList();
+
+onMounted(() => {
+  getList();
+  proxy.startRefresh(refreshList)
+});
+
+onUnmounted(() => {
+  proxy.stopRefresh()
+});
+
 </script>

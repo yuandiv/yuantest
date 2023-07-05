@@ -25,7 +25,7 @@ import elementIcons from '@/components/SvgIcon/svgicon'
 import './permission' // permission control
 
 import { useDict } from '@/utils/dict'
-import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels, initOptions, formatOptions } from '@/utils/base'
+import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels, initOptions, formatOptions, startRefresh, stopRefresh } from '@/utils/base'
 
 // 字典标签组件
 import DictTag from '@/components/DictTag'
@@ -73,6 +73,9 @@ app.config.globalProperties.selectDictLabel = selectDictLabel
 app.config.globalProperties.selectDictLabels = selectDictLabels
 app.config.globalProperties.initOptions = initOptions
 app.config.globalProperties.formatOptions = formatOptions
+app.config.globalProperties.startRefresh = startRefresh
+app.config.globalProperties.stopRefresh = stopRefresh
+
 
 // 全局组件挂载
 app.component('DictTag', DictTag)
