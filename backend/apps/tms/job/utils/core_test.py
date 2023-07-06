@@ -64,6 +64,25 @@ class CoreTest():
                 step["result"]= Result.BLOCK
                 self.tldetail = self.tldetail + traceback.format_exc()
         return step
+    
+    def _handle_timesleep(self,ssh:Remote):
+        count = 0
+        total = 0
+        check_path = jsonpath(self.params,'$..check_path')[0] if jsonpath(self.params,'$..check_path') else ''
+        timeout = jsonpath(self.params,'$..timeout')[0] if jsonpath(self.params,'$..timeout') else 30
+        times = jsonpath(self.params,'$..times')[0] if jsonpath(self.params,'$..times') else 1000
+
+        if(Path(check_path).exists()):
+            while count < times:
+                count =count+1
+                time.sleep(timeout)
+                size = ssh.dusb()
+                if(total==size):
+                    break
+                else:
+                    total = size
+        else:
+            raise FileNotFoundError
 
     def _handle_step_default(self,step):
         try:
@@ -74,23 +93,20 @@ class CoreTest():
         return step
 
     def _handle_step_jx(self,step):
-        # 输入设备：存放Pcap数据包，主目录为/home/TestTask/
-        self.sr=Remote(**jsonpath(self.params,'$..dut')[0])
-        # 输出设备：存放被测件输出资源，主要包括元数据、通联元数据、业务报文等
-        self.sc=Remote(**jsonpath(self.params,'$..dut')[1])
         try:
             step['detail'] = ''
             step['actual'] = []
             pcap = step.get('pcap')
             binding = step.get('binding')
+            local_storage_device = Remote(**jsonpath(self.params,'$..local_storage_device')[0])
             if(pcap):
                 if(binding):
                     field = binding[0]['name']
-                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
                     folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
-                    content = self.sc.read_json_folder(folder_path)
+                    content = local_storage_device.read_json_folder(folder_path)
                     json_data = JsonSearch(content)
                     step['actual'] = str(json_data.serach_all_value(field))
+                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
             else:
@@ -126,26 +142,43 @@ class CoreTest():
             筛选测试：
             1、上传规则
             2、发送数据包
-            3、获取包数
-            4、开始比对
+            3、等待数据处理完成
+            4、获取命中及包数
         """
         try:
             step['detail'] = ''
-            step['actual'] = []
+            step['actual'] = [] 
+            rule = step.get('rule')
             pcap = step.get('pcap')
-            binding = step.get('binding')
-            if(pcap):
-                if(binding):
-                    field = binding[0]['name']
-                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
-                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
-                    content = self.sc.read_json_folder(folder_path)
-                    json_data = JsonSearch(content)
-                    step['actual'] = str(json_data.serach_all_value(field))
-                else:
-                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            mode = jsonpath(self.params,'$..mode')[0]
+            update_rule_device =  Remote(**jsonpath(self.params,'$..update_rule_device')[0])
+            send_data_device = Remote(**jsonpath(self.params,'$..send_data_device')[0])
+            count_hits_device = Remote(**jsonpath(self.params,'$..count_hits_device')[0])
+            local_storage_device = Remote(**jsonpath(self.params,'$..local_storage_device')[0])
+            update_rule_script =  jsonpath(self.params,'$..update_rule_script')[0]
+            send_data_script =  jsonpath(self.params,'$..send_data_script')[0]
+            count_hits_script = jsonpath(self.params,'$..count_hits_script')[0]
+            count_hit_packets_script = jsonpath(self.params,'$..count_hit_packets_script')[0]
+
+            if(rule):
+                # 1）上传规则
+                update_rule_device.cmd(f'python3 {Path(update_rule_script)} -r {rule}')
+
+                if(pcap):
+                    # 2）发送数据包
+                    send_data_device.cmd(f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
+
+                    # 3）等待数据处理完成
+                    self._handle_timesleep(local_storage_device)
+
+                    # 4）获取命中及包数
+                    count_hit = count_hits_device.cmd(f'python3 {Path(count_hits_script)}')
+                    count_hit_packets = local_storage_device.cmd(f'python3 {Path(count_hit_packets_script)}')
+                    step['actual'] = [count_hit,count_hit_packets]
+                else: 
+                    step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
             else:
-                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+                step['detail'] = step['detail'] + "样本规则：%s\n"%('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{ex}')
         return step
@@ -155,25 +188,46 @@ class CoreTest():
             通联测试：
             1、上传规则
             2、发送数据包
+            3、等待数据处理完成
             4、获取通联
         """
         try:
             step['detail'] = ''
-            step['actual'] = []
+            step['actual'] = [] 
+            rule = step.get('rule')
             pcap = step.get('pcap')
             binding = step.get('binding')
-            if(pcap):
-                if(binding):
-                    field = binding[0]['name']
-                    step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
-                    folder_path = Path(self.resources).joinpath(Path(pcap).parent.stem,Path(pcap).stem).as_posix()
-                    content = self.sc.read_json_folder(folder_path)
-                    json_data = JsonSearch(content)
-                    step['actual'] = str(json_data.serach_all_value(field))
-                else:
-                    step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+            mode = jsonpath(self.params,'$..mode')[0]
+            update_rule_device =  Remote(**jsonpath(self.params,'$..update_rule_device')[0])
+            send_data_device = Remote(**jsonpath(self.params,'$..send_data_device')[0])
+            update_rule_script =  jsonpath(self.params,'$..update_rule_script')[0]
+            local_storage_device = Remote(**jsonpath(self.params,'$..local_storage_device')[0])
+            send_data_script =  jsonpath(self.params,'$..send_data_script')[0]
+
+            if(rule):
+                # 1）上传规则
+                update_rule_device.cmd(f'python3 {Path(update_rule_script)} -r {rule}')
+                if(pcap):
+                    # 2）发送数据包           
+                    send_data_device.cmd(f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
+
+                    # 3）等待数据处理完成
+                    self._handle_timesleep(local_storage_device)
+
+                    if(binding):
+                        # 3）获取通联
+                        field = binding[0]['name']
+                        folder_path = Path(self.resources).joinpath(Path(rule).parent.stem,Path(rule).stem).as_posix()
+                        content = local_storage_device.read_json_folder(folder_path)
+                        json_data = JsonSearch(content, mode='')
+                        step['actual'] = str(json_data.serach_all_value(field))
+                        step['detail'] = step['detail'] + "绑定信息：%s\n"%(field)
+                    else:
+                        step['detail'] = step['detail'] + "绑定信息：%s\n"%('空')
+                else: 
+                    step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
             else:
-                step['detail'] = step['detail'] + "样本数据：%s\n"%('空')
+                step['detail'] = step['detail'] + "样本规则：%s\n"%('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{ex}')
         return step
