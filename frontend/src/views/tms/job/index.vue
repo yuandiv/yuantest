@@ -102,7 +102,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="280">
+      <el-table-column label="操作" fixed="right" align="center" width="300">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -126,6 +126,11 @@
           <el-tooltip v-if="(scope.row.type == '1')" content="恢复" placement="top">
             <el-button link type="primary" icon="VideoPlay" @click="handleResume(scope.row)"
               v-hasPermi="['tms:job:resume']">
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="统计" placement="top">
+            <el-button link type="primary" icon="PieChart" @click="handleStatistical(scope.row)"
+              v-hasPermi="['tms:job:log']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="历史" placement="top">
@@ -154,6 +159,10 @@
       :updateMethod="updateJob" @submited="submited" @close="open = false">
     </au-job>
 
+    <!-- 添加或修改对话框 -->
+    <statistic title="统计信息" :id="id" v-model="openStatistic" @close="openStatistic = false">
+    </statistic>
+
     <!-- 用例日志详情展示 -->
     <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
       <el-form :model="form" label-width="100px">
@@ -168,6 +177,7 @@
 import { listProduct } from "@/api/pms/product"
 import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
+import Statistic from "./components/Statistic"
 
 const router = useRouter();
 const route = useRoute();
@@ -192,6 +202,7 @@ const multiple = ref(true);
 const dateRange = ref([]);
 const operate = ref('add')
 const jobList = ref([]);
+const openStatistic = ref(false);
 
 // 列显隐信息
 const columns = ref([
@@ -353,6 +364,13 @@ function handleDelete(row) {
     .catch((err) => {
       proxy.$modal.msgError(`任务删除失败：${err}`);
     });
+}
+
+/** 统计信息按钮操作 */
+function handleStatistical(row) {
+  id.value = row.id
+  openStatistic.value = true;
+  form.value = row;
 }
 
 /** 任务日志列表查询 */

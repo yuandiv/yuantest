@@ -113,6 +113,6 @@ class TestCaseExportResouces(CustomerModelResource):
                     "protocol":s.get('binding')[0]['protocol']['label'],
                     "field":s.get('binding')[0]['name']
                 }
-            content = content + '%s.%s\n' % (s.get('id'), binding)
+                content = content + '%s.%s\n' % (s.get('id'), binding)
         return content
 
