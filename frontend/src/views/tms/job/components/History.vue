@@ -14,7 +14,15 @@
                                     <dict-tag :options="tms_tc_result" :value="scope.row.result" />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="详细日志" prop="detail" />
+                            <el-table-column label="操作" fixed="right" align="center" width="80">
+                                <template #default="scope">
+                                    <el-tooltip content="日志" placement="top">
+                                        <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
+                                            v-hasPermi="['tms:job:log']">
+                                        </el-button>
+                                    </el-tooltip>
+                                </template>
+                            </el-table-column>
                         </el-table>
                     </div>
                 </template>
@@ -31,6 +39,14 @@
         <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
             @pagination="getList" />
         <br />
+
+        <!-- 用例日志详情展示 -->
+        <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
+            <el-form :model="form" label-width="100px">
+                <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
+                    type="textarea" />
+            </el-form>
+        </el-dialog>
     </y-dialog>
 </template>
 
@@ -48,6 +64,7 @@ const { tms_job_status, tms_tc_result } = proxy.useDict(
 const total = ref(0);
 const loading = ref(false);
 const records = ref([]);
+const openLog = ref(false)
 
 const props = defineProps({
     id: { type: String, default: null },
@@ -55,6 +72,7 @@ const props = defineProps({
 });
 
 const data = reactive({
+    form: {},
     queryParams: {
         testcase: undefined,
         page: 1,
@@ -62,11 +80,17 @@ const data = reactive({
     },
 });
 
-const { queryParams } = toRefs(data);
+const { form, queryParams } = toRefs(data);
 
 /** 打开对话框事件 */
 function open() {
     getList();
+}
+
+/** 详细日志按钮操作 */
+function handleJobLog(row) {
+    openLog.value = true;
+    form.value = row;
 }
 
 /** 获取历史结果 */

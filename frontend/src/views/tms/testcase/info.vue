@@ -71,17 +71,16 @@
                             <dict-tag :options="tms_tc_result" :value="scope.row.result" />
                           </template>
                         </el-table-column>
-                        <el-table-column label="详细日志" prop="detail" />
+                        <el-table-column label="操作" fixed="right" align="center" width="80">
+                          <template #default="scope">
+                            <el-tooltip content="日志" placement="top">
+                              <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
+                                v-hasPermi="['tms:job:log']">
+                              </el-button>
+                            </el-tooltip>
+                          </template>
+                        </el-table-column>
                       </el-table>
-                      <el-table-column label="操作" fixed="right" align="center" width="80">
-                        <template @default="scope">
-                          <el-tooltip content="日志" placement="top">
-                            <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
-                              v-hasPermi="['tms:job:log']">
-                            </el-button>
-                          </el-tooltip>
-                        </template>
-                      </el-table-column>
                     </div>
                   </template>
                 </el-table-column>
@@ -192,6 +191,13 @@
     <au-case :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getTestCase"
       :updateMethod="updateTestCase" @submited="submited" @close="open = false">
     </au-case>
+
+    <!-- 用例日志详情展示 -->
+    <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
+      <el-form :model="form" label-width="100px">
+        <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail" type="textarea" />
+      </el-form>
+    </el-dialog>
   </div>
 </template>
 
@@ -226,6 +232,7 @@ const title = ref("");
 const loading = ref(false);
 const records = ref([]);
 const operate = ref("update");
+const openLog = ref(false)
 const activeName = ref("1");
 const historys = ref([]);
 
@@ -266,6 +273,12 @@ function handleEdit() {
   id.value = form.value.id;
   open.value = true;
   title.value = "修改用例";
+}
+
+/** 详细日志按钮操作 */
+function handleJobLog(row) {
+  openLog.value = true;
+  form.value = row;
 }
 
 /** 删除按钮操作 */
