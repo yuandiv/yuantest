@@ -169,29 +169,18 @@ const caseCheckStrictly = ref(true);
 const defaultParams = ref(
   {
     "mode": 'jx',
-    "input": {
-      "dut": {
-        "host": "",
-        "username": "",
-        "password": ""
-      },
-      "rule": {
-        "update_mode": "",
-        "rule_path": ""
-      },
-      "network": "",
-      "speed": 5000
+    "dut": {
+      "host": "",
+      "username": "",
+      "password": ""
     },
-    "output": {
-      "dut": {
-        "host": "",
-        "username": "",
-        "password": ""
-      },
-      "output_path": "",
-      "backup_path": "",
-      "resources": "",
+    "scripts": {
+      "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
+      "send_data_script": "/var/yuantest/scripts/update_rule_script.py",
+      "count_hits_script": "/var/yuantest/scripts/count_hits_script.py",
+      "count_hit_packets_script": "/var/yuantest/scripts/count_hits_script.py",
     },
+    "resources": "",
     "compare": {
       "compare_mode": "==",
       "ignore_order": true,
