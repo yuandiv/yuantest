@@ -43,7 +43,7 @@
         <!-- 用例日志详情展示 -->
         <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
             <el-form :model="form" label-width="100px">
-                <el-input :rows="8" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
+                <el-input :rows="15" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
                     type="textarea" />
             </el-form>
         </el-dialog>
