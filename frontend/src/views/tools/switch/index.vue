@@ -58,7 +58,7 @@ function handleSwitch() {
   <div class="app-container">
     <splitpanes class="default-theme" horizontal style="height: 800px">
       <pane>
-        <el-card class="box-card">
+        <el-card class="box-card" style="height:100%">
           <template #header>
             <div class="card-header">
               <span>输入</span>
@@ -68,7 +68,7 @@ function handleSwitch() {
         </el-card>
       </pane>
       <pane>
-        <el-card class="box-card">
+        <el-card class="box-card" style="height:100%">
           <template #header>
             <div class="card-header">
               <span>输出</span>

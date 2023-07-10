@@ -26,6 +26,6 @@ class JobExecutionViewSet(CustomModelViewSet):
             testcases = JobExecution.objects.filter(id=kwargs.get('pk')).first()
             for testcase in testcases:
                 print(testcase)
-            return JsonResponse(msg="恢复成功")
+            return JsonResponse(msg="获取统计信息成功")
         except Exception as e:
-            return JsonResponse(code=500, msg=f"恢复失败：{str(e)}" )
+            return JsonResponse(code=500, msg=f"获取统计信息失败：{str(e)}" )

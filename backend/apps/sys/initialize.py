@@ -4955,6 +4955,7 @@ class Initialize(CoreInitialize):
         """
         tools = uuid.uuid4()
         tools_switch = uuid.uuid4()
+        tools_filter = uuid.uuid4()
         self.menu_oms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4985,6 +4986,20 @@ class Initialize(CoreInitialize):
                 "path": "switch",
                 "component": "tools/switch/index",
                 "perms": "tools:switch:list",
+                "parent_id": tools,
+                "sort": 1,
+            },{
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": tools_filter,
+                "name": "规则构造",
+                "type": "C",
+                "icon": "filter",
+                "path": "filter",
+                "component": "tools/filter/index",
+                "perms": "tools:filter:list",
                 "parent_id": tools,
                 "sort": 1,
             }
@@ -5047,7 +5062,7 @@ class Initialize(CoreInitialize):
                 "is_staff": True,
                 "is_active": True,
                 "email": "superadmin@yuantest.com",
-                "mobile": "13333333333",
+                "mobile": "15191571081",
                 "name": "超级管理员",
                 "gender": 1,
                 "dept_id": self.test_dept_id
@@ -5066,7 +5081,7 @@ class Initialize(CoreInitialize):
                 "is_staff": True,
                 "is_active": True,
                 "email": "superadmin@yuantest.com",
-                "mobile": "13333333333",
+                "mobile": "15191571081",
                 "name": "管理员",
                 "gender": 1,
                 "dept_id": self.test_dept_id,
