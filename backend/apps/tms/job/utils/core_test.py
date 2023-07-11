@@ -1,14 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import ast
 import json
-import time
 import traceback
-import pandas as pd
-from datetime import datetime
 from pathlib import Path
 from utils.terminal import Remote
 from jsonpath import jsonpath
-from utils.converter import *
 from utils.jsonsearch import JsonSearch
 from .core_diff import CoreDiff
 
@@ -60,8 +57,8 @@ class CoreTest():
             try:
                 step = handle_step_func(step) if (
                     handle_step_func) else self._handle_step_default(step)
-                diff = CoreDiff(literal_eval(step.get('exp')),
-                                literal_eval(step.get('actual')), **compare)
+                diff = CoreDiff(ast.literal_eval(step.get('exp')),
+                                ast.literal_eval(step.get('actual')), **compare)
                 step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
                 step['detail'] = step['detail'] + str(diff)
             except:

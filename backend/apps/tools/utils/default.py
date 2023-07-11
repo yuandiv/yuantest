@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 import re
-import ast
 import time
 import random
 import base64
@@ -99,15 +98,6 @@ CHAR_SET = ("2", "3", "4", "5",
             "6", "7", "8", "9", "A", "B", "C", "D", "E", "F", "G", "H",
             "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V",
             "W", "X", "Y", "Z")
-
-def literal_eval(k:str):
-    """
-    将字符串转换为Python对象
-    """
-    try:
-        return ast.literal_eval(k)
-    except Exception as e:
-        return (k)
 
 def list_str2int(k:list):
     """

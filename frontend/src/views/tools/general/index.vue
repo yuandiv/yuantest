@@ -75,11 +75,11 @@ function handleExecute() {
         </el-card>
         <el-drawer v-model="drawer" direction="rtl">
           <template #header>
-            <h2>执行参数设置</h2>
+            <h2>运行参数设置</h2>
           </template>
-          执行模式：
+          运行模式：
           <el-tree-select v-model="execution" :data="switchOptions" check-strictly :render-after-expand="false"
-            placeholder="请选择执行模式" @change="handleSelectChange" />
+            placeholder="请选择运行模式" @change="handleSelectChange" />
           <el-divider />
           <keep-alive>
             <component :is="currentJobSetting" ref="currentSettingRef"></component>

@@ -4982,7 +4982,7 @@ class Initialize(CoreInitialize):
                 "id": tools_switch,
                 "name": "常用工具",
                 "type": "C",
-                "icon": "general",
+                "icon": "star",
                 "path": "general",
                 "component": "tools/general/index",
                 "perms": "tools:general:list",

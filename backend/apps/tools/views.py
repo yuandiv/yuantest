@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 
+import ast
+from .utils.default import *
+from core.response import JsonResponse
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
-from core.response import JsonResponse
-from utils.converter import *
-import ast
-
 
 class GeneralView(APIView):
     """常用工具"""
@@ -16,7 +15,7 @@ class GeneralView(APIView):
         input_str = request.data.get('input')
         input_obj = ast.literal_eval(input_str)
         if(isinstance(input_obj,list)):
-            data = list(map(lambda x : eval(execution)(literal_eval(x)),input_obj))
+            data = list(map(lambda x : eval(execution)(ast.literal_eval(x)),input_obj))
         else:
             data = []
         return JsonResponse(data=data)

@@ -2,7 +2,7 @@ import re
 import time
 import logging
 import paramiko
-
+from fabric import Connection
 
 # 远程模式
 class SSH:
@@ -43,6 +43,25 @@ class SSH:
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.transport.close()
         self.channel.close()
+        self.ssh.close()
+        
+    def __enter__(self):
+        return self
+    
+class SSH2():
+    def __init__(self,host,username,password) -> None:
+        # 初始化连接
+        self.ssh = Connection(host=host, user=username, connect_kwargs={'password': password})
+
+    def cmd(self,cmd):
+        # 执行远程脚本
+        try:
+            result = self.ssh.run(cmd, hide=True)
+        except Exception as e:
+            result = []
+        return result
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
         self.ssh.close()
         
     def __enter__(self):
