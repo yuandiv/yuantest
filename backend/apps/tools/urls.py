@@ -7,6 +7,6 @@ from apps.tools.views import *
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('switch', SwitchView.as_view()),
+    path('general', GeneralView.as_view()),
 ]
 urlpatterns += router.urls

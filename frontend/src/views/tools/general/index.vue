@@ -1,12 +1,16 @@
 <script setup name="Switch">
 import { Splitpanes, Pane } from 'splitpanes'
 import 'splitpanes/dist/splitpanes.css'
-import { getSwitch } from "@/api/tools";
+import { generalExecutor } from "@/api/tools";
+import DataFilter from "./components/DataFilter"
+
 
 const input = ref('');
 const output = ref('')
-const convertor = ref();
+const drawer = ref(false)
+const execution = ref();
 const loading = ref(false);
+const currentJobSetting = ref(null);
 const switchOptions = [
   {
     value: 'dataFormat',
@@ -31,21 +35,21 @@ const switchOptions = [
 const data = reactive({
   queryParams: {
     input: input,
-    convertor: convertor,
-  },
+    execution: execution,
+  }
 });
 
 const { queryParams } = toRefs(data);
 
 /** 转换类型切换事件 */
 function handleSelectChange(val) {
-  convertor.value = val;
+  execution.value = val;
 }
 
 /** 转换按钮 */
-function handleSwitch() {
+function handleExecute() {
   loading.value = true;
-  getSwitch(queryParams.value).then(
+  generalExecutor(queryParams.value).then(
     (res) => {
       loading.value = false;
       output.value = res.data
@@ -62,10 +66,31 @@ function handleSwitch() {
           <template #header>
             <div class="card-header">
               <span>输入</span>
+              <div class="right-toolbar">
+                <el-button plain type="primary" @click="drawer = true">设置</el-button>
+              </div>
             </div>
           </template>
           <el-input v-model="input" type="textarea" :rows="15" />
         </el-card>
+        <el-drawer v-model="drawer" direction="rtl">
+          <template #header>
+            <h2>执行参数设置</h2>
+          </template>
+          执行模式：
+          <el-tree-select v-model="execution" :data="switchOptions" check-strictly :render-after-expand="false"
+            placeholder="请选择执行模式" @change="handleSelectChange" />
+          <el-divider />
+          <keep-alive>
+            <component :is="currentJobSetting" ref="currentSettingRef"></component>
+          </keep-alive>
+          <template #footer>
+            <div style="flex: auto">
+              <el-button @click="drawer = false">取消</el-button>
+              <el-button type="primary" @click="confirmClick">确定</el-button>
+            </div>
+          </template>
+        </el-drawer>
       </pane>
       <pane>
         <el-card class="box-card" style="height:100%">
@@ -73,9 +98,7 @@ function handleSwitch() {
             <div class="card-header">
               <span>输出</span>
               <div class="right-toolbar">
-                <el-tree-select v-model="convertor" :data="switchOptions" check-strictly :render-after-expand="false"
-                  placeholder="请选择转换模式" @change="handleSelectChange" />
-                <el-button plain type="primary" @click="handleSwitch">运行</el-button>
+                <el-button plain type="primary" @click="handleExecute">运行</el-button>
               </div>
             </div>
           </template>

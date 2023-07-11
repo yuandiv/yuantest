@@ -1,10 +1,10 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/base";
 
-// 查询缺陷详细
-export function getSwitch(data) {
+// 常用工具接口
+export function generalExecutor(data) {
   return request({
-    url: `/tools/switch`,
+    url: `/tools/general`,
     method: 'post',
     data: data
   })
