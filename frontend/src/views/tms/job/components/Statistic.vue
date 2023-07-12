@@ -6,7 +6,7 @@
 
 <script setup name="Statistic">
 import * as echarts from 'echarts';
-import { getExecutionJobResults } from "@/api/tms/job/execution";
+import { getJobLogResult } from "@/api/tms/job/log";
 
 const { proxy } = getCurrentInstance();
 
@@ -30,11 +30,11 @@ const props = defineProps({
 
 /** 打开对话框事件 */
 function open() {
-    getExecutionJobResults(props.id).then((res) => {
+    getJobLogResult(props.id).then((res) => {
         casesData.value = res.data;
-        console.log(casesData.value);
+    }).then(() => {
+        initChart();
     });
-    initChart();
 }
 
 function initChart() {
@@ -66,7 +66,10 @@ function initChart() {
         xAxis: [
             {
                 type: 'category',
-                data: ['test1', 'test2', 'test3', 'test4', 'test5', 'test6', 'test7']
+                data: casesData.value['testcase'],
+                axisLabel: {
+                    show: false
+                }
             }
         ],
         yAxis: [
@@ -82,7 +85,10 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: [120, 132, 101, 134, 90, 230, 210]
+                data: casesData.value['success'],
+                itemStyle: {
+                    color: 'green'
+                }
             },
             {
                 name: '失败',
@@ -91,7 +97,10 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: [220, 182, 191, 234, 290, 330, 310]
+                data: casesData.value['failed'],
+                itemStyle: {
+                    color: 'red'
+                }
             },
             {
                 name: '阻塞',
@@ -100,7 +109,10 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: [150, 232, 201, 154, 190, 330, 410]
+                data: casesData.value['block'],
+                itemStyle: {
+                    color: 'orange'
+                }
             }
         ]
     })

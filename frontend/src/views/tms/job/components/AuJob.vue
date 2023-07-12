@@ -176,9 +176,8 @@ const defaultParams = ref(
     },
     "scripts": {
       "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
-      "send_data_script": "/var/yuantest/scripts/update_rule_script.py",
-      "count_hits_script": "/var/yuantest/scripts/count_hits_script.py",
-      "count_hit_packets_script": "/var/yuantest/scripts/count_hits_script.py",
+      "send_data_script": "/var/yuantest/scripts/send_data_script.py",
+      "count_hits_packets_script": "/var/yuantest/scripts/count_hits_packets_script.py",
     },
     "resources": "",
     "compare": {

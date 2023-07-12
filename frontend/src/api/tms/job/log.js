@@ -43,3 +43,11 @@ export function updateJobLog(data) {
     data: data
   })
 }
+
+// 获取定时任务执行结果
+export function getJobLogResult(id) {
+  return request({
+    url: `/tms/joblog/${id}/result/`,
+    method: 'get'
+  });
+}

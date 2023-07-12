@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 
+from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
 from apps.tms.models import JobLog
 from apps.tms.joblog.serializers import *
-from rest_framework.decorators import action
-from core.response import JsonResponse
-
+from apps.tms.job.utils.core_result import *
 
 class JobLogViewSet(CustomModelViewSet):
     """
@@ -29,3 +29,25 @@ class JobLogViewSet(CustomModelViewSet):
         serializer = JobLogSerializer(
             queryset, many=True, request=request)
         return JsonResponse(data=serializer.data, msg="执行成功")
+
+    @action(methods=['GET'], detail=True, url_path='result')
+    def result(self, request, *args, **kwargs):
+        try:
+            data = {'testcase':[],'success':[],'field':[],'block':[]}
+            testcases = JobLog.objects.filter(job_execution=kwargs.get('pk'))
+            for testcase in testcases:
+                count_step_block = 0
+                count_step_failed = 0
+                count_step_success = 0
+                for step in testcase.steps:
+                    result = step.get('result')
+                    count_step_block = count_step_block + 1 if(result==Result.BLOCK) else count_step_block
+                    count_step_failed = count_step_failed + 1 if(result==Result.FAILED) else count_step_failed
+                    count_step_success = count_step_success + 1 if(result==Result.SUCCESS) else count_step_success
+                data['testcase'].append(testcase.number)
+                data['block'].append(count_step_block)
+                data['failed'].append(count_step_failed)
+                data['success'].append(count_step_success)
+            return JsonResponse(data=data, msg="获取统计信息成功")
+        except Exception as e:
+            return JsonResponse(code=500, msg=f"获取统计信息失败：{str(e)}" )

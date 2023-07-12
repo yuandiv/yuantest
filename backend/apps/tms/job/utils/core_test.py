@@ -8,36 +8,7 @@ from utils.terminal import Remote
 from jsonpath import jsonpath
 from utils.jsonsearch import JsonSearch
 from .core_diff import CoreDiff
-
-STATUS = {
-    "norun": "0",
-    "init": "1",
-    "running": "2",
-    "success": "3",
-    "failed": "4",
-    "block": "5",
-    "paused": "6",
-    "stopped": "7",
-}
-
-
-class Status:
-    NORUN = '0'  # 未执行
-    INIT = '1'  # 初始化
-    RUNNING = '2'  # 执行中
-    SUCCESS = '3'  # 执行成功
-    FAILED = '4'  # 执行失败
-    BLOCK = '5'  # 执行阻塞
-    PAUSED = '6'  # 暂停执行
-    STOPPED = '7'  # 停止执行
-
-
-class Result:
-    SUCCESS = '0'  # 结果成功
-    FAILED = '1'  # 结果失败
-    BLOCK = '2'  # 结果阻塞
-    IGNORE = '3'  # 结果忽略
-
+from .core_result import *
 
 class CoreTest():
     def __init__(self, instance) -> None:
@@ -146,10 +117,8 @@ class CoreTest():
             update_rule_script = jsonpath(
                 self.params, '$..update_rule_script')[0]
             send_data_script = jsonpath(self.params, '$..send_data_script')[0]
-            count_hits_script = jsonpath(
-                self.params, '$..count_hits_script')[0]
             count_hit_packets_script = jsonpath(
-                self.params, '$..count_hit_packets_script')[0]
+                self.params, '$..count_hits_packets_script')[0]
 
             if (rule):
                 # 1）上传规则
@@ -162,11 +131,9 @@ class CoreTest():
                         f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
 
                     # 4）获取命中及包数
-                    count_hit = dut.cmd(
-                        f'python3 {Path(count_hits_script)}')
-                    count_hit_packets = dut.cmd(
+                    count_hits_packets = dut.cmd(
                         f'python3 {Path(count_hit_packets_script)}')
-                    step['actual'] = [count_hit, count_hit_packets]
+                    step['actual'] = count_hits_packets
                 else:
                     step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
             else:

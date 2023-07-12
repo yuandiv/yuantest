@@ -18,14 +18,3 @@ class JobExecutionViewSet(CustomModelViewSet):
     """
     queryset = JobExecution.objects.all()
     serializer_class = JobExecutionSerializer
-
-    @action(methods=['GET'], detail=True, url_path='results')
-    def results(self, request, *args, **kwargs):
-        try:
-            results = []
-            testcases = JobExecution.objects.filter(id=kwargs.get('pk')).first()
-            for testcase in testcases:
-                print(testcase)
-            return JsonResponse(msg="获取统计信息成功")
-        except Exception as e:
-            return JsonResponse(code=500, msg=f"获取统计信息失败：{str(e)}" )

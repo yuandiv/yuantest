@@ -33,11 +33,3 @@ export function delExecutionJob(id) {
         method: 'delete'
     });
 }
-
-// 获取定时任务执行结果
-export function getExecutionJobResults(id) {
-    return request({
-        url: `/tms/jobexecution/${id}/results/`,
-        method: 'get'
-    });
-}

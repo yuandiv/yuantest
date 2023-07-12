@@ -102,7 +102,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="300">
+      <el-table-column label="操作" fixed="right" align="center" width="320">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
@@ -368,7 +368,7 @@ function handleDelete(row) {
 
 /** 统计信息按钮操作 */
 function handleStatistical(row) {
-  id.value = row.id
+  id.value = row.job_execution
   openStatistic.value = true;
   form.value = row;
 }

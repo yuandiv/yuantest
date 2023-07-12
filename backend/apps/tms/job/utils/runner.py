@@ -3,13 +3,15 @@
 import json
 import traceback
 from datetime import datetime
-from .operate import Operate
-from .core_test import CoreTest, Status, Result
-from ..scheduler.cron import RichCronTigger
+from django.conf import settings
 from apps.tms.models import Job
 from apscheduler.schedulers.background import BackgroundScheduler
+from .operate import Operate
+from .core_test import CoreTest
+from .core_result import *
+from ..scheduler.cron import RichCronTigger
 from ..scheduler.jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore
-from django.conf import settings
+
 
 
 class Runner(Operate):
