@@ -117,7 +117,7 @@ class CoreTest():
             update_rule_script = jsonpath(
                 self.params, '$..update_rule_script')[0]
             send_data_script = jsonpath(self.params, '$..send_data_script')[0]
-            count_hit_packets_script = jsonpath(
+            count_hits_packets_script = jsonpath(
                 self.params, '$..count_hits_packets_script')[0]
 
             if (rule):
@@ -131,9 +131,9 @@ class CoreTest():
                         f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
 
                     # 4）获取命中及包数
-                    count_hits_packets = dut.cmd(
-                        f'python3 {Path(count_hit_packets_script)}')
-                    step['actual'] = count_hits_packets
+                    count_hits_packets_script = dut.cmd(
+                        f'python3 {Path(count_hits_packets_script)}')
+                    step['actual'] = count_hits_packets_script
                 else:
                     step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
             else:

@@ -33,7 +33,7 @@ class JobLogViewSet(CustomModelViewSet):
     @action(methods=['GET'], detail=True, url_path='result')
     def result(self, request, *args, **kwargs):
         try:
-            data = {'testcase':[],'success':[],'field':[],'block':[]}
+            data = {'testcase':[],'success':[],'failed':[],'block':[]}
             testcases = JobLog.objects.filter(job_execution=kwargs.get('pk'))
             for testcase in testcases:
                 count_step_block = 0
