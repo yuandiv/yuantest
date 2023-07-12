@@ -114,25 +114,25 @@ class CoreTest():
             mode = jsonpath(self.params, '$..mode')[0]
             dut = Remote(
                 **jsonpath(self.params, '$..dut')[0])
-            update_rule_script = jsonpath(
-                self.params, '$..update_rule_script')[0]
-            send_data_script = jsonpath(self.params, '$..send_data_script')[0]
-            count_hits_packets_script = jsonpath(
-                self.params, '$..count_hits_packets_script')[0]
+            update_rule_script = Path(jsonpath(
+                self.params, '$..update_rule_script')[0]).as_posix()
+            send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
+            count_hits_packets_script = Path(jsonpath(
+                self.params, '$..count_hits_packets_script')[0]).as_posix()
 
             if (rule):
                 # 1）上传规则
                 dut.cmd(
-                    f'python3 {Path(update_rule_script)} -r {rule}')
+                    f'python3 {update_rule_script} -r {rule}')
 
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
+                        f'python3 {send_data_script} -m {mode} -p {pcap}')
 
                     # 4）获取命中及包数
                     count_hits_packets_script = dut.cmd(
-                        f'python3 {Path(count_hits_packets_script)}')
+                        f'python3 {count_hits_packets_script}')
                     step['actual'] = count_hits_packets_script
                 else:
                     step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
@@ -158,19 +158,19 @@ class CoreTest():
             binding = step.get('binding')
             mode = jsonpath(self.params, '$..mode')[0]
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
-            update_rule_script = jsonpath(
-                self.params, '$..update_rule_script')[0]
-            send_data_script = jsonpath(self.params, '$..send_data_script')[0]
+            update_rule_script = Path(jsonpath(
+                self.params, '$..update_rule_script')[0]).as_posix()
+            send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
-            resources = jsonpath(self.params, '$..resources')[0]
+            resources =Path(jsonpath(self.params, '$..resources')[0]).as_posix()
             if (rule):
                 # 1）上传规则
                 dut.cmd(
-                    f'python3 {Path(update_rule_script)} -r {rule}')
+                    f'python3 {update_rule_script} -r {rule}')
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f'python3 {Path(send_data_script)} -m {mode} -p {pcap}')
+                        f'python3 {send_data_script} -m {mode} -p {pcap}')
 
                     if (binding):
                         # 3）获取通联
