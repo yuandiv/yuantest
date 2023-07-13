@@ -44,7 +44,7 @@ class CoreTest():
             step['detail'] = ''
             step['actual'] = []
         except Exception as ex:
-            raise Exception(f'实际值提取异常：{ex}')
+            raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
     def _handle_step_jx(self, step):
@@ -79,7 +79,7 @@ class CoreTest():
             else:
                 step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
         except Exception as ex:
-            raise Exception(f'实际值提取异常：{ex}')
+            raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
     def _handle_step_hy(self, step):
@@ -105,7 +105,7 @@ class CoreTest():
             else:
                 step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
         except Exception as ex:
-            raise Exception(f'实际值提取异常：{ex}')
+            raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
     def _handle_step_sx(self, step):
@@ -151,7 +151,7 @@ class CoreTest():
             else:
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:
-            raise Exception(f'实际值提取异常：{ex}')
+            raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
     def _handle_step_tl(self, step):
@@ -201,7 +201,7 @@ class CoreTest():
             else:
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:
-            raise Exception(f'实际值提取异常：{ex}')
+            raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
     def run_prescript(self):
