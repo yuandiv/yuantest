@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import re
 import ast
 import json
 import traceback
 from pathlib import Path
+from string import Template
 from utils.terminal import Remote
 from jsonpath import jsonpath
 from utils.jsonsearch import JsonSearch
@@ -53,14 +55,22 @@ class CoreTest():
             binding = step.get('binding')
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
             # 资源文件路径
-            resources = jsonpath(self.params, '$..resources')[0]
+            resource = jsonpath(self.params, '$..resource')[0]
+            # 资源文件检索模板
+            deep_resource = jsonpath(self.params, '$..deep_resource')[0]
+            # 大写写转换
+            lowercase = jsonpath(self.params, '$..lowercase')[0]
+            uppercase = jsonpath(self.params, '$..uppercase')[0]
+
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
-                    folder_path = Path(resources).joinpath(
-                        Path(pcap).parent.stem, Path(pcap).stem).as_posix()
-                    content = dut.read_json_folder(
-                        folder_path)
+                    template = Template(deep_resource)
+                    deep_resource = template.substitute(proto=Path(pcap).parent.stem,pcap=Path(pcap).stem)
+                    deep_resource = deep_resource.lower() if(lowercase) else deep_resource
+                    deep_resource = deep_resource.upper() if(uppercase) else deep_resource
+                    deep_resource = Path(resource).joinpath(deep_resource).as_posix()
+                    content = dut.read_json_folder(deep_resource)
                     json_data = JsonSearch(content)
                     step['actual'] = str(json_data.serach_all_value(field))
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
@@ -80,12 +90,12 @@ class CoreTest():
             binding = step.get('binding')
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
             # 资源文件路径
-            resources = jsonpath(self.params, '$..resources')[0]
+            resource = jsonpath(self.params, '$..resource')[0]
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
-                    folder_path = Path(resources).joinpath(
+                    folder_path = Path(resource).joinpath(
                         Path(pcap).parent.stem, Path(pcap).stem).as_posix()
                     content = dut.read_json_folder(folder_path)
                     json_data = JsonSearch(content)
@@ -133,6 +143,8 @@ class CoreTest():
                     # 4）获取命中及包数
                     count_hits_packets_script = dut.cmd(
                         f'python3 {count_hits_packets_script}')
+                    match_obj = re.search(r'\r\n(\[\d+,\s*\d+\])',count_hits_packets_script)
+                    count_hits_packets_script = match_obj.group(1) if(match_obj) else '[]'
                     step['actual'] = count_hits_packets_script
                 else:
                     step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
@@ -162,7 +174,7 @@ class CoreTest():
                 self.params, '$..update_rule_script')[0]).as_posix()
             send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
-            resources =Path(jsonpath(self.params, '$..resources')[0]).as_posix()
+            resource =Path(jsonpath(self.params, '$..resource')[0]).as_posix()
             if (rule):
                 # 1）上传规则
                 dut.cmd(
@@ -175,7 +187,7 @@ class CoreTest():
                     if (binding):
                         # 3）获取通联
                         field = binding[0]['name']
-                        folder_path = Path(resources).joinpath(
+                        folder_path = Path(resource).joinpath(
                             Path(rule).parent.stem, Path(rule).stem).as_posix()
                         content = dut.read_json_folder(
                             folder_path)

@@ -2,7 +2,7 @@ import re
 import time
 import logging
 import paramiko
-from fabric import Connection
+# from fabric import Connection
 
 # 远程模式
 class SSH:

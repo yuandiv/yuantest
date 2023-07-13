@@ -128,7 +128,7 @@
               v-hasPermi="['tms:job:resume']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="统计" placement="top">
+          <el-tooltip v-if="(scope.row.type === '1') && (scope.row.job_execution)" content="统计" placement="top">
             <el-button link type="primary" icon="PieChart" @click="handleStatistical(scope.row)"
               v-hasPermi="['tms:job:log']">
             </el-button>

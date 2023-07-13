@@ -168,7 +168,7 @@ const caseNodeAll = ref(false);
 const caseCheckStrictly = ref(true);
 const defaultParams = ref(
   {
-    "mode": 'jx',
+    "mode": 'online',
     "dut": {
       "host": "",
       "username": "",
@@ -179,7 +179,12 @@ const defaultParams = ref(
       "send_data_script": "/var/yuantest/scripts/send_data_script.py",
       "count_hits_packets_script": "/var/yuantest/scripts/count_hits_packets_script.py",
     },
-    "resources": "",
+    "resources": {
+      "resource": "",
+      "deep_resource": "",
+      "lowercase": false,
+      "uppercase": false
+    },
     "compare": {
       "compare_mode": "==",
       "ignore_order": true,
