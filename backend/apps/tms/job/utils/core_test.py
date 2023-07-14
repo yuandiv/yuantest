@@ -175,6 +175,11 @@ class CoreTest():
             send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
             resource =Path(jsonpath(self.params, '$..resource')[0]).as_posix()
+            # 资源文件检索模板
+            deep_resource = jsonpath(self.params, '$..deep_resource')[0]
+            # 大写写转换
+            lowercase = jsonpath(self.params, '$..lowercase')[0]
+            uppercase = jsonpath(self.params, '$..uppercase')[0]
             if (rule):
                 # 1）上传规则
                 dut.cmd(
@@ -187,11 +192,13 @@ class CoreTest():
                     if (binding):
                         # 3）获取通联
                         field = binding[0]['name']
-                        folder_path = Path(resource).joinpath(
-                            Path(rule).parent.stem, Path(rule).stem).as_posix()
-                        content = dut.read_json_folder(
-                            folder_path)
-                        json_data = JsonSearch(content, mode='')
+                        template = Template(deep_resource)
+                        deep_resource = template.substitute(proto=Path(pcap).parent.stem,pcap=Path(pcap).stem)
+                        deep_resource = deep_resource.lower() if(lowercase) else deep_resource
+                        deep_resource = deep_resource.upper() if(uppercase) else deep_resource
+                        deep_resource = Path(resource).joinpath(deep_resource).as_posix()
+                        content = dut.read_json_folder(deep_resource)
+                        json_data = JsonSearch(content)
                         step['actual'] = str(json_data.serach_all_value(field))
                         step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
                     else:
