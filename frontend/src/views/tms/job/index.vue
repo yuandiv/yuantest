@@ -242,16 +242,6 @@ function getList() {
   );
 }
 
-/** 查询执行日志列表 */
-function refreshList() {
-  listJob().then(
-    (response) => {
-      jobList.value = response.data;
-      total.value = response.total;
-    }
-  );
-}
-
 /** 搜索按钮操作 */
 function handleQuery() {
   queryParams.value.page = 1;
@@ -296,7 +286,8 @@ function handleStart(row) {
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
       startJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess("任务已开始执行");
+        proxy.$modal.msgSuccess(res.msg);
+        getList();
       }).catch((err) => {
         proxy.$modal.msgError(`任务执行失败：${err}`);
       });
@@ -312,6 +303,7 @@ function handleStop(row) {
     .then(function () {
       stopJob(ids.value).then((res) => {
         proxy.$modal.msgSuccess(res.msg);
+        getList();
       }).catch((err) => {
         proxy.$modal.msgError(`任务停止失败：${err}`);
       });
@@ -327,6 +319,7 @@ function handlePause(row) {
     .then(function () {
       pauseJob(ids.value).then((res) => {
         proxy.$modal.msgSuccess(res.msg);
+        getList();
       }).catch((err) => {
         proxy.$modal.msgError(`任务暂停失败：${err}`);
       });
@@ -341,7 +334,8 @@ function handleResume(row) {
     .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
     .then(function () {
       resumeJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess("任务已恢复执行");
+        proxy.$modal.msgSuccess(res.msg);
+        getList();
       }).catch((err) => {
         proxy.$modal.msgError(`任务恢复失败：${err}`);
       });
@@ -396,11 +390,6 @@ function submited() {
 
 onMounted(() => {
   getList();
-  proxy.startRefresh(refreshList)
-});
-
-onUnmounted(() => {
-  proxy.stopRefresh()
 });
 
 </script>
