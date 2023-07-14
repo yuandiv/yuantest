@@ -71,6 +71,8 @@ class Remote(SSH):
 
     def read_json_file(self,file_path:Path=None): 
         try:
+            # 当文件路径中存在引号时，将引号去除 
+            file_path = file_path.replace("'",'').replace('"','')
             # 如果文件为标准 JSON，直接loads
             content = self.read_file(file_path)
             json_obj =  json.loads(content)

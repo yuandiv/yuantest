@@ -286,10 +286,8 @@ function handleStart(row) {
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
       startJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess(res.msg);
         getList();
-      }).catch((err) => {
-        proxy.$modal.msgError(`任务执行失败：${err}`);
+        proxy.$modal.msgSuccess(res.msg);
       });
     });
 };
@@ -302,10 +300,8 @@ function handleStop(row) {
     .confirm('确认要停止执行"' + idsn.value + '"任务吗?')
     .then(function () {
       stopJob(ids.value).then((res) => {
-        proxy.$modal.msgSuccess(res.msg);
         getList();
-      }).catch((err) => {
-        proxy.$modal.msgError(`任务停止失败：${err}`);
+        proxy.$modal.msgSuccess(res.msg);
       });
     });
 };
@@ -318,10 +314,8 @@ function handlePause(row) {
     .confirm('确认要暂停"' + idsn.value + '"任务吗?')
     .then(function () {
       pauseJob(ids.value).then((res) => {
-        proxy.$modal.msgSuccess(res.msg);
         getList();
-      }).catch((err) => {
-        proxy.$modal.msgError(`任务暂停失败：${err}`);
+        proxy.$modal.msgSuccess(res.msg);
       });
     })
 };
@@ -334,10 +328,8 @@ function handleResume(row) {
     .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
     .then(function () {
       resumeJob(ids.value).then(() => {
-        proxy.$modal.msgSuccess(res.msg);
         getList();
-      }).catch((err) => {
-        proxy.$modal.msgError(`任务恢复失败：${err}`);
+        proxy.$modal.msgSuccess(res.msg);
       });
     })
 };
@@ -350,12 +342,10 @@ function handleDelete(row) {
     .confirm('是否确认删除定时任务名称为"' + idsn.value + '"的数据项?')
     .then(function () {
       return delJob(ids.value);
-    })
-    .then(() => {
+    }).then(() => {
       proxy.$modal.msgSuccess("删除成功");
       getList();
-    })
-    .catch((err) => {
+    }).catch((err) => {
       proxy.$modal.msgError(`任务删除失败：${err}`);
     });
 }
