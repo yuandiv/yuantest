@@ -12,19 +12,13 @@
         <el-input v-model="queryParams.number" placeholder="请输入用例编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="请选择用例状态" clearable>
-          <el-option v-for="dict in tms_tc_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.type" placeholder="请选择用例类型" :options="tms_tc_type" />
       </el-form-item>
       <el-form-item label="用例状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择用例状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择用例状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item label="用例级别" prop="level">
-        <el-select v-model="queryParams.level" placeholder="请选择优先级" clearable>
-          <el-option v-for="dict in tms_tc_level" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.level" placeholder="请选择用例级别" :options="tms_tc_level" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"

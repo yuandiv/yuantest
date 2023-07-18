@@ -7,6 +7,8 @@ class CoreDiff(DeepDiff):
         self.item_added = 'iterable_item_added'
         self.item_removed = 'iterable_item_removed'
         self.compare_mode = compare_mode
+        t1 = t1.split(',') if(isinstance(t1,str)) else t1
+        t2 = t2.split(',') if(isinstance(t2,str)) else t2
         super().__init__(t1, t2, **kwargs)
 
     def compare(self):

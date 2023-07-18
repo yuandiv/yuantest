@@ -59,7 +59,8 @@
       <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="'/tms/job-log/index?job=' + scope.row.id" class="link-type">
+          <router-link :to="'/tms/job-log/index?job=' + scope.row.id + '&job_execution=' + scope.row.job_execution"
+            class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -70,10 +71,10 @@
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="任务分组" width="100" align="center" prop="group" :show-overflow-tooltip="true"
+      <el-table-column label="测试场景" width="100" align="center" prop="group" :show-overflow-tooltip="true"
         v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_group" :value="scope.row.group" />
+          <dict-tag :options="tms_job_scene" :value="scope.row.group" />
         </template>
       </el-table-column>
       <el-table-column label="执行状态" align="center" prop="status" v-if="columns[4].visible" sortable>
@@ -182,10 +183,10 @@ import Statistic from "./components/Statistic"
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_job_type, tms_job_group } = proxy.useDict(
+const { tms_job_status, tms_job_type, tms_job_scene } = proxy.useDict(
   "tms_job_status",
   "tms_job_type",
-  "tms_job_group"
+  "tms_job_scene"
 );
 
 const id = ref(null);
@@ -209,7 +210,7 @@ const columns = ref([
   { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
-  { key: 3, label: `任务分组`, visible: true },
+  { key: 3, label: `测试场景`, visible: true },
   { key: 4, label: `执行状态`, visible: true },
   { key: 5, label: `执行进度`, visible: true },
   { key: 6, label: `创建时间`, visible: true },

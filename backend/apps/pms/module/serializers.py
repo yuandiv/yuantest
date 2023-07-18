@@ -39,7 +39,7 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
         children = []
         if (self.request.query_params.get(
                 'showcase') == 'true'):
-            queryset = TestCase.objects.filter(module=instance.id)
+            queryset = TestCase.objects.filter(module=instance.id, status='0')
             children = TestCaseTreeSelectSerializer(
                 queryset, many=True, request=self.request).data
         return children

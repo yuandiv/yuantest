@@ -264,8 +264,8 @@ class Job(CoreModel):
     group = models.CharField(
         max_length=50,
         default="0",
-        verbose_name="任务分组",
-        help_text="任务分组"
+        verbose_name="测试场景",
+        help_text="测试场景"
     )
     tag = models.CharField(
         max_length=50,

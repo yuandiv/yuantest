@@ -20,13 +20,18 @@ const { form } = toRefs(data);
         <el-collapse v-model="activeName" accordion>
             <el-collapse-item title="基础配置" name="0">
                 <el-row :gutter="10">
-                    <el-col :span="12">
+                    <el-col :span="4">
                         <el-form-item label="源掩码" prop="smark">
+                            <el-switch v-model="form.isSmark" inline-prompt active-text="Y" inactive-text="N" />
+                        </el-form-item>
+                    </el-col>
+                    <el-col :span="6">
+                        <el-form-item label="精确取值" prop="smark">
                             <el-input v-model="form.smark" placeholder="请输入源掩码" clearable />
                         </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                        <el-form-item label="源掩码随机范围" prop="smarkRange">
+                        <el-form-item label="随机范围" prop="smarkRange">
                             <el-input v-model="form.smarkRange" placeholder="请输入随机范围" clearable />
                         </el-form-item>
                     </el-col>
@@ -134,7 +139,13 @@ const { form } = toRefs(data);
 
             </el-collapse-item>
             <el-collapse-item title="正则表达式" name="3">
-
+                <el-row>
+                    <el-col>
+                        <el-form-item prop="regexRange">
+                            <el-input v-model="form.regexRange" type="textarea" placeholder="请输入随机范围" clearable />
+                        </el-form-item>
+                    </el-col>
+                </el-row>
             </el-collapse-item>
             <el-collapse-item title="线路名" name="4">
 

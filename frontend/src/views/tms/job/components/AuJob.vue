@@ -28,8 +28,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="任务分组" prop="group">
-            <y-select v-model="form.group" placeholder="请选择任务分组" :options="tms_job_group" />
+          <el-form-item label="测试场景" prop="group">
+            <y-select v-model="form.group" placeholder="请选择测试场景" :options="tms_job_scene" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -151,8 +151,8 @@ import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
 const { proxy } = getCurrentInstance();
-const { tms_job_group, tms_job_type } = proxy.useDict(
-  "tms_job_group",
+const { tms_job_scene, tms_job_type } = proxy.useDict(
+  "tms_job_scene",
   "tms_job_type"
 );
 
@@ -209,7 +209,7 @@ const data = reactive({
   rules: {
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
-    group: [{ required: true, message: "任务分组不能为空", trigger: "blur" }],
+    group: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],

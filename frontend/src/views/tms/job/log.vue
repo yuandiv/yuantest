@@ -2,17 +2,16 @@
   <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="用例编号" prop="tcNumber">
-        <el-input v-model="queryParams.tcNumber" placeholder="请输入用例编号" clearable style="width: 240px"
+      <el-form-item label="用例编号" prop="number">
+        <el-input v-model="queryParams.number" placeholder="请输入用例编号" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="用例名称" prop="tcName">
-        <el-input v-model="queryParams.tcName" placeholder="请输入用例名称" clearable style="width: 240px"
+      <el-form-item label="用例名称" prop="name">
+        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="用例类型" prop="tcType">
-        <el-input v-model="queryParams.tcType" placeholder="请输入用例类型" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+      <el-form-item label="用例类型" prop="type">
+        <y-select v-model="queryParams.type" placeholder="请选择用例类型" :options="tms_tc_type" />
       </el-form-item>
       <el-form-item label="执行结果" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="tms_job_status" />
@@ -68,10 +67,10 @@
       </el-table-column>
       <el-table-column label="用例名称" align="center" key="name" prop="name" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable />
-      <el-table-column label="优先级" width="100" align="center" prop="level" v-if="columns[3].visible" sortable
+      <el-table-column label="用例级别" width="100" align="center" prop="level" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="sys_priority_level" :value="scope.row.level" />
+          <dict-tag :options="tms_tc_level" :value="scope.row.level" />
         </template>
       </el-table-column>
       <el-table-column label="用例类型" align="center" prop="type" v-if="columns[4].visible" :show-overflow-tooltip="true"
@@ -172,10 +171,9 @@ import Analysis from "./components/Analysis";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_tc_type, sys_priority_level } = proxy.useDict(
+const { tms_job_status, tms_tc_type } = proxy.useDict(
   "tms_job_status",
-  "tms_tc_type",
-  "sys_priority_level"
+  "tms_tc_type"
 );
 
 const id = ref(null);
@@ -214,9 +212,7 @@ const data = reactive({
     job: route.query.job,
     job_execution: route.query.job_execution,
     testcase: route.query.testcase,
-    tcNumber: undefined,
-    protoName: undefined,
-    fieldName: undefined,
+    number: undefined,
     type: undefined,
     status: undefined,
     page: 1,
@@ -226,24 +222,9 @@ const data = reactive({
 
 const { queryParams, form } = toRefs(data);
 
-/** 查询执行列表 */
-function getExecutionList() {
-  return new Promise((resolve, reject) => {
-    resolve(
-      listExecutionJob({ job: queryParams.value.job }).then((res) => {
-        if (res.data[0]) {
-          queryParams.value.job_execution = res.data[0].id
-        }
-      }))
-  })
-}
-
 /** 查询执行日志列表 */
 async function getList() {
   loading.value = true;
-  if (!queryParams.value.job_execution) {
-    await getExecutionList()
-  }
   listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (res) => {
       joblogList.value = res.data;

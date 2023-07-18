@@ -1582,9 +1582,9 @@ class Initialize(CoreInitialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "任务分组",
-                "type": "tms_job_group",
-                "remark": "任务分组列表"
+                "name": "测试场景",
+                "type": "tms_job_scene",
+                "remark": "测试场景列表"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1695,7 +1695,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 1,
                 "label": "界面测试",
                 "value": "0",
@@ -1710,7 +1710,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 2,
                 "label": "接口测试",
                 "value": "1",
@@ -1725,7 +1725,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 3,
                 "label": "性能测试",
                 "value": "2",
@@ -1740,7 +1740,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 4,
                 "label": "解析测试",
                 "value": "3",
@@ -1755,7 +1755,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 5,
                 "label": "还原测试",
                 "value": "4",
@@ -1770,7 +1770,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 6,
                 "label": "筛选测试",
                 "value": "5",
@@ -1785,7 +1785,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 7,
                 "label": "通联测试",
                 "value": "6",
@@ -1800,7 +1800,7 @@ class Initialize(CoreInitialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_job_group",
+                "type": "tms_job_scene",
                 "sort": 8,
                 "label": "其他测试",
                 "value": "7",
@@ -5081,7 +5081,7 @@ class Initialize(CoreInitialize):
         # self.init_dept()
         # self.init_post()
         # self.init_config()
-        self.init_menu()
+        # self.init_menu()
         # self.init_role()
         # self.init_users()
 

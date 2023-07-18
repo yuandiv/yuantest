@@ -129,7 +129,9 @@ class CoreTest():
             send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             count_hits_packets_script = Path(jsonpath(
                 self.params, '$..count_hits_packets_script')[0]).as_posix()
-
+            # 资源文件路径
+            resource =Path(jsonpath(self.params, '$..resource')[0]).as_posix()
+            
             if (rule):
                 # 1）上传规则
                 dut.cmd(
@@ -138,7 +140,7 @@ class CoreTest():
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f'python3 {send_data_script} -m {mode} -p {pcap}')
+                        f'python3 {send_data_script} -m {mode} -p {pcap} -r {resource}')
 
                     # 4）获取命中及包数
                     count_hits_packets_script = dut.cmd(
@@ -187,7 +189,7 @@ class CoreTest():
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f'python3 {send_data_script} -m {mode} -p {pcap}')
+                        f'python3 {send_data_script} -m {mode} -p {pcap} -r {resource}')
 
                     if (binding):
                         # 3）获取通联
