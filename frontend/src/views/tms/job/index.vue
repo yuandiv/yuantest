@@ -379,8 +379,6 @@ function submited() {
   getList();
 }
 
-onMounted(() => {
-  getList();
-});
+getList();
 
 </script>

@@ -130,7 +130,7 @@ class CoreTest():
             count_hits_packets_script = Path(jsonpath(
                 self.params, '$..count_hits_packets_script')[0]).as_posix()
             # 资源文件路径
-            resource =Path(jsonpath(self.params, '$..resource')[0]).as_posix()
+            resource =jsonpath(self.params, '$..resource')[0]
             
             if (rule):
                 # 1）上传规则
@@ -176,7 +176,7 @@ class CoreTest():
                 self.params, '$..update_rule_script')[0]).as_posix()
             send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
-            resource =Path(jsonpath(self.params, '$..resource')[0]).as_posix()
+            resource =jsonpath(self.params, '$..resource')[0]
             # 资源文件检索模板
             deep_resource = jsonpath(self.params, '$..deep_resource')[0]
             # 大写写转换
