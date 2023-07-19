@@ -288,7 +288,7 @@ function handleStart(row) {
     .then(function () {
       startJob(ids.value).then(() => {
         getList();
-        proxy.$modal.msgSuccess(res.msg);
+        proxy.$modal.msgSuccess("任务开始执行");
       });
     });
 };

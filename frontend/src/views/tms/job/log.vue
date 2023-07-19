@@ -171,9 +171,10 @@ import Analysis from "./components/Analysis";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_tc_type } = proxy.useDict(
+const { tms_job_status, tms_tc_type, tms_tc_level } = proxy.useDict(
   "tms_job_status",
-  "tms_tc_type"
+  "tms_tc_type",
+  "tms_tc_level"
 );
 
 const id = ref(null);
