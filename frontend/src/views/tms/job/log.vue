@@ -101,7 +101,13 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[10].visible" :show-overflow-tooltip="true"
+      <el-table-column label="执行耗时(秒)" align="center" v-if="columns[10].visible" sortable>
+        <template #default="scope">
+          <span>{{ ((new Date(scope.row.finished) - new Date(scope.row.run_time)) / 1000).toFixed() + ' 秒'
+          }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[11].visible" :show-overflow-tooltip="true"
         sortable />
 
       <el-table-column label="操作" fixed="right" align="center" width="200">
@@ -204,7 +210,8 @@ const columns = ref([
   { key: 7, label: `初始化时间`, visible: false },
   { key: 8, label: `开始时间`, visible: true },
   { key: 9, label: `结束时间`, visible: true },
-  { key: 10, label: `备注`, visible: false },
+  { key: 10, label: `执行耗时`, visible: true },
+  { key: 11, label: `备注`, visible: false },
 ]);
 
 const data = reactive({
