@@ -5,38 +5,37 @@ import traceback
 from datetime import datetime
 from django.conf import settings
 from apps.tms.models import Job
-from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler import events
 from .operate import Operate
 from .core_test import CoreTest
 from .core_result import *
 from ..scheduler.cron import RichCronTigger
-from ..scheduler.jobstores import JobExecutionStoreMixin, DefaultMemoryJobStore
-
-
+from apscheduler.schedulers.background import BackgroundScheduler
 
 class Runner(Operate):
     def __init__(self, data: object) -> None:
         self.job = self.get_instance(data)
-        self.job_execution = None
+        self.sched = BackgroundScheduler(timezone=settings.TIME_ZONE)
         super().__init__(self.job)
-        self.scheduler = BackgroundScheduler(timezone=settings.TIME_ZONE)
-        self.scheduler.add_jobstore(DefaultMemoryJobStore(), 'default')
+        
 
     def get_instance(self, data):
         data = data[0] if (isinstance(data, list)) else data
         return Job.objects.filter(id__in=data.split(',')).first() if (data) else None
 
-    def init_testauto(self):
+    def init_autotest(self):
         try:
             cron = self.job.cron
             trigger = RichCronTigger.from_crontab(cron) if cron else None
-            self.scheduler.add_job(func=self.run_job,
+            self.sched.add_job(func=self.run_autotest,
                                    trigger=trigger, id=str(self.job.id))
-            self.scheduler.start()
+            self.sched.start()
         except Exception as e:
             self.update_job(status=Status.BLOCK, finished=datetime.now())
+            self.update_execution(status=Status.BLOCK, finished=datetime.now())
 
-    def run_job(self):
+    def run_autotest(self):
+        self.init_testlog()
         tcs = self.job.tcs.all()
         try:
             job = CoreTest(self.job)
@@ -91,51 +90,54 @@ class Runner(Operate):
                         self.update_job(percentage=percentage)
 
                 self.update_job(status=Status.SUCCESS, finished=datetime.now())
+                self.update_execution(status=Status.SUCCESS, finished=datetime.now())
                 # 后置脚本
                 job.run_postscript()
             else:
                 self.update_job(status=Status.FAILED, finished=datetime.now())
+                self.update_execution(status=Status.FAILED, finished=datetime.now())
         except Exception as e:
             self.update_job(status=Status.BLOCK, percentage=100,
                             detail=traceback.format_exc(), finished=datetime.now())
-            self.scheduler.shutdown()
+            self.update_execution(status=Status.BLOCK, finished=datetime.now())
+            self.sched.shutdown()
 
     def strat(self):
         """任务执行"""
         self.update_job(status=Status.RUNNING, percentage=0,
                         run_time=datetime.now(), finished=None)
         if (self.job.type == '0'):
-            # 手工任务
             self.init_testlog()
         else:
-            # 自动化任务
-            self.init_testauto()
+            self.init_autotest()
 
     def stop(self):
         """停止执行"""
         self.update_job(status=Status.STOPPED, finished=datetime.now())
-        return True if (self.job.type == '0') else self.scheduler.shutdown(wait=False)
+        self.update_execution(status=Status.STOPPED, finished=datetime.now())
+        return True if (self.job.type == '0') else self.sched.shutdown(wait=True)
 
     def stop_no_wait(self):
         """停止执行，无等待"""
-        return self.scheduler.shutdown(wait=False)
+        self.update_job(status=Status.STOPPED, finished=datetime.now())
+        self.update_execution(status=Status.STOPPED, finished=datetime.now())
+        return True if (self.job.type == '0') else self.sched.shutdown(wait=False)
 
     def pause(self):
         """暂停执行"""
-        self.scheduler.get_jobs
-        return self.scheduler.pause_job(str(self.job.id))
+        return self.sched.pause_job(str(self.job.id))
 
     def resume(self):
         """恢复执行"""
-        return self.scheduler.resume_job(str(self.job.id))
+        return self.sched.resume_job(str(self.job.id))
 
     def remove(self):
         """删除任务"""
-        return self.scheduler.remove_job(str(self.job.id))
+        return self.sched.remove_job(str(self.job.id))
 
     def remove_all(self):
         """删除所有任务"""
-        return self.scheduler.remove_all_jobs()
+        return self.sched.remove_all_jobs()
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        return self.scheduler.shutdown(wait=False)
+        return self.sched.shutdown(wait=False)

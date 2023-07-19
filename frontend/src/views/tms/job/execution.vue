@@ -58,9 +58,10 @@
                     <span>{{ parseTime(scope.row.finished) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="执行耗时(秒)" align="center" prop="duration" v-if="columns[4].visible" sortable>
+            <el-table-column label="执行耗时(秒)" align="center" v-if="columns[4].visible" sortable>
                 <template #default="scope">
-                    <span>{{ scope.row.duration }}</span>
+                    <span>{{ ((new Date(scope.row.finished) - new Date(scope.row.run_time)) / 1000).toFixed() + ' 秒'
+                    }}</span>
                 </template>
             </el-table-column>
             <el-table-column label="操作" fixed="right" align="center" width="80">
@@ -119,7 +120,6 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
-
 
 /** 查询执行日志列表 */
 function getList() {

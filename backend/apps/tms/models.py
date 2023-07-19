@@ -330,7 +330,7 @@ class Job(CoreModel):
         db_table = table_prefix + "tms_job"
         verbose_name = '日志管理'
         verbose_name_plural = verbose_name
-        ordering = ('-update_time',)
+        ordering = ('-create_time',)
 
 
 """执行任务管理"""
@@ -349,139 +349,36 @@ class JobExecutionManager(models.Manager):
 
 
 class JobExecution(CoreModel):
-    NORUN = '0'
-    INIT = '1'
-    RUNING = '2'
-    SUCCESS = '3'
-    FAILED = '4'
-    BLOCK = '5'
 
     job = models.ForeignKey(
         Job,
         on_delete=models.CASCADE,
-        help_text=_("The job that this execution relates to."),
+        verbose_name="所属任务",
+        help_text="所属任务",
     )
 
     run_time = models.DateTimeField(
         db_index=True,
-        help_text=_("Date and time at which this job was executed."),
-    )
-
-    # We store this value in the DB even though it can be calculated as `finished - run_time`. This allows quick
-    # calculation of average durations directly in the database later on.
-    duration = models.DecimalField(
-        max_digits=15,
-        decimal_places=2,
-        default=None,
-        null=True,
-        help_text=_("Total run time of this job (in seconds)."),
+        verbose_name="开始时间",
+        help_text="开始时间",
     )
 
     finished = models.DateTimeField(
         db_index=True,
         default=None,
         null=True,
-        help_text=_("Date and time  at which this job was finished."),
+        verbose_name="结束时间",
+        help_text="结束时间",
     )
 
-    exception = models.CharField(
-        max_length=1000,
+    detail = models.TextField(
         null=True,
-        help_text=_(
-            "Details of exception that occurred during job execution (if any)."
-        ),
-    )
-
-    traceback = models.TextField(
-        null=True,
-        help_text=_(
-            "Traceback of exception that occurred during job execution (if any)."
-        ),
+        blank=True,
+        verbose_name="详细日志",
+        help_text="详细日志"
     )
 
     objects = JobExecutionManager()
-
-    @classmethod
-    @util.retry_on_db_operational_error
-    def atomic_update_or_create(
-        cls,
-        lock,
-        job_id: str,
-        run_time: datetime,
-        status: str,
-        exception: str = None,
-        traceback: str = None,
-    ) -> "JobExecution":
-        """
-        Uses an APScheduler lock to ensure that only one database entry can be created / updated at a time.
-
-        This keeps django_apscheduler in sync with APScheduler and maintains a 1:1 mapping between APScheduler events
-        that are triggered and the corresponding DjangoJobExecution model instances that are persisted to the database.
-        :param lock: The lock to use when updating the database - probably obtained by calling _scheduler._create_lock()
-        :param job_id: The ID to the APScheduler job that this job execution is for.
-        :param run_time: The scheduler runtime for this job execution.
-        :param status: The new status for ths job execution.
-        :param exception: Details of any exceptions that need to be logged.
-        :param traceback: Traceback of any exceptions that occurred while executing the job.
-        :return: The ID of the newly created or updated DjangoJobExecution.
-        """
-
-        # Ensure that only one update / create can be processed at a time, staying in sync with corresponding
-        # scheduler.
-        with lock:
-            # Convert all datetimes to internal Django format before doing calculations and persisting in the database.
-            run_time = get_django_internal_datetime(run_time)
-
-            finished = get_django_internal_datetime(timezone.now())
-            duration = (finished - run_time).total_seconds()
-
-            try:
-                with transaction.atomic():
-                    job_execution = JobExecution.objects.select_for_update().get(
-                        job_id=job_id, run_time=run_time
-                    )
-
-                    if status == JobExecution.RUNING:
-                        # Ignore 'submission' events for existing job executions. APScheduler does not appear to
-                        # guarantee the order in which events are received, and it is not unusual to receive an
-                        # `executed` before the corresponding `submitted` event. We just discard `submitted` events
-                        # that are received after the job has already been executed.
-                        #
-                        # If there are any more instances like this then we probably want to implement a full blown
-                        # state machine using something like `pytransitions`
-                        # See https://github.com/pytransitions/transitions
-                        return job_execution
-
-                    job_execution.finished = finished
-                    job_execution.duration = duration
-                    job_execution.status = status
-
-                    if exception:
-                        job_execution.exception = exception
-
-                    if traceback:
-                        job_execution.traceback = traceback
-
-                    job_execution.save()
-
-            except JobExecution.DoesNotExist:
-                # Execution was not created by a 'submit' previously - do so now
-                if status == JobExecution.RUNING:
-                    # Don't log durations until after job has been submitted for execution
-                    finished = None
-                    duration = None
-
-                job_execution = JobExecution.objects.create(
-                    job_id=job_id,
-                    run_time=run_time,
-                    status=status,
-                    duration=duration,
-                    finished=finished,
-                    exception=exception,
-                    traceback=traceback,
-                )
-
-        return job_execution
 
     def __str__(self):
         return f"{self.id}: job '{self.job_id}' ({self.status})"
@@ -592,13 +489,6 @@ class JobLog(CoreModel):
         verbose_name="操作步骤",
         help_text="操作步骤"
     )
-    duration = models.DecimalField(
-        max_digits=15,
-        decimal_places=2,
-        default=None,
-        null=True,
-        help_text=_("Total run time of this job (in seconds)."),
-    )
     detail = models.TextField(
         null=True,
         blank=True,
@@ -628,89 +518,9 @@ class JobLog(CoreModel):
 
     def __str__(self) -> str:
         return '%s(%s)' % (self.job, self.job_execution)
-
-    @classmethod
-    @util.retry_on_db_operational_error
-    def atomic_update_or_create(
-        cls,
-        lock,
-        job_id: str,
-        job_execution_id: str,
-        testcase_id: str,
-        product_id: str,
-        module_id: str,
-        number: str,
-        name: str,
-        level: str,
-        type: str,
-        stage: str,
-        isauto: str,
-        precondition: str,
-        steps: object,
-        status: str,
-        detail: str = None,
-    ) -> "JobLog":
-        """
-        Uses an APScheduler lock to ensure that only one database entry can be created / updated at a time.
-
-        This keeps django_apscheduler in sync with APScheduler and maintains a 1:1 mapping between APScheduler events
-        that are triggered and the corresponding DjangoJobExecution model instances that are persisted to the database.
-        :param lock: The lock to use when updating the database - probably obtained by calling _scheduler._create_lock()
-        :param job_id: The ID to the APScheduler job that this job execution is for.
-        :param run_time: The scheduler runtime for this job execution.
-        :param status: The new status for ths job execution.
-        :param exception: Details of any exceptions that need to be logged.
-        :param traceback: Traceback of any exceptions that occurred while executing the job.
-        :return: The ID of the newly created or updated DjangoJobExecution.
-        """
-
-        # Ensure that only one update / create can be processed at a time, staying in sync with corresponding
-        # scheduler.
-        with lock:
-            # Convert all datetimes to internal Django format before doing calculations and persisting in the database.
-            # run_time = get_django_internal_datetime(run_time)
-
-            # finished = get_django_internal_datetime(timezone.now())
-            # duration = (finished - run_time).total_seconds()
-
-            try:
-                with transaction.atomic():
-                    job_log = JobLog.objects.select_for_update().get(
-                        job_id=job_id, job_execution_id=job_execution_id
-                    )
-                    # job_log.finished = finished
-                    # job_log.duration = duration
-                    # job_log.status = status
-                    job_log.save()
-
-            except JobLog.DoesNotExist:
-                # Execution was not created by a 'submit' previously - do so now
-                job_log = JobLog.objects.create(
-                    job_id=job_id,
-                    job_execution_id=job_execution_id,
-                    testcase_id=testcase_id,
-                    product_id=product_id,
-                    module_id=module_id,
-                    number=number,
-                    name=name,
-                    level=level,
-                    type=type,
-                    stage=stage,
-                    isauto=isauto,
-                    precondition=precondition,
-                    steps=steps,
-                    status=status,
-                    # run_time=run_time,
-                    # duration=duration,
-                    # finished=finished,
-                    # exception=exception,
-                    # traceback=traceback,
-                )
-
-        return job_log
-
+    
     class Meta:
         db_table = table_prefix + "tms_joblog"
         verbose_name = '执行用例'
         verbose_name_plural = verbose_name
-        ordering = ('-run_time',)
+        ordering = ('run_time',)
