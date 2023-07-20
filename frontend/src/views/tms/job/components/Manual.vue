@@ -73,10 +73,14 @@ function open() {
     form.value = res.data;
     // 获取用例开始执行时间
     form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
+    // 初始化执行结果
+    form.value.steps.some((val) => {
+      val.result = null
+    })
     queryParams.value.job = form.value.job.id
     queryParams.value.job_execution = form.value.job_execution.id
     loading.value = false
-  })
+  });
 }
 
 /** 根据步骤结果，计算用例执行结果 */
@@ -101,7 +105,6 @@ function changeCaseResultToStatus(val) {
 
 /** 提交按钮事件 */
 function submit() {
-  loading.value = true
   form.value.result = '0'
   const stepUnFinishedList = ref([]);
   // 根据各步骤的执行结果，计算用例的执行结果
@@ -117,6 +120,7 @@ function submit() {
   if (stepUnFinishedList.value.length != 0) {
     proxy.$modal.msgWarning(`步骤"${stepUnFinishedList.value}"，尚未执行`)
   } else {
+    loading.value = true
     // 将用例执行结果，转换为用例执行状态
     form.value.status = changeCaseResultToStatus(form.value.result);
     // 获取用例执行完成时间

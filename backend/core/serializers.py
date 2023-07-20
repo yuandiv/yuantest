@@ -15,20 +15,7 @@ from django_restql.mixins import DynamicFieldsMixin
 class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
     """
     增强DRF的ModelSerializer，可自动更新模型的审计字段记录
-    (1)self.request能获取到rest_framework.request.Request对象
     """
-    # 修改人的审计字段名称, 默认modifier, 继承使用时可自定义覆盖
-    modifier_field_id = 'modifier'
-    modifier_name = serializers.SerializerMethodField(read_only=True)
-
-    def get_modifier_name(self, instance):
-        if not hasattr(instance, 'modifier'):
-            return None
-        queryset = Users.objects.filter(
-            id=instance.modifier).values_list('name', flat=True).first()
-        if queryset:
-            return queryset
-        return None
 
     # 创建人的审计字段名称, 默认creator, 继承使用时可自定义覆盖
     creator_field_id = 'creator'
@@ -42,57 +29,69 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
     update_time = serializers.DateTimeField(
         format="%Y-%m-%d %H:%M:%S", required=False)
 
+    # 修改人的审计字段名称, 默认modifier, 继承使用时可自定义覆盖
+    modifier_field_id = 'modifier'
+    modifier_name = serializers.SerializerMethodField(read_only=True)
+
+    def get_modifier_name(self, instance):
+        if not hasattr(instance, 'modifier'):
+            return None
+        queryset = Users.objects.filter(
+            id=instance.modifier).values_list('name', flat=True).first()
+        if queryset:
+            return queryset
+        return None
+
+
     def __init__(self, instance=None, data=empty, request=None, **kwargs):
         super().__init__(instance, data, **kwargs)
         self.request: Request = request or self.context.get('request', None)
 
-    @reversion.create_revision(manage_manually=False, atomic=True)
+    # @reversion.create_revision(manage_manually=False, atomic=True)
     def save(self, **kwargs):
         return super().save(**kwargs)
 
     def create(self, validated_data):
+        # self.request能获取到rest_framework.request.Request对象
         if self.request:
-            if str(self.request.user) != "AnonymousUser":
-                if self.modifier_field_id in self.fields.fields:
-                    validated_data[self.modifier_field_id] = self.get_request_user_id(
-                    )
-                if self.creator_field_id in self.fields.fields:
-                    validated_data[self.creator_field_id] = self.request.user
+            if self.creator_field_id in self.fields.fields:
+                validated_data[self.creator_field_id] = self.request.user
 
-                if self.dept_belong_id_field_name in self.fields.fields and validated_data.get(
-                        self.dept_belong_id_field_name, None) is None:
-                    validated_data[self.dept_belong_id_field_name] = getattr(
-                        self.request.user, 'dept_id', None)
+            if self.dept_belong_id_field_name in self.fields.fields and validated_data.get(
+                    self.dept_belong_id_field_name, None) is None:
+                validated_data[self.dept_belong_id_field_name] = getattr(
+                    self.request.user, 'dept_id', None)
         return super().create(validated_data)
 
-    # @reversion.create_revision(manage_manually=False, atomic=True)
+    @reversion.create_revision(manage_manually=False, atomic=True)
     def update(self, instance, validated_data):
+        # self.request能获取到rest_framework.request.Request对象
         if self.request:
             if hasattr(self.instance, self.modifier_field_id):
-                setattr(self.instance, self.modifier_field_id,
-                        self.get_request_user_id())
+                validated_data[self.modifier_field_id] = self.get_request_user_id(
+                    )
                 if isinstance(validated_data.get('prefix'), int):
                     validated_data['prefix'] += 1
         return super().update(instance, validated_data)
 
     # 记录每次更新情况
-    def update_changes(self, validated_data):
-        if isinstance(validated_data.get('changes'), list):
-            sub_content = []
-            new_record = self.instance.history.first()
-            old_record = new_record.prev_record
-            delta = new_record.diff_against(
-                old_record, excluded_fields=['changes'])
-            for change in delta.changes:
-                sub_content.append(
-                    f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
-            content = {
-                "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
-                "content": sub_content,
-            }
-            validated_data['changes'].append(content)
-            super().update(self.instance, validated_data)
-        return self.instance
+    # def update_changes(self, validated_data):
+    #     if isinstance(validated_data.get('changes'), list):
+    #         sub_content = []
+    #         new_record = self.instance.history.first()
+    #         old_record = new_record.prev_record
+    #         delta = new_record.diff_against(
+    #             old_record, excluded_fields=['changes'])
+    #         for change in delta.changes:
+    #             sub_content.append(
+    #                 f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
+    #         content = {
+    #             "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
+    #             "content": sub_content,
+    #         }
+    #         validated_data['changes'].append(content)
+    #         super().update(self.instance, validated_data)
+    #     return self.instance
 
     def get_request_username(self):
         if getattr(self.request, 'user', None):
@@ -109,7 +108,7 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             return getattr(self.request.user, 'id', None)
         return None
 
-    @ cached_property
+    @cached_property
     def fields(self):
         fields = BindingDict(self)
         for key, value in self.get_fields().items():

@@ -79,26 +79,26 @@
           <dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="执行人" align="center" prop="creator_name" v-if="columns[5].visible" sortable
-        :show-overflow-tooltip="true" />
-      <el-table-column label="执行结果" align="center" prop="status" v-if="columns[6].visible" sortable>
-        <template #default="scope">
-          <dict-tag :options="tms_job_status" :value="scope.row.status" />
-        </template>
-      </el-table-column>
-      <el-table-column label="初始化时间" align="center" prop="create_time" v-if="columns[7].visible" sortable width="160">
+      <el-table-column label="初始化时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="开始时间" align="center" prop="run_time" v-if="columns[8].visible" sortable width="160">
+      <el-table-column label="开始时间" align="center" prop="run_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.run_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="结束时间" align="center" prop="finished" v-if="columns[9].visible" sortable width="160">
+      <el-table-column label="结束时间" align="center" prop="finished" v-if="columns[7].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.finished) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column label="执行人" align="center" prop="modifier_name" v-if="columns[8].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="执行结果" align="center" prop="status" v-if="columns[9].visible" sortable>
+        <template #default="scope">
+          <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="执行耗时(秒)" align="center" v-if="columns[10].visible" sortable>
@@ -206,11 +206,11 @@ const columns = ref([
   { key: 2, label: `用例名称`, visible: true },
   { key: 3, label: `优先级`, visible: true },
   { key: 4, label: `用例类型`, visible: true },
-  { key: 5, label: `执行人`, visible: true },
-  { key: 6, label: `执行结果`, visible: true },
-  { key: 7, label: `初始化时间`, visible: false },
-  { key: 8, label: `开始时间`, visible: true },
-  { key: 9, label: `结束时间`, visible: true },
+  { key: 5, label: `初始化时间`, visible: false },
+  { key: 6, label: `开始时间`, visible: true },
+  { key: 7, label: `结束时间`, visible: true },
+  { key: 8, label: `执行人`, visible: true },
+  { key: 9, label: `执行结果`, visible: true },
   { key: 10, label: `执行耗时`, visible: true },
   { key: 11, label: `备注`, visible: false },
 ]);
