@@ -7,6 +7,7 @@ from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
+from apps.rms.packet.serializers import PacketField,PacketFieldSerializer
 from apps.rms.protocol.serializers import ProtocolField,ProtocolFieldSerializer
 from apps.tms.testcase.widget import *
 
@@ -38,8 +39,12 @@ class TestCaseImportResouces(CustomerModelResource):
                 item['pcap'] = re.sub('^\d+.','',pcap[i])
             if(binding):
                 curr_binding = json.loads(re.sub('^\d+.','',binding[i]).replace("'",'"'))
-                queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
-                item['binding'] = ProtocolFieldSerializer(queryset, many=True).data
+                if(row['type']=='11'):
+                    queryset = PacketField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],packet__name=curr_binding['packet'])
+                    item['binding'] = PacketFieldSerializer(queryset, many=True).data
+                else:
+                    queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
+                    item['binding'] = ProtocolFieldSerializer(queryset, many=True).data
             step_info.append(item)
         # widgets采用json.loads()方法以字符串形式加载该字段内容
         row['steps'] = json.dumps(step_info)
@@ -78,41 +83,48 @@ class TestCaseExportResouces(CustomerModelResource):
     @staticmethod
     def dehydrate_step(instance: TestCase):
         content = ''
-        for s in instance.steps:
-            content = content + '%s.%s\n' % (s.get('id'), s.get('step'))
+        for step in instance.steps:
+            content = content + '%step.%step\n' % (step.get('id'), step.get('step'))
         return content
 
     @staticmethod
     def dehydrate_exp(instance: TestCase):
         content = ''
-        for s in instance.steps:
-            content = content + '%s.%s\n' % (s.get('id'), s.get('exp'))
+        for step in instance.steps:
+            content = content + '%step.%step\n' % (step.get('id'), step.get('exp'))
         return content
     
     @staticmethod
     def dehydrate_pcap(instance: TestCase):
         content = ''
-        for s in instance.steps:
-            content = content + '%s.%s\n' % (s.get('id'), s.get('pcap'))
+        for step in instance.steps:
+            content = content + '%step.%step\n' % (step.get('id'), step.get('pcap'))
         return content
     
     @staticmethod
     def dehydrate_rule(instance: TestCase):
         content = ''
-        for s in instance.steps:
-            content = content + '%s.%s\n' % (s.get('id'), s.get('rule'))
+        for step in instance.steps:
+            content = content + '%step.%step\n' % (step.get('id'), step.get('rule'))
         return content
     
     @staticmethod
     def dehydrate_binding(instance: TestCase):
         content = ''
-        for s in instance.steps:
-            if(s.get('binding')):
-                binding = {
-                    "product":s.get('binding')[0]['product']['label'],
-                    "protocol":s.get('binding')[0]['protocol']['label'],
-                    "field":s.get('binding')[0]['name']
-                }
-                content = content + '%s.%s\n' % (s.get('id'), binding)
+        for step in instance.steps:
+            if(step.get('binding')):
+                if(instance.type=='11'):
+                    binding = {
+                        "product":step.get('binding')[0]['product']['label'],
+                        "packet":step.get('binding')[0]['packet']['label'],
+                        "field":step.get('binding')[0]['name']
+                    }
+                else:
+                    binding = {
+                        "product":step.get('binding')[0]['product']['label'],
+                        "protocol":step.get('binding')[0]['protocol']['label'],
+                        "field":step.get('binding')[0]['name']
+                    }
+                content = content + '%step.%step\n' % (step.get('id'), binding)
         return content
 
