@@ -3,6 +3,7 @@
 from apps.tms.models import Job, JobExecution, JobLog
 from datetime import datetime
 from .core_init import CoreInit
+from .core_result import Status
 
 
 class Operate(CoreInit):
@@ -16,7 +17,7 @@ class Operate(CoreInit):
         job_execution = JobExecution.objects.create(
             job_id=self.job.id,
             run_time=datetime.now(),
-            status=JobExecution.RUNING
+            status=Status.RUNNING
         )
         return job_execution
 
