@@ -50,8 +50,8 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" :data="requirementList" @selection-change="handleSelectionChange" border>
-      <el-table-column type="selection" width="55" align="center" />
+    <el-table v-loading="loading" row-key="id" :data="requirementList" @selection-change="handleSelectionChange" border>
+      <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
