@@ -60,7 +60,9 @@
             </el-table-column>
             <el-table-column label="执行耗时(秒)" align="center" v-if="columns[4].visible" sortable>
                 <template #default="scope">
-                    <span>{{ ((new Date(scope.row.finished) - new Date(scope.row.run_time)) / 1000).toFixed() + ' 秒'
+                    <span>{{ ((new Date(scope.row.finished ? scope.row.finished : Date.now()) - new Date(scope.row.run_time
+                        ?
+                        scope.row.run_time : Date.now())) / 1000).toFixed() + ' 秒'
                     }}</span>
                 </template>
             </el-table-column>
