@@ -104,8 +104,6 @@ function submit() {
   loading.value = true
   form.value.result = '0'
   const stepUnFinishedList = ref([]);
-  // 获取用例执行完成时间
-  form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
   // 根据各步骤的执行结果，计算用例的执行结果
   form.value.steps.some((val) => {
     if (val.result == null || val.result === '') {
@@ -121,9 +119,10 @@ function submit() {
   } else {
     // 将用例执行结果，转换为用例执行状态
     form.value.status = changeCaseResultToStatus(form.value.result);
+    // 获取用例执行完成时间
+    form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
 
     // 更新用例执行记录
-    const runTime = form.value.run_time
     const newJobLog = form.value
     newJobLog.job = newJobLog.job.id
     newJobLog.job_execution = newJobLog.job_execution.id
@@ -146,8 +145,7 @@ function submit() {
         } else {
           const finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
           props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
-            const duration = ((new Date(finished) - new Date(runTime)) / 1000).toFixed(2)
-            props.updateExecutionJob({ 'id': queryParams.value.job_execution, 'finished': finished, 'duration': duration, 'status': '3', 'partial': true }).then(() => {
+            props.updateExecutionJob({ 'id': queryParams.value.job_execution, 'finished': finished, 'status': '3', 'partial': true }).then(() => {
               loading.value = false
               proxy.$modal.msgSuccess("执行成功");
               submited()
