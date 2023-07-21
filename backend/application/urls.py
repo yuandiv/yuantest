@@ -13,6 +13,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.contrib import admin
 from django.conf.urls.static import static
 from django.urls import path, include, re_path
 from drf_yasg import openapi
@@ -43,6 +44,7 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
+    re_path(r'^admin/', admin.site.urls),
     re_path(r'^swagger(?P<format>\.json|\.yaml)$',
             schema_view.without_ui(cache_timeout=0), name='schema-json'),
     re_path(r'^api-auth/', include('rest_framework.urls',
@@ -53,7 +55,7 @@ urlpatterns = [
          cache_timeout=0), name='schema-redoc'),
     path('token', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
-    path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
+    path('token/verify', TokenVerifyView.as_view(), name='token_verify'),   
     path('sys/', include('apps.sys.urls')),
     path('pms/', include('apps.pms.urls')),
     path('tms/', include('apps.tms.urls')),

@@ -43,12 +43,15 @@ ALLOWED_HOSTS = locals().get('ALLOWED_HOSTS', ['*'])
 # Application definition
 
 INSTALLED_APPS = [
+    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_comment_migrate',
+    'django_celery_results',
+    'django_celery_beat',
     # websocket
     'channels',
     # REST API
@@ -340,7 +343,7 @@ SIMPLE_JWT = {
 }
 
 # ====================================#
-# ****************swagger************#
+# ****************swagger设置*********#
 # ====================================#
 SWAGGER_SETTINGS = {
     # 基础样式
@@ -386,6 +389,24 @@ CAPTCHA_NOISE_FUNCTIONS = (
 )
 CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'  # 字母验证码
 # CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'  # 加减乘除验证码
+
+# ================================================= #
+# ******************** Celery配置 ***************** #
+# ================================================= #
+
+CELERY_BROKER_URL = 'amqp://guest:guest@localhost:5672'
+
+#: Only add pickle to this list if your broker is secured
+#: from unwanted access (see userguide/security.html)
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+
+# ================================================= #
+# ***********django-celery-results 配置 *********** #
+# ================================================= #
+
+CELERY_RESULT_BACKEND = 'django-db'
+CELERY_CACHE_BACKEND = 'django-cache'
 
 # ================================================= #
 # ******************** 其他配置 ******************** #
