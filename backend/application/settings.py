@@ -395,18 +395,14 @@ CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'  # 字母验�
 # ================================================= #
 
 CELERY_BROKER_URL = 'amqp://guest:guest@localhost:5672'
+CELERY_RESULT_BACKEND = 'rpc://guest:guest@localhost:5672'
+CELERY_CACHE_BACKEND = 'django-cache'
 
 #: Only add pickle to this list if your broker is secured
 #: from unwanted access (see userguide/security.html)
-CELERY_ACCEPT_CONTENT = ['json']
+CELERY_ACCEPT_CONTENT = ['application/json']
 CELERY_TASK_SERIALIZER = 'json'
-
-# ================================================= #
-# ***********django-celery-results 配置 *********** #
-# ================================================= #
-
-CELERY_RESULT_BACKEND = 'django-db'
-CELERY_CACHE_BACKEND = 'django-cache'
+CELERY_RESULT_SERIALIZER = 'json'
 
 # ================================================= #
 # ******************** 其他配置 ******************** #

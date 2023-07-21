@@ -6,6 +6,7 @@ from core.viewset import CustomModelViewSet
 from apps.tms.job.utils.runner import Runner
 from apps.tms.models import Job
 from apps.tms.job.serializers import *
+from apps.tms import tasks
 
 
 class JobViewSet(CustomModelViewSet):
@@ -27,9 +28,8 @@ class JobViewSet(CustomModelViewSet):
         开始执行任务
         """
         try:
-            global job
-            job = Runner(request.data)
-            job.strat()
+            tasks.run_job.delay(request.data)
+            # tasks.run_job(request.data)
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
