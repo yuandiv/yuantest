@@ -7,8 +7,6 @@ from django.db.models import UniqueConstraint
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from datetime import timedelta, datetime
-from apps.tms.job.scheduler import util
-from apps.tms.job.scheduler.util import get_django_internal_datetime
 import reversion
 
 

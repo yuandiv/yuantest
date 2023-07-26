@@ -281,7 +281,7 @@ function handleUpdate(row) {
 
 /** 开始执行*/
 function handleStart(row) {
-  ids.value = row.id || ids.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
@@ -295,7 +295,7 @@ function handleStart(row) {
 
 /** 停止执行*/
 function handleStop(row) {
-  ids.value = row.id || ids.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要停止执行"' + idsn.value + '"任务吗?')
@@ -309,7 +309,7 @@ function handleStop(row) {
 
 /** 暂停执行*/
 function handlePause(row) {
-  ids.value = row.id || ids.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要暂停"' + idsn.value + '"任务吗?')
@@ -323,7 +323,7 @@ function handlePause(row) {
 
 /** 恢复执行*/
 function handleResume(row) {
-  ids.value = row.id || ids.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
