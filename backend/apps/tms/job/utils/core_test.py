@@ -14,10 +14,11 @@ from .core_result import *
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.group = instance.group
-        self.prescript = instance.prescript
-        self.postscript = instance.postscript
-        self.params = json.loads(instance.params)
+        self.group = instance.get('group')
+        self.prescript = instance.get('prescript')
+        self.postscript = instance.get('postscript')
+        self.params = instance.get('params')
+        self.params = json.loads(self.params)
         self.detail = '' # 用例执行日志详细信息
 
     def _step_exec(self, step=None, handle_step_func=None):
