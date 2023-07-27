@@ -28,8 +28,8 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="测试场景" prop="group">
-            <y-select v-model="form.group" placeholder="请选择测试场景" :options="tms_job_scene" />
+          <el-form-item label="测试场景" prop="scene">
+            <y-select v-model="form.scene" placeholder="请选择测试场景" :options="tms_job_scene" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -198,7 +198,7 @@ const data = reactive({
   form: {},
   queryParams: {
     name: undefined,
-    group: undefined,
+    scene: undefined,
     product: undefined,
     protocol: undefined,
     showcase: true,
@@ -209,7 +209,7 @@ const data = reactive({
   rules: {
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
-    group: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
+    scene: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
@@ -287,7 +287,7 @@ function reset() {
   form.value = {
     type: "0",
     status: "0",
-    group: "0",
+    scene: "0",
     tcs: [],
     params: JSON.stringify(defaultParams.value)
   };

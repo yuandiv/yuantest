@@ -14,7 +14,7 @@ from .core_result import *
 
 class CoreTest():
     def __init__(self, instance) -> None:
-        self.group = instance.get('group')
+        self.scene = instance.get('scene')
         self.prescript = instance.get('prescript')
         self.postscript = instance.get('postscript')
         self.params = instance.get('params')
@@ -214,13 +214,13 @@ class CoreTest():
         return exec(self.prescript) if (self.prescript) else None
 
     def run_step(self, step):
-        if (self.group == '3'):
+        if (self.scene == '3'):
             return self._step_exec(step, handle_step_func=self._handle_step_jx)
-        elif (self.group == '4'):
+        elif (self.scene == '4'):
             return self._step_exec(step, handle_step_func=self._handle_step_hy)
-        elif (self.group == '5'):
+        elif (self.scene == '5'):
             return self._step_exec(step, handle_step_func=self._handle_step_sx)
-        elif (self.group == '6'):
+        elif (self.scene == '6'):
             return self._step_exec(step, handle_step_func=self._handle_step_tl)
         else:
             return step

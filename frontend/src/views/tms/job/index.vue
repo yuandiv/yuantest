@@ -71,10 +71,10 @@
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="测试场景" width="100" align="center" prop="group" :show-overflow-tooltip="true"
+      <el-table-column label="测试场景" width="100" align="center" prop="scene" :show-overflow-tooltip="true"
         v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_scene" :value="scope.row.group" />
+          <dict-tag :options="tms_job_scene" :value="scope.row.scene" />
         </template>
       </el-table-column>
       <el-table-column label="执行状态" align="center" prop="status" v-if="columns[4].visible" sortable>

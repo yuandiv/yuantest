@@ -259,7 +259,7 @@ class Job(CoreModel):
         verbose_name="任务类型",
         help_text="任务类型"
     )
-    group = models.CharField(
+    scene = models.CharField(
         max_length=50,
         default="0",
         verbose_name="测试场景",
