@@ -19,7 +19,6 @@ class CoreTest():
         self.postscript = instance.get('postscript')
         self.params = instance.get('params')
         self.params = json.loads(self.params)
-        self.detail = '' # 用例执行日志详细信息
 
     def _step_exec(self, step=None, handle_step_func=None):
         compare = jsonpath(self.params, '$..compare')[0]
@@ -33,7 +32,6 @@ class CoreTest():
                 step['detail'] = step['detail'] + str(diff)
             except:
                 step["result"] = Result.BLOCK
-                self.detail = self.detail + traceback.format_exc()
         return step
 
     def _handle_step_default(self, step):

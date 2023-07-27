@@ -28,7 +28,7 @@ class JobViewSet(CustomModelViewSet):
         """
         try:
             for data in request.data:
-                tasks.start(data)
+                tasks.start.delay(data)
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
