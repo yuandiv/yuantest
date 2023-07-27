@@ -130,17 +130,17 @@ class CoreTest():
             if (rule):
                 # 1）上传规则
                 dut.cmd(
-                    f'python3 {update_rule_script} -r {rule}')
+                    f"python3 {update_rule_script} -r '{rule}'")
 
                 if (pcap):
                     # 2）发送数据包
-                    dut.cmd(
-                        f'python3 {send_data_script} -m {mode} -p {pcap} -r {resource}')
+                    command = f"python3 {send_data_script} -m {mode} -p '{pcap}' -r {resource}" if(resource) else f"python3 {send_data_script} -m {mode} -p '{pcap}'"
+                    dut.cmd(command)
 
                     # 4）获取命中及包数
                     count_hits_packets_script = dut.cmd(
-                        f'python3 {count_hits_packets_script}')
-                    match_obj = re.search(r'\r\n(\[\d+,\s*\d+\])',count_hits_packets_script)
+                        f'python3 {count_hits_packets_script} -m {mode}')
+                    match_obj = re.search(r'\r\n\-(\[[\S\s]+\])\-',count_hits_packets_script)
                     count_hits_packets_script = match_obj.group(1) if(match_obj) else '[]'
                     step['actual'] = count_hits_packets_script
                 else:
@@ -180,11 +180,11 @@ class CoreTest():
             if (rule):
                 # 1）上传规则
                 dut.cmd(
-                    f'python3 {update_rule_script} -r {rule}')
+                    f"python3 {update_rule_script} -r '{rule}'")
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f'python3 {send_data_script} -m {mode} -p {pcap} -r {resource}')
+                        f"python3 {send_data_script} -m {mode} -p '{pcap}' -r {resource}")
 
                     if (binding):
                         # 3）获取通联

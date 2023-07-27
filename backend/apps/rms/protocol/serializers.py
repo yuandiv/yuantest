@@ -31,7 +31,7 @@ class ProtocolFieldSerializer(CustomModelSerializer):
 
     class Meta:
         model = ProtocolField
-        fields = "__all__"
+        fields = ['name','desc','protocol','product']
         read_only_fields = ["id"]
 
 class ProtocolTreeSelectSerializer(CustomModelSerializer):

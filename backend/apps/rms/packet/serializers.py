@@ -31,7 +31,7 @@ class PacketFieldSerializer(CustomModelSerializer):
 
     class Meta:
         model = PacketField
-        fields = "__all__"
+        fields = ['name','desc','packet','product']
         read_only_fields = ["id"]
 
 class PacketTreeSelectSerializer(CustomModelSerializer):
