@@ -1,26 +1,69 @@
 # YuanTest
 
+## backend
+
+### Project setup
+
+```
+pip install -r requirements.txt
+python manage.py makemigrations
+python manage.py migrate
+python manage.py init (-Y :表示覆盖)
+python manage.py runserver 0.0.0.0:8000
+```
+
+### RabbitMQ setup
+
+```
+rabbitmq-server
+```
+
+### Celery setup
+
+```
+windows: celery -A application worker --concurrency=4 --loglevel=INFO -P threads
+folwer: celery -A application flower
+```
+
 ## frontend
 
 ### Project setup
+
 ```
+
 yarn install
+yarn dev
+
 ```
 
 #### Compiles and hot-reloads for development
+
 ```
+
 yarn serve
+
 ```
 
 #### Compiles and minifies for production
+
 ```
+
 yarn build
+
 ```
 
 #### Lints and fixes files
+
 ```
+
 yarn lint
+
 ```
 
 #### Customize configuration
+
 See [Configuration Reference](https://cli.vuejs.org/config/).
+
+```
+
+```
