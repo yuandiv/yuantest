@@ -3,6 +3,7 @@ import { Splitpanes, Pane } from 'splitpanes'
 import 'splitpanes/dist/splitpanes.css'
 import { generalExecutor } from "@/api/tools";
 import GenerateRule from "./components/GenerateRule"
+import { computed } from 'vue';
 
 const { proxy } = getCurrentInstance()
 
@@ -11,7 +12,22 @@ const output = ref('')
 const drawer = ref(false)
 const execution = ref();
 const loading = ref(false);
-const currentSettingCom = ref(null);
+
+const keyword = computed(() => {
+  return proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : undefined
+})
+
+const currentComp = computed(() => {
+  if (execution.value) {
+    return switchOptions.map(
+      item => item.children
+    ).reduce((x, y) => { return x.concat(y) }, []
+    ).find(item =>
+      item.value == execution.value
+    ).component
+  } else { return null }
+});
+
 const switchOptions = [
   {
     value: 'dataFormatter',
@@ -53,16 +69,20 @@ const switchOptions = [
     children: [
       {
         value: 'generate_rule',
-        label: '规则生成'
+        label: '规则生成',
+        component: GenerateRule
       }
     ],
   }
 ];
 
+
+
 const data = reactive({
   queryParams: {
     input: input,
     execution: execution,
+    keyword: undefined
   }
 });
 
@@ -70,20 +90,8 @@ const { queryParams } = toRefs(data);
 
 /** 转换类型切换事件 */
 function handleSelectChange(val) {
-  console.log(val)
-  if (val == "general_rule") {
-    currentSettingCom.value = GenerateRule
-  }
-  // switch (val) {
-  //   case "general_rule":
-  //     currentSettingCom.value = GenerateRule
-  //     break;
-
-  //   default:
-  //     break;
-  // }
   execution.value = val;
-}
+};
 
 function submit() {
   drawer.value = false
@@ -91,15 +99,18 @@ function submit() {
 
 /** 转换按钮 */
 function handleExecute() {
-  loading.value = true;
   if (queryParams.value.execution) {
+    loading.value = true;
+    queryParams.value.keyword = keyword
     generalExecutor(queryParams.value).then(
       (res) => {
         loading.value = false;
         output.value = res.data
         proxy.$modal.msgSuccess(res.msg)
       }
-    )
+    ).catch(()=>{
+      loading.value = false;
+    })
   } else {
     proxy.$modal.msgWarning("请选择运行模式")
   }
@@ -108,7 +119,7 @@ function handleExecute() {
 
 <template>
   <div class="app-container">
-    <splitpanes class="default-theme" horizontal style="height: 800px">
+    <splitpanes class="default-theme" horizontal style="height: auto">
       <pane>
         <el-card class="box-card" style="height:100%">
           <template #header>
@@ -121,15 +132,17 @@ function handleExecute() {
           </template>
           <el-input v-model="input" type="textarea" :rows="15" />
         </el-card>
-        <el-drawer v-model="drawer" direction="rtl">
+        <el-drawer v-model="drawer" direction="rtl" size="35%">
           <template #header>
             <h2>运行参数设置</h2>
           </template>
           运行模式：
-          <el-tree-select v-model="execution" :data="switchOptions" check-strictly :render-after-expand="false"
-            placeholder="请选择运行模式" @change="handleSelectChange" />
+          <el-tree-select accordion v-model="execution" :data="switchOptions" :check-strictly="false"
+            :render-after-expand="false" placeholder="请选择运行模式" @change="handleSelectChange" />
           <el-divider />
-          <GenerateRule v-if="execution == 'generate_rule'" />
+          <keep-alive>
+            <component :is="currentComp" ref="currentCompRef" />
+          </keep-alive>
           <template #footer>
             <div style="flex: auto">
               <el-button @click="drawer = false">取消</el-button>
@@ -144,7 +157,7 @@ function handleExecute() {
             <div class="card-header">
               <span>输出</span>
               <div class="right-toolbar">
-                <el-button plain type="primary" @click="handleExecute">运行</el-button>
+                <el-button plain type="primary" :loading="loading" @click="handleExecute">运行</el-button>
               </div>
             </div>
           </template>

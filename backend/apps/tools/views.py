@@ -13,10 +13,10 @@ class GeneralView(APIView):
 
     def post(self, request, *args, **kwargs):
         execution = request.data.get('execution')
-        input_str = request.data.get('input').strip(',')
-        input_obj = input_str.split(',')
+        input = request.data.get('input').strip(',').split(',')
+        keyword = request.data.get('keyword')
         try:
-            data = list(map(lambda x : eval(execution)(ast.literal_eval(x)),input_obj))
+            data = list(map(lambda x : eval(execution)(x,**keyword),input))
             return JsonResponse(data=data,msg="运行成功")
         except Exception as ex:
             return JsonResponse(code=500,data=[], msg=f"运行失败：{str(ex)}")

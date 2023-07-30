@@ -30,7 +30,7 @@ def is_ipv6(k: str):
         return False
     return True
 
-def ipv42int(k: str):
+def ipv42int(k: str, *args, **kwargs):
     """
     点分格式IPv4地址转十进制格式
     """
