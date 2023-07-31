@@ -131,8 +131,8 @@ def init_execution_case(job:Job, job_execution_id:str, testcase:JobLog):
         "isauto": testcase.isauto,
         "precondition": testcase.precondition,
         "steps": testcase.steps,
-        "creator": job.creator,
-        "dept_belong_id": job.dept_belong_id,
+        "creator": testcase.creator,
+        "dept_belong_id": testcase.dept_belong_id,
     }]
     CoreInit().save(JobLog, joblog_data)
 

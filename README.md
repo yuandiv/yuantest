@@ -20,9 +20,20 @@ rabbitmq-server
 
 ### Celery setup
 
+windows:
+
 ```
-windows: celery -A application worker --concurrency=4 --loglevel=INFO -P threads
-folwer: celery -A application flower
+celery -A application worker --concurrency=4 --loglevel=INFO -P threads
+或：
+celery -A application worker --loglevel=INFO -P eventlet
+或：
+celery -A application worker --loglevel=INFO -P gevent
+```
+
+folwer:
+
+```
+celery -A application flower
 ```
 
 ## frontend
