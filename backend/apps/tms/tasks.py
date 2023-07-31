@@ -5,8 +5,8 @@ from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import CoreTest
 from apps.tms.models import Job, JobExecution, JobLog
+from celery.signals import *
 
-@app.task()
 def start(data):
     """任务执行"""
     job_id = data.get('id')
@@ -14,11 +14,10 @@ def start(data):
     update_job(job_id, status=Status.RUNNING, percentage=0,
                     run_time=datetime.now())
     if (job_type == '0'):
-        run_manual(data)
+        initialization(data)
     else:
-        run_automation(data)
+        run_automation.delay(data)
 
-@app.task()
 def stop(data):
     """停止执行"""
     job_id = data.get('id')
@@ -26,20 +25,26 @@ def stop(data):
     job_execution = Job.objects.filter(id=job_id).first().jobexecution_set.all().first()
     update_execution(job_execution.id, status=Status.STOPPED, finished=datetime.now())
 
-@app.task(ignore_result=True)
-def run_manual(data):
+def initialization(data):
     job_id = data.get('id')
     job_execution = init_execution(job_id)
     job = Job.objects.filter(id=job_id).first()
     init_execution_cases(job,job_execution.id)
+    return job,job_execution
+
+@after_task_publish.connect
+def task_sent_handler(sender='apps.tms.tasks.run_automation', headers=None, body=None, **kwargs):
+    # information about task are located in headers for task messages
+    # using the task protocol version 2.
+    info = headers if sender in headers else body
+    print('after_task_publish for task id {info[id]}'.format(
+        info=info,
+    ))
 
 @app.task(ignore_result=True)
 def run_automation(data):
     try:
-        job_id = data.get('id')
-        job_execution = init_execution(job_id)
-        job = Job.objects.filter(id=job_id).first()
-        init_execution_cases(job,job_execution.id)
+        job, job_execution = initialization(data)
         tester = CoreTest(data)
         testcases = job.tcs.all()
         if (tester):
@@ -50,16 +55,16 @@ def run_automation(data):
             for testcase in testcases:
                 i += 1
                 run_testcase(tester, job_execution.id, testcase)
-                update_job(job_id, percentage=(i/len(testcases))*100)
-            update_job(job_id, status=Status.SUCCESS, finished=datetime.now())
+                update_job(job.id, percentage=(i/len(testcases))*100)
+            update_job(job.id, status=Status.SUCCESS, finished=datetime.now())
             update_execution(job_execution.id, status=Status.SUCCESS, finished=datetime.now())
             # 后置脚本
             tester.run_postscript()
         else:
-            update_job(job_id, status=Status.FAILED, finished=datetime.now())
+            update_job(job.id, status=Status.FAILED, finished=datetime.now())
             update_execution(job_execution.id, status=Status.FAILED, finished=datetime.now())
     except Exception as e:
-        update_job(job_id, status=Status.BLOCK, percentage=100,
+        update_job(job.id, status=Status.BLOCK, percentage=100,
                         detail=traceback.format_exc(), finished=datetime.now())
         update_execution(job_execution.id, status=Status.BLOCK, finished=datetime.now())
 
