@@ -192,7 +192,6 @@ const { tms_job_status, tms_job_type, tms_job_scene } = proxy.useDict(
 const id = ref(null);
 const ids = ref([]);
 const idsn = ref([]);
-const objs = ref([]);
 const open = ref(false);
 const openLog = ref(false);
 const title = ref("");
@@ -259,7 +258,6 @@ function resetQuery() {
 
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
-  objs.value = selection;
   ids.value = selection.map((item) => item.id);
   idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
@@ -283,12 +281,12 @@ function handleUpdate(row) {
 
 /** 开始执行*/
 function handleStart(row) {
-  objs.value = [row] || objs.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      startJob(objs.value).then(() => {
+      startJob(ids.value).then(() => {
         getList();
         proxy.$modal.msgSuccess("任务开始执行");
       });
@@ -297,12 +295,12 @@ function handleStart(row) {
 
 /** 停止执行*/
 function handleStop(row) {
-  objs.value = [row] || objs.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要停止执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      stopJob(objs.value).then((res) => {
+      stopJob(ids.value).then((res) => {
         getList();
         proxy.$modal.msgSuccess(res.msg);
       });
@@ -311,12 +309,12 @@ function handleStop(row) {
 
 /** 暂停执行*/
 function handlePause(row) {
-  objs.value = [row] || objs.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要暂停"' + idsn.value + '"任务吗?')
     .then(function () {
-      pauseJob(objs.value).then((res) => {
+      pauseJob(ids.value).then((res) => {
         getList();
         proxy.$modal.msgSuccess(res.msg);
       });
@@ -325,12 +323,12 @@ function handlePause(row) {
 
 /** 恢复执行*/
 function handleResume(row) {
-  objs.value = [row] || objs.value
+  ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      resumeJob(objs.value).then(() => {
+      resumeJob(ids.value).then(() => {
         getList();
         proxy.$modal.msgSuccess(res.msg);
       });

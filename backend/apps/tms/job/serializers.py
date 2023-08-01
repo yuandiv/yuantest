@@ -30,6 +30,11 @@ class JobSerializer(CustomModelSerializer):
     product = BaseNameWritableRelatedField()
     owner = UserNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
+    job_execution = SerializerMethodField()
+
+    def get_job_execution(self, instance):
+        job_execution = JobExecution.objects.filter(job=instance.id).first()
+        return str(job_execution.id) if job_execution else ''
 
     class Meta:
         model = Job

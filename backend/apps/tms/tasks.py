@@ -1,62 +1,66 @@
 import traceback
+from celery import signals
+from celery.app.control import Control
 from datetime import datetime
 from application.celery import app
 from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import CoreTest
 from apps.tms.models import Job, JobExecution, JobLog
+from apps.tms.job.serializers import JobSerializer
 
-def start(data):
+
+def start(id):
     """任务执行"""
-    job_id = data.get('id')
-    job_type = data.get('type')
-    update_job(job_id, status=Status.RUNNING, percentage=0,
+    job_obj = Job.objects.filter(id=id).first()
+    update_job(id, status=Status.RUNNING, percentage=0,
                     run_time=datetime.now())
-    if (job_type == '0'):
-        initialization(data)
+    if (job_obj.type == '0'):
+        initialization(id)
     else:
-        run_automation.delay(data)
+        run_automation.delay(id)
 
-def stop(data):
+def stop(id):
     """停止执行"""
-    job_id = data.get('id')
-    update_job(job_id, status=Status.STOPPED, finished=datetime.now())
-    job_execution = Job.objects.filter(id=job_id).first().jobexecution_set.all().first()
-    update_execution(job_execution.id, status=Status.STOPPED, finished=datetime.now())
+    update_job(id, status=Status.STOPPED, finished=datetime.now())
+    job_execution = Job.objects.filter(id=id).first().jobexecution_set.all().first()
+    if(job_execution):
+        update_execution(job_execution.id, status=Status.STOPPED, finished=datetime.now())
+        Control(app).revoke(id,terminate=True)
 
-def initialization(data):
-    job_id = data.get('id')
-    job_execution = init_execution(job_id)
+def initialization(job_id, job_execution_id=None):
+    job_execution_id = init_execution(job_id, job_execution_id).id
     job = Job.objects.filter(id=job_id).first()
-    init_execution_cases(job,job_execution.id)
-    return job,job_execution
+    init_execution_cases(job,job_execution_id)
 
 @app.task(ignore_result=True)
-def run_automation(data):
-    try:
-        job, job_execution = initialization(data)
-        tester = CoreTest(data)
-        testcases = job.tcs.all()
+def run_automation(job_id):
+    try:   
+        job_obj = Job.objects.filter(id=job_id).first()
+        job_dict = JobSerializer(job_obj).data
+        job_execution_id = job_dict.get('job_execution')
+        tester = CoreTest(job_dict)
         if (tester):
             i = 0
             # 前置脚本
             tester.run_prescript()
+            testcases = job_obj.tcs.all()
             # 执行用例
             for testcase in testcases:
                 i += 1
-                run_testcase(tester, job_execution.id, testcase)
-                update_job(job.id, percentage=(i/len(testcases))*100)
-            update_job(job.id, status=Status.SUCCESS, finished=datetime.now())
-            update_execution(job_execution.id, status=Status.SUCCESS, finished=datetime.now())
+                run_testcase(tester, job_execution_id, testcase)
+                update_job(job_id, percentage=(i/len(testcases))*100)
+            update_job(job_id, status=Status.SUCCESS, finished=datetime.now())
+            update_execution(job_execution_id, status=Status.SUCCESS, finished=datetime.now())
             # 后置脚本
             tester.run_postscript()
         else:
-            update_job(job.id, status=Status.FAILED, finished=datetime.now())
-            update_execution(job_execution.id, status=Status.FAILED, finished=datetime.now())
+            update_job(job_id, status=Status.FAILED, finished=datetime.now())
+            update_execution(job_execution_id, status=Status.FAILED, finished=datetime.now())
     except Exception as e:
-        update_job(job.id, status=Status.BLOCK, percentage=100,
+        update_job(job_id, status=Status.BLOCK, percentage=100,
                         detail=traceback.format_exc(), finished=datetime.now())
-        update_execution(job_execution.id, status=Status.BLOCK, finished=datetime.now())
+        update_execution(job_execution_id, status=Status.BLOCK, finished=datetime.now())
 
 @app.task(ignore_result=True)
 def run_testcase(tester, job_execution_id, testcase): 
@@ -101,9 +105,10 @@ def update_job(job_id:str, **kwargs):
     return Job.objects.filter(id=job_id).update(**kwargs)
 
 @app.task()
-def init_execution(job_id:str):
+def init_execution(job_id:str, job_execution_id=None):
     """初始化任务执行记录"""
     job_execution = JobExecution.objects.create(
+        id=job_execution_id,
         job_id=job_id,
         run_time=datetime.now(),
         status=Status.RUNNING
@@ -146,3 +151,11 @@ def update_execution(job_execution_id:str, **kwargs):
 def update_execution_case(job_execution_id:str, testcase_id, **kwargs):
     """更新任务执行用例"""
     JobLog.objects.filter(job_execution=job_execution_id).filter(testcase=testcase_id).update(**kwargs)
+
+
+@signals.before_task_publish.connect
+def before_task_publish_handler(sender=None, body=None, headers=None, **kwargs):
+    if 'apps.tms.tasks.run_automation' in sender:
+        job_id = body[0][0]
+        job_execution_id = headers['id']
+        initialization(job_id, job_execution_id)
