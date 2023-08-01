@@ -52,6 +52,7 @@ const data = reactive({
   queryParams: {
     job: undefined,
     job_execution: undefined,
+    nopaginate: true
   },
 });
 

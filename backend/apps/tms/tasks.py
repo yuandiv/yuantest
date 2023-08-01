@@ -5,7 +5,6 @@ from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import CoreTest
 from apps.tms.models import Job, JobExecution, JobLog
-from celery.signals import *
 
 def start(data):
     """任务执行"""
@@ -31,15 +30,6 @@ def initialization(data):
     job = Job.objects.filter(id=job_id).first()
     init_execution_cases(job,job_execution.id)
     return job,job_execution
-
-@after_task_publish.connect
-def task_sent_handler(sender='apps.tms.tasks.run_automation', headers=None, body=None, **kwargs):
-    # information about task are located in headers for task messages
-    # using the task protocol version 2.
-    info = headers if sender in headers else body
-    print('after_task_publish for task id {info[id]}'.format(
-        info=info,
-    ))
 
 @app.task(ignore_result=True)
 def run_automation(data):
