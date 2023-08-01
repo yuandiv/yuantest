@@ -10,6 +10,8 @@
 __pycache__/
 *.py[cod]
 migrations
+media
+logs
 
 .DS_Store
 node_modules/
@@ -47,6 +49,3 @@ selenium-debug.log
 
 package-lock.json
 yarn.lock
-
-# 资源文件
-media
