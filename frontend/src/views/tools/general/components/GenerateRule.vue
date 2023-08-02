@@ -2,16 +2,18 @@
 
 const data = reactive({
     form: {
-        number: '1, 10000',
+        number: '[1, 10000]',
         symbol: '["<","<=","==","!=",">",">="]',
         int: '[0, 65535]',
         str: '[3, 15]',
-        offset: 0,
+        hex: '[3, 15]',   
         ip: '[1,0xffffffff]',
         port: '[0,65535]',
         mask: '[16,31]',
+        mac: '[0x00, 0xff]',
         proto: '["ip","tcp","udp"]',
         direc: '["->","<>"]',
+        offset: '[0, 15]',
         action: '["tcpdump(0,0)","forword()"]',
     }
 });
@@ -94,6 +96,13 @@ defineExpose({
             <el-col :span="12">
                 <el-form-item label="动作(action)" prop="action">
                     <el-input v-model="form.action" placeholder="请输入范围" clearable />
+                </el-form-item>
+            </el-col>
+        </el-row>
+        <el-row :gutter="10">
+            <el-col :span="12">
+                <el-form-item label="偏移(offset)" prop="offset">
+                    <el-input v-model="form.offset" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
         </el-row>
