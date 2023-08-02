@@ -108,7 +108,7 @@ function handleExecute() {
         output.value = res.data
         proxy.$modal.msgSuccess(res.msg)
       }
-    ).catch(()=>{
+    ).catch(() => {
       loading.value = false;
     })
   } else {
@@ -132,7 +132,7 @@ function handleExecute() {
           </template>
           <el-input v-model="input" type="textarea" :rows="15" />
         </el-card>
-        <el-drawer v-model="drawer" direction="rtl" size="35%">
+        <el-drawer v-model="drawer" direction="rtl">
           <template #header>
             <h2>运行参数设置</h2>
           </template>
