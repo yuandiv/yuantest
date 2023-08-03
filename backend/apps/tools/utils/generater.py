@@ -5,7 +5,7 @@ import struct
 import string
 import mimesis
 import binascii
-
+from collections import Counter
 
 class Random():
     def __init__(self, scope: dict) -> None:
@@ -58,14 +58,17 @@ class Random():
         return random.choice(keyword)
 
 
-def generate_rule(template: str, *args, **kwargs):
+def generate_rule(k: str, *args, **kwargs):
     """生成规则"""
     rules = []
     rand = Random(scope=kwargs)
-    template = string.Template(template)
-    keyword = rand.rand_base('id')
-    for i in range(keyword[0], keyword[1]):
-        rule = template.substitute(
+    temp = string.Template(k)
+    keys = temp.pattern.findall(k)
+    keys = [x[1] for x in keys]
+    counter = Counter(keys)
+    rang = rand.rand_base('id')
+    for i in range(rang[0], rang[1]):
+        rule = temp.substitute(
             id=i,
             symbol=rand.rand_choice('symbol'),
             symbol1=rand.rand_choice('symbol'),
