@@ -71,7 +71,7 @@ const props = defineProps({
 function handleStepBinding(row) {
     id.value = row.id
     open.value = true
-    title.value = "绑定字段"
+    title.value = "绑定资源"
 }
 
 /** 添加测试用例步骤 */
