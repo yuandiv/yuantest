@@ -2,11 +2,11 @@
 
 const data = reactive({
     form: {
-        number: '[1, 10000]',
+        id: '[1, 10000]',
         symbol: '["<","<=","==","!=",">",">="]',
         int: '[0, 65535]',
         str: '[3, 15]',
-        hex: '[3, 15]',   
+        hex: '[3, 15]',
         ip: '[1,0xffffffff]',
         port: '[0,65535]',
         mask: '[16,31]',
@@ -15,6 +15,8 @@ const data = reactive({
         direc: '["->","<>"]',
         offset: '[0, 15]',
         action: '["tcpdump(0,0)","forword()"]',
+        regex: '[]',
+        meta: '[]'
     }
 });
 
@@ -29,8 +31,8 @@ defineExpose({
     <el-form ref="addRef" :model="form" size="default" label-position="top" label-width="100px">
         <el-row :gutter="10">
             <el-col :span="12">
-                <el-form-item label="数量(number)" prop="number">
-                    <el-input v-model="form.number" placeholder="请输入范围" clearable />
+                <el-form-item label="数量(id)" prop="id">
+                    <el-input v-model="form.id" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -103,6 +105,20 @@ defineExpose({
             <el-col :span="12">
                 <el-form-item label="偏移(offset)" prop="offset">
                     <el-input v-model="form.offset" placeholder="请输入范围" clearable />
+                </el-form-item>
+            </el-col>
+        </el-row>
+        <el-row :gutter="10">
+            <el-col>
+                <el-form-item label="正则(regex)" prop="regex">
+                    <el-input v-model="form.regex" placeholder="请输入范围" clearable type="textarea" :rows="3" />
+                </el-form-item>
+            </el-col>
+        </el-row>
+        <el-row :gutter="10">
+            <el-col>
+                <el-form-item label="元数据(meta)" prop="meta">
+                    <el-input v-model="form.meta" placeholder="请输入范围" clearable type="textarea" :rows="3" />
                 </el-form-item>
             </el-col>
         </el-row>

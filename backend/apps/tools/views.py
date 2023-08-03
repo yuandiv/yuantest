@@ -12,11 +12,14 @@ class GeneralView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request, *args, **kwargs):
-        execution = request.data.get('execution')
-        input = request.data.get('input').strip(',').split(',')
-        keyword = request.data.get('keyword')
         try:
-            data = list(map(lambda x : eval(execution)(x,**keyword),input))
+            inputs = request.data.get('input')
+            keyword = request.data.get('keyword')
+            execution = request.data.get('execution')
+            if(keyword):
+                data = eval(execution)(inputs,**keyword)
+            else:
+                data = list(map(lambda x : eval(execution)(x),ast.literal_eval(inputs)))
             return JsonResponse(data=data,msg="运行成功")
         except Exception as ex:
             return JsonResponse(code=500,data=[], msg=f"运行失败：{str(ex)}")

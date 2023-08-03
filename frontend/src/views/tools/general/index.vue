@@ -17,7 +17,7 @@ const keyword = computed(() => {
   return proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : undefined
 })
 
-const currentComp = computed(() => {
+const component = computed(() => {
   if (execution.value) {
     return switchOptions.map(
       item => item.children
@@ -25,6 +25,17 @@ const currentComp = computed(() => {
     ).find(item =>
       item.value == execution.value
     ).component
+  } else { return null }
+});
+
+const template = computed(() => {
+  if (execution.value) {
+    return switchOptions.map(
+      item => item.children
+    ).reduce((x, y) => { return x.concat(y) }, []
+    ).find(item =>
+      item.value == execution.value
+    ).template
   } else { return null }
 });
 
@@ -36,10 +47,12 @@ const switchOptions = [
       {
         value: 'ipv42int',
         label: 'ipv4->int',
+        template: '["192.168.1.1", "192.168.1.2", "192.168.1.3"]'
       },
       {
         value: 'int2ipv4',
         label: 'int->ipv4',
+        template: '[3232235777,3232235778,3232235779]'
       },
       {
         value: 'ipv62int',
@@ -70,6 +83,7 @@ const switchOptions = [
       {
         value: 'generate_rule',
         label: '规则生成',
+        template: '<task rule_id="$id " rule_group="test_group" rule_groupid="1"><![CDATA[link $proto@$ip:$port$direc$ip:$port#$offset:$hex, GET,len=$int; mac.src=="$mac" $action]]></task>',
         component: GenerateRule
       }
     ],
@@ -91,6 +105,7 @@ const { queryParams } = toRefs(data);
 /** 转换类型切换事件 */
 function handleSelectChange(val) {
   execution.value = val;
+  input.value = template.value
 };
 
 function submit() {
@@ -141,7 +156,7 @@ function handleExecute() {
             :render-after-expand="false" placeholder="请选择运行模式" @change="handleSelectChange" />
           <el-divider />
           <keep-alive>
-            <component :is="currentComp" ref="currentCompRef" />
+            <component :is="component" ref="currentCompRef" />
           </keep-alive>
           <template #footer>
             <div style="flex: auto">
