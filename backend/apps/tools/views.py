@@ -13,10 +13,11 @@ class GeneralView(APIView):
 
     def post(self, request, *args, **kwargs):
         try:
+            type = request.data.get('type')
             inputs = request.data.get('input')
             keyword = request.data.get('keyword')
             execution = request.data.get('execution')
-            if(keyword):
+            if(type =='single'):
                 data = eval(execution)(inputs,**keyword)
             else:
                 data = list(map(lambda x : eval(execution)(x),ast.literal_eval(inputs)))

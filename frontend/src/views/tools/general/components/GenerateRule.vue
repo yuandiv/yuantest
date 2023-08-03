@@ -15,8 +15,8 @@ const data = reactive({
         direc: '["->","<>"]',
         offset: '[0, 15]',
         action: '["tcpdump(0,0)","forword()"]',
-        regex: '[]',
-        meta: '[]'
+        regex: '["[\S\s]+"]',
+        meta: '["http.host"]'
     }
 });
 

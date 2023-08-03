@@ -17,6 +17,17 @@ const keyword = computed(() => {
   return proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : undefined
 })
 
+const type = computed(() => {
+  if (execution.value) {
+    return switchOptions.map(
+      item => item.children
+    ).reduce((x, y) => { return x.concat(y) }, []
+    ).find(item =>
+      item.value == execution.value
+    ).type
+  } else { return null }
+});
+
 const component = computed(() => {
   if (execution.value) {
     return switchOptions.map(
@@ -47,32 +58,39 @@ const switchOptions = [
       {
         value: 'ipv42int',
         label: 'ipv4->int',
+        type: 'multiple',
         template: '["192.168.1.1", "192.168.1.2", "192.168.1.3"]'
       },
       {
         value: 'int2ipv4',
         label: 'int->ipv4',
+        type: 'multiple',
         template: '[3232235777,3232235778,3232235779]'
       },
       {
         value: 'ipv62int',
         label: 'ipv6->int',
+        type: 'multiple',
       },
       {
         value: 'str2hex',
         label: 'str->hex',
+        type: 'multiple',
       },
       {
         value: 'hex2str',
         label: 'hex->str',
+        type: 'multiple',
       },
       {
         value: 'time2int',
         label: 'time->int',
+        type: 'multiple',
       },
       {
         value: 'science2int',
         label: 'science->int',
+        type: 'multiple',
       },
     ],
   },
@@ -83,6 +101,7 @@ const switchOptions = [
       {
         value: 'generate_rule',
         label: '规则生成',
+        type: 'single',
         template: '<task rule_id="$id " rule_group="test_group" rule_groupid="1"><![CDATA[link $proto@$ip:$port$direc$ip:$port#$offset:$hex, GET,len=$int; mac.src=="$mac" $action]]></task>',
         component: GenerateRule
       }
@@ -94,6 +113,7 @@ const switchOptions = [
 
 const data = reactive({
   queryParams: {
+    type: 'single',
     input: input,
     execution: execution,
     keyword: undefined
@@ -116,6 +136,7 @@ function submit() {
 function handleExecute() {
   if (queryParams.value.execution) {
     loading.value = true;
+    queryParams.value.type = type
     queryParams.value.keyword = keyword
     generalExecutor(queryParams.value).then(
       (res) => {
