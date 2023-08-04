@@ -102,7 +102,7 @@ const switchOptions = [
         value: 'generate_rule',
         label: '规则生成',
         type: 'single',
-        template: '<task rule_id="$id " rule_group="test_group" rule_groupid="1"><![CDATA[link $proto@$ip:$port$direc$ip:$port#$offset:$hex, GET,len=$int; mac.src=="$mac" $action]]></task>',
+        template: '<task rule_id="$id" rule_group="ip" rule_groupid="1"><![CDATA[ipff *@$sip:*$direc$dip:*]]></task>',
         component: GenerateRule
       }
     ],
