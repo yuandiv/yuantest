@@ -57,13 +57,13 @@ class Random():
         return random.choice(keyword)
 
 
-def generate_rule(k: str, *args, **kwargs):
+def generate_str(k: str, *args, **kwargs):
     """生成规则"""
     rules = []
     rand = Random(scope=kwargs)
     temp = string.Template(k)
     rang = rand.rand_base('id')
-    for i in range(rang[0], rang[1]):
+    for i in range(rang[0], rang[1] + 1):
         rule = temp.substitute(
             id=i,
             symbol=rand.rand_choice('symbol'),

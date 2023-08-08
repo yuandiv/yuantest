@@ -99,8 +99,8 @@ const switchOptions = [
     label: '数据生成器',
     children: [
       {
-        value: 'generate_rule',
-        label: '规则生成',
+        value: 'generate_str',
+        label: '字符串生成',
         type: 'single',
         template: '<task rule_id="$id" rule_group="ip" rule_groupid="1"><![CDATA[ipff *@$sip:*$direc$dip:*]]></task>',
         component: GenerateRule
