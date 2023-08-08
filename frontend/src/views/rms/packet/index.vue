@@ -102,9 +102,9 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-proto :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getPacketType"
+    <au-packet :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getPacketType"
       :addMethod="addPacketType" :updateMethod="updatePacketType" @submited="submited" @close="open = false">
-    </au-proto>
+    </au-packet>
 
     <!-- 导入对话框-->
     <import :upload="upload" @submited="submited" />
@@ -120,7 +120,7 @@ import {
   updatePacketType,
 } from "@/api/rms/packet/type";
 import { listProduct } from "@/api/pms/product"
-import AuProto from "./components/AuProto";
+import AuPacket from "./components/AuPacket";
 
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable } = proxy.useDict("sys_normal_disable");

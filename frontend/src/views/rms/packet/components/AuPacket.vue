@@ -34,7 +34,7 @@
     </y-dialog>
 </template>
   
-<script setup name="AuProto">
+<script setup name="AuPacket">
 import { listProduct } from "@/api/pms/product";
 const { proxy } = getCurrentInstance();
 
