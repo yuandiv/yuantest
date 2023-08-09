@@ -6,6 +6,7 @@ import string
 import mimesis
 import binascii
 
+
 class Random():
     def __init__(self, scope: dict) -> None:
         self.scope = scope
@@ -84,12 +85,12 @@ def generate_str(k: str, *args, **kwargs):
             dport=rand.rand_int('port'),
             smask=rand.rand_int('mask'),
             dmask=rand.rand_int('mask'),
-            smac=rand.rand_mac('mac'), 
-            dmac=rand.rand_mac('mac'), 
+            smac=rand.rand_mac('mac'),
+            dmac=rand.rand_mac('mac'),
             proto=rand.rand_choice('proto'),
             direc=rand.rand_choice('direc'),
-            offset=rand.rand_int('offset'),     
-            action=rand.rand_choice('action'), 
+            offset=rand.rand_int('offset'),
+            action=rand.rand_choice('action'),
             regex=rand.rand_choice('regex'),
             meta=rand.rand_choice('meta'),
         ) + '\n'

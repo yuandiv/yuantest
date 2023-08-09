@@ -8,6 +8,7 @@ from pathlib import Path
 from string import Template
 from utils.terminal import Remote
 from jsonpath import jsonpath
+from datetime import datetime
 from utils.jsonsearch import JsonSearch
 from .core_diff import CoreDiff
 from .core_result import *
@@ -26,13 +27,21 @@ class CoreTest():
             try:
                 step = handle_step_func(step) if (
                     handle_step_func) else self._handle_step_default(step)
-                diff = CoreDiff(ast.literal_eval(step.get('exp')),
-                                ast.literal_eval(step.get('actual')), **compare)
+                diff = CoreDiff(self._handle_step_base(step.get('exp')),
+                                self._handle_step_base(step.get('actual')), **compare)
                 step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
                 step['detail'] = step['detail'] + str(diff)
             except:
                 step["result"] = Result.BLOCK
+                step['detail'] = step['detail'] + traceback.format_exc()
         return step
+
+    def _handle_step_base(self, step):
+        try:
+            item = ast.literal_eval(step)
+            return [item] if (isinstance(item, int)) else item
+        except:
+            return [item]
 
     def _handle_step_default(self, step):
         try:
@@ -42,6 +51,34 @@ class CoreTest():
             raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
+    def _handle_json_actual(self, dut:Remote, field, pcap):
+        # 资源文件路径
+        resource = jsonpath(self.params, '$..resource')[0]
+        # 资源文件检索模板
+        deep_resource = jsonpath(self.params, '$..deep_resource')[0]
+        # 大写写转换
+        lowercase = jsonpath(self.params, '$..lowercase')[0]
+        uppercase = jsonpath(self.params, '$..uppercase')[0]
+        # 精准比对：确保五元组一致再比对
+        accurate = jsonpath(self.params, '$..accurate')[0]
+
+        template = Template(deep_resource)
+        deep_resource = template.substitute(
+            proto=Path(pcap).parent.stem,
+            pcap=Path(pcap).stem,
+            year=datetime.now().year,
+            month=datetime.now().month,
+            day=datetime.now().day,
+            hour=datetime.now().hour,
+            minute=datetime.now().minute,
+            second=datetime.now().second
+        )
+        deep_resource = deep_resource.lower() if (lowercase) else deep_resource
+        deep_resource = deep_resource.upper() if (uppercase) else deep_resource
+        deep_resource = Path(resource).joinpath(deep_resource).as_posix()
+        json_search_object = JsonSearch(dut.read_json_folder(deep_resource))
+        return json_search_object.serach_all_value(field, accurate)
+
     def _handle_step_jx(self, step):
         try:
             step['detail'] = ''
@@ -49,25 +86,10 @@ class CoreTest():
             pcap = step.get('pcap')
             binding = step.get('binding')
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
-            # 资源文件路径
-            resource = jsonpath(self.params, '$..resource')[0]
-            # 资源文件检索模板
-            deep_resource = jsonpath(self.params, '$..deep_resource')[0]
-            # 大写写转换
-            lowercase = jsonpath(self.params, '$..lowercase')[0]
-            uppercase = jsonpath(self.params, '$..uppercase')[0]
-
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
-                    template = Template(deep_resource)
-                    deep_resource = template.substitute(proto=Path(pcap).parent.stem,pcap=Path(pcap).stem)
-                    deep_resource = deep_resource.lower() if(lowercase) else deep_resource
-                    deep_resource = deep_resource.upper() if(uppercase) else deep_resource
-                    deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-                    content = dut.read_json_folder(deep_resource)
-                    json_data = JsonSearch(content)
-                    step['actual'] = str(json_data.serach_all_value(field))
+                    step['actual'] = self._handle_json_actual(dut, field, pcap)
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -75,6 +97,8 @@ class CoreTest():
                 step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{str(ex)}')
+        finally:
+            dut.close()
         return step
 
     def _handle_step_hy(self, step):
@@ -84,23 +108,19 @@ class CoreTest():
             pcap = step.get('pcap')
             binding = step.get('binding')
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
-            # 资源文件路径
-            resource = jsonpath(self.params, '$..resource')[0]
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
+                    step['actual'] = self._handle_json_actual(dut, field, pcap)
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
-                    folder_path = Path(resource).joinpath(
-                        Path(pcap).parent.stem, Path(pcap).stem).as_posix()
-                    content = dut.read_json_folder(folder_path)
-                    json_data = JsonSearch(content)
-                    step['actual'] = str(json_data.serach_all_value(field))
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
             else:
                 step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{str(ex)}')
+        finally:
+            dut.close()
         return step
 
     def _handle_step_sx(self, step):
@@ -116,17 +136,17 @@ class CoreTest():
             step['actual'] = []
             rule = step.get('rule')
             pcap = step.get('pcap')
-            mode = jsonpath(self.params, '$..mode')[0]
-            dut = Remote(
-                **jsonpath(self.params, '$..dut')[0])
+            dut = Remote(**jsonpath(self.params, '$..dut')[0])
+            online = jsonpath(self.params, '$..online')[0]
             update_rule_script = Path(jsonpath(
                 self.params, '$..update_rule_script')[0]).as_posix()
-            send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
+            send_data_script = Path(
+                jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             count_hits_packets_script = Path(jsonpath(
                 self.params, '$..count_hits_packets_script')[0]).as_posix()
             # 资源文件路径
-            resource =jsonpath(self.params, '$..resource')[0]
-            
+            resource = jsonpath(self.params, '$..resource')[0]
+
             if (rule):
                 # 1）上传规则
                 dut.cmd(
@@ -134,14 +154,17 @@ class CoreTest():
 
                 if (pcap):
                     # 2）发送数据包
-                    command = f"python3 {send_data_script} -m {mode} -p '{pcap}' -r {resource}" if(resource) else f"python3 {send_data_script} -m {mode} -p '{pcap}'"
+                    command = f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}" if (
+                        resource) else f"python3 {send_data_script} -o {online} -p '{pcap}'"
                     dut.cmd(command)
 
                     # 4）获取命中及包数
                     count_hits_packets_script = dut.cmd(
-                        f'python3 {count_hits_packets_script} -m {mode}')
-                    match_obj = re.search(r'\r\n\-(\[[\S\s]+\])\-',count_hits_packets_script)
-                    count_hits_packets_script = match_obj.group(1) if(match_obj) else '[]'
+                        f'python3 {count_hits_packets_script} -o {online}')
+                    match_obj = re.search(
+                        r'\r\n\-(\[[\S\s]+\])\-', count_hits_packets_script)
+                    count_hits_packets_script = match_obj.group(
+                        1) if (match_obj) else '[]'
                     step['actual'] = count_hits_packets_script
                 else:
                     step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
@@ -149,6 +172,8 @@ class CoreTest():
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{str(ex)}')
+        finally:
+            dut.close()
         return step
 
     def _handle_step_tl(self, step):
@@ -165,18 +190,14 @@ class CoreTest():
             rule = step.get('rule')
             pcap = step.get('pcap')
             binding = step.get('binding')
-            mode = jsonpath(self.params, '$..mode')[0]
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
+            online = jsonpath(self.params, '$..online')[0]
             update_rule_script = Path(jsonpath(
                 self.params, '$..update_rule_script')[0]).as_posix()
-            send_data_script = Path(jsonpath(self.params, '$..send_data_script')[0]).as_posix()
+            send_data_script = Path(
+                jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
-            resource =jsonpath(self.params, '$..resource')[0]
-            # 资源文件检索模板
-            deep_resource = jsonpath(self.params, '$..deep_resource')[0]
-            # 大写写转换
-            lowercase = jsonpath(self.params, '$..lowercase')[0]
-            uppercase = jsonpath(self.params, '$..uppercase')[0]
+            resource = jsonpath(self.params, '$..resource')[0]
             if (rule):
                 # 1）上传规则
                 dut.cmd(
@@ -184,19 +205,12 @@ class CoreTest():
                 if (pcap):
                     # 2）发送数据包
                     dut.cmd(
-                        f"python3 {send_data_script} -m {mode} -p '{pcap}' -r {resource}")
+                        f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}")
 
                     if (binding):
                         # 3）获取通联
                         field = binding[0]['name']
-                        template = Template(deep_resource)
-                        deep_resource = template.substitute(proto=Path(pcap).parent.stem,pcap=Path(pcap).stem)
-                        deep_resource = deep_resource.lower() if(lowercase) else deep_resource
-                        deep_resource = deep_resource.upper() if(uppercase) else deep_resource
-                        deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-                        content = dut.read_json_folder(deep_resource)
-                        json_data = JsonSearch(content)
-                        step['actual'] = str(json_data.serach_all_value(field))
+                        step['actual'] = self._handle_json_actual(dut, field, pcap)
                         step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
                     else:
                         step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -206,6 +220,8 @@ class CoreTest():
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:
             raise Exception(f'实际值提取异常：{str(ex)}')
+        finally:
+            dut.close()
         return step
 
     def run_prescript(self):

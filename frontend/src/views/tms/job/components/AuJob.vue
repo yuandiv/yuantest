@@ -168,11 +168,14 @@ const caseNodeAll = ref(false);
 const caseCheckStrictly = ref(true);
 const defaultParams = ref(
   {
-    "mode": 'online',
     "dut": {
       "host": "",
       "username": "",
-      "password": ""
+      "password": "",
+    },
+    "setting": {
+      "online": false,
+      "accurate": [],
     },
     "scripts": {
       "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
