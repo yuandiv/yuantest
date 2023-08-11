@@ -186,7 +186,8 @@ const defaultParams = ref(
       "resource": "",
       "deep_resource": "",
       "lowercase": false,
-      "uppercase": false
+      "uppercase": false,
+      "time_format": true
     },
     "compare": {
       "compare_mode": "==",

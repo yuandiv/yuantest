@@ -4,8 +4,16 @@ from deepdiff.helper import CannotCompare
 
 class CoreDiff(DeepDiff):
     def __init__(self, t1, t2, compare_mode='==', **kwargs) -> None:
-        self.item_added = 'iterable_item_added'
-        self.item_removed = 'iterable_item_removed'
+        self.new_value = "new_value"
+        self.old_value = "old_value"
+        self.values_changed = 'values_changed'
+        self.type_changes = 'type_changes'
+        self.set_item_added = 'set_item_added'
+        self.set_item_removed = 'set_item_removed'
+        self.iterable_item_added = 'iterable_item_added'
+        self.iterable_item_removed = 'iterable_item_removed'
+        self.dictionary_item_added = 'dictionary_item_added'
+        self.dictionary_item_removed = 'dictionary_item_removed'
         self.compare_mode = compare_mode
         t1 = t1.split(',') if (isinstance(t1, str)) else t1
         t2 = t2.split(',') if (isinstance(t2, str)) else t2
@@ -15,17 +23,17 @@ class CoreDiff(DeepDiff):
         try:
             if (self.t1 and self.t2):
                 if (self.compare_mode == '>'):
-                    return True if (not self.get(self.item_added) and self.get(self.item_removed)) else False
+                    return True == (not self.get(self.iterable_item_added) and self.get(self.iterable_item_removed))
                 elif (self.compare_mode == '<'):
-                    return True if (not self.get(self.item_removed) and self.get(self.item_added)) else False
+                    return True == (not self.get(self.iterable_item_removed) and self.get(self.iterable_item_added))
                 elif (self.compare_mode == '>='):
-                    return True if (not self.get(self.item_added) or self.get(self.item_removed)) else False
+                    return True == (not self.get(self.iterable_item_added) or self.get(self.iterable_item_removed))
                 elif (self.compare_mode == '<='):
-                    return True if (not self.get(self.item_removed) or self.get(self.item_added)) else False
+                    return True == (not self.get(self.iterable_item_removed) or self.get(self.iterable_item_added))
                 elif (self.compare_mode == '!='):
-                    return True if (self) else False
+                    return True == (self)
                 else:
-                    return False if (self) else True
+                    return False == (self)
             else:
                 return False
         except Exception:

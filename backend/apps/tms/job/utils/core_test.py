@@ -9,9 +9,9 @@ from string import Template
 from utils.terminal import Remote
 from jsonpath import jsonpath
 from datetime import datetime
-from utils.jsonsearch import JsonSearch
-from .core_diff import CoreDiff
 from .core_result import *
+from .core_diff import CoreDiff
+from utils.jsonsearch import search_all_value
 
 class CoreTest():
     def __init__(self, instance) -> None:
@@ -61,23 +61,25 @@ class CoreTest():
         uppercase = jsonpath(self.params, '$..uppercase')[0]
         # 精准比对：确保五元组一致再比对
         accurate = jsonpath(self.params, '$..accurate')[0]
+        time_format = jsonpath(self.params, '$..time_format')[0]
 
         template = Template(deep_resource)
+        time_format = "02d" if(time_format) else "01d"
         deep_resource = template.substitute(
             proto=Path(pcap).parent.stem,
             pcap=Path(pcap).stem,
             year=datetime.now().year,
-            month=datetime.now().month,
-            day=datetime.now().day,
-            hour=datetime.now().hour,
-            minute=datetime.now().minute,
-            second=datetime.now().second
+            month=f'{datetime.now().month:{time_format}}',
+            day=f'{datetime.now().day:{time_format}}',
+            hour=f'{datetime.now().hour:{time_format}}',
+            minute=f'{datetime.now().minute:{time_format}}',
+            second=f'{datetime.now().second:{time_format}}'
         )
         deep_resource = deep_resource.lower() if (lowercase) else deep_resource
         deep_resource = deep_resource.upper() if (uppercase) else deep_resource
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-        json_search_object = JsonSearch(dut.read_json_folder(deep_resource))
-        return json_search_object.serach_all_value(field, accurate)
+        json_search_object = dut.read_json_folder(deep_resource)
+        return str(search_all_value(json_search_object,field, accurate))
 
     def _handle_step_jx(self, step):
         try:
