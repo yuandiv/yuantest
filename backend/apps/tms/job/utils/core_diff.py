@@ -23,13 +23,13 @@ class CoreDiff(DeepDiff):
         try:
             if (self.t1 and self.t2):
                 if (self.compare_mode == '>'):
-                    return True == (not self.get(self.iterable_item_added) and self.get(self.iterable_item_removed))
-                elif (self.compare_mode == '<'):
-                    return True == (not self.get(self.iterable_item_removed) and self.get(self.iterable_item_added))
+                    return True == (not self.values_changed and not self.get(self.iterable_item_added) and self.get(self.iterable_item_removed))
                 elif (self.compare_mode == '>='):
-                    return True == (not self.get(self.iterable_item_added) or self.get(self.iterable_item_removed))
+                    return True == (not self.values_changed and not self.get(self.iterable_item_added))
+                elif (self.compare_mode == '<'):
+                    return True == (not self.values_changed and not self.get(self.iterable_item_removed) and self.get(self.iterable_item_added))    
                 elif (self.compare_mode == '<='):
-                    return True == (not self.get(self.iterable_item_removed) or self.get(self.iterable_item_added))
+                    return True == (not self.values_changed and not self.get(self.iterable_item_removed))
                 elif (self.compare_mode == '!='):
                     return True == (self)
                 else:
