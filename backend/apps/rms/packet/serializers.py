@@ -21,8 +21,20 @@ class PacketTypeSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-
 class PacketFieldSerializer(CustomModelSerializer):
+    """
+    协议字段-序列化器
+    """
+    product = BaseNameWritableRelatedField()
+    packet = BaseNameWritableRelatedField()
+
+    class Meta:
+        model = PacketField
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class PacketFieldBindingSerializer(CustomModelSerializer):
     """
     协议字段-序列化器
     """

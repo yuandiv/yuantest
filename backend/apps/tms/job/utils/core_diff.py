@@ -4,16 +4,6 @@ from deepdiff.helper import CannotCompare
 
 class CoreDiff(DeepDiff):
     def __init__(self, t1, t2, compare_mode='==', **kwargs) -> None:
-        self.new_value = "new_value"
-        self.old_value = "old_value"
-        self.values_changed = 'values_changed'
-        self.type_changes = 'type_changes'
-        self.set_item_added = 'set_item_added'
-        self.set_item_removed = 'set_item_removed'
-        self.iterable_item_added = 'iterable_item_added'
-        self.iterable_item_removed = 'iterable_item_removed'
-        self.dictionary_item_added = 'dictionary_item_added'
-        self.dictionary_item_removed = 'dictionary_item_removed'
         self.compare_mode = compare_mode
         t1 = t1.split(',') if (isinstance(t1, str)) else t1
         t2 = t2.split(',') if (isinstance(t2, str)) else t2
@@ -22,14 +12,25 @@ class CoreDiff(DeepDiff):
     def compare(self):
         try:
             if (self.t1 and self.t2):
+                type_changes = self.get('type_changes')
+                values_changed = self.get('values_changed')
+                set_item_added = self.get('set_item_added')
+                set_item_removed = self.get('set_item_removed')
+                attribute_added  = self.get('attribute_added')
+                attribute_removed = self.get('attribute_removed')
+                iterable_item_added = self.get('iterable_item_added')
+                iterable_item_moved = self.get('iterable_item_moved')
+                iterable_item_removed = self.get('iterable_item_removed')
+                dictionary_item_added = self.get('dictionary_item_added')
+                dictionary_item_removed = self.get('dictionary_item_removed')
                 if (self.compare_mode == '>'):
-                    return True == (not self.values_changed and not self.get(self.iterable_item_added) and self.get(self.iterable_item_removed))
+                    return True == (not type_changes and not values_changed and not iterable_item_added and iterable_item_removed)
                 elif (self.compare_mode == '>='):
-                    return True == (not self.values_changed and not self.get(self.iterable_item_added))
+                    return True == (not type_changes and not values_changed and not iterable_item_added and iterable_item_removed) or not self
                 elif (self.compare_mode == '<'):
-                    return True == (not self.values_changed and not self.get(self.iterable_item_removed) and self.get(self.iterable_item_added))    
+                    return True == (not type_changes and not values_changed and not iterable_item_removed and iterable_item_added)    
                 elif (self.compare_mode == '<='):
-                    return True == (not self.values_changed and not self.get(self.iterable_item_removed))
+                    return True == (not type_changes and not values_changed and not iterable_item_removed and iterable_item_added) or not self
                 elif (self.compare_mode == '!='):
                     return True == (self)
                 else:

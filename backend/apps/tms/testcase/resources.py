@@ -7,8 +7,8 @@ from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
-from apps.rms.packet.serializers import PacketField,PacketFieldSerializer
-from apps.rms.protocol.serializers import ProtocolField,ProtocolFieldSerializer
+from apps.rms.packet.serializers import PacketField,PacketFieldBindingSerializer
+from apps.rms.protocol.serializers import ProtocolField,ProtocolFieldBindingSerializer
 from apps.tms.testcase.widget import *
 
 
@@ -41,10 +41,10 @@ class TestCaseImportResouces(CustomerModelResource):
                 curr_binding = json.loads(re.sub('^\d+.','',binding[i]).replace("'",'"'))
                 if(row['type']=='11'):
                     queryset = PacketField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],packet__name=curr_binding['packet'])
-                    item['binding'] = PacketFieldSerializer(queryset, many=True).data
+                    item['binding'] = PacketFieldBindingSerializer(queryset, many=True).data
                 else:
                     queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
-                    item['binding'] = ProtocolFieldSerializer(queryset, many=True).data
+                    item['binding'] = ProtocolFieldBindingSerializer(queryset, many=True).data
             step_info.append(item)
         # widgets采用json.loads()方法以字符串形式加载该字段内容
         row['steps'] = json.dumps(step_info)

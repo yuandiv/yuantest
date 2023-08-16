@@ -1,6 +1,6 @@
+import signal
 import traceback
 from celery import signals
-from celery.app.control import Control
 from datetime import datetime
 from application.celery import app
 from apps.tms.job.utils.core_result import *
@@ -26,7 +26,7 @@ def stop(id):
     job_execution = Job.objects.filter(id=id).first().jobexecution_set.all().first()
     if(job_execution):
         update_execution(job_execution.id, status=Status.STOPPED, finished=datetime.now())
-        Control(app).revoke(id,terminate=True)
+        app.control.revoke(id, terminate=True, signal=signal.SIGINT)
 
 def initialization(job_id, job_execution_id=None):
     job_execution_id = init_execution(job_id, job_execution_id).id

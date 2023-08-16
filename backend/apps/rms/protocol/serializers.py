@@ -21,8 +21,19 @@ class ProtocolTypeSerializer(CustomModelSerializer):
         fields = "__all__"
         read_only_fields = ["id"]
 
-
 class ProtocolFieldSerializer(CustomModelSerializer):
+    """
+    协议字段-序列化器
+    """
+    product = BaseNameWritableRelatedField()
+    protocol = BaseNameWritableRelatedField()
+
+    class Meta:
+        model = ProtocolField
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+class ProtocolFieldBindingSerializer(CustomModelSerializer):
     """
     协议字段-序列化器
     """
