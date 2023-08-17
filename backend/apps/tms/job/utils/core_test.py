@@ -38,7 +38,10 @@ class CoreTest():
 
     def _handle_step_base(self, step):
         try:
+            
             item = ast.literal_eval(step)
+            # 处理不可见字符版本，理论上会增加比对耗时
+            # item = ast.literal_eval(''.join(char for char in step if char.isprintable))
             return [item] if (isinstance(item, int)) else item
         except:
             return [item]
