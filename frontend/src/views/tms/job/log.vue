@@ -48,7 +48,7 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">

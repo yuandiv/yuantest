@@ -18,19 +18,20 @@ class CoreDiff(DeepDiff):
                 set_item_removed = self.get('set_item_removed')
                 attribute_added  = self.get('attribute_added')
                 attribute_removed = self.get('attribute_removed')
+                repetition_change = self.get('repetition_change')
                 iterable_item_added = self.get('iterable_item_added')
                 iterable_item_moved = self.get('iterable_item_moved')
                 iterable_item_removed = self.get('iterable_item_removed')
                 dictionary_item_added = self.get('dictionary_item_added')
                 dictionary_item_removed = self.get('dictionary_item_removed')
                 if (self.compare_mode == '>'):
-                    return True == (not type_changes and not values_changed and not iterable_item_added and iterable_item_removed)
+                    return True == (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change))
                 elif (self.compare_mode == '>='):
-                    return True == (not type_changes and not values_changed and not iterable_item_added and iterable_item_removed) or not self
+                    return True == (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change)) or not self
                 elif (self.compare_mode == '<'):
-                    return True == (not type_changes and not values_changed and not iterable_item_removed and iterable_item_added)    
+                    return True == (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change))
                 elif (self.compare_mode == '<='):
-                    return True == (not type_changes and not values_changed and not iterable_item_removed and iterable_item_added) or not self
+                    return True == (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change)) or not self
                 elif (self.compare_mode == '!='):
                     return True == (self)
                 else:

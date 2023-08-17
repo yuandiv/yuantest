@@ -30,7 +30,7 @@ class CoreTest():
                 diff = CoreDiff(self._handle_step_base(step.get('exp')),
                                 self._handle_step_base(step.get('actual')), **compare)
                 step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
-                step['detail'] = step['detail'] + str(diff)
+                step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
             except:
                 step["result"] = Result.BLOCK
                 step['detail'] = step['detail'] + traceback.format_exc()
@@ -92,7 +92,7 @@ class CoreTest():
                 if (binding):
                     field = binding[0]['name']
                     step['actual'] = self._handle_json_actual(dut, field, pcap)
-                    step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
+                    step['detail'] = step['detail'] + "绑定信息：%s\n" % (binding)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
             else:
