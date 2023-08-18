@@ -84,28 +84,28 @@ class TestCaseExportResouces(CustomerModelResource):
     def dehydrate_step(instance: TestCase):
         content = ''
         for step in instance.steps:
-            content = content + '%step.%step\n' % (step.get('id'), step.get('step'))
+            content = content + '%s.%s\n' % (step.get('id'), step.get('step'))
         return content
 
     @staticmethod
     def dehydrate_exp(instance: TestCase):
         content = ''
         for step in instance.steps:
-            content = content + '%step.%step\n' % (step.get('id'), step.get('exp'))
+            content = content + '%s.%s\n' % (step.get('id'), step.get('exp'))
         return content
     
     @staticmethod
     def dehydrate_pcap(instance: TestCase):
         content = ''
         for step in instance.steps:
-            content = content + '%step.%step\n' % (step.get('id'), step.get('pcap'))
+            content = content + '%s.%s\n' % (step.get('id'), step.get('pcap'))
         return content
     
     @staticmethod
     def dehydrate_rule(instance: TestCase):
         content = ''
         for step in instance.steps:
-            content = content + '%step.%step\n' % (step.get('id'), step.get('rule'))
+            content = content + '%s.%s\n' % (step.get('id'), step.get('rule'))
         return content
     
     @staticmethod
@@ -125,6 +125,5 @@ class TestCaseExportResouces(CustomerModelResource):
                         "protocol":step.get('binding')[0]['protocol']['label'],
                         "field":step.get('binding')[0]['name']
                     }
-                content = content + '%step.%step\n' % (step.get('id'), binding)
+                content = content + '%s.%s\n' % (step.get('id'), binding)
         return content
-
