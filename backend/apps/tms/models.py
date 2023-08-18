@@ -302,6 +302,13 @@ class Job(CoreModel):
         verbose_name="cron表达式",
         help_text="cron表达式"
     )
+    executor = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="执行人",
+        verbose_name="执行人"
+    )
     run_time = models.DateTimeField(
         null=True,
         blank=True,
@@ -510,8 +517,22 @@ class JobLog(CoreModel):
     analysis = models.CharField(
         max_length=50,
         default='0',
-        verbose_name="结果分析",
-        help_text="结果分析"
+        verbose_name="分析结果",
+        help_text="分析结果"
+    )
+    executor = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="执行人",
+        verbose_name="执行人"
+    )
+    analyser = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="分析人",
+        verbose_name="分析人"
     )
 
     def __str__(self) -> str:

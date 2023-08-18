@@ -16,8 +16,8 @@
       <el-form-item label="执行结果" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="tms_job_status" />
       </el-form-item>
-      <el-form-item label="分析结论" prop="analysis">
-        <y-select v-model="queryParams.analysis" placeholder="请选择分析结论" :options="tms_tc_analysis" />
+      <el-form-item label="分析结果" prop="analysis">
+        <y-select v-model="queryParams.analysis" placeholder="请选择分析结果" :options="tms_tc_analysis" />
       </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -60,7 +60,7 @@
       </el-table-column>
       <el-table-column label="日志编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="用例编号" align="center" prop="number" v-if="columns[1].visible" sortable
+      <el-table-column label="用例编号" width="200" align="center" prop="number" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/tms/testcase-info/index/' + scope.row.testcase" class="link-type">
@@ -68,7 +68,7 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="用例名称" align="center" key="name" prop="name" :show-overflow-tooltip="true"
+      <el-table-column label="用例名称" width="300" align="center" key="name" prop="name" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable />
       <el-table-column label="用例级别" width="100" align="center" prop="level" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true">
@@ -97,7 +97,7 @@
           <span>{{ parseTime(scope.row.finished) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="执行人" align="center" prop="modifier_name" v-if="columns[8].visible" sortable
+      <el-table-column label="执行人" align="center" prop="executor_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
       <el-table-column label="执行结果" align="center" prop="status" v-if="columns[9].visible" sortable>
         <template #default="scope">
@@ -112,7 +112,7 @@
           }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="分析结论" align="center" v-if="columns[11].visible" sortable>
+      <el-table-column label="分析结果" align="center" v-if="columns[11].visible" sortable>
         <template #default="scope">
           <div v-if="scope.row.status != '3' && scope.row.status != '0'">
             <dict-tag :options="tms_tc_analysis" :value="scope.row.analysis" />
@@ -121,7 +121,8 @@
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[12].visible" :show-overflow-tooltip="true"
         sortable />
-
+      <el-table-column label="分析人" align="center" prop="analyser_name" v-if="columns[13].visible" sortable
+        :show-overflow-tooltip="true" />
       <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
           <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
@@ -159,7 +160,7 @@
     </history>
 
     <!-- 用例执行对话框 -->
-    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog"
+    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
       @close="openAnalysis = false">
     </analysis>
 
@@ -224,8 +225,9 @@ const columns = ref([
   { key: 8, label: `执行人`, visible: true },
   { key: 9, label: `执行结果`, visible: true },
   { key: 10, label: `执行耗时`, visible: true },
-  { key: 11, label: `分析结论`, visible: true },
+  { key: 11, label: `分析结果`, visible: true },
   { key: 12, label: `备注`, visible: true },
+  { key: 13, label: `分析人`, visible: true }
 ]);
 
 const data = reactive({

@@ -35,6 +35,7 @@ class UserViewSet(CustomModelViewSet):
             "permissions": ["*:*:*"],
             "roles": ["admin"],
             "user": {
+                'id':user.id,
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'create_time': user.create_time,

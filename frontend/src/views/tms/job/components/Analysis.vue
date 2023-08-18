@@ -3,7 +3,8 @@
         <el-table :data="props.data" border style="width: 100%">
             <el-table-column label="序号" width="100" align="center" type="index" />
             <el-table-column prop="number" label="用例编号" />
-            <el-table-column prop="status" label="执行结果">
+            <el-table-column prop="name" label="用例名称" />
+            <el-table-column prop="status" label="执行结果" width="100">
                 <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
@@ -29,10 +30,10 @@
 </template>
 
 <script setup name="Analysis">
-
+import useUserStore from '@/store/modules/user'
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(['close'])
+const emit = defineEmits(['submited', 'close'])
 
 const { tms_job_status, tms_tc_analysis } = proxy.useDict(
     "tms_job_status",
@@ -47,13 +48,23 @@ const props = defineProps({
 /** 提交按钮事件 */
 function submit() {
     try {
-        props.data.forEach(val => {
-            props.updateJobLog(val)
-        });
-        proxy.$modal.msgSuccess("操作成功");
-        emit("close");
+        useUserStore().getInfo().then((res) => {
+            props.data.forEach(val => {
+                val.analyser = res.data.user.id
+                props.updateJobLog(val).then(() => {
+                    proxy.$modal.msgSuccess("操作成功");
+                    submited();
+                })
+            });
+        })
     } catch (err) {
         proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`)
     }
+}
+
+/** submited事件 */
+function submited() {
+    emit("submited");
+    emit("close");
 }
 </script>

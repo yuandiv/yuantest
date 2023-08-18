@@ -165,6 +165,7 @@
 </template>
 
 <script setup name="JobManager">
+import useUserStore from '@/store/modules/user'
 import { listProduct } from "@/api/pms/product"
 import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
@@ -276,10 +277,15 @@ function handleStart(row) {
   proxy.$modal
     .confirm('确认要开始执行"' + idsn.value + '"任务吗?')
     .then(function () {
-      startJob(ids.value).then(() => {
-        getList();
-        proxy.$modal.msgSuccess("任务开始执行");
-      });
+      useUserStore().getInfo().then((res) => {
+        row.executor = res.data.user.id
+        updateJob(row).then((res) => {
+          startJob(ids.value).then(() => {
+            getList();
+            proxy.$modal.msgSuccess("任务开始执行");
+          });
+        })
+      })
     });
 };
 
