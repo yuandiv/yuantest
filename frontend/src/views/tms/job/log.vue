@@ -16,6 +16,9 @@
       <el-form-item label="执行结果" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行结果" :options="tms_job_status" />
       </el-form-item>
+      <el-form-item label="分析结论" prop="analysis">
+        <y-select v-model="queryParams.analysis" placeholder="请选择分析结论" :options="tms_tc_analysis" />
+      </el-form-item>
       <el-form-item label="执行时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
@@ -103,15 +106,22 @@
       </el-table-column>
       <el-table-column label="执行耗时(秒)" align="center" v-if="columns[10].visible" sortable>
         <template #default="scope">
-          <span>{{ ((new Date(scope.row.finished ? scope.row.finished : Date.now()) - new Date(scope.row.run_time ?
-            scope.row.run_time : Date.now())) / 1000).toFixed() + ' 秒'
+          <span v-if="scope.row.status != '0'">{{ ((new Date(scope.row.finished ? scope.row.finished : Date.now()) - new
+            Date(scope.row.run_time ?
+              scope.row.run_time : Date.now())) / 1000).toFixed() + ' 秒'
           }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" v-if="columns[11].visible" :show-overflow-tooltip="true"
+      <el-table-column label="分析结论" align="center" v-if="columns[11].visible" sortable>
+        <template #default="scope">
+          <dict-tag v-if="scope.row.status != '3' && scope.row.status != '0'" :options="tms_tc_analysis"
+            :value="scope.row.analysis" />
+        </template>
+      </el-table-column>
+      <el-table-column label="备注" align="center" prop="remark" v-if="columns[12].visible" :show-overflow-tooltip="true"
         sortable />
 
-      <el-table-column label="操作" fixed="right" align="center" width="200">
+      <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
           <el-tooltip v-if="scope.row.job_type === '0'" content="手工执行" placement="top">
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:start']">
@@ -178,10 +188,11 @@ import Analysis from "./components/Analysis";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_tc_type, tms_tc_level } = proxy.useDict(
+const { tms_job_status, tms_tc_type, tms_tc_level, tms_tc_analysis } = proxy.useDict(
   "tms_job_status",
   "tms_tc_type",
-  "tms_tc_level"
+  "tms_tc_level",
+  "tms_tc_analysis"
 );
 
 const id = ref(null);
@@ -212,7 +223,8 @@ const columns = ref([
   { key: 8, label: `执行人`, visible: true },
   { key: 9, label: `执行结果`, visible: true },
   { key: 10, label: `执行耗时`, visible: true },
-  { key: 11, label: `备注`, visible: false },
+  { key: 11, label: `分析结论`, visible: true },
+  { key: 12, label: `备注`, visible: true },
 ]);
 
 const data = reactive({
