@@ -32,7 +32,7 @@
 
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(['close'])
 
 const { tms_job_status, tms_tc_analysis } = proxy.useDict(
     "tms_job_status",
@@ -51,15 +51,9 @@ function submit() {
             props.updateJobLog(val)
         });
         proxy.$modal.msgSuccess("操作成功");
-        submited()
+        emit("close");
     } catch (err) {
         proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`)
     }
-}
-
-/** submited事件 */
-function submited() {
-    emit("submited");
-    emit("close");
 }
 </script>

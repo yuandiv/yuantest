@@ -114,8 +114,9 @@
       </el-table-column>
       <el-table-column label="分析结论" align="center" v-if="columns[11].visible" sortable>
         <template #default="scope">
-          <dict-tag v-if="scope.row.status != '3' && scope.row.status != '0'" :options="tms_tc_analysis"
-            :value="scope.row.analysis" />
+          <div v-if="scope.row.status != '3' && scope.row.status != '0'">
+            <dict-tag :options="tms_tc_analysis" :value="scope.row.analysis" />
+          </div>
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" v-if="columns[12].visible" :show-overflow-tooltip="true"
@@ -158,7 +159,7 @@
     </history>
 
     <!-- 用例执行对话框 -->
-    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
+    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog"
       @close="openAnalysis = false">
     </analysis>
 
