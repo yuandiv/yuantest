@@ -29,10 +29,10 @@ class CoreTest():
                     handle_step_func) else self._handle_step_default(step)
                 diff = CoreDiff(self._handle_step_base(step.get('exp')),
                                 self._handle_step_base(step.get('actual')), **compare)
-                step['result'] = Result.PASS if diff.compare() else Result.FAIL
+                step['result'] = Result.PASS.value if diff.compare() else Result.FAIL.value
                 step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
             except:
-                step["result"] = Result.BLOCK
+                step["result"] = Result.BLOCK.value
                 step['detail'] = step['detail'] + traceback.format_exc()
         return step
 

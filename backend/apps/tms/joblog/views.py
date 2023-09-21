@@ -43,9 +43,9 @@ class JobLogViewSet(CustomModelViewSet):
                 count_step_pass = 0
                 for step in testcase.steps:
                     result = step.get('result')
-                    count_step_block = count_step_block + 1 if(result==Result.BLOCK) else count_step_block
-                    count_step_fail = count_step_fail + 1 if(result==Result.FAIL) else count_step_fail
-                    count_step_pass = count_step_pass + 1 if(result==Result.PASS) else count_step_pass
+                    count_step_block = count_step_block + 1 if(result==Result.BLOCK.value) else count_step_block
+                    count_step_fail = count_step_fail + 1 if(result==Result.FAIL.value) else count_step_fail
+                    count_step_pass = count_step_pass + 1 if(result==Result.PASS.value) else count_step_pass
                 data['testcase'].append(testcase.number)
                 data['block'].append(count_step_block)
                 data['fail'].append(count_step_fail)

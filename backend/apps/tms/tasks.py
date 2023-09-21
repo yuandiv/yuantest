@@ -13,7 +13,7 @@ from apps.tms.job.serializers import JobSerializer
 def start(id):
     """任务执行"""
     job_obj = Job.objects.filter(id=id).first()
-    update_job(id, status=Status.RUNNING, percentage=0,
+    update_job(id, status=Status.RUNNING.value, percentage=0,
                     run_time=datetime.now())
     if (job_obj.type == '0'):
         initialization(id)
@@ -22,10 +22,10 @@ def start(id):
 
 def stop(id):
     """停止执行"""
-    update_job(id, status=Status.STOPPED, finished=datetime.now())
+    update_job(id, status=Status.STOPPED.value, finished=datetime.now())
     job_execution = Job.objects.filter(id=id).first().jobexecution_set.all().first()
     if(job_execution):
-        update_execution(job_execution.id, status=Status.STOPPED, finished=datetime.now())
+        update_execution(job_execution.id, status=Status.STOPPED.value, finished=datetime.now())
         app.control.revoke(id, terminate=True, signal=signal.SIGINT)
 
 def initialization(job_id, job_execution_id=None):
@@ -50,32 +50,32 @@ def run_automation(job_id):
                 i += 1
                 run_testcase(tester, job_execution_id, testcase)
                 update_job(job_id, percentage=(i/len(testcases))*100)
-            update_job(job_id, status=Status.SUCCESS, finished=datetime.now())
-            update_execution(job_execution_id, status=Status.SUCCESS, finished=datetime.now())
+            update_job(job_id, status=Status.SUCCESS.value, finished=datetime.now())
+            update_execution(job_execution_id, status=Status.SUCCESS.value, finished=datetime.now())
             # 后置脚本
             tester.run_postscript()
         else:
-            update_job(job_id, status=Status.FAILED, finished=datetime.now())
-            update_execution(job_execution_id, status=Status.FAILED, finished=datetime.now())
+            update_job(job_id, status=Status.FAILED.value, finished=datetime.now())
+            update_execution(job_execution_id, status=Status.FAILED.value, finished=datetime.now())
     except Exception as e:
-        update_job(job_id, status=Status.BLOCK, percentage=100,
+        update_job(job_id, status=Status.BLOCK.value, percentage=100,
                         detail=traceback.format_exc(), finished=datetime.now())
-        update_execution(job_execution_id, status=Status.BLOCK, finished=datetime.now())
+        update_execution(job_execution_id, status=Status.BLOCK.value, finished=datetime.now())
 
 @app.task(ignore_result=True)
 def run_testcase(tester, job_execution_id, testcase): 
     try:
-        status = Status.RUNNING
-        update_execution_case(job_execution_id, testcase.id, status=Status.RUNNING,
+        status = Status.RUNNING.value
+        update_execution_case(job_execution_id, testcase.id, status=Status.RUNNING.value,
                             run_time=datetime.now())
         total_block, total_fail, total_pass = run_steps(tester, job_execution_id, testcase)
-        status = Status.FAILED if (total_fail > 0) else status
-        status = Status.BLOCK if (total_block > 0) else status
-        status = Status.SUCCESS if (
+        status = Status.FAILED.value if (total_fail > 0) else status
+        status = Status.BLOCK.value if (total_block > 0) else status
+        status = Status.SUCCESS.value if (
             (total_fail + total_block) == 0) else status
         update_execution_case(job_execution_id, testcase.id, status=status, finished=datetime.now())
     except:
-        update_execution_case(job_execution_id, testcase, status=Status.BLOCK, detail=traceback.format_exc(), finished=datetime.now())
+        update_execution_case(job_execution_id, testcase, status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
 
 # @app.task
 def run_steps(tester, job_execution_id, testcase):
@@ -86,11 +86,11 @@ def run_steps(tester, job_execution_id, testcase):
     for k, v in enumerate(testcase.steps):
         testcase.steps[k] = run_step(tester, v)
         total_block = total_block + \
-            1 if (testcase.steps[k]['result'] == Result.BLOCK) else total_block
+            1 if (testcase.steps[k]['result'] == Result.BLOCK.value) else total_block
         total_fail = total_fail + \
-            1 if (testcase.steps[k]['result'] == Result.FAIL) else total_fail
+            1 if (testcase.steps[k]['result'] == Result.FAIL.value) else total_fail
         total_pass = total_pass + \
-            1 if (testcase.steps[k]['result'] == Result.PASS) else total_pass
+            1 if (testcase.steps[k]['result'] == Result.PASS.value) else total_pass
         # 步骤执行完成后，立即更新用例状态
         update_execution_case(job_execution_id, testcase.id, steps=testcase.steps)
     return total_block, total_fail, total_pass
@@ -111,7 +111,7 @@ def init_execution(job_id:str, job_execution_id=None):
         id=job_execution_id,
         job_id=job_id,
         run_time=datetime.now(),
-        status=Status.RUNNING
+        status=Status.RUNNING.value
     )
     return job_execution
 
