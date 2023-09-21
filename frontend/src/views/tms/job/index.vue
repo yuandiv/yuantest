@@ -65,24 +65,24 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="任务类型" width="100" align="center" prop="type" :show-overflow-tooltip="true"
+      <el-table-column label="任务类型" width="110" align="center" prop="type" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="测试场景" width="100" align="center" prop="scene" :show-overflow-tooltip="true"
+      <el-table-column label="测试场景" width="110" align="center" prop="scene" :show-overflow-tooltip="true"
         v-if="columns[3].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_scene" :value="scope.row.scene" />
         </template>
       </el-table-column>
-      <el-table-column label="执行状态" align="center" prop="status" v-if="columns[4].visible" sortable>
+      <el-table-column label="执行状态" width="110" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
           <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="执行进度" width="200" align="center" v-if="columns[5].visible" sortable>
+      <el-table-column label="执行进度" width="250" align="center" v-if="columns[5].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>

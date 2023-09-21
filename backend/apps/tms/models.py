@@ -517,8 +517,8 @@ class JobLog(CoreModel):
     analysis = models.CharField(
         max_length=50,
         default='0',
-        verbose_name="分析结果",
-        help_text="分析结果"
+        verbose_name="分析结论",
+        help_text="分析结论"
     )
     executor = models.CharField(
         null=True,

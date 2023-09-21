@@ -29,7 +29,7 @@ class CoreTest():
                     handle_step_func) else self._handle_step_default(step)
                 diff = CoreDiff(self._handle_step_base(step.get('exp')),
                                 self._handle_step_base(step.get('actual')), **compare)
-                step['result'] = Result.SUCCESS if diff.compare() else Result.FAILED
+                step['result'] = Result.PASS if diff.compare() else Result.FAIL
                 step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
             except:
                 step["result"] = Result.BLOCK
@@ -41,10 +41,9 @@ class CoreTest():
             
             item = ast.literal_eval(step)
             # 处理不可见字符版本，理论上会增加比对耗时
-            # item = ast.literal_eval(''.join(char for char in step if char.isprintable))
-            return [item] if (isinstance(item, int)) else item
+            return item if (isinstance(item, list)) else [item]
         except:
-            return [item]
+            return step
 
     def _handle_step_default(self, step):
         try:
@@ -154,25 +153,26 @@ class CoreTest():
 
             if (rule):
                 # 1）上传规则
-                dut.cmd(
-                    f"python3 {update_rule_script} -r '{rule}'")
-
-                if (pcap):
-                    # 2）发送数据包
-                    command = f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}" if (
-                        resource) else f"python3 {send_data_script} -o {online} -p '{pcap}'"
-                    dut.cmd(command)
-
-                    # 4）获取命中及包数
-                    count_hits_packets_script = dut.cmd(
-                        f'python3 {count_hits_packets_script} -o {online}')
-                    match_obj = re.search(
-                        r'\r\n\-(\[[\S\s]+\])\-', count_hits_packets_script)
-                    count_hits_packets_script = match_obj.group(
-                        1) if (match_obj) else '[]'
-                    step['actual'] = count_hits_packets_script
+                update_info = dut.cmd(f"python3 {update_rule_script} -r '{rule}'")
+                if(re.search('规则加载失败', update_info)):
+                    step['detail'] = step['detail'] + "样本规则：%s\n"%(update_info)
                 else:
-                    step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+                    if (pcap):
+                        # 2）发送数据包
+                        command = f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}" if (
+                            resource) else f"python3 {send_data_script} -o {online} -p '{pcap}'"
+                        dut.cmd(command)
+
+                        # 4）获取命中及包数
+                        count_hits_packets_script = dut.cmd(
+                            f'python3 {count_hits_packets_script} -o {online}')
+                        match_obj = re.search(
+                            r'\r\n\-(\[[\S\s]+\])\-', count_hits_packets_script)
+                        count_hits_packets_script = match_obj.group(
+                            1) if (match_obj) else '[]'
+                        step['actual'] = count_hits_packets_script
+                    else:
+                        step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
             else:
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:
@@ -205,22 +205,24 @@ class CoreTest():
             resource = jsonpath(self.params, '$..resource')[0]
             if (rule):
                 # 1）上传规则
-                dut.cmd(
-                    f"python3 {update_rule_script} -r '{rule}'")
-                if (pcap):
-                    # 2）发送数据包
-                    dut.cmd(
-                        f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}")
-
-                    if (binding):
-                        # 3）获取通联
-                        field = binding[0]['name']
-                        step['actual'] = self._handle_json_actual(dut, field, pcap)
-                        step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
-                    else:
-                        step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
+                update_info = dut.cmd(f"python3 {update_rule_script} -r '{rule}'")
+                if(re.search('规则加载失败',update_info)):
+                    step['detail'] = step['detail'] + "样本规则：%s\n"%(update_info)
                 else:
-                    step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+                    if (pcap):
+                        # 2）发送数据包
+                        dut.cmd(
+                            f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}")
+
+                        if (binding):
+                            # 3）获取通联
+                            field = binding[0]['name']
+                            step['actual'] = self._handle_json_actual(dut, field, pcap)
+                            step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
+                        else:
+                            step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
+                    else:
+                        step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
             else:
                 step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
         except Exception as ex:

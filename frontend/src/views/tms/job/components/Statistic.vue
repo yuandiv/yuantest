@@ -85,7 +85,7 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: casesData.value['success'],
+                data: casesData.value['pass'],
                 itemStyle: {
                     color: 'green'
                 }
@@ -97,7 +97,7 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: casesData.value['failed'],
+                data: casesData.value['fail'],
                 itemStyle: {
                     color: 'red'
                 }

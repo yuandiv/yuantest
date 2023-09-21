@@ -68,11 +68,11 @@ def run_testcase(tester, job_execution_id, testcase):
         status = Status.RUNNING
         update_execution_case(job_execution_id, testcase.id, status=Status.RUNNING,
                             run_time=datetime.now())
-        total_block, total_failed, total_success = run_steps(tester, job_execution_id, testcase)
-        status = Status.FAILED if (total_failed > 0) else status
+        total_block, total_fail, total_pass = run_steps(tester, job_execution_id, testcase)
+        status = Status.FAILED if (total_fail > 0) else status
         status = Status.BLOCK if (total_block > 0) else status
         status = Status.SUCCESS if (
-            (total_failed + total_block) == 0) else status
+            (total_fail + total_block) == 0) else status
         update_execution_case(job_execution_id, testcase.id, status=status, finished=datetime.now())
     except:
         update_execution_case(job_execution_id, testcase, status=Status.BLOCK, detail=traceback.format_exc(), finished=datetime.now())
@@ -81,19 +81,19 @@ def run_testcase(tester, job_execution_id, testcase):
 def run_steps(tester, job_execution_id, testcase):
     # 支持步骤级自动化执行
     total_block = 0
-    total_failed = 0
-    total_success = 0
+    total_fail = 0
+    total_pass = 0
     for k, v in enumerate(testcase.steps):
         testcase.steps[k] = run_step(tester, v)
         total_block = total_block + \
             1 if (testcase.steps[k]['result'] == Result.BLOCK) else total_block
-        total_failed = total_failed + \
-            1 if (testcase.steps[k]['result'] == Result.FAILED) else total_failed
-        total_success = total_success + \
-            1 if (testcase.steps[k]['result'] == Result.SUCCESS) else total_success
+        total_fail = total_fail + \
+            1 if (testcase.steps[k]['result'] == Result.FAIL) else total_fail
+        total_pass = total_pass + \
+            1 if (testcase.steps[k]['result'] == Result.PASS) else total_pass
         # 步骤执行完成后，立即更新用例状态
         update_execution_case(job_execution_id, testcase.id, steps=testcase.steps)
-    return total_block, total_failed, total_success
+    return total_block, total_fail, total_pass
 
 @app.task()
 def run_step(tester:CoreTest, v):

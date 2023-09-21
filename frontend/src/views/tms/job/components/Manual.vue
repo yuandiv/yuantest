@@ -84,64 +84,43 @@ function open() {
   });
 }
 
-/** 根据步骤结果，计算用例执行结果 */
-function changeCaseResultToStatus(val) {
-  var rs = '1'
-  switch (val) {
-    case '0':
-      rs = '3'
-      break;
-    case '1':
-      rs = '4'
-      break;
-    case '2':
-      rs = '5'
-      break;
-    default:
-      rs = '2'
-      break;
-  }
-  return rs
-}
 
 /** 提交按钮事件 */
 function submit() {
-  form.value.result = '0'
-  const stepUnFinishedList = ref([]);
-  // 根据各步骤的执行结果，计算用例的执行结果
+  let fail = 0
+  let block = 0
+  let stepUnFinishedList = [];
+  // 统计各步骤的执行情况
   form.value.steps.some((val) => {
     if (val.result == null || val.result === '') {
-      stepUnFinishedList.value.push(val.step)
+      stepUnFinishedList.push(val.step)
     } else {
-      if (val.result == '2' || val.result == '1') {
-        return form.value.result = val.result
-      }
+      fail = (val.result == '1') ? fail + 1 : fail
+      block = (val.result == '2') ? block + 1 : block
     }
   })
-  if (stepUnFinishedList.value.length != 0) {
-    proxy.$modal.msgWarning(`步骤"${stepUnFinishedList.value}"，尚未执行`)
+  if (stepUnFinishedList.length != 0) {
+    proxy.$modal.msgWarning(`步骤"${stepUnFinishedList}"，尚未执行`)
   } else {
     loading.value = true
     // 将用例执行结果，转换为用例执行状态
-    form.value.status = changeCaseResultToStatus(form.value.result);
+    form.value.status = (fail + block == 0) ? '3' : form.value.status
+    form.value.status = (fail > 0) ? '4' : form.value.status
+    form.value.status = (block > 0) ? '5' : form.value.status
+
     // 获取用例执行完成时间
     form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
 
-    // 更新用例执行记录
-    const newJobLog = form.value
-    newJobLog.job = newJobLog.job.id
-    newJobLog.job_execution = newJobLog.job_execution.id
     useUserStore().getInfo().then((res) => {
+      const newJobLog = form.value
+      newJobLog.job = newJobLog.job.id
+      newJobLog.job_execution = newJobLog.job_execution.id
       newJobLog.executor = res.data.user.id
+
       props.updateJobLog(newJobLog).then(() => {
         props.listJobLog(queryParams.value).then(res => {
-          let finish = 0
-          res.data.forEach(tc => {
-            if ('345'.indexOf(tc.status) != -1) {
-              finish = finish + 1
-            }
-          })
-          let percentage = (finish / res.total * 100).toFixed(0)
+          let norun = res.data.filter(tc => tc.status === '0').length;
+          let percentage = 100 - (norun / res.total * 100).toFixed(0)
           // 更新任务进度和状态
           if (percentage < 100) {
             props.updateJob({ 'id': queryParams.value.job, 'percentage': percentage, 'partial': true }).then(() => {
