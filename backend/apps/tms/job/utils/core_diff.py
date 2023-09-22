@@ -12,17 +12,23 @@ class CoreDiff(DeepDiff):
     def compare(self):
         try:
             if (self.t1 and self.t2):
+                # 类型变化的差异，即两个对象的类型不同。
                 type_changes = self.get('type_changes')
+                # 数值变化的差异，即两个对象相同位置的值不同。
                 values_changed = self.get('values_changed')
                 set_item_added = self.get('set_item_added')
                 set_item_removed = self.get('set_item_removed')
                 attribute_added  = self.get('attribute_added')
                 attribute_removed = self.get('attribute_removed')
                 repetition_change = self.get('repetition_change')
+                # 可迭代对象中新增的元素。
                 iterable_item_added = self.get('iterable_item_added')
                 iterable_item_moved = self.get('iterable_item_moved')
+                # 可迭代对象中被移除的元素。
                 iterable_item_removed = self.get('iterable_item_removed')
+                # 字典中新增的键值对。
                 dictionary_item_added = self.get('dictionary_item_added')
+                # 字典中被移除的键值对。
                 dictionary_item_removed = self.get('dictionary_item_removed')
                 if (self.compare_mode == '>'):
                     return True == (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change))
@@ -33,9 +39,9 @@ class CoreDiff(DeepDiff):
                 elif (self.compare_mode == '<='):
                     return True == (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change)) or not self
                 elif (self.compare_mode == '!='):
-                    return True == (self)
+                    return {} != self
                 else:
-                    return False == (self)
+                    return {} == self
             else:
                 return False
         except Exception:
