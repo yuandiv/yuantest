@@ -284,6 +284,20 @@ export const dynamicRoutes = [
       }
     ]
   },
+  {
+    path: '/rms/sample-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['rms:sample:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/rms/sample/info'),
+        name: 'SampleInfo',
+        meta: { title: '样本文件', activeMenu: '/rms/sample' }
+      }
+    ]
+  },
 ];
 
 const router = createRouter({

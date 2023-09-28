@@ -7,6 +7,7 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path('protocol/', include('apps.rms.protocol.urls')),
-    path('packet/', include('apps.rms.packet.urls'))
+    path('packet/', include('apps.rms.packet.urls')),
+    path('sample/', include('apps.rms.sample.urls')),
 ]
 urlpatterns += router.urls

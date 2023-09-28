@@ -2694,6 +2694,16 @@ class Initialize(CoreInitialize):
                 "type": "rms_field_type",
                 "remark": "字段类型"
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "样本类型",
+                "type": "rms_sample_type",
+                "remark": "样本类型"
+            },
         ]
         dict_data = [
             {
@@ -2815,7 +2825,37 @@ class Initialize(CoreInitialize):
                 "tagType": "primary",
                 "tagClass": "",
                 "remark": "VARCHAR"
-            }  
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "rms_sample_type",
+                "sort": 1,
+                "label": "数据样本",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": "数据样本"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "rms_sample_type",
+                "sort": 2,
+                "label": "规则样本",
+                "value": "1",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "规则样本"
+            }
         ]
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")
@@ -4637,6 +4677,7 @@ class Initialize(CoreInitialize):
         rms = uuid.uuid4()
         rms_protocol = uuid.uuid4()
         rms_packet = uuid.uuid4()
+        rms_sample = uuid.uuid4()
         self.menu_rms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4840,7 +4881,22 @@ class Initialize(CoreInitialize):
                 "perms": "rms:packet:export",
                 "parent_id": rms_packet,
                 "sort": 6,
-            }
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": rms_sample,
+                "name": "样本管理",
+                "type": "C",
+                "icon": "protocol",
+                "path": "sample",
+                "component": "rms/sample/index",
+                "perms": "rms:sample:list",
+                "parent_id": rms,
+                "sort": 2,
+            },
         ]
         self.save(Menu, self.menu_rms_data, "菜单表")
 
@@ -5093,12 +5149,12 @@ class Initialize(CoreInitialize):
 
     def run(self):
         self.init_dict()
-        # self.init_dept()
-        # self.init_post()
-        # self.init_config()
-        # self.init_menu()
-        # self.init_role()
-        # self.init_users()
+        self.init_dept()
+        self.init_post()
+        self.init_config()
+        self.init_menu()
+        self.init_role()
+        self.init_users()
 
 # 项目init 初始化，默认会执行 main 方法进行初始化
 

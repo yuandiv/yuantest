@@ -31,17 +31,17 @@ class CoreDiff(DeepDiff):
                 # 字典中被移除的键值对。
                 dictionary_item_removed = self.get('dictionary_item_removed')
                 if (self.compare_mode == '>'):
-                    return True == (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change))
+                    return True if (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change)) else False
                 elif (self.compare_mode == '>='):
-                    return True == (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change)) or not self
+                    return True if (not type_changes and not values_changed and not iterable_item_added and (iterable_item_removed or repetition_change)) or not self else False
                 elif (self.compare_mode == '<'):
-                    return True == (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change))
+                    return True if (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change)) else False
                 elif (self.compare_mode == '<='):
-                    return True == (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change)) or not self
+                    return True if (not type_changes and not values_changed and not iterable_item_removed and (iterable_item_added or repetition_change)) or not self else False
                 elif (self.compare_mode == '!='):
-                    return {} != self
+                    return True if self else False
                 else:
-                    return {} == self
+                    return False if self else True
             else:
                 return False
         except Exception:
