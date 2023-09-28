@@ -61,3 +61,12 @@ export function stopSample(data) {
         data: data
     })
 }
+
+// 停止样本分析
+export function listFiles(query) {
+    return request({
+        url: '/rms/sample/files',
+        method: 'get',
+        params: query
+    })
+}

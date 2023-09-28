@@ -82,10 +82,7 @@
 </template>
 
 <script setup name="FileList">
-import {
-  listFiles,
-  delFiles,
-} from "@/api/sys/files";
+import { listFiles } from "@/api/rms/sample";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
@@ -134,7 +131,7 @@ const { queryParams, form, rules } = toRefs(data);
 function getList() {
   loading.value = true;
   listFiles(queryParams.value).then((response) => {
-    fileList.value = response.data;
+    fileList.value = response.data.fileList;
     total.value = response.total;
     loading.value = false;
   });
@@ -207,6 +204,7 @@ function handleDownLoad(row) {
 
 /** submited事件 */
 function submited() {
+
   getList();
 }
 

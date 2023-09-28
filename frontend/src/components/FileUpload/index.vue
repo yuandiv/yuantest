@@ -95,7 +95,7 @@ function handleUploadError(err) {
 // 上传成功回调
 function handleUploadSuccess(res, file) {
   if (res.code === 200) {
-    uploadList.value.push({ name: res.data.name, url: res.data.url });
+    uploadList.value.push(res.data);
     proxy.$modal.closeLoading();
   } else {
     proxy.$modal.closeLoading();
@@ -109,4 +109,9 @@ function submit() {
   emit('close')
 };
 
+
+/** Expose方法 */
+defineExpose({
+  uploadList,
+});
 </script>

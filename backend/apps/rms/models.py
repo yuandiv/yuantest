@@ -277,6 +277,12 @@ class Sample(CoreModel):
         help_text="完成时间",
         verbose_name="完成时间"
     )
+    files = models.ManyToManyField(
+        to='sys.FileList',
+        related_name="rms_sample_filelist",
+        db_constraint=False,
+        verbose_name="文件列表"
+    )
     class Meta:
         db_table = table_prefix + 'rms_sample'
         verbose_name = '样本管理'

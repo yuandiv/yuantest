@@ -8,5 +8,6 @@ router = routers.SimpleRouter()
 router.register(r'', SampleViewSet)
 
 urlpatterns = [
+    path('files', SampleViewSet.as_view({'get': 'files'}))
 ]
 urlpatterns += router.urls
