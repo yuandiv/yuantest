@@ -176,6 +176,7 @@ const defaultParams = ref(
     "setting": {
       "online": false,
       "accurate": [],
+      "fast_mode": false,
       "duplicate_check": false
     },
     "scripts": {

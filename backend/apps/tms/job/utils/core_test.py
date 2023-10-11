@@ -47,6 +47,7 @@ class CoreTest():
         accurate = jsonpath(self.params, '$..accurate')[0] if jsonpath(self.params, '$..accurate') else []
         datetime_format = jsonpath(self.params, '$..datetime_format')[0] if(jsonpath(self.params, '$..datetime_format')) else True
         duplicate_check = jsonpath(self.params, '$..duplicate_check')[0] if jsonpath(self.params, '$..duplicate_check') else False
+        fast_mode  = jsonpath(self.params, '$..fast_mode')[0] if jsonpath(self.params, '$..fast_mode') else False
 
         template = Template(deep_resource)
         datetime_format = "02d" if(datetime_format) else "01d"
@@ -64,7 +65,7 @@ class CoreTest():
         deep_resource = deep_resource.upper() if (uppercase) else deep_resource
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
         json_object = dut.json_in_folder(deep_resource, duplicate_check)
-        return ''.join(search_all_values(json_object, field, accurate))
+        return ''.join(search_all_values(json_object, field, accurate,fast_mode))
 
     def _handle_step_default(self, step): 
         try:

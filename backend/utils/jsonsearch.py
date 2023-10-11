@@ -50,7 +50,7 @@ def merge_dict_list(data:list):
                 merged_data[key].append(value)
     return [{key:values} for key, values in merged_data.items()]
 
-def search_all_values(obj, key:str=None, accurate:list=None, fast_mode=True):
+def search_all_values(obj, key:str=None, accurate:list=None, fast_mode=False):
     if(fast_mode):
         search_all_values_fast(obj,key)
     else:
