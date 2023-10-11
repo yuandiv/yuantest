@@ -1,4 +1,3 @@
-import json
 from functools import reduce
 from typing import Any, List
 from collections import defaultdict
@@ -29,7 +28,7 @@ class JsonSearch():
                         self.__search_value(item, key)
         return
 
-    def serach_all_value(self, key: str):
+    def search_all_value(self, key: str):
         self.value_list = []
         self.__search_value(self.json_object, key)
         return self.value_list
@@ -51,16 +50,15 @@ def merge_dict_list(data:list):
                 merged_data[key].append(value)
     return [{key:values} for key, values in merged_data.items()]
 
-def search_all_value(obj, key:str=None, accurate:list=None, mode='json'):
-    obj = obj if(mode=='json') else json.loads(obj)
+def search_all_values(obj, key:str=None, accurate:list=None):
     if(accurate):
         value_list = []
         for sub_obj in obj:
-            key_value = JsonSearch(sub_obj).serach_all_value(key)
+            key_value = JsonSearch(sub_obj).search_all_value(key)
             if(key_value):
-                accurate_value = list(map(lambda x:obj.get(x), accurate))
+                accurate_value = list(map(lambda x:sub_obj.get(x), accurate))
                 accurate_value = reduce(lambda x,y:str(x)+'_'+str(y), accurate_value)
                 value_list.append({accurate_value: key_value})
         return merge_dict_list(value_list)
     else:
-        return JsonSearch(obj).serach_all_value(key)
+        return JsonSearch(obj).search_all_value(key)

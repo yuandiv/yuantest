@@ -176,6 +176,7 @@ const defaultParams = ref(
     "setting": {
       "online": false,
       "accurate": [],
+      "duplicate_check": false
     },
     "scripts": {
       "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
@@ -187,7 +188,7 @@ const defaultParams = ref(
       "deep_resource": "",
       "lowercase": false,
       "uppercase": false,
-      "time_format": true
+      "datetime_format": true
     },
     "compare": {
       "compare_mode": "==",

@@ -5,13 +5,13 @@ import ast
 import json
 import traceback
 from pathlib import Path
-from string import Template
-from utils.terminal import Remote
+from string import Template 
 from jsonpath import jsonpath
 from datetime import datetime
+from utils.terminal import Remote
+from utils.difflib import CoreDiff
+from utils.jsonsearch import search_all_values
 from .core_result import *
-from .core_diff import CoreDiff
-from utils.jsonsearch import search_all_value
 
 class CoreTest():
     def __init__(self, instance) -> None:
@@ -63,25 +63,26 @@ class CoreTest():
         uppercase = jsonpath(self.params, '$..uppercase')[0]
         # 精准比对：确保五元组一致再比对
         accurate = jsonpath(self.params, '$..accurate')[0]
-        time_format = jsonpath(self.params, '$..time_format')[0]
+        datetime_format = jsonpath(self.params, '$..datetime_format')[0] if(jsonpath(self.params, '$..datetime_format')) else True
+        duplicate_check = jsonpath(self.params, '$..duplicate_check')[0] if jsonpath(self.params, '$..duplicate_check') else False
 
         template = Template(deep_resource)
-        time_format = "02d" if(time_format) else "01d"
+        datetime_format = "02d" if(datetime_format) else "01d"
         deep_resource = template.substitute(
             proto=Path(pcap).parent.stem,
             pcap=Path(pcap).stem,
             year=datetime.now().year,
-            month=f'{datetime.now().month:{time_format}}',
-            day=f'{datetime.now().day:{time_format}}',
-            hour=f'{datetime.now().hour:{time_format}}',
-            minute=f'{datetime.now().minute:{time_format}}',
-            second=f'{datetime.now().second:{time_format}}'
+            month=f'{datetime.now().month:{datetime_format}}',
+            day=f'{datetime.now().day:{datetime_format}}',
+            hour=f'{datetime.now().hour:{datetime_format}}',
+            minute=f'{datetime.now().minute:{datetime_format}}',
+            second=f'{datetime.now().second:{datetime_format}}'
         )
         deep_resource = deep_resource.lower() if (lowercase) else deep_resource
         deep_resource = deep_resource.upper() if (uppercase) else deep_resource
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-        json_search_object = dut.read_json_folder(deep_resource)
-        return str(search_all_value(json_search_object,field, accurate))
+        json_search_object = dut.read_json_folder(deep_resource, duplicate_check)
+        return ''.join(search_all_values(json_search_object, field, accurate))
 
     def _handle_step_jx(self, step):
         try:
