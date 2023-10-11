@@ -65,12 +65,12 @@ class Remote(SSH):
             except (UnicodeError, AttributeError):
                 return content
 
-    def read_json_folder(self, folder_path: Path = None, duplicate_check: bool = False):
+    def json_in_folder(self, folder_path: Path = None, duplicate_check: bool = False):
         json_obj_list = []
         for file in self.ll(folder_path):
             file = file.strip().strip('"').strip("'")
             file_path = Path(folder_path).joinpath(file).as_posix()
-            json_obj = get_json_obj(
+            json_obj = json_in_file(
                 file_path=file_path, read_file_func=self.read_json, duplicate_check=duplicate_check)
             if (isinstance(json_obj, list)):
                 json_obj_list = json_obj_list + json_obj

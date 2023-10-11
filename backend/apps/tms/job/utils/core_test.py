@@ -59,10 +59,10 @@ class CoreTest():
         # 资源文件检索模板
         deep_resource = jsonpath(self.params, '$..deep_resource')[0]
         # 大写写转换
-        lowercase = jsonpath(self.params, '$..lowercase')[0]
-        uppercase = jsonpath(self.params, '$..uppercase')[0]
+        lowercase = jsonpath(self.params, '$..lowercase')[0] if jsonpath(self.params, '$..lowercase') else False
+        uppercase = jsonpath(self.params, '$..uppercase')[0] if jsonpath(self.params, '$..uppercase') else False
         # 精准比对：确保五元组一致再比对
-        accurate = jsonpath(self.params, '$..accurate')[0]
+        accurate = jsonpath(self.params, '$..accurate')[0] if jsonpath(self.params, '$..accurate') else []
         datetime_format = jsonpath(self.params, '$..datetime_format')[0] if(jsonpath(self.params, '$..datetime_format')) else True
         duplicate_check = jsonpath(self.params, '$..duplicate_check')[0] if jsonpath(self.params, '$..duplicate_check') else False
 
@@ -81,8 +81,8 @@ class CoreTest():
         deep_resource = deep_resource.lower() if (lowercase) else deep_resource
         deep_resource = deep_resource.upper() if (uppercase) else deep_resource
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-        json_search_object = dut.read_json_folder(deep_resource, duplicate_check)
-        return ''.join(search_all_values(json_search_object, field, accurate))
+        json_object = dut.json_in_folder(deep_resource, duplicate_check)
+        return ''.join(search_all_values(json_object, field, accurate))
 
     def _handle_step_jx(self, step):
         try:
@@ -232,8 +232,7 @@ class CoreTest():
             dut.close()
         return step
 
-    def run_prescript(self):
-        return exec(self.prescript) if (self.prescript) else None
+    
 
     def run_step(self, step):
         if (self.scene == '3'):
@@ -246,6 +245,9 @@ class CoreTest():
             return self._step_exec(step, handle_step_func=self._handle_step_tl)
         else:
             return step
+        
+    def run_prescript(self):
+        return exec(self.prescript) if (self.prescript) else None
 
     def run_postscript(self):
         return exec(self.postscript) if (self.postscript) else None

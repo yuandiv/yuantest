@@ -28,7 +28,7 @@ def check_duplicate_keys(pairs):
     return dict(pairs)
 
 
-def get_json_obj(file_path: Path = None, duplicate_check: bool = False, read_file_func: object = read_file):
+def json_in_file(file_path: Path = None, duplicate_check: bool = False, read_file_func: object = read_file):
     try:
         # 如果文件为标准 JSON，直接loads
         content = read_file_func(file_path)
