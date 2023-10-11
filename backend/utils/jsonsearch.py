@@ -1,7 +1,7 @@
 from functools import reduce
 from typing import Any, List
 from collections import defaultdict
-
+from jsonpath import jsonpath
 
 class JsonSearch():
     def __init__(self, object) -> None:
@@ -50,15 +50,21 @@ def merge_dict_list(data:list):
                 merged_data[key].append(value)
     return [{key:values} for key, values in merged_data.items()]
 
-def search_all_values(obj, key:str=None, accurate:list=None):
-    if(accurate):
-        value_list = []
-        for sub_obj in obj:
-            key_value = JsonSearch(sub_obj).search_all_value(key)
-            if(key_value):
-                accurate_value = list(map(lambda x:sub_obj.get(x), accurate))
-                accurate_value = reduce(lambda x,y:str(x)+'_'+str(y), accurate_value)
-                value_list.append({accurate_value: key_value})
-        return merge_dict_list(value_list)
+def search_all_values(obj, key:str=None, accurate:list=None, fast_mode=True):
+    if(fast_mode):
+        search_all_values_fast(obj,key)
     else:
-        return JsonSearch(obj).search_all_value(key)
+        if(accurate):
+            value_list = []
+            for sub_obj in obj:
+                key_value = JsonSearch(sub_obj).search_all_value(key)
+                if(key_value):
+                    accurate_value = list(map(lambda x:sub_obj.get(x), accurate))
+                    accurate_value = reduce(lambda x,y:str(x)+'_'+str(y), accurate_value)
+                    value_list.append({accurate_value: key_value})
+            return merge_dict_list(value_list)
+        else:
+            return JsonSearch(obj).search_all_value(key)
+    
+def search_all_values_fast(obj, key:str=None):
+    return jsonpath(obj,'$..%s'%(key))

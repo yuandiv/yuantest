@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 import re
-import ast
 import json
 import traceback
 from pathlib import Path
@@ -27,8 +26,8 @@ class CoreTest():
             try:
                 step = handle_step_func(step) if (
                     handle_step_func) else self._handle_step_default(step)
-                diff = CoreDiff(self._handle_step_base(step.get('exp')),
-                                self._handle_step_base(step.get('actual')), **compare)
+                diff = CoreDiff(step.get('exp'),
+                                step.get('actual'), **compare)
                 step['result'] = Result.PASS.value if diff.compare() else Result.FAIL.value
                 step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
             except:
@@ -36,24 +35,7 @@ class CoreTest():
                 step['detail'] = step['detail'] + traceback.format_exc()
         return step
 
-    def _handle_step_base(self, step):
-        try:
-            
-            item = ast.literal_eval(step)
-            # 处理不可见字符版本，理论上会增加比对耗时
-            return item if (isinstance(item, list)) else [item]
-        except:
-            return step
-
-    def _handle_step_default(self, step):
-        try:
-            step['detail'] = ''
-            step['actual'] = []
-        except Exception as ex:
-            raise Exception(f'实际值提取异常：{str(ex)}')
-        return step
-
-    def _handle_json_actual(self, dut:Remote, field, pcap):
+    def _handle_actual(self, dut:Remote, field, pcap):
         # 资源文件路径
         resource = jsonpath(self.params, '$..resource')[0]
         # 资源文件检索模板
@@ -84,6 +66,14 @@ class CoreTest():
         json_object = dut.json_in_folder(deep_resource, duplicate_check)
         return ''.join(search_all_values(json_object, field, accurate))
 
+    def _handle_step_default(self, step): 
+        try:
+            step['detail'] = ''
+            step['actual'] = []
+        except Exception as ex:
+            raise Exception(f'实际值提取异常：{str(ex)}')
+        return step
+
     def _handle_step_jx(self, step):
         try:
             step['detail'] = ''
@@ -94,7 +84,7 @@ class CoreTest():
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
-                    step['actual'] = self._handle_json_actual(dut, field, pcap)
+                    step['actual'] = self._handle_actual(dut, field, pcap)
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (binding)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -116,7 +106,7 @@ class CoreTest():
             if (pcap):
                 if (binding):
                     field = binding[0]['name']
-                    step['actual'] = self._handle_json_actual(dut, field, pcap)
+                    step['actual'] = self._handle_actual(dut, field, pcap)
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -218,7 +208,7 @@ class CoreTest():
                         if (binding):
                             # 3）获取通联
                             field = binding[0]['name']
-                            step['actual'] = self._handle_json_actual(dut, field, pcap)
+                            step['actual'] = self._handle_actual(dut, field, pcap)
                             step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
                         else:
                             step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -231,8 +221,6 @@ class CoreTest():
         finally:
             dut.close()
         return step
-
-    
 
     def run_step(self, step):
         if (self.scene == '3'):

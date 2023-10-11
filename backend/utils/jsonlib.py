@@ -2,7 +2,6 @@ import json
 import traceback
 from pathlib import Path
 
-
 def read_file(file: Path = None, mode='content'):
     content = ''
     with open(file, 'r') as f:

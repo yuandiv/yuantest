@@ -1,3 +1,4 @@
+import ast
 from deepdiff import DeepDiff
 from deepdiff.helper import CannotCompare
 
@@ -5,11 +6,17 @@ from deepdiff.helper import CannotCompare
 class CoreDiff(DeepDiff):
     def __init__(self, t1, t2, compare_mode='==', ignore_order=True, **kwargs) -> None:
         self.compare_mode = compare_mode
-        t1 = t1.split(',') if (isinstance(t1, str)) else t1
-        t2 = t2.split(',') if (isinstance(t2, str)) else t2
-        t1 = sorted(t1) if(ignore_order) else t1
-        t2 = sorted(t2) if(ignore_order) else t2
-        super().__init__(t1, t2, **kwargs) 
+        f_t1 = self.formater(t1)
+        f_t2 = self.formater(t2)
+        s_t1 = sorted(f_t1) if(ignore_order) else f_t1
+        s_t2 = sorted(f_t2) if(ignore_order) else f_t2
+        super().__init__(s_t1, s_t2, **kwargs)
+
+    def formater(self, data):
+        try:
+            return ast.literal_eval(data) if (isinstance(data, str)) else data
+        except:
+            return data if (isinstance(data, list)) else [data]
 
     def compare(self):
         try:
