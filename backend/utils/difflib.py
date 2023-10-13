@@ -18,7 +18,7 @@ class CoreDiff(DeepDiff):
                 values_changed = self.get('values_changed')
                 set_item_added = self.get('set_item_added')
                 set_item_removed = self.get('set_item_removed')
-                attribute_added  = self.get('attribute_added')
+                attribute_added = self.get('attribute_added')
                 attribute_removed = self.get('attribute_removed')
                 repetition_change = self.get('repetition_change')
                 # 可迭代对象中新增的元素。

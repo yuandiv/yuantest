@@ -76,7 +76,7 @@ const data = reactive({
     queryParams: {
         testcase: undefined,
         page: 1,
-        limit: 10,
+        limit: 5,
     },
 });
 

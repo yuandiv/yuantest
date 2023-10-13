@@ -174,10 +174,12 @@ const defaultParams = ref(
       "password": "",
     },
     "setting": {
-      "online": false,
       "accurate": [],
+      "fast_mode": false,
+      "duplicate_check": false
     },
     "scripts": {
+      "online": false,
       "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
       "send_data_script": "/var/yuantest/scripts/send_data_script.py",
       "count_hits_packets_script": "/var/yuantest/scripts/count_hits_packets_script.py",
@@ -185,9 +187,11 @@ const defaultParams = ref(
     "resources": {
       "resource": "",
       "deep_resource": "",
-      "lowercase": false,
-      "uppercase": false,
-      "time_format": true
+      "proto_lowercase": false,
+      "proto_uppercase": false,
+      "pcap_lowercase": false,
+      "pcap_uppercase": false,
+      "datetime_format": true
     },
     "compare": {
       "compare_mode": "==",

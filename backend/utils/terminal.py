@@ -1,9 +1,8 @@
 import re
-import json
-import traceback
 import subprocess
 from utils.ssh import SSH
 from pathlib import Path
+from .jsonlib import *
 
 class Client():
     def cmd(self, cmd):
@@ -54,7 +53,7 @@ class Remote(SSH):
         rs = re.search(r'Successful packets:\s+(\d*)', rs)
         return True if (rs and int(rs.group(1)) > 0) else False
 
-    def read_file(self, file: Path = None, mode='content'):
+    def read_json(self, file: Path = None, mode='content'):
         content = ''
         with self.sftp.open(file, 'r') as f:
             if (mode == 'content'):
@@ -66,34 +65,20 @@ class Remote(SSH):
             except (UnicodeError, AttributeError):
                 return content
 
-    def edit_file(self, file: Path = None, content: str = ''):
-        self.cmd('cd %s' % (file.parent))
-        self.cmd('touch %s' % (file.name))
-        self.cmd('echo %s > %s' % (content, file.name))
-
-    def read_json_file(self, file_path: Path = None):
-        try:
-            # 如果文件为标准 JSON，直接loads
-            content = self.read_file(file_path)
-            json_obj = json.loads(content)
-        except:
-            try:
-                # 如果文件中一行为一个JSON，则进行组装
-                content = self.read_file(file_path, 'lines')
-                json_obj = json.loads('[' + ','.join(content) + ']')
-            except:
-                raise Exception(f'{file_path} 文件读取失败:\n' +
-                                traceback.format_exc())
-        return json_obj
-
-    def read_json_folder(self, folder_path: Path = None):
+    def json_in_folder(self, folder_path: Path = None, duplicate_check: bool = False):
         json_obj_list = []
         for file in self.ll(folder_path):
             file = file.strip().strip('"').strip("'")
             file_path = Path(folder_path).joinpath(file).as_posix()
-            json_obj = self.read_json_file(file_path)
+            json_obj = json_in_file(
+                file_path=file_path, read_file_func=self.read_json, duplicate_check=duplicate_check)
             if (isinstance(json_obj, list)):
                 json_obj_list = json_obj_list + json_obj
             elif (isinstance(json_obj, dict)):
                 json_obj_list.append(json_obj)
         return json_obj_list
+
+    def edit_file(self, file: Path = None, content: str = ''):
+        self.cmd('cd %s' % (file.parent))
+        self.cmd('touch %s' % (file.name))
+        self.cmd('echo %s > %s' % (content, file.name))

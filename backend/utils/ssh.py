@@ -17,7 +17,7 @@ class SSH:
         self.transport = paramiko.Transport(host, port)
         self.transport.connect(username=username, password=password)
         self.sftp = paramiko.SFTPClient.from_transport(self.transport)
-        time.sleep(2)
+        time.sleep(0.5)
 
     def cmd(self, cmd, keywords=r'\[.*\]\#\s*$', times=60):
         """执行命令"""
