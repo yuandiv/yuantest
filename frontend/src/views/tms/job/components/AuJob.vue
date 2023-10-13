@@ -196,8 +196,7 @@ const defaultParams = ref(
     "compare": {
       "compare_mode": "==",
       "ignore_order": true,
-      "ignore_string_case": true,
-      "report_repetition": true
+      "ignore_string_case": true
     }
   }
 )
