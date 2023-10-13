@@ -2,7 +2,7 @@ from functools import reduce
 from typing import Any, List
 from collections import defaultdict
 from jsonpath import jsonpath
-from jsonpath import jsonpath
+
 
 class JsonSearch():
     def __init__(self, object) -> None:

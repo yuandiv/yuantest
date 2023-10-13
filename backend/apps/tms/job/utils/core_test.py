@@ -5,13 +5,14 @@ import ast
 import json
 import traceback
 from pathlib import Path
-from string import Template 
+from string import Template
 from jsonpath import jsonpath
 from datetime import datetime
 from utils.terminal import Remote
 from utils.difflib import CoreDiff
 from utils.jsonsearch import search_all_values
 from .core_result import *
+
 
 class CoreTest():
     def __init__(self, instance) -> None:
@@ -29,7 +30,8 @@ class CoreTest():
                     handle_step_func) else self._handle_step_default(step)
                 diff = CoreDiff(self._handle_step_base(step.get('exp')),
                                 self._handle_step_base(step.get('actual')), **compare)
-                step['result'] = Result.PASS.value if diff.compare() else Result.FAIL.value
+                step['result'] = Result.PASS.value if diff.compare(
+                ) else Result.FAIL.value
                 step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
             except:
                 step["result"] = Result.BLOCK.value
@@ -38,7 +40,6 @@ class CoreTest():
 
     def _handle_step_base(self, step):
         try:
-            
             item = ast.literal_eval(step)
             # 处理不可见字符版本，理论上会增加比对耗时
             return item if (isinstance(item, list)) else [item]
@@ -53,33 +54,42 @@ class CoreTest():
             raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
-    def _handle_actual(self, dut:Remote, field, pcap):
+    def _handle_actual(self, dut: Remote, field, pcap):
         # 资源文件路径
         resource = jsonpath(self.params, '$..resource')[0]
         # 资源文件检索模板
-        deep_resource = jsonpath(self.params, '$..deep_resource')[0] if jsonpath(self.params, '$..deep_resource') else ''
+        deep_resource = jsonpath(self.params, '$..deep_resource')[
+            0] if jsonpath(self.params, '$..deep_resource') else ''
         # 大写写转换
-        proto_lowercase = jsonpath(self.params, '$..proto_lowercase')[0] if jsonpath(self.params, '$..proto_lowercase') else False
-        proto_uppercase = jsonpath(self.params, '$..proto_uppercase')[0] if jsonpath(self.params, '$..proto_uppercase') else False
-        pcap_lowercase = jsonpath(self.params, '$..pcap_lowercase')[0] if jsonpath(self.params, '$..pcap_lowercase') else False
-        pcap_uppercase = jsonpath(self.params, '$..pcap_uppercase')[0] if jsonpath(self.params, '$..pcap_uppercase') else False
+        proto_lowercase = jsonpath(self.params, '$..proto_lowercase')[
+            0] if jsonpath(self.params, '$..proto_lowercase') else False
+        proto_uppercase = jsonpath(self.params, '$..proto_uppercase')[
+            0] if jsonpath(self.params, '$..proto_uppercase') else False
+        pcap_lowercase = jsonpath(self.params, '$..pcap_lowercase')[
+            0] if jsonpath(self.params, '$..pcap_lowercase') else False
+        pcap_uppercase = jsonpath(self.params, '$..pcap_uppercase')[
+            0] if jsonpath(self.params, '$..pcap_uppercase') else False
         # 精准比对：确保五元组一致再比对
-        accurate = jsonpath(self.params, '$..accurate')[0] if jsonpath(self.params, '$..accurate') else []
+        accurate = jsonpath(self.params, '$..accurate')[
+            0] if jsonpath(self.params, '$..accurate') else []
         # 快速模式，采用jsonpath提取json对象
-        fast_mode  = jsonpath(self.params, '$..fast_mode')[0] if jsonpath(self.params, '$..fast_mode') else False
-        datetime_format = jsonpath(self.params, '$..datetime_format')[0] if(jsonpath(self.params, '$..datetime_format')) else True
-        duplicate_check = jsonpath(self.params, '$..duplicate_check')[0] if jsonpath(self.params, '$..duplicate_check') else False
+        fast_mode = jsonpath(self.params, '$..fast_mode')[0] if jsonpath(
+            self.params, '$..fast_mode') else False
+        datetime_format = jsonpath(self.params, '$..datetime_format')[0] if (
+            jsonpath(self.params, '$..datetime_format')) else True
+        duplicate_check = jsonpath(self.params, '$..duplicate_check')[
+            0] if jsonpath(self.params, '$..duplicate_check') else False
         # 格式化 $proto 字符串
-        proto=Path(pcap).parent.stem
+        proto = Path(pcap).parent.stem
         proto = proto.lower() if (proto_lowercase) else proto
         proto = proto.upper() if (proto_uppercase) else proto
         # 格式化 $pcap 字符串
-        pcap=Path(pcap).stem
+        pcap = Path(pcap).stem
         pcap = pcap.lower() if (pcap_lowercase) else pcap
         pcap = pcap.upper() if (pcap_uppercase) else pcap
         # 是否补全日期时间为两位整数
-        datetime_format = "02d" if(datetime_format) else "01d"
-        
+        datetime_format = "02d" if (datetime_format) else "01d"
+
         template = Template(deep_resource)
         deep_resource = template.substitute(
             proto=proto,
@@ -91,7 +101,7 @@ class CoreTest():
             minute=f'{datetime.now().minute:{datetime_format}}',
             second=f'{datetime.now().second:{datetime_format}}'
         )
-        
+
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
         json_object = dut.json_in_folder(deep_resource, duplicate_check)
         return str(search_all_values(json_object, field, accurate, fast_mode))
@@ -163,12 +173,15 @@ class CoreTest():
             # 资源文件路径
             resource = jsonpath(self.params, '$..resource')[0]
 
-            online = jsonpath(self.params, '$..online')[0] if jsonpath(self.params, '$..online') else False
+            online = jsonpath(self.params, '$..online')[0] if jsonpath(
+                self.params, '$..online') else False
             if (rule):
                 # 1）上传规则
-                update_info = dut.cmd(f"python3 {update_rule_script} -r '{rule}'")
-                if(re.search('规则加载失败', update_info)):
-                    step['detail'] = step['detail'] + "样本规则：%s\n"%(update_info)
+                update_info = dut.cmd(
+                    f"python3 {update_rule_script} -r '{rule}'")
+                if (re.search('规则加载失败', update_info)):
+                    step['detail'] = step['detail'] + \
+                        "样本规则：%s\n" % (update_info)
                 else:
                     if (pcap):
                         # 2）发送数据包
@@ -218,9 +231,11 @@ class CoreTest():
             resource = jsonpath(self.params, '$..resource')[0]
             if (rule):
                 # 1）上传规则
-                update_info = dut.cmd(f"python3 {update_rule_script} -r '{rule}'")
-                if(re.search('规则加载失败',update_info)):
-                    step['detail'] = step['detail'] + "样本规则：%s\n"%(update_info)
+                update_info = dut.cmd(
+                    f"python3 {update_rule_script} -r '{rule}'")
+                if (re.search('规则加载失败', update_info)):
+                    step['detail'] = step['detail'] + \
+                        "样本规则：%s\n" % (update_info)
                 else:
                     if (pcap):
                         # 2）发送数据包
@@ -230,10 +245,13 @@ class CoreTest():
                         if (binding):
                             # 3）获取通联
                             field = binding[0]['name']
-                            step['actual'] = self._handle_actual(dut, field, pcap)
-                            step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
+                            step['actual'] = self._handle_actual(
+                                dut, field, pcap)
+                            step['detail'] = step['detail'] + \
+                                "绑定信息：%s\n" % (field)
                         else:
-                            step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
+                            step['detail'] = step['detail'] + \
+                                "绑定信息：%s\n" % ('空')
                     else:
                         step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
             else:
@@ -255,7 +273,7 @@ class CoreTest():
             return self._step_exec(step, handle_step_func=self._handle_step_tl)
         else:
             return step
-        
+
     def run_prescript(self):
         return exec(self.prescript) if (self.prescript) else None
 
