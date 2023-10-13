@@ -56,10 +56,7 @@ class Remote(SSH):
     def read_json(self, file: Path = None, mode='content'):
         content = ''
         with self.sftp.open(file, 'r') as f:
-            if (mode == 'content'):
-                content = f.read()
-            else:
-                content = f.readlines()
+            content = f.read()
             try:
                 return content.decode(encoding='utf-8', errors='ignore')
             except (UnicodeError, AttributeError):
