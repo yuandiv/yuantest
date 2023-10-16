@@ -175,7 +175,7 @@ const defaultParams = ref(
     },
     "setting": {
       "accurate": [],
-      "fast_mode": false,
+      "search_mode": "many",
       "duplicate_check": false
     },
     "scripts": {

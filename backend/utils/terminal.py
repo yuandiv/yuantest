@@ -3,6 +3,8 @@ import subprocess
 from utils.ssh import SSH
 from pathlib import Path
 from .jsonlib import *
+from .jsonsearch import *
+
 
 class Client():
     def cmd(self, cmd):
@@ -75,7 +77,34 @@ class Remote(SSH):
                 json_obj_list.append(json_obj)
         return json_obj_list
 
+    def iterdir(self, folder_path: Path = None):
+        for file_path in self.ll(folder_path):
+            file_path = file_path.strip().strip('"').strip("'")
+            yield Path(folder_path).joinpath(file_path).as_posix()
+
     def edit_file(self, file: Path = None, content: str = ''):
         self.cmd('cd %s' % (file.parent))
         self.cmd('touch %s' % (file.name))
         self.cmd('echo %s > %s' % (content, file.name))
+
+    def search_values_many(self, fodler_path, key, duplicate_check, accurate: list = []):
+        """遍历目录下文件，查找所有文件并合并查找结果"""
+        json_obj_list = []
+        for file_path in self.iterdir(fodler_path):
+            json_obj = json_in_file(
+                file_path=file_path, read_file_func=self.read_json, duplicate_check=duplicate_check)
+            if (isinstance(json_obj, list)):
+                json_obj_list = json_obj_list + json_obj
+            elif (isinstance(json_obj, dict)):
+                json_obj_list.append(json_obj)
+        return search_values(json_obj_list, key, accurate)
+
+    def search_values_one(self, fodler_path, key, duplicate_check, accurate: list = []):
+        """遍历目录下文件，若在文件中找到值则直接返回查找结果，否则继续查找至结束"""
+        for file_path in self.iterdir(fodler_path):
+            json_obj = json_in_file(
+                file_path=file_path, read_file_func=self.read_json, duplicate_check=duplicate_check)
+            values = search_values(json_obj, key, accurate)
+            if (values):
+                return values
+        return []

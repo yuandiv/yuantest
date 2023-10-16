@@ -10,7 +10,6 @@ from jsonpath import jsonpath
 from datetime import datetime
 from utils.terminal import Remote
 from utils.difflib import CoreDiff
-from utils.jsonsearch import search_all_values
 from .core_result import *
 
 
@@ -54,7 +53,7 @@ class CoreTest():
             raise Exception(f'实际值提取异常：{str(ex)}')
         return step
 
-    def _handle_actual(self, dut: Remote, field, pcap):
+    def _handle_actual(self, dut: Remote, key, pcap):
         # 资源文件路径
         resource = jsonpath(self.params, '$..resource')[0]
         # 资源文件检索模板
@@ -73,8 +72,8 @@ class CoreTest():
         accurate = jsonpath(self.params, '$..accurate')[
             0] if jsonpath(self.params, '$..accurate') else []
         # 快速模式，采用jsonpath提取json对象
-        fast_mode = jsonpath(self.params, '$..fast_mode')[0] if jsonpath(
-            self.params, '$..fast_mode') else False
+        search_mode = jsonpath(self.params, '$..search_mode')[0] if jsonpath(
+            self.params, '$..search_mode') else 'one'
         datetime_format = jsonpath(self.params, '$..datetime_format')[0] if (
             jsonpath(self.params, '$..datetime_format')) else True
         duplicate_check = jsonpath(self.params, '$..duplicate_check')[
@@ -103,8 +102,10 @@ class CoreTest():
         )
 
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-        json_object = dut.json_in_folder(deep_resource, duplicate_check)
-        return str(search_all_values(json_object, field, accurate, fast_mode))
+        if (search_mode == 'one'):
+            return dut.search_values_one(deep_resource, key, duplicate_check, accurate)
+        else:
+            return dut.search_values_many(deep_resource, key, duplicate_check, accurate)
 
     def _handle_step_jx(self, step):
         try:
@@ -115,8 +116,8 @@ class CoreTest():
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
             if (pcap):
                 if (binding):
-                    field = binding[0]['name']
-                    step['actual'] = self._handle_actual(dut, field, pcap)
+                    key = binding[0]['name']
+                    step['actual'] = self._handle_actual(dut, key, pcap)
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % (binding)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
@@ -137,9 +138,9 @@ class CoreTest():
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
             if (pcap):
                 if (binding):
-                    field = binding[0]['name']
-                    step['actual'] = self._handle_actual(dut, field, pcap)
-                    step['detail'] = step['detail'] + "绑定信息：%s\n" % (field)
+                    key = binding[0]['name']
+                    step['actual'] = self._handle_actual(dut, key, pcap)
+                    step['detail'] = step['detail'] + "绑定信息：%s\n" % (key)
                 else:
                     step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
             else:
@@ -244,11 +245,11 @@ class CoreTest():
 
                         if (binding):
                             # 3）获取通联
-                            field = binding[0]['name']
+                            key = binding[0]['name']
                             step['actual'] = self._handle_actual(
-                                dut, field, pcap)
+                                dut, key, pcap)
                             step['detail'] = step['detail'] + \
-                                "绑定信息：%s\n" % (field)
+                                "绑定信息：%s\n" % (key)
                         else:
                             step['detail'] = step['detail'] + \
                                 "绑定信息：%s\n" % ('空')

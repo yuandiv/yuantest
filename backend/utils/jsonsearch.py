@@ -3,7 +3,6 @@ from typing import Any, List
 from collections import defaultdict
 from jsonpath import jsonpath
 
-
 class JsonSearch():
     def __init__(self, object) -> None:
         self.json_object = object
@@ -29,7 +28,7 @@ class JsonSearch():
                         self.__search_value(item, key)
         return
 
-    def search_all_value(self, key: str):
+    def search_value(self, key: str):
         self.value_list = []
         self.__search_value(self.json_object, key)
         return self.value_list
@@ -54,24 +53,19 @@ def merge_dict_list(data: list):
     return [{key: values} for key, values in merged_data.items()]
 
 
-def search_all_values(obj, key: str = None, accurate: list = None, fast_mode=False):
-    if (fast_mode):
-        search_all_values_fast(obj, key)
+def search_values(obj, key: str = None, accurate: list = []):
+    if (accurate):
+        value_list = []
+        for sub_obj in obj:
+            key_value = JsonSearch(sub_obj).search_value(key)
+            if (key_value):
+                accurate_value = list(
+                    map(lambda x: sub_obj.get(x), accurate))
+                accurate_value = reduce(
+                    lambda x, y: str(x)+'_'+str(y), accurate_value)
+                value_list.append({accurate_value: key_value})
+        return merge_dict_list(value_list)
     else:
-        if (accurate):
-            value_list = []
-            for sub_obj in obj:
-                key_value = JsonSearch(sub_obj).search_all_value(key)
-                if (key_value):
-                    accurate_value = list(
-                        map(lambda x: sub_obj.get(x), accurate))
-                    accurate_value = reduce(
-                        lambda x, y: str(x)+'_'+str(y), accurate_value)
-                    value_list.append({accurate_value: key_value})
-            return merge_dict_list(value_list)
-        else:
-            return JsonSearch(obj).search_all_value(key)
-
-
-def search_all_values_fast(obj, key: str = None):
-    return jsonpath(obj, '$..%s' % (key))
+        return jsonpath(obj, "$..{key}")
+        # return JsonSearch(obj).search_value(key)
+        
