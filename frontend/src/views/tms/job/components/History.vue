@@ -8,7 +8,11 @@
                             <el-table-column label="序号" prop="id" width="80" />
                             <el-table-column label="步骤" prop="step" :show-overflow-tooltip="true" />
                             <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
-                            <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true" />
+                            <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true">
+                                <template #default="scope">
+                                    <span>{{ scope.row.actual }}</span>
+                                </template>
+                            </el-table-column>
                             <el-table-column label="测试结果" prop="result" align="center" width="80">
                                 <template #default="scope">
                                     <dict-tag :options="tms_tc_result" :value="scope.row.result" />

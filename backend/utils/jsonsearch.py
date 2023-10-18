@@ -1,7 +1,6 @@
 from functools import reduce
 from typing import Any, List
 from collections import defaultdict
-from jsonpath import jsonpath
 
 class JsonSearch():
     def __init__(self, object) -> None:
@@ -66,6 +65,5 @@ def search_values(obj, key: str = None, accurate: list = []):
                 value_list.append({accurate_value: key_value})
         return merge_dict_list(value_list)
     else:
-        return jsonpath(obj, "$..{key}")
-        # return JsonSearch(obj).search_value(key)
+        return JsonSearch(obj).search_value(key)
         
