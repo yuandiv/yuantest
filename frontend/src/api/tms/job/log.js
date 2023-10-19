@@ -10,15 +10,6 @@ export function listJobLog(query) {
   })
 }
 
-// 查询用例历史日志
-export function listTestRecord(query) {
-  return request({
-    url: '/tms/joblog/record/',
-    method: 'get',
-    params: query
-  })
-}
-
 // 查询用例详细
 export function getJobLog(id) {
   return request({

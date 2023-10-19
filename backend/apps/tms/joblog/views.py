@@ -24,14 +24,6 @@ class JobLogViewSet(CustomModelViewSet):
     update_serializer_class = JobLogCreateUpdateSerializer
     export_resources = JobLogResources
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
-    def record(self, request, *args, **kwargs):
-        queryset = JobLog.objects.filter(
-            testcase=request.query_params.get('testcase')).exclude(status='0').order_by('-run_time')
-        page = self.paginate_queryset(queryset)
-        serializer = self.get_serializer(page, many=True, request=request)
-        return self.get_paginated_response(serializer.data)
-
     @action(methods=['GET'], detail=True, url_path='result')
     def result(self, request, *args, **kwargs):
         try:

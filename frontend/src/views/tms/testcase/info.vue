@@ -20,7 +20,7 @@
       <!-- 信息展示 -->
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
-        <el-col :lg="16" :xs="24">
+        <el-col :lg="18" :xs="24">
           <div v-if="form.precondition">
             <el-card>
               <div class="card-header">
@@ -45,7 +45,18 @@
           </div>
           <el-card>
             <div class="card-header">
-              <h4><strong>用例步骤</strong></h4>
+              <h4><strong>用例步骤</strong>
+                <el-tooltip placement="right">
+                  <template #content>
+                    <div>
+                      当用例类型为“解析测试”、“筛选测试”、“通联测试”、“还原测试”时，可双击步骤所在行，在弹出的对话框中查看步骤详细信息。
+                    </div>
+                  </template>
+                  <el-icon>
+                    <question-filled />
+                  </el-icon>
+                </el-tooltip>
+              </h4>
             </div>
             <div class="card-body">
               <steps-info :form="form" />
@@ -62,11 +73,11 @@
                   <template #default="props">
                     <div m="4">
                       <el-table :data="props.row.steps" border>
-                        <el-table-column label="编号" prop="id" />
-                        <el-table-column label="步骤" prop="step" />
-                        <el-table-column label="预期值" prop="exp" />
-                        <el-table-column label="实际值" prop="actual" />
-                        <el-table-column label="测试结果" prop="result">
+                        <el-table-column label="编号" prop="id" width="80" />
+                        <el-table-column label="步骤" prop="step" :show-overflow-tooltip="true" />
+                        <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
+                        <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true" />
+                        <el-table-column label="测试结果" prop="result" align="center" width="80">
                           <template #default="scope">
                             <dict-tag :options="tms_tc_result" :value="scope.row.result" />
                           </template>
@@ -84,6 +95,8 @@
                     </div>
                   </template>
                 </el-table-column>
+                <el-table-column label="任务名称" prop="job.label" />
+                <el-table-column label="执行编号" prop="job_execution" />
                 <el-table-column label="开始执行时间" prop="run_time" />
                 <el-table-column label="结束执行时间" prop="finished" />
                 <el-table-column label="执行结果" prop="status">
@@ -106,7 +119,7 @@
         </el-col>
 
         <!-- 右侧属性展示 -->
-        <el-col :lg="8" :xs="8">
+        <el-col :lg="6" :xs="8">
           <el-card>
             <el-tabs v-model="activeName">
               <el-tab-pane label="基本信息" name="1">
@@ -204,7 +217,7 @@
 
 <script setup name="TestCaseInfo">
 import { getTestCase, getHistory, updateTestCase, delTestCase } from "@/api/tms/testcase";
-import { listTestRecord } from "@/api/tms/job/log";
+import { listJobLog } from "@/api/tms/job/log";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
 
@@ -249,7 +262,7 @@ function getInfo() {
   const id = proxy.$route.params.id;
   getTestCase(id).then((response) => {
     form.value = response.data;
-    listTestRecord({ testcase: form.value.id }).then((res) => {
+    listJobLog({ testcase: form.value.id }).then((res) => {
       records.value = res.data;
       loading.value = false;
     });

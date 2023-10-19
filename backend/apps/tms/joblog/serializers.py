@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from core.serializers import CustomModelSerializer
+from core.relations import BaseNameWritableRelatedField
 from rest_framework import serializers, status
 from apps.tms.job.serializers import JobSerializer
 from apps.tms.jobexecution.serializers import JobExecutionSerializer
@@ -12,6 +13,7 @@ class JobLogListSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """
+    job = BaseNameWritableRelatedField()
     job_type = serializers.CharField(source='job.type')
     executor_name = serializers.SerializerMethodField(read_only=True)
     analyser_name = serializers.SerializerMethodField(read_only=True)

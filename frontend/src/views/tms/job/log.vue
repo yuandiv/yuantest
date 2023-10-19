@@ -156,7 +156,7 @@
     </manual>
 
     <!-- 用例执行历史对话框 -->
-    <history :id="id" v-model="openHistory" :title="title" :listTestRecord="listTestRecord" @close="openHistory = false">
+    <history :id="id" v-model="openHistory" :title="title" :listJobLog="listJobLog" @close="openHistory = false">
     </history>
 
     <!-- 用例执行对话框 -->
@@ -181,8 +181,7 @@ import {
   getJobLog,
   listJobLog,
   delJobLog,
-  updateJobLog,
-  listTestRecord,
+  updateJobLog
 } from "@/api/tms/job/log";
 import Manual from "./components/Manual";
 import History from "./components/History";

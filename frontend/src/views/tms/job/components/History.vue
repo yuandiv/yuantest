@@ -55,7 +55,7 @@
 </template>
 
 <script setup name="History">
-
+const route = useRoute()
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['close'])
@@ -72,12 +72,13 @@ const openLog = ref(false)
 
 const props = defineProps({
     id: { type: String, default: null },
-    listTestRecord: { type: Function, default: undefined },
+    listJobLog: { type: Function, default: undefined },
 });
 
 const data = reactive({
     form: {},
     queryParams: {
+        job: route.query.job,
         testcase: undefined,
         page: 1,
         limit: 5,
@@ -101,7 +102,7 @@ function handleJobLog(row) {
 function getList() {
     loading.value = true;
     queryParams.value.testcase = props.id
-    props.listTestRecord(queryParams.value).then((res) => {
+    props.listJobLog(queryParams.value).then((res) => {
         records.value = res.data;
         total.value = res.total;
         loading.value = false;
