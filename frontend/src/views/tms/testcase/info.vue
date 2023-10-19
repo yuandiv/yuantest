@@ -95,8 +95,8 @@
                     </div>
                   </template>
                 </el-table-column>
-                <el-table-column label="任务名称" prop="job.label" />
-                <el-table-column label="执行编号" prop="job_execution" />
+                <el-table-column label="任务名称" prop="job.label" :show-overflow-tooltip="true" />
+                <el-table-column label="执行编号" prop="job_execution" :show-overflow-tooltip="true" />
                 <el-table-column label="开始执行时间" prop="run_time" />
                 <el-table-column label="结束执行时间" prop="finished" />
                 <el-table-column label="执行结果" prop="status">
