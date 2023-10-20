@@ -27,9 +27,8 @@ class VersionTreeSelectSerializer(CustomModelSerializer):
     """
     树型菜单表的序列化器
     """
-    label = serializers.CharField(source='name')
 
     class Meta:
         model = Version
-        fields = ['id', 'label', 'parent']
+        fields = ['id', 'name', 'parent']
         read_only_fields = ["id"]

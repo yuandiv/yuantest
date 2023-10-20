@@ -21,7 +21,6 @@ class DeptViewSet(CustomModelViewSet):
     serializer_class = DeptSerializer
     create_serializer_class = DeptCreateUpdateSerializer
     update_serializer_class = DeptCreateUpdateSerializer
-    # extra_filter_backends = []
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):

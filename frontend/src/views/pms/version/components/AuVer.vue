@@ -17,8 +17,8 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="父版本" prop="parent">
-            <y-select v-model="form.parent" placeholder="请选择父版本" :getOptions="listVersion" :params="queryParams"
-              @change="handleParentChanged" />
+            <y-tree-select v-model="form.parent" placeholder="请选择父版本" :getOptions="treeselect" :params="queryParams"
+              :props="{ value: 'id', label: 'name', children: 'children' }" @change="handleParentChanged" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -66,7 +66,7 @@
 
 <script setup name="AuVer">
 import { listProduct } from "@/api/pms/product";
-import { listVersion } from "@/api/pms/version";
+import { treeselect } from "@/api/pms/version";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
