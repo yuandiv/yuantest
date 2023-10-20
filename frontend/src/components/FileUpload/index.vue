@@ -35,6 +35,10 @@ const emit = defineEmits(['submited', 'close'])
 const headers = { Authorization: "Bearer " + getToken(tokenKey.access) };
 
 const props = defineProps({
+  url: {
+    type: String,
+    default: "/sys/file/",
+  },
   files: [String, Object, Array],
   // 数量限制
   limit: {
@@ -54,8 +58,12 @@ const props = defineProps({
 });
 
 const uploadList = ref([]);
-const uploadFileUrl = ref(import.meta.env.VITE_APP_BASE_API + "/sys/file/"); // 上传文件服务器地址
 const fileList = ref([]);
+
+// 上传文件服务器地址
+const uploadFileUrl = computed(() => {
+  return import.meta.env.VITE_APP_BASE_API + props.url
+});
 
 // 上传前校检格式和大小
 function handleBeforeUpload(file) {

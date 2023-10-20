@@ -110,7 +110,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="ChatDotSquare" @click="handleSampleLog(scope.row)"
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleSampleDataLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -126,8 +126,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-samp :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getSample" :addMethod="addSample"
-      :updateMethod="updateSample" @submited="submited" @close="open = false">
+    <au-samp :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getSampleData"
+      :addMethod="addSampleData" :updateMethod="updateSampleData" @submited="submited" @close="open = false">
     </au-samp>
 
     <!-- 用例日志详情展示 -->
@@ -140,9 +140,9 @@
   </div>
 </template>
 
-<script setup name="SampleManager">
+<script setup name="SampleDataManager">
 import useUserStore from '@/store/modules/user'
-import { getSample, addSample, updateSample, listSample, delSample, startSample, stopSample } from "@/api/rms/sample";
+import { getSampleData, addSampleData, updateSampleData, listSampleData, delSampleData, startSampleData, stopSampleData } from "@/api/rms/sample/data";
 import AuSamp from "./components/AuSamp"
 
 const router = useRouter();
@@ -196,7 +196,7 @@ const { queryParams, form } = toRefs(data);
 /** 查询执行日志列表 */
 function getList() {
   loading.value = true;
-  listSample(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listSampleData(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       jobList.value = response.data;
       total.value = response.total;
@@ -250,8 +250,8 @@ function handleStart(row) {
     .then(function () {
       useUserStore().getInfo().then((res) => {
         row.executor = res.data.user.id
-        updateSample(row).then((res) => {
-          startSample(ids.value).then(() => {
+        updateSampleData(row).then((res) => {
+          startSampleData(ids.value).then(() => {
             getList();
             proxy.$modal.msgSuccess("样本开始执行");
           });
@@ -267,7 +267,7 @@ function handleStop(row) {
   proxy.$modal
     .confirm('确认要停止执行"' + idsn.value + '"样本吗?')
     .then(function () {
-      stopSample(ids.value).then((res) => {
+      stopSampleData(ids.value).then((res) => {
         getList();
         proxy.$modal.msgSuccess(res.msg);
       });
@@ -281,7 +281,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除定时样本名称为"' + idsn.value + '"的数据项?')
     .then(function () {
-      return delSample(ids.value);
+      return delSampleData(ids.value);
     }).then(() => {
       proxy.$modal.msgSuccess("删除成功");
       getList();
@@ -301,7 +301,7 @@ function handleHistory(row) {
 };
 
 /** 详细日志按钮操作 */
-function handleSampleLog(row) {
+function handleSampleDataLog(row) {
   openLog.value = true;
   form.value = row;
 }

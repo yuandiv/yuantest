@@ -76,16 +76,17 @@
       @pagination="getList" />
 
     <!-- 添加或修改岗位对话框 -->
-    <file-upload v-model="open" :title="title" @submited="submited" @close="open = false" :fileType="'.pcap'" :limit="5"
-      :fileSize="10" />
+    <file-upload v-model="open" :url="url" :title="title" @submited="submited" @close="open = false" :fileType="'.pcap'"
+      :limit="5" :fileSize="10" />
   </div>
 </template>
 
 <script setup name="FileList">
-import { listFiles } from "@/api/rms/sample";
+import { listSampleFile, delSampleFile } from "@/api/rms/sample/file";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
+const route = useRoute()
 
 const fileList = ref([]);
 const open = ref(false);
@@ -97,6 +98,7 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
+const url = ref(`/rms/sample/file/?sample=${route.params.id}`)
 
 // 列显隐信息
 const columns = ref([
@@ -130,8 +132,8 @@ const { queryParams, form, rules } = toRefs(data);
 /** 查询岗位列表 */
 function getList() {
   loading.value = true;
-  listFiles(queryParams.value).then((response) => {
-    fileList.value = response.data.fileList;
+  listSampleFile(queryParams.value).then((response) => {
+    fileList.value = response.data;
     total.value = response.total;
     loading.value = false;
   });
@@ -180,7 +182,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除文件"' + idsn.value + '"吗？')
     .then(function () {
-      return delFiles(ids.value);
+      return delSampleFile(ids.value);
     })
     .then(() => {
       getList();
@@ -194,7 +196,7 @@ function handleDelete(row) {
 function handleDownLoad(row) {
   let url = row.url
   proxy.download(
-    "sys/file/download/",
+    "tms/file/download/",
     {
       url,
     },
