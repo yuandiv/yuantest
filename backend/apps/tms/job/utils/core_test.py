@@ -73,7 +73,7 @@ class CoreTest():
             0] if jsonpath(self.params, '$..accurate') else []
         # 快速模式，采用jsonpath提取json对象
         search_mode = jsonpath(self.params, '$..search_mode')[0] if jsonpath(
-            self.params, '$..search_mode') else 'one'
+            self.params, '$..search_mode') else 'many'
         datetime_format = jsonpath(self.params, '$..datetime_format')[0] if (
             jsonpath(self.params, '$..datetime_format')) else True
         duplicate_check = jsonpath(self.params, '$..duplicate_check')[
@@ -102,10 +102,10 @@ class CoreTest():
         )
 
         deep_resource = Path(resource).joinpath(deep_resource).as_posix()
-        if (search_mode == 'one'):
-            return dut.search_values_one(deep_resource, key, duplicate_check, accurate)
-        else:
+        if (search_mode == 'many'):
             return dut.search_values_many(deep_resource, key, duplicate_check, accurate)
+        else:
+            return dut.search_values_single(deep_resource, key, duplicate_check, accurate)
 
     def _handle_step_jx(self, step):
         try:
@@ -223,13 +223,13 @@ class CoreTest():
             pcap = step.get('pcap')
             binding = step.get('binding')
             dut = Remote(**jsonpath(self.params, '$..dut')[0])
-            online = jsonpath(self.params, '$..online')[0]
             update_rule_script = Path(jsonpath(
                 self.params, '$..update_rule_script')[0]).as_posix()
             send_data_script = Path(
                 jsonpath(self.params, '$..send_data_script')[0]).as_posix()
             # 资源文件路径
             resource = jsonpath(self.params, '$..resource')[0]
+            online = jsonpath(self.params, '$..online')[0] if(jsonpath(self.params, '$..online')) else False
             if (rule):
                 # 1）上传规则
                 update_info = dut.cmd(

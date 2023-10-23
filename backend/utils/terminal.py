@@ -86,7 +86,7 @@ class Remote(SSH):
                 json_obj_list.append(json_obj)
         return search_values(json_obj_list, key, accurate)
 
-    def search_values_one(self, fodler_path, key, duplicate_check, accurate: list = []):
+    def search_values_single(self, fodler_path, key, duplicate_check, accurate: list = []):
         """遍历目录下文件，若在文件中找到值则直接返回查找结果，否则继续查找至结束"""
         for file_path in self.iterdir(fodler_path):
             json_obj = json_in_file(

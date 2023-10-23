@@ -4,7 +4,7 @@ import traceback
 from pathlib import Path
 
 
-def read_file(file: Path = None, mode='content'):
+def read_file(file: Path = None):
     content = ''
     with open(file, 'r') as f:
         content = f.read()
