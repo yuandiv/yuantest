@@ -21,4 +21,4 @@ class Post(CoreModel):
         db_table = table_prefix + "system_post"
         verbose_name = '岗位管理'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)

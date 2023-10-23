@@ -95,5 +95,5 @@ class Menu(CoreModel):
         db_table = table_prefix + "system_menu"
         verbose_name = '菜单管理'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)
 

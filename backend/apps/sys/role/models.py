@@ -69,4 +69,4 @@ class Role(CoreModel):
         db_table = table_prefix + 'system_role'
         verbose_name = '角色管理'
         verbose_name_plural = verbose_name
-        ordering = ('id',)
+        ordering = ('sort',)
