@@ -25,8 +25,6 @@ class CustomBackend(ModelBackend):
             UserModel().set_password(password)
         else:
             check_password = user.check_password(password)
-            if not check_password:
-                check_password = user.check_password(hashlib.md5(password.encode(encoding='UTF-8')).hexdigest())
             if check_password and self.user_can_authenticate(user):
                 user.last_login = timezone.now()
                 user.save()

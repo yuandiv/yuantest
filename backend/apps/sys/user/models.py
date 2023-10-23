@@ -68,10 +68,7 @@ class Users(AbstractUser, CoreModel):
         verbose_name='所属部门',
         help_text="关联部门"
     )
-
-    def set_password(self, raw_password):
-        super().set_password(hashlib.md5(raw_password.encode(encoding='UTF-8')).hexdigest())
-
+    
     class Meta:
         db_table = table_prefix + "system_users"
         verbose_name = '用户管理'
