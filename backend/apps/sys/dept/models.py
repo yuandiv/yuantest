@@ -44,4 +44,4 @@ class Dept(CoreModel):
         db_table = table_prefix + "system_dept"
         verbose_name = '部门管理'
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('id',)

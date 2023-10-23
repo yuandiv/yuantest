@@ -21,7 +21,7 @@ class DictType(CoreModel):
         db_table = table_prefix + 'system_dicttype'
         verbose_name = "字典类型"
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('id',)
 
 
 class DictData(CoreModel):
@@ -78,4 +78,4 @@ class DictData(CoreModel):
         db_table = table_prefix + 'system_dictdata'
         verbose_name = "字典数据"
         verbose_name_plural = verbose_name
-        ordering = ('sort',)
+        ordering = ('id',)
