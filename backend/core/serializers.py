@@ -47,12 +47,10 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         super().__init__(instance, data, **kwargs)
         self.request: Request = request or self.context.get('request', None)
 
-    # @reversion.create_revision(manage_manually=False, atomic=True)
     def save(self, **kwargs):
         return super().save(**kwargs)
 
     def create(self, validated_data):
-        # self.request能获取到rest_framework.request.Request对象
         if self.request:
             if self.creator_field_id in self.fields.fields:
                 validated_data[self.creator_field_id] = self.request.user
@@ -65,7 +63,6 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
 
     @reversion.create_revision(manage_manually=False, atomic=True)
     def update(self, instance, validated_data):
-        # self.request能获取到rest_framework.request.Request对象
         if self.request:
             if hasattr(self.instance, self.modifier_field_id):
                 validated_data[self.modifier_field_id] = self.get_request_user_id(
@@ -73,25 +70,6 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
                 if isinstance(validated_data.get('prefix'), int):
                     validated_data['prefix'] += 1
         return super().update(instance, validated_data)
-
-    # 记录每次更新情况
-    # def update_changes(self, validated_data):
-    #     if isinstance(validated_data.get('changes'), list):
-    #         sub_content = []
-    #         new_record = self.instance.history.first()
-    #         old_record = new_record.prev_record
-    #         delta = new_record.diff_against(
-    #             old_record, excluded_fields=['changes'])
-    #         for change in delta.changes:
-    #             sub_content.append(
-    #                 f'修改了 "{change.field}"，旧值为 "{change.old}"，新值为 "{change.new}"。')
-    #         content = {
-    #             "title": '%s，由 %s 修改' % (str(new_record.history_date), str(new_record.history_user.name)),
-    #             "content": sub_content,
-    #         }
-    #         validated_data['changes'].append(content)
-    #         super().update(self.instance, validated_data)
-    #     return self.instance
 
     def get_request_username(self):
         if getattr(self.request, 'user', None):
