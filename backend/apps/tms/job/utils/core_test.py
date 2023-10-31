@@ -28,11 +28,11 @@ def handle_step_default(step):
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
 
-def step_exec(params, step=None, handle_step_func=None):
+def step_exec(params, dut, step=None, handle_step_func=None):
     compare = jsonpath(params, '$..compare')[0]
     if (step.get('exp')):
         try:
-            step = handle_step_func(params, step) if (
+            step = handle_step_func(params, dut, step) if (
                 handle_step_func) else handle_step_default(step)
             diff = CoreDiff(handle_step_base(step.get('exp')),
                             handle_step_base(step.get('actual')), **compare)
@@ -98,13 +98,12 @@ def handle_actual(params, dut: Remote, key, pcap):
     else:
         return dut.search_values_single(deep_resource, key, duplicate_check, accurate)
 
-def handle_step_jx(params, step):
+def handle_step_jx(params, dut, step):
     try:
         step['detail'] = ''
         step['actual'] = []
         pcap = step.get('pcap')
         binding = step.get('binding')
-        dut = Remote(**jsonpath(params, '$..dut')[0])
         if (pcap):
             if (binding):
                 key = binding[0]['name']
@@ -116,17 +115,14 @@ def handle_step_jx(params, step):
             step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
-    finally:
-        dut.close()
     return step
 
-def handle_step_hy(params, step):
+def handle_step_hy(params, dut, step):
     try:
         step['detail'] = ''
         step['actual'] = []
         pcap = step.get('pcap')
         binding = step.get('binding')
-        dut = Remote(**jsonpath(params, '$..dut')[0])
         if (pcap):
             if (binding):
                 key = binding[0]['name']
@@ -138,11 +134,9 @@ def handle_step_hy(params, step):
             step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
-    finally:
-        dut.close()
     return step
 
-def handle_step_sx(params, step):
+def handle_step_sx(params, dut, step):
     """
         筛选测试：
         1、上传规则
@@ -155,7 +149,6 @@ def handle_step_sx(params, step):
         step['actual'] = []
         rule = step.get('rule')
         pcap = step.get('pcap')
-        dut = Remote(**jsonpath(params, '$..dut')[0])
         update_rule_script = Path(jsonpath(
             params, '$..update_rule_script')[0]).as_posix()
         send_data_script = Path(
@@ -195,11 +188,9 @@ def handle_step_sx(params, step):
             step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
-    finally:
-        dut.close()
     return step
 
-def handle_step_tl(params, step):
+def handle_step_tl(params, dut, step):
     """
         通联测试：
         1、上传规则
@@ -213,7 +204,6 @@ def handle_step_tl(params, step):
         rule = step.get('rule')
         pcap = step.get('pcap')
         binding = step.get('binding')
-        dut = Remote(**jsonpath(params, '$..dut')[0])
         update_rule_script = Path(jsonpath(
             params, '$..update_rule_script')[0]).as_posix()
         send_data_script = Path(
@@ -250,18 +240,16 @@ def handle_step_tl(params, step):
             step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
-    finally:
-        dut.close()
     return step
 
-def run_step(scene, params, step):
+def run_step(scene, dut, params, step):
     if (scene == '3'):
-        return step_exec(params, step, handle_step_func=handle_step_jx)
+        return step_exec(params, dut, step, handle_step_func=handle_step_jx)
     elif (scene == '4'):
-        return step_exec(params, step, handle_step_func=handle_step_hy)
+        return step_exec(params, dut, step, handle_step_func=handle_step_hy)
     elif (scene == '5'):
-        return step_exec(params, step, handle_step_func=handle_step_sx)
+        return step_exec(params, dut, step, handle_step_func=handle_step_sx)
     elif (scene == '6'):
-        return step_exec(params, step, handle_step_func=handle_step_tl)
+        return step_exec(params, dut, step, handle_step_func=handle_step_tl)
     else:
         return step

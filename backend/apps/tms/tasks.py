@@ -14,19 +14,11 @@ from apps.tms.testcase.serializers import TestCaseSerializer
 
 def start(id):
     """任务执行"""
-    job = Job.objects.filter(id=id).first()
-    initialization(job)
-    if (job.type == '1'):
-        job_id = job.id
-        scene = job.scene
-        prescript = job.prescript
-        postscript = job.postscript
-        params = json.loads(job.params)
-        testcases = TestCaseSerializer(job.tcs.all(), many=True).data
-        job_execution_id = job.jobexecution_set.filter(job=id).first().id
-        run_automation.delay(job_id, job_execution_id, scene,
-                             params, testcases, prescript, postscript)
-
+    update_job(id, status=Status.RUNNING.value, percentage=0,
+               run_time=datetime.now(), finished=None)
+    job_execution = init_execution(id)
+    if (job_execution.job.type == '1'):
+        tun_task.delay(id)
 
 def stop(id):
     """停止执行"""
@@ -38,37 +30,36 @@ def stop(id):
                          status=Status.STOPPED.value, finished=datetime.now())
         app.control.revoke(id, terminate=True, signal=signal.SIGINT)
 
-
-def initialization(job, job_execution_id=None):
-    update_job(job.id, status=Status.RUNNING.value, percentage=0,
-               run_time=datetime.now(), finished=None)
-    job_execution_id = init_execution(job.id, job_execution_id).id
-    init_execution_cases(job, job_execution_id)
-
-
 @app.task
-def run_automation(job_id, job_execution_id, scene, params, testcases, prescript, postscript):
+def tun_task(job_id):
     try:
+        job = Job.objects.filter(id=job_id).first()
+        job_scene = job.scene
+        job_prescript = job.prescript
+        job_postscript = job.postscript
+        job_params = json.loads(job.params)
+        job_execution_id = job.jobexecution_set.filter(job=job_id).first().id
+        job_testcases = TestCaseSerializer(job.tcs.all(), many=True).data
         # 前置脚本
-        if (prescript):
-            exec(prescript)
+        if (job_prescript):
+            exec(job_prescript)
         # 执行用例
-        tasks = group(run_testcase.s(scene, params, job_execution_id, TestCaseSerializer(
-            testcase).data) for testcase in testcases).apply_async()
+        tasks = group(run_testcase.s(job_scene, job_params, job_execution_id, TestCaseSerializer(
+            testcase).data) for testcase in job_testcases).apply_async()
         while not tasks.ready():
             sleep(2)
             # 统计执行完成的用例个数
             complated = sum(result.ready() for result in tasks.results)
             # 更新任务进度
-            update_job(job_id, percentage=(complated/len(testcases))*100)
+            update_job(job_id, percentage=(complated/len(job_testcases))*100)
         # 所有异步任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
                    finished=datetime.now())
         update_execution(job_execution_id,
                          status=Status.SUCCESS.value, finished=datetime.now())
         # 后置脚本
-        if (postscript):
-            exec(postscript)
+        if (job_postscript):
+            exec(job_postscript)
     except Exception as e:
         # 如果出现错误，更新任务状态为BLOCK，并记录错误详情
         update_job(job_id, status=Status.BLOCK.value, percentage=100,
@@ -102,8 +93,9 @@ def run_steps(scene, params, job_execution_id, testcase):
     total_block = 0
     total_fail = 0
     total_pass = 0
+    dut = Remote(**jsonpath(params, '$..dut')[0])
     for k, v in enumerate(testcase['steps']):
-        testcase['steps'][k] = run_step(scene, params, v)
+        testcase['steps'][k] = run_step(scene, dut, params, v)
         total_block = total_block + \
             1 if (testcase['steps'][k]['result'] ==
                   Result.BLOCK.value) else total_block
@@ -116,13 +108,8 @@ def run_steps(scene, params, job_execution_id, testcase):
         # 步骤执行完成后，立即更新用例状态
         update_execution_case(job_execution_id, testcase.get(
             'id'), steps=testcase.get('steps'))
+    dut.close()
     return total_block, total_fail, total_pass
-
-
-@app.task(ignore_result=True)
-def update_job(job_id: str, **kwargs):
-    """更新任务"""
-    return Job.objects.filter(id=job_id).update(**kwargs)
 
 
 @app.task(ignore_result=True)
@@ -134,6 +121,9 @@ def init_execution(job_id: str, job_execution_id=None):
         run_time=datetime.now(),
         status=Status.RUNNING.value
     )
+    job = Job.objects.filter(id=job_id).first()
+    for testcase in job.tcs.all():
+        init_execution_case(job, job_execution_id, testcase)
     return job_execution
 
 
@@ -159,13 +149,10 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: JobLog):
     }]
     CoreInit().save(JobLog, joblog_data)
 
-
 @app.task(ignore_result=True)
-def init_execution_cases(job: Job, job_execution_id):
-    testcases = job.tcs.all()
-    for testcase in testcases:
-        init_execution_case(job, job_execution_id, testcase)
-
+def update_job(job_id: str, **kwargs):
+    """更新任务"""
+    return Job.objects.filter(id=job_id).update(**kwargs)
 
 @app.task(ignore_result=True)
 def update_execution(job_execution_id: str, **kwargs):
