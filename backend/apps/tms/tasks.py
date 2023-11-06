@@ -42,14 +42,9 @@ def run_task(job_id, job_execution_id=None, testcase_ids=None):
     try:
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
-        job_prescript = job.prescript
-        job_postscript = job.postscript
         job_params = json.loads(job.params)
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
-        # 前置脚本
-        if (job_prescript):
-            exec(job_prescript)
         # 执行用例
         tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
                       testcase_id) for testcase_id in testcase_ids).apply_async()
@@ -64,9 +59,6 @@ def run_task(job_id, job_execution_id=None, testcase_ids=None):
                    finished=datetime.now())
         update_execution(job_execution_id,
                          status=Status.SUCCESS.value, finished=datetime.now())
-        # 后置脚本
-        if (job_postscript):
-            exec(job_postscript)
 
     except Exception as e:
         # 如果出现错误，更新任务状态为BLOCK，并记录错误详情
@@ -135,7 +127,6 @@ def init_execution(job_id: str, job_execution_id=None):
     for testcase in job.tcs.all():
         init_execution_case(job, job_execution_id, testcase)
     return job_execution
-
 
 @app.task(ignore_result=True)
 def init_execution_case(job: Job, job_execution_id: str, testcase: JobLog):

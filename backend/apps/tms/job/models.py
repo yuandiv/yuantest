@@ -5,6 +5,7 @@ from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 
 class Job(CoreModel):
+    """任务管理"""
     product = models.ForeignKey(
         to='pms.Product',
         related_name="tms_job_pro",
@@ -65,18 +66,6 @@ class Job(CoreModel):
         verbose_name="任务进度",
         help_text="任务进度"
     )
-    prescript = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="前置脚本",
-        help_text="前置脚本"
-    )
-    postscript = models.TextField(
-        null=True,
-        blank=True,
-        verbose_name="后置脚本",
-        help_text="后置脚本"
-    )
     cron = models.CharField(
         max_length=256,
         null=True,
@@ -115,6 +104,6 @@ class Job(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_job"
-        verbose_name = '日志管理'
+        verbose_name = '任务管理'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)

@@ -167,7 +167,7 @@
 <script setup name="JobManager">
 import useUserStore from '@/store/modules/user'
 import { listProduct } from "@/api/pms/product"
-import { getJob, addJob, updateJob, startJob, stopJob, pauseJob, resumeJob, listJob, delJob } from "@/api/tms/job";
+import { getJob, addJob, updateJob, startJob, stopJob, listJob, delJob } from "@/api/tms/job";
 import AuJob from "./components/AuJob"
 import Statistic from "./components/Statistic"
 
@@ -301,34 +301,6 @@ function handleStop(row) {
         proxy.$modal.msgSuccess(res.msg);
       });
     });
-};
-
-/** 暂停执行*/
-function handlePause(row) {
-  ids.value = [row.id] || ids.value
-  idsn.value = row.name || idsn.value
-  proxy.$modal
-    .confirm('确认要暂停"' + idsn.value + '"任务吗?')
-    .then(function () {
-      pauseJob(ids.value).then((res) => {
-        getList();
-        proxy.$modal.msgSuccess(res.msg);
-      });
-    })
-};
-
-/** 恢复执行*/
-function handleResume(row) {
-  ids.value = [row.id] || ids.value
-  idsn.value = row.name || idsn.value
-  proxy.$modal
-    .confirm('确认要恢复执行"' + idsn.value + '"任务吗?')
-    .then(function () {
-      resumeJob(ids.value).then(() => {
-        getList();
-        proxy.$modal.msgSuccess(res.msg);
-      });
-    })
 };
 
 /** 删除按钮操作 */
