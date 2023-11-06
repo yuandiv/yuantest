@@ -35,8 +35,13 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
+        <el-button type="success" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
           :disabled="multiple">分析
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Bicycle" @click="handleRetry" v-hasPermi="['tms:job:start']"
+          :disabled="selectedRetry.length === 0">重试
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -175,7 +180,7 @@
 </template>
 
 <script setup name="JobLog">
-import { updateJob } from "@/api/tms/job";
+import { updateJob, retryJob } from "@/api/tms/job";
 import { listExecutionJob, updateExecutionJob } from "@/api/tms/job/execution";
 import {
   getJobLog,
@@ -210,6 +215,7 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const selected = ref([]);
+const selectedRetry = ref([])
 
 // 列显隐信息
 const columns = ref([
@@ -280,6 +286,7 @@ function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
   selected.value = selection.map((item) => item);
+  selectedRetry.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
 }
 
 /**执行用例操作 */
@@ -294,6 +301,16 @@ function handleAnalysis(row) {
   id.value = row.id
   openAnalysis.value = true;
   title.value = "结果分析";
+}
+
+/**开始重试操作 */
+function handleRetry() {
+  proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
+    retryJob(queryParams.value.job, selectedRetry.value).then(() => {
+      getList();
+      proxy.$modal.msgSuccess("开始重试任务")
+    })
+  })
 }
 
 /**查看用例执行历史操作 */

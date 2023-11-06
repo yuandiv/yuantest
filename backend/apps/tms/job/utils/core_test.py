@@ -38,7 +38,7 @@ def step_exec(params, dut, step=None, handle_step_func=None):
                             handle_step_base(step.get('actual')), **compare)
             step['result'] = Result.PASS.value if diff.compare(
             ) else Result.FAIL.value
-            step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
+            # step['detail'] = step['detail'] + f'比对差异：\n{str(diff)}'
         except:
             step["result"] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()

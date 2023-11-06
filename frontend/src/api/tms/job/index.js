@@ -1,9 +1,10 @@
 import request from '@/utils/request'
+export const urlPrefix = '/tms/job/'
 
 // 查询任务列表
 export function listJob(query) {
   return request({
-    url: '/tms/job/',
+    url: urlPrefix,
     method: 'get',
     params: query
   })
@@ -12,7 +13,7 @@ export function listJob(query) {
 // 查询任务详细
 export function getJob(id) {
   return request({
-    url: `/tms/job/${id}/`,
+    url: urlPrefix + `${id}/`,
     method: 'get',
   })
 }
@@ -20,7 +21,7 @@ export function getJob(id) {
 // 新增定时任务
 export function addJob(data) {
   return request({
-    url: '/tms/job/',
+    url: urlPrefix,
     method: 'post',
     data: data
   })
@@ -37,44 +38,34 @@ export function delJob(id) {
 // 修改定时任务
 export function updateJob(data) {
   return request({
-    url: `/tms/job/${data.id}/`,
+    url: urlPrefix + `${data.id}/`,
     method: 'put',
     data: data,
   })
 }
 
-// 启动定时任务，设置接口超时时间为36000000毫秒，10小时
+// 启动定时任务
 export function startJob(data) {
   return request({
-    url: '/tms/job/start',
+    url: urlPrefix + 'start/',
     method: 'put',
-    data: data,
-    timeout: 36000000
+    data: data
+  })
+}
+
+// 启动重试任务
+export function retryJob(data) {
+  return request({
+    url: urlPrefix + 'retry/',
+    method: 'put',
+    data: data
   })
 }
 
 // 停止定时任务
 export function stopJob(data) {
   return request({
-    url: '/tms/job/stop',
-    method: 'put',
-    data: data
-  })
-}
-
-// 暂停定时任务
-export function pauseJob(data) {
-  return request({
-    url: '/tms/job/pause',
-    method: 'put',
-    data: data
-  })
-}
-
-// 恢复定时任务
-export function resumeJob(data) {
-  return request({
-    url: '/tms/job/resume',
+    url: urlPrefix + '/stop/',
     method: 'put',
     data: data
   })
@@ -83,7 +74,7 @@ export function resumeJob(data) {
 // 停止所有定时任务
 export function stopJobAll(data) {
   return request({
-    url: '/tms/job/stop_all',
+    url: urlPrefix + 'stop_all/',
     method: 'put',
     data: data
   })

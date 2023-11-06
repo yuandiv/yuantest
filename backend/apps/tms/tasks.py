@@ -8,50 +8,57 @@ from application.celery import app
 from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import *
-from apps.tms.models import Job, JobExecution, JobLog
-from apps.tms.testcase.serializers import TestCaseSerializer
+from apps.tms.models import Job, JobExecution, JobLog, TestCase
 
 
-def start(id):
+def start(job_id):
     """任务执行"""
-    update_job(id, status=Status.RUNNING.value, percentage=0,
+    update_job(job_id, status=Status.RUNNING.value, percentage=0,
                run_time=datetime.now(), finished=None)
-    job_execution = init_execution(id)
+    job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        tun_task.delay(id)
+        run_task.delay(
+            job_id, None, [testcase.id for testcase in job_execution.job.tcs.all()])
 
-def stop(id):
+
+def retry(job_id, job_execution_id, testcase_ids):
+    """任务重试"""
+    run_task.delay(job_id, job_execution_id, testcase_ids)
+
+
+def stop(job_id):
     """停止执行"""
-    update_job(id, status=Status.STOPPED.value, finished=datetime.now())
+    update_job(job_id, status=Status.STOPPED.value, finished=datetime.now())
     job_execution = Job.objects.filter(
-        id=id).first().jobexecution_set.all().first()
+        id=job_id).first().jobexecution_set.all().first()
     if (job_execution):
         update_execution(job_execution.id,
                          status=Status.STOPPED.value, finished=datetime.now())
-        app.control.revoke(id, terminate=True, signal=signal.SIGINT)
+        app.control.revoke(job_id, terminate=True, signal=signal.SIGINT)
+
 
 @app.task
-def tun_task(job_id):
+def run_task(job_id, job_execution_id=None, testcase_ids=None):
     try:
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
         job_prescript = job.prescript
         job_postscript = job.postscript
         job_params = json.loads(job.params)
-        job_execution_id = job.jobexecution_set.filter(job=job_id).first().id
-        job_testcases = TestCaseSerializer(job.tcs.all(), many=True).data
+        job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
+            job=job_id).first().id
         # 前置脚本
         if (job_prescript):
             exec(job_prescript)
         # 执行用例
-        tasks = group(run_testcase.s(job_scene, job_params, job_execution_id, TestCaseSerializer(
-            testcase).data) for testcase in job_testcases).apply_async()
+        tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
+                      testcase_id) for testcase_id in testcase_ids).apply_async()
         while not tasks.ready():
             sleep(2)
             # 统计执行完成的用例个数
             complated = sum(result.ready() for result in tasks.results)
             # 更新任务进度
-            update_job(job_id, percentage=(complated/len(job_testcases))*100)
+            update_job(job_id, percentage=(complated/len(testcase_ids))*100)
         # 所有异步任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
                    finished=datetime.now())
@@ -60,6 +67,7 @@ def tun_task(job_id):
         # 后置脚本
         if (job_postscript):
             exec(job_postscript)
+
     except Exception as e:
         # 如果出现错误，更新任务状态为BLOCK，并记录错误详情
         update_job(job_id, status=Status.BLOCK.value, percentage=100,
@@ -69,45 +77,47 @@ def tun_task(job_id):
 
 
 @app.task
-def run_testcase(scene, params, job_execution_id, testcase):
+def run_testcase(scene, params, job_execution_id, testcase_id):
     try:
         status = Status.RUNNING.value
-        update_execution_case(job_execution_id, testcase.get(
-            'id'), status=status, run_time=datetime.now())
+        update_execution_case(job_execution_id, testcase_id,
+                              status=status, run_time=datetime.now())
         total_block, total_fail, total_pass = run_steps(
-            scene, params, job_execution_id, testcase)
+            scene, params, job_execution_id, testcase_id)
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
             (total_fail + total_block) == 0) else status
-        update_execution_case(job_execution_id, testcase.get(
-            'id'), status=status, finished=datetime.now())
+        update_execution_case(job_execution_id, testcase_id,
+                              status=status, finished=datetime.now())
     except:
-        update_execution_case(job_execution_id, testcase.get(
-            'id'), status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
+        update_execution_case(job_execution_id, testcase_id, status=Status.BLOCK.value,
+                              detail=traceback.format_exc(), finished=datetime.now())
 
 
 @app.task
-def run_steps(scene, params, job_execution_id, testcase):
+def run_steps(scene, params, job_execution_id, testcase_id):
     # 支持步骤级自动化执行
     total_block = 0
     total_fail = 0
     total_pass = 0
     dut = Remote(**jsonpath(params, '$..dut')[0])
-    for k, v in enumerate(testcase['steps']):
-        testcase['steps'][k] = run_step(scene, dut, params, v)
+    testcase_obj = TestCase.objects.filter(id=testcase_id).first()
+    testcase_steps = testcase_obj.steps
+    for k, v in enumerate(testcase_steps):
+        testcase_steps[k] = run_step(scene, dut, params, v)
         total_block = total_block + \
-            1 if (testcase['steps'][k]['result'] ==
+            1 if (testcase_steps[k]['result'] ==
                   Result.BLOCK.value) else total_block
         total_fail = total_fail + \
-            1 if (testcase['steps'][k]['result'] ==
+            1 if (testcase_steps[k]['result'] ==
                   Result.FAIL.value) else total_fail
         total_pass = total_pass + \
-            1 if (testcase['steps'][k]['result'] ==
+            1 if (testcase_steps[k]['result'] ==
                   Result.PASS.value) else total_pass
         # 步骤执行完成后，立即更新用例状态
-        update_execution_case(job_execution_id, testcase.get(
-            'id'), steps=testcase.get('steps'))
+        update_execution_case(
+            job_execution_id, testcase_id, steps=testcase_steps)
     dut.close()
     return total_block, total_fail, total_pass
 
@@ -149,10 +159,12 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: JobLog):
     }]
     CoreInit().save(JobLog, joblog_data)
 
+
 @app.task(ignore_result=True)
 def update_job(job_id: str, **kwargs):
     """更新任务"""
     return Job.objects.filter(id=job_id).update(**kwargs)
+
 
 @app.task(ignore_result=True)
 def update_execution(job_execution_id: str, **kwargs):

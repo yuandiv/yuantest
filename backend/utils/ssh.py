@@ -5,18 +5,14 @@ import paramiko
 # from fabric import Connection
 
 # 远程模式
-
-
 class SSH:
-    def __init__(self, host, username, password, port=22) -> None:
+    def __init__(self, host, username, password, port=22):
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         self.ssh.connect(hostname=host, username=username,
                          password=password, port=port)
         self.channel = self.ssh.invoke_shell()
-        self.transport = paramiko.Transport(host, port)
-        self.transport.connect(username=username, password=password)
-        self.sftp = paramiko.SFTPClient.from_transport(self.transport)
+        self.sftp = self.ssh.open_sftp()
         time.sleep(0.5)
 
     def cmd(self, cmd, keywords=r'\[.*\]\#\s*$', times=60):
@@ -24,20 +20,17 @@ class SSH:
         count = 0
         rrecv = ''
         try:
-            self.channel.send(cmd+"\n")
+            self.channel.send(cmd + "\n")
             while count < times:
                 time.sleep(0.5)
-                buf = self.channel.recv(
-                    1024*1024).decode(encoding='utf-8', errors="ignore")
+                buf = self.channel.recv(1024 * 1024).decode(encoding='utf-8', errors="ignore")
                 # 处理特殊字符和 ANSI 控制字符
-                buf = re.sub(
-                    r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
+                buf = re.sub(r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
                 # 处理Last login
-                buf = re.sub(
-                    r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
-                count = count + 1
+                buf = re.sub(r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
+                count += 1
                 logging.info(buf)
-                rrecv = rrecv + buf
+                rrecv += buf
                 if re.search(keywords, buf):
                     break
         except Exception as ex:
@@ -46,19 +39,15 @@ class SSH:
         return rrecv
 
     def close(self):
+        self.sftp.close()
         self.channel.close()
         self.ssh.close()
-        self.transport.close()
-        self.sftp.close()
-
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        self.channel.close()
-        self.ssh.close()
-        self.transport.close()
-        self.sftp.close()
 
     def __enter__(self):
         return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
 
 
 class SSH2():

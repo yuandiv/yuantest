@@ -32,6 +32,17 @@ class JobViewSet(CustomModelViewSet):
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
+        
+    @action(methods=['PUT'], detail=False, permission_classes=[])
+    def retry(self, request, *args, **kwargs):
+        """
+        开始重试任务
+        """
+        try:
+            tasks.retry(kwargs.get('pk'),request.data)
+            return JsonResponse(msg="重试成功")
+        except Exception as ex:
+            return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop(self, request, *args, **kwargs):

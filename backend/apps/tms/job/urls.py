@@ -9,6 +9,7 @@ router.register(r'', JobViewSet)
 
 urlpatterns = [
     path('start', JobViewSet.as_view({'put': 'start'})),
+    path('retry', JobViewSet.as_view({'put': 'retry'})),
     path('stop', JobViewSet.as_view({'put': 'stop'})),
     path('stop_all', JobViewSet.as_view({'put': 'stop_all'})),
     path('pause', JobViewSet.as_view({'put': 'pause'})),
