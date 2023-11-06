@@ -39,7 +39,7 @@ class JobViewSet(CustomModelViewSet):
         开始重试任务
         """
         try:
-            tasks.retry(kwargs.get('pk'),request.data)
+            tasks.retry(kwargs.get('pk'),request.data.get('job_execution'),request.data.get('selected_retry'))
             return JsonResponse(msg="重试成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")

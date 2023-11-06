@@ -59,6 +59,7 @@ class JobLogCreateUpdateSerializer(CustomModelSerializer):
     """
     用例日志-序列化器
     """
+    job = BaseNameWritableRelatedField()
     class Meta:
         model = JobLog
         fields = "__all__"

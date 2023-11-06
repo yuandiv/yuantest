@@ -306,7 +306,7 @@ function handleAnalysis(row) {
 /**开始重试操作 */
 function handleRetry() {
   proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
-    retryJob(queryParams.value.job, selectedRetry.value).then(() => {
+    retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_retry": selectedRetry.value }).then(() => {
       getList();
       proxy.$modal.msgSuccess("开始重试任务")
     })
