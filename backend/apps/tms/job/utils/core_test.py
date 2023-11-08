@@ -2,7 +2,6 @@
 
 import re
 import ast
-import json
 import traceback
 from pathlib import Path
 from string import Template
@@ -22,7 +21,6 @@ def handle_step_base(step):
 
 def handle_step_default(step):
     try:
-        step['detail'] = ''
         step['actual'] = []
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
@@ -32,6 +30,7 @@ def step_exec(params, dut, step=None, handle_step_func=None):
     compare = jsonpath(params, '$..compare')[0]
     if (step.get('exp')):
         try:
+            step['detail'] = ''
             step = handle_step_func(params, dut, step) if (
                 handle_step_func) else handle_step_default(step)
             diff = CoreDiff(handle_step_base(step.get('exp')),
@@ -44,7 +43,9 @@ def step_exec(params, dut, step=None, handle_step_func=None):
             step['detail'] = step['detail'] + traceback.format_exc()
     return step
 
-def handle_actual(params, dut: Remote, key, pcap):
+def handle_actual(params, dut: Remote, step):
+    pcap = step.get('pcap')
+    binding = step.get('binding')
     # 资源文件路径
     resource = jsonpath(params, '$..resource')[0]
     # 资源文件检索模板
@@ -59,6 +60,10 @@ def handle_actual(params, dut: Remote, key, pcap):
         0] if jsonpath(params, '$..pcap_lowercase') else False
     pcap_uppercase = jsonpath(params, '$..pcap_uppercase')[
         0] if jsonpath(params, '$..pcap_uppercase') else False
+    packet_lowercase = jsonpath(params, '$..packet_lowercase')[
+        0] if jsonpath(params, '$..packet_lowercase') else False
+    packet_uppercase = jsonpath(params, '$..packet_uppercase')[
+        0] if jsonpath(params, '$..packet_uppercase') else False
     # 精准比对：确保五元组一致再比对
     accurate = jsonpath(params, '$..accurate')[
         0] if jsonpath(params, '$..accurate') else []
@@ -69,21 +74,30 @@ def handle_actual(params, dut: Remote, key, pcap):
         jsonpath(params, '$..datetime_format')) else True
     duplicate_check = jsonpath(params, '$..duplicate_check')[
         0] if jsonpath(params, '$..duplicate_check') else False
-    # 格式化 $proto 字符串
-    proto = Path(pcap).parent.stem
-    proto = proto.lower() if (proto_lowercase) else proto
-    proto = proto.upper() if (proto_uppercase) else proto
+    
     # 格式化 $pcap 字符串
     pcap = Path(pcap).stem
     pcap = pcap.lower() if (pcap_lowercase) else pcap
     pcap = pcap.upper() if (pcap_uppercase) else pcap
+    
+    # 格式化 $proto 字符串
+    proto = binding[0]['protocol']['label'] if binding[0].get('protocol') else ''
+    proto = proto.lower() if (proto_lowercase) else proto
+    proto = proto.upper() if (proto_uppercase) else proto
+
+    # 格式化 $packet 字符串
+    packet = binding[0]['protocol']['label'] if binding[0].get('packet') else ''
+    packet = packet.lower() if (packet_lowercase) else packet
+    packet = packet.upper() if (packet_uppercase) else packet
+
     # 是否补全日期时间为两位整数
     datetime_format = "02d" if (datetime_format) else "01d"
 
     template = Template(deep_resource)
     deep_resource = template.substitute(
-        proto=proto,
         pcap=pcap,
+        proto=proto,
+        packet = packet,
         year=datetime.now().year,
         month=f'{datetime.now().month:{datetime_format}}',
         day=f'{datetime.now().day:{datetime_format}}',
@@ -94,44 +108,20 @@ def handle_actual(params, dut: Remote, key, pcap):
 
     deep_resource = Path(resource).joinpath(deep_resource).as_posix()
     if (search_mode == 'many'):
-        return dut.search_values_many(deep_resource, key, duplicate_check, accurate)
+        return dut.search_values_many(deep_resource, binding[0]['name'], duplicate_check, accurate)
     else:
-        return dut.search_values_single(deep_resource, key, duplicate_check, accurate)
+        return dut.search_values_single(deep_resource, binding[0]['name'], duplicate_check, accurate)
 
 def handle_step_jx(params, dut, step):
     try:
-        step['detail'] = ''
-        step['actual'] = []
-        pcap = step.get('pcap')
-        binding = step.get('binding')
-        if (pcap):
-            if (binding):
-                key = binding[0]['name']
-                step['actual'] = handle_actual(params, dut, key, pcap)
-                step['detail'] = step['detail'] + "绑定信息：%s\n" % (binding)
-            else:
-                step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
-        else:
-            step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+        step['actual'] = handle_actual(params, dut, step)
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
 
 def handle_step_hy(params, dut, step):
     try:
-        step['detail'] = ''
-        step['actual'] = []
-        pcap = step.get('pcap')
-        binding = step.get('binding')
-        if (pcap):
-            if (binding):
-                key = binding[0]['name']
-                step['actual'] = handle_actual(params, dut, key, pcap)
-                step['detail'] = step['detail'] + "绑定信息：%s\n" % (key)
-            else:
-                step['detail'] = step['detail'] + "绑定信息：%s\n" % ('空')
-        else:
-            step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+        step['actual'] = handle_actual(params, dut, step)
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
@@ -145,8 +135,6 @@ def handle_step_sx(params, dut, step):
         4、获取命中及包数
     """
     try:
-        step['detail'] = ''
-        step['actual'] = []
         rule = step.get('rule')
         pcap = step.get('pcap')
         update_rule_script = Path(jsonpath(
@@ -160,32 +148,27 @@ def handle_step_sx(params, dut, step):
 
         online = jsonpath(params, '$..online')[0] if jsonpath(
             params, '$..online') else False
-        if (rule):
-            # 1）上传规则
-            update_info = dut.cmd(
-                f"python3 {update_rule_script} -r '{rule}'")
-            if (re.search('规则加载失败', update_info)):
-                step['detail'] = step['detail'] + \
-                    "样本规则：%s\n" % (update_info)
-            else:
-                if (pcap):
-                    # 2）发送数据包
-                    command = f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}" if (
-                        resource) else f"python3 {send_data_script} -o {online} -p '{pcap}'"
-                    dut.cmd(command)
-
-                    # 4）获取命中及包数
-                    count_hits_packets_script = dut.cmd(
-                        f'python3 {count_hits_packets_script} -o {online}')
-                    match_obj = re.search(
-                        r'-(\[[\S\s]+\])\-', count_hits_packets_script)
-                    count_hits_packets_script = match_obj.group(
-                        1) if (match_obj) else '[]'
-                    step['actual'] = count_hits_packets_script
-                else:
-                    step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+        
+        # 1）上传规则
+        update_info = dut.cmd(
+            f"python3 {update_rule_script} -r '{rule}'")
+        if (re.search('规则加载失败', update_info)):
+            step['detail'] = step['detail'] + \
+                "样本规则：%s\n" % (update_info)
         else:
-            step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
+            # 2）发送数据包
+            cmd = f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}" if (
+                resource) else f"python3 {send_data_script} -o {online} -p '{pcap}'"
+            dut.cmd(cmd)
+
+            # 4）获取命中及包数
+            count_hits_packets_script = dut.cmd(
+                f'python3 {count_hits_packets_script} -o {online}')
+            match_obj = re.search(
+                r'\-(\[[\S\s]+\])\-', count_hits_packets_script)
+            count_hits_packets_script = match_obj.group(
+                1) if (match_obj) else '[]'
+            step['actual'] = count_hits_packets_script
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
@@ -199,11 +182,6 @@ def handle_step_tl(params, dut, step):
         4、获取通联
     """
     try:
-        step['detail'] = ''
-        step['actual'] = []
-        rule = step.get('rule')
-        pcap = step.get('pcap')
-        binding = step.get('binding')
         update_rule_script = Path(jsonpath(
             params, '$..update_rule_script')[0]).as_posix()
         send_data_script = Path(
@@ -211,33 +189,19 @@ def handle_step_tl(params, dut, step):
         # 资源文件路径
         resource = jsonpath(params, '$..resource')[0]
         online = jsonpath(params, '$..online')[0] if(jsonpath(params, '$..online')) else False
-        if (rule):
-            # 1）上传规则
-            update_info = dut.cmd(
-                f"python3 {update_rule_script} -r '{rule}'")
-            if (re.search('规则加载失败', update_info)):
-                step['detail'] = step['detail'] + \
-                    "样本规则：%s\n" % (update_info)
-            else:
-                if (pcap):
-                    # 2）发送数据包
-                    dut.cmd(
-                        f"python3 {send_data_script} -o {online} -p '{pcap}' -r {resource}")
-
-                    if (binding):
-                        # 3）获取通联
-                        key = binding[0]['name']
-                        step['actual'] = handle_actual(params,
-                            dut, key, pcap)
-                        step['detail'] = step['detail'] + \
-                            "绑定信息：%s\n" % (key)
-                    else:
-                        step['detail'] = step['detail'] + \
-                            "绑定信息：%s\n" % ('空')
-                else:
-                    step['detail'] = step['detail'] + "样本数据：%s\n" % ('空')
+        
+        # 1）上传规则
+        update_info = dut.cmd(
+            f"python3 {update_rule_script} -r '{step.get('rule')}'")
+        if (re.search('规则加载失败', update_info)):
+            step['detail'] = step['detail'] + \
+                "样本规则：%s\n" % (update_info)
         else:
-            step['detail'] = step['detail'] + "样本规则：%s\n" % ('空')
+            # 2）发送数据包
+            dut.cmd(
+                f"python3 {send_data_script} -o {online} -p '{step.get('pcap')}' -r {resource}")
+            # 3）获取通联
+            step['actual'] = handle_actual(params, dut, step)
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step

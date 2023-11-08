@@ -43,18 +43,31 @@ def run_task(job_id, job_execution_id=None, testcase_ids=None):
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
         job_params = json.loads(job.params)
+        job_concurrency = job.concurrency
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例
-        tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
-                      testcase_id) for testcase_id in testcase_ids).apply_async()
-        while not tasks.ready():
-            sleep(2)
-            # 统计执行完成的用例个数
-            complated = sum(result.ready() for result in tasks.results)
-            # 更新任务进度
-            update_job(job_id, percentage=(complated/len(testcase_ids))*100)
-        # 所有异步任务完成后，更新任务状态和执行状态
+        if(job_concurrency=='0'):
+            tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
+                        testcase_id) for testcase_id in testcase_ids).apply_async()
+            while not tasks.ready():
+                sleep(2)
+                # 统计执行完成的用例个数
+                completed = sum(result.ready() for result in tasks.results)
+                # 更新任务进度
+                percentage=(completed/len(testcase_ids))*100
+                update_job(job_id, percentage=percentage)
+                # 当所有任务完成时，跳出循环
+                if completed == len(testcase_ids):
+                    break
+        else:
+            for i, testcase_id in enumerate(testcase_ids):
+                 run_testcase(job_scene, job_params, job_execution_id,
+                        testcase_id)
+                 percentage = (i + 1) / len(testcase_ids) * 100
+                 update_job(job_id, percentage=percentage)
+        
+        # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
                    finished=datetime.now())
         update_execution(job_execution_id,

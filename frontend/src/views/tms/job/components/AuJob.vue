@@ -70,8 +70,28 @@
             <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
           </el-form-item>
         </el-col>
-        <el-col :span="24">
-          <el-form-item label="Cron表达式" prop="cron">
+      </el-row>
+      <el-row v-if="automate">
+        <el-col :span="12">
+          <el-form-item>
+            <template #label>
+              <span>
+                是否并发
+                <el-tooltip content="并发执行指测试用例的并发执行" placement="top">
+                  <el-icon>
+                    <question-filled />
+                  </el-icon>
+                </el-tooltip>
+              </span>
+            </template>
+            <el-radio-group v-model="form.concurrency">
+              <el-radio label="0">是</el-radio>
+              <el-radio label="1">否</el-radio>
+            </el-radio-group>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="定时任务" prop="cron">
             <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
               <template #append>
                 <el-button type="primary" @click="handleShowCron">
@@ -82,6 +102,9 @@
             </el-input>
           </el-form-item>
         </el-col>
+      </el-row>
+      <el-row v-if="automate">
+
       </el-row>
       <el-form-item label="备注" prop="remark">
         <editor v-model="form.remark" placeholder="请输入备注信息" />
@@ -251,10 +274,11 @@ function reset() {
   caseExpand.value = false;
   caseNodeAll.value = false;
   form.value = {
+    tcs: [],
     type: "0",
     status: "0",
     scene: "0",
-    tcs: [],
+    concurrency: "0",
     params: JSON.stringify(defaultParams.value)
   };
   proxy.resetForm("addRef");
@@ -331,7 +355,7 @@ function submited() {
 
 
 <style>
-.tree-container {
+.tree-border {
   height: 400px;
   /* 设置容器的固定高度 */
   overflow-y: auto;
