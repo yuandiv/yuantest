@@ -68,7 +68,7 @@
               <h4><strong>执行历史</strong></h4>
             </div>
             <div class="card-body">
-              <el-table :data="records" border style="width: 100%">
+              <el-table v-loading="loading" :data="records" border style="width: 100%">
                 <el-table-column type="expand">
                   <template #default="props">
                     <div m="4">
@@ -105,6 +105,8 @@
                   </template>
                 </el-table-column>
               </el-table>
+              <pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
+                v-model:limit="queryParams.limit" @pagination="getRecords" />
             </div>
           </el-card>
           <br />
@@ -221,6 +223,7 @@ import { listJobLog } from "@/api/tms/job/log";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
 
+const route = useRoute()
 const { proxy } = getCurrentInstance();
 const {
   sys_normal_disable,
@@ -242,6 +245,7 @@ const {
 
 const id = ref(null);
 const open = ref(false);
+const total = ref(0);
 const title = ref("");
 const loading = ref(false);
 const records = ref([]);
@@ -252,22 +256,35 @@ const historys = ref([]);
 
 const data = reactive({
   form: {},
+  queryParams: {
+    testcase: route.params.id,
+    page: 1,
+    limit: 10
+  }
 });
 
-const { form } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
-/** 获取缺陷详情 */
+/** 获取用例详情 */
 function getInfo() {
-  loading.value = true;
-  const id = proxy.$route.params.id;
-  getTestCase(id).then((response) => {
+  getTestCase(queryParams.value.testcase).then((response) => {
     form.value = response.data;
-    listJobLog({ testcase: form.value.id }).then((res) => {
-      records.value = res.data;
-      loading.value = false;
-    });
   });
-  getHistory(id).then((res) => {
+}
+
+/** 获取用例执行记录 */
+function getRecords() {
+  loading.value = true;
+  listJobLog(queryParams.value).then((res) => {
+    total.value = res.total;
+    records.value = res.data;
+    loading.value = false;
+  });
+}
+
+/** 获取用例执行记录 */
+function getHistorys() {
+  getHistory(queryParams.value.testcase).then((res) => {
     historys.value = res.data
   });
 }
@@ -312,6 +329,22 @@ function handleDelete() {
 /** 添加/修改对象后触发事件 */
 function submited() {
   getInfo();
+  getHistorys()
 }
 getInfo();
+getHistorys();
+getRecords();
 </script>
+
+<style scoped>
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-pagination {
+  flex-direction: row-reverse;
+  position: relative;
+}
+</style>

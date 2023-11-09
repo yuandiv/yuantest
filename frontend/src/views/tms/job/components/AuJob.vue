@@ -149,36 +149,40 @@ const caseNodeAll = ref(false);
 const caseCheckStrictly = ref(true);
 const defaultParams = ref(
   {
-    "dut": {
-      "host": "",
-      "username": "",
-      "password": "",
+    dut: {
+      host: "",
+      username: "",
+      password: "",
     },
-    "setting": {
-      "accurate": [],
-      "search_mode": "many",
-      "duplicate_check": false
+    setting: {
+      accurate: [],
+      search_mode: "many",
+      duplicate_check: false
     },
-    "scripts": {
-      "online": false,
-      "update_rule_script": "/var/yuantest/scripts/update_rule_script.py",
-      "send_data_script": "/var/yuantest/scripts/send_data_script.py",
-      "count_hits_packets_script": "/var/yuantest/scripts/count_hits_packets_script.py",
+    scripts: {
+      online: false,
+      update_rule_script: "/var/yuantest/scripts/update_rule_script.py",
+      send_data_script: "/var/yuantest/scripts/send_data_script.py",
+      count_hits_packets_script: "/var/yuantest/scripts/count_hits_packets_script.py",
     },
-    "resources": {
-      "resource": "",
-      "deep_resource": "",
-      "proto_lowercase": false,
-      "proto_uppercase": false,
-      "pcap_lowercase": false,
-      "pcap_uppercase": false,
-      "datetime_format": true
+    resources: {
+      resource: "",
+      deep_resource: "",
+      pcap_lowercase: false,
+      pcap_uppercase: false,
+      proto_inbind: true,
+      proto_lowercase: false,
+      proto_uppercase: false,
+      packet_inbind: true,
+      packet_lowercase: false,
+      packet_uppercase: false,
+      datetime_format: true
     },
-    "compare": {
-      "compare_mode": "==",
-      "ignore_order": true,
-      "ignore_string_case": true,
-      "report_repetition": true
+    compare: {
+      compare_mode: "==",
+      ignore_order: true,
+      ignore_string_case: true,
+      report_repetition: true
     }
   }
 )

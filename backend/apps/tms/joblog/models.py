@@ -144,4 +144,4 @@ class JobLog(CoreModel):
         db_table = table_prefix + "tms_joblog"
         verbose_name = '执行日志'
         verbose_name_plural = verbose_name
-        ordering = ('run_time',)
+        ordering = ('create_time',)

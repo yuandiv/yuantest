@@ -74,24 +74,29 @@ def handle_actual(params, dut: Remote, step):
         jsonpath(params, '$..datetime_format')) else True
     duplicate_check = jsonpath(params, '$..duplicate_check')[
         0] if jsonpath(params, '$..duplicate_check') else False
+    proto_inbind = jsonpath(params, '$..proto_inbind')[
+        0] if jsonpath(params, '$..proto_inbind') else True
+    packet_inbind = jsonpath(params, '$..packet_inbind')[
+        0] if jsonpath(params, '$..packet_inbind') else True
     
-    # 格式化 $pcap 字符串
-    pcap = Path(pcap).stem
-    pcap = pcap.lower() if (pcap_lowercase) else pcap
-    pcap = pcap.upper() if (pcap_uppercase) else pcap
+    
+    # 是否补全日期时间为两位整数
+    datetime_format = "02d" if (datetime_format) else "01d"
     
     # 格式化 $proto 字符串
-    proto = binding[0]['protocol']['label'] if binding[0].get('protocol') else ''
+    proto = binding[0]['protocol']['label'] if (proto_inbind and binding[0].get('protocol')) else Path(pcap).parent.stem
     proto = proto.lower() if (proto_lowercase) else proto
     proto = proto.upper() if (proto_uppercase) else proto
 
     # 格式化 $packet 字符串
-    packet = binding[0]['protocol']['label'] if binding[0].get('packet') else ''
+    packet = binding[0]['protocol']['label'] if (packet_inbind and binding[0].get('packet')) else Path(pcap).parent.stem
     packet = packet.lower() if (packet_lowercase) else packet
     packet = packet.upper() if (packet_uppercase) else packet
 
-    # 是否补全日期时间为两位整数
-    datetime_format = "02d" if (datetime_format) else "01d"
+    # 格式化 $pcap 字符串
+    pcap = Path(pcap).stem
+    pcap = pcap.lower() if (pcap_lowercase) else pcap
+    pcap = pcap.upper() if (pcap_uppercase) else pcap
 
     template = Template(deep_resource)
     deep_resource = template.substitute(

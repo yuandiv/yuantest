@@ -23,6 +23,8 @@ def start(job_id):
 
 def retry(job_id, job_execution_id, testcase_ids):
     """任务重试"""
+    update_job(job_id, status=Status.RUNNING.value, percentage=0,
+               run_time=datetime.now(), finished=None)
     run_task.delay(job_id, job_execution_id, testcase_ids)
 
 
@@ -47,26 +49,24 @@ def run_task(job_id, job_execution_id=None, testcase_ids=None):
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例
-        if(job_concurrency=='0'):
+        if (job_concurrency == '0'):
             tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
-                        testcase_id) for testcase_id in testcase_ids).apply_async()
+                                         testcase_id) for testcase_id in testcase_ids).apply_async()
+
             while not tasks.ready():
                 sleep(2)
                 # 统计执行完成的用例个数
                 completed = sum(result.ready() for result in tasks.results)
                 # 更新任务进度
-                percentage=(completed/len(testcase_ids))*100
+                percentage = (completed/len(testcase_ids))*100
                 update_job(job_id, percentage=percentage)
-                # 当所有任务完成时，跳出循环
-                if completed == len(testcase_ids):
-                    break
         else:
             for i, testcase_id in enumerate(testcase_ids):
-                 run_testcase(job_scene, job_params, job_execution_id,
-                        testcase_id)
-                 percentage = (i + 1) / len(testcase_ids) * 100
-                 update_job(job_id, percentage=percentage)
-        
+                run_testcase(job_scene, job_params, job_execution_id,
+                             testcase_id)
+                percentage = (i + 1) / len(testcase_ids) * 100
+                update_job(job_id, percentage=percentage)
+
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
                    finished=datetime.now())
@@ -86,7 +86,7 @@ def run_testcase(scene, params, job_execution_id, testcase_id):
     try:
         status = Status.RUNNING.value
         update_execution_case(job_execution_id, testcase_id,
-                              status=status, run_time=datetime.now())
+                              status=status, run_time=datetime.now(), finished=None)
         total_block, total_fail, total_pass = run_steps(
             scene, params, job_execution_id, testcase_id)
         status = Status.FAILED.value if (total_fail > 0) else status
@@ -128,21 +128,25 @@ def run_steps(scene, params, job_execution_id, testcase_id):
 
 
 @app.task(ignore_result=True)
-def init_execution(job_id: str, job_execution_id=None):
+def init_execution(job_id: str, job_execution_id=None, testcases=None):
     """初始化任务执行记录"""
-    job_execution = JobExecution.objects.create(
+    job_execution, created = JobExecution.objects.get_or_create(
         id=job_execution_id,
-        job_id=job_id,
-        run_time=datetime.now(),
-        status=Status.RUNNING.value
+        defaults={
+            "job_id":job_id,
+            "run_time":datetime.now(),
+            "status":Status.RUNNING.value
+        }
     )
     job = Job.objects.filter(id=job_id).first()
+    testcases = testcases if testcases else job.tcs.all()
     for testcase in job.tcs.all():
         init_execution_case(job, job_execution_id, testcase)
     return job_execution
 
+
 @app.task(ignore_result=True)
-def init_execution_case(job: Job, job_execution_id: str, testcase: JobLog):
+def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
     joblog_data = [{
         "testcase_id": testcase.id,
         "job_id": job.id,
@@ -185,4 +189,4 @@ def update_execution_case(job_execution_id: str, testcase_id, **kwargs):
 
 @signals.task_postrun.connect
 def task_postrun_handler(task_id=None, task=None, retval=None, state=None, *args, **kwargs):
-    print(task)
+    pass
