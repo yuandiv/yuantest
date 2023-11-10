@@ -50,7 +50,7 @@ import MdEditor from "@/components/MdEditor"
 // 历史信息展示组件
 import HistoryToolbar from "@/components/HistoryToolbar"
 // 自定义树选择组件
-import YTreeSelect from '@/components/YTreeSelect'
+import TreeSelect from '@/components/TreeSelect'
 // 对话框组件
 import YDialog from "@/components/YDialog"
 // 选择框组件
@@ -89,7 +89,7 @@ app.component('FileUpload', FileUpload)
 app.component('Editor', Editor)
 app.component('MdEditor', MdEditor)
 app.component('HistoryToolbar', HistoryToolbar)
-app.component('YTreeSelect', YTreeSelect)
+app.component('TreeSelect', TreeSelect)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)

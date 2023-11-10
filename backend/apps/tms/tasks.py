@@ -140,8 +140,8 @@ def init_execution(job_id: str, job_execution_id=None, testcases=None):
     )
     job = Job.objects.filter(id=job_id).first()
     testcases = testcases if testcases else job.tcs.all()
-    for testcase in job.tcs.all():
-        init_execution_case(job, job_execution_id, testcase)
+    for testcase in testcases:
+        init_execution_case(job, job_execution.id, testcase)
     return job_execution
 
 

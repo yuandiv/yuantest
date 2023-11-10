@@ -4,7 +4,7 @@
         :placeholder="placeholder" @visible-change="visibleChange" filterable clearable>
     </el-tree-select>
 </template>
-<script setup name="YTreeSelect">
+<script setup name="TreeSelect">
 
 const items = ref(undefined);
 const loading = ref(false);

@@ -110,7 +110,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="ChatDotSquare" @click="handleSampleDataLog(scope.row)"
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleSampleJobLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -126,12 +126,12 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-samp :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getSampleData"
-      :addMethod="addSampleData" :updateMethod="updateSampleData" @submited="submited" @close="open = false">
+    <au-samp :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getSampleJob" :addMethod="addSampleJob"
+      :updateMethod="updateSampleJob" @submited="submited" @close="open = false">
     </au-samp>
 
     <!-- 用例日志详情展示 -->
-    <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
+    <el-dialog title="分析日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
       <el-form :model="form" label-width="100px">
         <el-input :rows="15" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
           type="textarea" />
@@ -140,9 +140,9 @@
   </div>
 </template>
 
-<script setup name="SampleDataManager">
+<script setup name="SampleJobManager">
 import useUserStore from '@/store/modules/user'
-import { getSampleData, addSampleData, updateSampleData, listSampleData, delSampleData, startSampleData, stopSampleData } from "@/api/rms/sample/data";
+import { getSampleJob, addSampleJob, updateSampleJob, listSampleJob, delSampleJob, startSampleJob, stopSampleJob } from "@/api/rms/sample/job";
 import AuSamp from "./components/AuSamp"
 
 const router = useRouter();
@@ -193,10 +193,10 @@ const data = reactive({
 const { queryParams, form } = toRefs(data);
 
 
-/** 查询执行日志列表 */
+/** 查询分析日志列表 */
 function getList() {
   loading.value = true;
-  listSampleData(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listSampleJob(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       jobList.value = response.data;
       total.value = response.total;
@@ -241,33 +241,33 @@ function handleUpdate(row) {
   title.value = "修改样本";
 };
 
-/** 开始执行*/
+/** 开始分析*/
 function handleStart(row) {
   ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要开始执行"' + idsn.value + '"样本吗?')
+    .confirm('确认要开始分析"' + idsn.value + '"样本吗?')
     .then(function () {
       useUserStore().getInfo().then((res) => {
         row.executor = res.data.user.id
-        updateSampleData(row).then((res) => {
-          startSampleData(ids.value).then(() => {
+        updateSampleJob(row).then((res) => {
+          startSampleJob(ids.value).then(() => {
             getList();
-            proxy.$modal.msgSuccess("样本开始执行");
+            proxy.$modal.msgSuccess("样本开始分析");
           });
         })
       })
     });
 };
 
-/** 停止执行*/
+/** 停止分析*/
 function handleStop(row) {
   ids.value = [row.id] || ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
-    .confirm('确认要停止执行"' + idsn.value + '"样本吗?')
+    .confirm('确认要停止分析"' + idsn.value + '"样本吗?')
     .then(function () {
-      stopSampleData(ids.value).then((res) => {
+      stopSampleJob(ids.value).then((res) => {
         getList();
         proxy.$modal.msgSuccess(res.msg);
       });
@@ -281,7 +281,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除定时样本名称为"' + idsn.value + '"的数据项?')
     .then(function () {
-      return delSampleData(ids.value);
+      return delSampleJob(ids.value);
     }).then(() => {
       proxy.$modal.msgSuccess("删除成功");
       getList();
@@ -301,7 +301,7 @@ function handleHistory(row) {
 };
 
 /** 详细日志按钮操作 */
-function handleSampleDataLog(row) {
+function handleSampleJobLog(row) {
   openLog.value = true;
   form.value = row;
 }
