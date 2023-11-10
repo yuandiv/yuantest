@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework import serializers
-from apps.rms.models import SampleData,SampleFile
+from apps.rms.models import SampleJob,SampleFile
 from core.serializers import CustomModelSerializer
 
 
-class SampleDataSerializer(CustomModelSerializer):
+class SampleJobSerializer(CustomModelSerializer):
 
     class Meta:
-        model = SampleData
+        model = SampleJob
         fields = "__all__"
 
 class SampleFileSerializer(CustomModelSerializer):

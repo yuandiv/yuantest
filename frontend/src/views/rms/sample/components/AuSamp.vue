@@ -9,7 +9,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="样本类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择样本类型" :options="rms_sample_type" @change="handleTypeChange" />
+            <y-select v-model="form.type" placeholder="请选择样本类型" :options="rms_sample_type" />
           </el-form-item>
         </el-col>
       </el-row>

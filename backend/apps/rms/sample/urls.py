@@ -5,10 +5,12 @@ from django.urls import path
 from apps.rms.sample.views import *
 
 router = routers.SimpleRouter()
-router.register(r'data', SampleDataViewSet)
+router.register(r'job', SampleJobViewSet)
 router.register(r'file', SampleFileViewSet)
 
 urlpatterns = [
+    path('start', SampleJobViewSet.as_view({'put': 'start'})),
+    path('stop', SampleJobViewSet.as_view({'put': 'stop'})),
     path('download',SampleFileViewSet.as_view({'post': 'download'})),
 ]
 urlpatterns += router.urls

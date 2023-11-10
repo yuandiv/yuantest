@@ -130,7 +130,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip v-if="scope.row.type === '1'" content="日志" placement="top">
-            <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -337,7 +337,7 @@ function handleHistory(row) {
 };
 
 /** 详细日志按钮操作 */
-function handleJobLog(row) {
+function handleLog(row) {
   openLog.value = true;
   form.value = row;
 }

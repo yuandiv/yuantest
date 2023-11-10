@@ -13,7 +13,8 @@ def media_file_name(instance, filename):
     basename, ext = os.path.splitext(filename)
     return os.path.join('files', h[0:1], h[1:2], h + ext.lower())
 
-class SampleData(CoreModel):
+class SampleJob(CoreModel):
+    """样本分析任务"""
     name = models.CharField(
         null=True,
         blank=True,
@@ -44,14 +45,20 @@ class SampleData(CoreModel):
         help_text="完成时间",
         verbose_name="完成时间"
     )
+    detail = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="详细日志"
+    )
     class Meta:
-        db_table = table_prefix + 'rms_sample_data'
-        verbose_name = '样本管理'
+        db_table = table_prefix + 'rms_sample_job'
+        verbose_name = '样本分析'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
 
 class SampleFile(CoreModel):
+    """样本文件"""
     name = models.CharField(
         null=True,
         blank=True,
@@ -73,14 +80,14 @@ class SampleFile(CoreModel):
         verbose_name="文件md5",
         help_text="文件md5"
     )
-    sample = models.ForeignKey(
+    job = models.ForeignKey(
         null=True,
         blank=True,
-        to='SampleData',
-        related_name="rms_sample_file",
+        to='SampleJob',
+        related_name="sample_file_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="协议名称"
+        verbose_name="样本名称"
     )
 
     def save(self, *args, **kwargs):
@@ -92,7 +99,7 @@ class SampleFile(CoreModel):
         super(SampleFile, self).save(*args, **kwargs)
 
     class Meta:
-        db_table = table_prefix + 'system_sample_file'
+        db_table = table_prefix + 'rms_sample_file'
         verbose_name = '样本文件管理'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)

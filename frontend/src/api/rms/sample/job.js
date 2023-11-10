@@ -1,7 +1,7 @@
 import request from '@/utils/request'
-export const urlPrefix = '/rms/sample/data/'
+export const urlPrefix = '/rms/sample/job/'
 // 查询样本列表
-export function listSampleData(query) {
+export function listSampleJob(query) {
     return request({
         url: urlPrefix,
         method: 'get',
@@ -10,7 +10,7 @@ export function listSampleData(query) {
 }
 
 // 查询样本详细
-export function getSampleData(id) {
+export function getSampleJob(id) {
     return request({
         url: urlPrefix + `${id}/`,
         method: 'get',
@@ -18,7 +18,7 @@ export function getSampleData(id) {
 }
 
 // 新增定时样本
-export function addSampleData(data) {
+export function addSampleJob(data) {
     return request({
         url: urlPrefix,
         method: 'post',
@@ -27,7 +27,7 @@ export function addSampleData(data) {
 }
 
 // 删除定时样本
-export function delSampleData(id) {
+export function delSampleJob(id) {
     return request({
         url: urlPrefix + `${id}/`,
         method: 'delete'
@@ -35,7 +35,7 @@ export function delSampleData(id) {
 }
 
 // 修改定时样本
-export function updateSampleData(data) {
+export function updateSampleJob(data) {
     return request({
         url: urlPrefix + `${data.id}/`,
         method: 'put',
@@ -44,9 +44,9 @@ export function updateSampleData(data) {
 }
 
 // 启动样本分析，设置接口超时时间为36000000毫秒，10小时
-export function startSampleData(data) {
+export function startSampleJob(data) {
     return request({
-        url: urlPrefix + 'start',
+        url: urlPrefix + 'start/',
         method: 'put',
         data: data,
         timeout: 36000000
@@ -54,9 +54,9 @@ export function startSampleData(data) {
 }
 
 // 停止样本分析
-export function stopSampleData(data) {
+export function stopSampleJob(data) {
     return request({
-        url: urlPrefix + 'stop',
+        url: urlPrefix + 'stop/',
         method: 'put',
         data: data
     })

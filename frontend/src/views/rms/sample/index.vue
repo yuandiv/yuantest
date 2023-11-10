@@ -6,7 +6,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入样本名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="分析状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择分析状态" :options="sys_job_status" />
+        <y-select v-model="queryParams.status" placeholder="请选择分析状态" :options="tms_job_status" />
       </el-form-item>
       <el-form-item label="分析时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -69,7 +69,7 @@
       </el-table-column>
       <el-table-column label="分析状态" width="110" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_job_status" :value="scope.row.status" />
+          <dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="分析进度" width="250" align="center" v-if="columns[4].visible" sortable>
@@ -109,8 +109,12 @@
               v-hasPermi="['tms:job:stop']">
             </el-button>
           </el-tooltip>
+          <el-tooltip content="详情" placement="top">
+            <el-button link type="primary" icon="KnifeFork" @click="handleDetail(scope.row)"
+              v-hasPermi="['tms:job:log']"></el-button>
+          </el-tooltip>
           <el-tooltip content="日志" placement="top">
-            <el-button link type="primary" icon="ChatDotSquare" @click="handleSampleJobLog(scope.row)"
+            <el-button link type="primary" icon="ChatDotSquare" @click="handleLog(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -148,8 +152,8 @@ import AuSamp from "./components/AuSamp"
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_job_status, rms_sample_type } = proxy.useDict(
-  "sys_job_status",
+const { tms_job_status, rms_sample_type } = proxy.useDict(
+  "tms_job_status",
   "rms_sample_type"
 );
 
@@ -301,7 +305,7 @@ function handleHistory(row) {
 };
 
 /** 详细日志按钮操作 */
-function handleSampleJobLog(row) {
+function handleLog(row) {
   openLog.value = true;
   form.value = row;
 }
