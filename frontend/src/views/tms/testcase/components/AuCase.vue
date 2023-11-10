@@ -69,7 +69,7 @@
         <el-row>
           <el-col>
             <el-form-item label="操作步骤" prop="steps" style="font-weight:bold">
-              <steps :type="form.type" :module='form.module' :steps="form.steps" />
+              <steps :loading="loading" :type="form.type" :module='form.module' :steps="form.steps" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -118,6 +118,8 @@ const { proxy } = getCurrentInstance();
 const { sys_yes_no, tms_tc_level, sys_normal_disable, tms_tc_type, tms_tc_stage, } = proxy.useDict("sys_yes_no", "tms_tc_level", "sys_normal_disable", "tms_tc_type", "tms_tc_stage");
 
 const emit = defineEmits(['submited', 'close'])
+
+const loading = ref(false)
 
 const data = reactive({
   form: {},
@@ -182,12 +184,14 @@ function changeModuleOptions(val) {
 function open() {
   switch (props.operate) {
     case "update":
+      loading.value = true
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
         form.value.params = JSON.stringify(form.value.params) == '{}' ? undefined : form.value.params
         queryParams.value.product = form.value.product;
         queryParams.value.protocol = form.value.protocol;
         queryParams.value.packet = form.value.packet;
+        loading.value = false;
       });
       break;
     default:

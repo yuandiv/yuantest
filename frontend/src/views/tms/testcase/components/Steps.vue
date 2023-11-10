@@ -1,5 +1,5 @@
 <template>
-    <el-table :data="props.steps" border style="width: 100%">
+    <el-table v-loading="props.loading" :data="props.steps" border style="width: 100%">
         <el-table-column prop="id" label="编号" width="60" />
         <el-table-column label="步骤" align="center" prop="step" :show-overflow-tooltip="true">
             <template #default="scope">
@@ -65,6 +65,7 @@ const props = defineProps({
     steps: {},
     type: undefined,
     module: undefined,
+    loading: false,
 })
 
 /** 步骤详细对话框事件 */
