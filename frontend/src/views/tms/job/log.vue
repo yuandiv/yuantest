@@ -41,7 +41,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Bicycle" @click="handleRetry" v-hasPermi="['tms:job:start']"
-          :disabled="selectedRetry.length === 0">重试
+          :disabled="selectedTestCases.length === 0">重试
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -215,7 +215,7 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const selected = ref([]);
-const selectedRetry = ref([])
+const selectedTestCases = ref([])
 
 // 列显隐信息
 const columns = ref([
@@ -286,7 +286,7 @@ function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
   selected.value = selection.map((item) => item);
-  selectedRetry.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
+  selectedTestCases.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
 }
 
 /**执行用例操作 */
@@ -306,7 +306,7 @@ function handleAnalysis(row) {
 /**开始重试操作 */
 function handleRetry() {
   proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
-    retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_retry": selectedRetry.value }).then(() => {
+    retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedTestCases.value }).then(() => {
       getList();
       proxy.$modal.msgSuccess("开始重试任务")
     })

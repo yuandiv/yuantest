@@ -54,9 +54,9 @@ export function startJob(data) {
 }
 
 // 启动重试任务
-export function retryJob(data) {
+export function retryJob(id, data) {
   return request({
-    url: urlPrefix + 'retry/',
+    url: urlPrefix + `${id}/retry/`,
     method: 'put',
     data: data
   })
