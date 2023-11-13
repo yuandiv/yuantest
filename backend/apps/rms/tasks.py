@@ -43,10 +43,10 @@ def run_task(job_id):
     
 @app.task(ignore_result=True)
 def run_analysis(sample_file: str, **kwargs):
-    packets = rdpcap(sample_file.url)
-    for packet in packets:
-        data = PcapDecode().ether_decode(packet)
-        print(data)
+    packets = collections.OrderedDict()
+    for i, p in enumerate(rdpcap(sample_file.url)):
+        packets[i] = PcapDecode().ether_decode(p)
+    return packets
 
 @app.task(ignore_result=True)
 def update_job(job_id: str, **kwargs):
