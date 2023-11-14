@@ -30,7 +30,7 @@
         <!--对象列表-->
         <el-table v-loading="loading" :data="jobExecutionList" @selection-change="handleSelectionChange" border>
             <el-table-column type="selection" width="55" align="center" />
-            <el-table-column label="序号" width="100" align="center" type="index">
+            <el-table-column label="序号" width="80" align="center" type="index">
                 <template #default="scope">
                     {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
                 </template>
@@ -38,28 +38,37 @@
             <el-table-column label="执行编号" align="center" prop="id" width="300" v-if="columns[0].visible" sortable
                 :show-overflow-tooltip="true">
                 <template #default="scope">
-                    <router-link :to="'/tms/job-log/index?job=' + scope.row.job + '&job_execution=' + scope.row.id"
+                    <router-link :to="'/tms/job-info/index?job=' + scope.row.job + '&job_execution=' + scope.row.id"
                         class="link-type">
                         <span>{{ scope.row.id }}</span>
                     </router-link>
                 </template>
             </el-table-column>
-            <el-table-column label="执行状态" align="center" prop="status" width="100" v-if="columns[1].visible" sortable>
+            <el-table-column label="执行名称" align="center" prop="name" v-if="columns[1].visible" sortable
+                :show-overflow-tooltip="true">
+                <template #default="scope">
+                    <router-link :to="'/tms/job-info/index?job=' + scope.row.job + '&job_execution=' + scope.row.id"
+                        class="link-type">
+                        <span>{{ scope.row.name }}</span>
+                    </router-link>
+                </template>
+            </el-table-column>
+            <el-table-column label="执行状态" align="center" prop="status" width="110" v-if="columns[2].visible" sortable>
                 <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="开始时间" align="center" prop="run_time" v-if="columns[2].visible" sortable>
+            <el-table-column label="开始时间" align="center" prop="run_time" width="180" v-if="columns[3].visible" sortable>
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.run_time) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="结束时间" align="center" prop="finished" v-if="columns[3].visible" sortable>
+            <el-table-column label="结束时间" align="center" prop="finished" width="180" v-if="columns[4].visible" sortable>
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.finished) }}</span>
                 </template>
             </el-table-column>
-            <el-table-column label="执行耗时(秒)" align="center" v-if="columns[4].visible" sortable>
+            <el-table-column label="执行耗时(秒)" align="center" width="150" v-if="columns[5].visible" sortable>
                 <template #default="scope">
                     <span>{{ ((new Date(scope.row.finished ? scope.row.finished : Date.now()) - new Date(scope.row.run_time
                         ?
@@ -69,6 +78,11 @@
             </el-table-column>
             <el-table-column label="操作" fixed="right" align="center" width="80">
                 <template #default="scope">
+                    <el-tooltip content="统计" placement="top">
+                        <el-button link type="primary" icon="PieChart" @click="handleStatistical(scope.row)"
+                            v-hasPermi="['tms:job:log']">
+                        </el-button>
+                    </el-tooltip>
                     <el-tooltip content="删除" placement="top">
                         <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
                             v-hasPermi="['tms:job:delete']"></el-button>
@@ -80,12 +94,15 @@
         <!--列表分页-->
         <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
             @pagination="getList" />
+        <!-- 添加或修改对话框 -->
+        <statistic title="统计信息" :id="id" v-model="openStatistic" @close="openStatistic = false">
+        </statistic>
     </div>
 </template>
 
 <script setup name="JobExecution">
-
-import { listExecutionJob, delExecutionJob } from "@/api/tms/job/execution";
+import Statistic from "./components/Statistic"
+import { listExecutionJob, delExecutionJob } from "@/api/tms/jobexecution";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -101,15 +118,17 @@ const showSearch = ref(false);
 const single = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);
+const openStatistic = ref(false);
 const jobExecutionList = ref([]);
 
 // 列显隐信息
 const columns = ref([
     { key: 0, label: `执行编号`, visible: true },
-    { key: 1, label: `执行状态`, visible: true },
-    { key: 2, label: `开始时间`, visible: true },
-    { key: 3, label: `结束时间`, visible: true },
-    { key: 4, label: `执行耗时`, visible: true },
+    { key: 1, label: `执行名称`, visible: true },
+    { key: 2, label: `执行状态`, visible: true },
+    { key: 3, label: `开始时间`, visible: true },
+    { key: 4, label: `结束时间`, visible: true },
+    { key: 5, label: `执行耗时`, visible: true },
 ]);
 
 const data = reactive({
@@ -122,7 +141,7 @@ const data = reactive({
     },
 });
 
-const { queryParams } = toRefs(data);
+const { queryParams, form } = toRefs(data);
 
 /** 查询执行日志列表 */
 function getList() {
@@ -160,6 +179,13 @@ function handleSelectionChange(selection) {
     single.value = selection.length != 1;
     multiple.value = !selection.length;
 };
+
+/** 统计信息按钮操作 */
+function handleStatistical(row) {
+    id.value = row.id
+    openStatistic.value = true;
+    form.value = row;
+}
 
 /** 删除按钮操作 */
 function handleDelete(row) {

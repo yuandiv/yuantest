@@ -98,7 +98,7 @@ function handleJobLog(row) {
     form.value = row;
 }
 
-/** 获取历史结果 */
+/** 获取执行结果 */
 function getList() {
     loading.value = true;
     queryParams.value.testcase = props.id

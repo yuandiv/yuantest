@@ -219,7 +219,7 @@
 
 <script setup name="TestCaseInfo">
 import { getTestCase, getHistory, updateTestCase, delTestCase } from "@/api/tms/testcase";
-import { listJobLog } from "@/api/tms/job/log";
+import { listJobLog } from "@/api/tms/joblog";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
 

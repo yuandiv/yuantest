@@ -17,6 +17,22 @@ export function getExecutionJob(id) {
     });
 }
 
+// 获取定时任务执行结果
+export function getExecutionJobStatistic(id) {
+    return request({
+        url: `/tms/jobexecution/${id}/statistic/`,
+        method: 'get'
+    });
+}
+
+// 查询定时任务执行通过率
+export function getExecutionJobPassRate(id) {
+    return request({
+        url: `/tms/jobexecution/${id}/passrate/`,
+        method: 'get',
+    });
+}
+
 // 修改定时任务执行信息
 export function updateExecutionJob(data) {
     return request({

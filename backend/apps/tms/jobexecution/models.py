@@ -27,6 +27,11 @@ class JobExecution(CoreModel):
         verbose_name="所属任务",
         help_text="所属任务",
     )
+    name = models.CharField(
+        null=True,
+        blank=True,
+        verbose_name="执行名称"
+    )
 
     run_time = models.DateTimeField(
         db_index=True,

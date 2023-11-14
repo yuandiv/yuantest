@@ -59,7 +59,7 @@
       <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="'/tms/job-log/index?job=' + scope.row.id + '&job_execution=' + scope.row.job_execution"
+          <router-link :to="'/tms/job-info/index?job=' + scope.row.id + '&job_execution=' + scope.row.job_execution"
             class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>

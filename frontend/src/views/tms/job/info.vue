@@ -134,7 +134,7 @@
             <el-button link type="primary" icon="CaretRight" @click="handleRun(scope.row)" v-hasPermi="['tms:job:start']">
             </el-button>
           </el-tooltip>
-          <el-tooltip content="历史结果" placement="top">
+          <el-tooltip content="执行结果" placement="top">
             <el-button link type="primary" icon="ChatLineSquare" @click="handleHistory(scope.row)"
               v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
@@ -181,13 +181,13 @@
 
 <script setup name="JobLog">
 import { updateJob, retryJob } from "@/api/tms/job";
-import { listExecutionJob, updateExecutionJob } from "@/api/tms/job/execution";
+import { listExecutionJob, updateExecutionJob } from "@/api/tms/jobexecution";
 import {
   getJobLog,
   listJobLog,
   delJobLog,
   updateJobLog
-} from "@/api/tms/job/log";
+} from "@/api/tms/joblog";
 import Manual from "./components/Manual";
 import History from "./components/History";
 import Analysis from "./components/Analysis";

@@ -6,7 +6,7 @@
 
 <script setup name="Statistic">
 import * as echarts from 'echarts';
-import { getJobLogResult } from "@/api/tms/job/log";
+import { getExecutionJobStatistic } from "@/api/tms/jobexecution";
 
 const { proxy } = getCurrentInstance();
 
@@ -30,7 +30,7 @@ const props = defineProps({
 
 /** 打开对话框事件 */
 function open() {
-    getJobLogResult(props.id).then((res) => {
+    getExecutionJobStatistic(props.id).then((res) => {
         casesData.value = res.data;
     }).then(() => {
         initChart();

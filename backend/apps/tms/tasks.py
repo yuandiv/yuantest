@@ -130,15 +130,16 @@ def run_steps(scene, params, job_execution_id, testcase_id):
 @app.task(ignore_result=True)
 def init_execution(job_id: str, job_execution_id=None, testcases=None):
     """初始化任务执行记录"""
+    job = Job.objects.filter(id=job_id).first()
     job_execution, created = JobExecution.objects.get_or_create(
         id=job_execution_id,
         defaults={
+            "name":job.name,
             "job_id":job_id,
             "run_time":datetime.now(),
             "status":Status.RUNNING.value
         }
     )
-    job = Job.objects.filter(id=job_id).first()
     testcases = testcases if testcases else job.tcs.all()
     for testcase in testcases:
         init_execution_case(job, job_execution.id, testcase)
