@@ -9,7 +9,7 @@
           </div>
           <div v-else>{{ title }}</div>
         </slot>
-        <div class="full-screen" @click="fullscreen = !fullscreen">
+        <div class="full-screen" @click="toggleFullscreen">
           <el-icon v-if="fullscreen">
             <Minus />
           </el-icon>
@@ -30,8 +30,11 @@
 
 <script setup name="YDialog">
 
-const fullscreen = ref(false);
+const { proxy } = getCurrentInstance();
 
+const emit = defineEmits(['fullscreenChange'])
+
+const fullscreen = ref(false);
 const props = defineProps({
 
   title: { type: String, default: "Dialog" },
@@ -41,6 +44,11 @@ const props = defineProps({
   historys: { type: Array, default: [] },
   command: { type: Function, default: undefined },
 })
+
+function toggleFullscreen() {
+  fullscreen.value = !fullscreen.value;
+  proxy.$emit('fullscreenChange', fullscreen.value);
+}
 
 </script>
 

@@ -117,8 +117,9 @@ class JobLog(CoreModel):
         verbose_name="结束时间"
     )
     analysis = models.CharField(
+        null=True,
+        blank=True,
         max_length=50,
-        default='0',
         verbose_name="分析结论",
         help_text="分析结论"
     )

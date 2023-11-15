@@ -108,6 +108,10 @@ function submit() {
     form.value.status = (fail > 0) ? '4' : form.value.status
     form.value.status = (block > 0) ? '5' : form.value.status
 
+    if (form.value.status != '3') {
+      form.value.analysis = '0'
+    }
+
     // 获取用例执行完成时间
     form.value.finished = new Date(+new Date() + 8 * 3600 * 1000).toISOString()
 

@@ -25,34 +25,35 @@ class TestCaseImportResouces(CustomerModelResource):
     binding = Field(attribute='binding', column_name='绑定信息')
 
     def import_row(self, row, instance, **kwargs):
-        step = [i for i in row['steps'].split('\n') if(i != '')]
-        exp = [i for i in row['预期结果'].split('\n') if(i != '')]
-        rule = [i for i in row['样本规则'].split('\n') if(i != '')] if row['样本规则'] else None
-        pcap = [i for i in row['样本数据'].split('\n') if(i != '')] if row['样本数据'] else None
-        binding = [i for i in row['绑定信息'].split('\n') if(i != '')] if row['绑定信息'] else None
-        step_info = []
-        for i in range(0,len(step)):
-            item = {'id': i+1, 'step': re.sub('^\d+.','',step[i]), 'exp': re.sub('^\d+.','',exp[i])}
-            if(rule):
-                item['rule'] = re.sub('^\d+.','',rule[i])
-            if(pcap):
-                item['pcap'] = re.sub('^\d+.','',pcap[i])
-            if(binding):
-                curr_binding = json.loads(re.sub('^\d+.','',binding[i]).replace("'",'"'))
-                if(row['type']=='11'):
-                    queryset = PacketField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],packet__name=curr_binding['packet'])
-                    item['binding'] = PacketFieldBindingSerializer(queryset, many=True).data
-                else:
-                    queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
-                    item['binding'] = ProtocolFieldBindingSerializer(queryset, many=True).data
-            step_info.append(item)
-        # widgets采用json.loads()方法以字符串形式加载该字段内容
-        row['steps'] = json.dumps(step_info)
-        row.pop('预期结果')
-        row.pop('样本数据')
-        row.pop('样本规则')
-        row.pop('绑定信息')
-        return super().import_row(row, instance, **kwargs)
+        if(row.get('steps')):
+            step = [i for i in row['steps'].split('\n') if(i != '')]
+            exp = [i for i in row['预期结果'].split('\n') if(i != '')]
+            rule = [i for i in row['样本规则'].split('\n') if(i != '')] if row['样本规则'] else None
+            pcap = [i for i in row['样本数据'].split('\n') if(i != '')] if row['样本数据'] else None
+            binding = [i for i in row['绑定信息'].split('\n') if(i != '')] if row['绑定信息'] else None
+            step_info = []
+            for i in range(0,len(step)):
+                item = {'id': i+1, 'step': re.sub('^\d+.','',step[i]), 'exp': re.sub('^\d+.','',exp[i])}
+                if(rule):
+                    item['rule'] = re.sub('^\d+.','',rule[i])
+                if(pcap):
+                    item['pcap'] = re.sub('^\d+.','',pcap[i])
+                if(binding):
+                    curr_binding = json.loads(re.sub('^\d+.','',binding[i]).replace("'",'"'))
+                    if(row['type']=='11'):
+                        queryset = PacketField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],packet__name=curr_binding['packet'])
+                        item['binding'] = PacketFieldBindingSerializer(queryset, many=True).data
+                    else:
+                        queryset = ProtocolField.objects.filter(name=curr_binding['field'],product__name=curr_binding['product'],protocol__name=curr_binding['protocol'])
+                        item['binding'] = ProtocolFieldBindingSerializer(queryset, many=True).data
+                step_info.append(item)
+            # widgets采用json.loads()方法以字符串形式加载该字段内容
+            row['steps'] = json.dumps(step_info)
+            row.pop('预期结果')
+            row.pop('样本数据')
+            row.pop('样本规则')
+            row.pop('绑定信息')
+            return super().import_row(row, instance, **kwargs)
 
     class Meta:
         model = TestCase

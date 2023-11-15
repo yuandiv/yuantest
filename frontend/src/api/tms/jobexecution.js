@@ -18,18 +18,10 @@ export function getExecutionJob(id) {
 }
 
 // 获取定时任务执行结果
-export function getExecutionJobStatistic(id) {
+export function getExecutionJobResult(id) {
     return request({
-        url: `/tms/jobexecution/${id}/statistic/`,
+        url: `/tms/jobexecution/${id}/result/`,
         method: 'get'
-    });
-}
-
-// 查询定时任务执行通过率
-export function getExecutionJobPassRate(id) {
-    return request({
-        url: `/tms/jobexecution/${id}/passrate/`,
-        method: 'get',
     });
 }
 

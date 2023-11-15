@@ -1,52 +1,223 @@
 <template>
-    <y-dialog @open="open" width="1000px" append-to-body>
-        <div ref="cases" :class="className" :style="{ height: height, width: width }"></div>
+    <y-dialog @open="open" @fullscreenChange="fullscreenChange" width="1000px" append-to-body>
+        <el-row :gutter="32">
+            <el-col :xs="24" :sm="24" :lg="8">
+                <div ref="caseContainer" style="height: 300px; width: 100%;"></div>
+            </el-col>
+            <el-col :xs="24" :sm="24" :lg="8">
+                <div ref="stepContainer" style="height: 300px; width: 100%;"></div>
+            </el-col>
+            <el-col :xs="24" :sm="24" :lg="8">
+                <div ref="analysisContainer" style="height: 300px; width: 100%;"></div>
+            </el-col>
+        </el-row>
+        <el-row style="padding:16px 16px 0;margin-bottom:32px;">
+            <div ref="resultContainer" style="height: 300px; width: 100%;"></div>
+        </el-row>
     </y-dialog>
 </template>
-
+  
 <script setup name="Statistic">
+
 import * as echarts from 'echarts';
-import { getExecutionJobStatistic } from "@/api/tms/jobexecution";
+import { getExecutionJobResult } from "@/api/tms/jobexecution";
 
 const { proxy } = getCurrentInstance();
 
-const casesData = ref([])
+var resultChat = null;
+const resultData = ref([]);
 
 const props = defineProps({
     id: { type: String, default: "" },
-    className: {
-        type: String,
-        default: 'chart'
-    },
-    width: {
-        type: String,
-        default: '100%'
-    },
-    height: {
-        type: String,
-        default: '300px'
-    }
 });
+
 
 /** 打开对话框事件 */
 function open() {
-    getExecutionJobStatistic(props.id).then((res) => {
-        casesData.value = res.data;
+    getExecutionJobResult(props.id).then((res) => {
+        resultData.value = res.data;
     }).then(() => {
-        initChart();
-    });
+        console.log()
+        initCaseChart(resultData.value);
+        initStepChart();
+        initAnalysisChart();
+        initResultChart();
+    })
 }
 
-function initChart() {
-    var chart = echarts.init(proxy.$refs.cases)
-    chart.setOption({
+/** 添加/修改对象后触发事件 */
+function fullscreenChange() {
+    if (resultChat) {
+        resultChat.dispose();
+    }
+    getExecutionJobResult(props.id).then((res) => {
+        resultData.value = res.data;
+    }).then(() => {
+        initResultChart();
+    })
+}
+
+
+/** 初始化分析统计数据 */
+function initAnalysisChart() {
+    var analysisChat = echarts.init(proxy.$refs.analysisContainer)
+    analysisChat.setOption({
+        title: {
+            text: '分析统计',
+            subtext: resultData.value['analysis']['summary'],
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'item'
+        },
+        toolbox: {
+            show: true,
+            feature: {
+                mark: { show: true },
+                dataView: { show: true, readOnly: false },
+                restore: { show: true },
+                saveAsImage: { show: true }
+            }
+        },
+        legend: {
+            show: false
+        },
+        series: [
+            {
+                name: '分析状态',
+                type: 'pie',
+                radius: '50%',
+                data: [
+                    { value: resultData.value['analysis']['todo'], name: '待分析' },
+                    { value: resultData.value['analysis']['env'], name: '环境问题' },
+                    { value: resultData.value['analysis']['case'], name: '用例问题' },
+                    { value: resultData.value['analysis']['script'], name: '脚本问题' },
+                    { value: resultData.value['analysis']['bug'], name: '产品缺陷' }
+                ],
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        ]
+    })
+};
+
+/** 初始化分析统计数据 */
+function initCaseChart() {
+    var caseChat = echarts.init(proxy.$refs.caseContainer)
+    caseChat.setOption({
+        title: {
+            text: '用例统计',
+            subtext: resultData.value['cases']['summary'],
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'item'
+        },
+        toolbox: {
+            show: true,
+            feature: {
+                mark: { show: true },
+                dataView: { show: true, readOnly: false },
+                restore: { show: true },
+                saveAsImage: { show: true }
+            }
+        },
+        legend: {
+            show: false
+        },
+        series: [
+            {
+                name: '执行状态',
+                type: 'pie',
+                radius: '50%',
+                data: [
+                    { value: resultData.value['cases']['norun'], name: '未执行' },
+                    { value: resultData.value['cases']['pass'], name: '成功' },
+                    { value: resultData.value['cases']['block'], name: '阻塞' },
+                    { value: resultData.value['cases']['fail'], name: '失败' },
+                    { value: resultData.value['cases']['running'], name: '执行中' },
+                ],
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        ]
+    })
+};
+
+/** 初始化分析统计数据 */
+function initStepChart() {
+    var stepChat = echarts.init(proxy.$refs.stepContainer)
+    stepChat.setOption({
+        title: {
+            text: '步骤统计',
+            subtext: resultData.value['steps']['summary'],
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'item'
+        },
+        toolbox: {
+            show: true,
+            feature: {
+                mark: { show: true },
+                dataView: { show: true, readOnly: false },
+                restore: { show: true },
+                saveAsImage: { show: true }
+            }
+        },
+        legend: {
+            show: false
+        },
+        series: [
+            {
+                name: '执行状态',
+                type: 'pie',
+                radius: '50%',
+                data: [
+                    { value: resultData.value['steps']['norun'], name: '未执行' },
+                    { value: resultData.value['steps']['pass'], name: '成功' },
+                    { value: resultData.value['steps']['block'], name: '阻塞' },
+                    { value: resultData.value['steps']['fail'], name: '失败' },
+                ],
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        ]
+    })
+};
+
+/** 初始化测试用例执行结果数据 */
+function initResultChart() {
+    resultChat = echarts.init(proxy.$refs.resultContainer)
+    resultChat.setOption({
+        title: {
+            text: '执行结果',
+            left: 'center'
+        },
         tooltip: {
             trigger: 'axis',
             axisPointer: {
                 type: 'shadow'
             }
         },
-        legend: {},
+        legend: {
+            left: 'left'
+        },
         toolbox: {
             show: true,
             feature: {
@@ -66,7 +237,7 @@ function initChart() {
         xAxis: [
             {
                 type: 'category',
-                data: casesData.value['testcase'],
+                data: resultData.value['testcase'],
                 axisLabel: {
                     show: false
                 }
@@ -85,7 +256,7 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: casesData.value['pass'],
+                data: resultData.value['pass'],
                 itemStyle: {
                     color: 'green'
                 }
@@ -97,7 +268,7 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: casesData.value['fail'],
+                data: resultData.value['fail'],
                 itemStyle: {
                     color: 'red'
                 }
@@ -109,7 +280,7 @@ function initChart() {
                 emphasis: {
                     focus: 'series'
                 },
-                data: casesData.value['block'],
+                data: resultData.value['block'],
                 itemStyle: {
                     color: 'orange'
                 }

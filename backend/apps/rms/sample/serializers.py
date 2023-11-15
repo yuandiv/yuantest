@@ -23,7 +23,7 @@ class SampleFileSerializer(CustomModelSerializer):
         fields = "__all__"
 
     def create(self, validated_data):
-        validated_data['sample_id'] = self.request.query_params.get('sample')
+        validated_data['job_id'] = self.request.query_params.get('job')
         validated_data['name'] = str(self.initial_data.get('file'))
         validated_data['url'] = self.initial_data.get('file')
         validated_data['size'] = self.initial_data.get('file').size
