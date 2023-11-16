@@ -18,7 +18,7 @@
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
-              :props="{ value: 'id', label: 'name ', children: 'children' }" @change="changeModuleOptions" />
+              :props="{ value: 'id', label: 'name', children: 'children' }" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
       </el-row>

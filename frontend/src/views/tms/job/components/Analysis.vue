@@ -1,6 +1,6 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
-        <el-table :data="props.data" border style="width: 100%">
+        <el-table :data="props.data" border style="width: 100%" row-key="id">
             <el-table-column type="expand">
                 <template #default="props">
                     <div m="4">
@@ -18,13 +18,13 @@
                                     <dict-tag :options="tms_tc_result" :value="scope.row.result" />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="结果分析" prop="analysis">
+                            <el-table-column label="结果分析" prop="analysis" align="center">
                                 <template #default="scope">
                                     <y-select v-model="scope.row.analysis" placeholder="请选择问题类型"
                                         :options="tms_tc_analysis" />
                                 </template>
                             </el-table-column>
-                            <el-table-column label="备注" prop="remark">
+                            <el-table-column label="备注" prop="remark" align="center">
                                 <template #default="scope">
                                     <el-input type="textarea" v-model="scope.row.remark"></el-input>
                                 </template>
@@ -34,19 +34,19 @@
                 </template>
             </el-table-column>
             <el-table-column label="序号" width="100" align="center" type="index" />
-            <el-table-column prop="number" label="用例编号" :show-overflow-tooltip="true" />
-            <el-table-column prop="name" label="用例名称" :show-overflow-tooltip="true" />
-            <el-table-column prop="status" label="执行结果" width="100">
+            <el-table-column label="用例编号" prop="number" align="center" :show-overflow-tooltip="true" />
+            <el-table-column label="用例名称" prop="name" align="center" :show-overflow-tooltip="true" />
+            <el-table-column label="执行结果" prop="status" align="center" width="100">
                 <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column prop="analysis" label="结果分析">
+            <el-table-column label="结果分析" prop="analysis" align="center">
                 <template #default="scope">
                     <y-select v-model="scope.row.analysis" placeholder="请选择问题类型" :options="tms_tc_analysis" />
                 </template>
             </el-table-column>
-            <el-table-column prop="remark" label="备注">
+            <el-table-column label="备注" prop="remark" align="center">
                 <template #default="scope">
                     <el-input type="textarea" v-model="scope.row.remark"></el-input>
                 </template>

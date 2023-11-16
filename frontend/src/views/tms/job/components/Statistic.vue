@@ -1,18 +1,23 @@
 <template>
     <y-dialog @open="open" @close="close" @fullscreenChange="fullscreenChange" width="1000px" append-to-body>
         <el-row :gutter="32">
-            <el-col :xs="24" :sm="24" :lg="8">
-                <div ref="caseContainer" style="height: 300px; width: 100%;"></div>
+            <el-col :xs="24" :sm="24" :lg="12">
+                <div ref="caseContainer" style="height: 100%; min-height: 300px; width: 100%;"></div>
             </el-col>
-            <el-col :xs="24" :sm="24" :lg="8">
-                <div ref="stepContainer" style="height: 300px; width: 100%;"></div>
-            </el-col>
-            <el-col :xs="24" :sm="24" :lg="8">
-                <div ref="analysisContainer" style="height: 300px; width: 100%;"></div>
+            <el-col :xs="24" :sm="24" :lg="12">
+                <div ref="caseAnalysisContainer" style="height: 100%; min-height: 300px; width: 100%;"></div>
             </el-col>
         </el-row>
-        <el-row style="padding:16px 16px 0;margin-bottom:32px;">
-            <div ref="resultContainer" style="height: 300px; width: 100%;"></div>
+        <el-row :gutter="32">
+            <el-col :xs="24" :sm="24" :lg="12">
+                <div ref="stepContainer" style="height: 100%; min-height: 300px; width: 100%;"></div>
+            </el-col>
+            <el-col :xs="24" :sm="24" :lg="12">
+                <div ref="stepAnalysisContainer" style="height: 100%; min-height: 300px; width: 100%;"></div>
+            </el-col>
+        </el-row>
+        <el-row>
+            <div ref="resultContainer" style="height: 100%; min-height: 300px; width: 100%;"></div>
         </el-row>
     </y-dialog>
 </template>
@@ -26,7 +31,8 @@ const { proxy } = getCurrentInstance();
 
 var caseChat = null;
 var stepChat = null;
-var analysisChat = null;
+var caseAnalysisChat = null;
+var stepAnalysisChat = null;
 var resultChat = null;
 const resultData = ref([]);
 
@@ -42,7 +48,8 @@ function open() {
     }).then(() => {
         initCaseChart();
         initStepChart();
-        initAnalysisChart();
+        initCaseAnalysisChat();
+        initStepAnalysisChat();
         initResultChart();
     })
 }
@@ -51,7 +58,8 @@ function open() {
 function close() {
     if (caseChat) { caseChat.dispose() }
     if (stepChat) { stepChat.dispose() }
-    if (analysisChat) { analysisChat.dispose() }
+    if (caseAnalysisChat) { caseAnalysisChat.dispose() }
+    if (stepAnalysisChat) { stepAnalysisChat.dispose() }
     if (resultChat) { resultChat.dispose() }
 }
 
@@ -83,7 +91,8 @@ function initCaseChart() {
             }
         },
         legend: {
-            show: false
+            bottom: '5%',
+            left: 'center'
         },
         series: [
             {
@@ -131,7 +140,8 @@ function initStepChart() {
             }
         },
         legend: {
-            show: false
+            bottom: '5%',
+            left: 'center'
         },
         series: [
             {
@@ -156,12 +166,12 @@ function initStepChart() {
     })
 };
 
-/** 初始化分析统计数据 */
-function initAnalysisChart() {
-    analysisChat = echarts.init(proxy.$refs.analysisContainer)
-    analysisChat.setOption({
+/** 初始化用例分析统计数据 */
+function initCaseAnalysisChat() {
+    caseAnalysisChat = echarts.init(proxy.$refs.caseAnalysisContainer)
+    caseAnalysisChat.setOption({
         title: {
-            text: '分析统计',
+            text: '用例分析',
             subtext: resultData.value['analysis']['summary'],
             left: 'center'
         },
@@ -178,7 +188,57 @@ function initAnalysisChart() {
             }
         },
         legend: {
-            show: false
+            bottom: '5%',
+            left: 'center'
+        },
+        series: [
+            {
+                name: '分析状态',
+                type: 'pie',
+                radius: '50%',
+                data: [
+                    { value: resultData.value['analysis']['todo'], name: '待分析' },
+                    { value: resultData.value['analysis']['env'], name: '环境问题' },
+                    { value: resultData.value['analysis']['case'], name: '用例问题' },
+                    { value: resultData.value['analysis']['script'], name: '脚本问题' },
+                    { value: resultData.value['analysis']['bug'], name: '产品缺陷' }
+                ],
+                emphasis: {
+                    itemStyle: {
+                        shadowBlur: 10,
+                        shadowOffsetX: 0,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                }
+            }
+        ]
+    })
+};
+
+/** 初始化步骤分析统计数据 */
+function initStepAnalysisChat() {
+    stepAnalysisChat = echarts.init(proxy.$refs.stepAnalysisContainer)
+    stepAnalysisChat.setOption({
+        title: {
+            text: '步骤分析',
+            subtext: resultData.value['analysis']['summary'],
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'item'
+        },
+        toolbox: {
+            show: true,
+            feature: {
+                mark: { show: true },
+                dataView: { show: true, readOnly: false },
+                restore: { show: true },
+                saveAsImage: { show: true }
+            }
+        },
+        legend: {
+            bottom: '5%',
+            left: 'center'
         },
         series: [
             {
@@ -219,7 +279,8 @@ function initResultChart() {
             }
         },
         legend: {
-            left: 'left'
+            top: '10%',
+            left: 'center'
         },
         toolbox: {
             show: true,

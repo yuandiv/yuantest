@@ -36,7 +36,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
-          :disabled="multiple">分析
+          :disabled="isEmpty(selectedTestCases)">分析
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -180,6 +180,7 @@
 </template>
 
 <script setup name="JobLog">
+import { isEmpty } from '@/utils/validate';
 import { updateJob, retryJob } from "@/api/tms/job";
 import { listExecutionJob, updateExecutionJob } from "@/api/tms/jobexecution";
 import {

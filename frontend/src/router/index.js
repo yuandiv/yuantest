@@ -187,20 +187,6 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/plan-info',
-    component: Layout,
-    hidden: true,
-    permissions: ['tms:plan:list'],
-    children: [
-      {
-        path: 'index/:id(\\S+)',
-        component: () => import('@/views/tms/plan/info'),
-        name: 'PlanInfo',
-        meta: { title: '计划详情', activeMenu: '/tms/plan' }
-      }
-    ]
-  },
-  {
     path: '/tms/testcase-info',
     component: Layout,
     hidden: true,
