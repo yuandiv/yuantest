@@ -93,7 +93,7 @@ def run_testcase(scene, params, job_execution_id, testcase_id):
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
             (total_fail + total_block) == 0) else status
-        if(status==Status.SUCCESS):
+        if(status==Status.SUCCESS.value):
             update_execution_case(job_execution_id, testcase_id,
                               status=status, finished=datetime.now())
         else:

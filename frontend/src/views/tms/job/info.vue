@@ -119,7 +119,7 @@
       </el-table-column>
       <el-table-column label="分析结论" width="110" align="center" v-if="columns[11].visible" sortable>
         <template #default="scope">
-          <div v-if="scope.row.status != '3' && scope.row.status != '0'">
+          <div v-if="scope.row.analysis">
             <dict-tag :options="tms_tc_analysis" :value="scope.row.analysis" />
           </div>
         </template>

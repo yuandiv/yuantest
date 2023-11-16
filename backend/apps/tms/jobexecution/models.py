@@ -30,6 +30,7 @@ class JobExecution(CoreModel):
     name = models.CharField(
         null=True,
         blank=True,
+        max_length=64,
         verbose_name="执行名称"
     )
 
