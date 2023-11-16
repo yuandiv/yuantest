@@ -1,9 +1,41 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
         <el-table :data="props.data" border style="width: 100%">
+            <el-table-column type="expand">
+                <template #default="props">
+                    <div m="4">
+                        <el-table :data="props.row.steps.filter(obj => obj.result !== '0')" border>
+                            <el-table-column label="序号" prop="id" width="80" />
+                            <el-table-column label="步骤" prop="step" :show-overflow-tooltip="true" />
+                            <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
+                            <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true">
+                                <template #default="scope">
+                                    <span>{{ scope.row.actual }}</span>
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="测试结果" prop="result" align="center" width="80">
+                                <template #default="scope">
+                                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="结果分析" prop="analysis">
+                                <template #default="scope">
+                                    <y-select v-model="scope.row.analysis" placeholder="请选择问题类型"
+                                        :options="tms_tc_analysis" />
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="备注" prop="remark">
+                                <template #default="scope">
+                                    <el-input type="textarea" v-model="scope.row.remark"></el-input>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                    </div>
+                </template>
+            </el-table-column>
             <el-table-column label="序号" width="100" align="center" type="index" />
-            <el-table-column prop="number" label="用例编号" />
-            <el-table-column prop="name" label="用例名称" />
+            <el-table-column prop="number" label="用例编号" :show-overflow-tooltip="true" />
+            <el-table-column prop="name" label="用例名称" :show-overflow-tooltip="true" />
             <el-table-column prop="status" label="执行结果" width="100">
                 <template #default="scope">
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
@@ -35,9 +67,10 @@ const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
 
-const { tms_job_status, tms_tc_analysis } = proxy.useDict(
+const { tms_job_status, tms_tc_analysis, tms_tc_result } = proxy.useDict(
     "tms_job_status",
     "tms_tc_analysis",
+    "tms_tc_result",
 );
 
 const props = defineProps({
