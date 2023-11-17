@@ -3,19 +3,6 @@
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="报文名称" prop="packet">
-                        <y-select v-model="form.packet" placeholder="请选择报文名称" :getOptions="listPacketType"
-                            :params="queryParams" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
                     <el-form-item label="字段名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入字段名称" />
                     </el-form-item>
@@ -64,8 +51,7 @@
 </template>
 
 <script setup name="AuField">
-import { listProduct } from "@/api/pms/product";
-import { listPacketType } from "@/api/rms/packet/type";
+
 const route = useRoute();
 const { proxy } = getCurrentInstance();
 const { sys_normal_disable, rms_field_type } = proxy.useDict("sys_normal_disable", "rms_field_type");
@@ -76,14 +62,12 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        product: undefined,
-        packet: undefined,
+        product: route.query.product,
+        packet: route.params.packet,
         page: 1,
         limit: 10,
     },
     rules: {
-        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-        packet: [{ required: true, message: "报文名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
         status: [{ required: true, message: "字段状态不能为空", trigger: "blur" }],
     },
@@ -124,6 +108,8 @@ function reset() {
 function submit() {
     proxy.$refs["addRef"].validate((valid) => {
         if (valid) {
+            form.value.product = queryParams.value.product
+            form.value.packet = queryParams.value.packet
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");

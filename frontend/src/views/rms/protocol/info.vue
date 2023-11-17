@@ -181,7 +181,8 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    protocol: route.params.id,
+    product: route.query.product,
+    protocol: route.query.protocol,
     page: 1,
     limit: 10,
   },

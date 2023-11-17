@@ -249,7 +249,7 @@ export const dynamicRoutes = [
     permissions: ['rms:protocol:list'],
     children: [
       {
-        path: 'index/:id(\\S+)',
+        path: 'index',
         component: () => import('@/views/rms/protocol/info'),
         name: 'ProtocolInfo',
         meta: { title: '协议字段', activeMenu: '/rms/protocol' }
@@ -263,7 +263,7 @@ export const dynamicRoutes = [
     permissions: ['rms:packet:list'],
     children: [
       {
-        path: 'index/:id(\\S+)',
+        path: 'index',
         component: () => import('@/views/rms/packet/info'),
         name: 'PacketInfo',
         meta: { title: '报文字段', activeMenu: '/rms/packet' }

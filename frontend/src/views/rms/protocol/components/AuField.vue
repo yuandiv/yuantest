@@ -3,19 +3,6 @@
         <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
             <el-row>
                 <el-col :span="12">
-                    <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="协议名称" prop="protocol">
-                        <y-select v-model="form.protocol" placeholder="请选择协议名称" :getOptions="listProtocolType"
-                            :params="queryParams" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
                     <el-form-item label="字段名称" prop="name">
                         <el-input v-model="form.name" placeholder="请输入字段名称" />
                     </el-form-item>
@@ -95,8 +82,6 @@
 </template>
 
 <script setup name="AuField">
-import { listProduct } from "@/api/pms/product";
-import { listProtocolType } from "@/api/rms/protocol/type";
 const route = useRoute();
 const { proxy } = getCurrentInstance();
 const { sys_yes_no, sys_normal_disable, rms_field_type } = proxy.useDict("sys_yes_no", "sys_normal_disable", "rms_field_type");
@@ -106,14 +91,12 @@ const emit = defineEmits(['submited', 'close'])
 const data = reactive({
     form: {},
     queryParams: {
-        product: undefined,
-        protocol: undefined,
+        product: route.query.product,
+        protocol: route.query.protocol,
         page: 1,
         limit: 10,
     },
     rules: {
-        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-        protocol: [{ required: true, message: "协议名称不能为空", trigger: "blur" }],
         name: [{ required: true, message: "字段名称不能为空", trigger: "blur" }],
         isjx: [
             { required: true, message: "字段是否解析不能为空", trigger: "blur" },
@@ -167,6 +150,8 @@ function reset() {
 function submit() {
     proxy.$refs["addRef"].validate((valid) => {
         if (valid) {
+            form.value.product = queryParams.value.product
+            form.value.protocol = queryParams.value.protocol
             if (form.value.id != undefined) {
                 props.updateMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("修改成功");

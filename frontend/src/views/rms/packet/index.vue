@@ -62,7 +62,8 @@
       <el-table-column label="报文名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <router-link :to="'/rms/packet-info/index/' + scope.row.id" class="link-type">
+          <router-link :to="'/rms/packet-info/index?product=' + scope.row.product.value + '&packet=' + scope.row.id"
+            class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
