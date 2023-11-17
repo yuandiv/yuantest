@@ -40,8 +40,8 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Bicycle" @click="handleRetry" v-hasPermi="['tms:job:start']"
-          :disabled="selectedTestCases.length === 0">重试
+        <el-button type="primary" plain icon="Refresh" @click="handleRetry" v-hasPermi="['tms:job:start']"
+          :disabled="isEmpty(selected)">重试
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -164,10 +164,15 @@
     <history :id="id" v-model="openHistory" :title="title" :listJobLog="listJobLog" @close="openHistory = false">
     </history>
 
-    <!-- 用例执行对话框 -->
+    <!-- 用例分析对话框 -->
     <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
       @close="openAnalysis = false">
     </analysis>
+
+    <!-- 用例重执行对话框 -->
+    <retry :data="selected" v-model="openRetry" :title="title" :updateJobLog="updateJobLog" @submited="submited"
+      @close="openRetry = false">
+    </retry>
 
     <!-- 用例日志详情展示 -->
     <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
@@ -192,6 +197,7 @@ import {
 import Manual from "./components/Manual";
 import History from "./components/History";
 import Analysis from "./components/Analysis";
+import Retry from "./components/Retry";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
@@ -208,6 +214,7 @@ const openLog = ref(false);
 const openManual = ref(false);
 const openHistory = ref(false);
 const openAnalysis = ref(false);
+const openRetry = ref(false);
 const title = ref("");
 const joblogList = ref([]);
 const loading = ref(true);
@@ -217,6 +224,7 @@ const total = ref(0);
 const dateRange = ref([]);
 const selected = ref([]);
 const selectedTestCases = ref([])
+const selectedSteps = ref([])
 
 // 列显隐信息
 const columns = ref([
@@ -305,13 +313,16 @@ function handleAnalysis(row) {
 }
 
 /**开始重试操作 */
-function handleRetry() {
-  proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
-    retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedTestCases.value }).then(() => {
-      getList();
-      proxy.$modal.msgSuccess("开始重试任务")
-    })
-  })
+function handleRetry(row) {
+  id.value = row.id
+  openRetry.value = true;
+  title.value = "重新执行";
+  // proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
+  //   retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedTestCases.value }).then(() => {
+  //     getList();
+  //     proxy.$modal.msgSuccess("开始重试任务")
+  //   })
+  // })
 }
 
 /**查看用例执行历史操作 */
