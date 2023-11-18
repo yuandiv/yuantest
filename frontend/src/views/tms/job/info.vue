@@ -36,7 +36,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
-          :disabled="isEmpty(selectedTestCases)">分析
+          :disabled="isEmpty(selectedCaseIds)">分析
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -165,12 +165,12 @@
     </history>
 
     <!-- 用例分析对话框 -->
-    <analysis :data="selected" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
+    <analysis :data="selectedCases" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
       @close="openAnalysis = false">
     </analysis>
 
     <!-- 用例重执行对话框 -->
-    <retry :data="selected" v-model="openRetry" :title="title" :updateJobLog="updateJobLog" @submited="submited"
+    <retry :data="selectedSteps" v-model="openRetry" :title="title" :updateJobLog="updateJobLog" @submited="submited"
       @close="openRetry = false">
     </retry>
 
@@ -223,8 +223,10 @@ const multiple = ref(true);
 const total = ref(0);
 const dateRange = ref([]);
 const selected = ref([]);
-const selectedTestCases = ref([])
-const selectedSteps = ref([])
+const selectedSteps = ref([]);
+const selectedCases = ref([]);
+const selectedCaseIds = ref([]);
+
 
 // 列显隐信息
 const columns = ref([
@@ -295,7 +297,9 @@ function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
   multiple.value = !selection.length;
   selected.value = selection.map((item) => item);
-  selectedTestCases.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
+  selectedSteps.value = formatCaseData(selected.value)
+  selectedCases.value = selection.filter((item) => item.status !== "3")
+  selectedCaseIds.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
 }
 
 /**执行用例操作 */
@@ -318,7 +322,7 @@ function handleRetry(row) {
   openRetry.value = true;
   title.value = "重新执行";
   // proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
-  //   retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedTestCases.value }).then(() => {
+  //   retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedCaseIds.value }).then(() => {
   //     getList();
   //     proxy.$modal.msgSuccess("开始重试任务")
   //   })
@@ -353,6 +357,21 @@ function handleDelete(row) {
     .catch(() => {
 
     });
+}
+
+/** 格式化用例数据 */
+function formatCaseData(json) {  
+    return json.map(item => {  
+        return {  
+            ...item,
+            steps: item.steps.map(step => {  
+                return {  
+                    ...step,
+                    id:item.id + '_' + step.id,
+                };  
+            })  
+        };  
+    });  
 }
 
 /** 添加/修改对象后触发事件 */
