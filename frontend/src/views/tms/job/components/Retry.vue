@@ -26,7 +26,6 @@
                 </template>
             </el-table-column>
         </el-table>
-        {{ ids }}
         <template #footer>
             <div class="dialog-footer">
                 <el-button type="primary" @click="submit">确定</el-button>
@@ -38,6 +37,9 @@
 
 <script setup name="Analysis">
 import useUserStore from '@/store/modules/user'
+import { retryJob } from "@/api/tms/job";
+
+const route = useRoute();
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
@@ -87,8 +89,8 @@ function handleRowSelect(selection, row) {
         } else {
             // 取消步骤节点处理逻辑
             let testcase = props.data.find(x => row.id.includes(x.id));
-            let testcaseSteps = selection.find(x => x.id.includes(testcase.id + '_'))
-            if (!testcaseSteps) { toggleSelection(testcase, false); }
+            let steps = selection.find(x => x.id.includes(testcase.id + '_'))
+            if (!steps) { toggleSelection(testcase, false); }
         }
     }
 }
@@ -125,12 +127,12 @@ function handleSelectAll(selection) {
     }
 }
 
-function tableRowClassName({ row, rowIndex }) {
-    let count =  ids.value.filter(x=>x.includes(row.id + '_')).length;
-    if (row.steps && 0<count && count<row.steps.length) {
+function tableRowClassName({ row, index }) {
+    let count = ids.value.filter(x => x.includes(row.id + '_')).length;
+    if (row.steps && 0 < count && count < row.steps.length) {
         return 'indeterminate';
-    }else{
-        return ''; 
+    } else {
+        return '';
     }
 }
 
@@ -145,15 +147,19 @@ function toggleSelection(row, select) {
 /** 提交按钮事件 */
 function submit() {
     try {
-        useUserStore().getInfo().then((res) => {
-            props.data.forEach(val => {
-                val.analyser = res.data.user.id
-                props.updateJobLog(val).then(() => {
-                    proxy.$modal.msgSuccess("操作成功");
-                    submited();
-                })
+        proxy.$modal.confirm('重试过程会覆盖原有结果，确认要重试吗？').then(function () {
+            useUserStore().getInfo().then((res) => {
+                props.data.forEach(val => {
+                    val.executor = res.data.user.id
+                    props.updateJobLog(val).then(() => {
+                        retryJob(route.query.job, { "job_execution": route.query.job_execution, "selected_testcases": ids.value }).then(() => {
+                            proxy.$modal.msgSuccess("开始重试任务")
+                            submited();
+                        })
+                    });
+                });
             });
-        })
+        });
     } catch (err) {
         proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`)
     }
@@ -167,18 +173,32 @@ function submited() {
 </script>
 
 <style>
-.indeterminate .el-checkbox__input .el-checkbox__inner {
-    background-color: var(--el-checkbox-checked-bg-color);
-    border-color: var(--el-checkbox-checked-input-border-color);
+.indeterminate .el-table-column--selection .cell .el-checkbox {
+    display: block !important;
 }
 
-.indeterminate .el-checkbox__input .el-checkbox__inner::before {
+.indeterminate .el-checkbox__input .el-checkbox__inner {
+    background-color: #4a97eb !important;
+    border-color: #4a97eb !important;
+    color: #fff !important;
+}
+
+.indeterminate .el-checkbox__input.is_checked .el-checkbox__inner::after {
+    translate: scale(0.5);
+}
+
+.indeterminate .el-checkbox__input .el-checkbox__inner::after {
+    border-color: #c0c4cc !important;
+    background-color: #c0c4cc;
+}
+
+.indeterminate .el-checkbox__input .el-checkbox__inner::after {
     content: "";
     position: absolute;
     display: block;
-    background-color: var(--el-checkbox-checked-icon-color);
+    background-color: #fff;
     height: 2px;
-    transform: scale(.5);
+    transform: scale(0.5);
     left: 0;
     right: 0;
     top: 5px;

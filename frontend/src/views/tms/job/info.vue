@@ -165,8 +165,8 @@
     </history>
 
     <!-- 用例分析对话框 -->
-    <analysis :data="selectedCases" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog" @submited="submited"
-      @close="openAnalysis = false">
+    <analysis :data="selectedCases" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog"
+      @submited="submited" @close="openAnalysis = false">
     </analysis>
 
     <!-- 用例重执行对话框 -->
@@ -186,8 +186,8 @@
 
 <script setup name="JobLog">
 import { isEmpty } from '@/utils/validate';
-import { updateJob, retryJob } from "@/api/tms/job";
-import { listExecutionJob, updateExecutionJob } from "@/api/tms/jobexecution";
+import { updateJob } from "@/api/tms/job";
+import { updateExecutionJob } from "@/api/tms/jobexecution";
 import {
   getJobLog,
   listJobLog,
@@ -321,12 +321,6 @@ function handleRetry(row) {
   id.value = row.id
   openRetry.value = true;
   title.value = "重新执行";
-  // proxy.$modal.confirm('重试仅对已勾选异常用例生效，且结果会被覆盖，确认要重试吗？').then(function () {
-  //   retryJob(queryParams.value.job, { "job_execution": queryParams.value.job_execution, "selected_testcases": selectedCaseIds.value }).then(() => {
-  //     getList();
-  //     proxy.$modal.msgSuccess("开始重试任务")
-  //   })
-  // })
 }
 
 /**查看用例执行历史操作 */
@@ -360,18 +354,18 @@ function handleDelete(row) {
 }
 
 /** 格式化用例数据 */
-function formatCaseData(json) {  
-    return json.map(item => {  
-        return {  
-            ...item,
-            steps: item.steps.map(step => {  
-                return {  
-                    ...step,
-                    id:item.id + '_' + step.id,
-                };  
-            })  
-        };  
-    });  
+function formatCaseData(data) {
+  return data.map(item => {
+    return {
+      ...item,
+      steps: item.steps.map(step => {
+        return {
+          ...step,
+          id: item.id + '_' + step.id,
+        };
+      })
+    };
+  });
 }
 
 /** 添加/修改对象后触发事件 */
