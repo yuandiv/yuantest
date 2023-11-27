@@ -158,7 +158,6 @@ function submit() {
                     submited()
                 });
             } else {
-                form.value.parent = route.params.id
                 props.addMethod(form.value).then((res) => {
                     proxy.$modal.msgSuccess("新增成功");
                     submited()
