@@ -6,6 +6,7 @@ from apps.tms.jobexecution.serializers import *
 from rest_framework.decorators import action
 from core.response import JsonResponse
 from apps.tms.job.utils.core_result import *
+from apps.tms.job.utils.core_analysis import *
 
 
 class JobExecutionViewSet(CustomModelViewSet):
@@ -26,27 +27,43 @@ class JobExecutionViewSet(CustomModelViewSet):
             data = {'number': [], 'pass': [],
                     'fail': [], 'block': [], 'norun': []}
 
+            step_analysis_todo = 0
+            step_analysis_env = 0
+            step_analysis_case = 0
+            step_analysis_script = 0
+            step_analysis_bug = 0
             testcases = JobLog.objects.filter(job_execution=kwargs.get('pk'))
             for testcase in testcases:
-                count_step_block = 0
-                count_step_fail = 0
-                count_step_pass = 0
-                count_step_norun = 0
+                step_block = 0
+                step_fail = 0
+                step_pass = 0
+                step_norun = 0
                 for step in testcase.steps:
                     result = step.get('result')
-                    count_step_block = count_step_block + \
-                        1 if (result == Result.BLOCK.value) else count_step_block
-                    count_step_fail = count_step_fail + \
-                        1 if (result == Result.FAIL.value) else count_step_fail
-                    count_step_pass = count_step_pass + \
-                        1 if (result == Result.PASS.value) else count_step_pass
-                    count_step_norun = count_step_norun if (
-                        result) else count_step_norun + 1
+                    analysis = step.get('analysis')
+                    step_block = step_block + \
+                        1 if (result == Result.BLOCK.value) else step_block
+                    step_fail = step_fail + \
+                        1 if (result == Result.FAIL.value) else step_fail
+                    step_pass = step_pass + \
+                        1 if (result == Result.PASS.value) else step_pass
+                    step_norun = step_norun if (result) else step_norun + 1
+                    step_analysis_todo = step_analysis_todo + \
+                        1 if (analysis == Analysis.TODO.value) else step_analysis_todo
+                    step_analysis_env = step_analysis_env + \
+                        1 if (analysis == Analysis.ENV.value) else step_analysis_env
+                    step_analysis_case = step_analysis_case + \
+                        1 if (analysis == Analysis.CASE.value) else step_analysis_case
+                    step_analysis_script = step_analysis_script + \
+                        1 if (analysis ==
+                              Analysis.SCRIPT.value) else step_analysis_script
+                    step_analysis_bug = step_analysis_bug + \
+                        1 if (analysis == Analysis.BUG.value) else step_analysis_bug
                 data['number'].append(testcase.number)
-                data['block'].append(count_step_block)
-                data['fail'].append(count_step_fail)
-                data['pass'].append(count_step_pass)
-                data['norun'].append(count_step_norun)
+                data['block'].append(step_block)
+                data['fail'].append(step_fail)
+                data['pass'].append(step_pass)
+                data['norun'].append(step_norun)
 
             cases = {}
             cases['norun'] = JobLog.objects.filter(
@@ -78,23 +95,36 @@ class JobExecutionViewSet(CustomModelViewSet):
             steps['summary'] = f'共计：{steps_total} 个步骤，执行通过率：{steps_passrate} %'
             data['steps'] = steps
 
-            analysis = {}
-            analysis['todo'] = JobLog.objects.filter(
+            case_analysis = {}
+            case_analysis['todo'] = JobLog.objects.filter(
                 job_execution=kwargs.get('pk')).filter(analysis='0').count()
-            analysis['env'] = JobLog.objects.filter(
+            case_analysis['env'] = JobLog.objects.filter(
                 job_execution=kwargs.get('pk')).filter(analysis='1').count()
-            analysis['case'] = JobLog.objects.filter(
+            case_analysis['case'] = JobLog.objects.filter(
                 job_execution=kwargs.get('pk')).filter(analysis='2').count()
-            analysis['script'] = JobLog.objects.filter(
+            case_analysis['script'] = JobLog.objects.filter(
                 job_execution=kwargs.get('pk')).filter(analysis='3').count()
-            analysis['bug'] = JobLog.objects.filter(
+            case_analysis['bug'] = JobLog.objects.filter(
                 job_execution=kwargs.get('pk')).filter(analysis='4').count()
-            analysis_total = sum([analysis['todo'], analysis['env'],
-                                 analysis['case'], analysis['script'], analysis['bug']])
-            analysis_rate = 100 if (analysis_total == 0) else '%.2f' % (
-                (analysis_total - analysis['todo']) / analysis_total * 100)
-            analysis['summary'] = f'共计：{analysis_total} 个异常，分析完成率：{analysis_rate} %'
-            data['analysis'] = analysis
+            case_analysis_total = sum([case_analysis['todo'], case_analysis['env'],
+                                       case_analysis['case'], case_analysis['script'], case_analysis['bug']])
+            case_analysis_rate = 100 if (case_analysis_total == 0) else '%.2f' % (
+                (case_analysis_total - case_analysis['todo']) / case_analysis_total * 100)
+            case_analysis['summary'] = f'共计：{case_analysis_total} 个异常，分析完成率：{case_analysis_rate} %'
+            data['case_analysis'] = case_analysis
+
+            step_analysis = {}
+            step_analysis['todo'] = step_analysis_todo
+            step_analysis['env'] = step_analysis_env
+            step_analysis['case'] = step_analysis_case
+            step_analysis['script'] = step_analysis_script
+            step_analysis['bug'] = step_analysis_bug
+            step_analysis_total = sum([step_analysis['todo'], step_analysis['env'],
+                                       step_analysis['case'], step_analysis['script'], step_analysis['bug']])
+            step_analysis_rate = 100 if (step_analysis_total == 0) else '%.2f' % (
+                (step_analysis_total - step_analysis['todo']) / step_analysis_total * 100)
+            step_analysis['summary'] = f'共计：{step_analysis_total} 个异常，分析完成率：{step_analysis_rate} %'
+            data['step_analysis'] = step_analysis
 
             return JsonResponse(data=data, msg="获取统计信息成功")
         except Exception as e:

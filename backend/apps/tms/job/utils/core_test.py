@@ -11,6 +11,7 @@ from utils.terminal import Remote
 from utils.difflib import CoreDiff
 from .core_result import *
 
+
 def handle_step_base(step):
     try:
         item = ast.literal_eval(step)
@@ -19,12 +20,14 @@ def handle_step_base(step):
     except:
         return step
 
+
 def handle_step_default(step):
     try:
         step['actual'] = []
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
+
 
 def step_exec(params, dut, step=None, handle_step_func=None):
     compare = jsonpath(params, '$..compare')[0]
@@ -42,6 +45,7 @@ def step_exec(params, dut, step=None, handle_step_func=None):
             step["result"] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
     return step
+
 
 def handle_actual(params, dut: Remote, step):
     pcap = step.get('pcap')
@@ -78,18 +82,19 @@ def handle_actual(params, dut: Remote, step):
         0] if jsonpath(params, '$..proto_inbind') else True
     packet_inbind = jsonpath(params, '$..packet_inbind')[
         0] if jsonpath(params, '$..packet_inbind') else True
-    
-    
+
     # 是否补全日期时间为两位整数
     datetime_format = "02d" if (datetime_format) else "01d"
-    
+
     # 格式化 $proto 字符串
-    proto = binding[0]['protocol']['label'] if (proto_inbind and binding[0].get('protocol')) else Path(pcap).parent.stem
+    proto = binding[0]['protocol']['label'] if (
+        proto_inbind and binding[0].get('protocol')) else Path(pcap).parent.stem
     proto = proto.lower() if (proto_lowercase) else proto
     proto = proto.upper() if (proto_uppercase) else proto
 
     # 格式化 $packet 字符串
-    packet = binding[0]['protocol']['label'] if (packet_inbind and binding[0].get('packet')) else Path(pcap).parent.stem
+    packet = binding[0]['packet']['label'] if (
+        packet_inbind and binding[0].get('packet')) else Path(pcap).parent.stem
     packet = packet.lower() if (packet_lowercase) else packet
     packet = packet.upper() if (packet_uppercase) else packet
 
@@ -102,7 +107,7 @@ def handle_actual(params, dut: Remote, step):
     deep_resource = template.substitute(
         pcap=pcap,
         proto=proto,
-        packet = packet,
+        packet=packet,
         year=datetime.now().year,
         month=f'{datetime.now().month:{datetime_format}}',
         day=f'{datetime.now().day:{datetime_format}}',
@@ -117,6 +122,7 @@ def handle_actual(params, dut: Remote, step):
     else:
         return dut.search_values_single(deep_resource, binding[0]['name'], duplicate_check, accurate)
 
+
 def handle_step_jx(params, dut, step):
     try:
         step['actual'] = handle_actual(params, dut, step)
@@ -124,12 +130,14 @@ def handle_step_jx(params, dut, step):
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
 
+
 def handle_step_hy(params, dut, step):
     try:
         step['actual'] = handle_actual(params, dut, step)
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
+
 
 def handle_step_sx(params, dut, step):
     """
@@ -153,7 +161,7 @@ def handle_step_sx(params, dut, step):
 
         online = jsonpath(params, '$..online')[0] if jsonpath(
             params, '$..online') else False
-        
+
         # 1）上传规则
         update_info = dut.cmd(
             f"python3 {update_rule_script} -r '{rule}'")
@@ -178,6 +186,7 @@ def handle_step_sx(params, dut, step):
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
 
+
 def handle_step_tl(params, dut, step):
     """
         通联测试：
@@ -193,8 +202,9 @@ def handle_step_tl(params, dut, step):
             jsonpath(params, '$..send_data_script')[0]).as_posix()
         # 资源文件路径
         resource = jsonpath(params, '$..resource')[0]
-        online = jsonpath(params, '$..online')[0] if(jsonpath(params, '$..online')) else False
-        
+        online = jsonpath(params, '$..online')[0] if (
+            jsonpath(params, '$..online')) else False
+
         # 1）上传规则
         update_info = dut.cmd(
             f"python3 {update_rule_script} -r '{step.get('rule')}'")
@@ -210,6 +220,7 @@ def handle_step_tl(params, dut, step):
     except Exception as ex:
         raise Exception(f'实际值提取异常：{str(ex)}')
     return step
+
 
 def run_step(scene, dut, params, step):
     if (scene == '3'):

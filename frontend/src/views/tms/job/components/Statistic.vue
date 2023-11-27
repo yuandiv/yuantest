@@ -172,7 +172,7 @@ function initCaseAnalysisChat() {
     caseAnalysisChat.setOption({
         title: {
             text: '用例分析',
-            subtext: resultData.value['analysis']['summary'],
+            subtext: resultData.value['case_analysis']['summary'],
             left: 'center'
         },
         tooltip: {
@@ -197,11 +197,11 @@ function initCaseAnalysisChat() {
                 type: 'pie',
                 radius: '50%',
                 data: [
-                    { value: resultData.value['analysis']['todo'], name: '待分析' },
-                    { value: resultData.value['analysis']['env'], name: '环境问题' },
-                    { value: resultData.value['analysis']['case'], name: '用例问题' },
-                    { value: resultData.value['analysis']['script'], name: '脚本问题' },
-                    { value: resultData.value['analysis']['bug'], name: '产品缺陷' }
+                    { value: resultData.value['case_analysis']['todo'], name: '待分析' },
+                    { value: resultData.value['case_analysis']['env'], name: '环境问题' },
+                    { value: resultData.value['case_analysis']['case'], name: '用例问题' },
+                    { value: resultData.value['case_analysis']['script'], name: '脚本问题' },
+                    { value: resultData.value['case_analysis']['bug'], name: '产品缺陷' }
                 ],
                 emphasis: {
                     itemStyle: {
@@ -221,7 +221,7 @@ function initStepAnalysisChat() {
     stepAnalysisChat.setOption({
         title: {
             text: '步骤分析',
-            subtext: resultData.value['analysis']['summary'],
+            subtext: resultData.value['step_analysis']['summary'],
             left: 'center'
         },
         tooltip: {
@@ -246,11 +246,11 @@ function initStepAnalysisChat() {
                 type: 'pie',
                 radius: '50%',
                 data: [
-                    { value: resultData.value['analysis']['todo'], name: '待分析' },
-                    { value: resultData.value['analysis']['env'], name: '环境问题' },
-                    { value: resultData.value['analysis']['case'], name: '用例问题' },
-                    { value: resultData.value['analysis']['script'], name: '脚本问题' },
-                    { value: resultData.value['analysis']['bug'], name: '产品缺陷' }
+                    { value: resultData.value['step_analysis']['todo'], name: '待分析' },
+                    { value: resultData.value['step_analysis']['env'], name: '环境问题' },
+                    { value: resultData.value['step_analysis']['case'], name: '用例问题' },
+                    { value: resultData.value['step_analysis']['script'], name: '脚本问题' },
+                    { value: resultData.value['step_analysis']['bug'], name: '产品缺陷' }
                 ],
                 emphasis: {
                     itemStyle: {
