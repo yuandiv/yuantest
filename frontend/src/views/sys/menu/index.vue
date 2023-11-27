@@ -119,7 +119,8 @@
                     <el-icon>
                       <question-filled />
                     </el-icon>
-                  </el-tooltip>是否外链
+                  </el-tooltip>
+                  是否外链
                 </span>
               </template>
               <el-radio-group v-model="form.link">
