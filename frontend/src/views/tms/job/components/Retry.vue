@@ -1,12 +1,12 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
-        <el-table ref="retryRef" :data="props.data" row-key="id" :tree-props="{ children: 'steps' }"
+        <el-table ref="retryRef" :data="props.data" row-key="id" :tree-props="{ children: treePropsChildren }"
             @selection-change="handleSelectionChange" @select="handleRowSelect" @select-all="handleSelectAll"
             :select-on-indeterminate="false" :row-class-name="tableRowClassName" border style="width: 100%">
             <el-table-column type="selection" width="55" />
             <el-table-column label="用例编号" prop="number" :show-overflow-tooltip="true" />
             <el-table-column label="用例名称" prop="name" :show-overflow-tooltip="true" />
-            <el-table-column label="用例步骤" align="center">
+            <el-table-column label="用例步骤" v-if="props.operateLevel === 'step'" align="center">
                 <el-table-column label="描述" prop="step" :show-overflow-tooltip="true" />
                 <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
                 <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true">
@@ -35,7 +35,7 @@
     </y-dialog>
 </template>
 
-<script setup name="Analysis">
+<script setup name="Retry">
 import useUserStore from '@/store/modules/user'
 import { retryJob } from "@/api/tms/job";
 
@@ -44,10 +44,6 @@ const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(['submited', 'close'])
 
-const ids = ref([]);
-const multiple = ref(true);
-const selected = ref([]);
-
 const { tms_job_status, tms_tc_result } = proxy.useDict(
     "tms_job_status",
     "tms_tc_result",
@@ -55,8 +51,17 @@ const { tms_job_status, tms_tc_result } = proxy.useDict(
 
 const props = defineProps({
     data: { type: Array, default: undefined },
+    operateLevel: { type: String, default: 'case' },
     updateJobLog: { type: Function, default: undefined },
 });
+
+const ids = ref([]);
+const multiple = ref(true);
+const selected = ref([]);
+
+const treePropsChildren = computed(() => {
+    return props.operateLevel === 'case' ? 'steps' : null
+})
 
 /**多选框选中数据操作 */
 function handleSelectionChange(selection) {
@@ -152,7 +157,7 @@ function submit() {
                 props.data.forEach(val => {
                     val.executor = res.data.user.id
                     props.updateJobLog(val).then(() => {
-                        retryJob(route.query.job, { "job_execution": route.query.job_execution, "selected_testcases": ids.value }).then(() => {
+                        retryJob(route.query.job, { "job_execution": route.query.job_execution, "testcases": ids.value }).then(() => {
                             proxy.$modal.msgSuccess("开始重试任务")
                             submited();
                         })

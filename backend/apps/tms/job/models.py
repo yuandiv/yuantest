@@ -4,6 +4,7 @@ from django.db import models, transaction
 from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 
+
 class Job(CoreModel):
     """任务管理"""
     product = models.ForeignKey(
@@ -24,7 +25,7 @@ class Job(CoreModel):
         to='tms.TestCase',
         related_name="tms_job_tcs",
         db_constraint=False,
-        verbose_name='关联用例' 
+        verbose_name='关联用例'
     )
     name = models.CharField(
         max_length=128,
@@ -48,20 +49,19 @@ class Job(CoreModel):
         verbose_name="标签"
     )
     policy = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
+        max_length=50,
+        default="0",
         verbose_name="执行策略"
+    )
+    operate_level = models.CharField(
+        max_length=50,
+        default="0",
+        verbose_name="操作级别"
     )
     percentage = models.IntegerField(
         default=0,
         verbose_name="任务进度",
         help_text="任务进度"
-    )
-    concurrency = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="是否并发"
     )
     cron = models.CharField(
         max_length=256,

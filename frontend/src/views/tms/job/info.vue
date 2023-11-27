@@ -36,12 +36,12 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="Check" @click="handleAnalysis" v-hasPermi="['tms:job:start']"
-          :disabled="isEmpty(selectedCaseIds)">分析
+          :disabled="isEmpty(selectedCases)">分析
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Refresh" @click="handleRetry" v-hasPermi="['tms:job:start']"
-          :disabled="isEmpty(selected)">重试
+        <el-button v-if="jobType === 'automation'" type="primary" plain icon="Refresh" @click="handleRetry"
+          v-hasPermi="['tms:job:start']" :disabled="isEmpty(selected)">重试
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -165,13 +165,13 @@
     </history>
 
     <!-- 用例分析对话框 -->
-    <analysis :data="selectedCases" v-model="openAnalysis" :title="title" :updateJobLog="updateJobLog"
-      @submited="submited" @close="openAnalysis = false">
+    <analysis :data="selectedCases" v-model="openAnalysis" :title="title" :operateLevel="jobOperateLevel"
+      :updateJobLog="updateJobLog" @submited="submited" @close="openAnalysis = false">
     </analysis>
 
     <!-- 用例重执行对话框 -->
-    <retry :data="selectedSteps" v-model="openRetry" :title="title" :updateJobLog="updateJobLog" @submited="submited"
-      @close="openRetry = false">
+    <retry :data="selectedSteps" v-model="openRetry" :title="title" :operateLevel="jobOperateLevel"
+      :updateJobLog="updateJobLog" @submited="submited" @close="openRetry = false">
     </retry>
 
     <!-- 用例日志详情展示 -->
@@ -186,7 +186,7 @@
 
 <script setup name="JobLog">
 import { isEmpty } from '@/utils/validate';
-import { updateJob } from "@/api/tms/job";
+import { getJob, updateJob } from "@/api/tms/job";
 import { updateExecutionJob } from "@/api/tms/jobexecution";
 import {
   getJobLog,
@@ -217,6 +217,8 @@ const openAnalysis = ref(false);
 const openRetry = ref(false);
 const title = ref("");
 const joblogList = ref([]);
+const jobType = ref('manual');
+const jobOperateLevel = ref('case');
 const loading = ref(true);
 const showSearch = ref(false);
 const multiple = ref(true);
@@ -225,7 +227,6 @@ const dateRange = ref([]);
 const selected = ref([]);
 const selectedSteps = ref([]);
 const selectedCases = ref([]);
-const selectedCaseIds = ref([]);
 
 
 // 列显隐信息
@@ -265,13 +266,13 @@ const { queryParams, form } = toRefs(data);
 /** 查询执行日志列表 */
 async function getList() {
   loading.value = true;
-  listJobLog(proxy.addDateRange(queryParams.value, dateRange.value)).then(
-    (res) => {
-      joblogList.value = res.data;
-      total.value = res.total;
-      loading.value = false;
-    }
-  );
+  const job = await getJob(queryParams.value.job);
+  const jobLogs = await listJobLog(proxy.addDateRange(queryParams.value, dateRange.value));
+  jobType.value = job.type === '1' ? 'automation' : 'manual';
+  jobOperateLevel.value = job.level === '1' ? 'step' : 'case';
+  joblogList.value = jobLogs.data;
+  total.value = jobLogs.total;
+  loading.value = false;
 }
 
 /** 返回操作 */
@@ -298,8 +299,7 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
   selected.value = selection.map((item) => item);
   selectedSteps.value = formatCaseData(selected.value)
-  selectedCases.value = selection.filter((item) => item.status !== "3")
-  selectedCaseIds.value = selection.filter((item) => item.status !== "3").map((item) => item.testcase)
+  selectedCases.value = selection.filter((item) => item.status !== "3" && item.status !== "0")
 }
 
 /**执行用例操作 */

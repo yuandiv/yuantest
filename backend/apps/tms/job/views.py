@@ -32,14 +32,15 @@ class JobViewSet(CustomModelViewSet):
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
-        
+
     @action(methods=['PUT'], detail=True, permission_classes=[])
     def retry(self, request, *args, **kwargs):
         """
         开始重试任务
         """
         try:
-            tasks.retry(kwargs.get('pk'),request.data.get('job_execution'),request.data.get('selected_testcases'))
+            tasks.retry(kwargs.get('pk'), request.data.get(
+                'job_execution'), request.data.get('testcases'))
             return JsonResponse(msg="重试成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")
@@ -54,7 +55,7 @@ class JobViewSet(CustomModelViewSet):
                 tasks.stop(data)
             return JsonResponse(msg="停止成功")
         except Exception as ex:
-            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}" )
+            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop_no_wait(self, request, *args, **kwargs):
@@ -66,4 +67,4 @@ class JobViewSet(CustomModelViewSet):
                 tasks.stop_no_wait(data)
             return JsonResponse(msg="停止成功")
         except Exception as ex:
-            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}" )
+            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")

@@ -1,7 +1,7 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
         <el-table :data="props.data" border style="width: 100%" row-key="id">
-            <el-table-column type="expand">
+            <el-table-column v-if="props.operateLevel === 'step'" type="expand">
                 <template #default="props">
                     <div m="4">
                         <el-table :data="props.row.steps.filter(obj => obj.result !== '0')" border>
@@ -75,6 +75,7 @@ const { tms_job_status, tms_tc_analysis, tms_tc_result } = proxy.useDict(
 
 const props = defineProps({
     data: { type: Array, default: undefined },
+    operateLevel: { type: String, default: 'case' },
     updateJobLog: { type: Function, default: undefined },
 });
 

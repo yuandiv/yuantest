@@ -45,11 +45,11 @@ def run_task(job_id, job_execution_id=None, testcase_ids=None):
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
         job_params = json.loads(job.params)
-        job_concurrency = job.concurrency
+        job_policy = job.policy
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例
-        if (job_concurrency == '0'):
+        if (job_policy == '0'):
             tasks = group(run_testcase.s(job_scene, job_params, job_execution_id,
                                          testcase_id) for testcase_id in testcase_ids).apply_async()
 
@@ -93,12 +93,12 @@ def run_testcase(scene, params, job_execution_id, testcase_id):
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
             (total_fail + total_block) == 0) else status
-        if(status==Status.SUCCESS.value):
+        if (status == Status.SUCCESS.value):
             update_execution_case(job_execution_id, testcase_id,
-                              status=status, finished=datetime.now())
+                                  status=status, finished=datetime.now())
         else:
             update_execution_case(job_execution_id, testcase_id,
-                                status=status, finished=datetime.now(), analysis='0')
+                                  status=status, finished=datetime.now(), analysis='0')
     except:
         update_execution_case(job_execution_id, testcase_id, status=Status.BLOCK.value,
                               detail=traceback.format_exc(), finished=datetime.now())
@@ -138,10 +138,10 @@ def init_execution(job_id: str, job_execution_id=None, testcases=None):
     job_execution, created = JobExecution.objects.get_or_create(
         id=job_execution_id,
         defaults={
-            "name":job.name,
-            "job_id":job_id,
-            "run_time":datetime.now(),
-            "status":Status.RUNNING.value
+            "name": job.name,
+            "job_id": job_id,
+            "run_time": datetime.now(),
+            "status": Status.RUNNING.value
         }
     )
     testcases = testcases if testcases else job.tcs.all()

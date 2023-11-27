@@ -48,64 +48,83 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row v-if="automate">
-        <el-col :span="24">
-          <el-form-item prop="params">
-            <template #label>
-              <span>
-                任务参数
-                <el-tooltip placement="top">
-                  <template #content>
-                    <div>
-                      调用示例：{"username":"admin"}
-                      <br />参数说明：参数请采用JSON格式
-                    </div>
-                  </template>
-                  <el-icon>
-                    <question-filled />
-                  </el-icon>
-                </el-tooltip>
-              </span>
-            </template>
-            <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row v-if="automate">
-        <el-col :span="12">
-          <el-form-item>
-            <template #label>
-              <span>
-                是否并发
-                <el-tooltip content="并发执行指测试用例的并发执行" placement="top">
-                  <el-icon>
-                    <question-filled />
-                  </el-icon>
-                </el-tooltip>
-              </span>
-            </template>
-            <el-radio-group v-model="form.concurrency">
-              <el-radio label="0">是</el-radio>
-              <el-radio label="1">否</el-radio>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="定时任务" prop="cron">
-            <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
-              <template #append>
-                <el-button type="primary" @click="handleShowCron">
-                  生成表达式
-                  <i class="el-icon-time el-icon--right"></i>
-                </el-button>
+      <div v-if="automate">
+        <el-row>
+          <el-col :span="12">
+            <el-form-item>
+              <template #label>
+                <span>
+                  <el-tooltip content="执行策略影响测试用例并发与顺序执行" placement="top">
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  执行策略
+                </span>
               </template>
-            </el-input>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row v-if="automate">
-
-      </el-row>
+              <el-radio-group v-model="form.policy">
+                <el-radio label="0">并发执行</el-radio>
+                <el-radio label="1">顺序执行</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item>
+              <template #label>
+                <span>
+                  <el-tooltip content="任务级别影响分析、重试等操作的颗粒度" placement="top">
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  操作级别
+                </span>
+              </template>
+              <el-radio-group v-model="form.operate_level">
+                <el-radio label="0">用例级</el-radio>
+                <el-radio label="1">步骤级</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item prop="params">
+              <template #label>
+                <span>
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        填写示例：{"username":"admin"}
+                        <br />参数说明：参数请采用JSON格式
+                      </div>
+                    </template>
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  任务参数
+                </span>
+              </template>
+              <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="24">
+            <el-form-item label="定时任务" prop="cron">
+              <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
+                <template #append>
+                  <el-button type="primary" @click="handleShowCron">
+                    生成表达式
+                    <i class="el-icon-time el-icon--right"></i>
+                  </el-button>
+                </template>
+              </el-input>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </div>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
       </el-form-item>
@@ -282,7 +301,8 @@ function reset() {
     type: "0",
     status: "0",
     scene: "0",
-    concurrency: "0",
+    policy: "0",
+    operate_level: "0",
     params: JSON.stringify(defaultParams.value)
   };
   proxy.resetForm("addRef");
