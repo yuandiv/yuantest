@@ -268,8 +268,8 @@ async function getList() {
   loading.value = true;
   const job = await getJob(queryParams.value.job);
   const jobLogs = await listJobLog(proxy.addDateRange(queryParams.value, dateRange.value));
-  jobType.value = job.type === '1' ? 'automation' : 'manual';
-  jobOperateLevel.value = job.level === '1' ? 'step' : 'case';
+  jobType.value = job.data.type === '1' ? 'automation' : 'manual';
+  jobOperateLevel.value = job.data.operate_level === '1' ? 'step' : 'case';
   joblogList.value = jobLogs.data;
   total.value = jobLogs.total;
   loading.value = false;

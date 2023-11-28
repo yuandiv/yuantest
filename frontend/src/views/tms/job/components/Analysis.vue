@@ -41,12 +41,12 @@
                     <dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
-            <el-table-column label="结果分析" prop="analysis" align="center">
+            <el-table-column v-if="props.operateLevel === 'case'" label="结果分析" prop="analysis" align="center">
                 <template #default="scope">
                     <y-select v-model="scope.row.analysis" placeholder="请选择问题类型" :options="tms_tc_analysis" />
                 </template>
             </el-table-column>
-            <el-table-column label="备注" prop="remark" align="center">
+            <el-table-column v-if="props.operateLevel === 'case'" label="备注" prop="remark" align="center">
                 <template #default="scope">
                     <el-input type="textarea" v-model="scope.row.remark"></el-input>
                 </template>

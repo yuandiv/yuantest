@@ -36,7 +36,6 @@
 </template>
 
 <script setup name="Retry">
-import useUserStore from '@/store/modules/user'
 import { retryJob } from "@/api/tms/job";
 
 const route = useRoute();
@@ -60,7 +59,7 @@ const multiple = ref(true);
 const selected = ref([]);
 
 const treePropsChildren = computed(() => {
-    return props.operateLevel === 'case' ? 'steps' : null
+    return props.operateLevel === 'step' ? 'steps' : null
 })
 
 /**多选框选中数据操作 */
@@ -153,17 +152,10 @@ function toggleSelection(row, select) {
 function submit() {
     try {
         proxy.$modal.confirm('重试过程会覆盖原有结果，确认要重试吗？').then(function () {
-            useUserStore().getInfo().then((res) => {
-                props.data.forEach(val => {
-                    val.executor = res.data.user.id
-                    props.updateJobLog(val).then(() => {
-                        retryJob(route.query.job, { "job_execution": route.query.job_execution, "testcases": ids.value }).then(() => {
-                            proxy.$modal.msgSuccess("开始重试任务")
-                            submited();
-                        })
-                    });
-                });
-            });
+            retryJob(route.query.job, { "job_execution": route.query.job_execution, "testcases": ids.value }).then(() => {
+                proxy.$modal.msgSuccess("开始重试任务")
+                submited();
+            })
         });
     } catch (err) {
         proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`)
