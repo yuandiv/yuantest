@@ -44,6 +44,8 @@ def step_exec(params, dut, step=None, handle_step_func=None):
         except:
             step["result"] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
+    else:
+        step["result"] = Result.BLOCK.value
     return step
 
 

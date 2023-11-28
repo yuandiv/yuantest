@@ -125,7 +125,7 @@ def run_steps(scene, params, testcase):
     testcase_obj = TestCase.objects.filter(id=joblog_obj.testcase.id).first()
     testcase_steps = testcase_obj.steps
     for k, v in enumerate(testcase_steps):
-        if not step_ids or k in step_ids:
+        if not step_ids or str(k+1) in step_ids:
             testcase_steps[k] = run_step(scene, dut, params, v)
             step_result = testcase_steps[k].get('result')
             total_pass += step_result == Result.PASS.value

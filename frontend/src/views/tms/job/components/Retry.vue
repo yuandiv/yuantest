@@ -1,5 +1,6 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
+        <el-switch v-model="syncCases" inline-propt active-text="开启同步用例" inactive-text="关闭同步用例"></el-switch>
         <el-table ref="retryRef" :data="props.data" row-key="id" :tree-props="{ children: treePropsChildren }"
             @selection-change="handleSelectionChange" @select="handleRowSelect" @select-all="handleSelectAll"
             :select-on-indeterminate="false" :row-class-name="tableRowClassName" border style="width: 100%">
@@ -57,6 +58,7 @@ const props = defineProps({
 const ids = ref([]);
 const multiple = ref(true);
 const selected = ref([]);
+const syncCases = ref(true);
 
 const treePropsChildren = computed(() => {
     return props.operateLevel === 'step' ? 'steps' : null
