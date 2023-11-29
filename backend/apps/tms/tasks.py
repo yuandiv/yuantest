@@ -22,11 +22,12 @@ def start(job_id):
             job_id, None, [(testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
-def retry(job_id, job_execution_id, testcases):
+def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
     """任务重试"""
     update_job(job_id, status=Status.RUNNING.value, percentage=0,
                run_time=datetime.now(), finished=None)
-    run_task.delay(job_id, job_execution_id, init_testcases(testcases))
+    run_task.delay(job_id, job_execution_id,
+                   init_testcases(testcases), sync_case, executor)
 
 
 def init_testcases(testcases):
@@ -50,17 +51,18 @@ def stop(job_id):
 
 
 @app.task
-def run_task(job_id, job_execution_id=None, testcases=None):
+def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, executor=None):
     try:
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
-        job_params = json.loads(job.params)
         job_policy = job.policy
+        job_params = json.loads(job.params)
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
+        executor = executor if executor else job.executor
         # 执行用例
         if (job_policy == '0'):
-            tasks = group(run_testcase.s(job_scene, job_params, testcase)
+            tasks = group(run_testcase.s(job_scene, job_params, testcase, sync_case, executor)
                           for testcase in testcases).apply_async()
 
             while not tasks.ready():
@@ -72,7 +74,8 @@ def run_task(job_id, job_execution_id=None, testcases=None):
                 update_job(job_id, percentage=percentage)
         else:
             for i, testcase in enumerate(testcases):
-                run_testcase(job_scene, job_params, testcase)
+                run_testcase(job_scene, job_params,
+                             testcase, sync_case, executor)
                 percentage = (i + 1) / len(testcases) * 100
                 update_job(job_id, percentage=percentage)
 
@@ -91,14 +94,14 @@ def run_task(job_id, job_execution_id=None, testcases=None):
 
 
 @app.task
-def run_testcase(scene, params, testcase):
+def run_testcase(scene, params, testcase, sync_case, executor):
     try:
         testcase_id = testcase[0]
         status = Status.RUNNING.value
         update_execution_case(testcase_id, status=status,
-                              run_time=datetime.now(), finished=None)
+                              run_time=datetime.now(), finished=None, executor=executor)
         total_pass, total_fail, total_block = run_steps(
-            scene, params, testcase)
+            scene, params, testcase, sync_case)
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
@@ -115,24 +118,25 @@ def run_testcase(scene, params, testcase):
 
 
 @app.task
-def run_steps(scene, params, testcase):
+def run_steps(scene, params, testcase, sync_case):
     # 支持步骤级自动化执行
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
     dut = Remote(**jsonpath(params, '$..dut')[0])
-    joblog_obj = JobLog.objects.filter(id=testcase_id).first()
-    testcase_obj = TestCase.objects.filter(id=joblog_obj.testcase.id).first()
+    testcase_obj = JobLog.objects.filter(id=testcase_id).first()
+    testcase_obj = TestCase.objects.filter(
+        id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
     testcase_steps = testcase_obj.steps
     for k, v in enumerate(testcase_steps):
         if not step_ids or str(k+1) in step_ids:
             testcase_steps[k] = run_step(scene, dut, params, v)
-            step_result = testcase_steps[k].get('result')
-            total_pass += step_result == Result.PASS.value
-            total_fail += step_result == Result.FAIL.value
-            total_block += step_result == Result.BLOCK.value
-            # 步骤执行完成后，立即更新用例状态
+            # 步骤执行完成后，立即更新用例
             update_execution_case(testcase_id, steps=testcase_steps)
+        step_result = testcase_steps[k].get('result')
+        total_pass += step_result == Result.PASS.value
+        total_fail += step_result == Result.FAIL.value
+        total_block += step_result == Result.BLOCK.value
     dut.close()
     return total_pass, total_fail, total_block
 
@@ -172,8 +176,8 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
         "isauto": testcase.isauto,
         "precondition": testcase.precondition,
         "steps": testcase.steps,
-        "creator": testcase.creator,
-        "executor": job.executor,
+        # 用例执行记录创建人，默认为任务执行人
+        "creator": job.executor,
         "dept_belong_id": testcase.dept_belong_id,
     }]
     CoreInit().save(JobLog, joblog_data)

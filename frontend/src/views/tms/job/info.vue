@@ -39,9 +39,9 @@
           :disabled="isEmpty(selectedCases)">分析
         </el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button v-if="jobType === 'automation'" type="primary" plain icon="Refresh" @click="handleRetry"
-          v-hasPermi="['tms:job:start']" :disabled="isEmpty(selected)">重试
+      <el-col :span="1.5" v-if="jobType === 'automation'">
+        <el-button type="primary" plain icon="Refresh" @click="handleRetry" v-hasPermi="['tms:job:start']"
+          :disabled="isEmpty(selected)">重试
         </el-button>
       </el-col>
       <el-col :span="1.5">

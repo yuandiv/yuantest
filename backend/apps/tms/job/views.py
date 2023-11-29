@@ -40,7 +40,7 @@ class JobViewSet(CustomModelViewSet):
         """
         try:
             tasks.retry(kwargs.get('pk'), request.data.get(
-                'job_execution'), request.data.get('testcases'))
+                'job_execution'), request.data.get('testcases'), request.data.get('sync_case'), request.data.get('executor'))
             return JsonResponse(msg="重试成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")

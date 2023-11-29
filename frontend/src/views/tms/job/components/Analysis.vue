@@ -1,6 +1,6 @@
 <template>
     <y-dialog @close='emit("close")' width="1000px" append-to-body>
-        <el-table :data="props.data" border style="width: 100%" row-key="id">
+        <el-table :data="props.data" border style="width: 100%" max-height="800" row-key="id">
             <el-table-column v-if="props.operateLevel === 'step'" type="expand">
                 <template #default="props">
                     <div m="4">
