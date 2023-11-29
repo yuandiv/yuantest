@@ -7,6 +7,7 @@ const useUserStore = defineStore(
   {
     state: () => ({
       token: getToken(tokenKey.access),
+      id: '',
       name: '',
       avatar: '',
       roles: [],
@@ -43,6 +44,7 @@ const useUserStore = defineStore(
             } else {
               this.roles = ['ROLE_DEFAULT']
             }
+            this.id = user.id
             this.name = user.username
             this.avatar = avatar;
             resolve(res)

@@ -6,6 +6,8 @@
 
 ```
 pip install -r requirements.txt
+// 手动选择需要升级的包
+pip-review --local --interactive
 python manage.py makemigrations
 python manage.py migrate
 python manage.py init (-Y :表示覆盖)
@@ -43,6 +45,8 @@ celery -A application flower
 ```
 
 yarn install
+// 手动选择需要升级的包
+yarn upgrade-interactive --latest
 yarn dev
 
 ```

@@ -225,7 +225,7 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
-          <el-col :span="12" v-if="form.type != 'F'">
+          <el-col :span="12">
             <el-form-item>
               <template #label>
                 <span>

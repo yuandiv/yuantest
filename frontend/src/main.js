@@ -3,7 +3,7 @@ import { createApp } from 'vue'
 import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
-import locale from 'element-plus/lib/locale/lang/zh-cn' // 中文语言
+import locale from 'element-plus/es/locale/lang/zh-cn' // 中文语言
 
 import '@/assets/styles/index.scss' // global css
 
@@ -45,12 +45,10 @@ import Export from "@/components/Export"
 import FileUpload from "@/components/FileUpload"
 // 文本编辑器组件
 import Editor from "@/components/Editor"
-// Markdown编辑器组件
-import MdEditor from "@/components/MdEditor"
-// 历史信息展示组件
-import HistoryToolbar from "@/components/HistoryToolbar"
 // 自定义树选择组件
 import TreeSelect from '@/components/TreeSelect'
+// 历史信息展示组件
+import HistoryToolbar from "@/components/HistoryToolbar"
 // 对话框组件
 import YDialog from "@/components/YDialog"
 // 选择框组件
@@ -87,9 +85,8 @@ app.component('Import', Import)
 app.component('Export', Export)
 app.component('FileUpload', FileUpload)
 app.component('Editor', Editor)
-app.component('MdEditor', MdEditor)
-app.component('HistoryToolbar', HistoryToolbar)
 app.component('TreeSelect', TreeSelect)
+app.component('HistoryToolbar', HistoryToolbar)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
