@@ -176,8 +176,7 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
         "isauto": testcase.isauto,
         "precondition": testcase.precondition,
         "steps": testcase.steps,
-        # 用例执行记录创建人，默认为任务执行人
-        "creator": job.executor,
+        "creator": testcase.creator,
         "dept_belong_id": testcase.dept_belong_id,
     }]
     CoreInit().save(JobLog, joblog_data)

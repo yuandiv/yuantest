@@ -35,7 +35,7 @@ class UserViewSet(CustomModelViewSet):
             "permissions": ["*:*:*"],
             "roles": ["admin"],
             "user": {
-                'id':user.id,
+                'id': user.id,
                 'admin': user.is_superuser,
                 'avatar': user.avatar,
                 'create_time': user.create_time,
@@ -66,7 +66,7 @@ class UserViewSet(CustomModelViewSet):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
-        return JsonResponse(data=None, msg="修改成功")
+        return JsonResponse(msg="修改成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def avatar(self, request, *args, **kwargs):
@@ -87,7 +87,7 @@ class UserViewSet(CustomModelViewSet):
             elif instance.check_password(old_pwd):
                 instance.password = make_password(new_pwd)
                 instance.save()
-                return JsonResponse(data=None, msg="修改成功")
+                return JsonResponse(msg="修改成功")
             else:
                 return JsonResponse(msg="旧密码不正确")
         else:

@@ -1,16 +1,16 @@
 <template>
-  <el-form ref="userRef" :model="user" :rules="rules" label-width="80px">
+  <el-form ref="userRef" :model="form" :rules="rules" label-width="80px">
     <el-form-item label="用户昵称" prop="name">
-      <el-input v-model="user.name" maxlength="30" />
+      <el-input v-model="form.name" maxlength="30" />
     </el-form-item>
     <el-form-item label="手机号码" prop="mobile">
-      <el-input v-model="user.mobile" maxlength="11" />
+      <el-input v-model="form.mobile" maxlength="11" />
     </el-form-item>
     <el-form-item label="邮箱" prop="email">
-      <el-input v-model="user.email" maxlength="50" />
+      <el-input v-model="form.email" maxlength="50" />
     </el-form-item>
     <el-form-item label="性别">
-      <el-radio-group v-model="user.gender">
+      <el-radio-group v-model="form.gender">
         <el-radio label="0">男</el-radio>
         <el-radio label="1">女</el-radio>
       </el-radio-group>
@@ -33,6 +33,7 @@ const props = defineProps({
 
 const { proxy } = getCurrentInstance();
 
+const form = ref({});
 const rules = ref({
   name: [{ required: true, message: "用户昵称不能为空", trigger: "blur" }],
   email: [{ required: true, message: "邮箱地址不能为空", trigger: "blur" }, { type: "email", message: "请输入正确的邮箱地址", trigger: ["blur", "change"] }],
@@ -43,14 +44,24 @@ const rules = ref({
 function submit() {
   proxy.$refs.userRef.validate(valid => {
     if (valid) {
-      updateUserProfile(props.user).then(response => {
+      updateUserProfile(form.value).then(response => {
+        props.user.mobile = form.value.mobile;
+        props.user.email = form.value.email;
         proxy.$modal.msgSuccess("修改成功");
       });
     }
   });
 };
+
 /** 关闭按钮 */
 function close() {
   proxy.$tab.closePage();
 };
+
+/** 回显当前登录用户信息 */
+watch(() => props.user, user => {
+  if (user) {
+    form.value = { name: user.name, mobile: user.mobile, email: user.email, gender: user.gender };
+  }
+}, { immediate: true });
 </script>

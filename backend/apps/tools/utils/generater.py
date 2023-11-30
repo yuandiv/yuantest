@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 import ast
 import random
 import socket
@@ -58,7 +60,7 @@ class Random():
         return random.choice(keyword)
 
 
-def generate_str(k: str, *args, **kwargs):
+def generate_rule(k: str, *args, **kwargs):
     """生成规则"""
     rules = []
     rand = Random(scope=kwargs)

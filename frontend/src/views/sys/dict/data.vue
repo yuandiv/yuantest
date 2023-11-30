@@ -54,8 +54,11 @@
       <el-table-column label="编号" align="center" prop="id" v-if="columns[0].visible" />
       <el-table-column label="数据标签" align="center" prop="label" v-if="columns[1].visible">
         <template #default="scope">
-          <span v-if="scope.row.tagType == '' || scope.row.tagType == 'default'">{{ scope.row.label }}</span>
-          <el-tag v-else :type="scope.row.tagType == 'primary' ? '' : scope.row.tagType">{{ scope.row.label }}</el-tag>
+          <span
+            v-if="(scope.row.tagType == '' || scope.row.tagType == 'default') && (scope.row.tagClass == '' || scope.row.tagClass == null)">{{
+              scope.row.label }}</span>
+          <el-tag v-else :type="scope.row.tagType == 'primary' ? '' : scope.row.tagType" :class="scope.row.tagClass">{{
+            scope.row.label }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="数据键值" align="center" prop="value" v-if="columns[2].visible" />
@@ -182,8 +185,8 @@ const listClassOptions = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    name: undefined,
     type: undefined,
+    label: undefined,
     status: undefined,
     page: 1,
     limit: 10,
@@ -258,7 +261,7 @@ function handleBack() {
 /** 重置按钮操作 */
 function resetQuery() {
   proxy.resetForm("queryRef");
-  queryParams.value.type = defaultDictType;
+  queryParams.value.type = defaultDictType.value;
   handleQuery();
 };
 

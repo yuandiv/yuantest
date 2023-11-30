@@ -56,6 +56,16 @@ const total = ref(0);
 const loading = ref(false);
 const requirementList = ref([]);
 
+const props = defineProps({
+  version: {
+    type: String,
+    default: undefined,
+  },
+  module: {
+    type: String,
+    default: undefined,
+  },
+});
 
 const data = reactive({
   queryParams: {
@@ -68,17 +78,6 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
-
-const props = defineProps({
-  version: {
-    type: String,
-    default: undefined,
-  },
-  module: {
-    type: String,
-    default: undefined,
-  },
-});
 
 /** 查询列表 */
 function getList() {

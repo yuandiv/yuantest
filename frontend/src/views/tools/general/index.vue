@@ -1,9 +1,10 @@
 <script setup name="Switch">
-import { Splitpanes, Pane } from 'splitpanes'
-import 'splitpanes/dist/splitpanes.css'
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 import { generalExecutor } from "@/api/tools";
-import GenerateRule from "./components/GenerateRule"
-import { computed } from 'vue';
+import GenerateRule from "./components/GenerateRule";
+import Cap2Json from './components/Cap2Json';
+
 
 const { proxy } = getCurrentInstance()
 
@@ -99,11 +100,24 @@ const switchOptions = [
     label: '数据生成器',
     children: [
       {
-        value: 'generate_str',
-        label: '字符串生成',
+        value: 'generate_rule',
+        label: '规则生成',
         type: 'single',
         template: '<task rule_id="$id" rule_group="ip" rule_groupid="1"><![CDATA[ipff *@$sip:*$direc$dip:*]]></task>',
         component: GenerateRule
+      }
+    ],
+  },
+  {
+    value: 'jsonManagement',
+    label: '日志管理器',
+    children: [
+      {
+        value: 'pcap2json',
+        label: '日志生成',
+        type: 'single',
+        template: '["HTTP","FTP","TFTP"]/["xxx_001.pcap","xxx_002.pcap","xxx_003.pcap"]/["HTTP/xxx.pcap"]',
+        component: Cap2Json
       }
     ],
   }
