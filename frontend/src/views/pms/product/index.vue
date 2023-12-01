@@ -41,9 +41,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'pms/product/export/'" :ids="ids" :filename="'product_data'" v-hasPermi="['pms:product:export']" />
+        <y-export :url="'pms/product/export/'" :ids="ids" :filename="'product_data'"
+          v-hasPermi="['pms:product:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -67,7 +68,7 @@
       <el-table-column label="产品类型" align="center" prop="type" v-if="columns[2].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="pms_product_type" :value="scope.row.type" />
+          <y-dict-tag :options="pms_product_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="负责人" align="center" prop="owner.label" v-if="columns[3].visible"
@@ -75,7 +76,7 @@
       <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
@@ -99,7 +100,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -108,7 +109,7 @@
     </au-prod>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

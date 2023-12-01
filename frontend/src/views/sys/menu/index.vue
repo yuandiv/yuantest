@@ -22,7 +22,7 @@
       <el-col :span="1.5">
         <el-button type="info" plain icon="Sort" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
     </el-row>
 
     <el-table v-if="refreshTable" v-loading="loading" :data="menuList" row-key="id" :default-expand-all="isExpandAll"
@@ -38,7 +38,7 @@
       <el-table-column prop="component" label="组件路径" :show-overflow-tooltip="true"></el-table-column>
       <el-table-column prop="status" label="状态" width="80">
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time">
@@ -68,8 +68,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="上级菜单">
-              <tree-select v-model="form.parent" :options="menuOptions"
-                :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级菜单" />
+              <y-tree-select v-model="form.parent" :options="menuOptions" placeholder="选择上级菜单" />
             </el-form-item>
           </el-col>
           <el-col :span="24">

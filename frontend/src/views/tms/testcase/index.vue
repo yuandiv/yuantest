@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="用例名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
@@ -52,10 +52,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'tms/testcase/export/'" :ids="ids" :filename="'testcase_data'"
+        <y-export :url="'tms/testcase/export/'" :ids="ids" :filename="'testcase_data'"
           v-hasPermi="['tms:testcase:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -69,7 +69,7 @@
       <el-table-column label="用例级别" width="100" align="center" prop="level" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="tms_tc_level" :value="scope.row.level" />
+          <y-dict-tag :options="tms_tc_level" :value="scope.row.level" />
         </template>
       </el-table-column>
       <el-table-column label="用例编号" width="300" align="center" prop="number" v-if="columns[1].visible" sortable
@@ -89,18 +89,18 @@
       <el-table-column label="用例类型" width="120" align="center" prop="type" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_tc_type" :value="scope.row.type" />
+          <y-dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="适用阶段" width="120" align="center" prop="stage" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_tc_stage" :value="scope.row.stage" />
+          <y-dict-tag :options="tms_tc_stage" :value="scope.row.stage" />
         </template>
       </el-table-column>
       <el-table-column label="状态" width="120" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" width="120" align="center" prop="creator_name" v-if="columns[8].visible" sortable
@@ -136,7 +136,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -145,7 +145,7 @@
     </au-case>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

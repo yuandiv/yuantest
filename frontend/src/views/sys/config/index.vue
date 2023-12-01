@@ -39,13 +39,13 @@
           v-hasPermi="['sys:config:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/config/export/'" :ids="ids" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
+        <y-export :url="'sys/config/export/'" :ids="ids" :filename="'config_type'" v-hasPermi="['sys:config:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:config:delete']">
           刷新缓存</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 对象列表 -->
@@ -62,7 +62,7 @@
       <el-table-column label="参数键值" align="center" prop="value" v-if="columns[3].visible" />
       <el-table-column label="系统内置" align="center" prop="type" v-if="columns[4].visible">
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.type" />
+          <y-dict-tag :options="sys_yes_no" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" v-if="columns[5].visible" />
@@ -85,7 +85,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改参数配置对话框 -->
@@ -106,7 +106,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <editor v-model="form.remark" placeholder="请输入备注信息" />
+          <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

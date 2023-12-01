@@ -22,7 +22,7 @@
       <el-col :span="1.5">
         <el-button type="info" plain icon="Sort" @click="toggleExpandAll">展开/折叠</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
     </el-row>
 
     <el-table v-if="refreshTable" v-loading="loading" :data="deptList" row-key="id" :default-expand-all="isExpandAll"
@@ -31,7 +31,7 @@
       <el-table-column prop="sort" label="排序" />
       <el-table-column prop="status" label="状态">
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" width="200">
@@ -61,8 +61,7 @@
         <el-row>
           <el-col :span="24" v-if="form.parent !== 0">
             <el-form-item label="上级部门" prop="parent">
-              <tree-select v-model="form.parent" :options="deptOptions"
-                :props="{ value: 'id', label: 'name', children: 'children' }" placeholder="选择上级部门" />
+              <y-tree-select v-model="form.parent" :options="deptOptions" placeholder="选择上级部门" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="需求名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
@@ -43,10 +43,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'pms/requirement/export/'" :ids="ids" :filename="'requirement_data'"
+        <y-export :url="'pms/requirement/export/'" :ids="ids" :filename="'requirement_data'"
           v-hasPermi="['pms:requirement:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -60,7 +60,7 @@
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
+          <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
       <el-table-column label="需求编号" width="300" align="center" prop="id" v-if="columns[1].visible"
@@ -78,18 +78,18 @@
       <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_origin" :value="scope.row.origin" />
+          <y-dict-tag :options="pms_req_origin" :value="scope.row.origin" />
         </template>
       </el-table-column>
       <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_classify" :value="scope.row.classify" />
+          <y-dict-tag :options="pms_req_classify" :value="scope.row.classify" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="pms_req_status" :value="scope.row.status" />
+          <y-dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[7].visible" sortable
@@ -145,7 +145,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -174,7 +174,7 @@
     </ad-case>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

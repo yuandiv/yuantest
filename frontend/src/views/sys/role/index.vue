@@ -39,9 +39,9 @@
           v-hasPermi="['sys:role:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/role/export/'" :ids="ids" :filename="'role_data'" v-hasPermi="['sys:role:export']" />
+        <y-export :url="'sys/role/export/'" :ids="ids" :filename="'role_data'" v-hasPermi="['sys:role:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 对象列表 -->
@@ -89,7 +89,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改角色配置对话框 -->
@@ -130,7 +130,7 @@
             :props="{ label: 'label', children: 'children' }"></el-tree>
         </el-form-item>
         <el-form-item label="备注">
-          <editor v-model="form.remark" placeholder="请输入备注信息" />
+          <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
         </el-form-item>
       </el-form>
       <template #footer>

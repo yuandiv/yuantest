@@ -16,7 +16,7 @@
           <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:bug:delete']">删除
           </el-button>
         </el-col>
-        <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+        <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
       </el-row>
 
       <!-- 信息展示 -->
@@ -72,19 +72,19 @@
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="缺陷类型">
-                    <dict-tag :options="tms_bug_type" :value="form.type" />
+                    <y-dict-tag :options="tms_bug_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="严重性">
-                    <dict-tag :options="sys_gravity_level" :value="form.gravity" />
+                    <y-dict-tag :options="sys_gravity_level" :value="form.gravity" />
                   </el-descriptions-item>
                   <el-descriptions-item label="优先级">
-                    <dict-tag :options="sys_priority_level" :value="form.priority" />
+                    <y-dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
                     form.finished_expect
                   }}</el-descriptions-item>
                   <el-descriptions-item label="是否线上缺陷">
-                    <dict-tag :options="sys_yes_no" :value="form.is_online" />
+                    <y-dict-tag :options="sys_yes_no" :value="form.is_online" />
                   </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name
@@ -93,7 +93,7 @@
                     form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                    <y-dict-tag :options="sys_normal_disable" :value="form.status" />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

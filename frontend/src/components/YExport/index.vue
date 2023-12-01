@@ -13,7 +13,7 @@
     </template>
   </el-dropdown>
 </template>
-<script setup name="Export">
+<script setup name="YExport">
 const { proxy } = getCurrentInstance();
 
 const props = defineProps({

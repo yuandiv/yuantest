@@ -11,14 +11,14 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="父版本" prop="parent">
-            <tree-select v-model="form.parent" placeholder="请选择父版本" :getOptions="treeselect" :params="queryParams"
-              :props="{ value: 'id', label: 'name', children: 'children' }" @change="handleParentChanged" />
+            <y-tree-select v-model="form.parent" placeholder="请选择父版本" :optionsFunc="treeselect"
+              :optionsParams="queryParams" @change="handleParentChanged" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -37,7 +37,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择所负责人" :getOptions="listUser" />
+            <y-select v-model="form.owner" placeholder="请选择所负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
         <el-col :span="12">

@@ -4,7 +4,7 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct" />
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">

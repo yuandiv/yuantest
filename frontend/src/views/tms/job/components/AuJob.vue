@@ -11,13 +11,13 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择负责人" :getOptions="listUser" />
+            <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
       </el-row>

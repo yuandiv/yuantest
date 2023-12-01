@@ -36,7 +36,7 @@
           <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:requirement:delete']">删除
           </el-button>
         </el-col>
-        <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+        <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
       </el-row>
 
       <!-- 信息展示 -->
@@ -88,16 +88,16 @@
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="优先级">
-                    <dict-tag :options="sys_priority_level" :value="form.priority" />
+                    <y-dict-tag :options="sys_priority_level" :value="form.priority" />
                   </el-descriptions-item>
                   <el-descriptions-item label="父需求">{{
                     form.parent
                   }}</el-descriptions-item>
                   <el-descriptions-item label="需求来源">
-                    <dict-tag :options="pms_req_origin" :value="form.origin" />
+                    <y-dict-tag :options="pms_req_origin" :value="form.origin" />
                   </el-descriptions-item>
                   <el-descriptions-item label="需求类别">
-                    <dict-tag :options="pms_req_classify" :value="form.classify" />
+                    <y-dict-tag :options="pms_req_classify" :value="form.classify" />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
                     form.owner ? form.owner.label : ''
@@ -109,7 +109,7 @@
                     form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <dict-tag :options="pms_req_status" :value="form.status" />
+                    <y-dict-tag :options="pms_req_status" :value="form.status" />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

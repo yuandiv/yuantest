@@ -22,13 +22,13 @@
                 </el-table-column>
                 <el-table-column label="结果" prop="result" width="80">
                     <template #default="scope">
-                        <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                        <y-dict-tag :options="tms_tc_result" :value="scope.row.result" />
                     </template>
                 </el-table-column>
             </el-table-column>
             <el-table-column label="执行结果" prop="status" width="100">
                 <template #default="scope">
-                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
         </el-table>

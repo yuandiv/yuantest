@@ -23,7 +23,7 @@ defineExpose({
         <el-row :gutter="10">
             <el-col :span="12">
                 <el-form-item label="发包设备" prop="sdevice">
-                    <y-select v-model="form.sdevice" placeholder="请选择发包设备" :getOptions="listDevice" />
+                    <y-select v-model="form.sdevice" placeholder="请选择发包设备" :optionsFunc="listDevice" />
                 </el-form-item>
             </el-col>
             <el-col :span="12">
@@ -47,7 +47,7 @@ defineExpose({
         <el-row :gutter="10">
             <el-col :span="12">
                 <el-form-item label="被测设备" prop="tdevice">
-                    <y-select v-model="form.tdevice" placeholder="请选择被测设备" :getOptions="listDevice" />
+                    <y-select v-model="form.tdevice" placeholder="请选择被测设备" :optionsFunc="listDevice" />
                 </el-form-item>
             </el-col>
             <el-col :span="12">

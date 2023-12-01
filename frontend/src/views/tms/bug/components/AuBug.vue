@@ -11,21 +11,22 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
-              @change="changeModuleOptions" :props="{ value: 'id', label: 'name', children: 'children' }" />
+            <y-tree-select v-model="form.module" :optionsFunc="treeselect" :optionsParams="queryParams"
+              @change="changeModuleOptions" placeholder="请选择所属模块" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="影响版本" prop="version">
-            <y-select v-model="form.version" placeholder="请选择影响版本" :getOptions="listVersion" :params="queryParams" />
+            <y-select v-model="form.version" placeholder="请选择影响版本" :optionsFunc="listVersion"
+              :optionsParams="queryParams" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -49,12 +50,12 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="测试负责人" prop="towner">
-            <y-select v-model="form.towner" placeholder="请选择测试负责人" :getOptions="listUser" />
+            <y-select v-model="form.towner" placeholder="请选择测试负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="开发负责人" prop="downer">
-            <y-select v-model="form.downer" placeholder="请选择开发负责人" :getOptions="listUser" />
+            <y-select v-model="form.downer" placeholder="请选择开发负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -73,7 +74,7 @@
       <el-row>
         <el-col>
           <el-form-item label="关联用例" prop="tcs">
-            <y-select v-model="form.tcs" placeholder="请选择关联用例" :getOptions="listTestCase" :params="queryParams"
+            <y-select v-model="form.tcs" placeholder="请选择关联用例" :optionsFunc="listTestCase" :optionsParams="queryParams"
               multiple />
           </el-form-item>
         </el-col>
@@ -81,14 +82,14 @@
       <el-row>
         <el-col>
           <el-form-item label="缺陷描述" prop="desc">
-            <editor v-model="form.desc" editorId="bugDesc" placeholder="请输入缺陷描述" />
+            <y-editor v-model="form.desc" editorId="bugDesc" placeholder="请输入缺陷描述" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <editor v-model="form.remark" editorId="bugRemark" placeholder="请输入备注信息" />
+            <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
           </el-form-item>
         </el-col>
       </el-row>

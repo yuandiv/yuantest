@@ -11,14 +11,14 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
               @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <tree-select v-model="form.module" placeholder="请选择所属模块" :getOptions="treeselect" :params="queryParams"
-              :props="{ value: 'id', label: 'name', children: 'children' }" @change="changeModuleOptions" />
+            <y-tree-select v-model="form.module" :optionsFunc="treeselect" :optionsParams="queryParams"
+              @change="changeModuleOptions" placeholder="请选择所属模块" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -83,8 +83,8 @@
         <el-row>
           <el-col>
             <el-form-item label="关联需求" prop="reqs">
-              <y-select v-model="form.reqs" placeholder="请选择关联需求" :getOptions="listRequirement" :params=queryParams
-                multiple />
+              <y-select v-model="form.reqs" placeholder="请选择关联需求" :optionsFunc="listRequirement"
+                :optionsParams=queryParams multiple />
             </el-form-item>
           </el-col>
         </el-row>
@@ -92,7 +92,7 @@
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <editor v-model="form.remark" placeholder="请输入备注信息" />
+            <y-editor v-model="form.remark" placeholder="请输入备注信息" />
           </el-form-item>
         </el-col>
       </el-row>

@@ -40,10 +40,10 @@
           v-hasPermi="['sys:loginlog:unlock']">解锁</el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/loginlog/export/'" :ids="ids" :filename="'operlog_data'"
+        <y-export :url="'sys/loginlog/export/'" :ids="ids" :filename="'operlog_data'"
           v-hasPermi="['sys:loginlog:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 列表展示 -->
@@ -70,7 +70,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
   </div>
 </template>

@@ -14,7 +14,7 @@
           <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:requirement:delete']">删除
           </el-button>
         </el-col>
-        <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+        <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
       </el-row>
 
       <!-- 信息展示 -->
@@ -79,7 +79,7 @@
                         <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true" />
                         <el-table-column label="测试结果" prop="result" align="center" width="80">
                           <template #default="scope">
-                            <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                            <y-dict-tag :options="tms_tc_result" :value="scope.row.result" />
                           </template>
                         </el-table-column>
                         <el-table-column label="操作" fixed="right" align="center" width="80">
@@ -101,11 +101,11 @@
                 <el-table-column label="结束执行时间" prop="finished" />
                 <el-table-column label="执行结果" prop="status">
                   <template #default="scope">
-                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
                   </template>
                 </el-table-column>
               </el-table>
-              <pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
+              <y-pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
                 v-model:limit="queryParams.limit" @pagination="getRecords" />
             </div>
           </el-card>
@@ -144,16 +144,16 @@
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="用例类型">
-                    <dict-tag :options="tms_tc_type" :value="form.type" />
+                    <y-dict-tag :options="tms_tc_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="用例级别">
-                    <dict-tag :options="tms_tc_level" :value="form.level" />
+                    <y-dict-tag :options="tms_tc_level" :value="form.level" />
                   </el-descriptions-item>
                   <el-descriptions-item label="适用阶段">
-                    <dict-tag :options="tms_tc_stage" :value="form.stage" />
+                    <y-dict-tag :options="tms_tc_stage" :value="form.stage" />
                   </el-descriptions-item>
                   <el-descriptions-item label="是否可自动化">
-                    <dict-tag :options="sys_yes_no" :value="form.isauto" />
+                    <y-dict-tag :options="sys_yes_no" :value="form.isauto" />
                   </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name
@@ -162,7 +162,7 @@
                     form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <dict-tag :options="sys_normal_disable" :value="form.status" />
+                    <y-dict-tag :options="sys_normal_disable" :value="form.status" />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

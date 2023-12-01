@@ -9,7 +9,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入文件名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="创建人" prop="status">
-        <y-select v-model="queryParams.creator" placeholder="请选择测试负责人" :getOptions="listUser" />
+        <y-select v-model="queryParams.creator" placeholder="请选择测试负责人" :optionsFunc="listUser" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -30,7 +30,7 @@
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['sys:filelist:delete']">删除</el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 对象列表 -->
@@ -72,11 +72,11 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改岗位对话框 -->
-    <file-upload v-model="open" :url="url" :title="title" @submited="submited" @close="open = false" :fileType="'.pcap'"
+    <y-file-upload v-model="open" :url="url" :title="title" @submited="submited" @close="open = false" :fileType="'.pcap'"
       :limit="5" :fileSize="10" />
   </div>
 </template>

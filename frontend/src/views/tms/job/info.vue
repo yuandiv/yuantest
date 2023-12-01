@@ -45,14 +45,14 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'tms/joblog/export/'" :ids="ids" :filename="'joblog_data'" v-hasPermi="['tms:job:export']" />
+        <y-export :url="'tms/joblog/export/'" :ids="ids" :filename="'joblog_data'" v-hasPermi="['tms:job:export']" />
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:job:delete']">删除
         </el-button>
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
-      </right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns">
+      </y-right-toolbar>
     </el-row>
 
     <!--对象列表-->
@@ -78,13 +78,13 @@
       <el-table-column label="用例级别" width="110" align="center" prop="level" v-if="columns[3].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="tms_tc_level" :value="scope.row.level" />
+          <y-dict-tag :options="tms_tc_level" :value="scope.row.level" />
         </template>
       </el-table-column>
       <el-table-column label="用例类型" width="110" align="center" prop="type" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_tc_type" :value="scope.row.type" />
+          <y-dict-tag :options="tms_tc_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="初始化时间" width="160" align="center" prop="create_time" v-if="columns[5].visible" sortable>
@@ -106,7 +106,7 @@
         :show-overflow-tooltip="true" />
       <el-table-column label="执行结果" width="110" align="center" prop="status" v-if="columns[9].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_status" :value="scope.row.status" />
+          <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="执行耗时(秒)" width="130" align="center" v-if="columns[10].visible" sortable>
@@ -120,7 +120,7 @@
       <el-table-column label="分析结论" width="110" align="center" v-if="columns[11].visible" sortable>
         <template #default="scope">
           <div v-if="scope.row.analysis">
-            <dict-tag :options="tms_tc_analysis" :value="scope.row.analysis" />
+            <y-dict-tag :options="tms_tc_analysis" :value="scope.row.analysis" />
           </div>
         </template>
       </el-table-column>
@@ -151,7 +151,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 用例执行对话框 -->

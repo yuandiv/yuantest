@@ -4,14 +4,14 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="评审人" prop="reviewers">
-                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :getOptions="listUser" />
+                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :optionsFunc="listUser" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col>
                     <el-form-item label="备注" prop="desc">
-                        <editor v-model="form.remark" placeholder="请输入备注信息" />
+                        <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>

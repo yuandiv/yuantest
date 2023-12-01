@@ -15,7 +15,7 @@
                             </el-table-column>
                             <el-table-column label="测试结果" prop="result" align="center" width="80">
                                 <template #default="scope">
-                                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                                    <y-dict-tag :options="tms_tc_result" :value="scope.row.result" />
                                 </template>
                             </el-table-column>
                             <el-table-column label="结果分析" prop="analysis" align="center">
@@ -38,7 +38,7 @@
             <el-table-column label="用例名称" prop="name" align="center" :show-overflow-tooltip="true" />
             <el-table-column label="执行结果" prop="status" align="center" width="100">
                 <template #default="scope">
-                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
             <el-table-column v-if="props.operateLevel === 'case'" label="结果分析" prop="analysis" align="center">

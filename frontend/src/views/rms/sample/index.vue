@@ -40,7 +40,7 @@
           v-hasPermi="['tms:job:delete']">删除</el-button>
       </el-col>
 
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -64,12 +64,12 @@
       <el-table-column label="样本类型" width="110" align="center" prop="type" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="rms_sample_type" :value="scope.row.type" />
+          <y-dict-tag :options="rms_sample_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="分析状态" width="110" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_status" :value="scope.row.status" />
+          <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="分析进度" width="250" align="center" v-if="columns[4].visible" sortable>
@@ -126,7 +126,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->

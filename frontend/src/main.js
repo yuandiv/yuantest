@@ -28,27 +28,27 @@ import { useDict } from '@/utils/dict'
 import { parseTime, resetForm, addDateRange, handleTree, selectDictLabel, selectDictLabels, initOptions, formatOptions, startRefresh, stopRefresh } from '@/utils/base'
 
 // 字典标签组件
-import DictTag from '@/components/DictTag'
+import YDictTag from '@/components/YDictTag'
 // 分页组件
-import Pagination from '@/components/Pagination'
+import YPagination from '@/components/YPagination'
 // 自定义表格工具组件
-import RightToolbar from '@/components/RightToolbar'
+import YRightToolbar from '@/components/YRightToolbar'
 // 图片上传组件
-import ImageUpload from "@/components/ImageUpload"
+import YImageUpload from "@/components/YImageUpload"
 // 图片预览组件
-import ImagePreview from "@/components/ImagePreview"
+import YImagePreview from "@/components/YImagePreview"
 // 文件导入组件
-import Import from "@/components/Import"
+import YImport from "@/components/YImport"
 // 文件导出组件
-import Export from "@/components/Export"
+import YExport from "@/components/YExport"
 // 文件上传组件
-import FileUpload from "@/components/FileUpload"
+import YFileUpload from "@/components/YFileUpload"
 // 文本编辑器组件
-import Editor from "@/components/Editor"
+import YEditor from "@/components/YEditor"
 // 自定义树选择组件
-import TreeSelect from '@/components/TreeSelect'
+import YTreeSelect from '@/components/YTreeSelect'
 // 历史信息展示组件
-import HistoryToolbar from "@/components/HistoryToolbar"
+import YHistoryToolbar from "@/components/YHistoryToolbar"
 // 对话框组件
 import YDialog from "@/components/YDialog"
 // 选择框组件
@@ -76,17 +76,17 @@ app.config.globalProperties.stopRefresh = stopRefresh
 
 
 // 全局组件挂载
-app.component('DictTag', DictTag)
-app.component('Pagination', Pagination)
-app.component('ImageUpload', ImageUpload)
-app.component('ImagePreview', ImagePreview)
-app.component('RightToolbar', RightToolbar)
-app.component('Import', Import)
-app.component('Export', Export)
-app.component('FileUpload', FileUpload)
-app.component('Editor', Editor)
-app.component('TreeSelect', TreeSelect)
-app.component('HistoryToolbar', HistoryToolbar)
+app.component('YDictTag', YDictTag)
+app.component('YPagination', YPagination)
+app.component('YImageUpload', YImageUpload)
+app.component('YImagePreview', YImagePreview)
+app.component('YRightToolbar', YRightToolbar)
+app.component('YImport', YImport)
+app.component('YExport', YExport)
+app.component('YFileUpload', YFileUpload)
+app.component('YEditor', YEditor)
+app.component('YTreeSelect', YTreeSelect)
+app.component('YHistoryToolbar', YHistoryToolbar)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)

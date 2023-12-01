@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="缺陷编号" prop="name">
         <el-input v-model="queryParams.number" placeholder="请输入缺陷编号" clearable @keyup.enter="handleQuery" />
@@ -43,9 +43,9 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'tms/bug/export/'" :ids="ids" :filename="'bug_data'" v-hasPermi="['tms:bug:export']" />
+        <y-export :url="'tms/bug/export/'" :ids="ids" :filename="'bug_data'" v-hasPermi="['tms:bug:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -67,13 +67,13 @@
       <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
+          <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
       <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[2].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
-          <dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
+          <y-dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
         </template>
       </el-table-column>
       <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[3].visible" sortable
@@ -85,7 +85,7 @@
       <el-table-column label="缺陷类型" width="120" align="center" prop="type" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_bug_type" :value="scope.row.type" />
+          <y-dict-tag :options="tms_bug_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="影响版本" width="120" align="center" prop="version.label" v-if="columns[7].visible"
@@ -93,12 +93,12 @@
       <el-table-column label="线上问题" width="120" align="center" prop="is_online" v-if="columns[8].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
+          <y-dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[9].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[10].visible" sortable
@@ -125,7 +125,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -134,7 +134,7 @@
     </au-bug>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

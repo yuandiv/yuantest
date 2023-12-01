@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="名称/编号" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入版本名称/编号" clearable @keyup.enter="handleQuery" />
@@ -40,9 +40,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'pms/version/export/'" :ids="ids" :filename="'version_data'" v-hasPermi="['pms:version:export']" />
+        <y-export :url="'pms/version/export/'" :ids="ids" :filename="'version_data'"
+          v-hasPermi="['pms:version:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -67,7 +68,7 @@
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
@@ -98,7 +99,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -107,7 +108,7 @@
     </au-ver>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

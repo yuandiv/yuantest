@@ -3,11 +3,11 @@
         <!--对象搜索-->
         <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="80px">
             <el-form-item label="产品名称" prop="product">
-                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+                <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
             </el-form-item>
             <el-form-item label="报文名称" prop="packet">
-                <y-select v-model="queryParams.packet" placeholder="请选择报文名称" :getOptions="listPacketType"
-                    :params="queryParams" />
+                <y-select v-model="queryParams.packet" placeholder="请选择报文名称" :optionsFunc="listPacketType"
+                    :optionsParams="queryParams" />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"
@@ -21,7 +21,7 @@
 
         <!--对象操作-->
         <el-row :gutter="10" class="mb8">
-            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+            <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
         <!--对象列表-->
@@ -46,7 +46,7 @@
         </el-table>
 
         <!--列表分页-->
-        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
             @pagination="getList" />
     </div>
 </template>

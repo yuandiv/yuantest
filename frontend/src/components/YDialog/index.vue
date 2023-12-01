@@ -3,8 +3,8 @@
     <template #header>
       <div>
         <slot name="title">
-          <div v-if="history" class="history-toolbar">
-            <history-toolbar :prefix="prefix" :historys="historys" :command="command" />
+          <div v-if="history" class="y-history-toolbar">
+            <y-history-toolbar :prefix="prefix" :historys="historys" :command="command" />
             <div class="title">{{ title }}</div>
           </div>
           <div v-else>{{ title }}</div>
@@ -71,7 +71,7 @@ function toggleFullscreen() {
     color: var(--el-color-primary);
   }
 
-  .history-toolbar {
+  .y-history-toolbar {
     display: flex;
     align-items: center;
     position: absolute;

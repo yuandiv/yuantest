@@ -27,7 +27,7 @@
             <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="handleAuthUserRemove"
                v-hasPermi="['sys:role:delete']">取消授权</el-button>
          </el-col>
-         <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+         <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
       </el-row>
 
       <el-table v-loading="loading" :data="userList" ref="userRef" @selection-change="handleSelectionChange">
@@ -38,7 +38,7 @@
          <el-table-column label="手机" prop="mobile" :show-overflow-tooltip="true" />
          <el-table-column label="状态" align="center" prop="status">
             <template #default="scope">
-               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+               <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
          </el-table-column>
          <el-table-column label="创建时间" align="center" prop="create_time" width="180">
@@ -54,7 +54,7 @@
          </el-table-column>
       </el-table>
 
-      <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
          @pagination="getList" />
       <select-user ref="selectRef" :roleId="queryParams.roleId" @ok="handleQuery" />
    </div>

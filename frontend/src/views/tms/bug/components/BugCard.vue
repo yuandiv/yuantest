@@ -19,13 +19,13 @@
           <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[2].visible" sortable
             :show-overflow-tooltip="true">
             <template #default="scope">
-              <dict-tag :options="sys_priority_level" :value="scope.row.priority" />
+              <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
             </template>
           </el-table-column>
           <el-table-column label="严重性" width="100" align="center" prop="gravity" v-if="columns[3].visible" sortable
             :show-overflow-tooltip="true">
             <template #default="scope">
-              <dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
+              <y-dict-tag :options="sys_gravity_level" :value="scope.row.gravity" />
             </template>
           </el-table-column>
           <el-table-column label="缺陷名称" width="300" align="center" prop="name" v-if="columns[4].visible" sortable
@@ -37,18 +37,18 @@
           <el-table-column label="缺陷类型" width="100" align="center" prop="type" v-if="columns[7].visible"
             :show-overflow-tooltip="true" sortable>
             <template #default="scope">
-              <dict-tag :options="tms_bug_type" :value="scope.row.type" />
+              <y-dict-tag :options="tms_bug_type" :value="scope.row.type" />
             </template>
           </el-table-column>
           <el-table-column label="是否线上问题" width="200" align="center" prop="is_online" v-if="columns[8].visible"
             :show-overflow-tooltip="true" sortable>
             <template #default="scope">
-              <dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
+              <y-dict-tag :options="sys_yes_no" :value="scope.row.is_online" />
             </template>
           </el-table-column>
           <el-table-column label="状态" width="100" align="center" prop="status" v-if="columns[9].visible" sortable>
             <template #default="scope">
-              <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+              <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
           </el-table-column>
           <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[10].visible" sortable
@@ -62,7 +62,7 @@
         </el-table>
 
         <!--列表分页-->
-        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
           @pagination="getList" />
       </div>
     </el-card>

@@ -50,10 +50,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'rms/protocol/field/export/'" :ids="ids" :filename="'protocol_field'"
+        <y-export :url="'rms/protocol/field/export/'" :ids="ids" :filename="'protocol_field'"
           v-hasPermi="['rms:protocol:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -74,22 +74,22 @@
       <el-table-column label="过滤条件" align="center" prop="tshark" v-if="columns[6].visible" sortable />
       <el-table-column label="是否解析" align="center" prop="isjx" v-if="columns[7].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
+          <y-dict-tag :options="sys_yes_no" :value="scope.row.isjx" />
         </template>
       </el-table-column>
       <el-table-column label="是否通联" align="center" prop="istl" v-if="columns[8].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.istl" />
+          <y-dict-tag :options="sys_yes_no" :value="scope.row.istl" />
         </template>
       </el-table-column>
       <el-table-column label="是否筛选" align="center" prop="issx" v-if="columns[9].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_yes_no" :value="scope.row.issx" />
+          <y-dict-tag :options="sys_yes_no" :value="scope.row.issx" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[10].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[11].visible" sortable width="160">
@@ -108,7 +108,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -117,7 +117,7 @@
     </au-field>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

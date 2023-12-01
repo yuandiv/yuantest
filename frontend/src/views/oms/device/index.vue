@@ -43,9 +43,9 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'oms/device/export/'" :ids="ids" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
+        <y-export :url="'oms/device/export/'" :ids="ids" :filename="'device_data'" v-hasPermi="['oms:device:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
 
@@ -64,17 +64,17 @@
         sortable />
       <el-table-column label="操作系统" align="center" prop="os" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_oper_system" :value="scope.row.os" />
+          <y-dict-tag :options="sys_oper_system" :value="scope.row.os" />
         </template>
       </el-table-column>
       <el-table-column label="登录类型" align="center" prop="login_type" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_login_type" :value="scope.row.login_type" />
+          <y-dict-tag :options="sys_login_type" :value="scope.row.login_type" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
@@ -99,7 +99,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改设备对话框 -->
@@ -108,7 +108,7 @@
     </au-device>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

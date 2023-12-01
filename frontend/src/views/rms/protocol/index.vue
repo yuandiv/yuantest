@@ -3,7 +3,7 @@
     <!--对象搜索-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="协议类别" prop="type">
         <el-input v-model="queryParams.type" placeholder="请输入协议类别" clearable style="width: 240px"
@@ -47,10 +47,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'rms/protocol/type/export/'" :ids="ids" :filename="'protocol_type'"
+        <y-export :url="'rms/protocol/type/export/'" :ids="ids" :filename="'protocol_type'"
           v-hasPermi="['rms:protocol:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -77,7 +77,7 @@
       <el-table-column label="字段统计" align="center" prop="field_count" v-if="columns[3].visible" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[5].visible" sortable
@@ -102,7 +102,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
@@ -111,7 +111,7 @@
     </au-proto>
 
     <!-- 导入对话框-->
-    <import :upload="upload" @submited="submited" />
+    <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 

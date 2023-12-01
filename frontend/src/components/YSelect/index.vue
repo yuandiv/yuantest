@@ -1,34 +1,33 @@
 <template>
   <el-select :v-loading="loading" @visible-change="visibleChange" style="width: 100%" filterable clearable>
-    <el-option v-for="item in calculateItems" :key="item" :label="item.label ? item.label : item[props.descKey] ? item.name + `(${item[props.descKey]})` : item.name
-    " :value="item[props.valueKey] ? item[props.valueKey] : item.id ? item.id : item.value" />
+    <el-option v-for="item in calculateOptions" :key="item" :label="item.label ? item.label : item[props.descKey] ? item.name + `(${item[props.descKey]})` : item.name
+      " :value="item[props.valueKey] ? item[props.valueKey] : item.id ? item.id : item.value" />
   </el-select>
 </template>
 <script setup name="YSelect">
 
-const items = ref(undefined);
 const loading = ref(false);
+const dynamicOptions = ref();
 
 const props = defineProps({
-  options: {},
+  options: { type: Array, default: [] },
   descKey: { type: String, default: "username" },
   valueKey: { type: String, default: "id" },
-  getOptions: { type: Function, default: undefined },
-  params: { type: Object, default: {} },
+  optionsFunc: { type: Function, default: undefined },
+  optionsParams: { type: Object, default: { nopaginate: true } },
 })
 
-const calculateItems = computed(() => {
-  return items.value ? items.value : props.options
+const calculateOptions = computed(() => {
+  return dynamicOptions.value ? dynamicOptions.value : props.options
 })
 
 /** 获取选项列表 */
 function visibleChange(val) {
-  if (props.getOptions) {
+  if (props.optionsFunc) {
     if (val) {
       loading.value = true;
-      props.params.nopaginate = true
-      props.getOptions(props.params).then((response) => {
-        items.value = response.data;
+      props.optionsFunc(props.optionsParams).then((response) => {
+        dynamicOptions.value = response.data;
         loading.value = false;
       });
     }

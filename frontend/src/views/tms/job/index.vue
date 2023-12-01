@@ -3,7 +3,7 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="产品名称" prop="product">
-        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :getOptions="listProduct" />
+        <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="任务名称" prop="job">
         <el-input v-model="queryParams.name" placeholder="请输入任务名称" clearable @keyup.enter="handleQuery" />
@@ -43,7 +43,7 @@
           v-hasPermi="['tms:job:delete']">删除</el-button>
       </el-col>
 
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
@@ -68,18 +68,18 @@
       <el-table-column label="任务类型" width="110" align="center" prop="type" :show-overflow-tooltip="true"
         v-if="columns[2].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_type" :value="scope.row.type" />
+          <y-dict-tag :options="tms_job_type" :value="scope.row.type" />
         </template>
       </el-table-column>
       <el-table-column label="测试场景" width="110" align="center" prop="scene" :show-overflow-tooltip="true"
         v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_scene" :value="scope.row.scene" />
+          <y-dict-tag :options="tms_job_scene" :value="scope.row.scene" />
         </template>
       </el-table-column>
       <el-table-column label="执行状态" width="110" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <dict-tag :options="tms_job_status" :value="scope.row.status" />
+          <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="执行进度" width="250" align="center" v-if="columns[5].visible" sortable>
@@ -142,7 +142,7 @@
     </el-table>
 
     <!--列表分页-->
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->

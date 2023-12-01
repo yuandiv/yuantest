@@ -24,7 +24,7 @@
                 <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
                     v-hasPermi="['tms:job:delete']">删除</el-button>
             </el-col>
-            <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+            <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
         <!--对象列表-->
@@ -55,7 +55,7 @@
             </el-table-column>
             <el-table-column label="执行状态" align="center" prop="status" width="110" v-if="columns[2].visible" sortable>
                 <template #default="scope">
-                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
             <el-table-column label="开始时间" align="center" prop="run_time" width="180" v-if="columns[3].visible" sortable>
@@ -92,7 +92,7 @@
         </el-table>
 
         <!--列表分页-->
-        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
             @pagination="getList" />
         <!-- 添加或修改对话框 -->
         <statistic title="统计信息" :id="id" v-model="openStatistic" @close="openStatistic = false">

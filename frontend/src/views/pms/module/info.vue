@@ -12,7 +12,7 @@
         <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:delete']">删除
         </el-button>
       </el-col>
-      <history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+      <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
@@ -57,7 +57,7 @@
                   form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
-                  <dict-tag :options="sys_normal_disable" :value="form.status" />
+                  <y-dict-tag :options="sys_normal_disable" :value="form.status" />
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>

@@ -41,9 +41,10 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <export :url="'sys/operlog/export/'" :ids="ids" :filename="'operlog_data'" v-hasPermi="['sys:operlog:export']" />
+        <y-export :url="'sys/operlog/export/'" :ids="ids" :filename="'operlog_data'"
+          v-hasPermi="['sys:operlog:export']" />
       </el-col>
-      <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 列表展示 -->
@@ -63,7 +64,7 @@
       <el-table-column label="请求方法" align="center" prop="method" :show-overflow-tooltip="true" v-if="columns[3].visible"
         sortable>
         <template #default="scope">
-          <dict-tag :options="sys_req_method" :value="scope.row.method" />
+          <y-dict-tag :options="sys_req_method" :value="scope.row.method" />
         </template>
       </el-table-column>
       <el-table-column label="IP地址" align="center" prop="ip" :show-overflow-tooltip="true" v-if="columns[4].visible"
@@ -79,7 +80,7 @@
       <el-table-column label="操作状态" align="center" prop="status" :show-overflow-tooltip="true" v-if="columns[9].visible"
         sortable>
         <template #default="scope">
-          <dict-tag :options="sys_common_status" :value="scope.row.status" />
+          <y-dict-tag :options="sys_common_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="操作日期" align="center" prop="create_time" width="180" v-if="columns[9].visible" sortable>
@@ -97,7 +98,7 @@
       </el-table-column>
     </el-table>
 
-    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
 
     <!-- 操作日志详细 -->
@@ -109,7 +110,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作方法：">
-              <dict-tag :options="sys_req_method" :value="form.method" />
+              <y-dict-tag :options="sys_req_method" :value="form.method" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -122,7 +123,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="操作状态：">
-              <dict-tag :options="sys_common_status" :value="form.status" />
+              <y-dict-tag :options="sys_common_status" :value="form.status" />
             </el-form-item>
           </el-col>
           <el-col :span="12">

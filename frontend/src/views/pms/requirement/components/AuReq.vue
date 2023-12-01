@@ -11,7 +11,7 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :getOptions="listProduct"
+                        <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
                             @change="changeProductOptions" />
                     </el-form-item>
                 </el-col>
@@ -26,12 +26,12 @@
             <el-row>
                 <el-col :span="12">
                     <el-form-item label="负责人" prop="owner">
-                        <y-select v-model="form.owner" placeholder="请选择负责人" :getOptions="listUser" />
+                        <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
                     </el-form-item>
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="评审人" prop="reviewers">
-                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :getOptions="listUser" multiple />
+                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :optionsFunc="listUser" multiple />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -50,7 +50,7 @@
             <el-row>
                 <el-col>
                     <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :getOptions="listRequirement"
+                        <y-select v-model="form.parent" placeholder="请选择父需求" :optionsFunc="listRequirement"
                             @change="handleParentChanged" />
                     </el-form-item>
                 </el-col>
@@ -58,14 +58,14 @@
             <el-row>
                 <el-col>
                     <el-form-item label="需求描述" prop="desc">
-                        <editor v-model="form.desc" editorId="reqDecs" placeholder="请输入需求描述" />
+                        <y-editor v-model="form.desc" editorId="reqDecs" placeholder="请输入需求描述" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col>
                     <el-form-item label="验收标准" prop="criteria">
-                        <editor v-model="form.criteria" editorId="reqCriterria" placeholder="请输入验收标准" />
+                        <y-editor v-model="form.criteria" editorId="reqCriterria" placeholder="请输入验收标准" />
                     </el-form-item>
                 </el-col>
             </el-row>

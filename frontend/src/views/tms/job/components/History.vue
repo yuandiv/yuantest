@@ -15,7 +15,7 @@
                             </el-table-column>
                             <el-table-column label="测试结果" prop="result" align="center" width="80">
                                 <template #default="scope">
-                                    <dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                                    <y-dict-tag :options="tms_tc_result" :value="scope.row.result" />
                                 </template>
                             </el-table-column>
                             <el-table-column label="操作" fixed="right" align="center" width="80">
@@ -35,12 +35,12 @@
             <el-table-column label="结束执行时间" prop="finished" />
             <el-table-column label="执行结果" prop="status">
                 <template #default="scope">
-                    <dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
                 </template>
             </el-table-column>
         </el-table>
         <!--列表分页-->
-        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
             @pagination="getList" />
         <br />
 

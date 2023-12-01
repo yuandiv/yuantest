@@ -24,7 +24,7 @@
   </y-dialog>
 </template>
 
-<script setup name="FileUpload">
+<script setup name="YFileUpload">
 import { getToken, tokenKey } from "@/utils/auth";
 
 const { proxy } = getCurrentInstance();

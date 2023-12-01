@@ -56,9 +56,9 @@
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <export :url="'sys/user/export/'" :ids="ids" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
+            <y-export :url="'sys/user/export/'" :ids="ids" :filename="'user_data'" v-hasPermi="['sys:user:export']" />
           </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
+          <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
         </el-row>
 
         <!-- 对象列表 -->
@@ -109,7 +109,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
           @pagination="getList" />
       </el-col>
     </el-row>
@@ -137,7 +137,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="归属部门" prop="dept">
-              <tree-select v-model="form.dept" :options="deptOptions" check-strictly placeholder="请选择归属部门" />
+              <y-tree-select v-model="form.dept" :options="deptOptions" check-strictly placeholder="请选择归属部门" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -192,7 +192,7 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="备注">
-              <editor v-model="form.remark" placeholder="请输入备注信息" />
+              <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
             </el-form-item>
           </el-col>
         </el-row>
