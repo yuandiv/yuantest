@@ -7,7 +7,6 @@
       </el-form-item>
       <el-form-item label="产品类型" prop="type">
         <y-select v-model="queryParams.type" placeholder="请选择产品类型" :options="pms_product_type" />
-        <!-- <el-input v-model="queryParams.type" placeholder="请输入产品类型" clearable @keyup.enter="handleQuery" /> -->
       </el-form-item>
       <el-form-item label="产品状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择产品状态" :options="sys_normal_disable" />
