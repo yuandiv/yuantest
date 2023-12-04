@@ -106,7 +106,8 @@
                   任务参数
                 </span>
               </template>
-              <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" />
+              <y-json-editor v-model="form.params" />
+              <!-- <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" /> -->
             </el-form-item>
           </el-col>
         </el-row>
@@ -149,6 +150,7 @@ import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
+import YJsonEditor from '@/components/YJsonEditor';
 
 const { proxy } = getCurrentInstance();
 const { tms_job_scene, tms_job_type } = proxy.useDict(
@@ -169,7 +171,7 @@ const caseCheckStrictly = ref(true);
 const defaultParams = ref(
   {
     dut: {
-      host: "",
+      host: "",  // 执行器IP地址
       username: "",
       password: "",
     },
