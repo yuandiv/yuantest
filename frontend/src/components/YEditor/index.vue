@@ -111,9 +111,8 @@ const handleChange = (editor) => {
 }
 
 watch(() => props.modelValue, (val) => {
-  if (val && val !== valueHtml.value) {
-    valueHtml.value = val
-  }
+  if (val === valueHtml.value) return;
+  valueHtml.value = val;
 }, {
   immediate: true
 })
