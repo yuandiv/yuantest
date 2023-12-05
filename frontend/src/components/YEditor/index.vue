@@ -1,4 +1,5 @@
 <script setup name="YEditor">
+import "@wangeditor/editor/dist/css/style.css"
 import { getToken, tokenKey } from "@/utils/auth";
 import { Editor, Toolbar } from '@wangeditor/editor-for-vue'
 
@@ -145,4 +146,8 @@ const customPaste = (editor, event, callback) => {
   </div>
 </template>
 
-<style src="@wangeditor/editor/dist/css/style.css"></style>
+<style>
+.w-e-full-screen-container {
+  z-index: 9999999 !important;
+}
+</style>
