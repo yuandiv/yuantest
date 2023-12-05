@@ -43,6 +43,7 @@
 
 <script setup name="Retry">
 import { retryJob } from "@/api/tms/job";
+import useUserStore from '@/store/modules/user'
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();

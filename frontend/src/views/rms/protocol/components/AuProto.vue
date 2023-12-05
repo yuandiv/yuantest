@@ -21,7 +21,7 @@
                 </el-col>
             </el-row>
             <el-form-item label="备注" prop="remark">
-                <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
+                <y-editor editorId="editorProtocol" v-model="form.remark" placeholder="请输入备注信息" />
             </el-form-item>
         </el-form>
         <template #footer>

@@ -10,6 +10,7 @@ from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import *
 from apps.tms.models import Job, JobExecution, JobLog, TestCase
+from apps.tms.logger import *
 
 
 def start(job_id):
@@ -200,6 +201,10 @@ def update_execution_case(testcase_id, **kwargs):
     JobLog.objects.filter(id=testcase_id).update(**kwargs)
 
 
-@signals.task_postrun.connect
-def task_postrun_handler(task_id=None, task=None, retval=None, state=None, *args, **kwargs):
-    pass
+@signals.after_setup_logger.connect
+def after_setup_logger_handler(sender=None, logger=None, loglevel=None, format=None, **kwargs):
+    if not logger:
+        return
+    task_handler = CeleryTaskLoggerHandler()
+    task_handler.setLevel(loglevel)
+    logger.addHandler(task_handler)

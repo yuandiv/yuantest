@@ -16,7 +16,7 @@
             <el-row>
                 <el-col>
                     <el-form-item label="描述" prop="desc">
-                        <el-input v-model="form.desc" placeholder="请输入描述" />
+                        <y-editor editorId="editorPacket" v-model="form.remark" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>

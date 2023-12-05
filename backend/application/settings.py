@@ -75,7 +75,7 @@ INSTALLED_APPS = [
     'apps.rms',
     'apps.oms',
     'apps.tools'
-    
+
 ]
 
 MIDDLEWARE = [
@@ -292,10 +292,9 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',  # 只有经过身份认证确定用户身份才能访问
-        # 'rest_framework.permissions.IsAdminUser', # is_staff=True才能访问 —— 管理员(员工)权限
-        # 'rest_framework.permissions.AllowAny', # 允许所有
-        # 'rest_framework.permissions.IsAuthenticatedOrReadOnly', # 有身份 或者 只读访问(self.list,self.retrieve)
+        # 有身份 或者 只读访问(self.list,self.retrieve)
+        # AllowAny:允许所有; IsAdminUser:is_staff=True才能访问 —— 管理员(员工)权限; IsAuthenticated:只有经过身份认证确定用户身份才能访问
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
     ],
     'EXCEPTION_HANDLER': 'core.exception.CustomExceptionHandler',  # 自定义的异常处理
 }
@@ -402,6 +401,9 @@ CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_ACKS_LATE = True
+CELERY_RESULT_PERSISTENT = True
+CELERY_RESULT_EXTENDED = True
+CELERYD_MAX_TASKS_PER_CHILD = 100  # worker执行100个任务自动销毁，防止内存泄露
 
 # ================================================= #
 # ******************** 其他配置 ******************** #
