@@ -10,8 +10,9 @@ from apps.tms.job.utils.core_result import *
 from apps.tms.job.utils.core_init import CoreInit
 from apps.tms.job.utils.core_test import *
 from apps.tms.models import Job, JobExecution, JobLog, TestCase
+from celery.utils.log import get_task_logger
 
-app.log.setup(loglevel='INFO', logfile='/logs/celery.log')
+logger = get_task_logger(__name__)
 
 
 def start(job_id):
@@ -64,7 +65,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
         executor = executor if executor else job.executor
         # 执行用例
         if (job_policy == '0'):
-            tasks = group(run_testcase.s(job_scene, job_params, testcase, sync_case, executor)
+            tasks = group(run_testcase.s(job_execution_id, job_scene, job_params, testcase, sync_case, executor)
                           for testcase in testcases).apply_async()
 
             while not tasks.ready():
@@ -96,14 +97,14 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
 
 
 @app.task
-def run_testcase(scene, params, testcase, sync_case, executor):
+def run_testcase(job_execution_id, scene, params, testcase, sync_case, executor):
     try:
         testcase_id = testcase[0]
         status = Status.RUNNING.value
         update_execution_case(testcase_id, status=status,
                               run_time=datetime.now(), finished=None, executor=executor)
-        total_pass, total_fail, total_block = run_steps(
-            scene, params, testcase, sync_case)
+        total_pass, total_fail, total_block = run_steps(job_execution_id,
+                                                        scene, params, testcase, sync_case)
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
@@ -120,12 +121,13 @@ def run_testcase(scene, params, testcase, sync_case, executor):
 
 
 @app.task
-def run_steps(scene, params, testcase, sync_case):
+def run_steps(job_execution_id, scene, params, testcase, sync_case):
     # 支持步骤级自动化执行
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
-    dut = Remote(**jsonpath(params, '$..dut')[0])
+    task_logger = get_task_logger(f'{__name__}.{job_execution_id}')
+    dut = Remote(task_logger, **jsonpath(params, '$..dut')[0])
     testcase_obj = JobLog.objects.filter(id=testcase_id).first()
     testcase_obj = TestCase.objects.filter(
         id=testcase_obj.testcase.id).first() if sync_case else testcase_obj

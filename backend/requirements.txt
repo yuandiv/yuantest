@@ -15,7 +15,6 @@ click-didyoumean==0.3.0
 click-plugins==1.1.1
 click-repl==0.3.0
 colorama==0.4.6
-concurrent-log-handler==0.9.24
 coreapi==2.3.3
 coreschema==0.0.4
 cron-descriptor==1.4.0

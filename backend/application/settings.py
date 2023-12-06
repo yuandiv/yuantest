@@ -201,34 +201,32 @@ CORS_ALLOW_CREDENTIALS = True  # 指明在跨域访问中，后端是否支持�
 # log 配置部分BEGIN #
 SERVER_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'server.log')
 ERROR_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'error.log')
+CELERY_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'celery.log')
 if not os.path.exists(os.path.join(BASE_DIR, 'logs')):
     os.makedirs(os.path.join(BASE_DIR, 'logs'))
 
-# 格式:[2020-04-22 23:33:01][micoservice.apps.ready():16] [INFO] 这是一条日志:
-# 格式:[日期][模块.函数名称():行号] [级别] 信息
+SIMPLE_LOG_FORMAT = '[%(asctime)s][%(levelname)s] %(message)s'
 STANDARD_LOG_FORMAT = '[%(asctime)s][%(name)s.%(funcName)s():%(lineno)d] [%(levelname)s] %(message)s'
-CONSOLE_LOG_FORMAT = '[%(asctime)s][%(name)s.%(funcName)s():%(lineno)d] [%(levelname)s] %(message)s'
 
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'formatters': {
+        'simple': {
+            'format': SIMPLE_LOG_FORMAT,
+        },
+        'celery': {
+            'format': STANDARD_LOG_FORMAT,
+        },
         'standard': {
-            'format': STANDARD_LOG_FORMAT
-        },
-        'console': {
-            'format': CONSOLE_LOG_FORMAT,
+            'format': STANDARD_LOG_FORMAT,
             'datefmt': '%Y-%m-%d %H:%M:%S',
-        },
-        'file': {
-            'format': CONSOLE_LOG_FORMAT,
-            'datefmt': '%Y-%m-%d %H:%M:%S',
-        },
+        }
     },
     'handlers': {
-        'file': {
+        'server': {
             'level': 'INFO',
-            'class': 'concurrent_log_handler.ConcurrentRotatingFileHandler',
+            'class': 'logging.handlers.RotatingFileHandler',
             'filename': SERVER_LOGS_FILE,
             'maxBytes': 1024 * 1024 * 50,  # 50 MB
             'backupCount': 5,  # 最多备份5个
@@ -237,39 +235,37 @@ LOGGING = {
         },
         'error': {
             'level': 'ERROR',
-            'class': 'concurrent_log_handler.ConcurrentRotatingFileHandler',
+            'class': 'logging.handlers.RotatingFileHandler',
             'filename': ERROR_LOGS_FILE,
             'maxBytes': 1024 * 1024 * 50,  # 50 MB
             'backupCount': 3,  # 最多备份3个
             'formatter': 'standard',
             'encoding': 'utf-8',
         },
+        'celery': {
+            'level': 'INFO',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': CELERY_LOGS_FILE,
+            'maxBytes': 1024 * 1024 * 50,  # 50 MB
+            'backupCount': 3,  # 最多备份3个
+            'formatter': 'celery',
+            'encoding': 'utf-8',
+        },
         'console': {
             'level': 'INFO',
             'class': 'logging.StreamHandler',
-            'formatter': 'console',
+            'formatter': 'simple',
         }
     },
     'loggers': {
-        # default日志
-        '': {
-            'handlers': ['console', 'error', 'file'],
-            'level': 'INFO',
-        },
         'django': {
-            'handlers': ['console', 'error', 'file'],
+            'handlers': ['console', 'server',  'error'],
             'level': 'INFO',
         },
-        'scripts': {
-            'handlers': ['console', 'error', 'file'],
+        'apps.tms.tasks': {
+            'handlers': ['celery'],
             'level': 'INFO',
-        },
-        # 数据库相关日志
-        'django.db.backends': {
-            'handlers': [],
-            'propagate': True,
-            'level': 'INFO',
-        },
+        }
     }
 }
 

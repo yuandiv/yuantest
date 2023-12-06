@@ -1,12 +1,14 @@
 import re
 import time
-import logging
 import paramiko
 # from fabric import Connection
 
 # 远程模式
+
+
 class SSH:
-    def __init__(self, host, username, password, port=22):
+    def __init__(self, logger, host, username, password, port=22):
+        self.logger = logger
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         self.ssh.connect(hostname=host, username=username,
@@ -23,18 +25,21 @@ class SSH:
             self.channel.send(cmd + "\n")
             while count < times:
                 time.sleep(0.5)
-                buf = self.channel.recv(1024 * 1024).decode(encoding='utf-8', errors="ignore")
+                buf = self.channel.recv(
+                    1024 * 1024).decode(encoding='utf-8', errors="ignore")
                 # 处理特殊字符和 ANSI 控制字符
-                buf = re.sub(r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
+                buf = re.sub(
+                    r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
                 # 处理Last login
-                buf = re.sub(r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
+                buf = re.sub(
+                    r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
                 count += 1
-                logging.info(buf)
+                self.logger.info(buf)
                 rrecv += buf
                 if re.search(keywords, buf):
                     break
         except Exception as ex:
-            logging.error('Error:Command Error!')
+            self.logger.error('Error:Command Error!')
             rrecv += str(ex)
         return rrecv
 

@@ -15,8 +15,8 @@ class Client():
 
 
 class Remote(SSH):
-    def __init__(self, host, username, password, port=22) -> None:
-        super().__init__(host, username, password, port)
+    def __init__(self, logger, host, username, password, port=22) -> None:
+        super().__init__(logger, host, username, password, port)
 
     def cp(self, src, dst):
         self.cmd('cp %s %s' % (src, dst))
