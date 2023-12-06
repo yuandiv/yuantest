@@ -65,7 +65,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
         executor = executor if executor else job.executor
         # 执行用例
         if (job_policy == '0'):
-            tasks = group(run_testcase.s(job_execution_id, job_scene, job_params, testcase, sync_case, executor)
+            tasks = group(run_testcase.s(str(job_execution_id), job_scene, job_params, testcase, sync_case, executor)
                           for testcase in testcases).apply_async()
 
             while not tasks.ready():
@@ -77,7 +77,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
                 update_job(job_id, percentage=percentage)
         else:
             for i, testcase in enumerate(testcases):
-                run_testcase(job_scene, job_params,
+                run_testcase(str(job_execution_id), job_scene, job_params,
                              testcase, sync_case, executor)
                 percentage = (i + 1) / len(testcases) * 100
                 update_job(job_id, percentage=percentage)
