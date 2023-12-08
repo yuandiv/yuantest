@@ -1,4 +1,5 @@
 <script setup name="Switch">
+import { useWebSocket } from '@vueuse/core'
 import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 import { generalExecutor } from "@/api/tools";
@@ -14,12 +15,6 @@ const drawer = ref(false)
 const funcName = ref();
 const loading = ref(false);
 const strout = ref('')
-
-
-
-const funcParams = computed(() => {
-  return proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : {}
-})
 
 const component = computed(() => {
   if (funcName.value) {
@@ -133,51 +128,35 @@ async function handleExecute() {
   strout.value = '';
   if (queryParams.value.funcName) {
     let userInfo = await useUserStore().getInfo();
-    let wsInstance;
-
-    try {
-      wsInstance = initializeWebSocket(`ws://${window.location.host}:8000/ws/console/${funcName.value}/${userInfo.data.user.id}/`);
-
-      await new Promise((resolve, reject) => {
-        wsInstance.onopen = () => {
-          try {
-            loading.value = true;
-            queryParams.value.funcParams = funcParams;
-            queryParams.value.userId = userInfo.data.user.id;
-            generalExecutor(queryParams.value)
-              .then((res) => {
-                proxy.$modal.msgSuccess(res.msg);
-                resolve();
-              })
-              .catch((error) => {
-                console.error("Error in generalExecutor:", error);
-                reject(error);
-              });
-          } finally {
-            loading.value = false;
-          }
-        };
-      });
-    } catch (error) {
-      console.error("WebSocket Error:", error);
-    } finally {
-      if (wsInstance && wsInstance.readyState === WebSocket.OPEN) {
-        wsInstance.close();
+    let url = `ws://${window.location.host}:8000/ws/console/${funcName.value}/${userInfo.data.user.id}/`
+    const { status } = useWebSocket(url, {
+      autoReconnect: {
+        retries: 3,
+        delay: 1000,
+        onFailed() {
+          alert('尝试3次仍无法建立WebSocket连接！')
+        },
+      },
+      autoClose: true,
+      onConnected(ws) {
+        if (status.value === 'OPEN') {
+          loading.value = true;
+          queryParams.value.funcParams = proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : {};
+          queryParams.value.userId = userInfo.data.user.id;
+          generalExecutor(queryParams.value)
+            .then((res) => {
+              loading.value = false;
+              proxy.$modal.msgSuccess(res.msg);
+            })
+        }
+      },
+      onMessage(ws, event) {
+        strout.value += event.data;
       }
-    }
+    })
   } else {
-    proxy.$modal.msgWarning("请选择运行模式");
+    proxy.$modal.msgWarning("请选择运行模式！");
   }
-}
-
-function handleWebSocketMessage(e) {
-  strout.value += e.data;
-}
-
-function initializeWebSocket(url) {
-  const wsInstance = new WebSocket(url);
-  wsInstance.onmessage = handleWebSocketMessage;
-  return wsInstance;
 }
 </script>
 
