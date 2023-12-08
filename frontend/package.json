@@ -35,7 +35,8 @@
     "vue-json-pretty": "^2.2.4",
     "vue-router": "4.2.5",
     "vuedraggable": "^4.1.0",
-    "vuex": "^4.0.2"
+    "vuex": "^4.0.2",
+    "xterm": "^5.3.0"
   },
   "devDependencies": {
     "@types/splitpanes": "^2.2.6",

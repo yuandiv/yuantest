@@ -5,13 +5,10 @@ import time
 import sys
 import os
 import paramiko
-from asgiref.sync import async_to_sync
 from channels.generic.websocket import WebsocketConsumer
-from django.contrib.auth.models import AnonymousUser
 from io import BytesIO, StringIO
 from threading import Thread
 from django.http.request import QueryDict
-from channels.db import database_sync_to_async
 from django.conf import settings
 from .models import Device
 

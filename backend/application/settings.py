@@ -43,6 +43,7 @@ ALLOWED_HOSTS = locals().get('ALLOWED_HOSTS', ['*'])
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -110,6 +111,13 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'application.wsgi.application'
+ASGI_APPLICATION = 'application.asgi.application'
+
+CHANNEL_LAYERS = {  # 频道后端，这里采用内存存储，默认是redis
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer"
+    }
+}
 
 # Database
 DATABASES = {
@@ -201,11 +209,12 @@ CORS_ALLOW_CREDENTIALS = True  # 指明在跨域访问中，后端是否支持�
 # log 配置部分BEGIN #
 SERVER_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'server.log')
 ERROR_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'error.log')
-CELERY_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'celery.log')
+TASK_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'task.log')
 if not os.path.exists(os.path.join(BASE_DIR, 'logs')):
     os.makedirs(os.path.join(BASE_DIR, 'logs'))
 
 SIMPLE_LOG_FORMAT = '[%(asctime)s][%(levelname)s] %(message)s'
+TASK_LOG_FORMAT = '[%(asctime)s][%(name)s][%(levelname)s] %(message)s'
 STANDARD_LOG_FORMAT = '[%(asctime)s][%(name)s.%(funcName)s():%(lineno)d] [%(levelname)s] %(message)s'
 
 LOGGING = {
@@ -215,8 +224,8 @@ LOGGING = {
         'simple': {
             'format': SIMPLE_LOG_FORMAT,
         },
-        'celery': {
-            'format': STANDARD_LOG_FORMAT,
+        'task': {
+            'format': TASK_LOG_FORMAT,
         },
         'standard': {
             'format': STANDARD_LOG_FORMAT,
@@ -242,13 +251,13 @@ LOGGING = {
             'formatter': 'standard',
             'encoding': 'utf-8',
         },
-        'celery': {
+        'task': {
             'level': 'INFO',
             'class': 'logging.handlers.RotatingFileHandler',
-            'filename': CELERY_LOGS_FILE,
+            'filename': TASK_LOGS_FILE,
             'maxBytes': 1024 * 1024 * 50,  # 50 MB
             'backupCount': 3,  # 最多备份3个
-            'formatter': 'celery',
+            'formatter': 'task',
             'encoding': 'utf-8',
         },
         'console': {
@@ -263,7 +272,7 @@ LOGGING = {
             'level': 'INFO',
         },
         'apps.tms.tasks': {
-            'handlers': ['celery'],
+            'handlers': ['task'],
             'level': 'INFO',
         }
     }
@@ -404,7 +413,6 @@ CELERYD_MAX_TASKS_PER_CHILD = 100  # worker执行100个任务自动销毁，防�
 # ================================================= #
 # ******************** 其他配置 ******************** #
 # ================================================= #
-
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 API_LOG_ENABLE = True
 API_LOG_METHODS = ['POST', 'UPDATE', 'DELETE', 'PUT']  # ['POST', 'DELETE']
