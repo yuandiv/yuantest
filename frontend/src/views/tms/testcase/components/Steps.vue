@@ -11,13 +11,13 @@
                 <el-input v-model="scope.row.exp" type="textarea" :rows="1" />
             </template>
         </el-table-column>
-        <el-table-column v-if="['8', '9', '10', '11'].includes(props.type)" label="样本数据" align="center" prop="pcap"
+        <el-table-column v-if="['8'].includes(props.type)" label="样本数据" align="center" prop="pcap"
             :show-overflow-tooltip="true">
             <template #default="scope">
                 <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
             </template>
         </el-table-column>
-        <el-table-column v-if="['9', '10', '11'].includes(props.type)" label="样本规则" align="center" prop="rule"
+        <el-table-column v-if="['8'].includes(props.type)" label="样本规则" align="center" prop="rule"
             :show-overflow-tooltip="true">
             <template #default="scope">
                 <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
@@ -25,7 +25,7 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <el-tooltip v-if="['8', '9', '10', '11'].includes(props.type)"
+                <el-tooltip v-if="['8'].includes(props.type)"
                     :content="scope.row.binding ? JSON.stringify(scope.row.binding) : '未绑定'" placement="top">
                     <el-button link type="primary" @click="handleStepBinding(scope.row)">
                         <el-icon v-if="scope.row.binding">
