@@ -5,32 +5,8 @@ import time
 import base64
 import socket
 import struct
-import datetime
-import ipaddress
 import numpy as np
-from binascii import *
-
-
-def is_ipv4(k: str):
-    """
-    判断字符串是否为IPv4地址
-    """
-    try:
-        socket.inet_pton(socket.AF_INET, k)
-    except socket.error:
-        return False
-    return True
-
-
-def is_ipv6(k: str):
-    """
-    判断字符串是否为IPv6地址
-    """
-    try:
-        socket.inet_pton(socket.AF_INET6, k)
-    except socket.error:
-        return False
-    return True
+import hashlib
 
 
 def ipv42int(k: str):
@@ -61,17 +37,6 @@ def ipv62int(k: str):
     return int.from_bytes(k, byteorder='big')
 
 
-def hexstr2oct(k: str, is_fhex=True):
-    """
-    带有0x的十六进制字符串转十进制
-    """
-    if (isinstance(k, str)):
-        if (k.startswith('0x')):
-            if (is_fhex):
-                k = int(k, 16)
-    return k
-
-
 def oct2hex(k: str):
     """十六进制转十进制"""
     if (isinstance(k, str)):
@@ -89,7 +54,7 @@ def str2hex(k: str):
 def hex2str(k: str):
     """十六进制字符串转字符串"""
     if (isinstance(k, str)):
-        k = base64.b16decode(k).decode()
+        k = bytes.fromhex(k).decode()
     return k
 
 
@@ -115,6 +80,19 @@ def time2int(k: str):
     return k
 
 
+def str2md5hex(k: str):
+    """
+    将字符串转换为md5并转换为十六进制字符串
+    :param k:字符串
+    :return: 字符串
+    """
+    if (isinstance(k, str)):
+        md5 = hashlib.md5()
+        md5.update(k.encode())
+        k = md5.hexdigest()
+    return k
+
+
 def science2int(k: str):
     """
     将科学计数字符串转为整型
@@ -124,25 +102,4 @@ def science2int(k: str):
     if (isinstance(k, str)):
         if (re.match(r'^\d+\.\d+e\+\d+$', k, re.I)):
             k = int(float(k))
-    return k
-
-
-def timeA_to_timeB(k: str, format_A='(0)%b %d, %Y %H:%M:%S.000000000 %Z', format_B='%Y-%m-%d %H:%M:%S'):
-    """
-    将A格式时间，转为B格式时间
-    """
-    return time.strftime(format_B, time.strftime(format_A, k))
-
-
-def datetimeA_to_datetimeB(k: str, datetime_A='%Y-%m-%d %H:%M:%S (utc)', datetime_B='%Y%m%d%H%M%Sz'):
-    """
-    将A格式时间，转为B格式时间
-    """
-    return datetime.datetime.strptime(k, datetime_A).__format__(datetime_B)
-
-
-def format_ipv6(k: str):
-    """格式化IPv6地址"""
-    if (is_ipv6(k)):
-        k = ipaddress.IPv6Address(k)
     return k

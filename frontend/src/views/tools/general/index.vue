@@ -14,7 +14,8 @@ const strin = ref('');
 const drawer = ref(false)
 const funcName = ref();
 const loading = ref(false);
-const strout = ref('')
+const strout = ref('');
+const wsInstance = ref();
 
 const component = computed(() => {
   if (funcName.value) {
@@ -56,22 +57,32 @@ const switchOptions = [
       {
         value: 'ipv62int',
         label: 'ipv6->int',
+        template: '["2408:8720:806:300:70::78"]'
       },
       {
         value: 'str2hex',
         label: 'str->hex',
+        template: '["将字符串转换为16进制字符串"]'
       },
       {
         value: 'hex2str',
         label: 'hex->str',
+        template: '["e5b0863136e8bf9be588b6e5ad97e7aca6e4b8b2e8bdace68da2e4b8bae5ad97e7aca6e4b8b2"]'
       },
       {
         value: 'time2int',
         label: 'time->int',
+        template: '["2023-01-01 00:00:00"]'
+      },
+      {
+        value: 'str2md5hex',
+        label: 'str->md5',
+        template: '["Hello, World!"]'
       },
       {
         value: 'science2int',
         label: 'science->int',
+        template: '["1.23e+05"]'
       },
     ],
   },
@@ -116,7 +127,6 @@ const { queryParams } = toRefs(data);
 function handleSelectChange(val) {
   funcName.value = val;
   strin.value = template.value
-
 };
 
 function submit() {
@@ -129,7 +139,12 @@ async function handleExecute() {
   if (queryParams.value.funcName) {
     let userInfo = await useUserStore().getInfo();
     let url = `ws://${window.location.host}:8000/ws/console/${funcName.value}/${userInfo.data.user.id}/`
-    const { status } = useWebSocket(url, {
+    // 如果已经存在一个WebSocket连接，则关闭它，解决方法再次执行时，Websocket缓存导致的重复数据
+    if (wsInstance.value && wsInstance.value.status == 'OPEN') {
+      wsInstance.value.close()
+    }
+    // 采用 useWebSocket 新建的 WebSocket 链接
+    wsInstance.value = useWebSocket(url, {
       autoReconnect: {
         retries: 3,
         delay: 1000,
@@ -139,15 +154,19 @@ async function handleExecute() {
       },
       autoClose: true,
       onConnected(ws) {
-        if (status.value === 'OPEN') {
+        if (wsInstance.value.status === 'OPEN') {
           loading.value = true;
           queryParams.value.funcParams = proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : {};
           queryParams.value.userId = userInfo.data.user.id;
           generalExecutor(queryParams.value)
             .then((res) => {
-              loading.value = false;
               proxy.$modal.msgSuccess(res.msg);
             })
+            .catch((error) => {
+            })
+            .finally(() => {
+              loading.value = false;
+            });
         }
       },
       onMessage(ws, event) {
