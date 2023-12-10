@@ -271,16 +271,16 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/rms/sample-info',
+    path: '/tools/analysis-info',
     component: Layout,
     hidden: true,
-    permissions: ['rms:sample:list'],
+    permissions: ['tools:analysis:list'],
     children: [
       {
-        path: 'index/:id(\\S+)',
-        component: () => import('@/views/rms/sample/info'),
-        name: 'SampleInfo',
-        meta: { title: '样本文件', activeMenu: '/rms/sample' }
+        path: 'index',
+        component: () => import('@/views/tools/analysis/info'),
+        name: 'AnalysisInfo',
+        meta: { title: '分析详情', activeMenu: '/tools/analysis' }
       }
     ]
   },

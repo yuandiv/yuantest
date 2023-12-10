@@ -13,20 +13,15 @@ def media_file_name(instance, filename):
     basename, ext = os.path.splitext(filename)
     return os.path.join('files', h[0:1], h[1:2], h + ext.lower())
 
-class SampleJob(CoreModel):
-    """样本分析任务"""
+
+class AnalysisJob(CoreModel):
+    """数据分析任务"""
     name = models.CharField(
         null=True,
         blank=True,
         max_length=50,
         verbose_name="名称",
         help_text="名称"
-    )
-    type = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="样本类型",
-        help_text="样本类型"
     )
     percentage = models.IntegerField(
         default=0,
@@ -50,15 +45,16 @@ class SampleJob(CoreModel):
         blank=True,
         verbose_name="详细日志"
     )
+
     class Meta:
-        db_table = table_prefix + 'rms_sample_job'
-        verbose_name = '样本分析'
+        db_table = table_prefix + 'tools_analysis_job'
+        verbose_name = '数据分析任务'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
 
 
-class SampleFile(CoreModel):
-    """样本文件"""
+class AnalysisFile(CoreModel):
+    """数据分析文件"""
     name = models.CharField(
         null=True,
         blank=True,
@@ -83,11 +79,11 @@ class SampleFile(CoreModel):
     job = models.ForeignKey(
         null=True,
         blank=True,
-        to='SampleJob',
-        related_name="sample_file_set",
+        to='AnalysisJob',
+        related_name="analysis_file_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="样本名称"
+        verbose_name="数据分析任务名称"
     )
 
     def save(self, *args, **kwargs):
@@ -96,10 +92,10 @@ class SampleFile(CoreModel):
             for chunk in self.url.chunks():
                 md5.update(chunk)
             self.md5sum = md5.hexdigest()
-        super(SampleFile, self).save(*args, **kwargs)
+        super(AnalysisFile, self).save(*args, **kwargs)
 
     class Meta:
-        db_table = table_prefix + 'rms_sample_file'
-        verbose_name = '样本文件管理'
+        db_table = table_prefix + 'tools_analysis_file'
+        verbose_name = '数据分析文件'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)

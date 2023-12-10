@@ -4,23 +4,22 @@ from django.http import FileResponse
 from rest_framework.decorators import action
 from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
-from apps.rms.models import *
-from apps.rms.sample.serializers import *
-from apps.rms import tasks
+from apps.tools.models import *
+from apps.tools.analysis.serializers import *
+from apps.tools import tasks
 
-class SampleJobViewSet(CustomModelViewSet):
+
+class AnalysisJobViewSet(CustomModelViewSet):
     """
-    样本分析接口
+    数据分析任务接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
-    queryset = SampleJob.objects.all()
-    serializer_class = SampleJobSerializer
-    filter_fields = ['name', ]
-    permission_classes = []
+    queryset = AnalysisJob.objects.all()
+    serializer_class = AnalysisJobSerializer
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def start(self, request, *args, **kwargs):
@@ -33,7 +32,7 @@ class SampleJobViewSet(CustomModelViewSet):
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
-    
+
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def stop(self, request, *args, **kwargs):
         """
@@ -44,20 +43,21 @@ class SampleJobViewSet(CustomModelViewSet):
                 tasks.stop(data)
             return JsonResponse(msg="停止成功")
         except Exception as ex:
-            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}" )
-    
-class SampleFileViewSet(CustomModelViewSet):
+            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
+
+
+class AnalysisFileViewSet(CustomModelViewSet):
     """
-    样本分析接口
+    数据分析文件接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
-    queryset = SampleFile.objects.all()
-    serializer_class = SampleFileSerializer
-    filter_fields = ['name', ]
+    queryset = AnalysisFile.objects.all()
+    serializer_class = AnalysisFileSerializer
+    filter_fields = ['name', 'job']
     permission_classes = []
 
     @action(methods=['POST'], detail=False, permission_classes=[])

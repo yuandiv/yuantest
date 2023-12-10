@@ -2,11 +2,11 @@
 
 from django.urls import path, include
 from rest_framework import routers
-from apps.tools.views import *
 
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('general', GeneralView.as_view()),
+    path('general/', include('apps.tools.general.urls')),
+    path('analysis/', include('apps.tools.analysis.urls')),
 ]
 urlpatterns += router.urls

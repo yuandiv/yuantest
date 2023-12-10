@@ -2,20 +2,19 @@
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
     <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
-        <el-col :span="12">
-          <el-form-item label="样本名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入样本名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="样本类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择样本类型" :options="rms_sample_type" />
+        <el-col>
+          <el-form-item label="任务名称" prop="name">
+            <el-input v-model="form.name" placeholder="请输入任务名称" />
           </el-form-item>
         </el-col>
       </el-row>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
-      </el-form-item>
+      <el-row>
+        <el-col>
+          <el-form-item label="备注" prop="remark">
+            <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -27,12 +26,9 @@
   </y-dialog>
 </template>
 
-<script setup name="AuSamp">
+<script setup name="AuAnalysisJob">
 
 const { proxy } = getCurrentInstance();
-const { rms_sample_type } = proxy.useDict(
-  "rms_sample_type"
-);
 
 const emit = defineEmits(["submited", "close"]);
 

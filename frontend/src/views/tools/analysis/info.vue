@@ -2,9 +2,6 @@
   <div class="app-container">
     <!-- 对象搜索 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="文件编号" prop="code">
-        <el-input v-model="queryParams.id" placeholder="请输入文件编号" clearable @keyup.enter="handleQuery" />
-      </el-form-item>
       <el-form-item label="文件名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入文件名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -82,7 +79,7 @@
 </template>
 
 <script setup name="FileList">
-import { listSampleFile, delSampleFile } from "@/api/rms/sample/file";
+import { listAnalysisFile, delAnalysisFile } from "@/api/tools/analysis/file";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
@@ -98,7 +95,7 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
-const url = ref(`/rms/sample/file/?sample=${route.params.id}`)
+const url = ref(`/tools/analysis/file/?job=${route.params.id}`)
 
 // 列显隐信息
 const columns = ref([
@@ -114,7 +111,7 @@ const columns = ref([
 const data = reactive({
   form: {},
   queryParams: {
-    code: undefined,
+    job: route.query.job,
     name: undefined,
     status: undefined,
     page: 1,
@@ -127,12 +124,12 @@ const data = reactive({
   },
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams } = toRefs(data);
 
 /** 查询岗位列表 */
 function getList() {
   loading.value = true;
-  listSampleFile(queryParams.value).then((response) => {
+  listAnalysisFile(queryParams.value).then((response) => {
     fileList.value = response.data;
     total.value = response.total;
     loading.value = false;
@@ -182,7 +179,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除文件"' + idsn.value + '"吗？')
     .then(function () {
-      return delSampleFile(ids.value);
+      return delAnalysisFile(ids.value);
     })
     .then(() => {
       getList();

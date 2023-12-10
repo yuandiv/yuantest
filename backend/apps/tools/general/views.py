@@ -3,7 +3,7 @@
 from core.response import JsonResponse
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
-from .tasks import run_task
+from apps.tools.tasks import run_genenal_task
 
 
 class GeneralView(APIView):
@@ -16,7 +16,7 @@ class GeneralView(APIView):
             user_id = request.data.get('userId')
             func_name = request.data.get('funcName')
             func_params = request.data.get('funcParams')
-            run_task(func_name, func_params, strin, user_id)
+            run_genenal_task(func_name, func_params, strin, user_id)
             return JsonResponse(msg="运行成功")
         except Exception as ex:
             return JsonResponse(code=500, data=[], msg=f"运行失败：{str(ex)}")

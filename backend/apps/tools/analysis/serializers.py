@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework import serializers
-from apps.rms.models import SampleJob,SampleFile
+from apps.tools.models import AnalysisJob, AnalysisFile
 from core.serializers import CustomModelSerializer
 
 
-class SampleJobSerializer(CustomModelSerializer):
+class AnalysisJobSerializer(CustomModelSerializer):
 
     class Meta:
-        model = SampleJob
+        model = AnalysisJob
         fields = "__all__"
 
-class SampleFileSerializer(CustomModelSerializer):
+
+class AnalysisFileSerializer(CustomModelSerializer):
 
     url = serializers.SerializerMethodField(read_only=True)
 
@@ -19,7 +20,7 @@ class SampleFileSerializer(CustomModelSerializer):
         return 'media/'+str(instance.url)
 
     class Meta:
-        model = SampleFile
+        model = AnalysisFile
         fields = "__all__"
 
     def create(self, validated_data):
@@ -28,4 +29,3 @@ class SampleFileSerializer(CustomModelSerializer):
         validated_data['url'] = self.initial_data.get('file')
         validated_data['size'] = self.initial_data.get('file').size
         return super().create(validated_data)
-

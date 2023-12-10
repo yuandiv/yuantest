@@ -107,7 +107,6 @@
                 </span>
               </template>
               <y-json-editor v-model="form.params" />
-              <!-- <el-input v-model="form.params" :rows="5" type="textarea" placeholder="请输入参数信息" /> -->
             </el-form-item>
           </el-col>
         </el-row>

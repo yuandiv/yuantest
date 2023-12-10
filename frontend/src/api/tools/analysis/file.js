@@ -1,7 +1,7 @@
 import request from '@/utils/request'
-export const urlPrefix = '/rms/sample/file/'
-// 查询样本列表
-export function listSampleFile(query) {
+export const urlPrefix = '/tools/analysis/file/'
+// 查询分析文件列表
+export function listAnalysisFile(query) {
     return request({
         url: urlPrefix,
         method: 'get',
@@ -9,16 +9,16 @@ export function listSampleFile(query) {
     })
 }
 
-// 查询样本详细
-export function getSampleFile(id) {
+// 查询分析文件详细
+export function getAnalysisFile(id) {
     return request({
         url: urlPrefix + `${id}/`,
         method: 'get',
     })
 }
 
-// 新增定时样本
-export function addSampleFile(data) {
+// 新增分析文件
+export function addAnalysisFile(data) {
     return request({
         url: urlPrefix,
         method: 'post',
@@ -26,16 +26,16 @@ export function addSampleFile(data) {
     })
 }
 
-// 删除定时样本
-export function delSampleFile(id) {
+// 删除分析文件
+export function delAnalysisFile(id) {
     return request({
         url: urlPrefix + `${id}/`,
         method: 'delete'
     })
 }
 
-// 修改定时样本
-export function updateSampleFile(data) {
+// 修改分析文件
+export function updateAnalysisFile(data) {
     return request({
         url: urlPrefix + `${data.id}/`,
         method: 'put',

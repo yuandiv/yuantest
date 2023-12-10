@@ -2648,17 +2648,7 @@ class Initialize(CoreInitialize):
                 "name": "字段类型",
                 "type": "rms_field_type",
                 "remark": "字段类型"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "样本类型",
-                "type": "rms_sample_type",
-                "remark": "样本类型"
-            },
+            }
         ]
         dict_data = [
             {
@@ -2780,36 +2770,6 @@ class Initialize(CoreInitialize):
                 "tagType": "primary",
                 "tagClass": "",
                 "remark": "VARCHAR"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "rms_sample_type",
-                "sort": 1,
-                "label": "数据样本",
-                "value": "0",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "数据样本"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "rms_sample_type",
-                "sort": 2,
-                "label": "规则样本",
-                "value": "1",
-                "tagType": "warning",
-                "tagClass": "",
-                "remark": "规则样本"
             }
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -3816,7 +3776,7 @@ class Initialize(CoreInitialize):
                 "id": pms,
                 "name": "产品管理",
                 "type": "M",
-                "icon": "example",
+                "icon": "product",
                 "path": "/pms",
                 "component": "Layout",
                 "perms": None,
@@ -3833,7 +3793,7 @@ class Initialize(CoreInitialize):
                 "id": pms_product,
                 "name": "产品信息",
                 "type": "C",
-                "icon": "product",
+                "icon": "product-info",
                 "path": "product",
                 "component": "pms/product/index",
                 "perms": "pms:product:list",
@@ -4632,7 +4592,7 @@ class Initialize(CoreInitialize):
         rms = uuid.uuid4()
         rms_protocol = uuid.uuid4()
         rms_packet = uuid.uuid4()
-        rms_sample = uuid.uuid4()
+        rms_interface = uuid.uuid4()
         self.menu_rms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4752,12 +4712,12 @@ class Initialize(CoreInitialize):
                 "id": rms_packet,
                 "name": "报文管理",
                 "type": "C",
-                "icon": "protocol",
+                "icon": "packet",
                 "path": "packet",
                 "component": "rms/packet/index",
                 "perms": "rms:packet:list",
                 "parent_id": rms,
-                "sort": 1,
+                "sort": 2,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -4842,15 +4802,92 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": rms_sample,
-                "name": "样本分析",
+                "id": rms_interface,
+                "name": "接口管理",
                 "type": "C",
-                "icon": "protocol",
-                "path": "sample",
-                "component": "rms/sample/index",
-                "perms": "rms:sample:list",
+                "icon": "interface",
+                "path": "interface",
+                "component": "rms/interface/index",
+                "perms": "rms:interface:list",
                 "parent_id": rms,
+                "sort": 3,
+            }, {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口查询",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:query",
+                "parent_id": rms_interface,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口新增",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:add",
+                "parent_id": rms_interface,
                 "sort": 2,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口修改",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:edit",
+                "parent_id": rms_interface,
+                "sort": 3,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口删除",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:delete",
+                "parent_id": rms_interface,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口导入",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:import",
+                "parent_id": rms_interface,
+                "sort": 5,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "接口导出",
+                "type": "F",
+                "icon": "#",
+                "perms": "rms:interface:export",
+                "parent_id": rms_interface,
+                "sort": 6,
             },
         ]
         self.save(Menu, self.menu_rms_data, "菜单表")
@@ -4980,8 +5017,8 @@ class Initialize(CoreInitialize):
         初始化菜单表-工具管理
         """
         tools = uuid.uuid4()
-        tools_switch = uuid.uuid4()
-        tools_filter = uuid.uuid4()
+        tools_defalut = uuid.uuid4()
+        tools_analysis = uuid.uuid4()
         self.menu_oms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -5005,7 +5042,7 @@ class Initialize(CoreInitialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": tools_switch,
+                "id": tools_defalut,
                 "name": "常用工具",
                 "type": "C",
                 "icon": "star",
@@ -5014,7 +5051,22 @@ class Initialize(CoreInitialize):
                 "perms": "tools:general:list",
                 "parent_id": tools,
                 "sort": 1,
-            }
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": tools_analysis,
+                "name": "数据分析",
+                "type": "C",
+                "icon": "analysis",
+                "path": "analysis",
+                "component": "tools/analysis/index",
+                "perms": "tools:analysis:list",
+                "parent_id": tools,
+                "sort": 2,
+            },
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")
 
