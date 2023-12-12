@@ -1,7 +1,7 @@
 <template>
     <div class="y-json-editor">
         <vue-json-pretty :editable="true" :show-line="true" :show-icon="true" :show-line-number="true" :show-length="true"
-            :show-double-quotes="true" :deep="4" editable-trigger="click" :data="JSON.parse(modelValue)" />
+            :show-double-quotes="true" :deep="4" editable-trigger="click" :v-model:data="JSON.parse(modelValue)" />
     </div>
 </template>
   

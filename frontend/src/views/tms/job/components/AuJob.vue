@@ -106,7 +106,9 @@
                   任务参数
                 </span>
               </template>
-              <y-json-editor v-model="form.params" />
+              <vue-json-pretty :editable="true" :show-line="true" :deep="4" editable-trigger="click"
+                v-model:data="form.params" />
+              <!-- <y-json-editor v-model="form.params" /> -->
             </el-form-item>
           </el-col>
         </el-row>
@@ -150,6 +152,8 @@ import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 import YJsonEditor from '@/components/YJsonEditor';
+import VueJsonPretty from 'vue-json-pretty';
+import 'vue-json-pretty/lib/styles.css';
 
 const { proxy } = getCurrentInstance();
 const { tms_job_scene, tms_job_type } = proxy.useDict(
@@ -280,6 +284,11 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
+        try {
+          form.value.params = JSON.parse(form.value.params)
+        } catch (error) {
+
+        }
         nextTick(() => {
           handleTypeChange(form.value.type)
           queryParams.value.product = form.value.product.value
@@ -304,7 +313,7 @@ function reset() {
     scene: "0",
     policy: "0",
     operate_level: "0",
-    params: JSON.stringify(defaultParams.value)
+    params: defaultParams.value
   };
   proxy.resetForm("addRef");
 }
