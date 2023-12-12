@@ -50,7 +50,7 @@
       <el-table-column label="操作" fixed="right" align="center" with="100">
         <template #default="scope">
           <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="ChatLineSquare" @click="handleDetail(scope.row)"
+            <el-button link type="primary" icon="ChatLineRound" @click="handleDetail(scope.row)"
               v-hasPermi="['tools:analysis:detail']" />
           </el-tooltip>
           <el-tooltip content="下载" placement="top">

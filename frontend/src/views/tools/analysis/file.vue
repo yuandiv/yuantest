@@ -58,7 +58,7 @@
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
           <el-tooltip content="结果" placement="top">
-            <el-button link type="primary" icon="Histogram" @click="handleResult(scope.row)"
+            <el-button link type="primary" icon="View" @click="handleResult(scope.row)"
               v-hasPermi="['tools:analysis:result']"></el-button>
           </el-tooltip>
           <el-tooltip content="下载" placement="top">

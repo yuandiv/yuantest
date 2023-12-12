@@ -53,8 +53,8 @@
       </el-table-column>
       <el-table-column label="任务编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible"
-        sortable>
+      <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" sortable>
         <template #default="scope">
           <router-link :to="'/tools/analysis-file/index?job=' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
@@ -66,7 +66,7 @@
           <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="分析进度" align="center" v-if="columns[3].visible" sortable>
+      <el-table-column label="分析进度" align="center" width="250" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
