@@ -48,12 +48,12 @@ const props = defineProps({
   // 大小限制(MB)
   fileSize: {
     type: Number,
-    default: 500,
+    default: 50,
   },
-  // 文件类型, 例如".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
+  // 文件类型, 例如".json,.doc,.docx,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
   fileType: {
     type: String,
-    default: ".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf",
+    default: ".json,.doc,.docx,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf",
   },
 });
 

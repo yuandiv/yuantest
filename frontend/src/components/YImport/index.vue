@@ -62,7 +62,7 @@ const props = defineProps({
             }
         },
     },
-    // 文件类型, 例如".doc,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
+    // 文件类型, 例如".json,.doc,.docx,.xls,.xlsx,.csv,.ppt,.xml,.txt,.pdf"
     fileType: {
         type: String,
         default: ".json,.xlsx,.xls,.csv"

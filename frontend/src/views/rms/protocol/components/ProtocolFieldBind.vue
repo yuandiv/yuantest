@@ -7,7 +7,7 @@
             </el-form-item>
             <el-form-item label="协议名称" prop="protocol">
                 <y-select v-model="queryParams.protocol" placeholder="请选择协议名称" :optionsFunc="listProtocolType"
-                    :optionsParams="queryParams" />
+                    :optionsParams='{ "product": queryParams.product, "nopaginate": true }' />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"

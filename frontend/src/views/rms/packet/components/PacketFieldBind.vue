@@ -7,7 +7,7 @@
             </el-form-item>
             <el-form-item label="报文名称" prop="packet">
                 <y-select v-model="queryParams.packet" placeholder="请选择报文名称" :optionsFunc="listPacketType"
-                    :optionsParams="queryParams" />
+                    :optionsParams='{ "product": queryParams.product, "nopaginate": true }' />
             </el-form-item>
             <el-form-item label="字段名称" prop="name">
                 <el-input v-model="queryParams.name" placeholder="请输入字段名称" clearable style="width: 240px"
