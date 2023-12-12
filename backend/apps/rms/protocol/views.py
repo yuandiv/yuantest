@@ -22,11 +22,12 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     import_resources = ProtocolTypeResouces
     export_resources = ProtocolTypeResouces
 
-    @action(methods=['GET'],detail=False,permission_classes=[])
-    def treeselect(self,request,*args,**kwargs):
+    @action(methods=['GET'], detail=False, permission_classes=[])
+    def treeselect(self, request, *args, **kwargs):
         queryset = ProtocolType.objects.all()
-        serializer = ProtocolTreeSelectSerializer(queryset,many=True,request=request)
-        return JsonResponse(data=serializer.data,msg="获取成功")
+        serializer = ProtocolTreeSelectSerializer(
+            queryset, many=True, request=request)
+        return JsonResponse(data=serializer.data, msg="获取成功")
 
 
 class ProtocolFieldViewSet(CustomModelViewSet):

@@ -7,6 +7,6 @@ from .views import *
 router = routers.SimpleRouter()
 
 urlpatterns = [
-    path('general/', GeneralView.as_view()),
+    path('', GeneralView.as_view()),
 ]
 urlpatterns += router.urls

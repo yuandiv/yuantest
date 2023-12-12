@@ -9,6 +9,6 @@ router.register(r'type', PacketTypeViewSet)
 router.register(r'field', PacketFieldViewSet)
 
 urlpatterns = [
-    path('type/treeselect', PacketTypeViewSet.as_view({'get': 'treeselect'}))
+    path('type/treeselect/', PacketTypeViewSet.as_view({'get': 'treeselect'}))
 ]
 urlpatterns += router.urls

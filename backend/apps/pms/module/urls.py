@@ -8,7 +8,7 @@ router = routers.SimpleRouter()
 router.register(r'', ModuleViewSet)
 
 urlpatterns = [
-    path('prefix', ModuleViewSet.as_view({'get': 'prefix'})),
-    path('treeselect', ModuleViewSet.as_view({'get': 'treeselect'})),
+    path('prefix/', ModuleViewSet.as_view({'get': 'prefix'})),
+    path('treeselect/', ModuleViewSet.as_view({'get': 'treeselect'})),
 ]
 urlpatterns += router.urls

@@ -9,8 +9,8 @@ router.register(r'job', AnalysisJobViewSet)
 router.register(r'file', AnalysisFileViewSet)
 
 urlpatterns = [
-    path('start', AnalysisJobViewSet.as_view({'put': 'start'})),
-    path('stop', AnalysisJobViewSet.as_view({'put': 'stop'})),
-    path('download', AnalysisFileViewSet.as_view({'post': 'download'})),
+    path('job/start', AnalysisJobViewSet.as_view({'put': 'start'})),
+    path('job/stop/', AnalysisJobViewSet.as_view({'put': 'stop'})),
+    path('file/download/', AnalysisFileViewSet.as_view({'post': 'download'})),
 ]
 urlpatterns += router.urls

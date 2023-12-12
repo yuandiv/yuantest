@@ -7,6 +7,6 @@ from apps.sys.filelist.views import FileViewSet
 router = routers.SimpleRouter()
 router.register(r'file', FileViewSet)
 urlpatterns = [
-    path('download',FileViewSet.as_view({'post': 'download'})),
+    path('file/download/', FileViewSet.as_view({'post': 'download'})),
 ]
 urlpatterns += router.urls
