@@ -16,11 +16,6 @@ class CustomSwaggerAutoSchema(SwaggerAutoSchema):
     # 设置swagger接口显示
     def get_tags(self, operation_keys=None):
         tags = super().get_tags(operation_keys)
-        if "sys" in tags and operation_keys:
-            tags[0] = operation_keys[SWAGGER_SETTINGS.get(
-                'AUTO_SCHEMA_TYPE', 2)]
-            if (set(['login', 'logout', 'captcha', 'apiLogin'])).issuperset(set(tags)):
-                tags[0] = "login"
         return tags
 
     def get_summary_and_description(self):
