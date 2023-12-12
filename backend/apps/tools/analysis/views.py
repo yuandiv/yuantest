@@ -65,3 +65,16 @@ class AnalysisFileViewSet(CustomModelViewSet):
         file_name = request.data.get('url')
         response = FileResponse(open(file_name, 'rb'))
         return response
+
+
+class AnalysisInfoViewSet(CustomModelViewSet):
+    """
+    数据分析详情接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+    queryset = AnalysisInfo.objects.all()
+    serializer_class = AnalysisInfoSerializer

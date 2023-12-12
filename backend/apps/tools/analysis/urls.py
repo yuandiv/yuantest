@@ -7,6 +7,7 @@ from apps.tools.analysis.views import *
 router = routers.SimpleRouter()
 router.register(r'job', AnalysisJobViewSet)
 router.register(r'file', AnalysisFileViewSet)
+router.register(r'info', AnalysisInfoViewSet)
 
 urlpatterns = [
     path('job/start', AnalysisJobViewSet.as_view({'put': 'start'})),

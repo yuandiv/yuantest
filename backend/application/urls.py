@@ -55,7 +55,7 @@ urlpatterns = [
          cache_timeout=0), name='schema-redoc'),
     path('token', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh', TokenRefreshView.as_view(), name='token_refresh'),
-    path('token/verify', TokenVerifyView.as_view(), name='token_verify'),   
+    path('token/verify', TokenVerifyView.as_view(), name='token_verify'),
     path('sys/', include('apps.sys.urls')),
     path('pms/', include('apps.pms.urls')),
     path('tms/', include('apps.tms.urls')),
@@ -63,5 +63,5 @@ urlpatterns = [
     path('oms/', include('apps.oms.urls')),
     path('tools/', include('apps.tools.urls')),
 ] + \
-    static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) + \
+    static(settings.MEDIA_URL, document_root=settings.MEDIA_URL) + \
     static(settings.STATIC_URL, document_root=settings.STATIC_URL)

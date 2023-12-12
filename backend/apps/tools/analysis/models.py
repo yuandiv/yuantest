@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
 
-# -*- coding: utf-8 -*-
-
 import os
+import uuid
 import hashlib
 from django.db import models
 from core.models import CoreModel, table_prefix
+from application import settings
 
 
 def media_file_name(instance, filename):
     h = instance.md5sum
     basename, ext = os.path.splitext(filename)
-    return os.path.join('files', h[0:1], h[1:2], h + ext.lower())
+    return os.path.join(settings.MEDIA_ROOT, 'files', h[0:1], h[1:2], h + ext.lower())
 
 
 class AnalysisJob(CoreModel):
@@ -99,3 +99,75 @@ class AnalysisFile(CoreModel):
         verbose_name = '数据分析文件'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
+
+
+class AnalysisInfo(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+        help_text="Id",
+        verbose_name="Id"
+    )
+    index = models.IntegerField(
+        default=1,
+        verbose_name="序号"
+    )
+    file = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='tools.AnalysisFile',
+        related_name="analysis_info_file",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="数据文件",
+    )
+    time = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="时间"
+    )
+    sip = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="源IP"
+    )
+    sport = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="源端口"
+    )
+    dip = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="目的IP"
+    )
+    dport = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="目的端口"
+    )
+    proto = models.CharField(
+        null=True,
+        blank=True,
+        max_length=256,
+        help_text="协议名称"
+    )
+    length = models.IntegerField(
+        default=0,
+        verbose_name="包长"
+    )
+    info = models.TextField(
+        help_text="详细信息"
+    )
+
+    class Meta:
+        db_table = table_prefix + 'tools_analysis_info'
+        verbose_name = '数据包详情'
+        verbose_name_plural = verbose_name
+        ordering = ('index',)

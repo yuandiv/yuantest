@@ -1,5 +1,5 @@
 import ast
-import json
+import signal
 import traceback
 from time import sleep
 from celery import signals, group
@@ -7,14 +7,13 @@ from datetime import datetime
 from scapy.all import rdpcap
 from application.celery import app
 from apps.tms.job.utils.core_result import *
-from apps.tools.models import AnalysisJob
+from apps.tools.models import AnalysisJob, AnalysisInfo
 from apps.tools.analysis.utils.pcap_decode import *
 from apps.tools.general.utils.formatter import *
 from apps.tools.general.utils.generater import *
 from apps.tools.general.utils.jsonmgr import *
 
 
-@app.task
 def run_genenal_task(func_name, func_params, strin, user_id):
     try:
         strin = ast.literal_eval(strin)
@@ -33,18 +32,17 @@ def start(job_id):
     """任务执行"""
     update_job(job_id, status=Status.RUNNING.value, percentage=0,
                run_time=datetime.now(), finished=None)
-    # run_task.delay(job_id)
-    run_task(job_id)
+    run_analysis_task.delay(job_id)
 
 
 def stop(job_id):
     """停止执行"""
     update_job(job_id, status=Status.STOPPED.value, finished=datetime.now())
-    # app.control.revoke(job_id, terminate=True, signal=signal.SIGINT)
+    app.control.revoke(job_id, terminate=True, signal=signal.SIGINT)
 
 
-@app.task
-def run_task(job_id):
+@app.task(ignore_result=True)
+def run_analysis_task(job_id):
     try:
         analysis_job = AnalysisJob.objects.filter(id=job_id).first()
         analysis_files = analysis_job.analysis_file_set.all()
@@ -52,7 +50,6 @@ def run_task(job_id):
             run_analysis(analysis_file)
             percentage = (i + 1) / len(analysis_files) * 100
             update_job(job_id, percentage=percentage)
-
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
                    finished=datetime.now())
@@ -64,16 +61,22 @@ def run_task(job_id):
 
 @app.task(ignore_result=True)
 def run_analysis(analysis_file: str, **kwargs):
-    packets = collections.OrderedDict()
     for i, p in enumerate(rdpcap(analysis_file.url)):
-        packets[i] = PcapDecode().ether_decode(p)
-    return packets
+        data = PcapDecode().ether_decode(p)
+        data['index'] = i + 1
+        data['file_id'] = analysis_file.id
+        init_packet_info(data)
 
 
 @app.task(ignore_result=True)
 def update_job(job_id: str, **kwargs):
     """更新任务"""
     return AnalysisJob.objects.filter(id=job_id).update(**kwargs)
+
+
+@app.task(ignore_result=True)
+def init_packet_info(data):
+    AnalysisInfo.objects.create(**data)
 
 
 @signals.task_postrun.connect

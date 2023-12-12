@@ -2,11 +2,23 @@
   <div class="app-container">
     <!-- 对象搜索 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="文件名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入文件名称" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="源地址" prop="sip">
+        <el-input v-model="queryParams.sip" placeholder="请输入源地址" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="创建人" prop="status">
-        <y-select v-model="queryParams.creator" placeholder="请选择测试负责人" :optionsFunc="listUser" />
+      <el-form-item label="源端口" prop="sport">
+        <el-input v-model="queryParams.sport" placeholder="请输入源端口" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="目的地址" prop="dip">
+        <el-input v-model="queryParams.dip" placeholder="请输入目的地址" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="目的端口" prop="dport">
+        <el-input v-model="queryParams.dport" placeholder="请输入目的端口" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="协议" prop="proto">
+        <el-input v-model="queryParams.proto" placeholder="请输入协议名称" clearable @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="描述" prop="info">
+        <el-input v-model="queryParams.info" placeholder="请输入描述信息" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -19,51 +31,31 @@
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
-      <el-col :span="1.5">
-        <el-button type="primary" plain icon="Upload" @click="handleUpload"
-          v-hasPermi="['sys:filelist:upload']">上传</el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sys:filelist:delete']">删除</el-button>
-      </el-col>
       <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table v-loading="loading" row-key="id" :data="fileList" @selection-change="handleSelectionChange">
+    <el-table v-loading="loading" row-key="id" :data="infoList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
-      <el-table-column label="序号" width="50" align="center" type="index">
+      <el-table-column label="序号" align="center" prop="index" width="100" />
+      <el-table-column label="时间" align="center" prop="time" width="180" v-if="columns[0].visible" />
+      <el-table-column label="源地址" align="center" prop="sip" width="180" v-if="columns[1].visible" />
+      <el-table-column label="源端口" align="center" prop="sport" v-if="columns[2].visible" />
+      <el-table-column label="目的地址" align="center" prop="dip" width="180" v-if="columns[3].visible" />
+      <el-table-column label="目的端口" align="center" prop="dport" v-if="columns[4].visible" />
+      <el-table-column label="协议" align="center" prop="proto" v-if="columns[5].visible" />
+      <el-table-column label="长度" align="center" prop="length" v-if="columns[6].visible" />
+      <el-table-column label="描述" align="center" prop="info" width="300" :show-overflow-tooltip="true"
+        v-if="columns[7].visible" />
+      <el-table-column label="操作" fixed="right" align="center" with="100">
         <template #default="scope">
-          {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
-        </template>
-      </el-table-column>
-      <el-table-column label="编号" width="300" align="center" prop="id" :show-overflow-tooltip="true"
-        v-if="columns[0].visible" />
-      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
-      <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
-      <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
-        v-if="columns[3].visible" />
-      <el-table-column label="文件大小" align="center" prop="size" :show-overflow-tooltip="true" v-if="columns[4].visible">
-        <template #default="scope">
-          {{ `${scope.row.size}(字节)` }}
-        </template>
-      </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[5].visible" />
-      <el-table-column label="上传时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
-        <template #default="scope">
-          <span>{{ parseTime(scope.row.create_time) }}</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" fixed="right" with="100" align="center">
-        <template #default="scope">
+          <el-tooltip content="详情" placement="top">
+            <el-button link type="primary" icon="ChatLineSquare" @click="handleDetail(scope.row)"
+              v-hasPermi="['tools:analysis:detail']" />
+          </el-tooltip>
           <el-tooltip content="下载" placement="top">
             <el-button link type="primary" icon="Download" @click="handleDownLoad(scope.row)"
-              v-hasPermi="['sys:filelist:download']" />
-          </el-tooltip>
-          <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['sys:filelist:delete']" />
+              v-hasPermi="['tools:analysis:download']" />
           </el-tooltip>
         </template>
       </el-table-column>
@@ -71,22 +63,15 @@
 
     <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
-
-    <!-- 添加或修改岗位对话框 -->
-    <y-file-upload v-model="open" :url="url" :title="title" @submited="submited" @close="open = false" :fileType="'.pcap'"
-      :limit="5" :fileSize="10" />
   </div>
 </template>
 
-<script setup name="FileList">
-import { listAnalysisFile, delAnalysisFile } from "@/api/tools/analysis/file";
-import { listUser } from "@/api/sys/user";
+<script setup name="AnalysisInfo">
+import { listAnalysisInfo } from "@/api/tools/analysis/info";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute()
 
-const fileList = ref([]);
-const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
@@ -94,33 +79,25 @@ const idsn = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const title = ref("");
-const url = ref(`/tools/analysis/file/?job=${route.params.id}`)
+const infoList = ref([]);
 
 // 列显隐信息
 const columns = ref([
-  { key: 0, label: `编号`, visible: false },
-  { key: 1, label: `文件名称`, visible: true },
-  { key: 2, label: `文件地址`, visible: false },
-  { key: 3, label: `文件MD5`, visible: true },
-  { key: 4, label: `文件大小`, visible: true },
-  { key: 5, label: `创建人`, visible: true },
-  { key: 6, label: `上传时间`, visible: true },
+  { key: 0, label: `时间`, visible: true },
+  { key: 1, label: `源地址`, visible: true },
+  { key: 2, label: `源端口`, visible: true },
+  { key: 3, label: `目的地址`, visible: true },
+  { key: 4, label: `目的端口`, visible: true },
+  { key: 5, label: `协议`, visible: true },
+  { key: 6, label: `长度`, visible: true },
+  { key: 7, label: `描述`, visible: true },
 ]);
 
 const data = reactive({
-  form: {},
   queryParams: {
-    job: route.query.job,
-    name: undefined,
-    status: undefined,
+    file: route.query.file,
     page: 1,
     limit: 10,
-  },
-  rules: {
-    name: [{ required: true, message: "岗位名称不能为空", trigger: "blur" }],
-    code: [{ required: true, message: "岗位编码不能为空", trigger: "blur" }],
-    sort: [{ required: true, message: "岗位顺序不能为空", trigger: "blur" }],
   },
 });
 
@@ -129,8 +106,8 @@ const { queryParams } = toRefs(data);
 /** 查询岗位列表 */
 function getList() {
   loading.value = true;
-  listAnalysisFile(queryParams.value).then((response) => {
-    fileList.value = response.data;
+  listAnalysisInfo(queryParams.value).then((response) => {
+    infoList.value = response.data;
     total.value = response.total;
     loading.value = false;
   });
@@ -160,52 +137,21 @@ function handleSelectionChange(selection) {
   multiple.value = !selection.length;
 }
 
-/** 上传按钮操作 */
-function handleUpload() {
-  open.value = true;
-  title.value = "文件上传";
-};
-
-/** 删除后同步选中项 */
-function afterDelSuccessed() {
-  ids.value = []
-  idsn.value = []
-};
-
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  idsn.value = row.name || idsn.value
-  proxy.$modal
-    .confirm('是否确认删除文件"' + idsn.value + '"吗？')
-    .then(function () {
-      return delAnalysisFile(ids.value);
-    })
-    .then(() => {
-      getList();
-      afterDelSuccessed()
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
+function handleDetail(row) {
+
 }
 
 /** 下载按钮操作 */
 function handleDownLoad(row) {
   let url = row.url
   proxy.download(
-    "tms/file/download/",
+    "tools/analysis/file/download/",
     {
       url,
     },
     row.name
   );
 }
-
-/** submited事件 */
-function submited() {
-
-  getList();
-}
-
 getList();
 </script>

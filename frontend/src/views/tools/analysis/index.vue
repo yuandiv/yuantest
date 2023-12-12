@@ -21,23 +21,23 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tms:job:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tools:analysis:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="info" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['tms:job:edit']">修改</el-button>
+          v-hasPermi="['tools:analysis:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="CaretRight" :disabled="single" @click="handleStart"
-          v-hasPermi="['tms:job:start']">开始</el-button>
+          v-hasPermi="['tools:analysis:start']">开始</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="warning" plain icon="SwitchButton" :disabled="single" @click="handleStop"
-          v-hasPermi="['tms:job:stop']">停止</el-button>
+          v-hasPermi="['tools:analysis:stop']">停止</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['tms:job:delete']">删除</el-button>
+          v-hasPermi="['tools:analysis:delete']">删除</el-button>
       </el-col>
 
       <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
@@ -53,10 +53,10 @@
       </el-table-column>
       <el-table-column label="任务编号" width="300" align="center" prop="id" v-if="columns[0].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" sortable>
+      <el-table-column label="任务名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible"
+        sortable>
         <template #default="scope">
-          <router-link :to="'/tools/analysis-info/index?job=' + scope.row.id" class="link-type">
+          <router-link :to="'/tools/analysis-file/index?job=' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -66,7 +66,7 @@
           <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="分析进度" width="250" align="center" v-if="columns[3].visible" sortable>
+      <el-table-column label="分析进度" align="center" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
@@ -90,30 +90,27 @@
       <el-table-column label="操作" fixed="right" align="center" width="260">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['tms:job:edit']">
+            <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
+              v-hasPermi="['tools:analysis:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="开始" placement="top">
             <el-button :disabled="(scope.row.status == '1') || (scope.row.status == '2')" link type="primary"
-              icon="CaretRight" @click="handleStart(scope.row)" v-hasPermi="['tms:job:start']">
+              icon="CaretRight" @click="handleStart(scope.row)" v-hasPermi="['tools:analysis:start']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="停止" placement="top">
             <el-button link type="primary" icon="SwitchButton" @click="handleStop(scope.row)"
-              v-hasPermi="['tms:job:stop']">
+              v-hasPermi="['tools:analysis:stop']">
             </el-button>
-          </el-tooltip>
-          <el-tooltip content="详情" placement="top">
-            <el-button link type="primary" icon="KnifeFork" @click="handleDetail(scope.row)"
-              v-hasPermi="['tms:job:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="日志" placement="top">
             <el-button link type="primary" icon="ChatDotSquare" @click="handleLog(scope.row)"
-              v-hasPermi="['tms:job:log']"></el-button>
+              v-hasPermi="['tools:analysis:log']"></el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tms:job:delete']"></el-button>
+              v-hasPermi="['tools:analysis:delete']"></el-button>
           </el-tooltip>
         </template>
       </el-table-column>
@@ -124,8 +121,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-analysis v-model="open" :title="title" :operate="operate" :getMethod="getAnalysisJob" :addMethod="addAnalysisJob"
-      :updateMethod="updateAnalysisJob" @submited="submited" @close="open = false">
+    <au-analysis v-model="open" :id="id" :title="title" :operate="operate" :getMethod="getAnalysisJob"
+      :addMethod="addAnalysisJob" :updateMethod="updateAnalysisJob" @submited="submited" @close="open = false">
     </au-analysis>
 
     <!-- 用例日志详情展示 -->
@@ -285,16 +282,6 @@ function handleDelete(row) {
       proxy.$modal.msgError(`数据删除失败：${err}`);
     });
 }
-
-/** 数据分析日志列表查询 */
-function handleHistory(row) {
-  if (row.id) {
-    router.push({
-      path: "/tms/job-execution/index",
-      query: { job: row.id },
-    });
-  }
-};
 
 /** 详细日志按钮操作 */
 function handleLog(row) {
