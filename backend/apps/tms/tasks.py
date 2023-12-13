@@ -59,7 +59,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
         job = Job.objects.filter(id=job_id).first()
         job_scene = job.scene
         job_policy = job.policy
-        job_params = json.loads(job.params)
+        job_params = job.params
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         executor = executor if executor else job.executor

@@ -106,9 +106,11 @@
                   任务参数
                 </span>
               </template>
-              <vue-json-pretty :editable="true" :show-line="true" :deep="4" editable-trigger="click"
-                v-model:data="form.params" />
-              <!-- <y-json-editor v-model="form.params" /> -->
+              <div class="json-editor">
+                <vue-json-pretty :editable="true" :show-line="true" :show-icon="true" :show-line-number="true"
+                  :show-length="true" :show-double-quotes="true" :deep="4" editable-trigger="click"
+                  v-model:data="form.params" />
+              </div>
             </el-form-item>
           </el-col>
         </el-row>
@@ -151,7 +153,6 @@ import { listProduct } from "@/api/pms/product";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
-import YJsonEditor from '@/components/YJsonEditor';
 import VueJsonPretty from 'vue-json-pretty';
 import 'vue-json-pretty/lib/styles.css';
 
@@ -284,11 +285,6 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        try {
-          form.value.params = JSON.parse(form.value.params)
-        } catch (error) {
-
-        }
         nextTick(() => {
           handleTypeChange(form.value.type)
           queryParams.value.product = form.value.product.value
@@ -394,5 +390,15 @@ function submited() {
   /* 设置容器的固定高度 */
   overflow-y: auto;
   /* 添加垂直滚动条，以防内容溢出 */
+}
+
+.json-editor {
+  margin-top: 5px;
+  border: 1px solid #e5e6e7;
+  background: #FFFFFF none;
+  border-radius: 4px;
+  width: 100%;
+  height: 400px;
+  overflow-y: auto;
 }
 </style>
