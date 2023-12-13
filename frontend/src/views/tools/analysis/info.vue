@@ -31,6 +31,31 @@
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="DataLine" @click="handleFlowAnalysis" v-hasPermi="['tools:analysis:list']">
+          流量分析
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Tickets" @click="handleProtoAnalysis" v-hasPermi="['tools:analysis:list']">
+          协议分析
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Files" @click="handleFileExtract" v-hasPermi="['tools:analysis:list']">
+          文件提取
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Umbrella" @click="handleWarning" v-hasPermi="['tools:analysis:list']">
+          异常告警
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Location" @click="handleIpMap" v-hasPermi="['tools:analysis:list']">
+          访问地图
+        </el-button>
+      </el-col>
       <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
@@ -63,23 +88,30 @@
 
     <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
       @pagination="getList" />
+
+    <!-- 添加或修改对话框 -->
+    <flow-analysis title="流量统计" :file="route.query.file" v-model="openFlowAnalysis" @close="openFlowAnalysis = false">
+    </flow-analysis>
   </div>
 </template>
 
 <script setup name="AnalysisInfo">
 import { listAnalysisInfo } from "@/api/tools/analysis/info";
+import FlowAnalysis from "./components/FlowAnalysis";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute()
 
-const loading = ref(true);
-const showSearch = ref(false);
+
 const ids = ref([]);
 const idsn = ref([]);
-const single = ref(true);
-const multiple = ref(true);
 const total = ref(0);
+const single = ref(true);
+const loading = ref(true);
 const infoList = ref([]);
+const multiple = ref(true);
+const showSearch = ref(false);
+const openFlowAnalysis = ref(false)
 
 // 列显隐信息
 const columns = ref([
@@ -135,6 +167,31 @@ function handleSelectionChange(selection) {
   idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
+}
+
+/** 流量分析视图 */
+function handleFlowAnalysis() {
+  openFlowAnalysis.value = true;
+}
+
+/** 协议分析视图 */
+function handleProtoAnalysis() {
+
+}
+
+/** 文件提取视图 */
+function handleFileExtract() {
+
+}
+
+/** 异常告警视图 */
+function handleWarning() {
+
+}
+
+/** 访问地图视图 */
+function handleIpMap() {
+
 }
 
 /** 删除按钮操作 */
