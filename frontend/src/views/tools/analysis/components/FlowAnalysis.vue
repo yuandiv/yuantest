@@ -1,18 +1,20 @@
 <template>
     <y-dialog @open="open" @close="close" @fullscreenChange="fullscreenChange" width="1000px" append-to-body>
-        <el-row>
-            <el-col :xs="24" :sm="24" :lg="24">
-                <div ref="flowAnalysisContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
-            </el-col>
-        </el-row>
-        <el-row :gutter="10">
-            <el-col :xs="24" :sm="24" :lg="8">
-                <div ref="trafficRankContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
-            </el-col>
-            <el-col :xs="24" :sm="24" :lg="16">
-                <div ref="protoAnalysisContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
-            </el-col>
-        </el-row>
+        <div v-loading="loading">
+            <el-row>
+                <el-col :xs="24" :sm="24" :lg="24">
+                    <div ref="timeFlowContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
+                </el-col>
+            </el-row>
+            <el-row>
+                <el-col :xs="24" :sm="24" :lg="12">
+                    <div ref="flowDistributeContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
+                </el-col>
+                <el-col :xs="24" :sm="24" :lg="12">
+                    <div ref="flowRankContainer" style="height: 100%; min-height: 400px; width: 100%;"></div>
+                </el-col>
+            </el-row>
+        </div>
     </y-dialog>
 </template>
   
@@ -23,12 +25,14 @@ import { listAnalysisInfo } from "@/api/tools/analysis/info";
 
 const { proxy } = getCurrentInstance();
 
-var timeFlowChat = null;
-var protoFlowChat = null;
-var trafficRankChat = null;
+const loading = ref(false);
+const flowData = ref(new Map());
 const timeFlowData = ref([]);
-const protoFlowData = ref([]);
-const trafficRankData = ref([]);
+
+var timeFlowChat = null;
+var flowRankChat = null;
+var flowDistributeChat = null;
+
 
 const props = defineProps({
     file: { type: String, default: "" },
@@ -36,21 +40,23 @@ const props = defineProps({
 
 /** 打开对话框事件 */
 function open() {
+    loading.value = true;
     listAnalysisInfo({ 'file': props.file, 'nopaginate': true }).then((res) => {
         timeFlowData.value = res.data;
-        getProtoAnalysisData(timeFlowData.value)
+        getFlowAnalysisData(timeFlowData.value);
+        loading.value = false;
     }).then(() => {
         initTimeFlowChat();
-        initProtoFlowChat();
-        initTrafficRankChat();
+        initFlowRankChat();
+        initFlowDistributeChat();
     })
 }
 
 /** 关闭对话框事件 */
 function close() {
     if (timeFlowChat) { timeFlowChat.dispose() }
-    if (protoFlowChat) { protoFlowChat.dispose() }
-    if (trafficRankChat) { trafficRankChat.dispose() }
+    if (flowDistributeChat) { flowDistributeChat.dispose() }
+    if (flowRankChat) { flowRankChat.dispose() }
 }
 
 /** 添加/修改对象后触发事件 */
@@ -60,28 +66,24 @@ function fullscreenChange() {
 }
 
 /** 将列表数据转换为列表中元素的统计 */
-function getProtoAnalysisData(data) {
-    const protoData = new Map();
-
+function getFlowAnalysisData(data) {
     for (let item of data) {
         let name = item.proto;
         let length = item.length;
-        if (protoData.has(name)) {
-            protoData.set(name, protoData.get(name) + length);
+        if (flowData.value.has(name)) {
+            flowData.value.set(name, flowData.value.get(name) + length);
         } else {
-            protoData.set(name, length);
+            flowData.value.set(name, length);
         }
     }
-    protoFlowData.value.push(Array.from(protoData.keys()), Array.from(protoData.values()))
-    trafficRankData.value = Array.from(protoData, ([name, value]) => ({ name, value }));
 }
 
-/** 初始化分析统计数据 */
+/** 初始化时间流量统计数据 */
 function initTimeFlowChat() {
-    timeFlowChat = echarts.init(proxy.$refs.flowAnalysisContainer)
+    timeFlowChat = echarts.init(proxy.$refs.timeFlowContainer)
     timeFlowChat.setOption({
         title: {
-            text: '时间流量图',
+            text: '时间流量',
             left: 'center'
         },
         tooltip: {
@@ -110,11 +112,15 @@ function initTimeFlowChat() {
         },
         dataZoom: [
             {
-                startValue: '2014-06-01'
+                show: true,
+                start: 95,
+                end: 100
             },
             {
-                type: 'inside'
-            }
+                type: 'inside',
+                start: 95,
+                end: 100
+            },
         ],
         visualMap: {
             top: 50,
@@ -128,11 +134,16 @@ function initTimeFlowChat() {
                 {
                     gt: 500,
                     lte: 1000,
-                    color: '#AA069F'
+                    color: '#FBDB0F'
                 },
                 {
                     gt: 1000,
-                    color: '#AC3B2A'
+                    lte: 1500,
+                    color: '#FC7D02'
+                },
+                {
+                    gt: 1500,
+                    color: '#FD0100'
                 }
             ],
             outOfRange: {
@@ -157,6 +168,9 @@ function initTimeFlowChat() {
                         },
                         {
                             yAxis: 1000
+                        },
+                        {
+                            yAxis: 1500
                         }
                     ]
                 }
@@ -165,68 +179,21 @@ function initTimeFlowChat() {
     })
 };
 
-/** 初始化分析统计数据 */
-function initProtoFlowChat() {
-    protoFlowChat = echarts.init(proxy.$refs.protoAnalysisContainer)
-    protoFlowChat.setOption({
+/** 初始化流量排名统计数据 */
+function initFlowRankChat() {
+    flowRankChat = echarts.init(proxy.$refs.flowRankContainer)
+    flowRankChat.setOption({
         title: {
-            text: '协议流量图',
-            left: 'center'
-        },
-        tooltip: {
-            trigger: 'axis'
-        },
-        toolbox: {
-            show: true,
-            feature: {
-                mark: { show: true },
-                dataView: { show: true, readOnly: false },
-                restore: { show: true },
-                saveAsImage: { show: true }
-            }
-        },
-        grid: {
-            left: '3%',
-            right: '4%',
-            bottom: '3%',
-            containLabel: true
-        },
-        xAxis: [
-            {
-                type: 'category',
-                data: protoFlowData.value[0],
-                axisTick: {
-                    alignWithLabel: true
-                }
-            }
-        ],
-        yAxis: [
-            {
-                type: 'value'
-            }
-        ],
-        series: [
-            {
-                name: '流量',
-                type: 'bar',
-                barWidth: '60%',
-                data: protoFlowData.value[1]
-            }
-        ]
-    })
-};
-
-/** 初始化用例分析统计数据 */
-function initTrafficRankChat() {
-    trafficRankChat = echarts.init(proxy.$refs.trafficRankContainer)
-    trafficRankChat.setOption({
-        title: {
-            text: '流量分布',
+            text: '协议排名',
             left: 'center'
         },
         legend: {
+            type: 'scroll',
             orient: 'vertical',
-            left: 'left'
+            right: 10,
+            top: 20,
+            bottom: 20,
+            data: Array.from(flowData.value.keys()),
         },
         tooltip: {
             trigger: 'item'
@@ -245,7 +212,7 @@ function initTrafficRankChat() {
                 name: '协议名称',
                 type: 'pie',
                 radius: '50%',
-                data: trafficRankData.value,
+                data: Array.from(flowData.value, ([name, value]) => ({ name, value })),
                 emphasis: {
                     itemStyle: {
                         shadowBlur: 10,
@@ -253,6 +220,79 @@ function initTrafficRankChat() {
                         shadowColor: 'rgba(0, 0, 0, 0.5)'
                     }
                 }
+            }
+        ]
+    })
+};
+
+/** 初始化协议流量统计数据 */
+function initFlowDistributeChat() {
+    flowDistributeChat = echarts.init(proxy.$refs.flowDistributeContainer)
+    flowDistributeChat.setOption({
+        title: {
+            text: '协议分布',
+            left: 'center'
+        },
+        tooltip: {
+            trigger: 'axis'
+        },
+        toolbox: {
+            show: true,
+            feature: {
+                mark: { show: true },
+                dataView: { show: true, readOnly: false },
+                magicType: { show: true, type: ['line', 'bar'] },
+                restore: { show: true },
+                saveAsImage: { show: true }
+            }
+        },
+        calculable: true,
+        grid: {
+            top: '12%',
+            left: '1%',
+            right: '10%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                data: Array.from(flowData.value.keys()),
+                axisTick: {
+                    alignWithLabel: true
+                }
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value'
+            }
+        ],
+        dataZoom: [
+            {
+                show: true,
+                start: 94,
+                end: 100
+            },
+            {
+                type: 'inside',
+                start: 94,
+                end: 100
+            },
+            {
+                show: true,
+                yAxisIndex: 0,
+                filterMode: 'empty',
+                width: 30,
+                height: '80%',
+                showDataShadow: false,
+                left: '93%'
+            }
+        ],
+        series: [
+            {
+                name: '流量',
+                type: 'bar',
+                data: Array.from(flowData.value.values())
             }
         ]
     })

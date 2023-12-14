@@ -92,12 +92,16 @@
     <!-- 添加或修改对话框 -->
     <flow-analysis title="流量统计" :file="route.query.file" v-model="openFlowAnalysis" @close="openFlowAnalysis = false">
     </flow-analysis>
+
+    <proto-analysis title="流量统计" :file="route.query.file" v-model="openProtoAnalysis" @close="openProtoAnalysis = false">
+    </proto-analysis>
   </div>
 </template>
 
 <script setup name="AnalysisInfo">
 import { listAnalysisInfo } from "@/api/tools/analysis/info";
 import FlowAnalysis from "./components/FlowAnalysis";
+import ProtoAnalysis from "./components/ProtoAnalysis";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute()
@@ -112,6 +116,7 @@ const infoList = ref([]);
 const multiple = ref(true);
 const showSearch = ref(false);
 const openFlowAnalysis = ref(false)
+const openProtoAnalysis = ref(false)
 
 // 列显隐信息
 const columns = ref([
@@ -176,7 +181,7 @@ function handleFlowAnalysis() {
 
 /** 协议分析视图 */
 function handleProtoAnalysis() {
-
+  openProtoAnalysis.value = true;
 }
 
 /** 文件提取视图 */
