@@ -56,7 +56,7 @@
       <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="'/tools/analysis-file/index?job=' + scope.row.id" class="link-type">
+          <router-link :to="'/tools/analysis-info/index?job=' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -107,6 +107,11 @@
           <el-tooltip content="日志" placement="top">
             <el-button link type="primary" icon="ChatDotSquare" @click="handleLog(scope.row)"
               v-hasPermi="['tools:analysis:log']"></el-button>
+          </el-tooltip>
+          <el-tooltip content="设置" placement="top">
+            <el-button link type="primary" icon="Operation" @click="handleSetting(scope.row)"
+              v-hasPermi="['tools:analysis:add']">
+            </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
@@ -224,6 +229,16 @@ function handleAdd() {
   operate.value = 'add'
   open.value = true;
   title.value = "添加任务";
+};
+
+/** 数据分析文件列表查询 */
+function handleSetting(row) {
+  if (row.id) {
+    router.push({
+      path: "/tools/analysis-file/index",
+      query: { job: row.id },
+    });
+  }
 };
 
 /** 修改按钮操作 */
