@@ -4,7 +4,7 @@ import traceback
 from time import sleep
 from celery import signals, group
 from datetime import datetime
-from scapy.all import rdpcap
+from scapy.all import *
 from application.celery import app
 from apps.tms.job.utils.core_result import *
 from apps.tools.models import AnalysisJob, AnalysisInfo
@@ -47,7 +47,7 @@ def run_analysis_task(job_id):
         analysis_job = AnalysisJob.objects.filter(id=job_id).first()
         analysis_files = analysis_job.analysis_file_set.all()
         for i, analysis_file in enumerate(analysis_files):
-            run_analysis(analysis_file)
+            run_analysis(job_id, analysis_file)
             percentage = (i + 1) / len(analysis_files) * 100
             update_job(job_id, percentage=percentage)
         # 所有任务完成后，更新任务状态和执行状态
@@ -60,11 +60,11 @@ def run_analysis_task(job_id):
 
 
 @app.task(ignore_result=True)
-def run_analysis(analysis_file: str, **kwargs):
+def run_analysis(job_id, analysis_file: str, **kwargs):
     for i, p in enumerate(rdpcap(analysis_file.url)):
         data = PcapDecode().ether_decode(p)
         data['index'] = i + 1
-        data['file_id'] = analysis_file.id
+        data['job_id'] = job_id
         init_packet_info(data)
 
 

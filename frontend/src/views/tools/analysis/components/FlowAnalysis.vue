@@ -35,13 +35,13 @@ var flowDistributeChat = null;
 
 
 const props = defineProps({
-    file: { type: String, default: "" },
+    job: { type: String, default: "" },
 });
 
 /** 打开对话框事件 */
 function open() {
     loading.value = true;
-    listAnalysisInfo({ 'file': props.file, 'nopaginate': true }).then((res) => {
+    listAnalysisInfo({ 'job': props.job, 'nopaginate': true }).then((res) => {
         timeFlowData.value = res.data;
         getFlowAnalysisData(timeFlowData.value);
         loading.value = false;
@@ -189,10 +189,7 @@ function initFlowRankChat() {
         },
         legend: {
             type: 'scroll',
-            orient: 'vertical',
-            right: 10,
-            top: 20,
-            bottom: 20,
+            bottom: 0,
             data: Array.from(flowData.value.keys()),
         },
         tooltip: {

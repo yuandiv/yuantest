@@ -33,27 +33,17 @@
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="DataLine" @click="handleFlowAnalysis" v-hasPermi="['tools:analysis:list']">
-          流量分析
+          流量统计
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Tickets" @click="handleProtoAnalysis" v-hasPermi="['tools:analysis:list']">
-          协议分析
+          协议统计
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="primary" plain icon="Files" @click="handleFileExtract" v-hasPermi="['tools:analysis:list']">
           文件提取
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="primary" plain icon="Umbrella" @click="handleWarning" v-hasPermi="['tools:analysis:list']">
-          异常告警
-        </el-button>
-      </el-col>
-      <el-col :span="1.5">
-        <el-button type="primary" plain icon="Location" @click="handleIpMap" v-hasPermi="['tools:analysis:list']">
-          访问地图
         </el-button>
       </el-col>
       <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
@@ -90,10 +80,10 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <flow-analysis title="流量统计" :file="route.query.file" v-model="openFlowAnalysis" @close="openFlowAnalysis = false">
+    <flow-analysis title="流量统计" :job="route.query.job" v-model="openFlowAnalysis" @close="openFlowAnalysis = false">
     </flow-analysis>
 
-    <proto-analysis title="流量统计" :file="route.query.file" v-model="openProtoAnalysis" @close="openProtoAnalysis = false">
+    <proto-analysis title="流量统计" :job="route.query.job" v-model="openProtoAnalysis" @close="openProtoAnalysis = false">
     </proto-analysis>
   </div>
 </template>
@@ -132,7 +122,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    file: route.query.file,
+    job: route.query.job,
     page: 1,
     limit: 10,
   },
@@ -186,16 +176,6 @@ function handleProtoAnalysis() {
 
 /** 文件提取视图 */
 function handleFileExtract() {
-
-}
-
-/** 异常告警视图 */
-function handleWarning() {
-
-}
-
-/** 访问地图视图 */
-function handleIpMap() {
 
 }
 

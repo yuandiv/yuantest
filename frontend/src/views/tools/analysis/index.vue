@@ -61,12 +61,12 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="分析状态" width="110" align="center" prop="status" v-if="columns[2].visible" sortable>
+      <el-table-column label="任务状态" width="110" align="center" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
           <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="分析进度" align="center" width="250" v-if="columns[3].visible" sortable>
+      <el-table-column label="任务进度" align="center" width="250" v-if="columns[3].visible" sortable>
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>

@@ -57,10 +57,6 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
-          <el-tooltip content="结果" placement="top">
-            <el-button link type="primary" icon="View" @click="handleResult(scope.row)"
-              v-hasPermi="['tools:analysis:result']"></el-button>
-          </el-tooltip>
           <el-tooltip content="下载" placement="top">
             <el-button link type="primary" icon="Download" @click="handleDownLoad(scope.row)"
               v-hasPermi="['tools:analysis:download']" />
@@ -85,11 +81,9 @@
 <script setup name="AnalysisFile">
 import { listAnalysisFile, delAnalysisFile } from "@/api/tools/analysis/file";
 import { listUser } from "@/api/sys/user";
-import { useRouter } from "vue-router";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute();
-const router = useRouter();
 
 const fileList = ref([]);
 const open = ref(false);
@@ -137,17 +131,7 @@ function getList() {
   });
 }
 
-/** 数据分析日志列表查询 */
-function handleResult(row) {
-  if (row.id) {
-    router.push({
-      path: "/tools/analysis-info/index",
-      query: { file: row.id },
-    });
-  }
-};
-
-// 返回按钮
+/** 返回按钮 */
 function handleBack() {
   proxy.$router.back();
 }

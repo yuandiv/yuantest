@@ -83,7 +83,7 @@ class AnalysisFile(CoreModel):
         related_name="analysis_file_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="数据分析任务名称"
+        verbose_name="任务名称"
     )
 
     def save(self, *args, **kwargs):
@@ -113,14 +113,14 @@ class AnalysisInfo(models.Model):
         default=1,
         verbose_name="序号"
     )
-    file = models.ForeignKey(
+    job = models.ForeignKey(
         null=True,
         blank=True,
-        to='tools.AnalysisFile',
-        related_name="analysis_info_file",
+        to='tools.AnalysisJob',
+        related_name="analysis_info_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="数据文件",
+        verbose_name="任务名称"
     )
     time = models.CharField(
         null=True,

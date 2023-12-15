@@ -147,10 +147,7 @@ async function handleExecute() {
     wsInstance.value = useWebSocket(url, {
       autoReconnect: {
         retries: 3,
-        delay: 1000,
-        onFailed() {
-          alert('尝试3次仍无法建立WebSocket连接！')
-        },
+        delay: 1000
       },
       autoClose: true,
       onConnected(ws) {
