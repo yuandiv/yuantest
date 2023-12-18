@@ -5051,22 +5051,7 @@ class Initialize(CoreInitialize):
                 "perms": "tools:general:list",
                 "parent_id": tools,
                 "sort": 1,
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": tools_analysis,
-                "name": "数据分析",
-                "type": "C",
-                "icon": "analysis",
-                "path": "analysis",
-                "component": "tools/analysis/index",
-                "perms": "tools:analysis:list",
-                "parent_id": tools,
-                "sort": 2,
-            },
+            }
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")
 

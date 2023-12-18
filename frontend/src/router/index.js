@@ -269,35 +269,7 @@ export const dynamicRoutes = [
         meta: { title: '报文字段', activeMenu: '/rms/packet' }
       }
     ]
-  },
-  {
-    path: '/tools/analysis-file',
-    component: Layout,
-    hidden: true,
-    permissions: ['tools:analysis:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/tools/analysis/file'),
-        name: 'AnalysisFile',
-        meta: { title: '分析文件', activeMenu: '/tools/analysis' }
-      }
-    ]
-  },
-  {
-    path: '/tools/analysis-info',
-    component: Layout,
-    hidden: true,
-    permissions: ['tools:analysis:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/tools/analysis/info'),
-        name: 'AnalysisInfo',
-        meta: { title: '分析详情', activeMenu: '/tools/analysis' }
-      }
-    ]
-  },
+  }
 ];
 
 const router = createRouter({
