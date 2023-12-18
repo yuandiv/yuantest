@@ -4,7 +4,7 @@ import { Splitpanes, Pane } from 'splitpanes';
 import 'splitpanes/dist/splitpanes.css';
 import { generalExecutor } from "@/api/tools";
 import useUserStore from '@/store/modules/user'
-import GenerateRule from "./components/GenerateRule";
+import GenerateStr from "./components/GenerateStr";
 import Cap2Json from './components/Cap2Json';
 
 
@@ -91,10 +91,10 @@ const switchOptions = [
     label: '数据生成器',
     children: [
       {
-        value: 'generate_rule',
-        label: '规则生成',
-        template: '<task rule_id="$id" rule_group="ip" rule_groupid="1"><![CDATA[ipff *@$sip:*$direc$dip:*]]></task>',
-        component: GenerateRule
+        value: 'generate_str',
+        label: '字符串生成',
+        template: '<task str_id="$id" str_group="ip" str_groupid="1"><[DATA[*@$sip:*$direc$dip:*]]></task>',
+        component: GenerateStr
       }
     ],
   },
@@ -104,8 +104,8 @@ const switchOptions = [
     children: [
       {
         value: 'pcap2json',
-        label: '日志生成',
-        template: '["HTTP","FTP","TFTP"]/["xxx_001.pcap","xxx_002.pcap","xxx_003.pcap"]/["HTTP/xxx.pcap"]',
+        label: '日志采集',
+        template: '("HTTP","FTP","TFTP")/("xxx_001.pcap","xxx_002.pcap","xxx_003.pcap")/("HTTP/xxx.pcap")',
         component: Cap2Json
       }
     ],

@@ -11,30 +11,48 @@ from apps.tools.consumers import send_msg
 
 
 class Random():
-    def __init__(self, scope: dict) -> None:
-        self.scope = scope
+    def __init__(self, scope: dict, index) -> None:
+        self._scope = scope
+        self._index = index
 
     def rand_base(self, keyword):
         """
-        格式化前端返回数据，转为数组对象
+            格式化前端返回数据，转为数组对象
         """
-        keyword = self.scope.get(keyword)
-        return ast.literal_eval(keyword)
+        data_range = self._scope.get(keyword)
+        try:
+            if isinstance(data_range, (list, tuple)):
+                return data_range
+
+            # 使用ast.literal_eval()可能会引入潜在的安全风险
+            data_range_eval = ast.literal_eval(data_range)
+            if isinstance(data_range_eval, (list, tuple)):
+                return data_range_eval
+            else:
+                raise ValueError(f'参数非法：{data_range}')
+        except Exception as e:
+            raise ValueError(f'参数非法：{data_range}') from e
 
     def rand_int(self, keyword):
-        keyword = self.rand_base(keyword)
-        return random.randint(keyword[0], keyword[1])
+        int_range = self.rand_base(keyword)
+        if (isinstance(int_range, list)):
+            # 当返回值类型为列表时，随机选择数组中的值
+            return random.randint(int_range[0], int_range[1])
+        else:
+            # 当返回值类型为元组时，随机值自增
+            if ((int_range[0] + self._index) <= int_range[1]):
+                return int_range[0] + self._index
+            else:
+                return random.randint(int_range[0], int_range[1])
 
     def rand_str(self, keyword):
         """
         随机生成字符串
         """
-        keyword = self.rand_base(keyword)
-        length = random.randint(keyword[0], keyword[1])
         # 生成包含大小写字母和数字的所有字符集合
         characters = string.ascii_letters + string.digits
         # 从字符集合中随机选取length个字符，并拼接成字符串
-        return ''.join(random.choices(characters, k=length))
+        return ''.join(random.choices(characters, k=self.rand_int(keyword)))
 
     def rand_hex(self, keyword):
         """
@@ -47,28 +65,30 @@ class Random():
         return hex_string_with_spaces
 
     def rand_ip(self, keyword):
-        keyword = self.rand_base(keyword)
-        return socket.inet_ntoa(struct.pack('>I', random.randint(keyword[0], keyword[1])))
+        return socket.inet_ntoa(struct.pack('>I', self.rand_int(keyword)))
+
+    def rand_ipv6(self, keyword):
+        binary = self.rand_int(keyword).to_bytes(16, byteorder='big')
+        return socket.inet_ntop(socket.AF_INET6, binary)
 
     def rand_mac(self, keyword):
-        keyword = self.rand_base(keyword)
-        mac_parts = [random.randint(keyword[0], keyword[1]) for _ in range(6)]
+        mac_parts = [self.rand_int(keyword) for _ in range(6)]
         mac_address = ':'.join(map(lambda x: "%02x" % x, mac_parts))
         return mac_address
 
     def rand_choice(self, keyword):
-        keyword = self.rand_base(keyword)
-        return random.choice(keyword)
+        choice_range = self.rand_base(keyword)
+        return random.choice(choice_range)
 
 
-def generate_rule(k: str, *args, **kwargs):
+def generate_str(k: str, *args, **kwargs):
     """生成规则"""
-    rand = Random(scope=kwargs)
     temp = string.Template(k)
-    rang = rand.rand_base('id')
-    for i in range(rang[0], rang[1] + 1):
+    ids_range = ast.literal_eval(kwargs.get('id'))
+    for i, j in enumerate(range(ids_range[0], ids_range[1] + 1)):
+        rand = Random(scope=kwargs, index=i)
         rule = temp.substitute(
-            id=i,
+            id=j,
             symbol=rand.rand_choice('symbol'),
             symbol1=rand.rand_choice('symbol'),
             symbol2=rand.rand_choice('symbol'),
@@ -83,6 +103,8 @@ def generate_rule(k: str, *args, **kwargs):
             hex2=rand.rand_hex('hex'),
             sip=rand.rand_ip('ip'),
             dip=rand.rand_ip('ip'),
+            sipv6=rand.rand_ipv6('ipv6'),
+            dipv6=rand.rand_ipv6('ipv6'),
             sport=rand.rand_int('port'),
             dport=rand.rand_int('port'),
             smask=rand.rand_int('mask'),
@@ -96,4 +118,4 @@ def generate_rule(k: str, *args, **kwargs):
             regex=rand.rand_choice('regex'),
             meta=rand.rand_choice('meta'),
         ) + '\n'
-        send_msg('generate_rule', args[0], rule)
+        send_msg('generate_str', args[0], rule)

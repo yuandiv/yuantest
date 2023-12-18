@@ -2,19 +2,20 @@
 
 const data = reactive({
     form: {
-        id: '[1, 100]',
+        id: '(1, 100)',
         symbol: '["<","<=","==","!=",">",">="]',
         int: '[0, 65535]',
         str: '[3, 15]',
         hex: '[3, 15]',
         ip: '[1,0xffffffff]',
+        ipv6: '[1,0x100000000000000000000000000000000]',
         port: '[0,65535]',
         mask: '[16,31]',
         mac: '[0x00, 0xff]',
         proto: '["ip","tcp","udp"]',
         direc: '["->","<>"]',
         offset: '[0, 15]',
-        action: '["tcpdump(0,0)","forword()"]',
+        action: '["forword()"]',
         regex: '["[\S\s]+"]',
         meta: '["http.host"]'
     }
@@ -84,20 +85,20 @@ defineExpose({
                 </el-form-item>
             </el-col>
             <el-col :span="12">
-                <el-form-item label="端口(port)" prop="port">
-                    <el-input v-model="form.port" placeholder="请输入范围" clearable />
+                <el-form-item label="IPv6(ipv6)" prop="ipv6">
+                    <el-input v-model="form.ipv6" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
         </el-row>
         <el-row :gutter="10">
             <el-col :span="12">
-                <el-form-item label="掩码(mask)" prop="mask">
-                    <el-input v-model="form.mask" placeholder="请输入范围" clearable />
+                <el-form-item label="端口(port)" prop="port">
+                    <el-input v-model="form.port" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
             <el-col :span="12">
-                <el-form-item label="动作(action)" prop="action">
-                    <el-input v-model="form.action" placeholder="请输入范围" clearable />
+                <el-form-item label="掩码(mask)" prop="mask">
+                    <el-input v-model="form.mask" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
         </el-row>
@@ -105,6 +106,11 @@ defineExpose({
             <el-col :span="12">
                 <el-form-item label="偏移(offset)" prop="offset">
                     <el-input v-model="form.offset" placeholder="请输入范围" clearable />
+                </el-form-item>
+            </el-col>
+            <el-col :span="12">
+                <el-form-item label="动作(action)" prop="action">
+                    <el-input v-model="form.action" placeholder="请输入范围" clearable />
                 </el-form-item>
             </el-col>
         </el-row>
