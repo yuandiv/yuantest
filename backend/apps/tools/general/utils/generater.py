@@ -7,7 +7,6 @@ import struct
 import string
 import mimesis
 import binascii
-from apps.tools.consumers import send_msg
 
 
 class Random():
@@ -83,6 +82,7 @@ class Random():
 
 def generate_str(k: str, *args, **kwargs):
     """生成规则"""
+    rules = []
     temp = string.Template(k)
     ids_range = ast.literal_eval(kwargs.get('id'))
     for i, j in enumerate(range(ids_range[0], ids_range[1] + 1)):
@@ -118,4 +118,5 @@ def generate_str(k: str, *args, **kwargs):
             regex=rand.rand_choice('regex'),
             meta=rand.rand_choice('meta'),
         ) + '\n'
-        send_msg('generate_str', args[0], rule)
+        rules.append(rule)
+    return ''.join(rules)

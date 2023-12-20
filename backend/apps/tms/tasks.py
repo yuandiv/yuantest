@@ -126,8 +126,10 @@ def run_steps(job_execution_id, scene, params, testcase, sync_case):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
-    task_logger = get_task_logger(f'{__name__}.{job_execution_id}')
-    dut = Remote(task_logger, **jsonpath(params, '$..dut')[0])
+    logger = get_task_logger(f'{__name__}.{job_execution_id}')
+    remote_params = jsonpath(params, '$..dut')[0]
+    remote_params['logger'] = logger
+    dut = Remote(**remote_params)
     testcase_obj = JobLog.objects.filter(id=testcase_id).first()
     testcase_obj = TestCase.objects.filter(
         id=testcase_obj.testcase.id).first() if sync_case else testcase_obj

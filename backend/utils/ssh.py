@@ -1,14 +1,16 @@
 import re
 import time
 import paramiko
+import logging
 # from fabric import Connection
 
 # 远程模式
 
 
 class SSH:
-    def __init__(self, logger, host, username, password, port=22):
-        self.logger = logger
+    def __init__(self, host, username, password, port=22, logger=None, send_logger_func=None):
+        self.logger = logger if logger else logging.Logger(__name__)
+        self.send_logger_func = send_logger_func
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         self.ssh.connect(hostname=host, username=username,
@@ -41,6 +43,9 @@ class SSH:
         except Exception as ex:
             self.logger.error('Error:Command Error!')
             rrecv += str(ex)
+        finally:
+            if (self.send_logger_func):
+                self.send_logger_func()
         return rrecv
 
     def close(self):
