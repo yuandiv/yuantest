@@ -9,7 +9,7 @@ import numpy as np
 import hashlib
 
 
-def ipv42int(k: str):
+def ipv42int(k):
     """
     点分格式IPv4地址转十进制格式
     """
@@ -19,7 +19,7 @@ def ipv42int(k: str):
     return k
 
 
-def int2ipv4(k: str | int):
+def int2ipv4(k):
     """
     十进制IP地址转点分格式IP地址
     """
@@ -29,7 +29,7 @@ def int2ipv4(k: str | int):
     return socket.inet_ntoa(struct.pack("I", socket.htonl(k)))
 
 
-def ipv62int(k: str):
+def ipv62int(k):
     """
     IPv6地址转十进制格式
     """
@@ -37,28 +37,28 @@ def ipv62int(k: str):
     return int.from_bytes(k, byteorder='big')
 
 
-def oct2hex(k: str):
+def oct2hex(k):
     """十六进制转十进制"""
     if (isinstance(k, str)):
         k = hex(int(k))
     return k
 
 
-def str2hex(k: str):
+def str2hex(k):
     """字符串转十六进制字符串"""
     if (isinstance(k, str)):
         k = k.encode().hex()
     return k
 
 
-def hex2str(k: str):
+def hex2str(k):
     """十六进制字符串转字符串"""
     if (isinstance(k, str)):
         k = bytes.fromhex(k).decode()
     return k
 
 
-def time2int(k: str):
+def time2int(k):
     if (isinstance(k, str)):
         time_formats = [
             '%a, %d %b %Y %H:%M:%S %z (CST)',
@@ -80,7 +80,7 @@ def time2int(k: str):
     return k
 
 
-def str2md5hex(k: str):
+def str2md5hex(k):
     """
     将字符串转换为md5并转换为十六进制字符串
     :param k:字符串
@@ -93,7 +93,7 @@ def str2md5hex(k: str):
     return k
 
 
-def science2int(k: str):
+def science2int(k):
     """
     将科学计数字符串转为整型
     :param k:字符串
@@ -102,4 +102,15 @@ def science2int(k: str):
     if (isinstance(k, str)):
         if (re.match(r'^\d+\.\d+e\+\d+$', k, re.I)):
             k = int(float(k))
+    return k
+
+
+def base642str(k):
+    """
+    将Base64字符串转换为字符串 
+    :param k:字符串
+    :return: 字符串
+    """
+    k = base64.b64decode(k)
+    k = k.decode('utf-8')
     return k

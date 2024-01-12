@@ -58,14 +58,14 @@
             <el-row>
                 <el-col>
                     <el-form-item label="需求描述" prop="desc">
-                        <y-editor editorId="reqDecs" v-model="form.desc" placeholder="请输入需求描述" />
+                        <y-editor editorId="editorReqDecs" v-model="form.desc" placeholder="请输入需求描述" />
                     </el-form-item>
                 </el-col>
             </el-row>
             <el-row>
                 <el-col>
                     <el-form-item label="验收标准" prop="criteria">
-                        <y-editor editorId="reqCriterria" v-model="form.criteria" placeholder="请输入验收标准" />
+                        <y-editor editorId="editorReqCriterria" v-model="form.criteria" placeholder="请输入验收标准" />
                     </el-form-item>
                 </el-col>
             </el-row>

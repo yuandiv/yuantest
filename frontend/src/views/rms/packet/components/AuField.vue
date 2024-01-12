@@ -35,7 +35,7 @@
             <el-row>
                 <el-col :span="24">
                     <el-form-item label="备注" prop="remark">
-                        <y-editor editorId="editorPacketField" v-model="form.remark" placeholder="请输入备注信息" />
+                        <y-editor editorId="editorPacketFieldRemark" v-model="form.remark" placeholder="请输入备注信息" />
                     </el-form-item>
                 </el-col>
             </el-row>

@@ -23,7 +23,7 @@ const props = defineProps({
 
 /** 步骤详细对话框事件 */
 function handleUpdateStep(row) {
-    if (['8'].includes(props.form.type)) {
+    if (props.form.type === '8') {
         step.value = row
         open.value = true
         title.value = "步骤：" + row.step

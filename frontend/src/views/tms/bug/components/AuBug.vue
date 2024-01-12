@@ -82,7 +82,7 @@
       <el-row>
         <el-col>
           <el-form-item label="缺陷描述" prop="desc">
-            <y-editor editorId="bugDesc" v-model="form.desc" placeholder="请输入缺陷描述" />
+            <y-editor editorId="editorBugDesc" v-model="form.desc" placeholder="请输入缺陷描述" />
           </el-form-item>
         </el-col>
       </el-row>

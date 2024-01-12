@@ -7,7 +7,8 @@ const data = reactive({
         seth: 'eno0',
         max_waiting_time: 150,
         interval: 5,
-        backup: true
+        backup: true,
+        deep_resource: ''
     }
 });
 

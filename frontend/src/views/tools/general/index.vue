@@ -24,7 +24,7 @@ const type = computed(() => {
     ).reduce((x, y) => { return x.concat(y) }, []
     ).find(item =>
       item.value == funcName.value
-    ).component
+    ).type
   } else { return null }
 });
 
@@ -175,14 +175,16 @@ async function handleExecute() {
       onConnected(ws) {
         if (wsInstance.value.status === 'OPEN') {
           loading.value = true;
+          queryParams.value.type = type;
           queryParams.value.funcParams = proxy.$refs.currentCompRef.form ? proxy.$refs.currentCompRef.form : {};
           queryParams.value.userId = userInfo.data.user.id;
-          generalExecutor(queryParams.value)
-            .then((res) => {
-              if (res.data) { outputs.value = res.data; }
-              proxy.$modal.msgSuccess(res.msg);
-            })
+          generalExecutor(queryParams.value).then((res) => {
+            loading.value = false;
+            if (res.data) { outputs.value = res.data; }
+            proxy.$modal.msgSuccess(res.msg);
+          })
             .catch((error) => {
+              loading.value = false;
             })
             .finally(() => {
               loading.value = false;
