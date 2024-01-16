@@ -3,7 +3,7 @@ import uuid
 from application import settings
 
 
-class CoreInitialize:
+class Initialize:
     """
     使用方法：继承此类，重写 run方法，在 run 中调用 save 进行数据初始化
     """
