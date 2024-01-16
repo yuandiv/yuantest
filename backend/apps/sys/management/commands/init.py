@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 
-import logging
 from django.core.management.base import BaseCommand
 from application import settings
-logger = logging.getLogger(__name__)
+
 
 class Command(BaseCommand):
     """
@@ -23,13 +22,15 @@ class Command(BaseCommand):
             reset = True
         if isinstance(options.get('n'), list) or isinstance(options.get('N'), list):
             reset = False
-        print(f"正在准备初始化数据，{'如有初始化数据，将会不做操作跳过' if not reset else '初始数据将会先删除后新增'}...")
+        print(
+            f"正在准备初始化数据，{'如有初始化数据，将会不做操作跳过' if not reset else '初始数据将会先删除后新增'}...")
 
         for app in settings.INSTALLED_APPS:
 
             try:
                 exec(f"""
 from {app}.initialize import main
+print(f"初始化模块：'{app}'")
 main(reset={reset})
                 """)
             except ModuleNotFoundError:
