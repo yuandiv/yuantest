@@ -15,8 +15,13 @@
             </el-row>
             <el-row>
                 <el-col>
-                    <el-form-item label="接口类型" prop="type">
-                        <el-input v-model="form.type" placeholder="请输入接口类型" />
+                    <el-form-item label="接口信息" prop="url">
+                        <el-input v-model="form.url" placeholder="请输入接口信息">
+                            <template #prepend>
+                                <y-select v-model="form.type" style="width: 115px" placeholder="请选择接口类型"
+                                    :options="sys_req_method" />
+                            </template>
+                        </el-input>
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -37,6 +42,7 @@
 <script setup name="AuProto">
 import { listProduct } from "@/api/pms/product";
 const { proxy } = getCurrentInstance();
+const { sys_req_method } = proxy.useDict("sys_req_method");
 
 const emit = defineEmits(['submited', 'close'])
 

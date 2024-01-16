@@ -6,17 +6,14 @@
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="接口类型" prop="type">
-        <el-input v-model="queryParams.type" placeholder="请输入接口类型" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <y-select v-model="queryParams.type" placeholder="接口类型" :options="sys_req_method" />
       </el-form-item>
       <el-form-item label="接口名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入接口名称" clearable style="width: 240px"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="接口状态" clearable style="width: 240px">
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="报文状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -105,8 +102,8 @@
       @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-interface :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getProtocolType"
-      :addMethod="addProtocolType" :updateMethod="updateProtocolType" @submited="submited" @close="open = false">
+    <au-interface :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getInterface"
+      :addMethod="addInterface" :updateMethod="updateInterface" @submited="submited" @close="open = false">
     </au-interface>
 
     <!-- 导入对话框-->
@@ -116,12 +113,12 @@
 
 <script setup name="ProtocolList">
 import {
-  listProtocolType,
-  getProtocolType,
-  delProtocolType,
-  addProtocolType,
-  updateProtocolType,
-} from "@/api/rms/protocol/type";
+  listInterface,
+  getInterface,
+  delInterface,
+  addInterface,
+  updateInterface,
+} from "@/api/rms/interface";
 import { listProduct } from "@/api/pms/product"
 import AuInterface from "./components/AuInterface";
 
@@ -178,7 +175,7 @@ const { queryParams } = toRefs(data);
 /** 查询接口类型列表 */
 function getList() {
   loading.value = true;
-  listProtocolType(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
+  listInterface(proxy.addDateRange(queryParams.value, dateRange.value)).then((res) => {
     typeList.value = res.data;
     total.value = res.total;
     loading.value = false;
@@ -235,7 +232,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除接口名称为"' + idsn.value + '"的数据项？')
     .then(function () {
-      return delProtocolType(ids.value);
+      return delInterface(ids.value);
     })
     .then(() => {
       getList();
