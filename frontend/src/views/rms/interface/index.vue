@@ -60,25 +60,20 @@
       </el-table-column>
       <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[0].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="接口类型" align="center" prop="type" v-if="columns[1].visible" :show-overflow-tooltip="true"
+      <el-table-column label="接口名称" align="center" prop="name" v-if="columns[1].visible" :show-overflow-tooltip="true"
         sortable />
-      <el-table-column label="接口名称" align="center" prop="name" v-if="columns[2].visible" :show-overflow-tooltip="true"
-        sortable>
-        <template #default="scope">
-          <router-link :to="'/rms/protocol-info/index/?product=' + scope.row.product.value + '&protocol=' + scope.row.id"
-            class="link-type">
-            <span>{{ scope.row.name }}</span>
-          </router-link>
-        </template>
-      </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
+      <el-table-column label="接口类型" align="center" prop="type" v-if="columns[2].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="接口地址" align="center" prop="url" v-if="columns[3].visible" :show-overflow-tooltip="true"
+        sortable />
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" sortable>
         <template #default="scope">
           <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[4].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[5].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[6].visible" sortable width="160">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -123,7 +118,7 @@ import { listProduct } from "@/api/pms/product"
 import AuInterface from "./components/AuInterface";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_normal_disable, sys_req_method } = proxy.useDict("sys_normal_disable", "sys_req_method");
 
 const id = ref(null);
 const ids = ref([]);
@@ -152,11 +147,12 @@ const upload = reactive({
 // 列显隐信息
 const columns = ref([
   { key: 0, label: `所属产品`, visible: true },
-  { key: 1, label: `接口类型`, visible: true },
-  { key: 2, label: `接口名称`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `创建人`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
+  { key: 1, label: `接口名称`, visible: true },
+  { key: 2, label: `接口类型`, visible: true },
+  { key: 3, label: `接口地址`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `创建人`, visible: true },
+  { key: 6, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

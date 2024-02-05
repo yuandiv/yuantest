@@ -6,26 +6,24 @@
                 <el-input v-model="scope.row.step" type="textarea" :rows="1" />
             </template>
         </el-table-column>
-        <el-table-column label="预期" align="center" prop="exp" :show-overflow-tooltip="true">
+        <el-table-column v-if="props.type != '10'" label="预期" align="center" prop="exp" :show-overflow-tooltip="true">
             <template #default="scope">
                 <el-input v-model="scope.row.exp" type="textarea" :rows="1" />
             </template>
         </el-table-column>
-        <div v-if="props.type === '8'">
-            <el-table-column label="样本数据" align="center" prop="pcap" :show-overflow-tooltip="true">
-                <template #default="scope">
-                    <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
-                </template>
-            </el-table-column>
-            <el-table-column label="样本规则" align="center" prop="rule" :show-overflow-tooltip="true">
-                <template #default="scope">
-                    <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
-                </template>
-            </el-table-column>
-        </div>
+        <el-table-column v-if="props.type === '8'" label="样本数据" align="center" prop="pcap" :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.pcap" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
+        <el-table-column v-if="props.type === '8'" label="样本规则" align="center" prop="rule" :show-overflow-tooltip="true">
+            <template #default="scope">
+                <el-input v-model="scope.row.rule" type="textarea" :rows="1" />
+            </template>
+        </el-table-column>
         <el-table-column label="操作" fixed="right" align="center" width="120">
             <template #default="scope">
-                <el-tooltip v-if="props.type === '8'"
+                <el-tooltip v-if="['8', '10'].includes(props.type)"
                     :content="scope.row.binding ? JSON.stringify(scope.row.binding) : '未绑定'" placement="top">
                     <el-button link type="primary" @click="handleStepBinding(scope.row)">
                         <el-icon v-if="scope.row.binding">

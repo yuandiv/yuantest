@@ -716,11 +716,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 6,
-                "label": "配置相关",
+                "label": "配置测试",
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "配置相关"
+                "remark": "配置测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -776,11 +776,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 10,
-                "label": "UI测试",
+                "label": "界面测试",
                 "value": "9",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "UI测试"
+                "remark": "界面测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -791,11 +791,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 11,
-                "label": "其他",
+                "label": "模糊测试",
                 "value": "10",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "其他"
+                "remark": "模糊测试"
             },
             {
                 "dept_belong_id": self.dept_belong_id,

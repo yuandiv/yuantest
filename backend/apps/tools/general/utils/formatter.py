@@ -5,7 +5,6 @@ import time
 import base64
 import socket
 import struct
-import numpy as np
 import hashlib
 
 

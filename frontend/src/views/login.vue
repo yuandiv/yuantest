@@ -107,6 +107,7 @@ function handleLogin() {
           }
           return acc;
         }, {});
+        proxy.$modal.msgSuccess("登录成功")
         router.push({ path: redirect.value || "/", query: otherQueryParams });
       }).catch(() => {
         loading.value = false;

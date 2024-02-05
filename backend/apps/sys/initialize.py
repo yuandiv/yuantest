@@ -1787,7 +1787,7 @@ class Init(Initialize):
 
 
 def main(reset=False):
-    Initialize(reset).run()
+    Init(reset).run()
     pass
 
 

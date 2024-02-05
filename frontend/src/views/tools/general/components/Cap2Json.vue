@@ -81,5 +81,12 @@ defineExpose({
                 </el-form-item>
             </el-col>
         </el-row>
+        <el-row>
+            <el-col>
+                <el-form-item label="自定义路径" prop="deep_resource">
+                    <el-input v-model="form.deep_resource" placeholder="请输入自定义路径" clearable />
+                </el-form-item>
+            </el-col>
+        </el-row>
     </el-form>
 </template>
