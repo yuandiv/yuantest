@@ -29,8 +29,6 @@ class Init(Initialize):
         初始化菜单表-工具管理
         """
         tools = uuid.uuid4()
-        tools_defalut = uuid.uuid4()
-        tools_analysis = uuid.uuid4()
         self.menu_oms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -54,7 +52,7 @@ class Init(Initialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": tools_defalut,
+                "id": uuid.uuid4(),
                 "name": "常用工具",
                 "type": "C",
                 "icon": "star",
@@ -63,6 +61,21 @@ class Init(Initialize):
                 "perms": "tools:general:list",
                 "parent_id": tools,
                 "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "正则工具",
+                "type": "C",
+                "icon": "star",
+                "path": "regexp",
+                "component": "tools/regexp/index",
+                "perms": "tools:regexp:list",
+                "parent_id": tools,
+                "sort": 2,
             }
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")

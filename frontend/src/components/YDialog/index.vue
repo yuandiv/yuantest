@@ -60,9 +60,9 @@ function toggleFullscreen() {
     justify-content: center;
     position: absolute;
     top: 4px;
-    right: 40px;
+    right: 25px;
     width: 54px;
-    height: 54px;
+    height: 36px;
     color: var(--el-color-info);
     cursor: pointer;
   }

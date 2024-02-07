@@ -57,7 +57,7 @@
           <span
             v-if="(scope.row.tagType == '' || scope.row.tagType == 'default') && (scope.row.tagClass == '' || scope.row.tagClass == null)">{{
               scope.row.label }}</span>
-          <el-tag v-else :type="scope.row.tagType == 'primary' ? '' : scope.row.tagType" :class="scope.row.tagClass">{{
+          <el-tag v-else :type="scope.row.tagType" :class="scope.row.tagClass">{{
             scope.row.label }}</el-tag>
         </template>
       </el-table-column>
