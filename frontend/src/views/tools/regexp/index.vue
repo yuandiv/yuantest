@@ -1,13 +1,16 @@
 <script setup>
 import { useClipboard } from '@vueuse/core'
 import * as regPresetsObj from '@/utils/regexp.js'
+// import RegularVisualization from './components/RegularVisualization'
+
+const { proxy } = getCurrentInstance()
 
 // 正则表达式对象
 const reg = ref(null)
 // 正则表达式字符串
 const regStr = ref('')
 // 正则表达式修饰符
-const regFlag = ref([])
+const regFlag = ref(['g'])
 // 预设自动搜索
 const auto = ref(true)
 // 正则预设列表
@@ -32,10 +35,10 @@ watchEffect(() => {
     }
 });
 
-// 正则预设匹配方法
-const regPresetMatch = value => {
-    if (value && auto.value) {
-        regPresets.value = [...Object.values(regPresetsObj)]
+// 正则预设查找方法
+const regPresetSearch = (value, cb) => {
+    const results = (value && auto.value)
+        ? regPresets.value = Object.values(regPresetsObj)
             .filter(r => r.name.includes(value) || r.source.includes(value))
             .map(v => {
                 return {
@@ -44,10 +47,10 @@ const regPresetMatch = value => {
                     value: v.source
                 }
             })
-    } else {
-        regPresets.value = []
-    }
-};
+        : []
+    // call callback function to return suggestion objects
+    cb(results)
+}
 
 // 正则预设选中方法
 const regPresetSelect = r => {
@@ -62,22 +65,20 @@ const matchingResults = computed(
 
 // 匹配结果格式化
 const matchingFormat = computed(() => {
+    let n = 0
     let res = '',
         str = matchStr.value
-    let n = 1
     matchingResults.value.forEach(v => {
-        if (n > 4) n = 1
+        n++
         let matchStr = str.substr(0, v.length + str.indexOf(v))
         str = str.substr(v.length + str.indexOf(v))
         res += matchStr.replace(
             v,
-            `<span class="matching matching${n}">${v}</span>`
+            `<span class="matching matching${n % 2 === 0 ? 2 : 1}">${v}</span>`
         )
-        n++
     })
-
-    return res + str
-});
+    return (res + str).replace(/\n/g, '<br>')
+})
 
 // 导出正则可视化图片
 const exportRegVisualizationToImg = () => {
@@ -86,15 +87,15 @@ const exportRegVisualizationToImg = () => {
 
 // Copy正则到剪贴板
 const regCopy = async () => {
-    if (!isSupported.value) return AMessage.info('不支持复制')
+    if (!isSupported.value) return proxy.$modal.msgWarning('不支持复制');
     await copy()
-    AMessage.success('复制成功：' + text.value)
+    proxy.$modal.msgSuccess('复制成功：' + text.value);
 };
 </script>
 <template>
     <div class="app-container">
         <div class="regex-container">
-            <el-tooltip class="el-button" :content="`点击${auto ? '关闭' : '开启'}预设正则自动匹配`" position="bottom">
+            <el-tooltip :content="`点击${auto ? '关闭' : '开启'}预设正则自动匹配`" position="bottom">
                 <el-button @click="auto = !auto">
                     <template #icon>
                         <el-icon :color="auto ? '#409EFC' : ''">
@@ -104,11 +105,11 @@ const regCopy = async () => {
                 </el-button>
             </el-tooltip>
 
-            <el-autocomplete class="autocomplete-container" v-model="regStr" :data="regPresets" @search="regPresetMatch"
+            <el-autocomplete class="autocomplete-container" v-model="regStr" :fetch-suggestions="regPresetSearch"
                 @select="regPresetSelect" :placeholder="`请输入正则表达式${auto ? '或输入文字选择自动匹配的预设正则' : ''
-                    }`" allow-clear>
+                    }`" fit-input-width clearable>
                 <template #prepend>
-                    <el-tooltip :content="reg ? '正则表达式正确' : '正则表达式有误'" position="bottom" mini>
+                    <el-tooltip :content="reg ? '正则表达式正确' : '正则表达式有误'" position="bottom">
                         <Minus v-if="!reg" />
                         <FullScreen v-else />
                     </el-tooltip>
@@ -132,10 +133,10 @@ const regCopy = async () => {
                 </template>
                 <div class="min-w-200px">
                     <el-checkbox-group v-model="regFlag" direction="vertical">
-                        <el-checkbox value="g"> -g：全局匹配 </el-checkbox>
-                        <el-checkbox value="i"> -i：忽略大小写</el-checkbox>
-                        <el-checkbox value="m"> -m：多行匹配</el-checkbox>
-                        <el-checkbox value="s"> -s：特殊字符. 包含换行符</el-checkbox>
+                        <el-checkbox label="g"> -g：全局匹配 </el-checkbox>
+                        <el-checkbox label="i"> -i：忽略大小写</el-checkbox>
+                        <el-checkbox label="m"> -m：多行匹配</el-checkbox>
+                        <el-checkbox label="s"> -s：特殊字符. 包含换行符</el-checkbox>
                     </el-checkbox-group>
                 </div>
             </el-popover>
@@ -166,12 +167,16 @@ const regCopy = async () => {
             </el-tooltip>
         </div>
         <div>
-            <el-input type="textarea" v-model="matchStr" default-value="" placeholder="请输入要匹配的字符串" :rows="6"
-                :autosize="{ minRows: 6, maxRows: 10 }" />
+            <div>
+                <RegularVisualization ref="regVisualizationRef" v-if="visualization" v-model="reg" />
+            </div>
+            <el-input style="white-space: nowrap;" type="textarea" v-model="matchStr" default-value=""
+                placeholder="请输入要匹配的字符串" :rows="6" :autosize="{ minRows: 6, maxRows: 10 }" />
 
-            <div style="border: 1px;min-height: 100px;" v-html="matchingFormat || '无匹配结果'"></div>
+            <div class="matching-details-container" v-html="matchingFormat || '无匹配结果'">
+            </div>
 
-            <div v-if="matchingResults.length > 0" style="background-color: gainsboro;">
+            <div class="matching-results-container" v-if="matchingResults.length > 0">
                 <div>共 {{ matchingResults.length }} 处匹配：</div>
                 <div v-for="(res, i) of matchingResults" :key="i">{{ res }}</div>
             </div>
@@ -194,10 +199,49 @@ const regCopy = async () => {
 
 .autocomplete-container {
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+}
+
+.matching-details-container {
+    padding: 5px 11px;
+    line-height: 1.5;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 10px;
+    min-height: 136px;
+    max-height: 220px;
+    font-size: 14px;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
+}
+
+.matching-results-container {
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 14px;
+    padding-top: 12px;
+    background-color: #f8f5f0;
+    opacity: 1;
+    overflow-y: auto;
 }
 
 .el-button+.el-button {
     margin-left: 0px;
+}
+
+.el-button:hover {
+    color: initial !important;
+    background-color: initial !important;
+}
+
+.matching1 {
+    background: #cff5ff;
+    box-shadow: 0 0 0 1px #09f;
+}
+
+.matching2 {
+    background: #ffdfff;
+    box-shadow: 0 0 0 1px #df56ad;
 }
 </style>
