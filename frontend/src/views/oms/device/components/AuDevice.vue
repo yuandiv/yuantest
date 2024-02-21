@@ -21,7 +21,7 @@
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="操作系统" prop="os">
-                        <y-select v-model="form.os" placeholder="请选择操作系统" :options="sys_oper_system" clearable />
+                        <y-select v-model="form.os" placeholder="请选择操作系统" :options="oms_oper_system" clearable />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -33,7 +33,7 @@
                 </el-col>
                 <el-col :span="12">
                     <el-form-item label="登录类型" prop="login_type">
-                        <y-select v-model="form.login_type" placeholder="请选择登录类型" :options="sys_login_type" clearable />
+                        <y-select v-model="form.login_type" placeholder="请选择登录类型" :options="oms_login_type" clearable />
                     </el-form-item>
                 </el-col>
             </el-row>
@@ -69,7 +69,7 @@
   
 <script setup name="AuDevice">
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
+const { sys_normal_disable, oms_oper_system, oms_login_type } = proxy.useDict("sys_normal_disable", "oms_oper_system", "oms_login_type");
 
 const emit = defineEmits(['submited', 'close'])
 

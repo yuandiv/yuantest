@@ -1,5 +1,13 @@
 
 /**
+ * 域名
+ * @example
+ * https://www.baidu.com
+ */
+export const RegExpDomain = /^[a-zA-Z0-9][-a-zA-Z0-9]{0,62}(\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+\.?$/
+RegExpDomain.name = '域名'
+
+/**
  * 火车车次
  * @example
  * G1868,D102,D9,Z5,Z24,Z17

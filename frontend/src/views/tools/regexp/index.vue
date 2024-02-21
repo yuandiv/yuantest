@@ -1,7 +1,8 @@
 <script setup>
 import { useClipboard } from '@vueuse/core'
 import * as regPresetsObj from '@/utils/regexp.js'
-// import RegularVisualization from './components/RegularVisualization'
+import RegularVisualization from './components/RegularVisualization'
+import { parse } from 'regulex_common'
 
 const { proxy } = getCurrentInstance()
 
@@ -17,6 +18,8 @@ const auto = ref(true)
 const regPresets = ref([])
 // 待匹配字符串
 const matchStr = ref('')
+// 匹配失败提示
+const matchError = ref('')
 // 可视化
 const visualization = ref(true)
 // 可视化组件实例
@@ -24,13 +27,23 @@ const regVisualizationRef = ref(null)
 
 const { text, copy, copied, isSupported } = useClipboard({ source: reg })
 
-
 watchEffect(() => {
     try {
-        reg.value = regStr.value
+        reg.value = parse(regStr.value)
             ? new RegExp(regStr.value, regFlag.value.join(''))
             : null
-    } catch (err) {
+        matchError.value = []
+    } catch (e) {
+        if (e instanceof parse.RegexSyntaxError) {
+            let msg = ['Error:' + e.message, '']
+            if (typeof e.lastIndex === 'number') {
+                msg.push(regStr.value)
+                msg.push(new Array(e.lastIndex + 1).join("-") + '^')
+            }
+            matchError.value = msg
+        } else {
+            proxy.$modal.msgError(e)
+        }
         reg.value = null
     }
 });
@@ -94,9 +107,9 @@ const regCopy = async () => {
 </script>
 <template>
     <div class="app-container">
-        <div class="regex-container">
+        <div class="regex-header-container">
             <el-tooltip :content="`点击${auto ? '关闭' : '开启'}预设正则自动匹配`" position="bottom">
-                <el-button @click="auto = !auto">
+                <el-button plain @click="auto = !auto">
                     <template #icon>
                         <el-icon :color="auto ? '#409EFC' : ''">
                             <MagicStick />
@@ -105,16 +118,25 @@ const regCopy = async () => {
                 </el-button>
             </el-tooltip>
 
-            <el-autocomplete class="autocomplete-container" v-model="regStr" :fetch-suggestions="regPresetSearch"
+            <el-autocomplete class="autocomplete" v-model="regStr" :fetch-suggestions="regPresetSearch"
                 @select="regPresetSelect" :placeholder="`请输入正则表达式${auto ? '或输入文字选择自动匹配的预设正则' : ''
                     }`" fit-input-width clearable>
                 <template #prepend>
                     <el-tooltip :content="reg ? '正则表达式正确' : '正则表达式有误'" position="bottom">
-                        <Minus v-if="!reg" />
-                        <FullScreen v-else />
+                        <el-icon v-if="!reg" size="15" color="#c45656">
+                            <BellFilled />
+                        </el-icon>
+                        <el-icon v-else size="15" color="#529b2e">
+                            <BellFilled />
+                        </el-icon>
                     </el-tooltip>
-
                     <span class="ml-5px">/</span>
+                </template>
+                <template #default="{ item }">
+                    <div>
+                        <span :style="{ color: '#e83e8c' }">{{ item.value }}</span> -
+                        <span>{{ item.label }}</span>
+                    </div>
                 </template>
                 <template #append>
                     <span> /{{ reg?.flags || regFlag?.join('') }}</span>
@@ -123,7 +145,7 @@ const regCopy = async () => {
 
             <el-popover title="选择修饰符" placement="bottom" width="300">
                 <template #reference>
-                    <el-button>
+                    <el-button plain>
                         <template #icon>
                             <el-icon :color="regFlag.length > 0 ? '#409EFC' : ''">
                                 <Filter />
@@ -142,7 +164,7 @@ const regCopy = async () => {
             </el-popover>
 
             <el-tooltip :content="`点击${visualization ? '关闭' : '开启'}可视化解析`" position="bottom">
-                <el-button @click="visualization = !visualization">
+                <el-button plain @click="visualization = !visualization">
                     <template #icon>
                         <View v-if="visualization" />
                         <Hide v-else />
@@ -150,33 +172,36 @@ const regCopy = async () => {
                 </el-button>
             </el-tooltip>
 
-            <el-tooltip content="下载解析图片" position="bottom">
-                <el-button v-if="visualization && reg" @click="exportRegVisualizationToImg">
+            <el-tooltip v-if="visualization && reg" content="下载解析图片" position="bottom">
+                <el-button plain @click="exportRegVisualizationToImg">
                     <template #icon>
                         <Download />
                     </template>
                 </el-button>
             </el-tooltip>
 
-            <el-tooltip content="点击复制正则表达式" position="bottom">
-                <el-button v-if="reg" @click="regCopy">
+            <el-tooltip v-if="reg" content="点击复制正则表达式" position="bottom">
+                <el-button plain @click="regCopy">
                     <template #icon>
                         <DocumentCopy />
                     </template>
                 </el-button>
             </el-tooltip>
         </div>
-        <div>
-            <div>
-                <RegularVisualization ref="regVisualizationRef" v-if="visualization" v-model="reg" />
+        <div class="regex-content-container">
+            <div class="matching-visualization" v-if="matchError.length > 0">
+                <div v-for="(res, key) in matchError" :key="key">{{ res }}</div>
+            </div>
+            <div v-if="visualization">
+                <RegularVisualization ref="regVisualizationRef" v-model="reg" />
             </div>
             <el-input style="white-space: nowrap;" type="textarea" v-model="matchStr" default-value=""
-                placeholder="请输入要匹配的字符串" :rows="6" :autosize="{ minRows: 6, maxRows: 10 }" />
+                placeholder="请输入要匹配的字符串" :autosize="{ minRows: 6, maxRows: 10 }" />
 
-            <div class="matching-details-container" v-html="matchingFormat || '无匹配结果'">
+            <div class="matching-formatter" v-html="matchingFormat || '无匹配结果'">
             </div>
 
-            <div class="matching-results-container" v-if="matchingResults.length > 0">
+            <div class="matching-results" v-if="matchingResults.length > 0">
                 <div>共 {{ matchingResults.length }} 处匹配：</div>
                 <div v-for="(res, i) of matchingResults" :key="i">{{ res }}</div>
             </div>
@@ -184,7 +209,18 @@ const regCopy = async () => {
     </div>
 </template>
 <style>
-.regex-container {
+.el-button+.el-button {
+    margin-left: 0px;
+}
+
+.el-button:focus,
+.el-button:hover {
+    color: initial !important;
+    background-color: initial !important;
+    border-color: var(--el-button-border-color) !important;
+}
+
+.regex-header-container {
     /* 防止换行 */
     white-space: nowrap;
     display: flex;
@@ -192,47 +228,53 @@ const regCopy = async () => {
     margin-right: 10px;
 }
 
-.regex-container>*:last-child {
+.regex-header-container>*:last-child {
     /* 最后一个组件不设置右边距 */
     margin-right: 0;
 }
 
-.autocomplete-container {
+.regex-header-container .autocomplete {
     width: 100%;
     margin-bottom: 10px;
 }
 
-.matching-details-container {
-    padding: 5px 11px;
-    line-height: 1.5;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    margin-top: 10px;
-    min-height: 136px;
-    max-height: 220px;
-    font-size: 14px;
-    overflow-y: auto;
-    overflow-wrap: break-word;
-    box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
-}
+.regex-content-container {
+    margin: 0px 0px 10px 0px;
 
-.matching-results-container {
-    padding: 12px;
-    margin-top: 10px;
-    font-size: 14px;
-    padding-top: 12px;
-    background-color: #f8f5f0;
-    opacity: 1;
-    overflow-y: auto;
-}
+    .matching-visualization {
+        padding: 5px 11px;
+        border-radius: 4px;
+        margin: 0px 0px 10px 0px;
+        line-height: 1.5;
+        border: 1px solid #ccc;
+        background: #EEE;
+        overflow: auto;
+        font-family: monospace;
+    }
 
-.el-button+.el-button {
-    margin-left: 0px;
-}
+    .matching-formatter {
+        padding: 5px 11px;
+        line-height: 1.5;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-top: 10px;
+        min-height: 136px;
+        max-height: 220px;
+        font-size: 14px;
+        overflow-y: auto;
+        overflow-wrap: break-word;
+        box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color)) inset;
+    }
 
-.el-button:hover {
-    color: initial !important;
-    background-color: initial !important;
+    .matching-results {
+        padding: 12px;
+        margin-top: 10px;
+        font-size: 14px;
+        padding-top: 12px;
+        background-color: #f8f5f0;
+        opacity: 1;
+        overflow-y: auto;
+    }
 }
 
 .matching1 {

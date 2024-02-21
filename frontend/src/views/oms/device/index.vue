@@ -64,12 +64,12 @@
         sortable />
       <el-table-column label="操作系统" align="center" prop="os" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <y-dict-tag :options="sys_oper_system" :value="scope.row.os" />
+          <y-dict-tag :options="oms_oper_system" :value="scope.row.os" />
         </template>
       </el-table-column>
       <el-table-column label="登录类型" align="center" prop="login_type" v-if="columns[4].visible" sortable>
         <template #default="scope">
-          <y-dict-tag :options="sys_login_type" :value="scope.row.login_type" />
+          <y-dict-tag :options="oms_login_type" :value="scope.row.login_type" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible" sortable>
@@ -123,7 +123,7 @@ import {
 import AuDevice from "./components/AuDevice"
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable, sys_oper_system, sys_login_type } = proxy.useDict("sys_normal_disable", "sys_oper_system", "sys_login_type");
+const { sys_normal_disable, oms_oper_system, oms_login_type } = proxy.useDict("sys_normal_disable", "oms_oper_system", "oms_login_type");
 
 const id = ref(null)
 const ids = ref([])

@@ -2109,6 +2109,11 @@ regex-not@^1.0.0, regex-not@^1.0.2:
     extend-shallow "^3.0.2"
     safe-regex "^1.1.0"
 
+regulex_common@^0.1.1:
+  version "0.1.1"
+  resolved "https://registry.npmmirror.com/regulex_common/-/regulex_common-0.1.1.tgz#bbfbc4e66c3007186a3a4bbd37818913d6258646"
+  integrity sha512-3vtXNK2JiErrEqwO0ld3Le6qnkFJmGNUq1tx08iW0A5TeGZOWdqj2ozXK0yf+s9O4Z90NoHX6dtdHsdYiR3luA==
+
 repeat-element@^1.1.2:
   version "1.1.4"
   resolved "https://registry.npmmirror.com/repeat-element/-/repeat-element-1.1.4.tgz#be681520847ab58c7568ac75fbfad28ed42d39e9"

@@ -16,10 +16,193 @@ class Init(Initialize):
 
     def init_dict(self):
         dict_type = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "登录类型",
+                "type": "oms_login_type",
+                "remark": "登录类型列表"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "操作系统",
+                "type": "oms_oper_system",
+                "remark": "操作系统类型"
+            },
         ]
         dict_data = [
-
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 1,
+                "label": "SSH",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "SSH"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 2,
+                "label": "Telent",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Telent"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 3,
+                "label": "RDP",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "RDP"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 4,
+                "label": "FTP",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "FTP"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 5,
+                "label": "SFTP",
+                "value": "4",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "SFTP"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 6,
+                "label": "Serial",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Serial"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_login_type",
+                "sort": 6,
+                "label": "VNC",
+                "value": "5",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "VNC"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_oper_system",
+                "sort": 1,
+                "label": "Linux",
+                "value": "0",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Linux"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_oper_system",
+                "sort": 2,
+                "label": "Windows",
+                "value": "1",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Windwos"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_oper_system",
+                "sort": 3,
+                "label": "Mac OS",
+                "value": "2",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "Mac OS"
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_oper_system",
+                "sort": 4,
+                "label": "其他",
+                "value": "3",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "其他"
+            },
         ]
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")
@@ -30,6 +213,7 @@ class Init(Initialize):
         """
         oms = uuid.uuid4()
         oms_device = uuid.uuid4()
+        oms_hawkeye = uuid.uuid4()
         self.menu_oms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -140,6 +324,21 @@ class Init(Initialize):
                 "perms": "oms:device:export",
                 "parent_id": oms_device,
                 "sort": 6,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": oms_hawkeye,
+                "name": "鹰眼监控",
+                "type": "C",
+                "icon": "hawkeye",
+                "path": "hawkeye",
+                "component": "oms/hawkeye/index",
+                "perms": "oms:hawkeye:list",
+                "parent_id": oms,
+                "sort": 2,
             },
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")
