@@ -109,7 +109,7 @@ const regCopy = async () => {
     <div class="app-container">
         <div class="regex-header-container">
             <el-tooltip :content="`点击${auto ? '关闭' : '开启'}预设正则自动匹配`" position="bottom">
-                <el-button plain @click="auto = !auto">
+                <el-button class="special-button" @click="auto = !auto">
                     <template #icon>
                         <el-icon :color="auto ? '#409EFC' : ''">
                             <MagicStick />
@@ -145,7 +145,7 @@ const regCopy = async () => {
 
             <el-popover title="选择修饰符" placement="bottom" width="300">
                 <template #reference>
-                    <el-button plain>
+                    <el-button class="special-button">
                         <template #icon>
                             <el-icon :color="regFlag.length > 0 ? '#409EFC' : ''">
                                 <Filter />
@@ -164,7 +164,7 @@ const regCopy = async () => {
             </el-popover>
 
             <el-tooltip :content="`点击${visualization ? '关闭' : '开启'}可视化解析`" position="bottom">
-                <el-button plain @click="visualization = !visualization">
+                <el-button class="special-button" @click="visualization = !visualization">
                     <template #icon>
                         <View v-if="visualization" />
                         <Hide v-else />
@@ -173,7 +173,7 @@ const regCopy = async () => {
             </el-tooltip>
 
             <el-tooltip v-if="visualization && reg" content="下载解析图片" position="bottom">
-                <el-button plain @click="exportRegVisualizationToImg">
+                <el-button class="special-button" @click="exportRegVisualizationToImg">
                     <template #icon>
                         <Download />
                     </template>
@@ -181,7 +181,7 @@ const regCopy = async () => {
             </el-tooltip>
 
             <el-tooltip v-if="reg" content="点击复制正则表达式" position="bottom">
-                <el-button plain @click="regCopy">
+                <el-button class="special-button" @click="regCopy">
                     <template #icon>
                         <DocumentCopy />
                     </template>
@@ -209,12 +209,13 @@ const regCopy = async () => {
     </div>
 </template>
 <style>
-.el-button+.el-button {
+.special-button+.special-button {
     margin-left: 0px;
 }
 
-.el-button:focus,
-.el-button:hover {
+
+.special-button:focus,
+.special-button:hover {
     color: initial !important;
     background-color: initial !important;
     border-color: var(--el-button-border-color) !important;
