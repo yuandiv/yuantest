@@ -8,6 +8,14 @@ export const RegExpDomain = /^[a-zA-Z0-9][-a-zA-Z0-9]{0,62}(\.[a-zA-Z0-9][-a-zA-
 RegExpDomain.name = '域名'
 
 /**
+ * 16进制数字
+ * @example
+ * 0XFF
+ */
+export const RegExpHex = /^0[xX][\da-fA-F]+$/
+RegExpHex.name = '16进制数字'
+
+/**
  * 火车车次
  * @example
  * G1868,D102,D9,Z5,Z24,Z17
@@ -24,7 +32,7 @@ export const RegExpIMEI = /^\d{15,17}$/
 RegExpIMEI.name = '手机机身码(IMEI)'
 
 /**
- * 必须带端口号的网址(或ip)
+ * 带端口号的网址(或ip)
  * @example
  * https://www.qq.com:8080,127.0.0.1:5050,baidu.com:8001,http://192.168.1.1:9090
  */
@@ -323,31 +331,31 @@ RegExpMobilePhoneLoose.name =
     '手机号(mobile phone)中国(最宽松), 只要是1开头即可, 如果你的手机号是用来接收短信, 优先建议选择这一条'
 
 /**
- * date(日期)
+ * 日期
  * @example
  * 1990-12-12,1-1-1,0000-1-1
  */
 export const RegExpRungDate =
     /^\d{1,4}(-)(1[0-2]|0?[1-9])\1(0?[1-9]|[1-2]\d|30|31)$/
-RegExpRungDate.name = 'date(日期)'
+RegExpRungDate.name = '日期'
 
 /**
- * 可以被moment转化成功的时间 YYYYMMDD HH:mm:ss
+ * 时间 YYYYMMDD HH:mm:ss
  * @example
  * 2020/01/01 23:59:59,2020-01-01 00:00:00,20200101 11:11:11
  */
 export const RegExpDate =
     /^\d{4}([/:-\S])(1[0-2]|0?[1-9])\1(0?[1-9]|[1-2]\d|30|31) (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/
-RegExpDate.name = '可以被moment转化成功的时间 YYYYMMDD HH:mm:ss'
+RegExpDate.name = '时间 YYYYMMDD HH:mm:ss'
 
 /**
- * email(邮箱)
+ * 邮箱
  * @example
  * 90203918@qq.com,nbilly@126.com,汉字@qq.com
  */
 export const RegExpEmail =
     /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-RegExpEmail.name = 'email(邮箱)'
+RegExpEmail.name = '邮箱'
 
 /**
  * 座机(tel phone)电话(国内),如: 0341-86091234
@@ -656,10 +664,10 @@ export const RegExpFloatingNumber = /^(-?\d+)(\.\d+)?$/
 RegExpFloatingNumber.name = '浮点数'
 
 /**
- * email(支持中文邮箱)
+ * 邮箱(支持中文邮箱)
  * @example
  * 90203918@qq.com,nbilly@126.com,啦啦啦@126.com
  */
 export const RegExpEmailLoose =
     /^[A-Za-z0-9\u4e00-\u9fa5]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/
-RegExpEmailLoose.name = 'email(支持中文邮箱)'
+RegExpEmailLoose.name = '邮箱(支持中文邮箱)'

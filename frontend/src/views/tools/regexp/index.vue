@@ -134,8 +134,8 @@ const regCopy = async () => {
                 </template>
                 <template #default="{ item }">
                     <div>
-                        <span :style="{ color: '#e83e8c' }">{{ item.value }}</span> -
-                        <span>{{ item.label }}</span>
+                        <span :style="{ color: '#e83e8c' }">{{ item.label }}</span> -
+                        <span>{{ item.value }}</span>
                     </div>
                 </template>
                 <template #append>
