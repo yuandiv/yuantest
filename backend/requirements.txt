@@ -55,6 +55,7 @@ eventlet==0.35.1
 exceptiongroup==1.2.0
 fabric==3.2.2
 flower==2.0.1
+future==1.0.0
 gevent==24.2.1
 greenlet==3.0.3
 humanize==4.9.0
@@ -75,6 +76,8 @@ MarkupPy==1.14
 MarkupSafe==2.1.5
 mimesis==14.0.0
 netaddr==1.2.1
+netmiko==4.3.0
+ntc_templates==4.3.0
 numpy==1.26.4
 odfpy==1.4.1
 openapi-codec==1.3.2
@@ -102,6 +105,7 @@ pyOpenSSL==24.0.0
 pyparsing==3.1.1
 pyPEG2==2.15.2
 pypinyin==0.50.0
+pyserial==3.5
 python-crontab==3.0.0
 python-dateutil==2.8.2
 pytz==2024.1
@@ -114,12 +118,14 @@ resolvelib==1.0.1
 ruamel.yaml==0.18.6
 ruamel.yaml.clib==0.2.8
 scapy==2.5.0
+scp==0.14.5
 service-identity==24.1.0
 simplejson==3.19.2
 six==1.16.0
 SQLAlchemy==2.0.27
 sqlparse==0.4.4
 tablib==3.5.0
+textfsm==1.1.3
 toml==0.10.2
 tomli==2.0.1
 tornado==6.4
