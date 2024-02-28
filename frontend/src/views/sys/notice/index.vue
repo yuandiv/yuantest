@@ -8,9 +8,7 @@
         <el-input v-model="queryParams.creator" placeholder="请输入操作人员" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="类型" prop="type">
-        <el-select v-model="queryParams.type" placeholder="公告类型" clearable>
-          <el-option v-for="dict in sys_notice_type" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.type" placeholder="请选择公告类型" :options="sys_notice_type" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>

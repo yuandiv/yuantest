@@ -5,9 +5,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入部门名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="部门状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择部门状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -133,8 +131,7 @@ const refreshTable = ref(true);
 const data = reactive({
   form: {},
   queryParams: {
-    name: undefined,
-    status: undefined,
+    nopaginate: true,
   },
   rules: {
     parent: [{ required: true, message: "上级部门不能为空", trigger: "blur" }],

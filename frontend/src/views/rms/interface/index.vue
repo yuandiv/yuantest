@@ -6,14 +6,13 @@
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="接口类型" prop="type">
-        <y-select v-model="queryParams.type" placeholder="接口类型" :options="sys_req_method" />
+        <y-select v-model="queryParams.type" placeholder="请选择接口类型" :options="sys_req_method" />
       </el-form-item>
       <el-form-item label="接口名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入接口名称" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入接口名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="报文状态" :options="sys_normal_disable" />
+        <y-select v-model="queryParams.status" placeholder="请选择接口状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"

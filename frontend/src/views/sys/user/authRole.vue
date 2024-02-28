@@ -2,12 +2,10 @@
    <div class="app-container">
       <el-form :model="queryParams" ref="queryRef" v-show="showSearch" :inline="true">
          <el-form-item label="角色名称" prop="name">
-            <el-input v-model="queryParams.name" placeholder="请输入角色名称" clearable style="width: 240px"
-               @keyup.enter="handleQuery" />
+            <el-input v-model="queryParams.name" placeholder="请输入角色名称" clearable @keyup.enter="handleQuery" />
          </el-form-item>
          <el-form-item label="权限字符" prop="key">
-            <el-input v-model="queryParams.key" placeholder="请输入权限字符" clearable style="width: 240px"
-               @keyup.enter="handleQuery" />
+            <el-input v-model="queryParams.key" placeholder="请输入权限字符" clearable @keyup.enter="handleQuery" />
          </el-form-item>
          <el-form-item>
             <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>

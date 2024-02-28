@@ -12,15 +12,14 @@ class Hawkeye(CoreModel):
                                on_delete=models.DO_NOTHING,
                                db_constraint=False,
                                verbose_name="设备信息")
-    log = models.CharField(verbose_name="监控日志")
-    time = models.DateTimeField(help_text="上报时间")
+    log = models.TextField(verbose_name="监控日志")
     status = models.CharField(default="0",
                               max_length=32,
                               verbose_name="状态"
                               )
 
     def __str__(self) -> str:
-        return '%s(%s)' % (self.device.ip, self.info)
+        return '%s(%s)' % (self.device.ip, self.log)
 
     class Meta:
         db_table = table_prefix + "oms_hawkeye"

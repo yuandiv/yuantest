@@ -3,12 +3,10 @@
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="用例编号" prop="number">
-        <el-input v-model="queryParams.number" placeholder="请输入用例编号" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.number" placeholder="请输入用例编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入用例名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="用例类型" prop="type">
         <y-select v-model="queryParams.type" placeholder="请选择用例类型" :options="tms_tc_type" />

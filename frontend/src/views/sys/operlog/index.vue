@@ -3,22 +3,16 @@
     <!-- 查询条件 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="请求模块" prop="module">
-        <el-input v-model="queryParams.module" placeholder="请输入请求模块" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.module" placeholder="请输入请求模块" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="请求地址" prop="path">
-        <el-input v-model="queryParams.path" placeholder="请输入请求地址" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.path" placeholder="请输入请求地址" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="请求方法" prop="method">
-        <el-select v-model="queryParams.method" placeholder="请求方法" clearable style="width: 240px">
-          <el-option v-for="dict in sys_req_method" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.method" placeholder="请选择请求方法" :options="sys_req_method" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="操作状态" clearable style="width: 240px">
-          <el-option v-for="dict in sys_common_status" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择操作状态" :options="sys_common_status" />
       </el-form-item>
       <el-form-item label="操作时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"

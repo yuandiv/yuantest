@@ -1,5 +1,5 @@
 <template>
-  <el-select :v-loading="loading" @visible-change="visibleChange" style="width: 100%" filterable clearable>
+  <el-select :v-loading="loading" @visible-change="visibleChange" style="width: 220px" filterable clearable>
     <el-option v-for="item in calculateOptions" :key="item" :label="item.label ? item.label : item[props.descKey] ? item.name + `(${item[props.descKey]})` : item.name
       " :value="item[props.valueKey] ? item[props.valueKey] : item.id ? item.id : item.value" />
   </el-select>

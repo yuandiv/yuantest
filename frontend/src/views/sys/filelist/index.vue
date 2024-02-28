@@ -9,7 +9,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入文件名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="创建人" prop="status">
-        <y-select v-model="queryParams.creator" placeholder="请选择测试负责人" :optionsFunc="listUser" />
+        <y-select v-model="queryParams.creator" placeholder="请选择创建人" :optionsFunc="listUser" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>

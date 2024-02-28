@@ -6,12 +6,10 @@
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="协议类别" prop="type">
-        <el-input v-model="queryParams.type" placeholder="请输入协议类别" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.type" placeholder="请输入协议类别" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="协议名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入协议名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="报文状态" :options="sys_normal_disable" />

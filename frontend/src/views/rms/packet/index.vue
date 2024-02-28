@@ -6,11 +6,10 @@
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
       <el-form-item label="报文名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入报文名称" clearable style="width: 240px"
-          @keyup.enter="handleQuery" />
+        <el-input v-model="queryParams.name" placeholder="请输入报文名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="报文状态" :options="sys_normal_disable" />
+        <y-select v-model="queryParams.status" placeholder="请选择报文状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"

@@ -3,17 +3,13 @@
     <!-- 对象搜索 -->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="字典名称" prop="type">
-        <el-select v-model="queryParams.type">
-          <el-option v-for="item in typeOptions" :key="item.id" :label="item.name" :value="item.type" />
-        </el-select>
+        <y-select v-model="queryParams.type" placeholder="请选择字典名称" :options="typeOptions" />
       </el-form-item>
       <el-form-item label="数据标签" prop="label">
         <el-input v-model="queryParams.label" placeholder="请输入数据标签" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <el-select v-model="queryParams.status" placeholder="数据状态" clearable>
-          <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
-        </el-select>
+        <y-select v-model="queryParams.status" placeholder="请选择数据状态" :options="sys_normal_disable" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>

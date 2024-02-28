@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from core.serializers import CustomModelSerializer
-from core.relations import BaseNameWritableRelatedField
-from rest_framework import serializers, status
-from apps.oms.models import Hawkeye, Device
+from rest_framework import serializers
+from apps.oms.models import Hawkeye
 
 
 class HawkeyeSerializer(CustomModelSerializer):
@@ -11,7 +10,11 @@ class HawkeyeSerializer(CustomModelSerializer):
     鹰眼监控-序列化器
     """
 
-    device = BaseNameWritableRelatedField()
+    device = serializers.SlugRelatedField(
+        many=False,
+        read_only=True,
+        slug_field='ip'
+    )
 
     class Meta:
         model = Hawkeye

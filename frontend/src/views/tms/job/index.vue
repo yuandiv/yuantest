@@ -11,7 +11,7 @@
       <el-form-item label="执行状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择执行状态" :options="tms_job_status" />
       </el-form-item>
-      <el-form-item label="执行时间" style="width: 308px">
+      <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
           start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>

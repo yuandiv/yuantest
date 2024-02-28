@@ -2,8 +2,8 @@
   <div class="app-container">
     <!--对象搜索树型列表-->
     <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="设备" prop="device__ip">
-        <el-input v-model="queryParams.device__ip" placeholder="请输入设备IP" clearable @keyup.enter="handleQuery" />
+      <el-form-item label="设备" prop="device">
+        <el-input v-model="queryParams.device" placeholder="请输入设备IP" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <y-select v-model="queryParams.status" placeholder="请选择告警状态" :options="sys_normal_disable" clearable />
@@ -51,11 +51,11 @@
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="设备" align="center" prop="device.label" v-if="columns[0].visible" sortable />
+      <el-table-column label="设备" align="center" prop="device" v-if="columns[0].visible" sortable />
       <el-table-column label="监控日志" align="center" prop="log" v-if="columns[1].visible" sortable />
-      <el-table-column label="上报时间" align="center" prop="time" v-if="columns[2].visible" sortable width="160">
+      <el-table-column label="上报时间" align="center" prop="create_time" v-if="columns[2].visible" sortable width="160">
         <template #default="scope">
-          <span>{{ parseTime(scope.row.time) }}</span>
+          <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
@@ -138,8 +138,6 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    name: undefined,
-    status: undefined,
     page: 1,
     limit: 10,
   },
