@@ -6,6 +6,7 @@ from apps.rms.models import ProtocolType
 from rest_framework.decorators import action
 from apps.rms.protocol.serializers import *
 from apps.rms.protocol.resources import *
+from apps.rms.protocol.filters import *
 
 
 class ProtocolTypeViewSet(CustomModelViewSet):
@@ -19,6 +20,7 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     """
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
+    filter_class = ProtocolTypeFilter
     import_resources = ProtocolTypeResouces
     export_resources = ProtocolTypeResouces
 
@@ -41,5 +43,6 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     """
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
+    filter_class = ProtocolFieldFilter
     import_resources = ProtocolFieldResouces
     export_resources = ProtocolFieldResouces

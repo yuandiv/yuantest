@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
 from apps.tools.models import *
 from apps.tools.analysis.serializers import *
+from apps.tools.analysis.filters import *
 from apps.tools import tasks
 
 
@@ -20,6 +21,7 @@ class AnalysisJobViewSet(CustomModelViewSet):
     """
     queryset = AnalysisJob.objects.all()
     serializer_class = AnalysisJobSerializer
+    filter_class = AnalysisJobFilter
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def start(self, request, *args, **kwargs):

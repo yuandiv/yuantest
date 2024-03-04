@@ -6,6 +6,7 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from apps.sys.models import Users, Menu, Role
 from apps.sys.user.serializers import *
+from apps.sys.user.filters import *
 from apps.sys.role.serializers import RoleSerializer
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
@@ -22,6 +23,7 @@ class UserViewSet(CustomModelViewSet):
     """
     queryset = Users.objects.exclude(is_superuser=1).all()
     serializer_class = UserSerializer
+    filter_class = UsersFilter
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
     filter_fields = ['name', 'username', 'gender', 'is_active', 'dept', ]

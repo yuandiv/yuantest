@@ -5,6 +5,7 @@ from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
 from apps.tms.models import Job
 from apps.tms.job.serializers import *
+from apps.tms.job.filters import *
 from apps.tms import tasks
 
 
@@ -19,6 +20,7 @@ class JobViewSet(CustomModelViewSet):
     """
     queryset = Job.objects.all()
     serializer_class = JobSerializer
+    filter_class = JobFilter
     list_serializer_class = JobListSerializer
 
     @action(methods=['PUT'], detail=False, permission_classes=[])

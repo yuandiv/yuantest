@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-
-from apps.sys.models import LoginLog
-from apps.sys.loginlog.serializers import LoginLogSerializer
 from core.viewset import CustomModelViewSet
+from apps.sys.models import LoginLog
+from apps.sys.loginlog.serializers import *
+from apps.sys.loginlog.filters import *
 
 
 class LoginLogViewSet(CustomModelViewSet):
@@ -16,4 +16,4 @@ class LoginLogViewSet(CustomModelViewSet):
     """
     queryset = LoginLog.objects.all()
     serializer_class = LoginLogSerializer
-    extra_filter_backends = []
+    filter_class = LoginLogFilter

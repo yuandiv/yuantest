@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from apps.pms.models import Requirement
 from apps.pms.requirement.serializers import *
 from apps.pms.requirement.resources import *
+from apps.pms.requirement.filters import *
 
 
 class RequirementViewSet(CustomModelViewSet):
@@ -19,6 +20,7 @@ class RequirementViewSet(CustomModelViewSet):
     """
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
+    filter_class = RequirementFilter
     import_resources = RequirementResouces
     export_resources = RequirementResouces
 

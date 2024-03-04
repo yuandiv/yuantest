@@ -5,6 +5,7 @@ from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
 from apps.sys.models import DictType, DictData
 from apps.sys.dict.serializers import *
+from apps.sys.dict.filters import *
 
 
 class DictTypeViewSet(CustomModelViewSet):
@@ -18,6 +19,7 @@ class DictTypeViewSet(CustomModelViewSet):
     """
     queryset = DictType.objects.all()
     serializer_class = DictTypeSerializer
+    filter_class = DictTypeFilter
     update_serializer_class = DictTypeSerializer
 
 
@@ -32,3 +34,4 @@ class DictDataViewSet(CustomModelViewSet):
     """
     queryset = DictData.objects.all()
     serializer_class = DictDataSerializer
+    filter_class = DictDataFilter

@@ -3,6 +3,7 @@ from core.viewset import CustomModelViewSet
 from apps.pms.models import Product
 from apps.pms.product.serializers import *
 from apps.pms.product.resources import *
+from apps.pms.product.filters import *
 
 
 class ProductViewSet(CustomModelViewSet):
@@ -16,5 +17,6 @@ class ProductViewSet(CustomModelViewSet):
     """
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    filter_class = ProductFilter
     import_resources = ProductResouces
     export_resources = ProductResouces

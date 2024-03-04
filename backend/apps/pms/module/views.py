@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from apps.pms.models import Module
 from apps.pms.module.serializers import *
 from apps.pms.module.resources import *
+from apps.pms.module.filters import *
 from utils.tree import list2tree
 
 
@@ -20,13 +21,14 @@ class ModuleViewSet(CustomModelViewSet):
     """
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
+    filter_class = ModuleFilter
     import_resources = ModuleResouces
     export_resources = ModuleResouces
 
     @action(methods=['GET'], detail=False, permission_classes=[])
     def prefix(self, request, *args, **kwargs):
         module = Module.objects.get(id=request.query_params['id'])
-        data = module.product.number + '_' + module.number +  '_'
+        data = module.product.number + '_' + module.number + '_'
         return JsonResponse(data=data, msg="获取成功")
 
     @action(methods=['GET'], detail=False, permission_classes=[])

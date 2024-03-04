@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 
-from django.db.models import Q
 from core.viewset import CustomModelViewSet
-from core.response import JsonResponse
-from core.models import get_all_models_objects
-from apps.sys.config.serializers import *
 from apps.sys.models import Config
+from apps.sys.config.serializers import *
+from apps.sys.config.filters import *
 
 
 class ConfigViewSet(CustomModelViewSet):
@@ -19,3 +17,4 @@ class ConfigViewSet(CustomModelViewSet):
     """
     queryset = Config.objects.all()
     serializer_class = ConfigSerializer
+    filter_class = ConfigFilter

@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
-from core.response import JsonResponse
 from apps.sys.models import Post
 from apps.sys.post.serializers import *
 

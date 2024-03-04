@@ -6,7 +6,8 @@ from core.response import JsonResponse
 from apps.pms.models import Version
 from utils.tree import list2tree
 from apps.pms.version.serializers import *
-from apps.pms.version.resources import VersionResouces
+from apps.pms.version.resources import *
+from apps.pms.version.filters import *
 
 
 class VersionViewSet(CustomModelViewSet):
@@ -20,6 +21,7 @@ class VersionViewSet(CustomModelViewSet):
     """
     queryset = Version.objects.all()
     serializer_class = VersionSerializer
+    filter_class = VersionFilter
     import_resources = VersionResouces
     export_resources = VersionResouces
 

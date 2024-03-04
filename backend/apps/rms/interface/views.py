@@ -6,6 +6,7 @@ from apps.rms.models import Interface
 from rest_framework.decorators import action
 from apps.rms.interface.serializers import *
 from apps.rms.interface.resources import *
+from apps.rms.interface.filters import *
 
 
 class InterfaceViewSet(CustomModelViewSet):
@@ -19,5 +20,6 @@ class InterfaceViewSet(CustomModelViewSet):
     """
     queryset = Interface.objects.all()
     serializer_class = InterfaceSerializer
+    filter_class = InterfaceFilter
     import_resources = InterfaceResouces
     export_resources = InterfaceResouces

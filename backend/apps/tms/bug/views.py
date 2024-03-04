@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 
-from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
-from core.response import JsonResponse
 from apps.tms.models import Bug
 from apps.tms.bug.serializers import *
 from apps.tms.bug.resources import *
+from apps.tms.bug.filters import *
 
 
 class BugViewSet(CustomModelViewSet):
@@ -19,5 +18,6 @@ class BugViewSet(CustomModelViewSet):
     """
     queryset = Bug.objects.all()
     serializer_class = BugSerializer
+    filter_class = BugFilter
     import_resources = BugResouces
     export_resources = BugResouces

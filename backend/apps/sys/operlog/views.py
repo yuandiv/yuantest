@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 
-from apps.sys.models import OperLog
-from apps.sys.operlog.serializers import OperLogSerializer
 from core.viewset import CustomModelViewSet
+from apps.sys.models import OperLog
+from apps.sys.operlog.serializers import *
+from apps.sys.operlog.filters import *
 
 
 class OperLogViewSet(CustomModelViewSet):
@@ -16,4 +17,4 @@ class OperLogViewSet(CustomModelViewSet):
     """
     queryset = OperLog.objects.all()
     serializer_class = OperLogSerializer
-    extra_filter_backends = []
+    filter_class = OperLogFilter

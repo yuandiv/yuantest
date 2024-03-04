@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from apps.sys.models import Role, Users
 from apps.sys.user.serializers import UserSerializer
 from apps.sys.role.serializers import *
+from apps.sys.role.filters import *
 
 
 class RoleViewSet(CustomModelViewSet):
@@ -19,6 +20,7 @@ class RoleViewSet(CustomModelViewSet):
     """
     queryset = Role.objects.all()
     serializer_class = RoleSerializer
+    # filter_class = RoleFilter
     create_serializer_class = RoleCreateUpdateSerializer
     update_serializer_class = RoleCreateUpdateSerializer
 

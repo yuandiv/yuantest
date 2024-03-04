@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from apps.oms.models import Hawkeye
 from apps.oms.hawkeye.serializers import *
 from apps.oms.hawkeye.resources import *
+from apps.oms.hawkeye.filters import *
 
 
 class HawkeyeViewSet(CustomModelViewSet):
@@ -19,5 +20,6 @@ class HawkeyeViewSet(CustomModelViewSet):
     """
     queryset = Hawkeye.objects.all()
     serializer_class = HawkeyeSerializer
+    filterset_class = HawkeyeFilter
     import_resources = HawkeyeResouces
     export_resources = HawkeyeResouces
