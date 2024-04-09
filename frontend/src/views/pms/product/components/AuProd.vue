@@ -28,7 +28,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="状态" prop="status">
-            <y-radio v-model="form.status" :options="sys_normal_disable" />
+            <y-radio v-model="form.status" :options="sys_enable_disable" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -54,7 +54,7 @@
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { pms_product_type, sys_normal_disable } = proxy.useDict("pms_product_type", "sys_normal_disable");
+const { pms_product_type, sys_enable_disable } = proxy.useDict("pms_product_type", "sys_enable_disable");
 
 const emit = defineEmits(['submited', 'close'])
 

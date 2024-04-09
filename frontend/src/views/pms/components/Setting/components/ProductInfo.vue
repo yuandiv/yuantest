@@ -48,9 +48,17 @@
         <h4><strong>删除产品</strong></h4>
       </div>
       <div class="card-body">
-        <el-label>如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label>
-        <el-button type="danger" style="float: right" @click="handleDelete" v-hasPermi="['pms:pro:delete']">
-          删除</el-button>
+        <el-label
+          >如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label
+        >
+        <el-button
+          type="danger"
+          style="float: right"
+          @click="handleDelete"
+          v-hasPermi="['pms:pro:delete']"
+        >
+          删除</el-button
+        >
       </div>
     </el-card>
   </div>
@@ -61,7 +69,7 @@ export default {
   name: "ProductInfo",
   components: {},
   data() {
-    const dicts = this.useDict("pms_product_type", "sys_normal_disable");
+    const dicts = this.useDict("pms_product_type", "sys_enable_disable");
     return {
       id: this.$route.params.id,
       form: {},
@@ -91,7 +99,7 @@ export default {
           this.getList();
           this.$modal.msgSuccess("删除成功");
         })
-        .catch(() => { });
+        .catch(() => {});
     },
   },
   mounted() {

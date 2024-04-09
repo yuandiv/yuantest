@@ -1,0 +1,225 @@
+<template>
+  <div>
+    <div :loading="loading" class="app-container">
+      <!--对象操作-->
+      <el-row :gutter="10" class="mb8">
+        <el-col :span="1.5">
+          <el-button type="primary" plain icon="Back" @click="handleBack">
+            返回
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="warning"
+            plain
+            icon="Edit"
+            @click="handleEdit"
+            v-hasPermi="['tms:testplan:edit']"
+            >修改
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="danger"
+            plain
+            icon="Delete"
+            @click="handleDelete"
+            v-hasPermi="['tms:testplan:delete']"
+            >删除
+          </el-button>
+        </el-col>
+        <y-history-toolbar
+          :prefix="form.prefix"
+          :historys="historys"
+          :command="handleCommand"
+        />
+      </el-row>
+
+      <!-- 信息展示 -->
+      <el-row :gutter="10">
+        <!-- 左侧详情展示 -->
+        <el-col :lg="16" :xs="24">
+          <reqs-card :module="id" />
+          <br />
+          <cases-card :module="id" />>
+          <br />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>备注信息</strong></h4>
+            </div>
+            <div class="card-body">
+              <div v-html="form.remark"></div>
+            </div>
+          </el-card>
+        </el-col>
+
+        <!-- 右侧属性展示 -->
+        <el-col :lg="8" :xs="8">
+          <el-card>
+            <el-tabs v-model="activeName">
+              <el-tab-pane label="基本信息" name="1">
+                <el-descriptions direction="vertical" :column="1" border>
+                  <el-descriptions-item label="计划名称">{{
+                    form.name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="所属产品">
+                    <router-link
+                      v-if="form.product"
+                      :to="'/pms/product-info/index/' + form.product.value"
+                      class="link-type"
+                    >
+                      <span>{{ form.product.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
+                  <el-descriptions-item label="影响版本">
+                    <router-link
+                      v-if="form.version"
+                      :to="'/pms/version-info/index/' + form.version.value"
+                      class="link-type"
+                    >
+                      <span>{{ form.version.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
+                  <el-descriptions-item label="计划开始时间">{{
+                    form.scheduled_start
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="计划结束时间">{{
+                    form.scheduled_end
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="实际开始时间">{{
+                    form.actual_start
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="实际结束时间">{{
+                    form.actual_end
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="创建人">{{
+                    form.creator_name
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="创建时间">{{
+                    form.create_time
+                  }}</el-descriptions-item>
+                  <el-descriptions-item label="状态">
+                    <y-dict-tag
+                      :options="sys_enable_disable"
+                      :value="form.status"
+                    />
+                  </el-descriptions-item>
+                </el-descriptions>
+              </el-tab-pane>
+            </el-tabs>
+          </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>操作记录</strong></h4>
+            </div>
+            <div class="card-body">
+              <el-collapse>
+                <el-collapse-item
+                  v-for="record in form.history"
+                  :title="record.title"
+                >
+                  <li v-for="sub in record.content">
+                    {{ sub }}
+                  </li>
+                </el-collapse-item>
+              </el-collapse>
+            </div>
+          </el-card>
+        </el-col>
+      </el-row>
+    </div>
+
+    <!-- 添加或修改对话框 -->
+    <au-plan
+      :id="id"
+      v-model="open"
+      :title="title"
+      :operate="operate"
+      :getMethod="getTestPlan"
+      :updateMethod="updateTestPlan"
+      @submited="submited"
+      @close="open = false"
+    >
+    </au-plan>
+  </div>
+</template>
+
+<script setup name="TestPlanInfo">
+import {
+  getTestPlan,
+  getHistory,
+  updateTestPlan,
+  delTestPlan,
+} from "@/api/tms/testplan";
+import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
+import CasesCard from "@/views/tms/testcase/components/CasesCard";
+import AuPlan from "./components/AuPlan";
+
+const { proxy } = getCurrentInstance();
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
+
+const id = ref(null);
+const open = ref(false);
+const title = ref("");
+const loading = ref(false);
+const operate = ref("update");
+const activeName = ref("1");
+const historys = ref([]);
+
+const data = reactive({
+  form: {},
+});
+
+const { form } = toRefs(data);
+
+/** 获取计划详情 */
+function getInfo() {
+  loading.value = true;
+  const id = proxy.$route.params.id;
+  getTestPlan(id).then((response) => {
+    form.value = response.data;
+    loading.value = false;
+  });
+  getHistory(id).then((res) => {
+    historys.value = res.data;
+  });
+}
+
+/** 查询某条历史记录 */
+function handleCommand(command) {
+  form.value = command;
+}
+
+/** 返回按钮操作 */
+function handleBack() {
+  proxy.$router.back();
+}
+
+/** 修改操作 */
+function handleEdit() {
+  id.value = form.value.id;
+  open.value = true;
+  title.value = "修改计划";
+}
+
+/** 删除按钮操作 */
+function handleDelete() {
+  proxy.$modal
+    .confirm('是否确认删除计划名称为"' + form.value.name + '"的数据项?')
+    .then(() => {
+      return delTestPlan(form.value.id);
+    })
+    .then(() => {
+      proxy.$modal.msgSuccess("删除成功");
+      handleBack();
+    })
+    .catch(() => {});
+}
+
+/** 添加/修改对象后触发事件 */
+function submited() {
+  getInfo();
+}
+getInfo();
+</script>

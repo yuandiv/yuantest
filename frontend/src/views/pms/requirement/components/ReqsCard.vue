@@ -1,7 +1,9 @@
 <template>
   <el-card>
     <div class="card-header">
-      <h4><strong>需求完成情况</strong></h4>
+      <h4>
+        <strong>{{ props.title }}</strong>
+      </h4>
     </div>
     <div class="card-body">
       <el-table v-loading="loading" :data="requirementList">
@@ -10,27 +12,62 @@
             {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
           </template>
         </el-table-column>
-        <el-table-column label="优先级" width="100" align="center" prop="priority" sortable :show-overflow-tooltip="true">
+        <el-table-column
+          label="优先级"
+          width="100"
+          align="center"
+          prop="priority"
+          sortable
+          :show-overflow-tooltip="true"
+        >
           <template #default="scope">
-            <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
+            <y-dict-tag
+              :options="sys_priority_level"
+              :value="scope.row.priority"
+            />
           </template>
         </el-table-column>
-
-        <el-table-column label="需求名称" width="300" align="center" prop="name" sortable :show-overflow-tooltip="true">
+        <el-table-column
+          label="需求名称"
+          width="300"
+          align="center"
+          prop="name"
+          sortable
+          :show-overflow-tooltip="true"
+        >
           <template #default="scope">
-            <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
+            <router-link
+              :to="'/pms/requirement-info/index/' + scope.row.id"
+              class="link-type"
+            >
               <span>{{ scope.row.name }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="需求来源" width="100" align="center" prop="origin" :show-overflow-tooltip="true" sortable>
+        <el-table-column
+          label="需求来源"
+          width="100"
+          align="center"
+          prop="origin"
+          :show-overflow-tooltip="true"
+          sortable
+        >
           <template #default="scope">
             <y-dict-tag :options="pms_req_origin" :value="scope.row.origin" />
           </template>
         </el-table-column>
-        <el-table-column label="需求分类" align="center" prop="classify" :show-overflow-tooltip="true" sortable>
+        <el-table-column
+          label="需求分类"
+          align="center"
+          prop="classify"
+          :show-overflow-tooltip="true"
+          sortable
+        >
           <template #default="scope">
-            <y-dict-tag :options="pms_req_classify" :value="scope.row.classify" />
+            <y-dict-tag
+              :options="pms_req_classify"
+              :value="scope.row.classify"
+            />
           </template>
         </el-table-column>
         <el-table-column label="状态" align="center" prop="status" sortable>
@@ -39,24 +76,41 @@
           </template>
         </el-table-column>
       </el-table>
-      <y-pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
-        v-model:limit="queryParams.limit" @pagination="getList" />
+
+      <!--列表分页-->
+      <y-pagination
+        class="card-pagination"
+        v-show="total > 0"
+        :total="total"
+        v-model:page="queryParams.page"
+        v-model:limit="queryParams.limit"
+        @pagination="getList"
+      />
     </div>
   </el-card>
 </template>
-  
-<script setup name="ReqCard">
 
+<script setup name="ReqCard">
 import { listRequirement } from "@/api/pms/requirement";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } = proxy.useDict("pms_req_status", "sys_priority_level", "pms_req_origin", "pms_req_classify");
+const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
+  proxy.useDict(
+    "pms_req_status",
+    "sys_priority_level",
+    "pms_req_origin",
+    "pms_req_classify"
+  );
 
 const total = ref(0);
 const loading = ref(false);
 const requirementList = ref([]);
 
 const props = defineProps({
+  title: {
+    type: String,
+    default: "需求信息",
+  },
   version: {
     type: String,
     default: undefined,
@@ -86,9 +140,9 @@ function getList() {
     requirementList.value = res.data;
     total.value = res.total;
     loading.value = false;
-  })
+  });
 }
-getList()
+getList();
 </script>
 
 <style scoped>

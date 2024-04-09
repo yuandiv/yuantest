@@ -93,12 +93,12 @@ import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_priority_level, pms_req_origin, pms_req_classify, sys_normal_disable } =
+const { sys_priority_level, pms_req_origin, pms_req_classify, sys_enable_disable } =
     proxy.useDict(
         "sys_priority_level",
         "pms_req_origin",
         "pms_req_classify",
-        "sys_normal_disable"
+        "sys_enable_disable"
     );
 
 const emit = defineEmits(["submited", "close"]);

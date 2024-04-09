@@ -1,48 +1,79 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col :span="12">
           <el-form-item label="模块名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入模块名称" clearable />
+            <el-input
+              v-model="form.name"
+              placeholder="请输入模块名称"
+              clearable
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="模块编号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入模块编号" clearable />
+            <el-input
+              v-model="form.number"
+              placeholder="请输入模块编号"
+              clearable
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-              @change="changeProductOptions" />
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="父模块" prop="parent">
-            <y-tree-select v-model="form.parent" placeholder="请选择父模块" :optionsFunc="treeselect"
-              :optionsParams:="queryParams" @change="handleParentChanged" />
+            <y-tree-select
+              v-model="form.parent"
+              placeholder="请选择父模块"
+              :optionsFunc="treeselect"
+              :optionsParams:="queryParams"
+              @change="handleParentChanged"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择所负责人" :optionsFunc="listUser" />
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择所负责人"
+              :optionsFunc="listUser"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="状态" prop="status">
-            <y-radio v-model="form.status" :options="sys_normal_disable" />
+            <y-radio v-model="form.status" :options="sys_enable_disable" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              placeholder="请输入备注信息"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -51,7 +82,7 @@
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
         <el-button type="warning" @click="reset">重置</el-button>
-        <el-button @click='emit("close")'>取消</el-button>
+        <el-button @click="emit('close')">取消</el-button>
       </div>
     </template>
   </y-dialog>
@@ -63,9 +94,9 @@ import { treeselect } from "@/api/pms/module";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
   form: {},
@@ -75,10 +106,8 @@ const data = reactive({
   rules: {
     name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
     number: [{ required: true, message: "模块编号不能为空", trigger: "blur" }],
-    product: [
-      { required: true, message: "产品名称不能为空", trigger: "blur" },
-    ],
-  }
+    product: [{ required: true, message: "产品名称不能为空", trigger: "blur" }],
+  },
 });
 
 const { queryParams, form, rules } = toRefs(data);
@@ -89,7 +118,7 @@ const props = defineProps({
   getMethod: { type: Function, default: undefined },
   addMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
-})
+});
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
@@ -114,7 +143,7 @@ function open() {
         queryParams.value.product = form.value.product;
       });
     default:
-      reset()
+      reset();
   }
 }
 
@@ -128,17 +157,17 @@ function reset() {
 
 /** 提交按钮事件 */
 function submit() {
-  proxy.$refs['addRef'].validate((valid) => {
+  proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          submited()
+          submited();
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          submited()
+          submited();
         });
       }
     }
@@ -147,7 +176,7 @@ function submit() {
 
 /** submited事件 */
 function submited() {
-  emit('submited')
-  emit('close')
+  emit("submited");
+  emit("close");
 }
 </script>

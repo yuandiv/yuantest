@@ -42,7 +42,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="状态" prop="status">
-            <y-radio v-model="form.status" :options="sys_normal_disable" />
+            <y-radio v-model="form.status" :options="sys_enable_disable" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -70,7 +70,7 @@ import { treeselect } from "@/api/pms/version";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const emit = defineEmits(['submited', 'close'])
 

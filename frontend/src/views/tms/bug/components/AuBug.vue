@@ -1,68 +1,116 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col>
           <el-form-item label="缺陷名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入缺陷名称" clearable />
+            <el-input
+              v-model="form.name"
+              placeholder="请输入缺陷名称"
+              clearable
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-              @change="changeProductOptions" />
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-tree-select v-model="form.module" :optionsFunc="treeselect" :optionsParams="queryParams"
-              @change="changeModuleOptions" placeholder="请选择所属模块" />
+            <y-tree-select
+              v-model="form.module"
+              :optionsFunc="treeselect"
+              :optionsParams="queryParams"
+              @change="changeModuleOptions"
+              placeholder="请选择所属模块"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="影响版本" prop="version">
-            <y-select v-model="form.version" placeholder="请选择影响版本" :optionsFunc="listVersion"
-              :optionsParams="queryParams" />
+            <y-select
+              v-model="form.version"
+              placeholder="请选择影响版本"
+              :optionsFunc="listVersion"
+              :optionsParams="queryParams"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="缺陷类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择缺陷类型" :options="tms_bug_type" />
+            <y-select
+              v-model="form.type"
+              placeholder="请选择缺陷类型"
+              :options="tms_bug_type"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="严重性" prop="gravity">
-            <y-select v-model="form.gravity" placeholder="请选择严重性" :options="sys_gravity_level" />
+            <y-select
+              v-model="form.gravity"
+              placeholder="请选择严重性"
+              :options="sys_gravity_level"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="优先级" prop="priority">
-            <y-select v-model="form.priority" placeholder="请选择优先级" :options="sys_priority_level" />
+            <y-select
+              v-model="form.priority"
+              placeholder="请选择优先级"
+              :options="sys_priority_level"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="测试负责人" prop="towner">
-            <y-select v-model="form.towner" placeholder="请选择测试负责人" :optionsFunc="listUser" />
+            <y-select
+              v-model="form.towner"
+              placeholder="请选择测试负责人"
+              :optionsFunc="listUser"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="开发负责人" prop="downer">
-            <y-select v-model="form.downer" placeholder="请选择开发负责人" :optionsFunc="listUser" />
+            <y-select
+              v-model="form.downer"
+              placeholder="请选择开发负责人"
+              :optionsFunc="listUser"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="期望解决时间" prop="finished_expect">
-            <el-date-picker v-model="form.finished_expect" type="datetime" placeholder="请选择期望解决时间" style="width: 100%" />
+            <el-date-picker
+              v-model="form.finished_expect"
+              type="datetime"
+              placeholder="请选择期望解决时间"
+              style="width: 100%"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -74,22 +122,36 @@
       <el-row>
         <el-col>
           <el-form-item label="关联用例" prop="tcs">
-            <y-select v-model="form.tcs" placeholder="请选择关联用例" :optionsFunc="listTestCase" :optionsParams="queryParams"
-              multiple />
+            <y-select
+              v-model="form.tcs"
+              placeholder="请选择关联用例"
+              :optionsFunc="listTestCase"
+              :optionsParams="queryParams"
+              multiple
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="缺陷描述" prop="desc">
-            <y-editor editorId="editorBugDesc" v-model="form.desc" placeholder="请输入缺陷描述" />
+            <y-editor
+              editorId="editorBugDesc"
+              v-model="form.desc"
+              placeholder="请输入缺陷描述"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              :rows="5"
+              placeholder="请输入备注信息"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -98,14 +160,13 @@
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
         <el-button type="warning" @click="reset">重置</el-button>
-        <el-button @click='emit("close")'>取消</el-button>
+        <el-button @click="emit('close')">取消</el-button>
       </div>
     </template>
   </y-dialog>
 </template>
 
 <script setup name="AuBug">
-
 import { listProduct } from "@/api/pms/product";
 import { listVersion } from "@/api/pms/version";
 import { treeselect } from "@/api/pms/module";
@@ -121,7 +182,7 @@ const { tms_bug_type, sys_gravity_level, sys_priority_level, sys_yes_no } =
     "sys_yes_no"
   );
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
   form: {},
@@ -132,7 +193,7 @@ const data = reactive({
     name: undefined,
   },
   rules: {
-    name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "缺陷名称不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     version: [{ required: true, message: "影响版本不能为空", trigger: "blur" }],
     module: [{ required: true, message: "所属模块不能为空", trigger: "blur" }],
@@ -189,7 +250,7 @@ function open() {
         queryParams.value.module = form.value.module.value;
       });
     default:
-      reset()
+      reset();
   }
 }
 
@@ -208,15 +269,15 @@ function submit() {
   proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        form.value.tcs = proxy.formatOptions(form.value.tcs)
+        form.value.tcs = proxy.formatOptions(form.value.tcs);
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          submited()
+          submited();
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          submited()
+          submited();
         });
       }
     }
@@ -225,7 +286,7 @@ function submit() {
 
 /** submited事件 */
 function submited() {
-  emit('submited')
-  emit('close')
+  emit("submited");
+  emit("close");
 }
 </script>

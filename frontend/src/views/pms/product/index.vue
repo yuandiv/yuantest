@@ -9,7 +9,7 @@
         <y-select v-model="queryParams.type" placeholder="请选择产品类型" :options="pms_product_type" />
       </el-form-item>
       <el-form-item label="产品状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择产品状态" :options="sys_normal_disable" />
+        <y-select v-model="queryParams.status" placeholder="请选择产品状态" :options="sys_enable_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -75,7 +75,7 @@
       <el-table-column label="状态" align="center" prop="status" v-if="columns[4].visible" :show-overflow-tooltip="true"
         sortable>
         <template #default="scope">
-          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[5].visible" sortable width="160">
@@ -123,7 +123,7 @@ import {
 import AuProd from "./components/AuProd";
 
 const { proxy } = getCurrentInstance();
-const { pms_product_type, sys_normal_disable } = proxy.useDict("pms_product_type", "sys_normal_disable");
+const { pms_product_type, sys_enable_disable } = proxy.useDict("pms_product_type", "sys_enable_disable");
 
 const id = ref(null);
 const ids = ref([]);

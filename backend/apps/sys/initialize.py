@@ -25,7 +25,7 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
                 "name": "系统开关",
-                "type": "sys_normal_disable",
+                "type": "sys_enable_disable",
                 "remark": "系统开关列表"
             },
             {
@@ -35,7 +35,7 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
                 "name": "系统状态",
-                "type": "sys_common_status",
+                "type": "sys_success_fail",
                 "remark": "系统状态列表"
             },
             {
@@ -104,7 +104,7 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "系统任务类型",
+                "name": "系统任务状态",
                 "type": "sys_job_status",
                 "remark": "系统任务类型列表"
             },
@@ -114,19 +114,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "系统通知状态",
-                "type": "sys_notice_status",
-                "remark": "系统通知状态列表"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "系统操作类型",
-                "type": "sys_req_method",
-                "remark": "系统操作类型列表"
+                "name": "系统HTTP请求类型",
+                "type": "sys_http_method",
+                "remark": ""
             },
         ]
         dict_data = [
@@ -137,13 +127,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_normal_disable",
+                "type": "sys_enable_disable",
                 "sort": 1,
-                "label": "正常",
+                "label": "启用",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "正常状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -152,13 +142,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_normal_disable",
+                "type": "sys_enable_disable",
                 "sort": 2,
                 "label": "停用",
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "停用状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -167,13 +157,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_common_status",
+                "type": "sys_success_fail",
                 "sort": 1,
                 "label": "成功",
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "成功状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -182,13 +172,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_common_status",
+                "type": "sys_success_fail",
                 "sort": 2,
                 "label": "失败",
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "失败状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -218,7 +208,7 @@ class Init(Initialize):
                 "value": "N",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "系统默认否"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -233,7 +223,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "性别男"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -248,22 +238,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "性别女"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_user_sex",
-                "sort": 3,
-                "label": "未知",
-                "value": "2",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "未知"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -278,7 +253,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "显示菜单"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -293,7 +268,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "显示菜单"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -308,7 +283,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "低优先级"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -323,7 +298,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "中优先级"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -338,7 +313,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "高优先级"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -353,7 +328,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "提示级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -368,7 +343,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "一般级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -383,7 +358,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "严重级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -398,7 +373,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "致命级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -413,7 +388,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "系统通知"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -428,7 +403,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "系统公告"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -437,43 +412,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_notice_status",
-                "sort": 1,
-                "label": "正常",
-                "value": "0",
-                "tagType": "primary",
-                "tagClass": "",
-                "remark": "正常状态"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_notice_status",
-                "sort": 2,
-                "label": "关闭",
-                "value": "1",
-                "tagType": "danger",
-                "tagClass": "",
-                "remark": "关闭状态"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "sys_req_method",
+                "type": "sys_http_method",
                 "sort": 1,
                 "label": "GET",
                 "value": "GET",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "GET"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -482,13 +427,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_req_method",
+                "type": "sys_http_method",
                 "sort": 2,
                 "label": "POST",
                 "value": "POST",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "POST"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -497,13 +442,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_req_method",
+                "type": "sys_http_method",
                 "sort": 3,
                 "label": "PUT",
                 "value": "PUT",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "PUT"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -512,13 +457,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_req_method",
+                "type": "sys_http_method",
                 "sort": 4,
                 "label": "PATCH ",
                 "value": "PATCH",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "PATCH"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -527,13 +472,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "sys_req_method",
+                "type": "sys_http_method",
                 "sort": 5,
                 "label": "DELETE",
                 "value": "DELETE",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "DELETE"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -548,7 +493,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "未执行状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -563,7 +508,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": "执行中"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -578,7 +523,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "已完成"
+                "remark": ""
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -1593,12 +1538,12 @@ class Init(Initialize):
 
     def run(self):
         self.init_dict()
-        self.init_dept()
+        # self.init_dept()
         self.init_post()
         self.init_config()
         self.init_menu()
         self.init_role()
-        self.init_users()
+        # self.init_users()
 
 
 def main(reset=False):

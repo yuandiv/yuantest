@@ -46,8 +46,10 @@ const editorConfig = {
       // 自定义插入
       customInsert(res, insertFn) {
         // 文件服务器地址
-        const url = import.meta.env.VITE_APP_BASE_API + res.data.url;
-        insertFn(url);
+        const alt = res.data.name
+        const href = window.location.href
+        const src = window.location.origin + import.meta.env.VITE_APP_BASE_API + res.data.url;
+        insertFn(src, alt, href);
       },
       // 单个文件上传成功之后
       onSuccess(file, res) {
@@ -60,6 +62,13 @@ const editorConfig = {
       // 上传错误，或者触发 timeout 超时
       onError(file, err, res) {
         console.log(`${file.name} 上传出错`, err, res)
+      },
+    },
+    insertImage: {
+      onInsertedImage(imageNode) {
+        if (imageNode == null) return
+        const { src, alt, href } = imageNode
+        console.log('inserted image', src, alt, href)
       },
     },
     uploadVideo: {

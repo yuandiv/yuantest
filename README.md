@@ -1,8 +1,8 @@
-# YuanTest
+# YuanTest测试管理平台
 
-## backend
+## 后端
 
-### Project setup
+### 安装部署
 
 ```
 pip install -r requirements.txt
@@ -11,18 +11,20 @@ pip-review --local --interactive
 python manage.py makemigrations
 python manage.py migrate
 python manage.py init (-Y :表示覆盖)
+# 将静态文件收集至独立目录
+python manage.py collectstatic
 python manage.py runserver 0.0.0.0:8000
 ```
 
-### RabbitMQ setup
+### RabbitMQ 启动
 
 ```
 rabbitmq-server
 ```
 
-### Celery setup
+### Celery 启动
 
-windows:
+windows环境下:
 
 ```
 celery -A application worker --concurrency=4 --loglevel=INFO -P threads
@@ -32,15 +34,15 @@ celery -A application worker --loglevel=INFO -P eventlet
 celery -A application worker --loglevel=INFO -P gevent
 ```
 
-folwer:
+### Folwer 启动:
 
 ```
 celery -A application flower
 ```
 
-## frontend
+## 前端
 
-### Project setup
+### 安装部署
 
 ```
 
@@ -51,7 +53,7 @@ yarn dev
 
 ```
 
-#### Compiles and hot-reloads for development
+#### 用于开发环境
 
 ```
 
@@ -59,7 +61,7 @@ yarn serve
 
 ```
 
-#### Compiles and minifies for production
+#### 用户生产环境
 
 ```
 
@@ -67,7 +69,7 @@ yarn build
 
 ```
 
-#### Lints and fixes files
+#### Lints
 
 ```
 
@@ -75,9 +77,9 @@ yarn lint
 
 ```
 
-#### Customize configuration
+#### 其他配置
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+1.[https://cli.vuejs.org/config/](https://cli.vuejs.org/config/).
 
 ```
 

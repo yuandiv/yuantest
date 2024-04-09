@@ -6,8 +6,10 @@ from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 import reversion
 
+
 def timestamp_bug():
     return 'BUG' + str(round(time()*100000))
+
 
 @reversion.register()
 class Bug(CoreModel):
@@ -20,7 +22,7 @@ class Bug(CoreModel):
         help_text="产品信息")
     module = models.ForeignKey(
         to='pms.Module',
-        related_name="tms_bug_mod",
+        related_name="tms_bug_module",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父模块",
@@ -28,7 +30,7 @@ class Bug(CoreModel):
     )
     version = models.ForeignKey(
         to='pms.Version',
-        related_name="tms_bug_ver",
+        related_name="tms_bug_version",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="影响版本",

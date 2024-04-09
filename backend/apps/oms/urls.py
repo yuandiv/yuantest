@@ -6,6 +6,7 @@ from rest_framework import routers
 router = routers.SimpleRouter()
 
 urlpatterns = [
+    path('env/', include('apps.oms.env.urls')),
     path('device/', include('apps.oms.device.urls')),
     path('hawkeye/', include('apps.oms.hawkeye.urls')),
 ]

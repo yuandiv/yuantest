@@ -73,6 +73,12 @@ h6 {
 .el-form .el-form-item__label {
   font-weight: 700;
 }
+
+/* 设置宽度为自动以覆盖内联样式 */
+.el-select__input {
+  width: auto !important;
+}
+
 .el-dialog:not(.is-fullscreen) {
   margin-top: 6vh !important;
 }

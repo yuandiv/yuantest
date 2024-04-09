@@ -1,11 +1,31 @@
 <template>
-  <el-select :v-loading="loading" @visible-change="visibleChange" style="width: 200px" filterable clearable>
-    <el-option v-for="item in calculateOptions" :key="item" :label="item.label ? item.label : item[props.descKey] ? item.name + `(${item[props.descKey]})` : item.name
-      " :value="item[props.valueKey] ? item[props.valueKey] : item.id ? item.id : item.value" />
+  <el-select
+    :v-loading="loading"
+    @visible-change="visibleChange"
+    filterable
+    clearable
+  >
+    <el-option
+      v-for="item in calculateOptions"
+      :key="item"
+      :label="
+        item.label
+          ? item.label
+          : item[props.descKey]
+          ? item.name + `(${item[props.descKey]})`
+          : item.name
+      "
+      :value="
+        item[props.valueKey]
+          ? item[props.valueKey]
+          : item.id
+          ? item.id
+          : item.value
+      "
+    />
   </el-select>
 </template>
 <script setup name="YSelect">
-
 const loading = ref(false);
 const dynamicOptions = ref();
 
@@ -15,11 +35,11 @@ const props = defineProps({
   valueKey: { type: String, default: "id" },
   optionsFunc: { type: Function, default: undefined },
   optionsParams: { type: Object, default: { nopaginate: true } },
-})
+});
 
 const calculateOptions = computed(() => {
-  return dynamicOptions.value ? dynamicOptions.value : props.options
-})
+  return dynamicOptions.value ? dynamicOptions.value : props.options;
+});
 
 /** 获取选项列表 */
 function visibleChange(val) {

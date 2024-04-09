@@ -1,6 +1,12 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col :span="24">
           <el-form-item label="任务名称" prop="name">
@@ -10,51 +16,101 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-              @change="changeProductOptions" />
+          <el-form-item label="任务类型" prop="type">
+            <y-select
+              v-model="form.type"
+              placeholder="请选择任务类型"
+              :options="tms_job_type"
+              @change="handleTypeChange"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择负责人"
+              :optionsFunc="listUser"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="任务类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择任务类型" :options="tms_job_type" @change="handleTypeChange" />
+          <el-form-item label="所属产品" prop="product">
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="测试场景" prop="scene">
-            <y-select v-model="form.scene" placeholder="请选择测试场景" :options="tms_job_scene" />
+          <el-form-item label="测试计划" prop="testplan">
+            <y-select
+              v-model="form.testplan"
+              placeholder="请选择测试计划"
+              :optionsFunc="listTestPlan"
+              :optionsParams="queryParams"
+              @change="changeTestPlanOptions"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
-          <el-form-item label="选择用例" style="font-weight:bold">
-            <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
+          <el-form-item label="测试用例" prop="tcs" style="font-weight: bold">
+            <el-checkbox
+              v-model="caseExpand"
+              @change="handleCheckedTreeExpand($event)"
+              >展开/折叠
             </el-checkbox>
-            <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
+            <el-checkbox
+              v-model="caseNodeAll"
+              @change="handleCheckedTreeNodeAll($event)"
+              >全选/全不选
             </el-checkbox>
-            <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
+            <el-checkbox
+              v-model="caseCheckStrictly"
+              @change="handleCheckedTreeConnect($event)"
+              >父子联动
             </el-checkbox>
-            <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'name', children: 'children' }">
+            <el-tree
+              class="tree-border"
+              :data="caseOptions"
+              show-checkbox
+              ref="caseRef"
+              node-key="id"
+              :check-strictly="!caseCheckStrictly"
+              empty-text="加载中，请稍候"
+              :props="{ label: 'name', children: 'children' }"
+            >
             </el-tree>
           </el-form-item>
         </el-col>
       </el-row>
+      <!-- <el-row>
+        <el-col>
+          <el-form-item label="测试环境" prop="env">
+            <y-select
+              v-model="form.env"
+              placeholder="请选择测试环境"
+              :optionsFunc="listEnv"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row> -->
       <div v-if="automate">
         <el-row>
           <el-col :span="12">
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip content="执行策略影响测试用例并发与顺序执行" placement="top">
+                  <el-tooltip
+                    content="执行策略影响测试用例并发与顺序执行"
+                    placement="top"
+                  >
                     <el-icon>
                       <question-filled />
                     </el-icon>
@@ -63,8 +119,8 @@
                 </span>
               </template>
               <el-radio-group v-model="form.policy">
-                <el-radio label="0">并发执行</el-radio>
-                <el-radio label="1">顺序执行</el-radio>
+                <el-radio value="0">并发执行</el-radio>
+                <el-radio value="1">顺序执行</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -72,21 +128,45 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip content="任务级别影响分析、重试等操作的颗粒度" placement="top">
+                  <el-tooltip
+                    content="执行级别影响分析、重试等操作的颗粒度"
+                    placement="top"
+                  >
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  操作级别
+                  执行级别
                 </span>
               </template>
               <el-radio-group v-model="form.operate_level">
-                <el-radio label="0">用例级</el-radio>
-                <el-radio label="1">步骤级</el-radio>
+                <el-radio value="0">用例级</el-radio>
+                <el-radio value="1">步骤级</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row>
+          <el-col>
+            <el-form-item prop="script">
+              <template #label>
+                <span>
+                  <el-tooltip
+                    content="说明：执行脚本用于实现执行细节，此处填写执行脚本路径"
+                    placement="top"
+                  >
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  执行脚本
+                </span>
+              </template>
+              <el-input v-model="form.script" placeholder="请填写输入脚本" />
+            </el-form-item>
+          </el-col>
+        </el-row>
+
         <el-row>
           <el-col :span="24">
             <el-form-item prop="params">
@@ -103,14 +183,15 @@
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  任务参数
+                  执行参数
                 </span>
               </template>
-              <div class="json-editor">
-                <vue-json-pretty :editable="true" :show-line="true" :show-icon="true" :show-line-number="true"
-                  :show-length="true" :show-double-quotes="true" :deep="4" editable-trigger="click"
-                  v-model:data="form.params" />
-              </div>
+              <el-input
+                v-model="form.params"
+                type="textarea"
+                :rows="5"
+                placeholder="请输入执行参数"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -130,11 +211,25 @@
         </el-row>
       </div>
       <el-form-item label="备注" prop="remark">
-        <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
+        <el-input
+          v-model="form.remark"
+          type="textarea"
+          :rows="5"
+          placeholder="请输入备注信息"
+        />
       </el-form-item>
     </el-form>
-    <y-dialog title="Cron表达式生成器" v-model="openCron" append-to-body destroy-on-close>
-      <crontab @submit="submitCronTab" @close="openCron = false" :expression="expression">
+    <y-dialog
+      title="Cron表达式生成器"
+      v-model="openCron"
+      append-to-body
+      destroy-on-close
+    >
+      <crontab
+        @submit="submitCronTab"
+        @close="openCron = false"
+        :expression="expression"
+      >
       </crontab>
     </y-dialog>
 
@@ -150,16 +245,24 @@
 
 <script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
+import { listTestPlan } from "@/api/tms/testplan";
+import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
-import VueJsonPretty from 'vue-json-pretty';
-import 'vue-json-pretty/lib/styles.css';
+import "vue-json-pretty/lib/styles.css";
 
 const { proxy } = getCurrentInstance();
-const { tms_job_scene, tms_job_type } = proxy.useDict(
+const {
+  tms_job_scene,
+  tms_job_type,
+  tms_job_fuzzing_type,
+  tms_job_fuzzing_engine,
+} = proxy.useDict(
   "tms_job_scene",
-  "tms_job_type"
+  "tms_job_type",
+  "tms_job_fuzzing_type",
+  "tms_job_fuzzing_engine"
 );
 
 const emit = defineEmits(["submited", "close"]);
@@ -172,45 +275,7 @@ const caseRef = ref(null);
 const caseExpand = ref(true);
 const caseNodeAll = ref(false);
 const caseCheckStrictly = ref(true);
-const defaultParams = ref(
-  {
-    dut: {
-      host: "",  // 执行器IP地址
-      username: "",
-      password: "",
-    },
-    setting: {
-      accurate: [],
-      search_mode: "many",
-      duplicate_check: false
-    },
-    scripts: {
-      online: false,
-      update_rule_script: "/var/yuantest/scripts/update_rule_script.py",
-      send_data_script: "/var/yuantest/scripts/send_data_script.py",
-      count_hits_packets_script: "/var/yuantest/scripts/count_hits_packets_script.py",
-    },
-    resources: {
-      resource: "",
-      deep_resource: "",
-      pcap_lowercase: false,
-      pcap_uppercase: false,
-      proto_inbind: true,
-      proto_lowercase: false,
-      proto_uppercase: false,
-      packet_inbind: true,
-      packet_lowercase: false,
-      packet_uppercase: false,
-      datetime_format: true
-    },
-    compare: {
-      compare_mode: "==",
-      ignore_order: true,
-      ignore_string_case: true,
-      report_repetition: true
-    }
-  }
-)
+const defaultParams = ref({});
 
 const data = reactive({
   form: {},
@@ -227,11 +292,12 @@ const data = reactive({
   rules: {
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
-    scene: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+    // owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    scene: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
+    env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-  }
+  },
 });
 
 const { queryParams, form, rules } = toRefs(data);
@@ -244,17 +310,22 @@ const props = defineProps({
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 切换手动/自动化任务/自动化专项任务类型 */
+/** 切换手动/测试任务/测试专项任务类型 */
 function handleTypeChange(val) {
   automate.value = val === "1" ? true : false;
 }
 
-/** 获取选中的产品对象信息 */
+/** 选中产品信息变更事件 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
   treeselect(queryParams.value).then((response) => {
     caseOptions.value = response.data;
   });
+}
+
+/** 选中计划信息变更事件 */
+function changeTestPlanOptions(val) {
+  console.log("选中计划信息变更事件");
 }
 
 /** cron表达式按钮操作 */
@@ -286,9 +357,9 @@ function open() {
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
         nextTick(() => {
-          handleTypeChange(form.value.type)
-          queryParams.value.product = form.value.product.value
-          getTreeNodes(treeselect, form.value.tcs)
+          handleTypeChange(form.value.type);
+          queryParams.value.product = form.value.product.value;
+          getTreeNodes(treeselect, form.value.tcs);
         });
       });
     default:
@@ -309,7 +380,7 @@ function reset() {
     scene: "0",
     policy: "0",
     operate_level: "0",
-    params: defaultParams.value
+    params: JSON.stringify(defaultParams.value),
   };
   proxy.resetForm("addRef");
 }
@@ -335,23 +406,23 @@ function handleCheckedTreeConnect(value) {
 /** 所有用例节点数据 */
 function getCaseAllCheckedKeys() {
   // 目前被选中的用例节点
-  let checkedKeys = []
+  let checkedKeys = [];
   let checkedNodes = caseRef.value.getCheckedNodes();
 
   checkedNodes.forEach(function (node) {
     if (node.type == "TestCase") {
-      checkedKeys.push(node.id)
+      checkedKeys.push(node.id);
     }
-  })
+  });
 
   // 半选中的用例节点
-  let halfCheckedKeys = []
+  let halfCheckedKeys = [];
   let halfCheckedNodes = caseRef.value.getHalfCheckedNodes();
   halfCheckedNodes.forEach(function (node) {
     if (node.type == "TestCase") {
-      halfCheckedKeys.push(node.id)
+      halfCheckedKeys.push(node.id);
     }
-  })
+  });
   checkedKeys.unshift.apply(checkedKeys, halfCheckedKeys);
   return checkedKeys;
 }
@@ -383,7 +454,6 @@ function submited() {
 }
 </script>
 
-
 <style>
 .tree-border {
   height: 400px;
@@ -395,7 +465,7 @@ function submited() {
 .json-editor {
   margin-top: 5px;
   border: 1px solid #e5e6e7;
-  background: #FFFFFF none;
+  background: #ffffff none;
   border-radius: 4px;
   width: 100%;
   height: 400px;

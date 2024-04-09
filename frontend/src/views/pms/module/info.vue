@@ -3,22 +3,41 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+        <el-button type="primary" plain icon="Back" @click="handleBack"
+          >返回</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:mod:edit']">修改</el-button>
+        <el-button
+          type="success"
+          plain
+          icon="Edit"
+          @click="handleEdit"
+          v-hasPermi="['pms:mod:edit']"
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:mod:delete']">删除
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          @click="handleDelete"
+          v-hasPermi="['pms:mod:delete']"
+          >删除
         </el-button>
       </el-col>
-      <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+      <y-history-toolbar
+        :prefix="form.prefix"
+        :historys="historys"
+        :command="handleCommand"
+      />
     </el-row>
 
     <el-row :gutter="10" :loading="loading">
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <req-card :module="id" />
+        <reqs-card :module="id" />
         <br />
         <el-card>
           <div class="card-header">
@@ -40,13 +59,20 @@
                   form.name
                 }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">
-                  <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                    class="link-type">
+                  <router-link
+                    v-if="form.product"
+                    :to="'/pms/product-info/index/' + form.product.value"
+                    class="link-type"
+                  >
                     <span>{{ form.product.label }}</span>
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="父模块">
-                  <router-link v-if="form.parent" :to="'/pms/module-info/index/' + form.parent.value" class="link-type">
+                  <router-link
+                    v-if="form.parent"
+                    :to="'/pms/module-info/index/' + form.parent.value"
+                    class="link-type"
+                  >
                     <span>{{ form.parent.label }}</span>
                   </router-link>
                 </el-descriptions-item>
@@ -57,7 +83,10 @@
                   form.create_time
                 }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
-                  <y-dict-tag :options="sys_normal_disable" :value="form.status" />
+                  <y-dict-tag
+                    :options="sys_enable_disable"
+                    :value="form.status"
+                  />
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
@@ -72,7 +101,8 @@
                 <el-descriptions-item label="关联缺陷" :span="2">{{
                   form.bugs
                 }}</el-descriptions-item>
-                <el-descriptions-item label="关联版本">{{ form.versions }}
+                <el-descriptions-item label="关联版本"
+                  >{{ form.versions }}
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
@@ -81,20 +111,33 @@
       </el-col>
 
       <!-- 添加或修改对话框 -->
-      <au-mod :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getModule"
-        :updateMethod="updateModule" @submited="submited" @close="open = false">
+      <au-mod
+        :id="id"
+        v-model="open"
+        :title="title"
+        :operate="operate"
+        :getMethod="getModule"
+        :updateMethod="updateModule"
+        @submited="submited"
+        @close="open = false"
+      >
       </au-mod>
     </el-row>
   </div>
 </template>
 
 <script setup name="ModuleInfo">
-import { getModule, getHistory, updateModule, delModule } from "@/api/pms/module";
-import ReqCard from "@/views/pms/requirement/components/ReqCard";
+import {
+  getModule,
+  getHistory,
+  updateModule,
+  delModule,
+} from "@/api/pms/module";
+import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
 import AuMod from "./components/AuMod";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const id = proxy.$route.params.id;
 const open = ref(false);
@@ -117,13 +160,13 @@ function getInfo() {
     loading.value = false;
   });
   getHistory(id).then((res) => {
-    historys.value = res.data
+    historys.value = res.data;
   });
 }
 
 /** 查询某条历史记录 */
 function handleCommand(command) {
-  form.value = command
+  form.value = command;
 }
 
 /** 返回按钮操作 */
@@ -141,7 +184,9 @@ function handleEdit() {
 function handleDelete() {
   proxy.$modal
     .confirm(
-      '是否确认删除模块"' + form.value.name + '"的数据项？若确认删除，该模块关联信息也将被删除！'
+      '是否确认删除模块"' +
+        form.value.name +
+        '"的数据项？若确认删除，该模块关联信息也将被删除！'
     )
     .then(() => {
       return delModule(id);
@@ -150,7 +195,7 @@ function handleDelete() {
       proxy.$modal.msgSuccess("删除成功");
       handleBack();
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */

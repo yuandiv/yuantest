@@ -187,6 +187,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/tms/testplan-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:testplan:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/tms/testplan/info'),
+        name: 'TestPlanInfo',
+        meta: { title: '计划详情', activeMenu: '/tms/testplan' }
+      }
+    ]
+  },
+  {
     path: '/tms/testcase-info',
     component: Layout,
     hidden: true,
@@ -197,20 +211,6 @@ export const dynamicRoutes = [
         component: () => import('@/views/tms/testcase/info'),
         name: 'TestCaseInfo',
         meta: { title: '用例详情', activeMenu: '/tms/testcase' }
-      }
-    ]
-  },
-  {
-    path: '/tms/bug-info',
-    component: Layout,
-    hidden: true,
-    permissions: ['tms:bug:list'],
-    children: [
-      {
-        path: 'index/:id(\\S+)',
-        component: () => import('@/views/tms/bug/info'),
-        name: 'BugInfo',
-        meta: { title: '缺陷详情', activeMenu: '/tms/bug' }
       }
     ]
   },
@@ -239,6 +239,20 @@ export const dynamicRoutes = [
         component: () => import('@/views/tms/job/info'),
         name: 'JobInfo',
         meta: { cache: false, title: '执行信息', activeMenu: '/tms/job' }
+      }
+    ]
+  },
+  {
+    path: '/tms/bug-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:bug:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/tms/bug/info'),
+        name: 'BugInfo',
+        meta: { title: '缺陷详情', activeMenu: '/tms/bug' }
       }
     ]
   },
@@ -295,6 +309,20 @@ export const dynamicRoutes = [
         component: () => import('@/views/tools/analysis/info'),
         name: 'AnalysisInfo',
         meta: { title: '分析详情', activeMenu: '/tools/analysis' }
+      }
+    ]
+  },
+  {
+    path: '/oms/env-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['oms:env:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/oms/env/info'),
+        name: 'EnvInfo',
+        meta: { title: '环境详情', activeMenu: '/oms/env' }
       }
     ]
   },

@@ -22,9 +22,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "登录类型",
-                "type": "oms_login_type",
-                "remark": "登录类型列表"
+                "name": "设备类型",
+                "type": "oms_device_type",
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -34,7 +34,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "操作系统",
                 "type": "oms_oper_system",
-                "remark": "操作系统类型"
+                "remark": ""
             },
         ]
         dict_data = [
@@ -45,13 +45,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 1,
-                "label": "SSH",
+                "label": "Dut(被测件)",
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "SSH"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -60,13 +60,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 2,
-                "label": "Telent",
+                "label": "PC(客户端)",
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "Telent"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -75,13 +75,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 3,
-                "label": "RDP",
+                "label": "PServer(服务器)",
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "RDP"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -90,13 +90,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 4,
-                "label": "FTP",
+                "label": "Switch(交换机)",
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "FTP"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -105,13 +105,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 5,
-                "label": "SFTP",
+                "label": "Router(路由器)",
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "SFTP"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -120,28 +120,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "oms_login_type",
+                "type": "oms_device_type",
                 "sort": 6,
-                "label": "Serial",
+                "label": "Tester(测试仪)",
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "Serial"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "oms_login_type",
-                "sort": 6,
-                "label": "VNC",
-                "value": "5",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "VNC"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -212,6 +197,7 @@ class Init(Initialize):
         初始化菜单表-运维管理
         """
         oms = uuid.uuid4()
+        oms_env = uuid.uuid4()
         oms_device = uuid.uuid4()
         oms_hawkeye = uuid.uuid4()
         self.menu_oms_data = [
@@ -230,7 +216,100 @@ class Init(Initialize):
                 "nesting": True,
                 "redirect": "noRedirect",
                 "parent_id": None,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": oms_env,
+                "name": "环境管理",
+                "type": "C",
+                "icon": "env",
+                "path": "env",
+                "component": "oms/env/index",
+                "perms": "oms:env:list",
+                "parent_id": oms,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境查询",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:query",
+                "parent_id": oms_env,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境新增",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:add",
+                "parent_id": oms_env,
+                "sort": 2,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境修改",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:edit",
+                "parent_id": oms_env,
+                "sort": 3,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境删除",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:delete",
+                "parent_id": oms_env,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境导入",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:import",
+                "parent_id": oms_env,
                 "sort": 5,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "环境导出",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:export",
+                "parent_id": oms_env,
+                "sort": 6,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -338,7 +417,7 @@ class Init(Initialize):
                 "component": "oms/hawkeye/index",
                 "perms": "oms:hawkeye:list",
                 "parent_id": oms,
-                "sort": 2,
+                "sort": 3,
             },
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")

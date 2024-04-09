@@ -3,6 +3,7 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
 
+
 class LoginLog(CoreModel):
     LOGIN_TYPE_CHOICES = (
         (1, '普通登录'),
@@ -118,17 +119,9 @@ class LoginLog(CoreModel):
         verbose_name="纬度",
         help_text="纬度"
     )
-    login_type = models.IntegerField(
-        default=1,
-        choices=LOGIN_TYPE_CHOICES,
-        verbose_name="登录类型",
-        help_text="登录类型"
-    )
 
     class Meta:
         db_table = table_prefix + 'system_loginlog'
         verbose_name = '登录日志'
         verbose_name_plural = verbose_name
         ordering = ('-create_time',)
-
-

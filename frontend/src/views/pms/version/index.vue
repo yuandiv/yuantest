@@ -9,7 +9,7 @@
         <el-input v-model="queryParams.name" placeholder="请输入版本名称/编号" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="版本状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择版本状态" :options="sys_normal_disable" />
+        <y-select v-model="queryParams.status" placeholder="请选择版本状态" :options="sys_enable_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
         <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
@@ -68,7 +68,7 @@
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
-          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[4].visible" sortable
@@ -118,7 +118,7 @@ import { listProduct } from "@/api/pms/product";
 import AuVer from "./components/AuVer";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const id = ref(null);
 const ids = ref([]);

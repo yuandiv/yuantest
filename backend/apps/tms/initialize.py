@@ -26,9 +26,19 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试任务状态",
+                "name": "测试场景",
+                "type": "tms_job_scene",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "任务状态",
                 "type": "tms_job_status",
-                "remark": "测试任务状态列表"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -38,7 +48,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "任务类型",
                 "type": "tms_job_type",
-                "remark": "任务类型列表"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -46,9 +56,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试场景",
-                "type": "tms_job_scene",
-                "remark": "测试场景列表"
+                "name": "模糊测试引擎",
+                "type": "tms_job_fuzzing_engine",
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -56,9 +66,19 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试缺陷分类",
+                "name": "模糊测试类型",
+                "type": "tms_job_fuzzing_type",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "缺陷分类",
                 "type": "tms_bug_type",
-                "remark": "测试缺陷分类列表"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -66,9 +86,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试缺陷关闭类型",
-                "type": "tms_bug_ctype",
-                "remark": "测试缺陷关闭类型列表"
+                "name": "缺陷关闭类型",
+                "type": "tms_bug_close_type",
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -76,9 +96,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试用例类型",
+                "name": "用例类型",
                 "type": "tms_tc_type",
-                "remark": "测试用例类型"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -86,9 +106,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试适用阶段",
+                "name": "适用阶段",
                 "type": "tms_tc_stage",
-                "remark": "测试适用阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -96,9 +116,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "测试用例执行结果",
+                "name": "用例执行结果",
                 "type": "tms_tc_result",
-                "remark": "测试用例执行结果"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -108,7 +128,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "结果分析",
                 "type": "tms_tc_analysis",
-                "remark": "用例执行结果分析列表"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -118,7 +138,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "用例级别",
                 "type": "tms_tc_level",
-                "remark": "用例级别"
+                "remark": ""
             },
         ]
         dict_data = [
@@ -135,7 +155,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "手工测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -150,7 +170,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "自动化测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -165,7 +185,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "界面测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -180,7 +200,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "接口测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -195,7 +215,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "性能测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -206,11 +226,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_scene",
                 "sort": 4,
-                "label": "解析测试",
+                "label": "协议解析测试",
                 "value": "3",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "解析测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -221,11 +241,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_scene",
                 "sort": 5,
-                "label": "还原测试",
+                "label": "报文还原测试",
                 "value": "4",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "还原测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -236,11 +256,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_scene",
                 "sort": 6,
-                "label": "筛选测试",
+                "label": "规则加载测试",
                 "value": "5",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "筛选测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -251,11 +271,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_scene",
                 "sort": 7,
-                "label": "通联测试",
+                "label": "规则筛选测试",
                 "value": "6",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "通联测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -266,11 +286,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_job_scene",
                 "sort": 8,
-                "label": "其他测试",
+                "label": "通联日志测试",
                 "value": "7",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "其他测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -285,7 +305,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "未执行状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -300,7 +320,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "初始化状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -315,7 +335,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "执行中状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -330,7 +350,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "成功状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -345,7 +365,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "失败状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -360,7 +380,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "阻塞状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -375,7 +395,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "暂停状态"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -390,7 +410,112 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": "停止状态"
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_engine",
+                "sort": 1,
+                "label": "生成引擎",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_engine",
+                "sort": 2,
+                "label": "变异引擎",
+                "value": "1",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_type",
+                "sort": 1,
+                "label": "随机测试",
+                "value": "0",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_type",
+                "sort": 2,
+                "label": "范围测试",
+                "value": "1",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_type",
+                "sort": 3,
+                "label": "类型测试",
+                "value": "2",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_type",
+                "sort": 4,
+                "label": "边界值测试",
+                "value": "3",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_job_fuzzing_type",
+                "sort": 5,
+                "label": "异常值测试",
+                "value": "4",
+                "tagType": "primary",
+                "tagClass": "",
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -405,7 +530,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品功能类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -420,7 +545,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品性能类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -435,7 +560,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品接口类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -450,7 +575,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品安全类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -465,7 +590,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品体验类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -480,7 +605,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品配置类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -495,7 +620,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品部署类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -510,7 +635,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品设计类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -525,7 +650,7 @@ class Init(Initialize):
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品其他类缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -534,13 +659,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 1,
                 "label": "已解决",
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "已解决"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -549,13 +674,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 2,
                 "label": "设计如此",
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "设计如此"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -564,13 +689,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 3,
                 "label": "重复提交",
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "重复提交"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -579,13 +704,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 4,
                 "label": "无法重现",
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "无法重现"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -594,13 +719,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 5,
                 "label": "延期处理",
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "延期处理"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -609,13 +734,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 6,
                 "label": "外部原因",
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "外部原因"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -624,13 +749,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_ctype",
+                "type": "tms_bug_close_type",
                 "sort": 7,
                 "label": "不予解决",
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "不予解决"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -641,11 +766,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 1,
-                "label": "功能测试",
+                "label": "界面测试",
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "功能测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -656,11 +781,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 2,
-                "label": "性能测试",
+                "label": "接口测试",
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "性能测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -671,11 +796,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 3,
-                "label": "安全性测试",
+                "label": "协议测试",
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "安全性测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -686,11 +811,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 4,
-                "label": "兼容性测试",
+                "label": "安装卸载",
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "兼容性测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -701,11 +826,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 5,
-                "label": "安装卸载",
+                "label": "配置测试",
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "安装卸载"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -716,11 +841,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 6,
-                "label": "配置测试",
+                "label": "功能测试",
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "配置测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -731,11 +856,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 7,
-                "label": "文档测试",
+                "label": "性能测试",
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "文档测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -746,11 +871,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 8,
-                "label": "接口测试",
+                "label": "文档测试",
                 "value": "7",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "接口测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -761,11 +886,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 9,
-                "label": "协议测试",
+                "label": "安全性测试",
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "协议测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -776,26 +901,11 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "tms_tc_type",
                 "sort": 10,
-                "label": "界面测试",
+                "label": "兼容性测试",
                 "value": "9",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "界面测试"
-            },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "default": True,
-                "id": uuid.uuid4(),
-                "type": "tms_tc_type",
-                "sort": 11,
-                "label": "模糊测试",
-                "value": "10",
-                "tagType": "default",
-                "tagClass": "",
-                "remark": "模糊测试"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -810,7 +920,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "冒烟测试阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -825,7 +935,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "单元测试阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -840,7 +950,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "功能测试阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -855,7 +965,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "集成测试阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -870,7 +980,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "系统测试阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -885,7 +995,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "版本验证阶段"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -900,7 +1010,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "通过"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -915,7 +1025,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "失败"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -930,7 +1040,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "阻塞结果"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -945,7 +1055,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": "忽略"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -960,7 +1070,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "待分析"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -975,7 +1085,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "环境问题"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -990,7 +1100,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "用例问题"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1005,7 +1115,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "脚本问题"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1020,7 +1130,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "产品缺陷"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1035,7 +1145,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "L1级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1050,7 +1160,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "L2级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1065,7 +1175,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "L3级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1080,7 +1190,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "L4级别"
+                "remark": ""
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1095,7 +1205,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": "L5级别"
+                "remark": ""
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -1106,9 +1216,12 @@ class Init(Initialize):
         初始化菜单表-测试管理
         """
         tms = uuid.uuid4()
+        tms_testplan = uuid.uuid4()
+        tms_testdesign = uuid.uuid4()
+        tms_job = uuid.uuid4()
         tms_testcase = uuid.uuid4()
         tms_bug = uuid.uuid4()
-        tms_job = uuid.uuid4()
+
         self.menu_tms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1132,6 +1245,192 @@ class Init(Initialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
+                "id": tms_testplan,
+                "name": "测试计划",
+                "type": "C",
+                "icon": "testplan",
+                "path": "testplan",
+                "component": "tms/testplan/index",
+                "perms": "tms:testplan:list",
+                "parent_id": tms,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划查询",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:query",
+                "parent_id": tms_testplan,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划新增",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:add",
+                "parent_id": tms_testplan,
+                "sort": 2,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划修改",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:edit",
+                "parent_id": tms_testplan,
+                "sort": 3,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划删除",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:delete",
+                "parent_id": tms_testplan,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划导入",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:import",
+                "parent_id": tms_testplan,
+                "sort": 5,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "计划导出",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testplan:export",
+                "parent_id": tms_testplan,
+                "sort": 6,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": tms_testdesign,
+                "name": "测试设计",
+                "type": "C",
+                "icon": "testdesign",
+                "path": "testdesign",
+                "component": "tms/testdesign/index",
+                "perms": "tms:testdesign:list",
+                "parent_id": tms,
+                "sort": 2,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计查询",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:query",
+                "parent_id": tms_testdesign,
+                "sort": 1,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计新增",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:add",
+                "parent_id": tms_testdesign,
+                "sort": 2,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计修改",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:edit",
+                "parent_id": tms_testdesign,
+                "sort": 3,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计删除",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:delete",
+                "parent_id": tms_testdesign,
+                "sort": 4,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计导入",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:import",
+                "parent_id": tms_testdesign,
+                "sort": 5,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "设计导出",
+                "type": "F",
+                "icon": "#",
+                "perms": "tms:testdesign:export",
+                "parent_id": tms_testdesign,
+                "sort": 6,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
                 "id": tms_testcase,
                 "name": "测试用例",
                 "type": "C",
@@ -1140,7 +1439,7 @@ class Init(Initialize):
                 "component": "tms/testcase/index",
                 "perms": "tms:testcase:list",
                 "parent_id": tms,
-                "sort": 1,
+                "sort": 3,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1233,7 +1532,7 @@ class Init(Initialize):
                 "component": "tms/job/index",
                 "perms": "tms:job:list",
                 "parent_id": tms,
-                "sort": 2,
+                "sort": 4,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -1391,7 +1690,7 @@ class Init(Initialize):
                 "component": "tms/bug/index",
                 "perms": "tms:bug:list",
                 "parent_id": tms,
-                "sort": 3,
+                "sort": 5,
             },
             {
                 "dept_belong_id": self.dept_belong_id,

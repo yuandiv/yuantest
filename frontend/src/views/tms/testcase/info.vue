@@ -4,17 +4,35 @@
       <!--对象操作-->
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
-          <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+          <el-button type="primary" plain icon="Back" @click="handleBack"
+            >返回</el-button
+          >
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['tms:requirement:edit']">修改
+          <el-button
+            type="warning"
+            plain
+            icon="Edit"
+            @click="handleEdit"
+            v-hasPermi="['tms:requirement:edit']"
+            >修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:requirement:delete']">删除
+          <el-button
+            type="danger"
+            plain
+            icon="Delete"
+            @click="handleDelete"
+            v-hasPermi="['tms:requirement:delete']"
+            >删除
           </el-button>
         </el-col>
-        <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+        <y-history-toolbar
+          :prefix="form.prefix"
+          :historys="historys"
+          :command="handleCommand"
+        />
       </el-row>
 
       <!-- 信息展示 -->
@@ -45,7 +63,8 @@
           </div>
           <el-card>
             <div class="card-header">
-              <h4><strong>用例步骤</strong>
+              <h4>
+                <strong>用例步骤</strong>
                 <el-tooltip placement="right">
                   <template #content>
                     <div>
@@ -68,25 +87,60 @@
               <h4><strong>执行历史</strong></h4>
             </div>
             <div class="card-body">
-              <el-table v-loading="loading" :data="records" border style="width: 100%">
+              <el-table
+                v-loading="loading"
+                :data="records"
+                border
+                style="width: 100%"
+              >
                 <el-table-column type="expand">
                   <template #default="props">
                     <div m="4">
                       <el-table :data="props.row.steps" border>
                         <el-table-column label="编号" prop="id" width="80" />
-                        <el-table-column label="步骤" prop="step" :show-overflow-tooltip="true" />
-                        <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
-                        <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true" />
-                        <el-table-column label="测试结果" prop="result" align="center" width="80">
+                        <el-table-column
+                          label="步骤"
+                          prop="step"
+                          :show-overflow-tooltip="true"
+                        />
+                        <el-table-column
+                          label="预期值"
+                          prop="exp"
+                          :show-overflow-tooltip="true"
+                        />
+                        <el-table-column
+                          label="实际值"
+                          prop="actual"
+                          :show-overflow-tooltip="true"
+                        />
+                        <el-table-column
+                          label="测试结果"
+                          prop="result"
+                          align="center"
+                          width="80"
+                        >
                           <template #default="scope">
-                            <y-dict-tag :options="tms_tc_result" :value="scope.row.result" />
+                            <y-dict-tag
+                              :options="tms_tc_result"
+                              :value="scope.row.result"
+                            />
                           </template>
                         </el-table-column>
-                        <el-table-column label="操作" fixed="right" align="center" width="80">
+                        <el-table-column
+                          label="操作"
+                          fixed="right"
+                          align="center"
+                          width="80"
+                        >
                           <template #default="scope">
                             <el-tooltip content="日志" placement="top">
-                              <el-button link type="primary" icon="ChatDotSquare" @click="handleJobLog(scope.row)"
-                                v-hasPermi="['tms:job:log']">
+                              <el-button
+                                link
+                                type="primary"
+                                icon="ChatDotSquare"
+                                @click="handleJobLog(scope.row)"
+                                v-hasPermi="['tms:job:log']"
+                              >
                               </el-button>
                             </el-tooltip>
                           </template>
@@ -95,18 +149,35 @@
                     </div>
                   </template>
                 </el-table-column>
-                <el-table-column label="任务名称" prop="job.label" :show-overflow-tooltip="true" />
-                <el-table-column label="执行编号" prop="job_execution" :show-overflow-tooltip="true" />
+                <el-table-column
+                  label="任务名称"
+                  prop="job.label"
+                  :show-overflow-tooltip="true"
+                />
+                <el-table-column
+                  label="执行编号"
+                  prop="job_execution"
+                  :show-overflow-tooltip="true"
+                />
                 <el-table-column label="开始执行时间" prop="run_time" />
                 <el-table-column label="结束执行时间" prop="finished" />
                 <el-table-column label="执行结果" prop="status">
                   <template #default="scope">
-                    <y-dict-tag :options="tms_job_status" :value="scope.row.status" />
+                    <y-dict-tag
+                      :options="tms_job_status"
+                      :value="scope.row.status"
+                    />
                   </template>
                 </el-table-column>
               </el-table>
-              <y-pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
-                v-model:limit="queryParams.limit" @pagination="getRecords" />
+              <y-pagination
+                class="card-pagination"
+                v-show="total > 0"
+                :total="total"
+                v-model:page="queryParams.page"
+                v-model:limit="queryParams.limit"
+                @pagination="getRecords"
+              />
             </div>
           </el-card>
           <br />
@@ -133,13 +204,20 @@
                     form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">
-                    <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                      class="link-type">
+                    <router-link
+                      v-if="form.product"
+                      :to="'/pms/product-info/index/' + form.product.value"
+                      class="link-type"
+                    >
                       <span>{{ form.product.label }}</span>
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="所属模块">
-                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
+                    <router-link
+                      v-if="form.module"
+                      :to="'/pms/module-info/index/' + form.module.value"
+                      class="link-type"
+                    >
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
@@ -162,18 +240,22 @@
                     form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <y-dict-tag :options="sys_normal_disable" :value="form.status" />
+                    <y-dict-tag
+                      :options="sys_enable_disable"
+                      :value="form.status"
+                    />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
               <el-tab-pane label="相关信息" name="2">
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">
-                    <router-link v-for="item in form.reqs" :to="'/pms/requirement-info/index/' + item.value"
-                      class="link-type">
-                      <span>
-                        [{{ item.label }}]
-                      </span>
+                    <router-link
+                      v-for="item in form.reqs"
+                      :to="'/pms/requirement-info/index/' + item.value"
+                      class="link-type"
+                    >
+                      <span> [{{ item.label }}] </span>
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="关联缺陷" :span="2">{{
@@ -190,7 +272,10 @@
             </div>
             <div class="card-body">
               <el-collapse>
-                <el-collapse-item v-for="record in form.history" :title=record.title>
+                <el-collapse-item
+                  v-for="record in form.history"
+                  :title="record.title"
+                >
                   <li v-for="sub in record.content">
                     {{ sub }}
                   </li>
@@ -203,30 +288,55 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <au-case :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getTestCase"
-      :updateMethod="updateTestCase" @submited="submited" @close="open = false">
+    <au-case
+      :id="id"
+      v-model="open"
+      :title="title"
+      :operate="operate"
+      :getMethod="getTestCase"
+      :updateMethod="updateTestCase"
+      @submited="submited"
+      @close="open = false"
+    >
     </au-case>
 
     <!-- 用例日志详情展示 -->
-    <el-dialog title="执行日志" v-model="openLog" width="1000px" @close="openLog = false" append-to-body>
+    <el-dialog
+      title="执行日志"
+      v-model="openLog"
+      width="1000px"
+      @close="openLog = false"
+      append-to-body
+    >
       <el-form :model="form" label-width="100px">
-        <el-input :rows="15" readonly="readonly" prop="detail" label-width="100px" v-model="form.detail"
-          type="textarea" />
+        <el-input
+          :rows="15"
+          readonly="readonly"
+          prop="detail"
+          label-width="100px"
+          v-model="form.detail"
+          type="textarea"
+        />
       </el-form>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="TestCaseInfo">
-import { getTestCase, getHistory, updateTestCase, delTestCase } from "@/api/tms/testcase";
+import {
+  getTestCase,
+  getHistory,
+  updateTestCase,
+  delTestCase,
+} from "@/api/tms/testcase";
 import { listJobLog } from "@/api/tms/joblog";
 import AuCase from "./components/AuCase";
 import StepsInfo from "./components/StepsInfo";
 
-const route = useRoute()
+const route = useRoute();
 const { proxy } = getCurrentInstance();
 const {
-  sys_normal_disable,
+  sys_enable_disable,
   tms_tc_level,
   tms_tc_type,
   tms_tc_stage,
@@ -234,7 +344,7 @@ const {
   tms_job_status,
   tms_tc_result,
 } = proxy.useDict(
-  "sys_normal_disable",
+  "sys_enable_disable",
   "tms_tc_level",
   "tms_tc_type",
   "tms_tc_stage",
@@ -250,7 +360,7 @@ const title = ref("");
 const loading = ref(false);
 const records = ref([]);
 const operate = ref("update");
-const openLog = ref(false)
+const openLog = ref(false);
 const activeName = ref("1");
 const historys = ref([]);
 
@@ -259,8 +369,8 @@ const data = reactive({
   queryParams: {
     testcase: route.params.id,
     page: 1,
-    limit: 10
-  }
+    limit: 10,
+  },
 });
 
 const { queryParams, form } = toRefs(data);
@@ -285,13 +395,13 @@ function getRecords() {
 /** 获取用例执行记录 */
 function getHistorys() {
   getHistory(queryParams.value.testcase).then((res) => {
-    historys.value = res.data
+    historys.value = res.data;
   });
 }
 
 /** 查询某条历史记录 */
 function handleCommand(command) {
-  form.value = command
+  form.value = command;
 }
 
 /** 返回操作 */
@@ -323,13 +433,13 @@ function handleDelete() {
       proxy.$modal.msgSuccess("删除成功");
       handleBack();
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */
 function submited() {
   getInfo();
-  getHistorys()
+  getHistorys();
 }
 getInfo();
 getHistorys();

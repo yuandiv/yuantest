@@ -9,14 +9,30 @@
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['tms:bug:edit']">修改
+          <el-button
+            type="warning"
+            plain
+            icon="Edit"
+            @click="handleEdit"
+            v-hasPermi="['tms:bug:edit']"
+            >修改
           </el-button>
         </el-col>
         <el-col :span="1.5">
-          <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['tms:bug:delete']">删除
+          <el-button
+            type="danger"
+            plain
+            icon="Delete"
+            @click="handleDelete"
+            v-hasPermi="['tms:bug:delete']"
+            >删除
           </el-button>
         </el-col>
-        <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+        <y-history-toolbar
+          :prefix="form.prefix"
+          :historys="historys"
+          :command="handleCommand"
+        />
       </el-row>
 
       <!-- 信息展示 -->
@@ -55,19 +71,29 @@
                     form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">
-                    <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                      class="link-type">
+                    <router-link
+                      v-if="form.product"
+                      :to="'/pms/product-info/index/' + form.product.value"
+                      class="link-type"
+                    >
                       <span>{{ form.product.label }}</span>
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="所属模块">
-                    <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
+                    <router-link
+                      v-if="form.module"
+                      :to="'/pms/module-info/index/' + form.module.value"
+                      class="link-type"
+                    >
                       <span>{{ form.module.label }}</span>
                     </router-link>
                   </el-descriptions-item>
                   <el-descriptions-item label="影响版本">
-                    <router-link v-if="form.version" :to="'/pms/version-info/index/' + form.version.value"
-                      class="link-type">
+                    <router-link
+                      v-if="form.version"
+                      :to="'/pms/version-info/index/' + form.version.value"
+                      class="link-type"
+                    >
                       <span>{{ form.version.label }}</span>
                     </router-link>
                   </el-descriptions-item>
@@ -75,10 +101,16 @@
                     <y-dict-tag :options="tms_bug_type" :value="form.type" />
                   </el-descriptions-item>
                   <el-descriptions-item label="严重性">
-                    <y-dict-tag :options="sys_gravity_level" :value="form.gravity" />
+                    <y-dict-tag
+                      :options="sys_gravity_level"
+                      :value="form.gravity"
+                    />
                   </el-descriptions-item>
                   <el-descriptions-item label="优先级">
-                    <y-dict-tag :options="sys_priority_level" :value="form.priority" />
+                    <y-dict-tag
+                      :options="sys_priority_level"
+                      :value="form.priority"
+                    />
                   </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
                     form.finished_expect
@@ -93,7 +125,10 @@
                     form.create_time
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
-                    <y-dict-tag :options="sys_normal_disable" :value="form.status" />
+                    <y-dict-tag
+                      :options="sys_enable_disable"
+                      :value="form.status"
+                    />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
@@ -103,11 +138,12 @@
                     form.reqs
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">
-                    <router-link v-for="item in form.tcs" :to="'/tms/testcase-info/index/' + item.value"
-                      class="link-type">
-                      <span>
-                        [{{ item.label }}]
-                      </span>
+                    <router-link
+                      v-for="item in form.tcs"
+                      :to="'/tms/testcase-info/index/' + item.value"
+                      class="link-type"
+                    >
+                      <span> [{{ item.label }}] </span>
                     </router-link>
                   </el-descriptions-item>
                 </el-descriptions>
@@ -121,7 +157,10 @@
             </div>
             <div class="card-body">
               <el-collapse>
-                <el-collapse-item v-for="record in form.history" :title=record.title>
+                <el-collapse-item
+                  v-for="record in form.history"
+                  :title="record.title"
+                >
                   <li v-for="sub in record.content">
                     {{ sub }}
                   </li>
@@ -134,8 +173,16 @@
     </div>
 
     <!-- 添加或修改对话框 -->
-    <au-bug :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getBug" :updateMethod="updateBug"
-      @submited="submited" @close="open = false">
+    <au-bug
+      :id="id"
+      v-model="open"
+      :title="title"
+      :operate="operate"
+      :getMethod="getBug"
+      :updateMethod="updateBug"
+      @submited="submited"
+      @close="open = false"
+    >
     </au-bug>
   </div>
 </template>
@@ -146,13 +193,13 @@ import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
 const {
-  sys_normal_disable,
+  sys_enable_disable,
   sys_priority_level,
   sys_gravity_level,
   tms_bug_type,
   sys_yes_no,
 } = proxy.useDict(
-  "sys_normal_disable",
+  "sys_enable_disable",
   "sys_priority_level",
   "sys_gravity_level",
   "tms_bug_type",
@@ -182,13 +229,13 @@ function getInfo() {
     loading.value = false;
   });
   getHistory(id).then((res) => {
-    historys.value = res.data
+    historys.value = res.data;
   });
 }
 
 /** 查询某条历史记录 */
 function handleCommand(command) {
-  form.value = command
+  form.value = command;
 }
 
 /** 返回按钮操作 */
@@ -214,7 +261,7 @@ function handleDelete() {
       proxy.$modal.msgSuccess("删除成功");
       handleBack();
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */

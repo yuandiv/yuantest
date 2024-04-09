@@ -1,22 +1,50 @@
 <template>
   <div class="app-container">
     <!-- 对象搜索 -->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="字典名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入字典名称" clearable @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.name"
+          placeholder="请输入字典名称"
+          clearable
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="字典类型" prop="type">
-        <el-input v-model="queryParams.type" placeholder="请输入字典类型" clearable @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.type"
+          placeholder="请输入字典类型"
+          clearable
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="状态" prop="status">
-        <y-select v-model="queryParams.status" placeholder="请选择字典状态" :options="sys_normal_disable" />
+        <y-select
+          v-model="queryParams.status"
+          placeholder="请选择字典状态"
+          :options="sys_enable_disable"
+        />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
-          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
+        <el-date-picker
+          v-model="dateRange"
+          value-format="YYYY-MM-DD"
+          type="daterange"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+        ></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -24,68 +52,169 @@
     <!-- 对象操作 -->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['sys:dict:add']">新增</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="Plus"
+          @click="handleAdd"
+          v-hasPermi="['sys:dict:add']"
+          >新增</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-          v-hasPermi="['sys:dict:edit']">修改</el-button>
+        <el-button
+          type="success"
+          plain
+          icon="Edit"
+          :disabled="single"
+          @click="handleUpdate"
+          v-hasPermi="['sys:dict:edit']"
+          >修改</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['sys:dict:delete']">删除</el-button>
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          :disabled="multiple"
+          @click="handleDelete"
+          v-hasPermi="['sys:dict:delete']"
+          >删除</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <y-export :url="'sys/dict/type/export/'" :ids="ids" :filename="'dict_type'" v-hasPermi="['sys:dict:export']" />
+        <y-export
+          :url="'sys/dict/type/export/'"
+          :ids="ids"
+          :filename="'dict_type'"
+          v-hasPermi="['sys:dict:export']"
+        />
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Refresh" @click="handleRefreshCache" v-hasPermi="['sys:dict:delete']">
-          刷新缓存</el-button>
+        <el-button
+          type="danger"
+          plain
+          icon="Refresh"
+          @click="handleRefreshCache"
+          v-hasPermi="['sys:dict:delete']"
+        >
+          刷新缓存</el-button
+        >
       </el-col>
-      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      />
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table v-loading="loading" row-key="id" :data="typeList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="50" align="center" reserve-selection />
+    <el-table
+      v-loading="loading"
+      row-key="id"
+      :data="typeList"
+      @selection-change="handleSelectionChange"
+    >
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
       <el-table-column label="序号" width="50" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
-      <el-table-column label="字典名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
-      <el-table-column label="字典类型" align="center" :show-overflow-tooltip="true" v-if="columns[2].visible">
+      <el-table-column
+        label="编号"
+        align="center"
+        prop="id"
+        width="300"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="字典名称"
+        align="center"
+        prop="name"
+        :show-overflow-tooltip="true"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="字典类型"
+        align="center"
+        :show-overflow-tooltip="true"
+        v-if="columns[2].visible"
+      >
         <template #default="scope">
-          <router-link :to="'/sys/dict-data/index/' + scope.row.id" class="link-type">
+          <router-link
+            :to="'/sys/dict-data/index/' + scope.row.id"
+            class="link-type"
+          >
             <span>{{ scope.row.type }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible">
+      <el-table-column
+        label="状态"
+        align="center"
+        prop="status"
+        v-if="columns[3].visible"
+      >
         <template #default="scope">
-          <y-dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+          <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" v-if="columns[4].visible" />
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[5].visible">
+      <el-table-column
+        label="备注"
+        align="center"
+        prop="remark"
+        :show-overflow-tooltip="true"
+        v-if="columns[4].visible"
+      />
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="create_time"
+        width="180"
+        v-if="columns[5].visible"
+      >
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
-          <el-tooltip content="修改" placement="top"><el-button link type="primary" icon="Edit"
-              @click="handleUpdate(scope.row)" v-hasPermi="['sys:dict:edit']" />
+          <el-tooltip content="修改" placement="top"
+            ><el-button
+              link
+              type="primary"
+              icon="Edit"
+              @click="handleUpdate(scope.row)"
+              v-hasPermi="['sys:dict:edit']"
+            />
           </el-tooltip>
-          <el-tooltip content="删除" placement="top"><el-button link type="primary" icon="Delete"
-              @click="handleDelete(scope.row)" v-hasPermi="['sys:dict:delete']" />
+          <el-tooltip content="删除" placement="top"
+            ><el-button
+              link
+              type="primary"
+              icon="Delete"
+              @click="handleDelete(scope.row)"
+              v-hasPermi="['sys:dict:delete']"
+            />
           </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
 
-    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
+    <y-pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page="queryParams.page"
+      v-model:limit="queryParams.limit"
+      @pagination="getList"
+    />
 
     <!-- 添加或修改参数配置对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
@@ -98,12 +227,21 @@
         </el-form-item>
         <el-form-item label="状态" prop="status">
           <el-radio-group v-model="form.status">
-            <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">{{ dict.label }}
+            <el-radio
+              v-for="dict in sys_enable_disable"
+              :key="dict.value"
+              :value="dict.value"
+              >{{ dict.label }}
             </el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
+          <el-input
+            v-model="form.remark"
+            type="textarea"
+            :rows="5"
+            placeholder="请输入备注信息"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -128,7 +266,7 @@ import {
 } from "@/api/sys/dict/type";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const typeList = ref([]);
 const open = ref(false);
@@ -260,7 +398,7 @@ function handleDelete(row) {
       getList();
       proxy.$modal.msgSuccess("删除成功");
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 刷新缓存按钮操作 */

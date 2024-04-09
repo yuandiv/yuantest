@@ -22,7 +22,7 @@
     <el-row :gutter="10">
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <req-card :version="id" />
+        <reqs-card :version="id" />
         <br />
         <el-card>
           <div class="card-header">
@@ -41,8 +41,8 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="版本名称">{{
-                  form.name
-                }}</el-descriptions-item>
+    form.name
+  }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">
                   <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
                     class="link-type">
@@ -50,21 +50,22 @@
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="父版本">
-                  <router-link v-if="form.parent" :to="'/pms/version-info/index/' + form.parent.value" class="link-type">
+                  <router-link v-if="form.parent" :to="'/pms/version-info/index/' + form.parent.value"
+                    class="link-type">
                     <span>{{ form.parent.label }}</span>
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="负责人">{{
-                  form.owner
-                }}</el-descriptions-item>
+    form.owner
+  }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-                  form.creator_name
-                }}</el-descriptions-item>
+      form.creator_name
+    }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-                  form.create_time
-                }}</el-descriptions-item>
+      form.create_time
+    }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
-                  <y-dict-tag :options="sys_normal_disable" :value="form.status" />
+                  <y-dict-tag :options="sys_enable_disable" :value="form.status" />
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
@@ -82,11 +83,11 @@
 
 <script setup name="VersionInfo">
 import { getVersion, getHistory, updateVersion, delVersion } from "@/api/pms/version";
-import ReqCard from "@/views/pms/requirement/components/ReqCard";
+import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
 import AuVer from "./components/AuVer";
 
 const { proxy } = getCurrentInstance();
-const { sys_normal_disable } = proxy.useDict("sys_normal_disable");
+const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const data = reactive({
   form: {},

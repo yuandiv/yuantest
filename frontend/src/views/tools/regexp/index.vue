@@ -155,10 +155,10 @@ const regCopy = async () => {
                 </template>
                 <div class="min-w-200px">
                     <el-checkbox-group v-model="regFlag" direction="vertical">
-                        <el-checkbox label="g"> -g：全局匹配 </el-checkbox>
-                        <el-checkbox label="i"> -i：忽略大小写</el-checkbox>
-                        <el-checkbox label="m"> -m：多行匹配</el-checkbox>
-                        <el-checkbox label="s"> -s：特殊字符. 包含换行符</el-checkbox>
+                        <el-checkbox value="g"> -g：全局匹配 </el-checkbox>
+                        <el-checkbox value="i"> -i：忽略大小写</el-checkbox>
+                        <el-checkbox value="m"> -m：多行匹配</el-checkbox>
+                        <el-checkbox value="s"> -s：特殊字符. 包含换行符</el-checkbox>
                     </el-checkbox-group>
                 </div>
             </el-popover>
