@@ -6,8 +6,6 @@
 
 ```
 pip install -r requirements.txt
-// 手动选择需要升级的包
-pip-review --local --interactive
 python manage.py makemigrations
 python manage.py migrate
 python manage.py init (-Y :表示覆盖)
@@ -47,8 +45,6 @@ celery -A application flower
 ```
 
 yarn install
-// 手动选择需要升级的包
-yarn upgrade-interactive --latest
 yarn dev
 
 ```
@@ -77,10 +73,12 @@ yarn lint
 
 ```
 
-#### 其他配置
+#### 升级依赖
 
-1.[https://cli.vuejs.org/config/](https://cli.vuejs.org/config/).
 
 ```
-
+// 升级前端依赖
+yarn upgrade-interactive --latest
+// 手动后台依赖
+pip-review --local --interactive
 ```
