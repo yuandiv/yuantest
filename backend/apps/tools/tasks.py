@@ -6,7 +6,7 @@ from celery import signals, group
 from datetime import datetime
 from scapy.all import *
 from application.celery import app
-from apps.tms.job.utils.core_result import *
+from apps.tms.job.results import *
 from apps.tools.models import AnalysisJob, AnalysisInfo
 from apps.tools.analysis.utils.pcap_decode import *
 

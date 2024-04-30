@@ -3,10 +3,9 @@
 from core.viewset import CustomModelViewSet
 from apps.tms.models import JobExecution, JobLog
 from apps.tms.jobexecution.serializers import *
+from apps.tms.job.results import *
 from rest_framework.decorators import action
 from core.response import JsonResponse
-from apps.tms.job.utils.core_result import *
-from apps.tms.job.utils.core_analysis import *
 
 
 class JobExecutionViewSet(CustomModelViewSet):

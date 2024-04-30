@@ -177,24 +177,11 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="测试场景"
-        width="110"
-        align="center"
-        prop="scene"
-        :show-overflow-tooltip="true"
-        v-if="columns[3].visible"
-        sortable
-      >
-        <template #default="scope">
-          <y-dict-tag :options="tms_job_scene" :value="scope.row.scene" />
-        </template>
-      </el-table-column>
-      <el-table-column
         label="执行状态"
         width="110"
         align="center"
         prop="status"
-        v-if="columns[4].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -205,20 +192,19 @@
         label="执行进度"
         width="250"
         align="center"
-        v-if="columns[5].visible"
+        v-if="columns[4].visible"
         sortable
       >
         <template #default="scope">
           <el-progress :percentage="scope.row.percentage" />
         </template>
       </el-table-column>
-
       <el-table-column
         label="创建时间"
         align="center"
         prop="create_time"
         width="180"
-        v-if="columns[6].visible"
+        v-if="columns[5].visible"
         sortable
       >
         <template #default="scope">
@@ -230,7 +216,7 @@
         align="center"
         prop="run_time"
         width="180"
-        v-if="columns[7].visible"
+        v-if="columns[6].visible"
         sortable
       >
         <template #default="scope">
@@ -242,7 +228,7 @@
         align="center"
         prop="finished"
         width="180"
-        v-if="columns[8].visible"
+        v-if="columns[7].visible"
         sortable
       >
         <template #default="scope">
@@ -359,6 +345,7 @@
     <statistic
       title="统计信息"
       :id="id"
+      :level="level"
       v-model="openStatistic"
       @close="openStatistic = false"
     >
@@ -404,10 +391,9 @@ import Statistic from "./components/Statistic";
 const router = useRouter();
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_job_type, tms_job_scene } = proxy.useDict(
+const { tms_job_status, tms_job_type } = proxy.useDict(
   "tms_job_status",
-  "tms_job_type",
-  "tms_job_scene"
+  "tms_job_type"
 );
 
 const id = ref(null);
@@ -417,6 +403,7 @@ const open = ref(false);
 const openLog = ref(false);
 const title = ref("");
 const total = ref(0);
+const level = ref("0");
 const loading = ref(true);
 const showSearch = ref(false);
 const single = ref(true);
@@ -431,12 +418,11 @@ const columns = ref([
   { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
   { key: 2, label: `任务类型`, visible: true },
-  { key: 3, label: `测试场景`, visible: true },
-  { key: 4, label: `执行状态`, visible: true },
-  { key: 5, label: `执行进度`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
-  { key: 7, label: `开始时间`, visible: true },
-  { key: 8, label: `结束时间`, visible: true },
+  { key: 3, label: `执行状态`, visible: true },
+  { key: 4, label: `执行进度`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
+  { key: 6, label: `开始时间`, visible: true },
+  { key: 7, label: `结束时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -556,7 +542,7 @@ function handleDelete(row) {
 function handleStatistical(row) {
   id.value = row.job_execution;
   openStatistic.value = true;
-  form.value = row;
+  level.value = row.level;
 }
 
 /** 任务日志列表查询 */

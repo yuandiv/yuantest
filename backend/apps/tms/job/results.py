@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from enum import Enum
 
 
@@ -14,13 +12,6 @@ class Status(Enum):
     STOPPED = '7'  # 停止
 
 
-class Result(Enum):
-    PASS = '0'  # 通过
-    FAIL = '1'  # 失败
-    BLOCK = '2'  # 阻塞
-    IGNORE = '3'  # 忽略
-
-
 status_dict = {
     '0': '未执行',
     '1': '初始化',
@@ -32,12 +23,29 @@ status_dict = {
     '7': '停止'
 }
 
+
+class Result(Enum):
+    PASS = '0'  # 通过
+    FAIL = '1'  # 失败
+    BLOCK = '2'  # 阻塞
+    IGNORE = '3'  # 忽略
+
+
 result_dict = {
     '0': '通过',
     '1': '失败',
     '2': '阻塞',
     '3': '忽略'
 }
+
+
+class Analysis(Enum):
+    TODO = '0'  # 待分析
+    ENV = '1'  # 环境问题
+    CASE = '2'  # 用例问题
+    SCRIPT = '3'  # 脚本问题
+    BUG = '4'  # 产品缺陷
+
 
 analysis_dict = {
     '0': '待分析',

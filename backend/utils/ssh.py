@@ -8,9 +8,7 @@ import logging
 
 
 class SSH:
-    def __init__(self, host, username, password, port=22, logger=None, send_logger_func=None):
-        self.logger = logger if logger else logging.Logger(__name__)
-        self.send_logger_func = send_logger_func
+    def __init__(self, host, username, password, port=22):
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
         self.ssh.connect(hostname=host, username=username,
@@ -36,16 +34,13 @@ class SSH:
                 buf = re.sub(
                     r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
                 count += 1
-                self.logger.info(buf)
+                logging.info(buf)
                 rrecv += buf
                 if re.search(keywords, buf):
                     break
         except Exception as ex:
-            self.logger.error('Error:Command Error!')
+            logging.error('Error:Command Error!')
             rrecv += str(ex)
-        finally:
-            if (self.send_logger_func):
-                self.send_logger_func()
         return rrecv
 
     def close(self):

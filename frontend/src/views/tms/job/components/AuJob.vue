@@ -59,6 +59,17 @@
         </el-col>
       </el-row>
       <el-row>
+        <el-col>
+          <el-form-item label="测试环境" prop="env">
+            <y-select
+              v-model="form.env"
+              placeholder="请选择测试环境"
+              :optionsFunc="listEnv"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
         <el-col :span="24">
           <el-form-item label="测试用例" prop="tcs" style="font-weight: bold">
             <el-checkbox
@@ -90,17 +101,6 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <!-- <el-row>
-        <el-col>
-          <el-form-item label="测试环境" prop="env">
-            <y-select
-              v-model="form.env"
-              placeholder="请选择测试环境"
-              :optionsFunc="listEnv"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row> -->
       <div v-if="automate">
         <el-row>
           <el-col :span="12">
@@ -139,7 +139,7 @@
                   执行级别
                 </span>
               </template>
-              <el-radio-group v-model="form.operate_level">
+              <el-radio-group v-model="form.level">
                 <el-radio value="0">用例级</el-radio>
                 <el-radio value="1">步骤级</el-radio>
               </el-radio-group>
@@ -162,7 +162,7 @@
                   执行脚本
                 </span>
               </template>
-              <el-input v-model="form.script" placeholder="请填写输入脚本" />
+              <el-input v-model="form.script" placeholder="请输入脚本路径" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -253,17 +253,7 @@ import Crontab from "@/components/Crontab";
 import "vue-json-pretty/lib/styles.css";
 
 const { proxy } = getCurrentInstance();
-const {
-  tms_job_scene,
-  tms_job_type,
-  tms_job_fuzzing_type,
-  tms_job_fuzzing_engine,
-} = proxy.useDict(
-  "tms_job_scene",
-  "tms_job_type",
-  "tms_job_fuzzing_type",
-  "tms_job_fuzzing_engine"
-);
+const { tms_job_type } = proxy.useDict("tms_job_type");
 
 const emit = defineEmits(["submited", "close"]);
 
@@ -281,7 +271,6 @@ const data = reactive({
   form: {},
   queryParams: {
     name: undefined,
-    scene: undefined,
     product: undefined,
     protocol: undefined,
     showcase: true,
@@ -293,10 +282,9 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-    // owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-    scene: [{ required: true, message: "测试场景不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
+    // script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
   },
 });
 
@@ -377,9 +365,9 @@ function reset() {
     tcs: [],
     type: "0",
     status: "0",
-    scene: "0",
+    script: "0",
     policy: "0",
-    operate_level: "0",
+    level: "0",
     params: JSON.stringify(defaultParams.value),
   };
   proxy.resetForm("addRef");

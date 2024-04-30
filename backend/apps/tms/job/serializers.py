@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from apps.tms.models import Job,JobExecution
+from apps.tms.models import Job, JobExecution
 from rest_framework.serializers import SerializerMethodField
 from core.serializers import CustomModelSerializer
 from core.relations import (BaseNameWritableRelatedField,
@@ -16,7 +16,7 @@ class JobListSerializer(CustomModelSerializer):
     def get_job_execution(self, instance):
         job_execution = JobExecution.objects.filter(job=instance.id).first()
         return str(job_execution.id) if job_execution else ''
-    
+
     class Meta:
         model = Job
         fields = "__all__"
@@ -28,7 +28,7 @@ class JobSerializer(CustomModelSerializer):
     任务详情-序列化器
     """
     product = BaseNameWritableRelatedField()
-    owner = UserNameWritableRelatedField()
+    env = BaseNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
     job_execution = SerializerMethodField()
 

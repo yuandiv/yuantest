@@ -21,6 +21,13 @@ class Job(CoreModel):
         db_constraint=False,
         verbose_name="负责人"
     )
+    env = models.ForeignKey(
+        to='oms.Env',
+        related_name="tms_job_env",
+        on_delete=models.DO_NOTHING,
+        db_constraint=False,
+        verbose_name="测试环境"
+    )
     tcs = models.ManyToManyField(
         to='tms.TestCase',
         related_name="tms_job_tcs",
@@ -38,11 +45,6 @@ class Job(CoreModel):
         default="0",
         verbose_name="任务类型"
     )
-    scene = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="测试场景"
-    )
     tag = models.CharField(
         max_length=50,
         default="0",
@@ -53,15 +55,18 @@ class Job(CoreModel):
         default="0",
         verbose_name="执行策略"
     )
-    operate_level = models.CharField(
+    level = models.CharField(
         max_length=50,
         default="0",
         verbose_name="操作级别"
     )
+    script = models.CharField(
+        max_length=128,
+        verbose_name="执行脚本"
+    )
     percentage = models.IntegerField(
         default=0,
-        verbose_name="任务进度",
-        help_text="任务进度"
+        verbose_name="任务进度"
     )
     cron = models.CharField(
         max_length=256,

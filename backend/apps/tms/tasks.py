@@ -4,11 +4,11 @@ import traceback
 from time import sleep
 from celery import signals, group
 from datetime import datetime
+from jsonpath import jsonpath
 from collections import defaultdict
 from application.celery import app
-from apps.tms.job.utils.core_result import *
-from apps.tms.job.utils.core_init import CoreInit
-from apps.tms.job.utils.core_test import *
+from apps.tms.job.results import *
+from apps.tms.job.initialize import Initialize
 from apps.tms.models import Job, JobExecution, JobLog, TestCase
 from celery.utils.log import get_task_logger
 
@@ -21,7 +21,7 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(
+        run_task(
             job_id, None, [(testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
@@ -55,17 +55,18 @@ def stop(job_id):
 
 @app.task
 def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, executor=None):
+    logger = get_task_logger(f'{__name__}.{job_execution_id}')
     try:
         job = Job.objects.filter(id=job_id).first()
-        job_scene = job.scene
         job_policy = job.policy
+        job_script = job.script
         job_params = job.params
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         executor = executor if executor else job.executor
         # 执行用例
         if (job_policy == '0'):
-            tasks = group(run_testcase.s(str(job_execution_id), job_scene, job_params, testcase, sync_case, executor)
+            tasks = group(run_testcase.s(job_script, job_params, testcase, sync_case, executor)
                           for testcase in testcases).apply_async()
 
             while not tasks.ready():
@@ -77,7 +78,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
                 update_job(job_id, percentage=percentage)
         else:
             for i, testcase in enumerate(testcases):
-                run_testcase(str(job_execution_id), job_scene, job_params,
+                run_testcase(job_script, job_params,
                              testcase, sync_case, executor)
                 percentage = (i + 1) / len(testcases) * 100
                 update_job(job_id, percentage=percentage)
@@ -97,14 +98,14 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
 
 
 @app.task
-def run_testcase(job_execution_id, scene, params, testcase, sync_case, executor):
+def run_testcase(script, params, testcase, sync_case, executor):
     try:
         testcase_id = testcase[0]
         status = Status.RUNNING.value
         update_execution_case(testcase_id, status=status,
                               run_time=datetime.now(), finished=None, executor=executor)
-        total_pass, total_fail, total_block = run_steps(job_execution_id,
-                                                        scene, params, testcase, sync_case)
+        total_pass, total_fail, total_block = run_steps(
+            script, params, testcase, sync_case)
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
         status = Status.SUCCESS.value if (
@@ -120,30 +121,30 @@ def run_testcase(job_execution_id, scene, params, testcase, sync_case, executor)
                               detail=traceback.format_exc(), finished=datetime.now())
 
 
+def run_step(script, params, step):
+    return step
+
+
 @app.task
-def run_steps(job_execution_id, scene, params, testcase, sync_case):
+def run_steps(script, params, testcase, sync_case):
     # 支持步骤级自动化执行
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
-    logger = get_task_logger(f'{__name__}.{job_execution_id}')
-    remote_params = jsonpath(params, '$..dut')[0]
-    remote_params['logger'] = logger
-    dut = Remote(**remote_params)
+
     testcase_obj = JobLog.objects.filter(id=testcase_id).first()
     testcase_obj = TestCase.objects.filter(
         id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
     testcase_steps = testcase_obj.steps
     for k, v in enumerate(testcase_steps):
         if not step_ids or str(k+1) in step_ids:
-            testcase_steps[k] = run_step(scene, dut, params, v)
+            testcase_steps[k] = run_step(script, params, v)
             # 步骤执行完成后，立即更新用例
             update_execution_case(testcase_id, steps=testcase_steps)
         step_result = testcase_steps[k].get('result')
         total_pass += step_result == Result.PASS.value
         total_fail += step_result == Result.FAIL.value
         total_block += step_result == Result.BLOCK.value
-    dut.close()
     return total_pass, total_fail, total_block
 
 
@@ -185,7 +186,7 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
         "creator": testcase.creator,
         "dept_belong_id": testcase.dept_belong_id,
     }]
-    CoreInit().save(JobLog, joblog_data)
+    Initialize().save(JobLog, joblog_data)
 
 
 @app.task(ignore_result=True)

@@ -2,7 +2,7 @@
 import uuid
 
 
-class CoreInit():
+class Initialize():
     def save(self, obj, data: list):
         object_list = []
         for ele in data:
