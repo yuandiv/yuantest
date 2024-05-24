@@ -9,7 +9,7 @@ import reversion
 class Module(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="pms_mod_pro",
+        related_name="module_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="产品信息",
@@ -19,7 +19,7 @@ class Module(CoreModel):
         null=True,
         blank=True,
         to='sys.Users',
-        related_name="pms_mod_owner",
+        related_name="module_owner_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="负责人",
@@ -29,7 +29,7 @@ class Module(CoreModel):
         null=True,
         blank=True,
         to='Module',
-        related_name="pms_mod_parent",
+        related_name="module_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父模块",

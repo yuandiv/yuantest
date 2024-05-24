@@ -12,7 +12,7 @@ import reversion
 class Interface(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="rms_interface_product",
+        related_name="interface_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"

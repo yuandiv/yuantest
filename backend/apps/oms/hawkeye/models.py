@@ -8,15 +8,11 @@ from core.models import CoreModel, table_prefix
 
 class Hawkeye(CoreModel):
     device = models.ForeignKey(to='oms.Device',
-                               related_name="oms_hawkeye_device",
+                               related_name="hawkeye_set",
                                on_delete=models.DO_NOTHING,
                                db_constraint=False,
                                verbose_name="设备信息")
     log = models.TextField(verbose_name="监控日志")
-    status = models.CharField(default="0",
-                              max_length=32,
-                              verbose_name="状态"
-                              )
 
     def __str__(self) -> str:
         return '%s(%s)' % (self.device.ip, self.log)

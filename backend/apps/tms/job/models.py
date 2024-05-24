@@ -9,28 +9,28 @@ class Job(CoreModel):
     """任务管理"""
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_job_pro",
+        related_name="job_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="被测产品"
     )
     owner = models.ForeignKey(
         to='sys.Users',
-        related_name="tms_job_owner",
+        related_name="job_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人"
     )
     env = models.ForeignKey(
         to='oms.Env',
-        related_name="tms_job_env",
+        related_name="job_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="测试环境"
     )
     tcs = models.ManyToManyField(
         to='tms.TestCase',
-        related_name="tms_job_tcs",
+        related_name="job_set",
         db_constraint=False,
         verbose_name='关联用例'
     )

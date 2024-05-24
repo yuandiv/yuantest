@@ -15,7 +15,7 @@ class Device(CoreModel):
         null=True,
         blank=True,
         to='sys.Users',
-        related_name="oms_device_owner",
+        related_name="device_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人"

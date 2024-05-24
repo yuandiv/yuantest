@@ -2,7 +2,6 @@
 
 from core.resources import CustomerModelResource
 from apps.oms.models import Hawkeye
-from apps.sys.models import Users
 
 
 class HawkeyeResouces(CustomerModelResource):

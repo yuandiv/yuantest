@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
+from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField
 from apps.tms.models import TestCase
-from rest_framework import serializers
 
 
 class TestCaseSerializer(CustomModelSerializer):
@@ -12,6 +12,7 @@ class TestCaseSerializer(CustomModelSerializer):
     product = BaseNameWritableRelatedField()
     module = BaseNameWritableRelatedField()
     reqs = BaseNameWritableRelatedField(many=True)
+    bug_set = BaseNameWritableRelatedField(many=True)
 
     class Meta:
         model = TestCase

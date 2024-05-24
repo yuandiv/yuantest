@@ -251,16 +251,24 @@
                 <el-descriptions direction="vertical" :column="1" border>
                   <el-descriptions-item label="关联需求">
                     <router-link
-                      v-for="item in form.reqs"
+                      v-for="(item, index) in form.reqs"
                       :to="'/pms/requirement-info/index/' + item.value"
                       class="link-type"
                     >
-                      <span> [{{ item.label }}] </span>
+                      <span>{{ index + 1 }}.{{ item.label }}</span>
+                      <br />
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="关联缺陷" :span="2">{{
-                    form.bugs
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="关联缺陷" :span="2">
+                    <router-link
+                      v-for="(item, index) in form.bug_set"
+                      :to="'/tms/bug-info/index/' + item.value"
+                      class="link-type"
+                    >
+                      <span>{{ index + 1 }}.{{ item.label }}</span>
+                      <br />
+                    </router-link>
+                  </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
             </el-tabs>

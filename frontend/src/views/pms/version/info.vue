@@ -8,14 +8,30 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="warning" plain icon="Edit" @click="handleEdit" v-hasPermi="['pms:req:edit']">修改
+        <el-button
+          type="warning"
+          plain
+          icon="Edit"
+          @click="handleEdit"
+          v-hasPermi="['pms:req:edit']"
+          >修改
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" @click="handleDelete" v-hasPermi="['pms:req:delete']">删除
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          @click="handleDelete"
+          v-hasPermi="['pms:req:delete']"
+          >删除
         </el-button>
       </el-col>
-      <y-history-toolbar :prefix="form.prefix" :historys="historys" :command="handleCommand" />
+      <y-history-toolbar
+        :prefix="form.prefix"
+        :historys="historys"
+        :command="handleCommand"
+      />
     </el-row>
 
     <!-- 信息展示 -->
@@ -41,31 +57,40 @@
             <el-tab-pane label="基本信息" name="1">
               <el-descriptions direction="vertical" :column="1" border>
                 <el-descriptions-item label="版本名称">{{
-    form.name
-  }}</el-descriptions-item>
+                  form.name
+                }}</el-descriptions-item>
                 <el-descriptions-item label="所属产品">
-                  <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value"
-                    class="link-type">
+                  <router-link
+                    v-if="form.product"
+                    :to="'/pms/product-info/index/' + form.product.value"
+                    class="link-type"
+                  >
                     <span>{{ form.product.label }}</span>
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="父版本">
-                  <router-link v-if="form.parent" :to="'/pms/version-info/index/' + form.parent.value"
-                    class="link-type">
+                  <router-link
+                    v-if="form.parent"
+                    :to="'/pms/version-info/index/' + form.parent.value"
+                    class="link-type"
+                  >
                     <span>{{ form.parent.label }}</span>
                   </router-link>
                 </el-descriptions-item>
                 <el-descriptions-item label="负责人">{{
-    form.owner
-  }}</el-descriptions-item>
+                  form.owner
+                }}</el-descriptions-item>
                 <el-descriptions-item label="创建人">{{
-      form.creator_name
-    }}</el-descriptions-item>
+                  form.creator_name
+                }}</el-descriptions-item>
                 <el-descriptions-item label="创建时间">{{
-      form.create_time
-    }}</el-descriptions-item>
+                  form.create_time
+                }}</el-descriptions-item>
                 <el-descriptions-item label="状态">
-                  <y-dict-tag :options="sys_enable_disable" :value="form.status" />
+                  <y-dict-tag
+                    :options="sys_enable_disable"
+                    :value="form.status"
+                  />
                 </el-descriptions-item>
               </el-descriptions>
             </el-tab-pane>
@@ -75,14 +100,27 @@
     </el-row>
 
     <!-- 添加或修改对话框 -->
-    <au-ver :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getVersion"
-      :updateMethod="updateVersion" @submited="submited" @close="open = false">
+    <au-ver
+      :id="id"
+      v-model="open"
+      :title="title"
+      :operate="operate"
+      :getMethod="getVersion"
+      :updateMethod="updateVersion"
+      @submited="submited"
+      @close="open = false"
+    >
     </au-ver>
   </div>
 </template>
 
 <script setup name="VersionInfo">
-import { getVersion, getHistory, updateVersion, delVersion } from "@/api/pms/version";
+import {
+  getVersion,
+  getHistory,
+  updateVersion,
+  delVersion,
+} from "@/api/pms/version";
 import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
 import AuVer from "./components/AuVer";
 
@@ -110,13 +148,13 @@ function getInfo() {
     loading.value = false;
   });
   getHistory(id).then((res) => {
-    historys.value = res.data
+    historys.value = res.data;
   });
 }
 
 /** 查询某条历史记录 */
 function handleCommand(command) {
-  form.value = command
+  form.value = command;
 }
 
 /** 返回按钮操作 */
@@ -133,7 +171,11 @@ function handleEdit() {
 /** 删除按钮操作 */
 function handleDelete() {
   proxy.$modal
-    .confirm('是否确认删除版本"' + form.value.name + '"的数据项？若确认删除，该版本关联信息也将被删除！')
+    .confirm(
+      '是否确认删除版本"' +
+        form.value.name +
+        '"的数据项？若确认删除，该版本关联信息也将被删除！'
+    )
     .then(() => {
       return delVersion(id);
     })
@@ -141,7 +183,7 @@ function handleDelete() {
       proxy.$modal.msgSuccess("删除成功");
       handleBack();
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 /** 添加/修改对象后触发事件 */

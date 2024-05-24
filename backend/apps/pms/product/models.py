@@ -10,7 +10,7 @@ class Product(CoreModel):
         null=True,
         blank=True,
         to='sys.Users',
-        related_name="pms_pro_owner",
+        related_name="product_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",

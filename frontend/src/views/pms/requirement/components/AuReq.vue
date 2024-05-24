@@ -1,207 +1,297 @@
 <template>
-    <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-        <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
-            <el-row>
-                <el-col>
-                    <el-form-item label="需求名称" prop="name">
-                        <el-input v-model="form.name" placeholder="请输入需求名称" clearable />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="所属产品" prop="product">
-                        <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-                            @change="changeProductOptions" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="优先级" prop="priority">
-                        <y-select v-model="form.priority" placeholder="请选择优先级" :options="sys_priority_level" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="负责人" prop="owner">
-                        <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="评审人" prop="reviewers">
-                        <y-select v-model="form.reviewers" placeholder="请选择评审人" :optionsFunc="listUser" multiple />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col :span="12">
-                    <el-form-item label="需求来源" prop="origin">
-                        <y-select v-model="form.origin" placeholder="请选择需求来源" :options="pms_req_origin" />
-                    </el-form-item>
-                </el-col>
-                <el-col :span="12">
-                    <el-form-item label="需求分类" prop="classify">
-                        <y-select v-model="form.classify" placeholder="请选择需求分类" :options="pms_req_classify" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
-                    <el-form-item label="父需求" prop="parent">
-                        <y-select v-model="form.parent" placeholder="请选择父需求" :optionsFunc="listRequirement"
-                            @change="handleParentChanged" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
-                    <el-form-item label="需求描述" prop="desc">
-                        <y-editor editorId="editorReqDecs" v-model="form.desc" placeholder="请输入需求描述" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
-                    <el-form-item label="验收标准" prop="criteria">
-                        <y-editor editorId="editorReqCriterria" v-model="form.criteria" placeholder="请输入验收标准" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-            <el-row>
-                <el-col>
-                    <el-form-item label="备注" prop="remark">
-                        <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
-                    </el-form-item>
-                </el-col>
-            </el-row>
-        </el-form>
-        <template #footer>
-            <div class="dialog-footer">
-                <el-button type="primary" @click="submit($event, 'submit')">确定</el-button>
-                <el-button type="warning" @click="submit($event, 'save')">存为草稿</el-button>
-                <el-button @click="emit('close')">取消</el-button>
-            </div>
-        </template>
-    </y-dialog>
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
+      <el-row>
+        <el-col>
+          <el-form-item label="需求名称" prop="name">
+            <el-input
+              v-model="form.name"
+              placeholder="请输入需求名称"
+              clearable
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="所属产品" prop="product">
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="优先级" prop="priority">
+            <y-select
+              v-model="form.priority"
+              placeholder="请选择优先级"
+              :options="sys_priority_level"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row> </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="负责人" prop="owner">
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择负责人"
+              :optionsFunc="listUser"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="评审人" prop="reviewers">
+            <y-select
+              v-model="form.reviewers"
+              placeholder="请选择评审人"
+              :optionsFunc="listUser"
+              multiple
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="需求来源" prop="origin">
+            <y-select
+              v-model="form.origin"
+              placeholder="请选择需求来源"
+              :options="pms_req_origin"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="需求分类" prop="classify">
+            <y-select
+              v-model="form.classify"
+              placeholder="请选择需求分类"
+              :options="pms_req_classify"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="所属模块" prop="module">
+            <y-tree-select
+              v-model="form.module"
+              placeholder="请选择所属模块"
+              :optionsFunc="selectModule"
+              :optionsParams:="queryParams"
+              @change="changeModuleOptions"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="所属版本" prop="version">
+            <y-tree-select
+              v-model="form.version"
+              placeholder="请选择所属版本"
+              :optionsFunc="selectVersion"
+              :optionsParams:="queryParams"
+              @change="changeVersionOptions"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="父需求" prop="parent">
+            <y-select
+              v-model="form.parent"
+              placeholder="请选择父需求"
+              :optionsFunc="listRequirement"
+              @change="handleParentChanged"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="需求描述" prop="desc">
+            <y-editor
+              editorId="editorReqDecs"
+              v-model="form.desc"
+              placeholder="请输入需求描述"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="验收标准" prop="criteria">
+            <y-editor
+              editorId="editorReqCriterria"
+              v-model="form.criteria"
+              placeholder="请输入验收标准"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="备注" prop="remark">
+            <el-input
+              v-model="form.remark"
+              type="textarea"
+              placeholder="请输入备注信息"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-form>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="submit($event, 'submit')"
+          >确定</el-button
+        >
+        <el-button type="warning" @click="submit($event, 'save')"
+          >存为草稿</el-button
+        >
+        <el-button @click="emit('close')">取消</el-button>
+      </div>
+    </template>
+  </y-dialog>
 </template>
 
 <script setup name="AuReq">
 import { listProduct } from "@/api/pms/product";
+import { treeselect as selectModule } from "@/api/pms/module";
+import { treeselect as selectVersion } from "@/api/pms/version";
 import { listRequirement } from "@/api/pms/requirement";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
-const { sys_priority_level, pms_req_origin, pms_req_classify, sys_enable_disable } =
-    proxy.useDict(
-        "sys_priority_level",
-        "pms_req_origin",
-        "pms_req_classify",
-        "sys_enable_disable"
-    );
+const { sys_priority_level, pms_req_origin, pms_req_classify } = proxy.useDict(
+  "sys_priority_level",
+  "pms_req_origin",
+  "pms_req_classify"
+);
 
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
-    form: {},
-    queryParams: {
-        product: undefined,
-        name: undefined,
-    },
-    rules: {
-        product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-        name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
-        owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
-        priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-        origin: [{ required: true, message: "需求来源不能为空", trigger: "blur" }],
-        classify: [{ required: true, message: "需求分类不能为空", trigger: "blur" }],
-        desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
-        criteria: [
-            { required: true, message: "验收标准不能为空", trigger: "blur" },
-        ],
-        reviewers: [
-            { required: true, message: "评审人不能为空", trigger: "blur" },
-        ],
-    },
+  form: {},
+  queryParams: {
+    product: undefined,
+    module: undefined,
+    version: undefined,
+    name: undefined,
+  },
+  rules: {
+    product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],
+    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
+    origin: [{ required: true, message: "需求来源不能为空", trigger: "blur" }],
+    classify: [
+      { required: true, message: "需求分类不能为空", trigger: "blur" },
+    ],
+    desc: [{ required: true, message: "需求描述不能为空", trigger: "blur" }],
+    criteria: [
+      { required: true, message: "验收标准不能为空", trigger: "blur" },
+    ],
+    reviewers: [{ required: true, message: "评审人不能为空", trigger: "blur" }],
+  },
 });
 
 const { queryParams, form, rules } = toRefs(data);
 
 const props = defineProps({
-    id: { type: String, default: "" },
-    operate: { type: String, default: "add" },
-    getMethod: { type: Function, default: undefined },
-    addMethod: { type: Function, default: undefined },
-    updateMethod: { type: Function, default: undefined },
+  id: { type: String, default: "" },
+  operate: { type: String, default: "add" },
+  getMethod: { type: Function, default: undefined },
+  addMethod: { type: Function, default: undefined },
+  updateMethod: { type: Function, default: undefined },
 });
 
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
-    queryParams.value.product = val;
-    form.value.parent = undefined;
+  queryParams.value.product = val;
+  form.value.parent = undefined;
+}
+
+/** 获取选中的模块对象信息 */
+function changeModuleOptions(val) {
+  queryParams.value.module = val;
+}
+
+/** 获取选中的版本对象信息 */
+function changeVersionOptions(val) {
+  queryParams.value.verison = val;
 }
 
 /** 限制父需求非当前需求 */
 function handleParentChanged(val) {
-    if (form.value.id == val) {
-        proxy.$modal.msgWarning("不应选择该需求为父需求");
-        form.value.parent = undefined;
-    }
+  if (form.value.id == val) {
+    proxy.$modal.msgWarning("不应选择该需求为父需求");
+    form.value.parent = undefined;
+  }
 }
 
 /** 打开对话框事件 */
 function open() {
-    switch (props.operate) {
-        case "update":
-            props.getMethod(props.id).then((res) => {
-                form.value = res.data;
-                queryParams.value.product = form.value.product;
-            });
-        default:
-            reset();
-    }
+  switch (props.operate) {
+    case "update":
+      props.getMethod(props.id).then((res) => {
+        form.value = res.data;
+        queryParams.value.product = form.value.product;
+      });
+    default:
+      reset();
+  }
 }
 
 /** 重置Form方法 */
 function reset() {
-    form.value = {
-        status: "0",
-        priority: "0",
-        origin: "0",
-        classify: "0",
-        desc: "",
-        criteria: "",
-    };
-    proxy.resetForm("addRef");
+  form.value = {
+    status: "0",
+    priority: "0",
+    origin: "0",
+    classify: "0",
+    desc: "",
+    criteria: "",
+  };
+  proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
 function submit(value, type) {
-    proxy.$refs["addRef"].validate((valid) => {
-        if (valid) {
-            if (form.value.id != undefined) {
-                // 修改修改后，进入评审状态
-                form.value.status = '1'
-                form.value.reviewers = proxy.formatOptions(form.value.reviewers)
-                props.updateMethod(form.value).then((res) => {
-                    proxy.$modal.msgSuccess("修改成功");
-                    submited()
-                });
-            } else {
-                form.value.status = (type === 'save' ? '0' : '1')
-                props.addMethod(form.value).then((res) => {
-                    proxy.$modal.msgSuccess("新增成功");
-                    submited()
-                });
-            }
-        }
-    });
+  proxy.$refs["addRef"].validate((valid) => {
+    if (valid) {
+      if (form.value.id != undefined) {
+        // 修改修改后，进入评审状态
+        form.value.status = "1";
+        form.value.reviewers = proxy.formatOptions(form.value.reviewers);
+        props.updateMethod(form.value).then((res) => {
+          proxy.$modal.msgSuccess("修改成功");
+          submited();
+        });
+      } else {
+        form.value.status = type === "save" ? "0" : "1";
+        props.addMethod(form.value).then((res) => {
+          proxy.$modal.msgSuccess("新增成功");
+          submited();
+        });
+      }
+    }
+  });
 }
 
 /** submited事件 */
 function submited() {
-    emit('submited')
-    emit('close')
+  emit("submited");
+  emit("close");
 }
 </script>

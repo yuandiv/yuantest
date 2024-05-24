@@ -10,14 +10,14 @@ import reversion
 class TestPlan(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_tp_product",
+        related_name="testplan_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
     )
     owner = models.ForeignKey(
         to='sys.Users',
-        related_name="tms_tp_owner",
+        related_name="testplan_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人"
@@ -25,20 +25,20 @@ class TestPlan(CoreModel):
     requirements = models.ManyToManyField(
         blank=True,
         to='pms.Requirement',
-        related_name="tms_tp_requirements",
+        related_name="testplan_set",
         db_constraint=False,
         verbose_name="关联需求"
     )
     testcases = models.ManyToManyField(
         blank=True,
         to='tms.TestCase',
-        related_name="tms_tp_testcases",
+        related_name="testplan_set",
         db_constraint=False,
         verbose_name="关联用例"
     )
     version = models.ForeignKey(
         to='pms.Version',
-        related_name="tms_tp_version",
+        related_name="testplan_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="待测版本"

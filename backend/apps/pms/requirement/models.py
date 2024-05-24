@@ -9,15 +9,32 @@ import reversion
 class Requirement(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="pms_req_pro",
+        related_name="requirement_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="产品信息",
-        help_text="产品信息"
+        verbose_name="产品信息"
+    )
+    module = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='pms.Module',
+        related_name="requirement_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="模块信息"
+    )
+    version = models.ForeignKey(
+        null=True,
+        blank=True,
+        to='pms.Version',
+        related_name="requirement_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="版本信息"
     )
     owner = models.ForeignKey(
         to='sys.Users',
-        related_name="pms_req_owner",
+        related_name="requirement_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
@@ -25,7 +42,7 @@ class Requirement(CoreModel):
     )
     reviewers = models.ManyToManyField(
         to='sys.Users',
-        related_name="pms_req_reviewer",
+        related_name="requirement_reviewers_set",
         db_constraint=False,
         verbose_name="评审人",
         help_text="评审人"
@@ -34,7 +51,7 @@ class Requirement(CoreModel):
         null=True,
         blank=True,
         to='Requirement',
-        related_name="pms_req_parent",
+        related_name="requirement_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父需求",
@@ -44,7 +61,7 @@ class Requirement(CoreModel):
         null=True,
         blank=True,
         to='sys.Users',
-        related_name="pms_req_closed_by",
+        related_name="requirement_closed_by_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="关闭人",

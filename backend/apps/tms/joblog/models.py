@@ -4,12 +4,13 @@ from django.db import models
 from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 
+
 class JobLog(CoreModel):
     job = models.ForeignKey(
         null=True,
         blank=True,
         to='tms.Job',
-        related_name="tms_jl_job",
+        related_name="joblog_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="任务日志",
@@ -19,7 +20,7 @@ class JobLog(CoreModel):
         null=True,
         blank=True,
         to='tms.JobExecution',
-        related_name="tms_jl_jobexe",
+        related_name="joblog_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="执行日志",
@@ -27,7 +28,7 @@ class JobLog(CoreModel):
     )
     testcase = models.ForeignKey(
         to='tms.TestCase',
-        related_name="tms_jl_tc",
+        related_name="joblog_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="关联用例",
@@ -35,7 +36,7 @@ class JobLog(CoreModel):
     )
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_jl_pro",
+        related_name="joblog_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="所属产品",
@@ -43,7 +44,7 @@ class JobLog(CoreModel):
     )
     module = models.ForeignKey(
         to='pms.Module',
-        related_name="tms_jl_mod",
+        related_name="joblog_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="所属模块",
@@ -140,7 +141,7 @@ class JobLog(CoreModel):
 
     def __str__(self) -> str:
         return '%s(%s)' % (self.job, self.job_execution)
-    
+
     class Meta:
         db_table = table_prefix + "tms_joblog"
         verbose_name = '执行日志'

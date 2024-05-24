@@ -54,7 +54,7 @@ class Users(AbstractUser, CoreModel):
     )
     roles = models.ManyToManyField(
         to='sys.Role',
-        related_name="sys_users_roles",
+        related_name="user_set",
         verbose_name='关联角色',
         db_constraint=False,
         help_text="关联角色"
@@ -68,7 +68,7 @@ class Users(AbstractUser, CoreModel):
         verbose_name='所属部门',
         help_text="关联部门"
     )
-    
+
     class Meta:
         db_table = table_prefix + "system_users"
         verbose_name = '用户管理'

@@ -10,7 +10,7 @@ import reversion
 class PacketType(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="rms_packet_product",
+        related_name="packet_type_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -44,14 +44,14 @@ class PacketType(CoreModel):
 class PacketField(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="rms_packet_field_product",
+        related_name="packet_field_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
     )
     packet = models.ForeignKey(
         to='PacketType',
-        related_name="rms_packet_field_packet",
+        related_name="packet_field_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="报文名称"

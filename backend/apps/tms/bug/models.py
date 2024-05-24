@@ -15,14 +15,14 @@ def timestamp_bug():
 class Bug(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_bug_pro",
+        related_name="bug_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="产品信息",
         help_text="产品信息")
     module = models.ForeignKey(
         to='pms.Module',
-        related_name="tms_bug_module",
+        related_name="bug_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父模块",
@@ -30,7 +30,7 @@ class Bug(CoreModel):
     )
     version = models.ForeignKey(
         to='pms.Version',
-        related_name="tms_bug_version",
+        related_name="bug_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="影响版本",
@@ -38,14 +38,14 @@ class Bug(CoreModel):
     )
     tcs = models.ManyToManyField(
         to='tms.TestCase',
-        related_name="tms_bug_tcs",
+        related_name="bug_set",
         db_constraint=False,
         verbose_name='关联用例',
         help_text="关联用例"
     )
     towner = models.ForeignKey(
         to='sys.Users',
-        related_name="tms_bug_towner",
+        related_name="bug_towner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="测试负责人",
@@ -53,7 +53,7 @@ class Bug(CoreModel):
     )
     downer = models.ForeignKey(
         to='sys.Users',
-        related_name="tms_bug_downer",
+        related_name="bug_downer_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="开发负责人",

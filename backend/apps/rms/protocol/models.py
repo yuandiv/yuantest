@@ -7,10 +7,11 @@ import reversion
 
 """协议类型"""
 
+
 class ProtocolType(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="rms_protocol_product",
+        related_name="protocol_type_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
@@ -60,14 +61,14 @@ class ProtocolType(CoreModel):
 class ProtocolField(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="rms_protocol_field_product",
+        related_name="protocol_field_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品"
     )
     protocol = models.ForeignKey(
         to='ProtocolType',
-        related_name="rms_protocol_field_protocol",
+        related_name="protocol_field_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="协议名称"

@@ -139,11 +139,12 @@
                   }}</el-descriptions-item>
                   <el-descriptions-item label="关联用例">
                     <router-link
-                      v-for="item in form.tcs"
+                      v-for="(item, index) in form.tcs"
                       :to="'/tms/testcase-info/index/' + item.value"
                       class="link-type"
                     >
-                      <span> [{{ item.label }}] </span>
+                      <span>{{ index + 1 }}.{{ item.label }}</span>
+                      <br />
                     </router-link>
                   </el-descriptions-item>
                 </el-descriptions>

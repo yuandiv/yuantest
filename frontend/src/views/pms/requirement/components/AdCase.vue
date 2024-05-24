@@ -4,14 +4,31 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="选择用例" style="font-weight: bold">
-            <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
+            <el-checkbox
+              v-model="caseExpand"
+              @change="handleCheckedTreeExpand($event)"
+              >展开/折叠
             </el-checkbox>
-            <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
+            <el-checkbox
+              v-model="caseNodeAll"
+              @change="handleCheckedTreeNodeAll($event)"
+              >全选/全不选
             </el-checkbox>
-            <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
+            <el-checkbox
+              v-model="caseCheckStrictly"
+              @change="handleCheckedTreeConnect($event)"
+              >父子联动
             </el-checkbox>
-            <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
-              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候" :props="{ label: 'name', children: 'children' }">
+            <el-tree
+              class="tree-border"
+              :data="caseOptions"
+              show-checkbox
+              ref="caseRef"
+              node-key="id"
+              :check-strictly="!caseCheckStrictly"
+              empty-text="加载中，请稍候"
+              :props="{ label: 'name', children: 'children' }"
+            >
             </el-tree>
           </el-form-item>
         </el-col>
@@ -65,11 +82,11 @@ function open() {
       const casesNodes = treeselect(queryParams.value);
       casesNodes.then((response) => {
         caseOptions.value = response.data;
-        let checkedKeys = form.value.tcs;
+        let checkedKeys = form.value.testcase_set;
         if (checkedKeys) {
           checkedKeys.forEach((v) => {
             nextTick(() => {
-              caseRef.value.setChecked(v, true, false);
+              caseRef.value.setChecked(v.value, true, false);
             });
           });
         }
@@ -87,8 +104,8 @@ function reset() {
 function submit() {
   proxy.$refs["addCaseRef"].validate((valid) => {
     if (valid) {
-      form.value.reviewers = proxy.formatOptions(form.value.reviewers)
-      form.value.tcs = getCaseAllCheckedKeys();
+      form.value.reviewers = proxy.formatOptions(form.value.reviewers);
+      form.value.testcase_set = getCaseAllCheckedKeys();
       props.updateMethod(form.value).then((res) => {
         proxy.$modal.msgSuccess("修改成功");
         submited();

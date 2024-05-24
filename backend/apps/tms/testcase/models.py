@@ -5,11 +5,12 @@ from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 import reversion
 
+
 @reversion.register()
 class TestCase(CoreModel):
     product = models.ForeignKey(
         to='pms.Product',
-        related_name="tms_tc_pro",
+        related_name="testcase_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属产品",
@@ -17,7 +18,7 @@ class TestCase(CoreModel):
     )
     module = models.ForeignKey(
         to='pms.Module',
-        related_name="tms_tc_mod",
+        related_name="testcase_set",
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="所属模块",
@@ -36,11 +37,11 @@ class TestCase(CoreModel):
     )
     reqs = models.ManyToManyField(
         to='pms.Requirement',
-        related_name="tms_tc_reqs",
+        related_name="testcase_set",
         db_constraint=False,
         verbose_name="关联需求",
         help_text="关联需求"
-    ) 
+    )
     level = models.CharField(
         max_length=50,
         default='0',

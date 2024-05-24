@@ -53,7 +53,7 @@ class RoleViewSet(CustomModelViewSet):
     def get_related(self, request, *args, **kwargs):
         """通过角色id获取授权用户列表"""
         role = Role.objects.get(id=request.query_params['roleId'])
-        users = role.sys_users_roles.filter(is_superuser=False)
+        users = role.user_set.filter(is_superuser=False)
         serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 
@@ -69,12 +69,12 @@ class RoleViewSet(CustomModelViewSet):
     def add_unrelated(self, request, *args, **kwargs):
         """通过角色id为所选用户授权"""
         role = Role.objects.get(id=request.data.get('roleId'))
-        role.sys_users_roles.add(*request.data.get("userIds"))
+        role.user_set.add(*request.data.get("userIds"))
         return JsonResponse(msg="添加授权成功")
 
     @action(methods=['PUT'], detail=False, permission_classes=[])
     def remove_related(self, request, *args, **kwargs):
         """通过角色id取消所有授权用户"""
         role = Role.objects.get(id=request.data.get('roleId'))
-        role.sys_users_roles.remove(*request.data.get("userIds"))
+        role.user_set.remove(*request.data.get("userIds"))
         return JsonResponse(msg="取消授权成功")
