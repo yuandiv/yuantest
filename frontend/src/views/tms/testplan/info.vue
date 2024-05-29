@@ -41,7 +41,7 @@
         <el-col :lg="16" :xs="24">
           <reqs-card :module="id" />
           <br />
-          <cases-card :module="id" />>
+          <cases-card :module="id" />
           <br />
           <el-card>
             <div class="card-header">

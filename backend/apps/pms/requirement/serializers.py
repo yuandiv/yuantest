@@ -2,8 +2,8 @@
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
-from apps.pms.models import Requirement
-from apps.tms.bug.serializers import BugSummarySerializer
+from apps.tms.models import Bug
+from .models import Requirement
 
 
 class RequirementSerializer(CustomModelSerializer):
@@ -28,7 +28,7 @@ class RequirementSerializer(CustomModelSerializer):
         for related_case in instance.testcase_set.all():
             for related_bug in related_case.bug_set.all():
                 related_bugs.add(related_bug)
-        related_bugs_serializer = BugSummarySerializer(
+        related_bugs_serializer = RequirementBugSerializer(
             related_bugs, many=True)
         return related_bugs_serializer.data
 
@@ -38,7 +38,11 @@ class RequirementSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class RequirementSummarySerializer(CustomModelSerializer):
+class RequirementBugSerializer(CustomModelSerializer):
+    """
+    关联缺陷-序列化器
+    """
+
     class Meta:
-        model = Requirement
-        fields = ('id', 'name')
+        model = Bug
+        fields = ('id', 'number')

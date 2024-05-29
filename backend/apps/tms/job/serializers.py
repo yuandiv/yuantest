@@ -28,6 +28,7 @@ class JobSerializer(CustomModelSerializer):
     任务详情-序列化器
     """
     product = BaseNameWritableRelatedField()
+    owner = UserNameWritableRelatedField()
     env = BaseNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
     job_execution = SerializerMethodField()
