@@ -9,8 +9,24 @@
     >
       <el-row>
         <el-col :span="12">
+          <el-form-item label="所属环境" prop="env">
+            <y-select
+              v-model="form.env"
+              placeholder="请选择所属环境"
+              :optionsFunc="listEnv"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="设备名称" prop="name">
             <el-input v-model="form.name" placeholder="请输入设备名称" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="是否启用" prop="enable">
+            <y-radio v-model="form.enable" :options="sys_enable_disable" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -18,7 +34,7 @@
             <y-select
               v-model="form.status"
               placeholder="请选择设备状态"
-              :options="sys_enable_disable"
+              :options="sys_normal_abnormal"
               clearable
             />
           </el-form-item>
@@ -95,8 +111,15 @@
 
 <script setup name="AuDevice">
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_oper_system, oms_device_type } = proxy.useDict(
+import { listEnv } from "@/api/oms/env";
+const {
+  sys_enable_disable,
+  sys_normal_abnormal,
+  oms_oper_system,
+  oms_device_type,
+} = proxy.useDict(
   "sys_enable_disable",
+  "sys_normal_abnormal",
   "oms_oper_system",
   "oms_device_type"
 );
@@ -146,6 +169,7 @@ function open() {
 /** 重置Form方法 */
 function reset() {
   form.value = {
+    enable: "0",
     status: "0",
   };
   proxy.resetForm("addRef");

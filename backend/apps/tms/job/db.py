@@ -1,0 +1,64 @@
+from datetime import datetime
+from application.celery import app
+from apps.tms.job.results import *
+from apps.tms.job.initialize import Initialize
+from apps.tms.models import Job, JobExecution, JobLog, TestCase
+
+
+@app.task(ignore_result=True)
+def init_execution(job_id: str, job_execution_id=None, testcases=None):
+    """初始化任务执行记录"""
+    job = Job.objects.filter(id=job_id).first()
+    job_execution, created = JobExecution.objects.get_or_create(
+        id=job_execution_id,
+        defaults={
+            "name": job.name,
+            "job_id": job_id,
+            "run_time": datetime.now(),
+            "status": Status.RUNNING.value
+        }
+    )
+    testcases = testcases if testcases else job.tcs.all()
+    for testcase in testcases:
+        init_execution_case(job, job_execution.id, testcase)
+    return job_execution
+
+
+@app.task(ignore_result=True)
+def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
+    joblog_data = [{
+        "testcase_id": testcase.id,
+        "job_id": job.id,
+        "job_execution_id": job_execution_id,
+        "product": testcase.product,
+        "module": testcase.module,
+        "number": testcase.number,
+        "name": testcase.name,
+        "level": testcase.level,
+        "type": testcase.type,
+        "stage": testcase.stage,
+        "isauto": testcase.isauto,
+        "precondition": testcase.precondition,
+        "steps": testcase.steps,
+        "creator": testcase.creator,
+        "dept_belong_id": testcase.dept_belong_id,
+    }]
+    Initialize().save(JobLog, joblog_data)
+
+
+@app.task(ignore_result=True)
+def update_job(job_id: str, **kwargs):
+    """更新任务"""
+    return Job.objects.filter(id=job_id).update(**kwargs)
+
+
+@app.task(ignore_result=True)
+def update_execution(job_execution_id: str, **kwargs):
+    """更新任务执行记录"""
+    JobExecution.objects.filter(id=job_execution_id).update(**kwargs)
+
+
+@app.task(ignore_result=True)
+def update_execution_case(testcase_id, **kwargs):
+    """更新任务执行用例"""
+    JobLog.objects.filter(id=testcase_id).update(**kwargs)

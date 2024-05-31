@@ -17,8 +17,6 @@ import directive from './directive' // directive
 import plugins from './plugins' // plugins
 import { download } from '@/utils/request'
 
-// 添加事件管理者 passive
-import 'default-passive-events'
 
 // svg图标
 import 'virtual:svg-icons-register'
@@ -58,8 +56,8 @@ import YDialog from "@/components/YDialog"
 import YSelect from "@/components/YSelect"
 // Radio按钮组件
 import YRadio from "@/components/YRadio"
-
-
+// 代码编辑器组件
+import YCodeEditor from "@/components/YCodeEditor"
 
 const app = createApp(App)
 
@@ -93,6 +91,7 @@ app.component('YHistoryToolbar', YHistoryToolbar)
 app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
+app.component('YCodeEditor', YCodeEditor)
 
 app.use(router)
 app.use(store)

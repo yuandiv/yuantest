@@ -60,8 +60,9 @@ class Job(CoreModel):
         default="0",
         verbose_name="操作级别"
     )
-    script = models.CharField(
-        max_length=128,
+    script = models.TextField(
+        null=True,
+        blank=True,
         verbose_name="执行脚本"
     )
     percentage = models.IntegerField(

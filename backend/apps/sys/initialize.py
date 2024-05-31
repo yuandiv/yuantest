@@ -24,9 +24,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "系统开关",
+                "name": "系统启用",
                 "type": "sys_enable_disable",
-                "remark": "系统开关列表"
+                "remark": "系统启用类型"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -34,9 +34,9 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "系统状态",
+                "name": "系统结果",
                 "type": "sys_success_fail",
-                "remark": "系统状态列表"
+                "remark": "系统结果类型"
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -117,6 +117,16 @@ class Init(Initialize):
                 "name": "系统HTTP请求类型",
                 "type": "sys_http_method",
                 "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "系统状态",
+                "type": "sys_normal_abnormal",
+                "remark": "系统状态类型"
             },
         ]
         dict_data = [
@@ -522,6 +532,36 @@ class Init(Initialize):
                 "label": "已完成",
                 "value": "2",
                 "tagType": "success",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sys_normal_abnormal",
+                "sort": 1,
+                "label": "正常",
+                "value": "0",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": ""
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "sys_normal_abnormal",
+                "sort": 2,
+                "label": "故障",
+                "value": "1",
+                "tagType": "danger",
                 "tagClass": "",
                 "remark": ""
             },

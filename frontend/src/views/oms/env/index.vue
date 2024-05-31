@@ -137,11 +137,19 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="备注"
+        align="center"
+        prop="remark"
+        v-if="columns[1].visible"
+        sortable
+        :show-overflow-tooltip="true"
+      ></el-table-column>
+      <el-table-column
         label="状态"
         align="center"
         width="100"
         prop="status"
-        v-if="columns[1].visible"
+        v-if="columns[2].visible"
         sortable
       >
         <template #default="scope">
@@ -153,7 +161,7 @@
         width="100"
         align="center"
         prop="creator_name"
-        v-if="columns[2].visible"
+        v-if="columns[3].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -161,7 +169,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[3].visible"
+        v-if="columns[4].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -170,7 +178,6 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-
       <el-table-column label="操作" fixed="right" align="center" width="100">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
@@ -257,7 +264,8 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 1, label: `环境名称`, visible: true },
+  { key: 0, label: `环境名称`, visible: true },
+  { key: 1, label: `备注`, visible: true },
   { key: 2, label: `状态`, visible: true },
   { key: 3, label: `创建人`, visible: true },
   { key: 4, label: `创建时间`, visible: true },

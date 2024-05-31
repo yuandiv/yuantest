@@ -162,11 +162,10 @@
                   执行脚本
                 </span>
               </template>
-              <el-input v-model="form.script" placeholder="请输入脚本路径" />
+              <y-code-editor v-model="form.script" language="python" />
             </el-form-item>
           </el-col>
         </el-row>
-
         <el-row>
           <el-col :span="24">
             <el-form-item prop="params">
@@ -186,12 +185,7 @@
                   执行参数
                 </span>
               </template>
-              <el-input
-                v-model="form.params"
-                type="textarea"
-                :rows="5"
-                placeholder="请输入执行参数"
-              />
+              <y-code-editor v-model="form.params" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -250,7 +244,6 @@ import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
-import "vue-json-pretty/lib/styles.css";
 
 const { proxy } = getCurrentInstance();
 const { tms_job_type } = proxy.useDict("tms_job_type");
@@ -284,7 +277,7 @@ const data = reactive({
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    // script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
+    script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
   },
 });
 
@@ -369,6 +362,8 @@ function reset() {
     policy: "0",
     level: "0",
     params: JSON.stringify(defaultParams.value),
+    script:
+      'class Runner:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
   };
   proxy.resetForm("addRef");
 }
@@ -421,6 +416,7 @@ function submit() {
   proxy.$refs.addRef.validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
+        console.log(form.value);
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited();

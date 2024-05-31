@@ -19,6 +19,14 @@ class Env(CoreModel):
         help_text="标签"
     )
 
+    @property
+    def all_devices(self):
+        """
+        返回设备列表
+        """
+
+        return self.device_set.all().values_list()
+
     class Meta:
         db_table = table_prefix + "oms_env"
         verbose_name = '环境管理'

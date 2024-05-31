@@ -20,6 +20,13 @@ class Device(CoreModel):
         db_constraint=False,
         verbose_name="负责人"
     )
+    env = models.ForeignKey(
+        to='oms.Env',
+        related_name='device_set',
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="环境信息"
+    )
     name = models.CharField(
         max_length=128,
         verbose_name="设备名称"
@@ -60,6 +67,11 @@ class Device(CoreModel):
         default='0',
         verbose_name="设备类型"
     )
+    enable = models.CharField(
+        max_length=50,
+        default='0',
+        verbose_name="是否启用"
+    )
     pkey = models.CharField(
         null=True,
         blank=True,
@@ -72,7 +84,7 @@ class Device(CoreModel):
         max_length=255,
         verbose_name="私钥密码",
     )
-    type = models.SmallIntegerField(
+    vtype = models.SmallIntegerField(
         default=0,
         choices=TYPE_CHOICES,
         verbose_name="验证方式"
