@@ -162,7 +162,7 @@
                   执行脚本
                 </span>
               </template>
-              <y-code-editor v-model="form.script" language="python" />
+              <y-code-editor v-model="form.script" language="yaml" />
             </el-form-item>
           </el-col>
         </el-row>

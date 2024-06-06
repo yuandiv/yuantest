@@ -20,12 +20,22 @@ class Env(CoreModel):
     )
 
     @property
-    def all_devices(self):
+    def enabled_devices(self):
         """
         返回设备列表
         """
-
-        return self.device_set.all().values_list()
+        enabled_devices = []
+        devices = self.device_set.all()
+        for device in devices:
+            if (device.enable == '0'):
+                enabled_devices.append({
+                    'ip': device.ip,
+                    'os': device.os,
+                    'type': device.type,
+                    'username': device.username,
+                    'password': device.password
+                })
+        return enabled_devices
 
     class Meta:
         db_table = table_prefix + "oms_env"

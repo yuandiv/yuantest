@@ -6,9 +6,7 @@ from celery import signals, group
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
-from utils.terminal import Remote
-
-runner = None
+from apps.tms.job.runner import run_playbook
 
 
 def start(job_id):
@@ -36,43 +34,49 @@ def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
     update_job(job_id, status=Status.RUNNING.value, percentage=0,
                run_time=datetime.now(), finished=None)
     run_task.delay(job_id, job_execution_id,
-                   __format_testcases(testcases), sync_case, executor)
+                   _format_testcases(testcases), sync_case, executor)
 
 
 @app.task
-def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, executor=None):
+def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False, executor=None):
     try:
         job = Job.objects.filter(id=job_id).first()
         policy = job.policy
         script = job.script
         params = job.params
+        executor = executor if executor else job.executor
+        host_devices = job.env.enabled_devices
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
-        testcases = testcases if testcases else [
-            (testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution_id)]
-        executor = executor if executor else job.executor
-        global runner
-        runner = __parse_runner(script)
-        if (runner):
-            runner.params = params
-            runner.testcases = testcases
-            runner.run_task()
-        if (policy == '0'):
-            tasks = group(run_testcase.s(script,  testcase, sync_case, executor)
-                          for testcase in testcases).apply_async()
+        # 执行用例信息
+        all_test_cases = all_test_cases if all_test_cases else [
+            (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
-            while not tasks.ready():
-                sleep(2)
-                # 统计执行完成的用例个数
-                completed = sum(result.ready() for result in tasks.results)
-                # 更新任务进度
-                percentage = (completed/len(testcases))*100
-                update_job(job_id, percentage=percentage)
+        # 分配测试用例
+        distribution = _distribute_test_cases(host_devices, all_test_cases)
+        if (policy == '0'):
+            for host, test_cases in distribution.items():
+                print(
+                    f"Host {host} has the following test cases: {test_cases}")
+                tasks = group(run_testcase.s(testcase, executor, host, script, params, sync_case)
+                              for testcase in all_test_cases).apply_async()
+
+                while not tasks.ready():
+                    sleep(2)
+                    # 统计执行完成的用例个数
+                    completed = sum(result.ready() for result in tasks.results)
+                    # 更新任务进度
+                    percentage = (completed/len(all_test_cases))*100
+                    update_job(job_id, percentage=percentage)
         else:
-            for i, testcase in enumerate(testcases):
-                run_testcase(testcase, sync_case, executor)
-                percentage = (i + 1) / len(testcases) * 100
-                update_job(job_id, percentage=percentage)
+            for host, test_cases in distribution.items():
+                print(
+                    f"Host {host} has the following test cases: {test_cases}")
+                for i, testcase in enumerate(all_test_cases):
+                    run_testcase(testcase, executor, host,
+                                 script, params, sync_case)
+                    percentage = (i + 1) / len(all_test_cases) * 100
+                    update_job(job_id, percentage=percentage)
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -89,7 +93,7 @@ def run_task(job_id, job_execution_id=None, testcases=None, sync_case=False, exe
 
 
 @app.task
-def run_testcase(testcase, sync_case, executor):
+def run_testcase(testcase, executor=None, host=None, script=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -100,17 +104,18 @@ def run_testcase(testcase, sync_case, executor):
         testcase_obj = JobLog.objects.filter(id=testcase_id).first()
         testcase_obj = TestCase.objects.filter(
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        testcase_steps = testcase_obj.steps
-        runner.run_testcase(testcase)
-        for i, step in enumerate(testcase_steps):
-            if not step_ids or str(i+1) in step_ids:
-                testcase_steps[i] = run_step(step)
-                # 步骤执行完成后，立即更新用例
-                update_execution_case(testcase_id, steps=testcase_steps)
-            step_result = testcase_steps[i].get('result')
-            total_pass += step_result == Result.PASS.value
-            total_fail += step_result == Result.FAIL.value
-            total_block += step_result == Result.BLOCK.value
+        if (host):
+            testcase_steps = testcase_obj.steps
+            for i, step in enumerate(testcase_steps):
+                if not step_ids or str(i+1) in step_ids:
+                    testcase_steps[i] = run_step(
+                        host, script, params, step)
+                    # 步骤执行完成后，立即更新用例
+                    update_execution_case(testcase_id, steps=testcase_steps)
+                step_result = testcase_steps[i].get('result')
+                total_pass += step_result == Result.PASS.value
+                total_fail += step_result == Result.FAIL.value
+                total_block += step_result == Result.BLOCK.value
 
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
@@ -128,11 +133,12 @@ def run_testcase(testcase, sync_case, executor):
 
 
 @app.task
-def run_step(step):
+def run_step(host, script, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            runner.run_step(step)
+            runner = _parse_runner(script)
+            run_playbook()
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -141,17 +147,43 @@ def run_step(step):
     return step
 
 
-def __parse_runner(script):
+def _parse_runner(script):
     runner_dict = dict()
     exec(script, runner_dict)
     Runner = runner_dict.get('Runner')
     return Runner() if (Runner) else None
 
 
-def __format_testcases(testcases):
+def _format_testcases(testcases):
     """初始化待执行用例"""
     result_dict = defaultdict(list)
     for testcase in testcases:
         key, *values = testcase.split('_')
         result_dict[key].extend(values)
     return [(key, values) for key, values in result_dict.items()]
+
+
+def _distribute_test_cases(devices, test_cases):
+    """  
+    使用轮询策略将测试用例分配给主机  
+
+    :param devices: 主机列表，包含主机地址、用户名、密码等信息  
+    :param test_cases: 待执行的自动化测试用例列表  
+    :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
+    """
+    # 初始化一个字典来存储结果
+    result = {(device['ip'], device['username'], device['password']): []
+              for device in devices}
+
+    # 使用轮询策略分配测试用例
+    for i, test_case in enumerate(test_cases):
+        # 计算当前应该分配到哪台主机
+        device_index = i % len(devices)
+        # 获取主机信息
+        device_info = (devices[device_index]['ip'],
+                       devices[device_index]['username'],
+                       devices[device_index]['password'])
+        # 将测试用例添加到对应主机的列表中
+        result[device_info].append(test_case)
+
+    return result
