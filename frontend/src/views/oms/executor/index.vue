@@ -8,27 +8,27 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="设备名称" prop="name">
+      <el-form-item label="执行机名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入设备名称"
+          placeholder="请输入执行机名称"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
 
-      <el-form-item label="设备IP" prop="ip">
+      <el-form-item label="执行机地址" prop="address">
         <el-input
-          v-model="queryParams.ip"
-          placeholder="请输入设备IP"
+          v-model="queryParams.address"
+          placeholder="请输入执行机地址"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="设备状态" prop="status">
+      <el-form-item label="执行机状态" prop="status">
         <y-select
           v-model="queryParams.status"
-          placeholder="请选择设备状态"
+          placeholder="请选择执行机状态"
           :options="sys_enable_disable"
           clearable
         />
@@ -61,7 +61,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['oms:device:add']"
+          v-hasPermi="['oms:executor:add']"
           >新增
         </el-button>
       </el-col>
@@ -72,7 +72,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleEdit"
-          v-hasPermi="['oms:device:edit']"
+          v-hasPermi="['oms:executor:edit']"
           >修改</el-button
         >
       </el-col>
@@ -83,7 +83,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['oms:device:delete']"
+          v-hasPermi="['oms:executor:delete']"
           >删除</el-button
         >
       </el-col>
@@ -93,16 +93,16 @@
           plain
           icon="Upload"
           @click="handleImport"
-          v-hasPermi="['oms:device:import']"
+          v-hasPermi="['oms:executor:import']"
           >导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <y-export
-          :url="'oms/device/export/'"
+          :url="'oms/executor/export/'"
           :ids="ids"
-          :filename="'device_data'"
-          v-hasPermi="['oms:device:export']"
+          :filename="'executor_data'"
+          v-hasPermi="['oms:executor:export']"
         />
       </el-col>
       <y-right-toolbar
@@ -116,7 +116,7 @@
     <el-table
       v-loading="loading"
       row-key="id"
-      :data="deviceList"
+      :data="executorList"
       @selection-change="handleSelectionChange"
       border
     >
@@ -132,7 +132,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="设备编号"
+        label="执行机编号"
         width="300"
         align="center"
         prop="id"
@@ -140,7 +140,7 @@
         sortable
       />
       <el-table-column
-        label="设备名称"
+        label="执行机名称"
         align="center"
         prop="name"
         v-if="columns[1].visible"
@@ -148,9 +148,9 @@
         sortable
       />
       <el-table-column
-        label="设备IP"
+        label="执行机地址"
         align="center"
-        prop="ip"
+        prop="address"
         v-if="columns[2].visible"
         :show-overflow-tooltip="true"
         sortable
@@ -167,21 +167,10 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="设备类型"
-        align="center"
-        prop="type"
-        v-if="columns[4].visible"
-        sortable
-      >
-        <template #default="scope">
-          <y-dict-tag :options="oms_device_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-      <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[5].visible"
+        v-if="columns[4].visible"
         sortable
       >
         <template #default="scope">
@@ -192,7 +181,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[6].visible"
+        v-if="columns[5].visible"
         sortable
         width="160"
       >
@@ -209,7 +198,7 @@
               type="primary"
               icon="Edit"
               @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:device:edit']"
+              v-hasPermi="['oms:executor:edit']"
             >
             </el-button>
           </el-tooltip>
@@ -219,7 +208,7 @@
               type="primary"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['oms:device:delete']"
+              v-hasPermi="['oms:executor:delete']"
             >
             </el-button>
           </el-tooltip>
@@ -236,41 +225,38 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改设备对话框 -->
-    <au-device
+    <!-- 添加或修改执行机对话框 -->
+    <au-executor
       :id="id"
       v-model="open"
       :title="title"
       :operate="operate"
-      :getMethod="getDevice"
-      :addMethod="addDevice"
-      :updateMethod="updateDevice"
+      :getMethod="getExecutor"
+      :addMethod="addExecutor"
+      :updateMethod="updateExecutor"
       @submited="submited"
       @close="open = false"
     >
-    </au-device>
+    </au-executor>
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
-<script setup name="DeviceManager">
+<script setup name="ExecutorManager">
 import {
-  listDevice,
-  getDevice,
-  delDevice,
-  addDevice,
-  updateDevice,
-} from "@/api/oms/device";
-import AuDevice from "./components/AuDevice";
+  listExecutor,
+  getExecutor,
+  delExecutor,
+  addExecutor,
+  updateExecutor,
+} from "@/api/oms/executor";
+import AuExecutor from "./components/AuExecutor";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_oper_system, oms_device_type } = proxy.useDict(
-  "sys_enable_disable",
-  "oms_oper_system",
-  "oms_device_type"
-);
+const { sys_enable_disable, oms_oper_system, oms_executor_type } =
+  proxy.useDict("sys_enable_disable", "oms_oper_system", "oms_executor_type");
 
 const id = ref(null);
 const ids = ref([]);
@@ -283,7 +269,7 @@ const loading = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);
 const showSearch = ref(false);
-const deviceList = ref([]);
+const executorList = ref([]);
 const operate = ref("add");
 
 /*** 导入参数 */
@@ -293,17 +279,16 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/oms/device/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/oms/executor/import/",
 });
 
 const columns = ref([
-  { key: 0, label: `设备编号`, visible: false },
-  { key: 1, label: `设备名称`, visible: true },
-  { key: 2, label: `设备IP`, visible: true },
+  { key: 0, label: `执行机编号`, visible: false },
+  { key: 1, label: `执行机名称`, visible: true },
+  { key: 2, label: `执行机地址`, visible: true },
   { key: 3, label: `操作系统`, visible: true },
-  { key: 4, label: `登录类型`, visible: true },
-  { key: 5, label: `状态`, visible: true },
-  { key: 6, label: `创建时间`, visible: true },
+  { key: 4, label: `状态`, visible: true },
+  { key: 5, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -320,9 +305,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listDevice(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listExecutor(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      deviceList.value = response.data;
+      executorList.value = response.data;
       total.value = response.total;
       loading.value = false;
     }
@@ -354,7 +339,7 @@ function handleSelectionChange(selection) {
 function handleAdd() {
   operate.value = "add";
   open.value = true;
-  title.value = "添加设备";
+  title.value = "添加执行机";
 }
 
 /** 修改按钮操作 */
@@ -362,7 +347,7 @@ function handleEdit(row) {
   id.value = row.id || ids.value;
   operate.value = "update";
   open.value = true;
-  title.value = "修改设备";
+  title.value = "修改执行机";
 }
 
 /** 导入按钮操作 */
@@ -376,9 +361,9 @@ function handleDelete(row) {
   ids.value = row.id || ids.value;
   idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除设备名称为"' + idsn.value + '"的数据项?')
+    .confirm('是否确认删除执行机名称为"' + idsn.value + '"的数据项?')
     .then(() => {
-      return delDevice(ids.value);
+      return delExecutor(ids.value);
     })
     .then(() => {
       getList();

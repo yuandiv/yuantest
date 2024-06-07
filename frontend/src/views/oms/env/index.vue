@@ -8,18 +8,18 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="名称" prop="name">
+      <el-form-item label="环境名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入名称"
+          placeholder="请输入环境名称"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item label="环境状态" prop="status">
         <y-select
           v-model="queryParams.status"
-          placeholder="请选择状态"
+          placeholder="请选择环境状态"
           :options="sys_enable_disable"
         />
       </el-form-item>

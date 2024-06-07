@@ -6,7 +6,7 @@ from django.urls import path, re_path
 
 from core.consumers import SystemNotificationConsumer
 from apps.tools.consumers import ConsoleConsumer
-from apps.oms.device.consumers import TerminalConsumer
+from apps.oms.host.consumers import TerminalConsumer
 
 websocket_urlpatterns = [
     re_path(r'ws/notice/$', SystemNotificationConsumer.as_asgi()),

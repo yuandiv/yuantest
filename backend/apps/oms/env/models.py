@@ -20,22 +20,22 @@ class Env(CoreModel):
     )
 
     @property
-    def enabled_devices(self):
+    def enabled_hosts(self):
         """
-        返回设备列表
+        返回执行机列表
         """
-        enabled_devices = []
-        devices = self.device_set.all()
-        for device in devices:
-            if (device.enable == '0'):
-                enabled_devices.append({
-                    'ip': device.ip,
-                    'os': device.os,
-                    'type': device.type,
-                    'username': device.username,
-                    'password': device.password
+        enabled_hosts = []
+        hosts = self.host_set.all()
+        for host in hosts:
+            if (host.enable == '0'):
+                enabled_hosts.append({
+                    'ip': host.ip,
+                    'os': host.os,
+                    'type': host.type,
+                    'username': host.username,
+                    'password': host.password
                 })
-        return enabled_devices
+        return enabled_hosts
 
     class Meta:
         db_table = table_prefix + "oms_env"

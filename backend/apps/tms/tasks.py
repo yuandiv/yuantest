@@ -6,7 +6,6 @@ from celery import signals, group
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
-from apps.tms.job.runner import run_playbook
 
 
 def start(job_id):
@@ -45,7 +44,7 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
         script = job.script
         params = job.params
         executor = executor if executor else job.executor
-        host_devices = job.env.enabled_devices
+        host_hosts = job.env.enabled_hosts
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例信息
@@ -53,7 +52,7 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
             (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
-        distribution = _distribute_test_cases(host_devices, all_test_cases)
+        distribution = _distribute_test_cases(host_hosts, all_test_cases)
         if (policy == '0'):
             for host, test_cases in distribution.items():
                 print(
@@ -138,7 +137,7 @@ def run_step(host, script, params, step):
         try:
             step['detail'] = ''
             runner = _parse_runner(script)
-            run_playbook()
+            # run_playbook()
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -163,27 +162,27 @@ def _format_testcases(testcases):
     return [(key, values) for key, values in result_dict.items()]
 
 
-def _distribute_test_cases(devices, test_cases):
+def _distribute_test_cases(hosts, test_cases):
     """  
     使用轮询策略将测试用例分配给主机  
 
-    :param devices: 主机列表，包含主机地址、用户名、密码等信息  
+    :param hosts: 主机列表，包含主机地址、用户名、密码等信息  
     :param test_cases: 待执行的自动化测试用例列表  
     :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
     """
     # 初始化一个字典来存储结果
-    result = {(device['ip'], device['username'], device['password']): []
-              for device in devices}
+    result = {(host['ip'], host['username'], host['password']): []
+              for host in hosts}
 
     # 使用轮询策略分配测试用例
     for i, test_case in enumerate(test_cases):
         # 计算当前应该分配到哪台主机
-        device_index = i % len(devices)
+        host_index = i % len(hosts)
         # 获取主机信息
-        device_info = (devices[device_index]['ip'],
-                       devices[device_index]['username'],
-                       devices[device_index]['password'])
+        host_info = (hosts[host_index]['ip'],
+                     hosts[host_index]['username'],
+                     hosts[host_index]['password'])
         # 将测试用例添加到对应主机的列表中
-        result[device_info].append(test_case)
+        result[host_info].append(test_case)
 
     return result

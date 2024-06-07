@@ -10,13 +10,13 @@ from io import BytesIO, StringIO
 from threading import Thread
 from django.http.request import QueryDict
 from django.conf import settings
-from .models import Device
+from .models import Host
 
 SSH_LOG_PATH = os.path.join(settings.BASE_DIR, 'logs', 'terminal.log')
 
 
 def get_host_info(id):
-    instance = Device.objects.filter(id=id).first()
+    instance = Host.objects.filter(id=id).first()
     if not instance:
         return None
     return instance

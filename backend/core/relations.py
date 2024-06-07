@@ -41,5 +41,5 @@ class IPNameWritableRelatedField(WritableRelatedField):
     def to_representation(self, value):
         return {
             'value': str(value.id),
-            'label': value.name + "(" + value.ip + ")"
+            'label': value.name + "(" + value.address + ")"
         }

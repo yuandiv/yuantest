@@ -10,10 +10,10 @@ class HawkeyeSerializer(CustomModelSerializer):
     鹰眼监控-序列化器
     """
 
-    device = serializers.SlugRelatedField(
+    host = serializers.SlugRelatedField(
         many=False,
         read_only=True,
-        slug_field='ip'
+        slug_field='address'
     )
 
     class Meta:

@@ -10,6 +10,16 @@
         </el-col>
         <el-col :span="1.5">
           <el-button
+            type="success"
+            plain
+            icon="Plus"
+            @click="handleAddHost"
+            v-hasPermi="['oms:env:addHost']"
+            >添加主机
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
             type="warning"
             plain
             icon="Edit"
@@ -39,7 +49,7 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <devices-card :env="id" />
+          <hosts-card :env="id" />
           <br />
           <el-card>
             <div class="card-header">
@@ -92,13 +102,25 @@
       @close="open = false"
     >
     </au-env>
+    <add-host
+      :id="id"
+      v-model="openAddHost"
+      :title="title"
+      :operate="operate"
+      :getMethod="getEnv"
+      :updateMethod="updateEnv"
+      @submited="submited"
+      @close="open = false"
+    >
+    </add-host>
   </div>
 </template>
 
 <script setup name="EnvInfo">
 import { getEnv, getHistory, updateEnv, delEnv } from "@/api/oms/env";
-import DevicesCard from "@/views/oms/device/components/DevicesCard";
+import HostsCard from "@/views/oms/host/components/HostsCard";
 import AuEnv from "./components/AuEnv";
+import AddHost from "./components/AddHost";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
@@ -110,6 +132,7 @@ const loading = ref(false);
 const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
+const openAddHost = ref(false);
 
 const data = reactive({
   form: {},
@@ -137,7 +160,7 @@ function handleCommand(command) {
 
 /** 节点单击事件 */
 function handleNodeClick(data) {
-  queryParams.value.device = data.id;
+  queryParams.value.host = data.id;
   handleQuery();
 }
 
@@ -146,6 +169,12 @@ function handleBack() {
   proxy.$router.back();
 }
 
+/** 添加用例按钮操作 */
+function handleAddHost() {
+  id.value = form.value.id;
+  openAddHost.value = true;
+  title.value = "添加主机";
+}
 /** 修改操作 */
 function handleEdit() {
   id.value = form.value.id;

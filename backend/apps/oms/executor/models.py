@@ -3,44 +3,28 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
 
-"""测试设备对象"""
+"""测试执行机对象"""
 
 
-class Device(CoreModel):
+class Executor(CoreModel):
     TYPE_CHOICES = (
         (0, "密码验证"),
         (1, "私钥验证"),
     )
-    owner = models.ForeignKey(
-        null=True,
-        blank=True,
-        to='sys.Users',
-        related_name="device_owner_set",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="负责人"
-    )
-    env = models.ForeignKey(
-        to='oms.Env',
-        related_name='device_set',
-        on_delete=models.CASCADE,
-        db_constraint=False,
-        verbose_name="环境信息"
-    )
     name = models.CharField(
         max_length=128,
-        verbose_name="设备名称"
+        verbose_name="执行机名称"
     )
     number = models.CharField(
         null=True,
         blank=True,
         max_length=128,
-        verbose_name="设备型号"
+        verbose_name="执行机型号"
     )
-    ip = models.CharField(
+    address = models.CharField(
         unique=True,
         max_length=32,
-        verbose_name="设备IP"
+        verbose_name="执行机地址"
     )
     port = models.IntegerField(
         default=22,
@@ -61,11 +45,6 @@ class Device(CoreModel):
     os = models.CharField(
         max_length=200,
         verbose_name="操作系统"
-    )
-    type = models.CharField(
-        max_length=50,
-        default='0',
-        verbose_name="设备类型"
     )
     enable = models.CharField(
         max_length=50,
@@ -91,10 +70,10 @@ class Device(CoreModel):
     )
 
     def __str__(self) -> str:
-        return '%s(%s)' % (self.name, self.ip)
+        return '%s(%s)' % (self.name, self.address)
 
     class Meta:
-        db_table = table_prefix + "oms_device"
-        verbose_name = '设备管理'
+        db_table = table_prefix + "oms_executor"
+        verbose_name = '执行机管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

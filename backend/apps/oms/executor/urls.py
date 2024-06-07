@@ -2,10 +2,10 @@
 
 from rest_framework import routers
 from django.urls import path
-from apps.oms.device.views import *
+from .views import *
 
 router = routers.SimpleRouter()
-router.register(r'', DeviceViewSet)
+router.register(r'', ExecutorViewSet)
 
 urlpatterns = [
 ]

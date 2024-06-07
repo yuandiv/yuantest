@@ -89,7 +89,6 @@ function reset() {
 /** 提交按钮事件 */
 function submit() {
   proxy.$refs["addRef"].validate((valid) => {
-    debugger;
     if (valid) {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {

@@ -9,7 +9,7 @@ from .filters import *
 
 class HawkeyeViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    鹰眼管理接口
     list:查询
     create:新增
     update:修改

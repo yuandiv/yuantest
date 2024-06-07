@@ -7,7 +7,8 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path('env/', include('apps.oms.env.urls')),
-    path('device/', include('apps.oms.device.urls')),
+    path('host/', include('apps.oms.host.urls')),
+    path('executor/', include('apps.oms.executor.urls')),
     path('hawkeye/', include('apps.oms.hawkeye.urls')),
 ]
 urlpatterns += router.urls

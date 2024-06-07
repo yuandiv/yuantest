@@ -7,7 +7,7 @@
         </h4>
       </div>
       <div class="card-body">
-        <el-table v-loading="loading" :data="deviceList">
+        <el-table v-loading="loading" :data="hostList">
           <el-table-column label="序号" width="100" align="center" type="index">
             <template #default="scope">
               {{
@@ -16,28 +16,28 @@
             </template>
           </el-table-column>
           <el-table-column
-            label="设备IP"
+            label="主机地址"
             align="center"
-            prop="ip"
+            prop="address"
             sortable
             :show-overflow-tooltip="true"
           />
           <el-table-column
-            label="设备名称"
+            label="主机名称"
             align="center"
             prop="name"
             sortable
             :show-overflow-tooltip="true"
           />
           <el-table-column
-            label="设备类型"
+            label="主机类型"
             align="center"
             prop="type"
             sortable
             :show-overflow-tooltip="true"
           >
             <template #default="scope">
-              <y-dict-tag :options="oms_device_type" :value="scope.row.type" />
+              <y-dict-tag :options="oms_host_type" :value="scope.row.type" />
             </template>
           </el-table-column>
           <el-table-column label="状态" align="center" prop="status" sortable>
@@ -64,18 +64,18 @@
   </div>
 </template>
 
-<script setup name="DeviceCard">
-import { listDevice } from "@/api/oms/device";
+<script setup name="HostsCard">
+import { listHost } from "@/api/oms/host";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_device_type } = proxy.useDict(
+const { sys_enable_disable, oms_host_type } = proxy.useDict(
   "sys_enable_disable",
-  "oms_device_type"
+  "oms_host_type"
 );
 
 const total = ref(0);
 const loading = ref(false);
-const deviceList = ref([]);
+const hostList = ref([]);
 
 const props = defineProps({
   title: {
@@ -101,9 +101,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listDevice(queryParams.value).then((response) => {
+  listHost(queryParams.value).then((response) => {
     loading.value = false;
-    deviceList.value = response.data;
+    hostList.value = response.data;
     total.value = response.total;
   });
 }

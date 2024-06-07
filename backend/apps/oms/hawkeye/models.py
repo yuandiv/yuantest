@@ -3,19 +3,19 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
 
-"""测试设备对象"""
+"""鹰眼对象"""
 
 
 class Hawkeye(CoreModel):
-    device = models.ForeignKey(to='oms.Device',
-                               related_name="hawkeye_set",
-                               on_delete=models.DO_NOTHING,
-                               db_constraint=False,
-                               verbose_name="设备信息")
+    host = models.ForeignKey(to='oms.Host',
+                             related_name="hawkeye_set",
+                             on_delete=models.DO_NOTHING,
+                             db_constraint=False,
+                             verbose_name="主机信息")
     log = models.TextField(verbose_name="监控日志")
 
     def __str__(self) -> str:
-        return '%s(%s)' % (self.device.ip, self.log)
+        return '%s(%s)' % (self.host.ip, self.log)
 
     class Meta:
         db_table = table_prefix + "oms_hawkeye"

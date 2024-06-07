@@ -9,15 +9,15 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="设备名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入设备名称" />
+          <el-form-item label="主机名称" prop="name">
+            <el-input v-model="form.name" placeholder="请输入主机名称" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="设备状态" prop="status">
+          <el-form-item label="主机状态" prop="status">
             <y-select
               v-model="form.status"
-              placeholder="请选择设备状态"
+              placeholder="请选择主机状态"
               :options="sys_enable_disable"
               clearable
             />
@@ -26,8 +26,8 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="设备IP" prop="ip">
-            <el-input v-model="form.ip" placeholder="请输入设备IP" />
+          <el-form-item label="主机IP" prop="ip">
+            <el-input v-model="form.ip" placeholder="请输入主机IP" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -43,20 +43,20 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="设备型号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入设备型号" />
+          <el-form-item label="主机型号" prop="number">
+            <el-input v-model="form.number" placeholder="请输入主机型号" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="用户名" prop="username">
-            <el-input v-model="form.username" placeholder="请输入设备用户名" />
+            <el-input v-model="form.username" placeholder="请输入主机用户名" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="密码" prop="password">
-            <el-input v-model="form.password" placeholder="请输入设备密码" />
+            <el-input v-model="form.password" placeholder="请输入主机密码" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -85,10 +85,10 @@
 
 <script setup name="HeHeAnalysis">
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_oper_system, oms_device_type } = proxy.useDict(
+const { sys_enable_disable, oms_oper_system, oms_host_type } = proxy.useDict(
   "sys_enable_disable",
   "oms_oper_system",
-  "oms_device_type"
+  "oms_host_type"
 );
 
 const emit = defineEmits(["submited", "close"]);
@@ -96,8 +96,8 @@ const emit = defineEmits(["submited", "close"]);
 const data = reactive({
   form: {},
   rules: {
-    name: [{ required: true, message: "设备名称不能为空", trigger: "blur" }],
-    status: [{ required: true, message: "设备状态不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "主机名称不能为空", trigger: "blur" }],
+    status: [{ required: true, message: "主机状态不能为空", trigger: "blur" }],
     ip: [
       {
         required: true,
