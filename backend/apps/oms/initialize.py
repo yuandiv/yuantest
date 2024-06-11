@@ -200,7 +200,7 @@ class Init(Initialize):
         oms_env = uuid.uuid4()
         oms_host = uuid.uuid4()
         oms_hawkeye = uuid.uuid4()
-        oms_executor = uuid.uuid4()
+        oms_runner = uuid.uuid4()
         self.menu_oms_data = [
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -410,13 +410,13 @@ class Init(Initialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": oms_executor,
+                "id": oms_runner,
                 "name": "执行机管理",
                 "type": "C",
-                "icon": "executor",
-                "path": "executor",
-                "component": "oms/executor/index",
-                "perms": "oms:executor:list",
+                "icon": "runner",
+                "path": "runner",
+                "component": "oms/runner/index",
+                "perms": "oms:runner:list",
                 "parent_id": oms,
                 "sort": 1,
             },
@@ -429,8 +429,8 @@ class Init(Initialize):
                 "name": "执行机查询",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:query",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:query",
+                "parent_id": oms_runner,
                 "sort": 1,
             },
             {
@@ -442,8 +442,8 @@ class Init(Initialize):
                 "name": "执行机新增",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:add",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:add",
+                "parent_id": oms_runner,
                 "sort": 2,
             },
             {
@@ -455,8 +455,8 @@ class Init(Initialize):
                 "name": "执行机修改",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:edit",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:edit",
+                "parent_id": oms_runner,
                 "sort": 3,
             },
             {
@@ -468,8 +468,8 @@ class Init(Initialize):
                 "name": "执行机删除",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:delete",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:delete",
+                "parent_id": oms_runner,
                 "sort": 4,
             },
             {
@@ -481,8 +481,8 @@ class Init(Initialize):
                 "name": "执行机导入",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:import",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:import",
+                "parent_id": oms_runner,
                 "sort": 5,
             },
             {
@@ -494,8 +494,8 @@ class Init(Initialize):
                 "name": "执行机导出",
                 "type": "F",
                 "icon": "#",
-                "perms": "oms:executor:export",
-                "parent_id": oms_executor,
+                "perms": "oms:runner:export",
+                "parent_id": oms_runner,
                 "sort": 6,
             },
             {

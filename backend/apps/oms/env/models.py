@@ -12,20 +12,27 @@ class Env(CoreModel):
         verbose_name="环境名称",
         help_text="环境名称"
     )
-    tags = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="标签",
-        help_text="标签"
+    topo = models.CharField(
+        max_length=128,
+        verbose_name="网络拓扑",
+        help_text="网络拓扑"
+    )
+    hosts = models.ManyToManyField(
+        null=True,
+        blank=True,
+        to='oms.Host',
+        related_name="env_set",
+        db_constraint=False,
+        verbose_name="主机名称"
     )
 
     @property
     def enabled_hosts(self):
         """
-        返回执行机列表
+        返回主机列表
         """
         enabled_hosts = []
-        hosts = self.host_set.all()
+        hosts = self.hosts.all()
         for host in hosts:
             if (host.enable == '0'):
                 enabled_hosts.append({

@@ -44,7 +44,8 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
         script = job.script
         params = job.params
         executor = executor if executor else job.executor
-        host_hosts = job.env.enabled_hosts
+        enabled_hosts = job.env.enabled_hosts
+        enabled_runners = job.enabled_runners
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例信息
@@ -52,7 +53,8 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
             (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
-        distribution = _distribute_test_cases(host_hosts, all_test_cases)
+        distribution = _distribute_test_cases_to_runner(
+            enabled_runners, all_test_cases)
         if (policy == '0'):
             for host, test_cases in distribution.items():
                 print(
@@ -162,26 +164,26 @@ def _format_testcases(testcases):
     return [(key, values) for key, values in result_dict.items()]
 
 
-def _distribute_test_cases(hosts, test_cases):
+def _distribute_test_cases_to_runner(runners, test_cases):
     """  
     使用轮询策略将测试用例分配给主机  
 
-    :param hosts: 主机列表，包含主机地址、用户名、密码等信息  
+    :param runners: 执行机列表，包含地址、用户名、密码等信息  
     :param test_cases: 待执行的自动化测试用例列表  
     :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
     """
     # 初始化一个字典来存储结果
     result = {(host['ip'], host['username'], host['password']): []
-              for host in hosts}
+              for host in runners}
 
     # 使用轮询策略分配测试用例
     for i, test_case in enumerate(test_cases):
         # 计算当前应该分配到哪台主机
-        host_index = i % len(hosts)
+        host_index = i % len(runners)
         # 获取主机信息
-        host_info = (hosts[host_index]['ip'],
-                     hosts[host_index]['username'],
-                     hosts[host_index]['password'])
+        host_info = (runners[host_index]['ip'],
+                     runners[host_index]['username'],
+                     runners[host_index]['password'])
         # 将测试用例添加到对应主机的列表中
         result[host_info].append(test_case)
 

@@ -7,7 +7,7 @@
         </h4>
       </div>
       <div class="card-body">
-        <el-table v-loading="loading" :data="executorList">
+        <el-table v-loading="loading" :data="runnerList">
           <el-table-column label="序号" width="100" align="center" type="index">
             <template #default="scope">
               {{
@@ -53,18 +53,18 @@
   </div>
 </template>
 
-<script setup name="ExecutorsCard">
-import { listExecutor } from "@/api/oms/executor";
+<script setup name="RunnersCard">
+import { listRunner } from "@/api/oms/runner";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_executor_type } = proxy.useDict(
+const { sys_enable_disable, oms_runner_type } = proxy.useDict(
   "sys_enable_disable",
-  "oms_executor_type"
+  "oms_runner_type"
 );
 
 const total = ref(0);
 const loading = ref(false);
-const executorList = ref([]);
+const runnerList = ref([]);
 
 const props = defineProps({
   title: {
@@ -90,9 +90,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listExecutor(queryParams.value).then((response) => {
+  listRunner(queryParams.value).then((response) => {
     loading.value = false;
-    executorList.value = response.data;
+    runnerList.value = response.data;
     total.value = response.total;
   });
 }

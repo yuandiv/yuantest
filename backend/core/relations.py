@@ -1,8 +1,14 @@
 from rest_framework import serializers
 from django.core.exceptions import ObjectDoesNotExist
+from django.utils.translation import gettext_lazy as _
 
 
 class WritableRelatedField(serializers.RelatedField):
+    default_error_messages = {
+        'does_not_exist': _('Object with {source} does not exist.'),
+        'invalid': _('Invalid value.'),
+    }
+
     def get_queryset(self):
         return super().get_queryset()
 

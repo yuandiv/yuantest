@@ -9,81 +9,12 @@
     >
       <el-row>
         <el-col>
-          <el-form-item label="选择主机" prop="name">
+          <el-form-item label="选择主机" prop="hosts">
             <y-select
-              v-model="form.product"
+              v-model="form.hosts"
               placeholder="请选择主机名称"
               :optionsFunc="listHost"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="主机名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入主机名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="主机类型" prop="type">
-            <y-select
-              v-model="form.type"
-              placeholder="请选择主机类型"
-              :options="oms_host_type"
-              clearable
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="主机地址" prop="address">
-            <el-input v-model="form.address" placeholder="请输入主机地址" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="操作系统" prop="os">
-            <y-select
-              v-model="form.os"
-              placeholder="请选择操作系统"
-              :options="oms_oper_system"
-              clearable
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="用户名" prop="username">
-            <el-input v-model="form.username" placeholder="请输入主机用户名" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="密码" prop="password">
-            <el-input v-model="form.password" placeholder="请输入主机密码" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="主机型号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入主机型号" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="是否启用" prop="enable">
-            <y-radio v-model="form.enable" :options="sys_enable_disable" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="24">
-          <el-form-item label="备注" prop="remark">
-            <el-input
-              v-model="form.remark"
-              type="textarea"
-              :rows="5"
-              placeholder="请输入备注信息"
+              multiple
             />
           </el-form-item>
         </el-col>
@@ -102,38 +33,13 @@
 <script setup name="AuHost">
 const { proxy } = getCurrentInstance();
 import { listHost } from "@/api/oms/host";
-const { sys_enable_disable, oms_oper_system, oms_host_type } = proxy.useDict(
-  "sys_enable_disable",
-  "oms_oper_system",
-  "oms_host_type"
-);
 
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
   form: {},
   rules: {
-    name: [{ required: true, message: "主机名称不能为空", trigger: "blur" }],
-    type: [{ required: true, message: "主机类型不能为空", trigger: "blur" }],
-    address: [
-      {
-        required: true,
-        pattern:
-          /^((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})(\.((2(5[0-5]|[0-4]\d))|[0-1]?\d{1,2})){3}$/,
-        message: "请输入正确的IP地址",
-        trigger: "blur",
-      },
-    ],
-    os: [{ required: true, message: "操作系统不能为空", trigger: "blur" }],
-    username: [
-      { required: true, message: "主机用户名不能为空", trigger: "blur" },
-    ],
-    password: [
-      { required: true, message: "主机密码不能为空", trigger: "blur" },
-    ],
-    enable: [
-      { required: true, message: "主机是否启用不能为空", trigger: "blur" },
-    ],
+    hosts: [{ required: true, message: "主机不能为空", trigger: "blur" }],
   },
 });
 

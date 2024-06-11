@@ -59,7 +59,17 @@
         </el-col>
       </el-row>
       <el-row>
-        <el-col>
+        <el-col :span="12">
+          <el-form-item label="测试执行机" prop="runners">
+            <y-select
+              v-model="form.runners"
+              placeholder="请选择测试执行机"
+              :optionsFunc="listRunner"
+              multiple
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
           <el-form-item label="测试环境" prop="env">
             <y-select
               v-model="form.env"
@@ -242,6 +252,7 @@ import { listProduct } from "@/api/pms/product";
 import { listTestPlan } from "@/api/tms/testplan";
 import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
+import { listRunner } from "@/api/oms/runner";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
@@ -275,6 +286,9 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
+    runners: [
+      { required: true, message: "测试执行机不能为空", trigger: "blur" },
+    ],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],

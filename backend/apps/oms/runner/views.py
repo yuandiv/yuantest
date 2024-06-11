@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 
 from core.viewset import CustomModelViewSet
-from .models import Executor
+from .models import Runner
 from .serializers import *
 from .resources import *
 from .filters import *
 
 
-class ExecutorViewSet(CustomModelViewSet):
+class RunnerViewSet(CustomModelViewSet):
     """
     执行机管理接口
     list:查询
@@ -16,8 +16,8 @@ class ExecutorViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
-    queryset = Executor.objects.all()
-    serializer_class = ExecutorSerializer
-    filter_class = ExecutorFilter
-    import_resources = ExecutorResouces
-    export_resources = ExecutorResouces
+    queryset = Runner.objects.all()
+    serializer_class = RunnerSerializer
+    filter_class = RunnerFilter
+    import_resources = RunnerResouces
+    export_resources = RunnerResouces

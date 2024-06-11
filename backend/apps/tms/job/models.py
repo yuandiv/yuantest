@@ -34,6 +34,12 @@ class Job(CoreModel):
         db_constraint=False,
         verbose_name='关联用例'
     )
+    runners = models.ManyToManyField(
+        to='oms.Runner',
+        related_name="job_set",
+        db_constraint=False,
+        verbose_name="执行机"
+    )
     name = models.CharField(
         max_length=128,
         null=True,
@@ -96,6 +102,24 @@ class Job(CoreModel):
         blank=True,
         verbose_name="详细日志"
     )
+
+    @property
+    def enabled_runners(self):
+        """
+        返回执行机机列表
+        """
+        enabled_runners = []
+        runners = self.runners.all()
+        for runner in runners:
+            if (runner.enable == '0'):
+                enabled_runners.append({
+                    'ip': runner.ip,
+                    'os': runner.os,
+                    'type': runner.type,
+                    'username': runner.username,
+                    'password': runner.password
+                })
+        return enabled_runners
 
     def __str__(self) -> str:
         return self.name

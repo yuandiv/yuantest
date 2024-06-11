@@ -81,7 +81,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AuExecutor">
+<script setup name="AuRunner">
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable, oms_oper_system } = proxy.useDict(
   "sys_enable_disable",

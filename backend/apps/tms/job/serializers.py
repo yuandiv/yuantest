@@ -31,6 +31,7 @@ class JobSerializer(CustomModelSerializer):
     owner = UserNameWritableRelatedField()
     env = BaseNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
+    runners = BaseNameWritableRelatedField(many=True)
     job_execution = SerializerMethodField()
 
     def get_job_execution(self, instance):

@@ -61,7 +61,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['oms:executor:add']"
+          v-hasPermi="['oms:runner:add']"
           >新增
         </el-button>
       </el-col>
@@ -72,7 +72,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleEdit"
-          v-hasPermi="['oms:executor:edit']"
+          v-hasPermi="['oms:runner:edit']"
           >修改</el-button
         >
       </el-col>
@@ -83,7 +83,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['oms:executor:delete']"
+          v-hasPermi="['oms:runner:delete']"
           >删除</el-button
         >
       </el-col>
@@ -93,16 +93,16 @@
           plain
           icon="Upload"
           @click="handleImport"
-          v-hasPermi="['oms:executor:import']"
+          v-hasPermi="['oms:runner:import']"
           >导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <y-export
-          :url="'oms/executor/export/'"
+          :url="'oms/runner/export/'"
           :ids="ids"
-          :filename="'executor_data'"
-          v-hasPermi="['oms:executor:export']"
+          :filename="'runner_data'"
+          v-hasPermi="['oms:runner:export']"
         />
       </el-col>
       <y-right-toolbar
@@ -116,7 +116,7 @@
     <el-table
       v-loading="loading"
       row-key="id"
-      :data="executorList"
+      :data="runnerList"
       @selection-change="handleSelectionChange"
       border
     >
@@ -198,7 +198,7 @@
               type="primary"
               icon="Edit"
               @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:executor:edit']"
+              v-hasPermi="['oms:runner:edit']"
             >
             </el-button>
           </el-tooltip>
@@ -208,7 +208,7 @@
               type="primary"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['oms:executor:delete']"
+              v-hasPermi="['oms:runner:delete']"
             >
             </el-button>
           </el-tooltip>
@@ -226,37 +226,37 @@
     />
 
     <!-- 添加或修改执行机对话框 -->
-    <au-executor
+    <au-runner
       :id="id"
       v-model="open"
       :title="title"
       :operate="operate"
-      :getMethod="getExecutor"
-      :addMethod="addExecutor"
-      :updateMethod="updateExecutor"
+      :getMethod="getRunner"
+      :addMethod="addRunner"
+      :updateMethod="updateRunner"
       @submited="submited"
       @close="open = false"
     >
-    </au-executor>
+    </au-runner>
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
-<script setup name="ExecutorManager">
+<script setup name="RunnerManager">
 import {
-  listExecutor,
-  getExecutor,
-  delExecutor,
-  addExecutor,
-  updateExecutor,
-} from "@/api/oms/executor";
-import AuExecutor from "./components/AuExecutor";
+  listRunner,
+  getRunner,
+  delRunner,
+  addRunner,
+  updateRunner,
+} from "@/api/oms/runner";
+import AuRunner from "./components/AuRunner";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_oper_system, oms_executor_type } =
-  proxy.useDict("sys_enable_disable", "oms_oper_system", "oms_executor_type");
+const { sys_enable_disable, oms_oper_system, oms_runner_type } =
+  proxy.useDict("sys_enable_disable", "oms_oper_system", "oms_runner_type");
 
 const id = ref(null);
 const ids = ref([]);
@@ -269,7 +269,7 @@ const loading = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);
 const showSearch = ref(false);
-const executorList = ref([]);
+const runnerList = ref([]);
 const operate = ref("add");
 
 /*** 导入参数 */
@@ -279,7 +279,7 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/oms/executor/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/oms/runner/import/",
 });
 
 const columns = ref([
@@ -305,9 +305,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listExecutor(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listRunner(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      executorList.value = response.data;
+      runnerList.value = response.data;
       total.value = response.total;
       loading.value = false;
     }
@@ -363,7 +363,7 @@ function handleDelete(row) {
   proxy.$modal
     .confirm('是否确认删除执行机名称为"' + idsn.value + '"的数据项?')
     .then(() => {
-      return delExecutor(ids.value);
+      return delRunner(ids.value);
     })
     .then(() => {
       getList();

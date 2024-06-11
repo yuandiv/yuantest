@@ -20,6 +20,17 @@
       </el-row>
       <el-row>
         <el-col>
+          <el-form-item label="网络拓扑" prop="topo">
+            <el-input
+              v-model="form.topo"
+              placeholder="请输入网络拓扑"
+              clearable
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"
@@ -53,6 +64,7 @@ const data = reactive({
   },
   rules: {
     name: [{ required: true, message: "环境名称不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "网络拓扑不能为空", trigger: "blur" }],
   },
 });
 

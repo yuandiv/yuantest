@@ -6,7 +6,7 @@ from core.models import CoreModel, table_prefix
 """测试执行机对象"""
 
 
-class Executor(CoreModel):
+class Runner(CoreModel):
     TYPE_CHOICES = (
         (0, "密码验证"),
         (1, "私钥验证"),
@@ -73,7 +73,7 @@ class Executor(CoreModel):
         return '%s(%s)' % (self.name, self.address)
 
     class Meta:
-        db_table = table_prefix + "oms_executor"
+        db_table = table_prefix + "oms_runner"
         verbose_name = '执行机管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

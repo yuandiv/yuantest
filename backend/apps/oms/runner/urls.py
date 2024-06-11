@@ -5,7 +5,7 @@ from django.urls import path
 from .views import *
 
 router = routers.SimpleRouter()
-router.register(r'', ExecutorViewSet)
+router.register(r'', RunnerViewSet)
 
 urlpatterns = [
 ]

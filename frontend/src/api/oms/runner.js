@@ -1,18 +1,18 @@
 import request from '@/utils/request'
 
 // 查询执行机信息列表
-export function listExecutor(query) {
+export function listRunner(query) {
   return request({
-    url: '/oms/executor/',
+    url: '/oms/runner/',
     method: 'get',
     params: query
   })
 }
 
 // 查询执行机信息详细
-export function getExecutor(id) {
+export function getRunner(id) {
   return request({
-    url: `/oms/executor/${id}/`,
+    url: `/oms/runner/${id}/`,
     method: 'get'
   })
 }
@@ -20,33 +20,33 @@ export function getExecutor(id) {
 // 查询执行机详细历史
 export function getHistory(id) {
   return request({
-    url: `/oms/executor/${id}/history/`,
+    url: `/oms/runner/${id}/history/`,
     method: 'get',
   })
 }
 
 // 新增执行机信息
-export function addExecutor(data) {
+export function addRunner(data) {
   return request({
-    url: '/oms/executor/',
+    url: '/oms/runner/',
     method: 'post',
     data: data
   })
 }
 
 // 修改执行机信息
-export function updateExecutor(data) {
+export function updateRunner(data) {
   return request({
-    url: `/oms/executor/${data.id}/`,
+    url: `/oms/runner/${data.id}/`,
     method: 'put',
     data: data
   })
 }
 
 // 删除执行机信息
-export function delExecutor(id) {
+export function delRunner(id) {
   return request({
-    url: `/oms/executor/${id}/`,
+    url: `/oms/runner/${id}/`,
     method: 'delete'
   })
 }

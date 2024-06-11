@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 
 from core.serializers import CustomModelSerializer
-from .models import Executor
+from .models import Runner
 
 
-class ExecutorSerializer(CustomModelSerializer):
+class RunnerSerializer(CustomModelSerializer):
     """
     执行机管理-序列化器
     """
 
     class Meta:
-        model = Executor
+        model = Runner
         fields = "__all__"
         read_only_fields = ["id"]

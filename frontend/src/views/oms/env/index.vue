@@ -137,9 +137,9 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="备注"
+        label="网络拓扑"
         align="center"
-        prop="remark"
+        prop="topo"
         v-if="columns[1].visible"
         sortable
         :show-overflow-tooltip="true"
@@ -265,7 +265,7 @@ const upload = reactive({
 
 const columns = ref([
   { key: 0, label: `环境名称`, visible: true },
-  { key: 1, label: `备注`, visible: true },
+  { key: 1, label: `网络拓扑`, visible: true },
   { key: 2, label: `状态`, visible: true },
   { key: 3, label: `创建人`, visible: true },
   { key: 4, label: `创建时间`, visible: true },
