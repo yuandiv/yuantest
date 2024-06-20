@@ -44,6 +44,7 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
         script = job.script
         params = job.params
         executor = executor if executor else job.executor
+        env = job.env
         enabled_hosts = job.env.enabled_hosts
         enabled_runners = job.enabled_runners
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
@@ -56,10 +57,10 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
         distribution = _distribute_test_cases_to_runner(
             enabled_runners, all_test_cases)
         if (policy == '0'):
-            for host, test_cases in distribution.items():
+            for runner, test_cases in distribution.items():
                 print(
-                    f"Host {host} has the following test cases: {test_cases}")
-                tasks = group(run_testcase.s(testcase, executor, host, script, params, sync_case)
+                    f"Host {runner} has the following test cases: {test_cases}")
+                tasks = group(run_testcase.s(runner, env, testcase, executor, script, params, sync_case)
                               for testcase in all_test_cases).apply_async()
 
                 while not tasks.ready():
@@ -70,11 +71,11 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
                     percentage = (completed/len(all_test_cases))*100
                     update_job(job_id, percentage=percentage)
         else:
-            for host, test_cases in distribution.items():
+            for runner, test_cases in distribution.items():
                 print(
-                    f"Host {host} has the following test cases: {test_cases}")
+                    f"Host {runner} has the following test cases: {test_cases}")
                 for i, testcase in enumerate(all_test_cases):
-                    run_testcase(testcase, executor, host,
+                    run_testcase(runner, env, testcase, executor,
                                  script, params, sync_case)
                     percentage = (i + 1) / len(all_test_cases) * 100
                     update_job(job_id, percentage=percentage)
@@ -94,7 +95,7 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
 
 
 @app.task
-def run_testcase(testcase, executor=None, host=None, script=None, params={}, sync_case=False):
+def run_testcase(runner=None, env=None, testcase=None, executor=None, script=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -105,12 +106,12 @@ def run_testcase(testcase, executor=None, host=None, script=None, params={}, syn
         testcase_obj = JobLog.objects.filter(id=testcase_id).first()
         testcase_obj = TestCase.objects.filter(
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (host):
+        if (runner):
             testcase_steps = testcase_obj.steps
             for i, step in enumerate(testcase_steps):
                 if not step_ids or str(i+1) in step_ids:
                     testcase_steps[i] = run_step(
-                        host, script, params, step)
+                        runner, env, script, params, step)
                     # 步骤执行完成后，立即更新用例
                     update_execution_case(testcase_id, steps=testcase_steps)
                 step_result = testcase_steps[i].get('result')
@@ -134,10 +135,11 @@ def run_testcase(testcase, executor=None, host=None, script=None, params={}, syn
 
 
 @app.task
-def run_step(host, script, params, step):
+def run_step(runner, env, script, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
+
             runner = _parse_runner(script)
             # run_playbook()
         except:
@@ -173,7 +175,7 @@ def _distribute_test_cases_to_runner(runners, test_cases):
     :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
     """
     # 初始化一个字典来存储结果
-    result = {(host['ip'], host['username'], host['password']): []
+    result = {(host['address'], host['username'], host['password']): []
               for host in runners}
 
     # 使用轮询策略分配测试用例
@@ -181,7 +183,7 @@ def _distribute_test_cases_to_runner(runners, test_cases):
         # 计算当前应该分配到哪台主机
         host_index = i % len(runners)
         # 获取主机信息
-        host_info = (runners[host_index]['ip'],
+        host_info = (runners[host_index]['address'],
                      runners[host_index]['username'],
                      runners[host_index]['password'])
         # 将测试用例添加到对应主机的列表中

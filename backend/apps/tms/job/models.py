@@ -113,9 +113,8 @@ class Job(CoreModel):
         for runner in runners:
             if (runner.enable == '0'):
                 enabled_runners.append({
-                    'ip': runner.ip,
+                    'address': runner.address,
                     'os': runner.os,
-                    'type': runner.type,
                     'username': runner.username,
                     'password': runner.password
                 })

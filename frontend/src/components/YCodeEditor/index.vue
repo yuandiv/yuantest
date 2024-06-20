@@ -1,64 +1,76 @@
 <template>
-  <div ref="editContainer" class="json-editor"></div>
+  <div ref="codeEditorRef" class="code-editor"></div>
 </template>
-<script setup name="JsonEditor">
-import * as monaco from "monaco-editor/esm/vs/editor/editor.main.js";
-import JsonWorker from "monaco-editor/esm/vs/language/json/json.worker?worker";
+<script setup name="CodeEditor">
+import * as monaco from "monaco-editor";
+import { initializeMonacoWorkers } from "./monacoWorkers";
 
-const editContainer = ref(null);
-let monacoEditor = null;
-
-const emit = defineEmits(["update:modelValue"]);
-
+// 定义组件的属性
 const props = defineProps({
-  modelValue: {
-    type: String,
-    default: {},
-  },
+  modelValue: String,
   language: {
     type: String,
     default: "json",
   },
+  theme: {
+    type: String,
+    default: "vs",
+  },
+  readOnly: {
+    type: Boolean,
+    default: false,
+  },
 });
+
+const emit = defineEmits(["update:modelValue", "change", "editor-mounted"]);
+const codeEditorRef = ref(null);
+let editor;
 
 watch(
   () => props.modelValue,
-  (modelValue) => {
-    if (modelValue !== monacoEditor?.getValue()) {
-      monacoEditor.setValue(modelValue);
+  (newValue) => {
+    if (newValue !== editor?.getValue()) {
+      // 使用 nullish coalescing 运算符处理 undefined 和 null
+      editor.setValue(newValue ?? "");
     }
   }
 );
 
 onMounted(() => {
-  if (editContainer.value) {
-    monacoEditor = monaco.editor.create(editContainer.value, {
+  if (codeEditorRef.value && !editor) {
+    editor = monaco.editor.create(codeEditorRef.value, {
       value: props.modelValue,
-      readOnly: false,
       language: props.language,
-      theme: "vs",
+      theme: props.theme,
+      readOnly: props.readOnly,
       selectOnLineNumbers: true,
       renderSideBySide: false,
+      automaticLayout: true, // 自动布局
     });
 
-    monacoEditor.onDidChangeModelContent(() => {
-      const currentValue = monacoEditor.getValue();
+    editor.onDidChangeModelContent(() => {
+      const currentValue = editor.getValue();
       emit("update:modelValue", currentValue);
+      emit("change", currentValue);
     });
+    emit("editor-mounted", editor);
   }
+  initializeMonacoWorkers();
 });
 
-if (props.language == "json") {
-  // 解决vite Monaco提示错误
-  self.MonacoEnvironment = {
-    getWorker() {
-      return new JsonWorker();
-    },
-  };
+onBeforeUnmount(() => {
+  cleanup();
+});
+
+// 这个函数可以由父组件调用来进行清理
+function cleanup() {
+  if (editor) {
+    editor.dispose();
+  }
 }
 </script>
 <style scoped>
-.json-editor {
+.code-editor {
   width: 100%;
   height: 300px;
   box-shadow: 0 0 0 1px var(--el-input-border-color, var(--el-border-color));

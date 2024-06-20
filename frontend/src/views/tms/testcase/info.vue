@@ -10,11 +10,21 @@
         </el-col>
         <el-col :span="1.5">
           <el-button
+            type="success"
+            plain
+            icon="EditPen"
+            @click="handleScript"
+            v-hasPermi="['tms:testcase:script']"
+            >脚本
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
             type="warning"
             plain
             icon="Edit"
             @click="handleEdit"
-            v-hasPermi="['tms:requirement:edit']"
+            v-hasPermi="['tms:testcase:edit']"
             >修改
           </el-button>
         </el-col>
@@ -24,7 +34,7 @@
             plain
             icon="Delete"
             @click="handleDelete"
-            v-hasPermi="['tms:requirement:delete']"
+            v-hasPermi="['tms:testcase:delete']"
             >删除
           </el-button>
         </el-col>
@@ -308,6 +318,17 @@
     >
     </au-case>
 
+    <au-script
+      :id="id"
+      v-model="openScript"
+      :title="title"
+      :getMethod="getTestCase"
+      :updateMethod="updateTestCase"
+      @submited="submited"
+      @close="openScript = false"
+    >
+    </au-script>
+
     <!-- 用例日志详情展示 -->
     <el-dialog
       title="执行日志"
@@ -339,6 +360,7 @@ import {
 } from "@/api/tms/testcase";
 import { listJobLog } from "@/api/tms/joblog";
 import AuCase from "./components/AuCase";
+import AuScript from "./components/AuScript";
 import StepsInfo from "./components/StepsInfo";
 
 const route = useRoute();
@@ -369,6 +391,7 @@ const loading = ref(false);
 const records = ref([]);
 const operate = ref("update");
 const openLog = ref(false);
+const openScript = ref(false);
 const activeName = ref("1");
 const historys = ref([]);
 
@@ -422,6 +445,13 @@ function handleEdit() {
   id.value = form.value.id;
   open.value = true;
   title.value = "修改用例";
+}
+
+/** 执行脚本 */
+function handleScript() {
+  id.value = form.value.id;
+  openScript.value = true;
+  title.value = "执行脚本";
 }
 
 /** 详细日志按钮操作 */

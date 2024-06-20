@@ -11,6 +11,16 @@
         <el-button
           type="success"
           plain
+          icon="EditPen"
+          @click="handleScript"
+          v-hasPermi="['pms:mod:script']"
+          >脚本
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="warning"
+          plain
           icon="Edit"
           @click="handleEdit"
           v-hasPermi="['pms:mod:edit']"
@@ -106,6 +116,17 @@
         @close="open = false"
       >
       </au-mod>
+
+      <au-script
+        :id="id"
+        v-model="openScript"
+        :title="title"
+        :getMethod="getModule"
+        :updateMethod="updateModule"
+        @submited="submited"
+        @close="openScript = false"
+      >
+      </au-script>
     </el-row>
   </div>
 </template>
@@ -119,6 +140,7 @@ import {
 } from "@/api/pms/module";
 import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
 import AuMod from "./components/AuMod";
+import AuScript from "./components/AuScript";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
@@ -130,6 +152,7 @@ const operate = ref("update");
 const loading = ref(true);
 const activeName = ref("1");
 const historys = ref([]);
+const openScript = ref(false);
 
 const data = reactive({
   form: {},
@@ -162,6 +185,12 @@ function handleBack() {
 function handleEdit() {
   open.value = true;
   title.value = "修改模块";
+}
+
+/** 执行脚本 */
+function handleScript() {
+  openScript.value = true;
+  title.value = "执行脚本";
 }
 
 /** 删除按钮操作 */

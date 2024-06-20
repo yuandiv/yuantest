@@ -172,7 +172,7 @@
                   执行脚本
                 </span>
               </template>
-              <y-code-editor v-model="form.script" language="yaml" />
+              <y-code-editor v-model="form.script" language="python" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -430,7 +430,6 @@ function submit() {
   proxy.$refs.addRef.validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        console.log(form.value);
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited();
@@ -460,7 +459,7 @@ function submited() {
   /* 添加垂直滚动条，以防内容溢出 */
 }
 
-.json-editor {
+/* .json-editor {
   margin-top: 5px;
   border: 1px solid #e5e6e7;
   background: #ffffff none;
@@ -468,5 +467,5 @@ function submited() {
   width: 100%;
   height: 400px;
   overflow-y: auto;
-}
+} */
 </style>

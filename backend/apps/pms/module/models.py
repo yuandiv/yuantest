@@ -45,6 +45,11 @@ class Module(CoreModel):
         verbose_name="模块编号",
         help_text="模块编号"
     )
+    script = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="执行脚本"
+    )
 
     def __str__(self) -> str:
         return self.name
