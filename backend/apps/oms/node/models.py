@@ -3,28 +3,28 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
 
-"""测试执行机对象"""
+"""测试节点对象"""
 
 
-class Runner(CoreModel):
+class Node(CoreModel):
     TYPE_CHOICES = (
         (0, "密码验证"),
         (1, "私钥验证"),
     )
     name = models.CharField(
         max_length=128,
-        verbose_name="执行机名称"
+        verbose_name="节点名称"
     )
     number = models.CharField(
         null=True,
         blank=True,
         max_length=128,
-        verbose_name="执行机型号"
+        verbose_name="节点型号"
     )
     address = models.CharField(
         unique=True,
         max_length=32,
-        verbose_name="执行机地址"
+        verbose_name="节点地址"
     )
     port = models.IntegerField(
         default=22,
@@ -73,7 +73,7 @@ class Runner(CoreModel):
         return '%s(%s)' % (self.name, self.address)
 
     class Meta:
-        db_table = table_prefix + "oms_runner"
-        verbose_name = '执行机管理'
+        db_table = table_prefix + "oms_node"
+        verbose_name = '节点管理'
         verbose_name_plural = verbose_name
         ordering = ('-update_time',)

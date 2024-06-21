@@ -7,7 +7,7 @@
         </h4>
       </div>
       <div class="card-body">
-        <el-table v-loading="loading" :data="runnerList">
+        <el-table v-loading="loading" :data="nodeList">
           <el-table-column label="序号" width="100" align="center" type="index">
             <template #default="scope">
               {{
@@ -16,14 +16,14 @@
             </template>
           </el-table-column>
           <el-table-column
-            label="执行机地址"
+            label="节点地址"
             align="center"
             prop="address"
             sortable
             :show-overflow-tooltip="true"
           />
           <el-table-column
-            label="执行机名称"
+            label="节点名称"
             align="center"
             prop="name"
             sortable
@@ -53,18 +53,18 @@
   </div>
 </template>
 
-<script setup name="RunnersCard">
-import { listRunner } from "@/api/oms/runner";
+<script setup name="NodesCard">
+import { listNode } from "@/api/oms/node";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_runner_type } = proxy.useDict(
+const { sys_enable_disable, oms_node_type } = proxy.useDict(
   "sys_enable_disable",
-  "oms_runner_type"
+  "oms_node_type"
 );
 
 const total = ref(0);
 const loading = ref(false);
-const runnerList = ref([]);
+const nodeList = ref([]);
 
 const props = defineProps({
   title: {
@@ -90,9 +90,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listRunner(queryParams.value).then((response) => {
+  listNode(queryParams.value).then((response) => {
     loading.value = false;
-    runnerList.value = response.data;
+    nodeList.value = response.data;
     total.value = response.total;
   });
 }

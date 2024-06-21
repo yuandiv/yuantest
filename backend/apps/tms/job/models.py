@@ -34,11 +34,11 @@ class Job(CoreModel):
         db_constraint=False,
         verbose_name='关联用例'
     )
-    runners = models.ManyToManyField(
-        to='oms.Runner',
+    nodes = models.ManyToManyField(
+        to='oms.Node',
         related_name="job_set",
         db_constraint=False,
-        verbose_name="执行机"
+        verbose_name="执行节点"
     )
     name = models.CharField(
         max_length=128,
@@ -104,21 +104,21 @@ class Job(CoreModel):
     )
 
     @property
-    def enabled_runners(self):
+    def enabled_nodes(self):
         """
-        返回执行机机列表
+        返回节点机列表
         """
-        enabled_runners = []
-        runners = self.runners.all()
-        for runner in runners:
-            if (runner.enable == '0'):
-                enabled_runners.append({
-                    'address': runner.address,
-                    'os': runner.os,
-                    'username': runner.username,
-                    'password': runner.password
+        enabled_nodes = []
+        nodes = self.nodes.all()
+        for node in nodes:
+            if (node.enable == '0'):
+                enabled_nodes.append({
+                    'address': node.address,
+                    'os': node.os,
+                    'username': node.username,
+                    'password': node.password
                 })
-        return enabled_runners
+        return enabled_nodes
 
     def __str__(self) -> str:
         return self.name

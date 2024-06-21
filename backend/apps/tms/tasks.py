@@ -37,7 +37,7 @@ def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
 
 
 @app.task
-def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False, executor=None):
+def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, executor=None):
     try:
         job = Job.objects.filter(id=job_id).first()
         policy = job.policy
@@ -46,38 +46,38 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
         executor = executor if executor else job.executor
         env = job.env
         enabled_hosts = job.env.enabled_hosts
-        enabled_runners = job.enabled_runners
+        enabled_nodes = job.enabled_nodes
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例信息
-        all_test_cases = all_test_cases if all_test_cases else [
+        test_cases = test_cases if test_cases else [
             (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
-        distribution = _distribute_test_cases_to_runner(
-            enabled_runners, all_test_cases)
+        distribution = _distribute_test_cases_to_node(
+            enabled_nodes, test_cases)
         if (policy == '0'):
-            for runner, test_cases in distribution.items():
+            for node, test_cases in distribution.items():
                 print(
-                    f"Host {runner} has the following test cases: {test_cases}")
-                tasks = group(run_testcase.s(runner, env, testcase, executor, script, params, sync_case)
-                              for testcase in all_test_cases).apply_async()
+                    f"Host {node} has the following test cases: {test_cases}")
+                tasks = group(run_testcase.s(node, env, testcase, executor, script, params, sync_case)
+                              for testcase in test_cases).apply_async()
 
                 while not tasks.ready():
                     sleep(2)
                     # 统计执行完成的用例个数
                     completed = sum(result.ready() for result in tasks.results)
                     # 更新任务进度
-                    percentage = (completed/len(all_test_cases))*100
+                    percentage = (completed/len(test_cases))*100
                     update_job(job_id, percentage=percentage)
         else:
-            for runner, test_cases in distribution.items():
+            for node, test_cases in distribution.items():
                 print(
-                    f"Host {runner} has the following test cases: {test_cases}")
-                for i, testcase in enumerate(all_test_cases):
-                    run_testcase(runner, env, testcase, executor,
+                    f"Host {node} has the following test cases: {test_cases}")
+                for i, testcase in enumerate(test_cases):
+                    run_testcase(node, env, testcase, executor,
                                  script, params, sync_case)
-                    percentage = (i + 1) / len(all_test_cases) * 100
+                    percentage = (i + 1) / len(test_cases) * 100
                     update_job(job_id, percentage=percentage)
 
         # 所有任务完成后，更新任务状态和执行状态
@@ -95,7 +95,7 @@ def run_task(job_id, job_execution_id=None, all_test_cases=None, sync_case=False
 
 
 @app.task
-def run_testcase(runner=None, env=None, testcase=None, executor=None, script=None, params={}, sync_case=False):
+def run_testcase(node=None, env=None, testcase=None, executor=None, script=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -106,12 +106,12 @@ def run_testcase(runner=None, env=None, testcase=None, executor=None, script=Non
         testcase_obj = JobLog.objects.filter(id=testcase_id).first()
         testcase_obj = TestCase.objects.filter(
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (runner):
+        if (node):
             testcase_steps = testcase_obj.steps
             for i, step in enumerate(testcase_steps):
                 if not step_ids or str(i+1) in step_ids:
                     testcase_steps[i] = run_step(
-                        runner, env, script, params, step)
+                        node, env, script, params, step)
                     # 步骤执行完成后，立即更新用例
                     update_execution_case(testcase_id, steps=testcase_steps)
                 step_result = testcase_steps[i].get('result')
@@ -135,12 +135,12 @@ def run_testcase(runner=None, env=None, testcase=None, executor=None, script=Non
 
 
 @app.task
-def run_step(runner, env, script, params, step):
+def run_step(node, env, script, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
 
-            runner = _parse_runner(script)
+            node = _parse_node(script)
             # run_playbook()
         except:
             step['result'] = Result.BLOCK.value
@@ -150,11 +150,11 @@ def run_step(runner, env, script, params, step):
     return step
 
 
-def _parse_runner(script):
-    runner_dict = dict()
-    exec(script, runner_dict)
-    Runner = runner_dict.get('Runner')
-    return Runner() if (Runner) else None
+def _parse_node(script):
+    node_dict = dict()
+    exec(script, node_dict)
+    Node = node_dict.get('Node')
+    return Node() if (Node) else None
 
 
 def _format_testcases(testcases):
@@ -166,26 +166,26 @@ def _format_testcases(testcases):
     return [(key, values) for key, values in result_dict.items()]
 
 
-def _distribute_test_cases_to_runner(runners, test_cases):
+def _distribute_test_cases_to_node(nodes, test_cases):
     """  
     使用轮询策略将测试用例分配给主机  
 
-    :param runners: 执行机列表，包含地址、用户名、密码等信息  
+    :param nodes: 节点列表，包含地址、用户名、密码等信息  
     :param test_cases: 待执行的自动化测试用例列表  
     :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
     """
     # 初始化一个字典来存储结果
     result = {(host['address'], host['username'], host['password']): []
-              for host in runners}
+              for host in nodes}
 
     # 使用轮询策略分配测试用例
     for i, test_case in enumerate(test_cases):
         # 计算当前应该分配到哪台主机
-        host_index = i % len(runners)
+        host_index = i % len(nodes)
         # 获取主机信息
-        host_info = (runners[host_index]['address'],
-                     runners[host_index]['username'],
-                     runners[host_index]['password'])
+        host_info = (nodes[host_index]['address'],
+                     nodes[host_index]['username'],
+                     nodes[host_index]['password'])
         # 将测试用例添加到对应主机的列表中
         result[host_info].append(test_case)
 

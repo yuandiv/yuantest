@@ -9,15 +9,15 @@
     >
       <el-row>
         <el-col>
-          <el-form-item label="执行机名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入执行机名称" />
+          <el-form-item label="节点名称" prop="name">
+            <el-input v-model="form.name" placeholder="请输入节点名称" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="执行机地址" prop="address">
-            <el-input v-model="form.address" placeholder="请输入执行机地址" />
+          <el-form-item label="节点地址" prop="address">
+            <el-input v-model="form.address" placeholder="请输入节点地址" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -34,22 +34,19 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="用户名" prop="username">
-            <el-input
-              v-model="form.username"
-              placeholder="请输入执行机用户名"
-            />
+            <el-input v-model="form.username" placeholder="请输入节点用户名" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="密码" prop="password">
-            <el-input v-model="form.password" placeholder="请输入执行机密码" />
+            <el-input v-model="form.password" placeholder="请输入节点密码" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="执行机型号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入执行机型号" />
+          <el-form-item label="节点型号" prop="number">
+            <el-input v-model="form.number" placeholder="请输入节点型号" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -81,7 +78,7 @@
   </y-dialog>
 </template>
 
-<script setup name="AuRunner">
+<script setup name="AuNode">
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable, oms_oper_system } = proxy.useDict(
   "sys_enable_disable",
@@ -93,8 +90,8 @@ const emit = defineEmits(["submited", "close"]);
 const data = reactive({
   form: {},
   rules: {
-    name: [{ required: true, message: "执行机名称不能为空", trigger: "blur" }],
-    type: [{ required: true, message: "执行机类型不能为空", trigger: "blur" }],
+    name: [{ required: true, message: "节点名称不能为空", trigger: "blur" }],
+    type: [{ required: true, message: "节点类型不能为空", trigger: "blur" }],
     address: [
       {
         required: true,
@@ -106,13 +103,13 @@ const data = reactive({
     ],
     os: [{ required: true, message: "操作系统不能为空", trigger: "blur" }],
     username: [
-      { required: true, message: "执行机用户名不能为空", trigger: "blur" },
+      { required: true, message: "节点用户名不能为空", trigger: "blur" },
     ],
     password: [
-      { required: true, message: "执行机密码不能为空", trigger: "blur" },
+      { required: true, message: "节点密码不能为空", trigger: "blur" },
     ],
     enable: [
-      { required: true, message: "执行机是否启用不能为空", trigger: "blur" },
+      { required: true, message: "节点是否启用不能为空", trigger: "blur" },
     ],
   },
 });

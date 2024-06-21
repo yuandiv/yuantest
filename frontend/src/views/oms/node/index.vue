@@ -8,27 +8,27 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="执行机名称" prop="name">
+      <el-form-item label="节点名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入执行机名称"
+          placeholder="请输入节点名称"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
 
-      <el-form-item label="执行机地址" prop="address">
+      <el-form-item label="节点地址" prop="address">
         <el-input
           v-model="queryParams.address"
-          placeholder="请输入执行机地址"
+          placeholder="请输入节点地址"
           clearable
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="执行机状态" prop="status">
+      <el-form-item label="节点状态" prop="status">
         <y-select
           v-model="queryParams.status"
-          placeholder="请选择执行机状态"
+          placeholder="请选择节点状态"
           :options="sys_enable_disable"
           clearable
         />
@@ -61,7 +61,7 @@
           plain
           icon="Plus"
           @click="handleAdd"
-          v-hasPermi="['oms:runner:add']"
+          v-hasPermi="['oms:node:add']"
           >新增
         </el-button>
       </el-col>
@@ -72,7 +72,7 @@
           icon="Edit"
           :disabled="single"
           @click="handleEdit"
-          v-hasPermi="['oms:runner:edit']"
+          v-hasPermi="['oms:node:edit']"
           >修改</el-button
         >
       </el-col>
@@ -83,7 +83,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['oms:runner:delete']"
+          v-hasPermi="['oms:node:delete']"
           >删除</el-button
         >
       </el-col>
@@ -93,16 +93,16 @@
           plain
           icon="Upload"
           @click="handleImport"
-          v-hasPermi="['oms:runner:import']"
+          v-hasPermi="['oms:node:import']"
           >导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <y-export
-          :url="'oms/runner/export/'"
+          :url="'oms/node/export/'"
           :ids="ids"
-          :filename="'runner_data'"
-          v-hasPermi="['oms:runner:export']"
+          :filename="'node_data'"
+          v-hasPermi="['oms:node:export']"
         />
       </el-col>
       <y-right-toolbar
@@ -116,7 +116,7 @@
     <el-table
       v-loading="loading"
       row-key="id"
-      :data="runnerList"
+      :data="nodeList"
       @selection-change="handleSelectionChange"
       border
     >
@@ -132,7 +132,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="执行机编号"
+        label="节点编号"
         width="300"
         align="center"
         prop="id"
@@ -140,7 +140,7 @@
         sortable
       />
       <el-table-column
-        label="执行机名称"
+        label="节点名称"
         align="center"
         prop="name"
         v-if="columns[1].visible"
@@ -148,7 +148,7 @@
         sortable
       />
       <el-table-column
-        label="执行机地址"
+        label="节点地址"
         align="center"
         prop="address"
         v-if="columns[2].visible"
@@ -198,7 +198,7 @@
               type="primary"
               icon="Edit"
               @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:runner:edit']"
+              v-hasPermi="['oms:node:edit']"
             >
             </el-button>
           </el-tooltip>
@@ -208,7 +208,7 @@
               type="primary"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['oms:runner:delete']"
+              v-hasPermi="['oms:node:delete']"
             >
             </el-button>
           </el-tooltip>
@@ -225,38 +225,41 @@
       @pagination="getList"
     />
 
-    <!-- 添加或修改执行机对话框 -->
-    <au-runner
+    <!-- 添加或修改节点对话框 -->
+    <au-node
       :id="id"
       v-model="open"
       :title="title"
       :operate="operate"
-      :getMethod="getRunner"
-      :addMethod="addRunner"
-      :updateMethod="updateRunner"
+      :getMethod="getNode"
+      :addMethod="addNode"
+      :updateMethod="updateNode"
       @submited="submited"
       @close="open = false"
     >
-    </au-runner>
+    </au-node>
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
   </div>
 </template>
 
-<script setup name="RunnerManager">
+<script setup name="NodeManager">
 import {
-  listRunner,
-  getRunner,
-  delRunner,
-  addRunner,
-  updateRunner,
-} from "@/api/oms/runner";
-import AuRunner from "./components/AuRunner";
+  listNode,
+  getNode,
+  delNode,
+  addNode,
+  updateNode,
+} from "@/api/oms/node";
+import AuNode from "./components/AuNode";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_oper_system, oms_runner_type } =
-  proxy.useDict("sys_enable_disable", "oms_oper_system", "oms_runner_type");
+const { sys_enable_disable, oms_oper_system, oms_node_type } = proxy.useDict(
+  "sys_enable_disable",
+  "oms_oper_system",
+  "oms_node_type"
+);
 
 const id = ref(null);
 const ids = ref([]);
@@ -269,7 +272,7 @@ const loading = ref(true);
 const multiple = ref(true);
 const dateRange = ref([]);
 const showSearch = ref(false);
-const runnerList = ref([]);
+const nodeList = ref([]);
 const operate = ref("add");
 
 /*** 导入参数 */
@@ -279,13 +282,13 @@ const upload = reactive({
   // 弹出层标题
   title: "",
   // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/oms/runner/import/",
+  url: import.meta.env.VITE_APP_BASE_API + "/oms/node/import/",
 });
 
 const columns = ref([
-  { key: 0, label: `执行机编号`, visible: false },
-  { key: 1, label: `执行机名称`, visible: true },
-  { key: 2, label: `执行机地址`, visible: true },
+  { key: 0, label: `节点编号`, visible: false },
+  { key: 1, label: `节点名称`, visible: true },
+  { key: 2, label: `节点地址`, visible: true },
   { key: 3, label: `操作系统`, visible: true },
   { key: 4, label: `状态`, visible: true },
   { key: 5, label: `创建时间`, visible: true },
@@ -305,9 +308,9 @@ const { queryParams } = toRefs(data);
 /** 查询列表 */
 function getList() {
   loading.value = true;
-  listRunner(proxy.addDateRange(queryParams.value, dateRange.value)).then(
+  listNode(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
-      runnerList.value = response.data;
+      nodeList.value = response.data;
       total.value = response.total;
       loading.value = false;
     }
@@ -339,7 +342,7 @@ function handleSelectionChange(selection) {
 function handleAdd() {
   operate.value = "add";
   open.value = true;
-  title.value = "添加执行机";
+  title.value = "添加节点";
 }
 
 /** 修改按钮操作 */
@@ -347,7 +350,7 @@ function handleEdit(row) {
   id.value = row.id || ids.value;
   operate.value = "update";
   open.value = true;
-  title.value = "修改执行机";
+  title.value = "修改节点";
 }
 
 /** 导入按钮操作 */
@@ -361,9 +364,9 @@ function handleDelete(row) {
   ids.value = row.id || ids.value;
   idsn.value = row.name || idsn.value;
   proxy.$modal
-    .confirm('是否确认删除执行机名称为"' + idsn.value + '"的数据项?')
+    .confirm('是否确认删除节点名称为"' + idsn.value + '"的数据项?')
     .then(() => {
-      return delRunner(ids.value);
+      return delNode(ids.value);
     })
     .then(() => {
       getList();

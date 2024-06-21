@@ -60,11 +60,11 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="测试执行机" prop="runners">
+          <el-form-item label="测试节点" prop="nodes">
             <y-select
-              v-model="form.runners"
-              placeholder="请选择测试执行机"
-              :optionsFunc="listRunner"
+              v-model="form.nodes"
+              placeholder="请选择测试节点"
+              :optionsFunc="listNode"
               multiple
             />
           </el-form-item>
@@ -252,7 +252,7 @@ import { listProduct } from "@/api/pms/product";
 import { listTestPlan } from "@/api/tms/testplan";
 import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
-import { listRunner } from "@/api/oms/runner";
+import { listNode } from "@/api/oms/node";
 import { treeselect } from "@/api/pms/module";
 import Crontab from "@/components/Crontab";
 
@@ -286,9 +286,7 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-    runners: [
-      { required: true, message: "测试执行机不能为空", trigger: "blur" },
-    ],
+    nodes: [{ required: true, message: "测试节点不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
@@ -377,7 +375,7 @@ function reset() {
     level: "0",
     params: JSON.stringify(defaultParams.value),
     script:
-      'class Runner:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
+      'class Node:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
   };
   proxy.resetForm("addRef");
 }
