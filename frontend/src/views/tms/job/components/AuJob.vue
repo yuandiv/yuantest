@@ -60,10 +60,10 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="测试节点" prop="nodes">
+          <el-form-item label="执行节点" prop="nodes">
             <y-select
               v-model="form.nodes"
-              placeholder="请选择测试节点"
+              placeholder="请选择执行节点"
               :optionsFunc="listNode"
               multiple
             />
@@ -177,6 +177,36 @@
           </el-col>
         </el-row>
         <el-row>
+          <el-col>
+            <el-form-item prop="plugin">
+              <template #label>
+                <span>
+                  <el-tooltip
+                    content="说明：执行插件用于实现执行细节，此处填写执行脚本路径"
+                    placement="top"
+                  >
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  执行插件
+                </span>
+              </template>
+              <y-select
+                v-model="form.plugin"
+                placeholder="请选择执行插件"
+                :optionsFunc="listJobPlugin"
+              >
+                <template #footer>
+                  <el-button text bg size="small" @click="handleJobPlugins">
+                    插件管理
+                  </el-button>
+                </template>
+              </y-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row v-if="form.plugin">
           <el-col :span="24">
             <el-form-item prop="params">
               <template #label>
@@ -249,6 +279,7 @@
 
 <script setup name="AuJob">
 import { listProduct } from "@/api/pms/product";
+import { listJobPlugin } from "@/api/tms/job/plugin";
 import { listTestPlan } from "@/api/tms/testplan";
 import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
@@ -259,6 +290,7 @@ import Crontab from "@/components/Crontab";
 const { proxy } = getCurrentInstance();
 const { tms_job_type } = proxy.useDict("tms_job_type");
 
+const router = useRouter();
 const emit = defineEmits(["submited", "close"]);
 
 const automate = ref(false);
@@ -286,7 +318,7 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     type: [{ required: true, message: "任务类型不能为空", trigger: "blur" }],
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],
-    nodes: [{ required: true, message: "测试节点不能为空", trigger: "blur" }],
+    nodes: [{ required: true, message: "执行节点不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
     script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
@@ -388,6 +420,13 @@ function handleCheckedTreeExpand(value) {
   }
 }
 
+/** 数据分析文件列表查询 */
+function handleJobPlugins() {
+  router.push({
+    path: "/tms/job-plugin/index",
+  });
+}
+
 /** 树权限（全选/全不选） */
 function handleCheckedTreeNodeAll(value) {
   caseRef.value.setCheckedNodes(value ? caseOptions.value : []);
@@ -456,14 +495,4 @@ function submited() {
   overflow-y: auto;
   /* 添加垂直滚动条，以防内容溢出 */
 }
-
-/* .json-editor {
-  margin-top: 5px;
-  border: 1px solid #e5e6e7;
-  background: #ffffff none;
-  border-radius: 4px;
-  width: 100%;
-  height: 400px;
-  overflow-y: auto;
-} */
 </style>

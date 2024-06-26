@@ -209,6 +209,10 @@ CORS_ORIGIN_ALLOW_ALL = True
 # 指明在跨域访问中，后端是否支持对cookie的操作
 CORS_ALLOW_CREDENTIALS = True
 
+SCRIPTS_ROOT = BASE_DIR / 'scripts'  # 资源文件路径
+
+TARGET_SCRIPTS_ROOT = '/home/school/'  # 资源文件路径
+
 # ================================================= #
 # ********************* 日志配置 ******************* #
 # ================================================= #

@@ -243,6 +243,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/tms/job-plugin',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:job:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/tms/job/plugins'),
+        name: 'JobPlugins',
+        meta: { title: '任务插件', activeMenu: '/tms/job' }
+      }
+    ]
+  },
+  {
     path: '/tms/bug-info',
     component: Layout,
     hidden: true,

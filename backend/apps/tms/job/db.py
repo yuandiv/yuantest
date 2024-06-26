@@ -40,6 +40,7 @@ def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
         "isauto": testcase.isauto,
         "precondition": testcase.precondition,
         "steps": testcase.steps,
+        "script": testcase.script,
         "creator": testcase.creator,
         "dept_belong_id": testcase.dept_belong_id,
     }]

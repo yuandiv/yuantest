@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 
-from apps.tms.models import Job, JobExecution
+from rest_framework import serializers
+from apps.tms.models import *
+from apps.sys.models import Users
 from rest_framework.serializers import SerializerMethodField
 from core.serializers import CustomModelSerializer
 from core.relations import (BaseNameWritableRelatedField,
@@ -42,3 +44,89 @@ class JobSerializer(CustomModelSerializer):
         model = Job
         fields = "__all__"
         read_only_fields = ["id"]
+
+
+class JobExecutionSerializer(CustomModelSerializer):
+    """
+    任务执行记录-序列化器
+    """
+    class Meta:
+        model = JobExecution
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class JobLogListSerializer(CustomModelSerializer):
+    """
+    用例日志-序列化器
+    """
+    job = BaseNameWritableRelatedField()
+    job_type = serializers.CharField(source='job.type')
+    executor_name = serializers.SerializerMethodField(read_only=True)
+    analyser_name = serializers.SerializerMethodField(read_only=True)
+
+    def get_executor_name(self, instance):
+        if not hasattr(instance, 'executor'):
+            return None
+        queryset = Users.objects.filter(
+            id=instance.executor).values_list('name', flat=True).first()
+        if queryset:
+            return queryset
+        return None
+
+    def get_analyser_name(self, instance):
+        if not hasattr(instance, 'analyser'):
+            return None
+        queryset = Users.objects.filter(
+            id=instance.analyser).values_list('name', flat=True).first()
+        if queryset:
+            return queryset
+        return None
+
+    class Meta:
+        model = JobLog
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class JobLogSerializer(CustomModelSerializer):
+    """
+    用例日志-序列化器
+    """
+    job = JobSerializer()
+    job_execution = JobExecutionSerializer()
+
+    class Meta:
+        model = JobLog
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class JobLogCreateUpdateSerializer(CustomModelSerializer):
+    """
+    用例日志-序列化器
+    """
+    job = BaseNameWritableRelatedField()
+
+    class Meta:
+        model = JobLog
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class JobPluginSerializer(CustomModelSerializer):
+
+    url = serializers.SerializerMethodField(read_only=True)
+
+    def get_url(self, instance):
+        return 'media/'+str(instance.url)
+
+    class Meta:
+        model = JobPlugin
+        fields = "__all__"
+
+    def create(self, validated_data):
+        validated_data['name'] = str(self.initial_data.get('file'))
+        validated_data['url'] = self.initial_data.get('file')
+        validated_data['size'] = self.initial_data.get('file').size
+        return super().create(validated_data)

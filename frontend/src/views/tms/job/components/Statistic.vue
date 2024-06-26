@@ -45,7 +45,7 @@
 
 <script setup name="Statistic">
 import * as echarts from "echarts";
-import { getExecutionJobResult } from "@/api/tms/jobexecution";
+import { getExecutionJobResult } from "@/api/tms/job/execution";
 
 const { proxy } = getCurrentInstance();
 

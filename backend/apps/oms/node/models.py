@@ -3,7 +3,7 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
 
-"""测试节点对象"""
+"""执行节点对象"""
 
 
 class Node(CoreModel):

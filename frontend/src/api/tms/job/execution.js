@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询定时任务执行信息列表
 export function listExecutionJob(query) {
     return request({
-        url: '/tms/jobexecution/',
+        url: '/tms/job/execution/',
         method: 'get',
         params: query
     });
@@ -12,7 +12,7 @@ export function listExecutionJob(query) {
 // 查询定时任务执行信息
 export function getExecutionJob(id) {
     return request({
-        url: `/tms/jobexecution/${id}/`,
+        url: `/tms/job/execution/${id}/`,
         method: 'get',
     });
 }
@@ -20,7 +20,7 @@ export function getExecutionJob(id) {
 // 获取定时任务执行结果
 export function getExecutionJobResult(id) {
     return request({
-        url: `/tms/jobexecution/${id}/result/`,
+        url: `/tms/job/execution/${id}/result/`,
         method: 'get'
     });
 }
@@ -28,7 +28,7 @@ export function getExecutionJobResult(id) {
 // 修改定时任务执行信息
 export function updateExecutionJob(data) {
     return request({
-        url: `/tms/jobexecution/${data.id}/`,
+        url: `/tms/job/execution/${data.id}/`,
         method: 'put',
         data: data,
     });
@@ -37,7 +37,7 @@ export function updateExecutionJob(data) {
 // 删除定时任务执行信息
 export function delExecutionJob(id) {
     return request({
-        url: `/tms/jobexecution/${id}/`,
+        url: `/tms/job/execution/${id}/`,
         method: 'delete'
     });
 }

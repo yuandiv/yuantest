@@ -1,3 +1,5 @@
+from application import settings
+import os
 import json
 import signal
 import traceback
@@ -6,6 +8,8 @@ from celery import signals, group
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
+from apps.tms.job.models import JobPlugin
+import subprocess
 
 
 def start(job_id):
@@ -43,6 +47,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
         policy = job.policy
         script = job.script
         params = job.params
+        plugin = job.plugin
         executor = executor if executor else job.executor
         env = job.env
         enabled_hosts = job.env.enabled_hosts
@@ -51,34 +56,51 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
             job=job_id).first().id
         # 执行用例信息
         test_cases = test_cases if test_cases else [
-            (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
+            test_case.id for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
-        distribution = _distribute_test_cases_to_node(
+        distributions = _distribute_test_cases_to_node(
             enabled_nodes, test_cases)
-        if (policy == '0'):
-            for node, test_cases in distribution.items():
+
+        if plugin:
+            # 若存在插件，则按照插件逻辑执行
+            job_plugin = JobPlugin.objects.filter(id=plugin).first()
+            job_plugin_path = job_plugin.url.url
+            for node, test_cases in distributions.items():
                 print(
                     f"Host {node} has the following test cases: {test_cases}")
+                rsync_script(
+                    job_plugin_path, settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
+            if (policy == '0'):
+                # 执行策略为并发执行
                 tasks = group(run_testcase.s(node, env, testcase, executor, script, params, sync_case)
                               for testcase in test_cases).apply_async()
-
                 while not tasks.ready():
                     sleep(2)
                     # 统计执行完成的用例个数
-                    completed = sum(result.ready() for result in tasks.results)
+                    completed = sum(result.ready()
+                                    for result in tasks.results)
                     # 更新任务进度
                     percentage = (completed/len(test_cases))*100
                     update_job(job_id, percentage=percentage)
-        else:
-            for node, test_cases in distribution.items():
-                print(
-                    f"Host {node} has the following test cases: {test_cases}")
+            else:
+                # 执行策略为顺序执行
                 for i, testcase in enumerate(test_cases):
                     run_testcase(node, env, testcase, executor,
                                  script, params, sync_case)
                     percentage = (i + 1) / len(test_cases) * 100
                     update_job(job_id, percentage=percentage)
+        else:
+            # 若不存在插件，则默认按脚本形式执行
+            for node, test_cases in distributions.items():
+                local_path = os.path.join(
+                    settings.SCRIPTS_ROOT, str(job_execution_id))
+                # 将所选择的测试用例及相关模块对应脚本组装成pytest工程，并将组装好的pytest工程
+                wirte_pytest_project(local_path, test_cases, script)
+                # 启动各个执行节点的执行程序，开始执行并收集执行进展
+                rsync_script(
+                    local_path, settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
+                run_py(settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -95,7 +117,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_testcase(node=None, env=None, testcase=None, executor=None, script=None, params={}, sync_case=False):
+def run_testcase(remote_path=None, remote_host=None, remote_user=None, testcase=None, executor=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -106,12 +128,12 @@ def run_testcase(node=None, env=None, testcase=None, executor=None, script=None,
         testcase_obj = JobLog.objects.filter(id=testcase_id).first()
         testcase_obj = TestCase.objects.filter(
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (node):
+        if (remote_path and remote_host and remote_user):
             testcase_steps = testcase_obj.steps
             for i, step in enumerate(testcase_steps):
                 if not step_ids or str(i+1) in step_ids:
                     testcase_steps[i] = run_step(
-                        node, env, script, params, step)
+                        remote_path, remote_host, remote_user, params, step)
                     # 步骤执行完成后，立即更新用例
                     update_execution_case(testcase_id, steps=testcase_steps)
                 step_result = testcase_steps[i].get('result')
@@ -135,19 +157,77 @@ def run_testcase(node=None, env=None, testcase=None, executor=None, script=None,
 
 
 @app.task
-def run_step(node, env, script, params, step):
+def run_step(remote_path, remote_host, remote_user, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-
-            node = _parse_node(script)
-            # run_playbook()
+            result = run_py(remote_path, remote_host, remote_user)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
     else:
         step['result'] = Result.BLOCK.value
     return step
+
+
+def ensure_directory(path):
+    if not os.path.exists(path):
+        os.makedirs(path)
+
+
+def write_script_to_file(filename, content):
+    with open(filename, 'w') as file:
+        file.write(content)
+
+
+def get_full_path_for_module(module):
+    path = []
+    current_module = module
+    while current_module:
+        path.append(current_module.name)
+        current_module = current_module.parent
+    return os.path.join(*reversed(path))
+
+
+def rsync_script(local_path, remote_path, remote_host, remote_user):
+    # 将组装好的pytest工程，移动至目标执行节点
+    rsync_command = f"rsync -avz {local_path} {
+        remote_user}@{remote_host}:{remote_path}"
+    subprocess.run(rsync_command, shell=True)
+
+
+def run_py(remote_path,  remote_host, remote_user):
+    # 启动执行节点的执行程序，开始执行并收集执行进展
+    command = f'ssh {remote_user}@{remote_host} "python3 {remote_path}"'
+    subprocess.run(command, shell=True)
+
+
+def wirte_pytest_project(script_path, test_cases, main_script):
+
+    testcases = JobLog.objects.filter(id__in=test_cases)
+    for testcase in testcases:
+        # 获取父级产品和模块
+        product = testcase.product
+        module = testcase.module
+
+        # 创建产品、模块和测试用例的路径
+        product_path = os.path.join(script_path, product.name)
+        module_path = os.path.join(
+            product_path, get_full_path_for_module(module))
+
+        # 确保目录存在
+        ensure_directory(product_path)
+        ensure_directory(module_path)
+
+        # 写入各自的.py文件
+        write_script_to_file(os.path.join(
+            product_path, "conftest.py"), 'aaa' or "# Empty script\n")
+        write_script_to_file(os.path.join(
+            product_path, "main.py"), main_script or "# Empty script\n")
+        write_script_to_file(os.path.join(
+            module_path, "conftest.py"), module.script or "# Empty script\n")
+        write_script_to_file(os.path.join(
+            module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
 
 
 def _parse_node(script):

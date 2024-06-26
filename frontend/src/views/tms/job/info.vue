@@ -94,7 +94,7 @@
       </el-col>
       <el-col :span="1.5">
         <y-export
-          :url="'tms/joblog/export/'"
+          :url="'tms/job/log/export/'"
           :ids="ids"
           :filename="'joblog_data'"
           v-hasPermi="['tms:job:export']"
@@ -444,13 +444,13 @@
 <script setup name="JobLog">
 import { isEmpty } from "@/utils/validate";
 import { getJob, updateJob } from "@/api/tms/job";
-import { updateExecutionJob } from "@/api/tms/jobexecution";
+import { updateExecutionJob } from "@/api/tms/job/execution";
 import {
   getJobLog,
   listJobLog,
   delJobLog,
   updateJobLog,
-} from "@/api/tms/joblog";
+} from "@/api/tms/job/log";
 import Manual from "./components/Manual";
 import History from "./components/History";
 import Analysis from "./components/Analysis";

@@ -358,7 +358,7 @@ import {
   updateTestCase,
   delTestCase,
 } from "@/api/tms/testcase";
-import { listJobLog } from "@/api/tms/joblog";
+import { listJobLog } from "@/api/tms/job/log";
 import AuCase from "./components/AuCase";
 import AuScript from "./components/AuScript";
 import StepsInfo from "./components/StepsInfo";

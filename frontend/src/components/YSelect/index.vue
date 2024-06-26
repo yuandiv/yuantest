@@ -1,10 +1,12 @@
 <template>
   <el-select
+    v-bind="$attrs"
     :v-loading="loading"
     @visible-change="visibleChange"
     filterable
     clearable
   >
+    <!-- 特定的页脚插槽 -->
     <el-option
       v-for="item in calculateOptions"
       :key="item"
@@ -23,6 +25,10 @@
           : item.value
       "
     />
+    <!-- 动态渲染 footer 插槽 -->
+    <template v-if="$slots.footer" #footer>
+      <slot name="footer"></slot>
+    </template>
   </el-select>
 </template>
 <script setup name="YSelect">
