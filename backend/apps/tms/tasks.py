@@ -50,7 +50,6 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
         plugin = job.plugin
         executor = executor if executor else job.executor
         env = job.env
-        enabled_hosts = job.env.enabled_hosts
         enabled_nodes = job.enabled_nodes
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
@@ -71,25 +70,29 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                     f"Host {node} has the following test cases: {test_cases}")
                 rsync_script(
                     job_plugin_path, settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
-            if (policy == '0'):
-                # 执行策略为并发执行
-                tasks = group(run_testcase.s(node, env, testcase, executor, script, params, sync_case)
-                              for testcase in test_cases).apply_async()
-                while not tasks.ready():
-                    sleep(2)
-                    # 统计执行完成的用例个数
-                    completed = sum(result.ready()
-                                    for result in tasks.results)
-                    # 更新任务进度
-                    percentage = (completed/len(test_cases))*100
-                    update_job(job_id, percentage=percentage)
-            else:
-                # 执行策略为顺序执行
-                for i, testcase in enumerate(test_cases):
-                    run_testcase(node, env, testcase, executor,
-                                 script, params, sync_case)
-                    percentage = (i + 1) / len(test_cases) * 100
-                    update_job(job_id, percentage=percentage)
+                remote_host = node[0]
+                remote_user = node[1]
+                remote_path = os.path.join(
+                    settings.TARGET_SCRIPTS_ROOT, os.path.basename(job_plugin_path))
+                if (policy == '0'):
+                    # 执行策略为并发执行
+                    tasks = group(run_testcase.s(remote_path, remote_host, remote_user, testcase, executor, params, sync_case)
+                                  for testcase in test_cases).apply_async()
+                    while not tasks.ready():
+                        sleep(2)
+                        # 统计执行完成的用例个数
+                        completed = sum(result.ready()
+                                        for result in tasks.results)
+                        # 更新任务进度
+                        percentage = (completed/len(test_cases))*100
+                        update_job(job_id, percentage=percentage)
+                else:
+                    # 执行策略为顺序执行
+                    for i, testcase in enumerate(test_cases):
+                        run_testcase(remote_path, remote_host, remote_user,
+                                     testcase, executor, params, sync_case)
+                        percentage = (i + 1) / len(test_cases) * 100
+                        update_job(job_id, percentage=percentage)
         else:
             # 若不存在插件，则默认按脚本形式执行
             for node, test_cases in distributions.items():
