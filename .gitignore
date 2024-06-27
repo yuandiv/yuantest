@@ -12,6 +12,7 @@ __pycache__/
 migrations
 media
 logs
+scripts
 
 .DS_Store
 node_modules/
