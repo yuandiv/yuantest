@@ -357,7 +357,7 @@ class JobLog(CoreModel):
 def media_file_name(instance, filename):
     h = instance.md5sum
     basename, ext = os.path.splitext(filename)
-    return os.path.join(settings.MEDIA_ROOT, 'plugins', h[0:1], h[1:2], h + ext.lower())
+    return os.path.join('plugins', h[0:1], h[1:2], h + ext.lower())
 
 
 class JobPlugin(CoreModel):
