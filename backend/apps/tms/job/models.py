@@ -78,6 +78,8 @@ class Job(CoreModel):
         verbose_name="执行脚本"
     )
     plugin = models.ForeignKey(
+        null=True,
+        blank=True,
         to='JobPlugin',
         related_name="job_set",
         on_delete=models.DO_NOTHING,
