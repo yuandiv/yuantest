@@ -32,7 +32,7 @@ class Job(CoreModel):
         related_name="job_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
-        verbose_name="测试环境"
+        verbose_name="执行环境"
     )
     tcs = models.ManyToManyField(
         to='tms.TestCase',
@@ -77,9 +77,11 @@ class Job(CoreModel):
         blank=True,
         verbose_name="执行脚本"
     )
-    plugin = models.TextField(
-        null=True,
-        blank=True,
+    plugin = models.ForeignKey(
+        to='JobPlugin',
+        related_name="job_set",
+        on_delete=models.DO_NOTHING,
+        db_constraint=False,
         verbose_name="执行插件"
     )
     percentage = models.IntegerField(
