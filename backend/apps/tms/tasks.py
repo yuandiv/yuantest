@@ -69,7 +69,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 print(
                     f"Host {node} has the following test cases: {test_cases}")
                 rsync_script(
-                    job_plugin_path, settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
+                    job_plugin_path, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
                 remote_host = node[0]
                 remote_user = node[1]
                 remote_path = os.path.join(
@@ -102,8 +102,9 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 wirte_pytest_project(local_path, test_cases, script)
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
                 rsync_script(
-                    local_path, settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
-                run_py(settings.TARGET_SCRIPTS_ROOT, node[1], node[0])
+                    local_path, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
+                run_py(os.path.join(settings.TARGET_SCRIPTS_ROOT,
+                       'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
