@@ -63,17 +63,15 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
         if plugin:
             # 若存在插件，则按照插件逻辑执行
-            job_plugin = JobPlugin.objects.filter(id=plugin).first()
-            job_plugin_path = job_plugin.url.url
             for node, test_cases in distributions.items():
                 print(
                     f"Host {node} has the following test cases: {test_cases}")
                 rsync_script(
-                    job_plugin_path, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
+                    plugin, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
                 remote_host = node[0]
                 remote_user = node[1]
                 remote_path = os.path.join(
-                    settings.TARGET_SCRIPTS_ROOT, os.path.basename(job_plugin_path))
+                    settings.TARGET_SCRIPTS_ROOT, os.path.basename(plugin))
                 if (policy == '0'):
                     # 执行策略为并发执行
                     tasks = group(run_testcase.s(remote_path, remote_host, remote_user, testcase, executor, params, sync_case)

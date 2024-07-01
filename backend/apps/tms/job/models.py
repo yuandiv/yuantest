@@ -388,6 +388,9 @@ class JobPlugin(CoreModel):
         help_text="文件md5"
     )
 
+    def __str__(self) -> str:
+        return self.url
+
     def save(self, *args, **kwargs):
         if not self.md5sum:  # file is new
             md5 = hashlib.md5()

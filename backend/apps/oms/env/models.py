@@ -18,7 +18,6 @@ class Env(CoreModel):
         help_text="网络拓扑"
     )
     hosts = models.ManyToManyField(
-        null=True,
         blank=True,
         to='oms.Host',
         related_name="env_set",

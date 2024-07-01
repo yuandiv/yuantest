@@ -18,7 +18,7 @@ DATABASE_ENGINE = 'django.db.backends.postgresql'
 # 数据库名称
 DATABASE_NAME = 'yuantest'
 # 数据库地址
-DATABASE_HOST = "192.168.18.20"
+DATABASE_HOST = "192.168.18.224"
 # 数据库端口
 DATABASE_PORT = 5432
 # # 数据库用户名
