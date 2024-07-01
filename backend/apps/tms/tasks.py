@@ -140,13 +140,6 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_node(node, local_path, remote_path, test_cases, sync_case=False, params={}, executor=None):
-    async_script(node, local_path, remote_path)
-    tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
-                  for testcase in test_cases).apply_async()
-
-
-@app.task
 def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
@@ -219,6 +212,7 @@ def get_full_path_for_module(module):
     return os.path.join(*reversed(path))
 
 
+@app.task
 def async_script(node, local_path, remote_path):
     # 将组装好的pytest工程，移动至目标执行节点
     rsync_command = f'rsync -avz .{local_path} {
