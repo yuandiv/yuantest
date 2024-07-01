@@ -54,8 +54,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例信息
-        test_cases = test_cases if test_cases else [
-            test_case.id for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
+        test_cases = test_cases if test_cases else [(test_case.id,[]) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
         distributions = _distribute_test_cases_to_node(
@@ -66,12 +65,13 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
             for node, test_cases in distributions.items():
                 print(
                     f"Host {node} has the following test cases: {test_cases}")
-                rsync_script(
-                    plugin, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
+
+                local_path = str(plugin)
                 remote_host = node[0]
                 remote_user = node[1]
                 remote_path = os.path.join(
-                    settings.TARGET_SCRIPTS_ROOT, os.path.basename(plugin))
+                    settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
+                rsync_script(local_path, remote_path, remote_host, remote_user)
                 if (policy == '0'):
                     # 执行策略为并发执行
                     tasks = group(run_testcase.s(remote_path, remote_host, remote_user, testcase, executor, params, sync_case)
@@ -101,7 +101,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
                 rsync_script(
                     local_path, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
-                run_py(os.path.join(settings.TARGET_SCRIPTS_ROOT,
+                run_script(os.path.join(settings.TARGET_SCRIPTS_ROOT,
                        'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
@@ -163,7 +163,7 @@ def run_step(remote_path, remote_host, remote_user, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            result = run_py(remote_path, remote_host, remote_user)
+            step = run_job_plugin(remote_path, remote_host, remote_user, params, step)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -193,14 +193,21 @@ def get_full_path_for_module(module):
 
 def rsync_script(local_path, remote_path, remote_host, remote_user):
     # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f'rsync -avz {local_path} {
+    rsync_command = f'rsync -avz .{local_path} {
         remote_user}@{remote_host}:{remote_path}'
+    print(rsync_command)
     subprocess.run(rsync_command, shell=True)
 
-
-def run_py(remote_path,  remote_host, remote_user):
+def run_script(remote_path,  remote_host, remote_user):
     # 启动执行节点的执行程序，开始执行并收集执行进展
     command = f'ssh {remote_user}@{remote_host} "python3 {remote_path}"'
+    print(command)
+    subprocess.run(command, shell=True)
+
+def run_job_plugin(remote_path,  remote_host, remote_user, params, step):
+    # 启动执行节点的执行程序，开始执行并收集执行进展
+    command = f'ssh {remote_user}@{remote_host} "python3 {remote_path} {params} {step}"'
+    print(command)
     subprocess.run(command, shell=True)
 
 
