@@ -373,7 +373,7 @@ class JobPlugin(CoreModel):
         verbose_name="名称",
         help_text="名称"
     )
-    url = models.FileField(
+    file = models.FileField(
         upload_to=media_file_name
     )
     size = models.IntegerField(
@@ -389,12 +389,12 @@ class JobPlugin(CoreModel):
     )
 
     def __str__(self) -> str:
-        return self.url
+        return self.file.url
 
     def save(self, *args, **kwargs):
         if not self.md5sum:  # file is new
             md5 = hashlib.md5()
-            for chunk in self.url.chunks():
+            for chunk in self.file.chunks():
                 md5.update(chunk)
             self.md5sum = md5.hexdigest()
         super(JobPlugin, self).save(*args, **kwargs)
