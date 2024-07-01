@@ -1,15 +1,15 @@
-from application import settings
+
 import os
 import json
 import signal
 import traceback
+import subprocess
 from time import sleep
 from celery import signals, group
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
-from apps.tms.job.models import JobPlugin
-import subprocess
+from application import settings
 
 
 def start(job_id):
@@ -49,60 +49,81 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
         params = job.params
         plugin = job.plugin
         executor = executor if executor else job.executor
-        env = job.env
         enabled_nodes = job.enabled_nodes
         job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
             job=job_id).first().id
         # 执行用例信息
-        test_cases = test_cases if test_cases else [(test_case.id,[]) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
+        all_test_cases = test_cases if test_cases else [
+            (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
         distributions = _distribute_test_cases_to_node(
-            enabled_nodes, test_cases)
+            enabled_nodes, all_test_cases)
 
         if plugin:
             # 若存在插件，则按照插件逻辑执行
-            for node, test_cases in distributions.items():
-                print(
-                    f"Host {node} has the following test cases: {test_cases}")
+            local_path = str(plugin)
+            remote_path = os.path.join(
+                settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
 
-                local_path = str(plugin)
-                remote_host = node[0]
-                remote_user = node[1]
-                remote_path = os.path.join(
-                    settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
-                rsync_script(local_path, remote_path, remote_host, remote_user)
-                if (policy == '0'):
-                    # 执行策略为并发执行
-                    tasks = group(run_testcase.s(remote_path, remote_host, remote_user, testcase, executor, params, sync_case)
-                                  for testcase in test_cases).apply_async()
-                    while not tasks.ready():
-                        sleep(2)
-                        # 统计执行完成的用例个数
-                        completed = sum(result.ready()
-                                        for result in tasks.results)
-                        # 更新任务进度
-                        percentage = (completed/len(test_cases))*100
-                        update_job(job_id, percentage=percentage)
-                else:
-                    # 执行策略为顺序执行
-                    for i, testcase in enumerate(test_cases):
-                        run_testcase(remote_path, remote_host, remote_user,
-                                     testcase, executor, params, sync_case)
-                        percentage = (i + 1) / len(test_cases) * 100
-                        update_job(job_id, percentage=percentage)
+            async_script_results = group(async_script.s(node, local_path, remote_path)
+                                         for node, cases in distributions.items()).apply_async()
+            while not async_script_results.ready():
+                sleep(2)
+
+            async_testcase_results = group(
+                run_testcase.s(node, remote_path, testcase,
+                               executor, params, sync_case)
+                for node, node_testcases in distributions.items()
+                for testcase in node_testcases
+            ).apply_async()
+
+            # for node, node_testcases in distributions.items():
+            #     async_script(node, local_path, remote_path)
+            #     tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
+            #                   for testcase in node_testcases).apply_async()
+            #     async_result = tasks.apply_async()
+            #     async_results.append(async_result)
+
+            while not async_testcase_results.ready():
+                sleep(2)
+                # 统计执行完成的用例个数
+                completed = sum(result.ready()
+                                for result in async_testcase_results.results)
+                # 更新任务进度
+                percentage = (completed/len(all_test_cases))*100
+                update_job(job_id, percentage=percentage)
+                # if (policy == '0'):
+                # # 执行策略为并发执行
+                # tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
+                #               for testcase in test_cases).apply_async()
+                # while not tasks.ready():
+                #     sleep(2)
+                #     # 统计执行完成的用例个数
+                #     completed = sum(result.ready()
+                #                     for result in tasks.results)
+                #     # 更新任务进度
+                #     percentage = (completed/len(test_cases))*100
+                #     update_job(job_id, percentage=percentage)
+                # else:
+                #     # 执行策略为顺序执行
+                #     for i, testcase in enumerate(test_cases):
+                #         run_testcase(node, remote_path, testcase,
+                #                      executor, params, sync_case)
+                #         percentage = (i + 1) / len(test_cases) * 100
+                #         update_job(job_id, percentage=percentage)
         else:
             # 若不存在插件，则默认按脚本形式执行
             for node, test_cases in distributions.items():
                 local_path = os.path.join(
                     settings.SCRIPTS_ROOT, str(job_execution_id))
+                remote_path = settings.TARGET_SCRIPTS_ROOT
                 # 将所选择的测试用例及相关模块对应脚本组装成pytest工程，并将组装好的pytest工程
                 wirte_pytest_project(local_path, test_cases, script)
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
-                rsync_script(
-                    local_path, settings.TARGET_SCRIPTS_ROOT, node[0], node[1])
+                async_script(node, local_path, remote_path)
                 run_script(os.path.join(settings.TARGET_SCRIPTS_ROOT,
-                       'main.py'), node[0], node[1])
+                                        'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -119,7 +140,14 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_testcase(remote_path=None, remote_host=None, remote_user=None, testcase=None, executor=None, params={}, sync_case=False):
+def run_node(node, local_path, remote_path, test_cases, sync_case=False, params={}, executor=None):
+    async_script(node, local_path, remote_path)
+    tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
+                  for testcase in test_cases).apply_async()
+
+
+@app.task
+def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -130,12 +158,12 @@ def run_testcase(remote_path=None, remote_host=None, remote_user=None, testcase=
         testcase_obj = JobLog.objects.filter(id=testcase_id).first()
         testcase_obj = TestCase.objects.filter(
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (remote_path and remote_host and remote_user):
+        if (node and remote_path):
             testcase_steps = testcase_obj.steps
             for i, step in enumerate(testcase_steps):
                 if not step_ids or str(i+1) in step_ids:
-                    testcase_steps[i] = run_step(
-                        remote_path, remote_host, remote_user, params, step)
+                    testcase_steps[i] = run_step(node,
+                                                 remote_path, params, step)
                     # 步骤执行完成后，立即更新用例
                     update_execution_case(testcase_id, steps=testcase_steps)
                 step_result = testcase_steps[i].get('result')
@@ -159,11 +187,11 @@ def run_testcase(remote_path=None, remote_host=None, remote_user=None, testcase=
 
 
 @app.task
-def run_step(remote_path, remote_host, remote_user, params, step):
+def run_step(node, remote_path, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            step = run_job_plugin(remote_path, remote_host, remote_user, params, step)
+            step = run_script(node, remote_path, params, step)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -191,27 +219,23 @@ def get_full_path_for_module(module):
     return os.path.join(*reversed(path))
 
 
-def rsync_script(local_path, remote_path, remote_host, remote_user):
+def async_script(node, local_path, remote_path):
     # 将组装好的pytest工程，移动至目标执行节点
     rsync_command = f'rsync -avz .{local_path} {
-        remote_user}@{remote_host}:{remote_path}'
+        node[1]}@{node[0]}:{remote_path}'
     print(rsync_command)
     subprocess.run(rsync_command, shell=True)
 
-def run_script(remote_path,  remote_host, remote_user):
-    # 启动执行节点的执行程序，开始执行并收集执行进展
-    command = f'ssh {remote_user}@{remote_host} "python3 {remote_path}"'
-    print(command)
-    subprocess.run(command, shell=True)
 
-def run_job_plugin(remote_path,  remote_host, remote_user, params, step):
+def run_script(node, remote_path, params, step):
     # 启动执行节点的执行程序，开始执行并收集执行进展
-    command = f'ssh {remote_user}@{remote_host} "python3 {remote_path} {params} {step}"'
+    command = f'ssh {
+        node[1]}@{node[0]} "python3 {remote_path} {params} {step}"'
     print(command)
     subprocess.run(command, shell=True)
 
 
-def wirte_pytest_project(script_path, test_cases, main_script):
+def wirte_pytest_project(local_path, test_cases, main_script):
 
     testcases = JobLog.objects.filter(id__in=test_cases)
     for testcase in testcases:
@@ -220,7 +244,7 @@ def wirte_pytest_project(script_path, test_cases, main_script):
         module = testcase.module
 
         # 创建产品、模块和测试用例的路径
-        product_path = os.path.join(script_path, product.name)
+        product_path = os.path.join(local_path, product.name)
         module_path = os.path.join(
             product_path, get_full_path_for_module(module))
 
@@ -237,13 +261,6 @@ def wirte_pytest_project(script_path, test_cases, main_script):
             module_path, "conftest.py"), module.script or "# Empty script\n")
         write_script_to_file(os.path.join(
             module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
-
-
-def _parse_node(script):
-    node_dict = dict()
-    exec(script, node_dict)
-    Node = node_dict.get('Node')
-    return Node() if (Node) else None
 
 
 def _format_testcases(testcases):
