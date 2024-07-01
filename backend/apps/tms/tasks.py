@@ -193,8 +193,8 @@ def get_full_path_for_module(module):
 
 def rsync_script(local_path, remote_path, remote_host, remote_user):
     # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f"rsync -avz {local_path} {
-        remote_user}@{remote_host}:{remote_path}"
+    rsync_command = f'rsync -avz {local_path} {
+        remote_user}@{remote_host}:{remote_path}'
     subprocess.run(rsync_command, shell=True)
 
 
