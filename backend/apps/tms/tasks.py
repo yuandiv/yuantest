@@ -4,7 +4,7 @@ import signal
 import traceback
 import subprocess
 from time import sleep
-from celery import signals, group
+from celery import signals, group, chord,chain
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
@@ -128,29 +128,8 @@ def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}
             testcase_steps = testcase_obj.steps
             if (policy == '0'):
                 # 并发执行
-                steps_results = group(run_step.s(node, remote_path, params, step)
-                                    for step in testcase_steps).apply_async()
-#                while not all(async_step.ready() for async_step in async_steps.results):
-#                    sleep(2)
-                # 等待所有任务完成
-#                async_steps.join()  # 这将阻塞直到所有任务完成
-                
-
-                while not steps_results.ready():
-                    sleep(2)
-                    # 处理每个结果
-                    for result in steps_results.results:
-                        # 获取实际的任务结果
-                        if(result.ready()):
-                            print(result)
-                            # step_result = result.get()
-                            testcase_steps[result.get('id')] = result
-
-                            # 更新统计
-                            #step_result = testcase_steps[i].get('result')
-                            total_pass += step_result == Result.PASS.value
-                            total_fail += step_result == Result.FAIL.value
-                            total_block += step_result == Result.BLOCK.value
+                steps_results = chord([run_step.s(node, remote_path, params, step)
+                                    for step in testcase_steps])(process_results.s(testcase_id,testcase_steps))
             else:
                 # 顺序执行
                 for i, step in enumerate(testcase_steps):
@@ -177,6 +156,27 @@ def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}
         update_execution_case(testcase_id, status=Status.BLOCK.value,
                               detail=traceback.format_exc(), finished=datetime.now())
 
+@app.task
+def process_results(steps, testcase_id, testcase_steps):
+    # 处理每个步骤的结果
+    status = Status.RUNNING.value
+    total_pass, total_fail, total_block = 0, 0, 0
+    for step in steps:
+        step_index = step.get('id')
+        step_result = step.get('result')
+        testcase_steps[step_index-1] = step
+        total_pass += step_result == Result.PASS.value
+        total_fail += step_result == Result.FAIL.value
+        total_block += step_result == Result.BLOCK.value
+    status = Status.FAILED.value if (total_fail > 0) else status
+    status = Status.BLOCK.value if (total_block > 0) else status
+    status = Status.SUCCESS.value if (
+            (total_fail + total_block) == 0) else status
+    if (status == Status.SUCCESS.value):
+         update_execution_case(
+                testcase_id, status=status, finished=datetime.now())
+    else:
+         update_execution_case(testcase_id, status=status,finished=datetime.now(), analysis='0')
 
 @app.task
 def run_step(node, remote_path, params, step):
@@ -197,7 +197,6 @@ def async_script(node, local_path, remote_path):
     # 将组装好的pytest工程，移动至目标执行节点
     rsync_command = f'rsync -avz .{local_path} {
         node[1]}@{node[0]}:{remote_path}'
-    print(rsync_command)
     subprocess.run(rsync_command, shell=True)
 
 
