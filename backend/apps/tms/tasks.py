@@ -192,6 +192,15 @@ def run_step(node, remote_path, params, step):
     return step
 
 
+@app.task
+def async_script(node, local_path, remote_path):
+    # 将组装好的pytest工程，移动至目标执行节点
+    rsync_command = f'rsync -avz .{local_path} {
+        node[1]}@{node[0]}:{remote_path}'
+    print(rsync_command)
+    subprocess.run(rsync_command, shell=True)
+
+
 def ensure_directory(path):
     if not os.path.exists(path):
         os.makedirs(path)
@@ -217,7 +226,6 @@ def async_script(node, local_path, remote_path):
     rsync_command = f'rsync -avz .{local_path} {
         node[1]}@{node[0]}:{remote_path}'
     subprocess.run(rsync_command, shell=True)
-
 
 def execute_step_on_remote(node, remote_path, params, step):
     # 启动执行节点的执行程序，开始执行并收集执行进展
