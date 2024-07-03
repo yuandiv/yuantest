@@ -1,4 +1,3 @@
-
 import os
 import json
 import signal
@@ -18,7 +17,7 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task(job_id)
+        run_task.delay(job_id)
 
 
 def stop(job_id):
@@ -71,47 +70,21 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
             while not async_script_results.ready():
                 sleep(2)
 
-            async_testcase_results = group(
+            testcases_results = group(
                 run_testcase.s(node, remote_path, testcase,
-                               executor, params, sync_case)
+                               executor, params, sync_case, policy)
                 for node, node_testcases in distributions.items()
                 for testcase in node_testcases
             ).apply_async()
 
-            # for node, node_testcases in distributions.items():
-            #     async_script(node, local_path, remote_path)
-            #     tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
-            #                   for testcase in node_testcases).apply_async()
-            #     async_result = tasks.apply_async()
-            #     async_results.append(async_result)
-
-            while not async_testcase_results.ready():
+            while not testcases_results.ready():
                 sleep(2)
                 # 统计执行完成的用例个数
                 completed = sum(result.ready()
-                                for result in async_testcase_results.results)
+                                for result in testcases_results.results)
                 # 更新任务进度
                 percentage = (completed/len(all_test_cases))*100
                 update_job(job_id, percentage=percentage)
-                # if (policy == '0'):
-                # # 执行策略为并发执行
-                # tasks = group(run_testcase.s(node, remote_path, testcase, executor, params, sync_case)
-                #               for testcase in test_cases).apply_async()
-                # while not tasks.ready():
-                #     sleep(2)
-                #     # 统计执行完成的用例个数
-                #     completed = sum(result.ready()
-                #                     for result in tasks.results)
-                #     # 更新任务进度
-                #     percentage = (completed/len(test_cases))*100
-                #     update_job(job_id, percentage=percentage)
-                # else:
-                #     # 执行策略为顺序执行
-                #     for i, testcase in enumerate(test_cases):
-                #         run_testcase(node, remote_path, testcase,
-                #                      executor, params, sync_case)
-                #         percentage = (i + 1) / len(test_cases) * 100
-                #         update_job(job_id, percentage=percentage)
         else:
             # 若不存在插件，则默认按脚本形式执行
             for node, test_cases in distributions.items():
@@ -122,8 +95,8 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 wirte_pytest_project(local_path, test_cases, script)
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
                 async_script(node, local_path, remote_path)
-                run_script(os.path.join(settings.TARGET_SCRIPTS_ROOT,
-                                        'main.py'), node[0], node[1])
+                execute_step_on_remote(os.path.join(settings.TARGET_SCRIPTS_ROOT,
+                                                    'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -140,7 +113,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False):
+def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
     step_ids = testcase[1]
     testcase_id = testcase[0]
     total_pass, total_fail, total_block = 0, 0, 0
@@ -153,16 +126,42 @@ def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}
             id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
         if (node and remote_path):
             testcase_steps = testcase_obj.steps
-            for i, step in enumerate(testcase_steps):
-                if not step_ids or str(i+1) in step_ids:
-                    testcase_steps[i] = run_step(node,
-                                                 remote_path, params, step)
-                    # 步骤执行完成后，立即更新用例
-                    update_execution_case(testcase_id, steps=testcase_steps)
-                step_result = testcase_steps[i].get('result')
-                total_pass += step_result == Result.PASS.value
-                total_fail += step_result == Result.FAIL.value
-                total_block += step_result == Result.BLOCK.value
+            if (policy == '0'):
+                # 并发执行
+                steps_results = group(run_step.s(node, remote_path, params, step)
+                                    for step in testcase_steps).apply_async()
+#                while not all(async_step.ready() for async_step in async_steps.results):
+#                    sleep(2)
+                # 等待所有任务完成
+#                async_steps.join()  # 这将阻塞直到所有任务完成
+                
+
+                while not steps_results.ready():
+                    sleep(2)
+                    # 处理每个结果
+                    for result in steps_results.results:
+                        # 获取实际的任务结果
+                        if(result.ready()):
+                            print(result)
+                            # step_result = result.get()
+                            testcase_steps[result.get('id')] = result
+
+                            # 更新统计
+                            #step_result = testcase_steps[i].get('result')
+                            total_pass += step_result == Result.PASS.value
+                            total_fail += step_result == Result.FAIL.value
+                            total_block += step_result == Result.BLOCK.value
+            else:
+                # 顺序执行
+                for i, step in enumerate(testcase_steps):
+                    if not step_ids or str(i+1) in step_ids:
+                        testcase_steps[i] = run_step(
+                            node, remote_path, params, step)
+                        # 测试步骤执行完毕后，立即回填执行结果
+                        step_result = testcase_steps[i].get('result')
+                        total_pass += step_result == Result.PASS.value
+                        total_fail += step_result == Result.FAIL.value
+                        total_block += step_result == Result.BLOCK.value
 
         status = Status.FAILED.value if (total_fail > 0) else status
         status = Status.BLOCK.value if (total_block > 0) else status
@@ -184,7 +183,7 @@ def run_step(node, remote_path, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            step = run_script(node, remote_path, params, step)
+            execute_step_on_remote(node, remote_path, params, step)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -217,15 +216,13 @@ def async_script(node, local_path, remote_path):
     # 将组装好的pytest工程，移动至目标执行节点
     rsync_command = f'rsync -avz .{local_path} {
         node[1]}@{node[0]}:{remote_path}'
-    print(rsync_command)
     subprocess.run(rsync_command, shell=True)
 
 
-def run_script(node, remote_path, params, step):
+def execute_step_on_remote(node, remote_path, params, step):
     # 启动执行节点的执行程序，开始执行并收集执行进展
     command = f'ssh {
         node[1]}@{node[0]} "python3 {remote_path} {params} {step}"'
-    print(command)
     subprocess.run(command, shell=True)
 
 
@@ -290,3 +287,4 @@ def _distribute_test_cases_to_node(nodes, test_cases):
         result[host_info].append(test_case)
 
     return result
+
