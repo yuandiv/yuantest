@@ -4,11 +4,37 @@ import signal
 import traceback
 import subprocess
 from time import sleep
-from celery import signals, group, chord,chain
+from celery import signals, group, chord, chain
 from datetime import datetime
 from collections import defaultdict
 from apps.tms.job.db import *
 from application import settings
+
+
+def handle_execute_testcase_errors(task_func):
+    """ Decorator to handle errors and update task status appropriately. """
+    def wrapper(*args, **kwargs):
+        try:
+            return task_func(*args, **kwargs)
+        except Exception as e:
+            testcase = kwargs.get('testcase', None)
+            if testcase:
+                update_execution_case(testcase[0], status=Status.BLOCK.value,
+                                      detail=traceback.format_exc(), finished=datetime.now())
+            raise  # Re-raise exception after handling
+    return wrapper
+
+
+def handle_execute_commnad_remotely(func):
+    """ 装饰器用于执行远程命令并捕捉异常 """
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            # 可以根据实际需求记录日志或者更新测试结果状态等
+            print(f"Error during remote execution: {str(e)}")
+            return None
+    return wrapper
 
 
 def start(job_id):
@@ -95,8 +121,8 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 wirte_pytest_project(local_path, test_cases, script)
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
                 async_script(node, local_path, remote_path)
-                execute_step_on_remote(os.path.join(settings.TARGET_SCRIPTS_ROOT,
-                                                    'main.py'), node[0], node[1])
+                execute_step_on_node(os.path.join(settings.TARGET_SCRIPTS_ROOT,
+                                                  'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -113,77 +139,33 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
+@handle_execute_testcase_errors
+def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
     step_ids = testcase[1]
     testcase_id = testcase[0]
-    total_pass, total_fail, total_block = 0, 0, 0
-    try:
-        status = Status.RUNNING.value
-        update_execution_case(testcase_id, status=status,
-                              run_time=datetime.now(), finished=None, executor=executor)
-        testcase_obj = JobLog.objects.filter(id=testcase_id).first()
-        testcase_obj = TestCase.objects.filter(
-            id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (node and remote_path):
-            testcase_steps = testcase_obj.steps
-            if (policy == '0'):
-                # 并发执行
-                steps_results = chord([run_step.s(node, remote_path, params, step)
-                                    for step in testcase_steps])(process_results.s(testcase_id,testcase_steps))
-            else:
-                # 顺序执行
-                for i, step in enumerate(testcase_steps):
-                    if not step_ids or str(i+1) in step_ids:
-                        testcase_steps[i] = run_step(
-                            node, remote_path, params, step)
-                        # 测试步骤执行完毕后，立即回填执行结果
-                        step_result = testcase_steps[i].get('result')
-                        total_pass += step_result == Result.PASS.value
-                        total_fail += step_result == Result.FAIL.value
-                        total_block += step_result == Result.BLOCK.value
 
-        status = Status.FAILED.value if (total_fail > 0) else status
-        status = Status.BLOCK.value if (total_block > 0) else status
-        status = Status.SUCCESS.value if (
-            (total_fail + total_block) == 0) else status
-        if (status == Status.SUCCESS.value):
-            update_execution_case(
-                testcase_id, status=status, finished=datetime.now())
-        else:
-            update_execution_case(testcase_id, status=status,
-                                  finished=datetime.now(), analysis='0')
-    except:
-        update_execution_case(testcase_id, status=Status.BLOCK.value,
-                              detail=traceback.format_exc(), finished=datetime.now())
-
-@app.task
-def process_results(steps, testcase_id, testcase_steps):
-    # 处理每个步骤的结果
     status = Status.RUNNING.value
-    total_pass, total_fail, total_block = 0, 0, 0
-    for step in steps:
-        step_index = step.get('id')
-        step_result = step.get('result')
-        testcase_steps[step_index-1] = step
-        total_pass += step_result == Result.PASS.value
-        total_fail += step_result == Result.FAIL.value
-        total_block += step_result == Result.BLOCK.value
-    status = Status.FAILED.value if (total_fail > 0) else status
-    status = Status.BLOCK.value if (total_block > 0) else status
-    status = Status.SUCCESS.value if (
-            (total_fail + total_block) == 0) else status
-    if (status == Status.SUCCESS.value):
-         update_execution_case(
-                testcase_id, status=status, finished=datetime.now())
-    else:
-         update_execution_case(testcase_id, status=status,finished=datetime.now(), analysis='0')
+    update_execution_case(testcase_id, status=status,
+                          run_time=datetime.now(), finished=None, executor=executor)
+    testcase_obj = get_testcase_object(testcase_id, sync_case)
+    if (node and script):
+        testcase_steps = testcase_obj.steps
+        if (policy == '0'):
+            # 并发执行
+            execute_steps_concurrent(
+                testcase_id, node, script, params, testcase_steps)
+        else:
+            # 顺序执行
+            execute_steps_sequential(
+                testcase_id, node, script, params, testcase_steps, step_ids)
+
 
 @app.task
-def run_step(node, remote_path, params, step):
+def run_step(node, script, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            execute_step_on_remote(node, remote_path, params, step)
+            execute_step_on_node(node, script, params, step)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -192,12 +174,89 @@ def run_step(node, remote_path, params, step):
     return step
 
 
+def execute_steps_concurrent(testcase_id, node, script, params, steps):
+    """ Execute steps concurrently using Celery chord. """
+    steps_tasks = [run_step.s(node, script, params, step)
+                   for step in steps]
+    callback = process_testcase_results.s(testcase_id, steps)
+    chord(steps_tasks)(callback)
+
+
+def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids):
+    """ Execute steps chronological. """
+    # 顺序执行
+    pass_count, fail_count, block_count = 0, 0, 0
+    for i, step in enumerate(steps):
+        if not step_ids or str(i+1) in step_ids:
+            steps[i] = run_step(
+                node, script, params, step)
+            # 测试步骤执行完毕后，立即回填执行结果
+            step_result = steps[i].get('result')
+            pass_count += step_result == Result.PASS.value
+            fail_count += step_result == Result.FAIL.value
+            block_count += step_result == Result.BLOCK.value
+    update_status_based_on_results(
+        testcase_id, pass_count, fail_count, block_count)
+
+
+def update_status_based_on_results(testcase_id, pass_count, fail_count, block_count):
+    """ Determine final status from result counts and update the testcase. """
+    if fail_count+block_count == 0:
+        status = Status.SUCCESS.value
+        update_execution_case(testcase_id, status=status,
+                              finished=datetime.now())
+    else:
+        if block_count > 0:
+            status = Status.BLOCK.value
+        else:
+            status = Status.SUCCESS.value
+        update_execution_case(testcase_id, status=status,
+                              finished=datetime.now(), analysis='0')
+
+
+@handle_execute_commnad_remotely
+def execute_command_on_node(node, command):
+    ssh_command = f'ssh {node[1]}@{node[0]} "{command}"'
+    subprocess.run(ssh_command, shell=True, check=True)
+
+
+def execute_step_on_node(node, script, params=None, step=None):
+    # 启动执行节点的执行程序，开始执行并收集执行进展
+    command = f'python3 {script} {params} {step}'
+    execute_command_on_node(node, command)
+
+
 @app.task
 def async_script(node, local_path, remote_path):
-    # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f'rsync -avz .{local_path} {
-        node[1]}@{node[0]}:{remote_path}'
-    subprocess.run(rsync_command, shell=True)
+    """Synchronously copies a directory to a remote location using rsync."""
+    # Construct the command safely
+    rsync_command = [
+        'rsync', '-avz', f'./{local_path}',
+        f'{node[1]}@{node[0]}:{remote_path}'
+    ]
+    # Execute the rsync command securely without using shell=True
+    subprocess.run(rsync_command, check=True)
+
+
+def get_testcase_object(testcase_id, sync_case):
+    """ Retrieve the correct TestCase object based on sync_case flag. """
+    testcase_log = JobLog.objects.filter(id=testcase_id).first()
+    return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
+
+
+@app.task
+def process_testcase_results(steps, testcase_id, testcase_steps):
+    # 处理每个步骤的结果
+    pass_count, fail_count, block_count = 0, 0, 0
+    for step in steps:
+        step_index = step.get('id')
+        step_result = step.get('result')
+        testcase_steps[step_index-1] = step
+        pass_count += step_result == Result.PASS.value
+        fail_count += step_result == Result.FAIL.value
+        block_count += step_result == Result.BLOCK.value
+    update_status_based_on_results(testcase_id,
+                                   pass_count, fail_count, block_count)
 
 
 def ensure_directory(path):
@@ -219,22 +278,8 @@ def get_full_path_for_module(module):
     return os.path.join(*reversed(path))
 
 
-@app.task
-def async_script(node, local_path, remote_path):
-    # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f'rsync -avz .{local_path} {
-        node[1]}@{node[0]}:{remote_path}'
-    subprocess.run(rsync_command, shell=True)
-
-def execute_step_on_remote(node, remote_path, params, step):
-    # 启动执行节点的执行程序，开始执行并收集执行进展
-    command = f'ssh {
-        node[1]}@{node[0]} "python3 {remote_path} {params} {step}"'
-    subprocess.run(command, shell=True)
-
-
 def wirte_pytest_project(local_path, test_cases, main_script):
-
+    """生成pytest工程"""
     testcases = JobLog.objects.filter(id__in=test_cases)
     for testcase in testcases:
         # 获取父级产品和模块
