@@ -88,3 +88,10 @@ def update_execution_step(testcase_id, index, step):
 
     except Exception as e:
         print(f"Error updating execution step: {e}")
+
+
+@app.task(ignore_result=True)
+def get_testcase_object(testcase_id, sync_case):
+    """根据sync_case标志检索正确的TestCase对象"""
+    testcase_log = JobLog.objects.filter(id=testcase_id).first()
+    return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
