@@ -1,13 +1,15 @@
 import os
-import json
 import signal
 import traceback
 import subprocess
 from time import sleep
-from celery import signals, group, chord,chain
+from celery import signals, group, chord
 from datetime import datetime
-from collections import defaultdict
-from apps.tms.job.db import *
+from apps.tms.job.utils.db import *
+from apps.tms.job.utils.wrapper import execute_testcase_wrapper
+from apps.tms.job.utils.node import execute_step_on_node
+from apps.tms.job.utils.distribute import distribute_cases_to_node, distribute_cases_by_order
+from apps.tms.job.utils.project import build_pytest_project
 from application import settings
 
 
@@ -36,7 +38,7 @@ def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
     update_job(job_id, status=Status.RUNNING.value, percentage=0,
                run_time=datetime.now(), finished=None)
     run_task.delay(job_id, job_execution_id,
-                   _format_testcases(testcases), sync_case, executor)
+                   distribute_cases_by_order(testcases), sync_case, executor)
 
 
 @app.task
@@ -56,7 +58,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
             (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
 
         # 分配测试用例
-        distributions = _distribute_test_cases_to_node(
+        distributions = distribute_cases_to_node(
             enabled_nodes, all_test_cases)
 
         if plugin:
@@ -91,12 +93,13 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                 local_path = os.path.join(
                     settings.SCRIPTS_ROOT, str(job_execution_id))
                 remote_path = settings.TARGET_SCRIPTS_ROOT
+                selected_testcases = JobLog.objects.filter(id__in=test_cases)
                 # 将所选择的测试用例及相关模块对应脚本组装成pytest工程，并将组装好的pytest工程
-                wirte_pytest_project(local_path, test_cases, script)
+                build_pytest_project(local_path, selected_testcases, script)
                 # 启动各个执行节点的执行程序，开始执行并收集执行进展
                 async_script(node, local_path, remote_path)
-                execute_step_on_remote(os.path.join(settings.TARGET_SCRIPTS_ROOT,
-                                                    'main.py'), node[0], node[1])
+                execute_step_on_node(os.path.join(settings.TARGET_SCRIPTS_ROOT,
+                                                  'main.py'), node[0], node[1])
 
         # 所有任务完成后，更新任务状态和执行状态
         update_job(job_id, status=Status.SUCCESS.value,
@@ -113,77 +116,31 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 
 @app.task
-def run_testcase(node, remote_path=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
+@execute_testcase_wrapper
+def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
     step_ids = testcase[1]
     testcase_id = testcase[0]
-    total_pass, total_fail, total_block = 0, 0, 0
-    try:
-        status = Status.RUNNING.value
-        update_execution_case(testcase_id, status=status,
-                              run_time=datetime.now(), finished=None, executor=executor)
-        testcase_obj = JobLog.objects.filter(id=testcase_id).first()
-        testcase_obj = TestCase.objects.filter(
-            id=testcase_obj.testcase.id).first() if sync_case else testcase_obj
-        if (node and remote_path):
-            testcase_steps = testcase_obj.steps
-            if (policy == '0'):
-                # 并发执行
-                steps_results = chord([run_step.s(node, remote_path, params, step)
-                                    for step in testcase_steps])(process_results.s(testcase_id,testcase_steps))
-            else:
-                # 顺序执行
-                for i, step in enumerate(testcase_steps):
-                    if not step_ids or str(i+1) in step_ids:
-                        testcase_steps[i] = run_step(
-                            node, remote_path, params, step)
-                        # 测试步骤执行完毕后，立即回填执行结果
-                        step_result = testcase_steps[i].get('result')
-                        total_pass += step_result == Result.PASS.value
-                        total_fail += step_result == Result.FAIL.value
-                        total_block += step_result == Result.BLOCK.value
-
-        status = Status.FAILED.value if (total_fail > 0) else status
-        status = Status.BLOCK.value if (total_block > 0) else status
-        status = Status.SUCCESS.value if (
-            (total_fail + total_block) == 0) else status
-        if (status == Status.SUCCESS.value):
-            update_execution_case(
-                testcase_id, status=status, finished=datetime.now())
-        else:
-            update_execution_case(testcase_id, status=status,
-                                  finished=datetime.now(), analysis='0')
-    except:
-        update_execution_case(testcase_id, status=Status.BLOCK.value,
-                              detail=traceback.format_exc(), finished=datetime.now())
-
-@app.task
-def process_results(steps, testcase_id, testcase_steps):
-    # 处理每个步骤的结果
-    status = Status.RUNNING.value
-    total_pass, total_fail, total_block = 0, 0, 0
-    for step in steps:
-        step_index = step.get('id')
-        step_result = step.get('result')
-        testcase_steps[step_index-1] = step
-        total_pass += step_result == Result.PASS.value
-        total_fail += step_result == Result.FAIL.value
-        total_block += step_result == Result.BLOCK.value
-    status = Status.FAILED.value if (total_fail > 0) else status
-    status = Status.BLOCK.value if (total_block > 0) else status
-    status = Status.SUCCESS.value if (
-            (total_fail + total_block) == 0) else status
-    if (status == Status.SUCCESS.value):
-         update_execution_case(
-                testcase_id, status=status, finished=datetime.now())
+    update_execution_case(testcase_id, status=Status.RUNNING.value,
+                          run_time=datetime.now(), finished=None, executor=executor)
+    testcase_obj = get_testcase_object(testcase_id, sync_case)
+    if (node and script):
+        testcase_steps = testcase_obj.steps
+    if (policy == '0'):
+        # 并发执行
+        execute_steps_concurrent(
+            testcase_id, node, script, params, testcase_steps)
     else:
-         update_execution_case(testcase_id, status=status,finished=datetime.now(), analysis='0')
+        # 顺序执行
+        execute_steps_sequential(
+            testcase_id, node, script, params, testcase_steps, step_ids)
+
 
 @app.task
-def run_step(node, remote_path, params, step):
+def run_step(node, script, params, step):
     if (step.get('exp')):
         try:
             step['detail'] = ''
-            execute_step_on_remote(node, remote_path, params, step)
+            execute_step_on_node(node, script, params, step)
         except:
             step['result'] = Result.BLOCK.value
             step['detail'] = step['detail'] + traceback.format_exc()
@@ -192,106 +149,68 @@ def run_step(node, remote_path, params, step):
     return step
 
 
+def execute_steps_concurrent(testcase_id, node, script, params, steps):
+    """并发执行并更新执行结果"""
+    steps_tasks = [run_step.s(node, script, params, step)
+                   for step in steps]
+    callback = process_testcase_results.s(testcase_id, steps)
+    chord(steps_tasks)(callback)
+
+
+def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids):
+    """顺序执行并更新执行结果"""
+    pass_count, fail_count, block_count = 0, 0, 0
+    for i, step in enumerate(steps):
+        if not step_ids or str(i+1) in step_ids:
+            steps[i] = run_step(
+                node, script, params, step)
+            # 测试步骤执行完毕后，立即回填执行结果
+            step_result = steps[i].get('result')
+            pass_count += step_result == Result.PASS.value
+            fail_count += step_result == Result.FAIL.value
+            block_count += step_result == Result.BLOCK.value
+    update_status_based_on_results(
+        testcase_id, pass_count, fail_count, block_count)
+
+
+def update_status_based_on_results(testcase_id, pass_count, fail_count, block_count):
+    """根据结果​​计数确定最终状态并更新测试用例"""
+    if fail_count+block_count == 0:
+        status = Status.SUCCESS.value
+        update_execution_case(testcase_id, status=status,
+                              finished=datetime.now())
+    else:
+        if block_count > 0:
+            status = Status.BLOCK.value
+        else:
+            status = Status.SUCCESS.value
+            update_execution_case(testcase_id, status=status,
+                                  finished=datetime.now(), analysis='0')
+
+
 @app.task
 def async_script(node, local_path, remote_path):
-    # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f'rsync -avz .{local_path} {
-        node[1]}@{node[0]}:{remote_path}'
-    subprocess.run(rsync_command, shell=True)
-
-
-def ensure_directory(path):
-    if not os.path.exists(path):
-        os.makedirs(path)
-
-
-def write_script_to_file(filename, content):
-    with open(filename, 'w') as file:
-        file.write(content)
-
-
-def get_full_path_for_module(module):
-    path = []
-    current_module = module
-    while current_module:
-        path.append(current_module.name)
-        current_module = current_module.parent
-    return os.path.join(*reversed(path))
+    """使用 rsync 将目录同步复制到远程位置"""
+    # 安全地构建命令
+    rsync_command = [
+        'rsync', '-avz', f'./{local_path}',
+        f'{node[1]}@{node[0]}:{remote_path}'
+    ]
+    # 不使用 shell=True 安全地执行 rsync 命令
+    subprocess.run(rsync_command, check=True)
 
 
 @app.task
-def async_script(node, local_path, remote_path):
-    # 将组装好的pytest工程，移动至目标执行节点
-    rsync_command = f'rsync -avz .{local_path} {
-        node[1]}@{node[0]}:{remote_path}'
-    subprocess.run(rsync_command, shell=True)
-
-def execute_step_on_remote(node, remote_path, params, step):
-    # 启动执行节点的执行程序，开始执行并收集执行进展
-    command = f'ssh {
-        node[1]}@{node[0]} "python3 {remote_path} {params} {step}"'
-    subprocess.run(command, shell=True)
-
-
-def wirte_pytest_project(local_path, test_cases, main_script):
-
-    testcases = JobLog.objects.filter(id__in=test_cases)
-    for testcase in testcases:
-        # 获取父级产品和模块
-        product = testcase.product
-        module = testcase.module
-
-        # 创建产品、模块和测试用例的路径
-        product_path = os.path.join(local_path, product.name)
-        module_path = os.path.join(
-            product_path, get_full_path_for_module(module))
-
-        # 确保目录存在
-        ensure_directory(product_path)
-        ensure_directory(module_path)
-
-        # 写入各自的.py文件
-        write_script_to_file(os.path.join(
-            product_path, "conftest.py"), 'aaa' or "# Empty script\n")
-        write_script_to_file(os.path.join(
-            product_path, "main.py"), main_script or "# Empty script\n")
-        write_script_to_file(os.path.join(
-            module_path, "conftest.py"), module.script or "# Empty script\n")
-        write_script_to_file(os.path.join(
-            module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
-
-
-def _format_testcases(testcases):
-    """初始化待执行用例"""
-    result_dict = defaultdict(list)
-    for testcase in testcases:
-        key, *values = testcase.split('_')
-        result_dict[key].extend(values)
-    return [(key, values) for key, values in result_dict.items()]
-
-
-def _distribute_test_cases_to_node(nodes, test_cases):
-    """  
-    使用轮询策略将测试用例分配给主机  
-
-    :param nodes: 节点列表，包含地址、用户名、密码等信息  
-    :param test_cases: 待执行的自动化测试用例列表  
-    :return: 一个字典，其中键是包含主机信息的元组，值是一个分配给该主机的测试用例列表  
-    """
-    # 初始化一个字典来存储结果
-    result = {(host['address'], host['username'], host['password']): []
-              for host in nodes}
-
-    # 使用轮询策略分配测试用例
-    for i, test_case in enumerate(test_cases):
-        # 计算当前应该分配到哪台主机
-        host_index = i % len(nodes)
-        # 获取主机信息
-        host_info = (nodes[host_index]['address'],
-                     nodes[host_index]['username'],
-                     nodes[host_index]['password'])
-        # 将测试用例添加到对应主机的列表中
-        result[host_info].append(test_case)
-
-    return result
+def process_testcase_results(steps, testcase_id, testcase_steps):
+    # 处理每个步骤的结果
+    pass_count, fail_count, block_count = 0, 0, 0
+    for step in steps:
+        step_index = step.get('id')
+        step_result = step.get('result')
+        testcase_steps[step_index-1] = step
+        pass_count += step_result == Result.PASS.value
+        fail_count += step_result == Result.FAIL.value
+        block_count += step_result == Result.BLOCK.value
+    update_status_based_on_results(
+        testcase_id, pass_count, fail_count, block_count)
 
