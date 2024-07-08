@@ -1,5 +1,6 @@
 from datetime import datetime
 from application.celery import app
+from django.db import transaction
 from apps.tms.job.results import *
 from apps.tms.job.initialize import Initialize
 from apps.tms.models import Job, JobExecution, JobLog, TestCase
@@ -63,3 +64,27 @@ def update_execution(job_execution_id: str, **kwargs):
 def update_execution_case(testcase_id, **kwargs):
     """更新任务执行用例"""
     JobLog.objects.filter(id=testcase_id).update(**kwargs)
+
+
+@app.task(ignore_result=True)
+def update_execution_step(testcase_id, index, step):
+    """更新任务执行用例"""
+    try:
+        # 使用事务确保数据一致性
+        with transaction.atomic():
+            job_log = JobLog.objects.select_for_update().filter(id=testcase_id).first()
+            if job_log:
+                steps = job_log.steps
+                # 确定索引有效且在列表长度内
+                if index < len(steps):
+                    steps[index] = step
+                    job_log.steps = steps
+                    job_log.save()  # 更新记录
+                else:
+                    print(f"Index {index} out of range for testcase {
+                          testcase_id}")
+            else:
+                print(f"No JobLog found with id {testcase_id}")
+
+    except Exception as e:
+        print(f"Error updating execution step: {e}")
