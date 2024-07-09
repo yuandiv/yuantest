@@ -4,10 +4,15 @@ import traceback
 
 def execute_task_wrapper(task_func):
     """装饰器用于处理错误并适当更新任务状态"""
-    def wrapper(job_id, job_execution_id=None, test_cases=None, sync_case=False, executor=None):
+    def wrapper(*args, **kwargs):
         try:
-            return task_func(job_id, job_execution_id, test_cases, sync_case, executor)
+            return task_func(*args, **kwargs)
         except Exception as e:
+            job_id = kwargs.get('job_id',None)
+            job_execution_id = kwargs.get('job_execution_id',None)
+            test_cases = kwargs.get('test_cases',None)
+            sync_case = kwargs.get('sync_case',None)
+            executor = kwargs.get('executor',None)
             update_job(job_id, status=Status.BLOCK.value, percentage=100,
                        detail=traceback.format_exc(), finished=datetime.now())
             if job_execution_id is not None:
@@ -33,20 +38,14 @@ def execute_testcase_wrapper(testcase_func):
 
 def execute_step_wrapper(step_func):
     """装饰器用于处理错误并适当更新步骤状态"""
-    def wrapper(node, script, params, step):
-        if (step.get('exp')):
-            try:
-                return step_func(node, script, params, step)
-            except Exception as e:
-                # 捕获异常并更新步骤结果与详情
-                step['result'] = Result.BLOCK.value
-                if 'detail' not in step:
-                    step['detail'] = ''
-                step['detail'] += str(e) + "\n" + traceback.format_exc()
-        else:
+    def wrapper(*args, **kwargs):
+        try:
+            return step_func(*args, **kwargs)
+        except Exception as e:
             step['result'] = Result.BLOCK.value
-            step['detail'] += '期望值为空！'
-        return step
+            if 'detail' not in step:
+                step['detail'] = ''
+            step['detail'] += str(e) + "\n" + traceback.format_exc()
     return wrapper
 
 

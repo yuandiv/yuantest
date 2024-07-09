@@ -19,8 +19,8 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(job_id, job_execution.id, [
-            (testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
+        run_task(job_id,job_execution.id, [
+            (str(testcase.id), []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
 def stop(job_id):
@@ -73,10 +73,11 @@ def execute_with_plugin(job, job_execution_id, distributions, total_cases, execu
                                  for node, cases in distributions.items()).apply_async()
     while not async_script_results.ready():
         sleep(2)
-
+    executor = executor if executor else job.executor
+    print(distributions)
     testcases_results = group(
         run_testcase.s(node, remote_path, testcase,
-                       executor if executor else job.executor, job.params, sync_case, job.policy)
+                       executor, job.params, sync_case, job.policy)
         for node, node_testcases in distributions.items()
         for testcase in node_testcases
     ).apply_async()
@@ -109,28 +110,35 @@ def execute_without_plugin(job_execution_id, distributions, script):
 @app.task
 @execute_testcase_wrapper
 def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
-    step_ids = testcase[1]
     testcase_id = testcase[0]
+    teststeps_ids = testcase[1]
+    print(testcase_id)
     update_execution_case(testcase_id, status=Status.RUNNING.value,
                           run_time=datetime.now(), finished=None, executor=executor)
     testcase_obj = get_testcase_object(testcase_id, sync_case)
     if (node and script):
-        testcase_steps = testcase_obj.steps
+        teststeps = testcase_obj.steps
     if (policy == '0'):
         # 并发执行
         execute_steps_concurrent(
-            testcase_id, node, script, params, testcase_steps)
+            testcase_id, node, script, params, teststeps)
     else:
         # 顺序执行
         execute_steps_sequential(
-            testcase_id, node, script, params, testcase_steps, step_ids)
+            testcase_id, node, script, params, teststeps, teststeps_ids)
 
 
 @app.task
 @execute_step_wrapper
 def run_step(node, script, params, step):
-    return execute_step_on_node(node, script, params, step)
-
+    if 'exp' in step and step.get('exp'):
+        return execute_step_on_node(node, script, params, step)
+    else:
+        step['result'] = Result.BLOCK.value
+        if 'detail' not in step:
+            step['detail'] = ''
+        step['detail'] += '期望值为空！'
+    return step
 
 def execute_steps_concurrent(testcase_id, node, script, params, steps):
     """并发执行并更新执行结果"""
@@ -158,6 +166,8 @@ def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids)
 
 def update_status_based_on_results(testcase_id, pass_count, fail_count, block_count):
     """根据结果​​计数确定最终状态并更新测试用例"""
+    print('*'*20)
+    print(testcase_id)
     if fail_count+block_count == 0:
         status = Status.SUCCESS.value
         update_execution_case(testcase_id, status=status,
