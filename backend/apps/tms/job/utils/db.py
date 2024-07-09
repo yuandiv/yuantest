@@ -1,9 +1,9 @@
 from datetime import datetime
 from application.celery import app
 from django.db import transaction
-from apps.tms.job.results import *
 from apps.tms.job.initialize import Initialize
 from apps.tms.models import Job, JobExecution, JobLog, TestCase
+from .results import *
 
 
 @app.task(ignore_result=True)
@@ -95,3 +95,10 @@ def get_testcase_object(testcase_id, sync_case):
     """根据sync_case标志检索正确的TestCase对象"""
     testcase_log = JobLog.objects.filter(id=testcase_id).first()
     return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
+
+
+@app.task(ignore_result=True)
+def finalize_execution(job_id, job_execution_id):
+    update_job(job_id, status=Status.SUCCESS.value, finished=datetime.now())
+    update_execution(job_execution_id,
+                     status=Status.SUCCESS.value, finished=datetime.now())

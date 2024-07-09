@@ -7,7 +7,7 @@ from django.http import FileResponse
 from apps.tms.models import Job, JobExecution, JobLog
 from apps.tms.job.serializers import *
 from apps.tms.job.filters import *
-from apps.tms.job.results import *
+from apps.tms.job.utils.results import *
 from apps.tms.job.resources import *
 from apps.tms import tasks
 

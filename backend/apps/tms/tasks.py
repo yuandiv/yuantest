@@ -6,7 +6,7 @@ from time import sleep
 from celery import signals, group, chord
 from datetime import datetime
 from apps.tms.job.utils.db import *
-from apps.tms.job.utils.wrapper import execute_testcase_wrapper
+from apps.tms.job.utils.wrapper import execute_task_wrapper, execute_testcase_wrapper, execute_step_wrapper
 from apps.tms.job.utils.node import execute_step_on_node
 from apps.tms.job.utils.distribute import distribute_cases_to_node, distribute_cases_by_order
 from apps.tms.job.utils.project import build_pytest_project
@@ -19,7 +19,8 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(job_id)
+        run_task.delay(job_id, job_execution.id, [
+            (testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
 def stop(job_id):
@@ -42,77 +43,67 @@ def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
 
 
 @app.task
+@execute_task_wrapper
 def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, executor=None):
-    try:
-        job = Job.objects.filter(id=job_id).first()
-        policy = job.policy
-        script = job.script
-        params = job.params
-        plugin = job.plugin
-        executor = executor if executor else job.executor
-        enabled_nodes = job.enabled_nodes
-        job_execution_id = job_execution_id if job_execution_id else job.jobexecution_set.filter(
-            job=job_id).first().id
-        # 执行用例信息
-        all_test_cases = test_cases if test_cases else [
-            (test_case.id, []) for test_case in JobLog.objects.filter(job_execution=job_execution_id)]
+    job = Job.objects.filter(id=job_id).first()
 
-        # 分配测试用例
-        distributions = distribute_cases_to_node(
-            enabled_nodes, all_test_cases)
+    # 分配测试用例
+    distributions = distribute_cases_to_node(
+        job.enabled_nodes, test_cases)
 
-        if plugin:
-            # 若存在插件，则按照插件逻辑执行
-            local_path = str(plugin)
-            remote_path = os.path.join(
-                settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
+    if not distributions:
+        return update_job(job_id, status=Status.BLOCK.value)
 
-            async_script_results = group(async_script.s(node, local_path, remote_path)
-                                         for node, cases in distributions.items()).apply_async()
-            while not async_script_results.ready():
-                sleep(2)
+    if job.plugin:
+        # 若存在插件，则按照插件逻辑执行
+        execute_with_plugin(job, job_execution_id, distributions,
+                            len(test_cases), executor, sync_case)
+    else:
+        # 若不存在插件，则默认按脚本形式执行
+        execute_without_plugin(job_execution_id, distributions, job.script)
+    # 所有任务完成后，更新任务状态和执行状态
+    finalize_execution(job_id, job_execution_id)
 
-            testcases_results = group(
-                run_testcase.s(node, remote_path, testcase,
-                               executor, params, sync_case, policy)
-                for node, node_testcases in distributions.items()
-                for testcase in node_testcases
-            ).apply_async()
 
-            while not testcases_results.ready():
-                sleep(2)
-                # 统计执行完成的用例个数
-                completed = sum(result.ready()
-                                for result in testcases_results.results)
-                # 更新任务进度
-                percentage = (completed/len(all_test_cases))*100
-                update_job(job_id, percentage=percentage)
-        else:
-            # 若不存在插件，则默认按脚本形式执行
-            for node, test_cases in distributions.items():
-                local_path = os.path.join(
-                    settings.SCRIPTS_ROOT, str(job_execution_id))
-                remote_path = settings.TARGET_SCRIPTS_ROOT
-                selected_testcases = JobLog.objects.filter(id__in=test_cases)
-                # 将所选择的测试用例及相关模块对应脚本组装成pytest工程，并将组装好的pytest工程
-                build_pytest_project(local_path, selected_testcases, script)
-                # 启动各个执行节点的执行程序，开始执行并收集执行进展
-                async_script(node, local_path, remote_path)
-                execute_step_on_node(os.path.join(settings.TARGET_SCRIPTS_ROOT,
-                                                  'main.py'), node[0], node[1])
+def execute_with_plugin(job, job_execution_id, distributions, total_cases, executor, sync_case):
+    remote_path = os.path.join(
+        settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
 
-        # 所有任务完成后，更新任务状态和执行状态
-        update_job(job_id, status=Status.SUCCESS.value,
-                   finished=datetime.now())
-        update_execution(job_execution_id,
-                         status=Status.SUCCESS.value, finished=datetime.now())
+    async_script_results = group(async_synchronize_directory.s(node, str(job.plugin), remote_path)
+                                 for node, cases in distributions.items()).apply_async()
+    while not async_script_results.ready():
+        sleep(2)
 
-    except Exception as e:
-        # 如果出现错误，更新任务状态为BLOCK，并记录错误详情
-        update_job(job_id, status=Status.BLOCK.value, percentage=100,
-                   detail=traceback.format_exc(), finished=datetime.now())
-        update_execution(job_execution_id,
-                         status=Status.BLOCK.value, finished=datetime.now())
+    testcases_results = group(
+        run_testcase.s(node, remote_path, testcase,
+                       executor if executor else job.executor, job.params, sync_case, job.policy)
+        for node, node_testcases in distributions.items()
+        for testcase in node_testcases
+    ).apply_async()
+
+    monitor_and_update_progress(testcases_results, job.id, total_cases)
+
+
+def monitor_and_update_progress(testcases_results, job_id, total_cases):
+    while not testcases_results.ready():
+        sleep(2)
+        # 统计执行完成的用例个数
+        completed = sum(result.ready()
+                        for result in testcases_results.results)
+        # 更新任务进度
+        percentage = (completed/total_cases)*100
+        update_job(job_id, percentage=percentage)
+
+
+def execute_without_plugin(job_execution_id, distributions, script):
+    for node, test_cases in distributions.items():
+        local_path = os.path.join(settings.SCRIPTS_ROOT, str(job_execution_id))
+        remote_path = settings.TARGET_SCRIPTS_ROOT
+        selected_testcases = JobLog.objects.filter(id__in=test_cases)
+        build_pytest_project(local_path, selected_testcases, script)
+        async_synchronize_directory(node, local_path, remote_path)
+        execute_step_on_node(os.path.join(
+            remote_path, 'main.py'), node[0], node[1])
 
 
 @app.task
@@ -136,17 +127,9 @@ def run_testcase(node, script=None, testcase=None, executor=None, params={}, syn
 
 
 @app.task
+@execute_step_wrapper
 def run_step(node, script, params, step):
-    if (step.get('exp')):
-        try:
-            step['detail'] = ''
-            execute_step_on_node(node, script, params, step)
-        except:
-            step['result'] = Result.BLOCK.value
-            step['detail'] = step['detail'] + traceback.format_exc()
-    else:
-        step['result'] = Result.BLOCK.value
-    return step
+    return execute_step_on_node(node, script, params, step)
 
 
 def execute_steps_concurrent(testcase_id, node, script, params, steps):
@@ -189,7 +172,7 @@ def update_status_based_on_results(testcase_id, pass_count, fail_count, block_co
 
 
 @app.task
-def async_script(node, local_path, remote_path):
+def async_synchronize_directory(node, local_path, remote_path):
     """使用 rsync 将目录同步复制到远程位置"""
     # 安全地构建命令
     rsync_command = [
@@ -213,4 +196,3 @@ def process_testcase_results(steps, testcase_id, testcase_steps):
         block_count += step_result == Result.BLOCK.value
     update_status_based_on_results(
         testcase_id, pass_count, fail_count, block_count)
-

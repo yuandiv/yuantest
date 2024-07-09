@@ -1,7 +1,7 @@
 from core.resources import CustomerModelResource
 from import_export.fields import Field
 from apps.tms.models import JobLog
-from apps.tms.job.results import *
+from apps.tms.job.utils.results import *
 
 
 class JobLogResources(CustomerModelResource):
