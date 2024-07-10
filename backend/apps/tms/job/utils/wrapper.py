@@ -30,6 +30,7 @@ def execute_testcase_wrapper(testcase_func):
         except Exception as e:
             testcase = kwargs.get('testcase', None)
             if testcase:
+                print(testcase[0])
                 update_execution_case(
                     testcase[0], status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
             raise  # Re-raise exception after handling
@@ -40,8 +41,9 @@ def execute_step_wrapper(step_func):
     """装饰器用于处理错误并适当更新步骤状态"""
     def wrapper(*args, **kwargs):
         try:
-            return step_func(*args, **kwargs)
+            step = step_func(*args, **kwargs)
         except Exception as e:
+            step = kwargs.get('step', None)
             step['result'] = Result.BLOCK.value
             if 'detail' not in step:
                 step['detail'] = ''

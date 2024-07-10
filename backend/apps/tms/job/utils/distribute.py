@@ -32,5 +32,5 @@ def distribute_cases_to_node(nodes, test_cases):
                      nodes[host_index]['password'])
         # 将测试用例添加到对应主机的列表中
         result[host_info].append(test_case)
-
+    print(f'result:{result}')
     return result

@@ -120,7 +120,7 @@ class JobPluginSerializer(CustomModelSerializer):
     url = serializers.SerializerMethodField(read_only=True)
 
     def get_url(self, instance):
-        return 'media/'+str(instance.url)
+        return 'media/'+str(instance.file)
 
     class Meta:
         model = JobPlugin
@@ -128,6 +128,6 @@ class JobPluginSerializer(CustomModelSerializer):
 
     def create(self, validated_data):
         validated_data['name'] = str(self.initial_data.get('file'))
-        validated_data['url'] = self.initial_data.get('file')
+        validated_data['file'] = self.initial_data.get('file')
         validated_data['size'] = self.initial_data.get('file').size
         return super().create(validated_data)
