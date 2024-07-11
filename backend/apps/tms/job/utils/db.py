@@ -78,8 +78,8 @@ def update_execution_step(execution_case_id, step):
                 index = step.get('id', None)
                 if (index):
                     # 确定索引有效且在列表长度内
-                    if index < len(steps):
-                        steps[index] = step
+                    if index <= len(steps):
+                        steps[index-1] = step
                         job_log.steps = steps
                         job_log.save()  # 更新记录
                     else:
@@ -94,6 +94,30 @@ def update_execution_step(execution_case_id, step):
     except Exception as e:
         print(f"Error updating execution step: {e}")
 
+@app.task(ignore_result=True)
+def update_joblog_status_from_result(execution_case_id):
+    """根据结果<200b><200b>计数确定最终状态并更新测试用例"""
+    analysis = None
+    pass_count, fail_count, block_count = 0, 0, 0
+    joblog = JobLog.objects.filter(id=execution_case_id).first()
+    for step in joblog.steps:
+        result = step.get('result')
+        pass_count += result == Result.PASS.value
+        fail_count += result == Result.FAIL.value
+        block_count += result == Result.BLOCK.value
+    if fail_count + block_count == 0:
+        status = Status.SUCCESS.value
+    else:
+        analysis = '0'
+        if block_count > 0:
+            status = Status.BLOCK.value
+        else:
+            status = Status.FAILED.value
+    update_execution_case(execution_case_id, status=status, finished=datetime.now(),analysis=analysis)
+    #joblog.status = status
+    #joblog.finished = datetime.now()
+    #joblog.analysis = analysis
+    #joblog.save()
 
 @app.task(ignore_result=True)
 def get_testcase_object(execution_case_id, sync_case):
