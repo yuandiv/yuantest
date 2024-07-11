@@ -1,4 +1,5 @@
 import os
+import ast
 import signal
 import traceback
 import subprocess
@@ -6,7 +7,6 @@ from time import sleep
 from celery import signals, group, chord
 from datetime import datetime
 from apps.tms.job.utils.db import *
-from apps.tms.job.utils.wrapper import execute_task_wrapper, execute_testcase_wrapper, execute_step_wrapper
 from apps.tms.job.utils.node import execute_step_on_node
 from apps.tms.job.utils.distribute import distribute_cases_to_node, distribute_cases_by_order
 from apps.tms.job.utils.project import build_pytest_project
@@ -19,7 +19,8 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(job_id, job_execution.id, [(testcase.id, []) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
+        run_task.delay(job_id, job_execution.id, [(testcase.id, [
+        ]) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
 def stop(job_id):
@@ -42,28 +43,36 @@ def retry(job_id, job_execution_id, testcases, sync_case=False, executor=None):
 
 
 @app.task
-@execute_task_wrapper
 def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, executor=None):
-    job = Job.objects.filter(id=job_id).first()
+    try:
+        job = Job.objects.filter(id=job_id).first()
 
-    # 分配测试用例
-    distributions = distribute_cases_to_node(
-        job.enabled_nodes, test_cases)
-    
-    if not distributions:
-        return update_job(job_id, status=Status.BLOCK.value)
+        # 分配测试用例
+        distributions = distribute_cases_to_node(
+            job.enabled_nodes, test_cases)
 
-    if job.plugin:
-        # 若存在插件，则按照插件逻辑执行
-        execute_with_plugin(job, job_execution_id, distributions,
-                            len(test_cases), executor, sync_case)
-    else:
-        # 若不存在插件，则默认按脚本形式执行
-        execute_without_plugin(job_execution_id, distributions, job.script)
-    # 所有任务完成后，更新任务状态和执行状态
-    finalize_execution(job_id, job_execution_id)
+        if not distributions:
+            return update_job(job_id, status=Status.BLOCK.value)
+
+        if job.plugin:
+            # 若存在插件，则按照插件逻辑执行
+            execute_with_plugin(job, job_execution_id, distributions,
+                                len(test_cases), executor, sync_case)
+        else:
+            # 若不存在插件，则默认按脚本形式执行
+            execute_without_plugin(job_execution_id, distributions, job.script)
+        # 所有任务完成后，更新任务状态和执行状态
+        finalize_execution(job_id, job_execution_id)
+    except Exception as e:
+        update_job(job_id, status=Status.BLOCK.value, percentage=100,
+                   detail=traceback.format_exc(), finished=datetime.now())
+        if job_execution_id is not None:
+            update_execution(job_execution_id,
+                             status=Status.BLOCK.value, finished=datetime.now())
+        raise  # Re-throw the exception after handling for further logging or debugging
 
 
+@app.task
 def execute_with_plugin(job, job_execution_id, distributions, total_cases, executor, sync_case):
     remote_path = os.path.join(
         settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
@@ -83,6 +92,7 @@ def execute_with_plugin(job, job_execution_id, distributions, total_cases, execu
     monitor_and_update_progress(testcases_results, job.id, total_cases)
 
 
+@app.task
 def monitor_and_update_progress(testcases_results, job_id, total_cases):
     while not testcases_results.ready():
         sleep(2)
@@ -94,6 +104,7 @@ def monitor_and_update_progress(testcases_results, job_id, total_cases):
         update_job(job_id, percentage=percentage)
 
 
+@app.task
 def execute_without_plugin(job_execution_id, distributions, script):
     for node, test_cases in distributions.items():
         local_path = os.path.join(settings.SCRIPTS_ROOT, str(job_execution_id))
@@ -106,26 +117,36 @@ def execute_without_plugin(job_execution_id, distributions, script):
 
 
 @app.task
-@execute_testcase_wrapper
 def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
-    testcase_id = testcase[0]
-    teststeps_ids = testcase[1]
-    update_execution_case(testcase_id, status=Status.RUNNING.value,
-                          run_time=datetime.now(), finished=None, executor=executor)
-    if (node and script):
-        teststeps = get_testcase_object(testcase_id, sync_case).steps
-        if (policy == '0'):
-            # 并发执行
-            execute_steps_concurrent(testcase_id, node, script, params, teststeps)
-        else:
-            # 顺序执行
-            execute_steps_sequential(testcase_id, node, script, params, teststeps, teststeps_ids)
+    try:
+        testcase_id = testcase[0]
+        teststeps_ids = testcase[1]
+        update_execution_case(testcase_id, status=Status.RUNNING.value,
+                              run_time=datetime.now(), finished=None, executor=executor)
+        if (node and script):
+            teststeps = get_testcase_object(testcase_id, sync_case).steps
+            if (policy == '0'):
+                # 并发执行
+                execute_steps_concurrent(
+                    testcase_id, node, script, params, teststeps)
+            else:
+                # 顺序执行
+                execute_steps_sequential(
+                    testcase_id, node, script, params, teststeps, teststeps_ids)
+    except Exception as e:
+        if testcase:
+            update_execution_case(
+                testcase[0], status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
+        raise  # Re-raise exception after handling
+
 
 @app.task
 def run_step(node, script, params, step):
     if 'exp' in step and step.get('exp'):
         try:
-            step['actual'] = execute_step_on_node(node, script, params, step)
+            step = execute_step_on_node(
+                node, script, params, step)
+            step = ast.literal_eval(step)
         except Exception as e:
             step['result'] = Result.BLOCK.value
             if 'detail' not in step:
@@ -138,6 +159,8 @@ def run_step(node, script, params, step):
         step['detail'] += '期望值为空！'
     return step
 
+
+@app.task
 def execute_steps_concurrent(testcase_id, node, script, params, steps):
     """并发执行并更新执行结果"""
     steps_tasks = [run_step.s(node, script, params, step)
@@ -146,6 +169,7 @@ def execute_steps_concurrent(testcase_id, node, script, params, steps):
     chord(steps_tasks)(callback)
 
 
+@app.task
 def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids):
     """顺序执行并更新执行结果"""
     pass_count, fail_count, block_count = 0, 0, 0
@@ -162,6 +186,7 @@ def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids)
         testcase_id, pass_count, fail_count, block_count)
 
 
+@app.task
 def update_status_based_on_results(testcase_id, pass_count, fail_count, block_count):
     """根据结果​​计数确定最终状态并更新测试用例"""
     if fail_count+block_count == 0:
@@ -202,3 +227,4 @@ def process_testcase_results(steps, testcase_id, testcase_steps):
         block_count += step_result == Result.BLOCK.value
     update_status_based_on_results(
         testcase_id, pass_count, fail_count, block_count)
+

@@ -1,5 +1,7 @@
+import json
 import subprocess
-from .wrapper import handle_execute_commnad_remotely
+from fabric import Connection
+from .wrapper import *
 
 
 @handle_execute_commnad_remotely
@@ -13,7 +15,6 @@ def execute_command_on_node(node, command):
     ssh_command = f'ssh {node[1]}@{node[0]} "{command}"'
     subprocess.run(ssh_command, shell=True, check=True)
 
-
 def execute_step_on_node(node, script, params=None, step=None):
     """使用python方式执行测试步骤
 
@@ -23,6 +24,12 @@ def execute_step_on_node(node, script, params=None, step=None):
         params (json, optional): 执行参数. Defaults to None.
         step (list, optional): 执行步骤. Defaults to None.
     """
-    # 启动执行节点的执行程序，开始执行并收集执行进展
-    command = f'python3 {script} {params} {step}'
-    execute_command_on_node(node, command)
+    print("="*80)
+    #print(type())
+    #step = json.dumps(step)
+    #print(params)
+    #print(step)
+    command = f'python3 {script} -p {params} -s "{step}"'
+    print(command)
+    result = Connection(node[0], user=node[1]).run(command, hide=True)
+    return result.stdout.strip()
