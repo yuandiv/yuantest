@@ -93,18 +93,6 @@ def execute_with_plugin(job, job_execution_id, distributions, total_cases, execu
 
 
 @app.task
-def monitor_and_update_progress(testcases_results, job_id, total_cases):
-    while not testcases_results.ready():
-        sleep(2)
-        # 统计执行完成的用例个数
-        completed = sum(result.ready()
-                        for result in testcases_results.results)
-        # 更新任务进度
-        percentage = (completed/total_cases)*100
-        update_job(job_id, percentage=percentage)
-
-
-@app.task
 def execute_without_plugin(job_execution_id, distributions, script):
     for node, test_cases in distributions.items():
         local_path = os.path.join(settings.SCRIPTS_ROOT, str(job_execution_id))
@@ -118,30 +106,30 @@ def execute_without_plugin(job_execution_id, distributions, script):
 
 @app.task
 def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
+    execution_case_id = testcase[0]
+    execution_case_steps_ids = testcase[1]
     try:
-        testcase_id = testcase[0]
-        teststeps_ids = testcase[1]
-        update_execution_case(testcase_id, status=Status.RUNNING.value,
+        update_execution_case(execution_case_id, status=Status.RUNNING.value,
                               run_time=datetime.now(), finished=None, executor=executor)
         if (node and script):
-            teststeps = get_testcase_object(testcase_id, sync_case).steps
+            teststeps = get_testcase_object(execution_case_id, sync_case).steps
             if (policy == '0'):
                 # 并发执行
                 execute_steps_concurrent(
-                    testcase_id, node, script, params, teststeps)
+                    execution_case_id, node, script, params, teststeps)
             else:
                 # 顺序执行
                 execute_steps_sequential(
-                    testcase_id, node, script, params, teststeps, teststeps_ids)
+                    execution_case_id, node, script, params, teststeps, execution_case_steps_ids)
     except Exception as e:
         if testcase:
             update_execution_case(
-                testcase[0], status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
+                execution_case_id, status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
         raise  # Re-raise exception after handling
 
 
 @app.task
-def run_step(node, script, params, step):
+def run_step(execution_case_id, node, script, params, step):
     if 'exp' in step and step.get('exp'):
         try:
             step = execute_step_on_node(
@@ -157,48 +145,47 @@ def run_step(node, script, params, step):
         if 'detail' not in step:
             step['detail'] = ''
         step['detail'] += '期望值为空！'
-    return step
+    update_execution_step(execution_case_id, step)
 
 
 @app.task
-def execute_steps_concurrent(testcase_id, node, script, params, steps):
+def execute_steps_concurrent(execution_case_id, node, script, params, steps):
     """并发执行并更新执行结果"""
-    steps_tasks = [run_step.s(node, script, params, step)
+    steps_tasks = [run_step.s(execution_case_id, node, script, params, step)
                    for step in steps]
-    callback = process_testcase_results.s(testcase_id, steps)
+    callback = process_testcase_results.s(execution_case_id, steps)
     chord(steps_tasks)(callback)
 
 
 @app.task
-def execute_steps_sequential(testcase_id, node, script, params, steps, step_ids):
+def execute_steps_sequential(execution_case_id, node, script, params, steps, step_ids):
     """顺序执行并更新执行结果"""
     pass_count, fail_count, block_count = 0, 0, 0
     for i, step in enumerate(steps):
         if not step_ids or str(i+1) in step_ids:
-            steps[i] = run_step(
-                node, script, params, step)
+            steps[i] = run_step(execution_case_id, node, script, params, step)
             # 测试步骤执行完毕后，立即回填执行结果
             step_result = steps[i].get('result')
             pass_count += step_result == Result.PASS.value
             fail_count += step_result == Result.FAIL.value
             block_count += step_result == Result.BLOCK.value
     update_status_based_on_results(
-        testcase_id, pass_count, fail_count, block_count)
+        execution_case_id, pass_count, fail_count, block_count)
 
 
 @app.task
-def update_status_based_on_results(testcase_id, pass_count, fail_count, block_count):
+def update_status_based_on_results(execution_case_id, pass_count, fail_count, block_count):
     """根据结果​​计数确定最终状态并更新测试用例"""
     if fail_count+block_count == 0:
         status = Status.SUCCESS.value
-        update_execution_case(testcase_id, status=status,
+        update_execution_case(execution_case_id, status=status,
                               finished=datetime.now())
     else:
         if block_count > 0:
             status = Status.BLOCK.value
         else:
             status = Status.SUCCESS.value
-            update_execution_case(testcase_id, status=status,
+            update_execution_case(execution_case_id, status=status,
                                   finished=datetime.now(), analysis='0')
 
 
@@ -215,7 +202,19 @@ def async_synchronize_directory(node, local_path, remote_path):
 
 
 @app.task
-def process_testcase_results(steps, testcase_id, testcase_steps):
+def monitor_and_update_progress(testcases_results, job_id, total_cases):
+    while not testcases_results.ready():
+        sleep(2)
+        # 统计执行完成的用例个数
+        completed = sum(result.ready()
+                        for result in testcases_results.results)
+        # 更新任务进度
+        percentage = (completed/total_cases)*100
+        update_job(job_id, percentage=percentage)
+
+
+@app.task
+def process_testcase_results(steps, execution_case_id, testcase_steps):
     # 处理每个步骤的结果
     pass_count, fail_count, block_count = 0, 0, 0
     for step in steps:
@@ -226,5 +225,4 @@ def process_testcase_results(steps, testcase_id, testcase_steps):
         fail_count += step_result == Result.FAIL.value
         block_count += step_result == Result.BLOCK.value
     update_status_based_on_results(
-        testcase_id, pass_count, fail_count, block_count)
-
+        execution_case_id, pass_count, fail_count, block_count)

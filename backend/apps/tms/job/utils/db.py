@@ -61,39 +61,44 @@ def update_execution(job_execution_id: str, **kwargs):
 
 
 @app.task(ignore_result=True)
-def update_execution_case(testcase_id, **kwargs):
+def update_execution_case(execution_case_id, **kwargs):
     """更新任务执行用例"""
-    JobLog.objects.filter(id=testcase_id).update(**kwargs)
+    JobLog.objects.filter(id=execution_case_id).update(**kwargs)
 
 
 @app.task(ignore_result=True)
-def update_execution_step(testcase_id, index, step):
+def update_execution_step(execution_case_id, step):
     """更新任务执行用例"""
     try:
         # 使用事务确保数据一致性
         with transaction.atomic():
-            job_log = JobLog.objects.select_for_update().filter(id=testcase_id).first()
+            job_log = JobLog.objects.select_for_update().filter(id=execution_case_id).first()
             if job_log:
                 steps = job_log.steps
-                # 确定索引有效且在列表长度内
-                if index < len(steps):
-                    steps[index] = step
-                    job_log.steps = steps
-                    job_log.save()  # 更新记录
+                index = step.get('id', None)
+                if (index):
+                    # 确定索引有效且在列表长度内
+                    if index < len(steps):
+                        steps[index] = step
+                        job_log.steps = steps
+                        job_log.save()  # 更新记录
+                    else:
+                        print(f"Index {index} out of range for running testcase {
+                            execution_case_id}")
                 else:
-                    print(f"Index {index} out of range for testcase {
-                          testcase_id}")
+                    print(f"Error updating execution step '{step}' in JobLog '{
+                          execution_case_id}'")
             else:
-                print(f"No JobLog found with id {testcase_id}")
+                print(f"No JobLog found with id {execution_case_id}")
 
     except Exception as e:
         print(f"Error updating execution step: {e}")
 
 
 @app.task(ignore_result=True)
-def get_testcase_object(testcase_id, sync_case):
+def get_testcase_object(execution_case_id, sync_case):
     """根据sync_case标志检索正确的TestCase对象"""
-    testcase_log = JobLog.objects.filter(id=testcase_id).first()
+    testcase_log = JobLog.objects.filter(id=execution_case_id).first()
     return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
 
 
