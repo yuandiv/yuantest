@@ -106,29 +106,29 @@ def execute_without_plugin(job_execution_id, distributions, script):
 
 @app.task
 def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
-    execution_case_id = testcase[0]
+    joblog_id = testcase[0]
     try:
-        update_execution_case(execution_case_id, status=Status.RUNNING.value,
+        update_execution_case(joblog_id, status=Status.RUNNING.value,
                               run_time=datetime.now(), finished=None, executor=executor)
         if (node and script):
-            teststeps = get_testcase_object(execution_case_id, sync_case).steps
+            teststeps = get_testcase_object(joblog_id, sync_case).steps
             if (policy == '0'):
                 # 并发执行
                 execute_steps_concurrent(
-                    execution_case_id, node, script, params, teststeps)
+                    joblog_id, node, script, params, teststeps)
             else:
                 # 顺序执行
                 execute_steps_sequential(
-                    execution_case_id, node, script, params, teststeps)
+                    joblog_id, node, script, params, teststeps)
     except Exception as e:
         if testcase:
             update_execution_case(
-                execution_case_id, status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
+                joblog_id, status=Status.BLOCK.value, detail=traceback.format_exc(), finished=datetime.now())
         raise  # Re-raise exception after handling
 
 
 @app.task
-def run_step(execution_case_id, node, script, params, step):
+def run_step(joblog_id, node, script, params, step):
     if 'exp' in step and step.get('exp'):
         try:
             step = execute_step_on_node(
@@ -144,42 +144,29 @@ def run_step(execution_case_id, node, script, params, step):
         if 'detail' not in step:
             step['detail'] = ''
         step['detail'] += '期望值为空！'
-    update_execution_step(execution_case_id, step)
+    update_execution_step(joblog_id, step)
 
 
 @app.task
-def execute_steps_concurrent(execution_case_id, node, script, params, steps):
+def execute_steps_concurrent(joblog_id, node, script, params, steps):
     """并发执行并更新执行结果"""
-    steps_tasks = group(run_step.s(execution_case_id, node, script, params, step)
-                   for step in steps).apply_async()
-    while not steps_tasks.ready():
-        sleep(2)
-    update_joblog_status_from_result(execution_case_id)
-   # callback = process_testcase_results.s(execution_case_id, steps)
-   # chord(steps_tasks)(callback)
+    step_group = group(run_step.s(joblog_id, node, script, params, step)
+                       for step in steps)
+    callback = ignore_results_and_update_status.s(joblog_id)
+    chord(step_group)(callback)
 
 
 @app.task
-def execute_steps_sequential(execution_case_id, node, script, params, steps):
+def execute_steps_sequential(joblog_id, node, script, params, steps):
     """顺序执行并更新执行结果"""
     for i, step in enumerate(steps):
-        run_step(execution_case_id, node, script, params, step)
-    update_joblog_status_from_result(execution_case_id)
+        run_step(joblog_id, node, script, params, step)
+    update_joblog_status_from_result(joblog_id)
 
-#@app.task
-#def update_status_based_on_results(execution_case_id, pass_count, fail_count, block_count):
-#    """根据结果​​计数确定最终状态并更新测试用例"""
-#    if fail_count+block_count == 0:
-#        status = Status.SUCCESS.value
-#        update_execution_case(execution_case_id, status=status,
-#                              finished=datetime.now())
-#    else:
-#        if block_count > 0:
-#            status = Status.BLOCK.value
-#        else:
-#            status = Status.FAILED.value
-#        update_execution_case(execution_case_id, status=status,
-#                                  finished=datetime.now(), analysis='0')
+
+@app.task
+def ignore_results_and_update_status(_, joblog_id):
+    return update_joblog_status_from_result(joblog_id)
 
 
 @app.task
@@ -205,31 +192,3 @@ def monitor_and_update_progress(testcases_results, job_id, total_cases):
         percentage = (completed/total_cases)*100
         update_job(job_id, percentage=percentage)
 
-
-#@app.task
-#def update_joblog_result(execution_case_id):
-#    """根据结果<200b><200b>计数确定最终状态并更新测试用例"""
-#    analysis = '1'
-#    pass_count, fail_count, block_count = 0, 0, 0
-#    joblog = JobLog.objects.select_for_update().filter(id=execution_case_id).first()
-#    for step in joblog.steps:
-#        result = step.get('result')
-#        pass_count += result == Result.PASS.value
-#        fail_count += result == Result.FAIL.value
-#        block_count += result == Result.BLOCK.value
-#    if fail_count + block_count == 0:
-#        status = Status.SUCCESS.value
-#    else:
-#        analysis = '0'
-#        if block_count > 0:
-#            status = Status.BLOCK.value
-#        else:
-#            status = Status.FAILED.value
-#    joblog.status = status
-#    joblog.finished = datetime.now()
-#    joblog.analysis = analysis
-#    joblog.save()
-    #update_execution_case(execution_case_id, status, datetime.now(), analysis)
-    
-    #update_status_based_on_results(
-    #    execution_case_id, pass_count, fail_count, block_count)

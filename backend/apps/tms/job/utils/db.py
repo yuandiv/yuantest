@@ -61,18 +61,18 @@ def update_execution(job_execution_id: str, **kwargs):
 
 
 @app.task(ignore_result=True)
-def update_execution_case(execution_case_id, **kwargs):
+def update_execution_case(joblog_id, **kwargs):
     """更新任务执行用例"""
-    JobLog.objects.filter(id=execution_case_id).update(**kwargs)
+    JobLog.objects.filter(id=joblog_id).update(**kwargs)
 
 
 @app.task(ignore_result=True)
-def update_execution_step(execution_case_id, step):
+def update_execution_step(joblog_id, step):
     """更新任务执行用例"""
     try:
         # 使用事务确保数据一致性
         with transaction.atomic():
-            job_log = JobLog.objects.select_for_update().filter(id=execution_case_id).first()
+            job_log = JobLog.objects.select_for_update().filter(id=joblog_id).first()
             if job_log:
                 steps = job_log.steps
                 index = step.get('id', None)
@@ -83,46 +83,55 @@ def update_execution_step(execution_case_id, step):
                         job_log.steps = steps
                         job_log.save()  # 更新记录
                     else:
-                        print(f"Index {index} out of range for running testcase {
-                            execution_case_id}")
+                        print(f"Index {index} out of range for joblog {
+                            joblog_id}")
                 else:
-                    print(f"Error updating execution step '{step}' in JobLog '{
-                          execution_case_id}'")
+                    print(f"step id is None '{step}'")
             else:
-                print(f"No JobLog found with id {execution_case_id}")
+                print(f"No joblog found with id {joblog_id}")
 
     except Exception as e:
         print(f"Error updating execution step: {e}")
 
-@app.task(ignore_result=True)
-def update_joblog_status_from_result(execution_case_id):
-    """根据结果<200b><200b>计数确定最终状态并更新测试用例"""
-    analysis = None
-    pass_count, fail_count, block_count = 0, 0, 0
-    joblog = JobLog.objects.filter(id=execution_case_id).first()
-    for step in joblog.steps:
-        result = step.get('result')
-        pass_count += result == Result.PASS.value
-        fail_count += result == Result.FAIL.value
-        block_count += result == Result.BLOCK.value
-    if fail_count + block_count == 0:
-        status = Status.SUCCESS.value
-    else:
-        analysis = '0'
-        if block_count > 0:
-            status = Status.BLOCK.value
-        else:
-            status = Status.FAILED.value
-    update_execution_case(execution_case_id, status=status, finished=datetime.now(),analysis=analysis)
-    #joblog.status = status
-    #joblog.finished = datetime.now()
-    #joblog.analysis = analysis
-    #joblog.save()
 
 @app.task(ignore_result=True)
-def get_testcase_object(execution_case_id, sync_case):
+def update_joblog_status_from_result(joblog_id):
+    """根据结果计数确定最终状态并更新测试用例"""
+    try:
+        # 使用事务确保数据一致性
+        with transaction.atomic():
+            analysis = None
+            pass_count, fail_count, block_count = 0, 0, 0
+            job_log = JobLog.objects.select_for_update().filter(id=joblog_id).first()
+            if job_log:
+                for step in job_log.steps:
+                    result = step.get('result')
+                    pass_count += result == Result.PASS.value
+                    fail_count += result == Result.FAIL.value
+                    block_count += result == Result.BLOCK.value
+                if fail_count + block_count == 0:
+                    status = Status.SUCCESS.value
+                else:
+                    analysis = '0'
+                    if block_count > 0:
+                        status = Status.BLOCK.value
+                    else:
+                        status = Status.FAILED.value
+                job_log.status = status
+                job_log.finished = datetime.now()
+                job_log.analysis = analysis
+                job_log.save()
+            else:
+                print(f"No joblog found with id {joblog_id}")
+
+    except Exception as e:
+        print(f"Error updating joblog status from results: {e}")
+
+
+@app.task(ignore_result=True)
+def get_testcase_object(joblog_id, sync_case):
     """根据sync_case标志检索正确的TestCase对象"""
-    testcase_log = JobLog.objects.filter(id=execution_case_id).first()
+    testcase_log = JobLog.objects.filter(id=joblog_id).first()
     return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
 
 
@@ -131,3 +140,4 @@ def finalize_execution(job_id, job_execution_id):
     update_job(job_id, status=Status.SUCCESS.value, finished=datetime.now())
     update_execution(job_execution_id,
                      status=Status.SUCCESS.value, finished=datetime.now())
+
