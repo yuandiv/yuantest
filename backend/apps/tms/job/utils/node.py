@@ -15,21 +15,22 @@ def execute_command_on_node(node, command):
     ssh_command = f'ssh {node[1]}@{node[0]} "{command}"'
     subprocess.run(ssh_command, shell=True, check=True)
 
-def execute_step_on_node(node, script, params=None, step=None):
+
+def execute_step_on_node(node, plugin, params=None, step=None):
     """使用python方式执行测试步骤
 
     Args:
         node (tuple): 执行节点
-        script (str): 执行脚本
+        plugin (str): 执行脚本
         params (json, optional): 执行参数. Defaults to None.
         step (list, optional): 执行步骤. Defaults to None.
     """
     print("="*80)
-    #print(type())
-    #step = json.dumps(step)
-    #print(params)
-    #print(step)
-    command = f'python3 {script} -p {params} -s "{step}"'
+    # print(type())
+    # step = json.dumps(step)
+    # print(params)
+    # print(step)
+    command = f'python3 {plugin} -p {params} -s "{step}"'
     print(command)
     result = Connection(node[0], user=node[1]).run(command, hide=True)
     return result.stdout.strip()

@@ -117,31 +117,14 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip
-                    content="执行策略影响测试用例并发与顺序执行"
-                    placement="top"
-                  >
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                  执行策略
-                </span>
-              </template>
-              <el-radio-group v-model="form.policy">
-                <el-radio value="0">并发执行</el-radio>
-                <el-radio value="1">顺序执行</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item>
-              <template #label>
-                <span>
-                  <el-tooltip
-                    content="执行级别影响分析、重试等操作的颗粒度"
-                    placement="top"
-                  >
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        执行级别影响执行、分析、重试等操作的颗粒度
+                        <br />用例级：用例中各个步骤存在关联
+                        <br />步骤级：用例中各个步骤不存在关联
+                      </div>
+                    </template>
                     <el-icon>
                       <question-filled />
                     </el-icon>
@@ -155,8 +138,36 @@
               </el-radio-group>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item>
+              <template #label>
+                <span>
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        执行策略影响执行的耗时，不影响执行结果，具体如下：
+                        <br />并发执行：用例中各个步骤无需按需执行，并发执行；
+                        <br />顺序执行：用例中各个步骤需要按需执行，顺序执行。
+                      </div>
+                    </template>
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  执行策略
+                </span>
+              </template>
+              <el-radio-group
+                v-model="form.policy"
+                :disabled="form.level == '0'"
+              >
+                <el-radio value="0">并发执行</el-radio>
+                <el-radio value="1">顺序执行</el-radio>
+              </el-radio-group>
+            </el-form-item>
+          </el-col>
         </el-row>
-        <el-row>
+        <!-- <el-row>
           <el-col>
             <el-form-item prop="script">
               <template #label>
@@ -175,16 +186,19 @@
               <y-code-editor v-model="form.script" language="python" />
             </el-form-item>
           </el-col>
-        </el-row>
+        </el-row> -->
         <el-row>
           <el-col>
             <el-form-item prop="plugin">
               <template #label>
                 <span>
-                  <el-tooltip
-                    content="说明：执行插件用于实现执行细节，此处填写执行脚本路径"
-                    placement="top"
-                  >
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        执行插件是使用既定格式来描述各个执行步骤将进行怎样的操作，以适用任务中所有步骤操作和断言
+                        <br />相同，仅参数不同的自动化场景的一个Python脚本，改脚本依赖底层框架，完成相应动作。
+                      </div>
+                    </template>
                     <el-icon>
                       <question-filled />
                     </el-icon>
@@ -232,6 +246,30 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="定时任务" prop="cron">
+              <template #label>
+                <span>
+                  <el-tooltip placement="top">
+                    <template #content>
+                      <div>
+                        Cron表达式是一种强大的定时任务指定方式，广泛用于Unix和类Unix系统中来配置计划任务（crontab）。
+                        <br />每个字段都可以包含特定值的列表、值的范围或值的组合，还可以使用通配符。下面是一些字段的示例值和它们所代表的含义：
+                        <br />秒（0-59）：可选字段，表示分钟中的第几秒开始执行。
+                        <br />分（0-59）：表示小时中的第几分钟开始执行。
+                        <br />时（0-23）：表示一天中的第几小时开始执行。
+                        <br />日（1-31）：表示月份中的第几天开始执行。
+                        <br />月（1-12 或JAN-DEC）：表示年份中的第几月开始执行。
+                        <br />周（0-7
+                        或SUN-SAT）：表示星期中的第几天开始执行，其中0和7都代表星期日。
+                        <br />年（可选，1970-2099）：表示年份中的哪一年开始执行。
+                      </div>
+                    </template>
+                    <el-icon>
+                      <question-filled />
+                    </el-icon>
+                  </el-tooltip>
+                  执行参数
+                </span>
+              </template>
               <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
                 <template #append>
                   <el-button type="primary" @click="handleShowCron">
@@ -321,7 +359,7 @@ const data = reactive({
     nodes: [{ required: true, message: "执行节点不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
+    // script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
   },
 });
 
@@ -402,12 +440,12 @@ function reset() {
     tcs: [],
     type: "0",
     status: "0",
-    script: "0",
+    // script: "0",
     policy: "0",
     level: "0",
     params: JSON.stringify(defaultParams.value),
-    script:
-      'class Node:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
+    // script:
+    //   'class Node:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
   };
   proxy.resetForm("addRef");
 }

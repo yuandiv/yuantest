@@ -60,7 +60,7 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
                                 len(test_cases), executor, sync_case)
         else:
             # 若不存在插件，则默认按脚本形式执行
-            execute_without_plugin(job_execution_id, distributions, job.script)
+            execute_without_plugin(job_execution_id, distributions)
         # 所有任务完成后，更新任务状态和执行状态
         finalize_execution(job_id, job_execution_id)
     except Exception as e:
@@ -74,16 +74,16 @@ def run_task(job_id, job_execution_id=None, test_cases=None, sync_case=False, ex
 
 @app.task
 def execute_with_plugin(job, job_execution_id, distributions, total_cases, executor, sync_case):
-    remote_path = os.path.join(
+    plugin = os.path.join(
         settings.TARGET_SCRIPTS_ROOT, str(job_execution_id)+'.py')
 
-    async_script_results = group(async_synchronize_directory.s(node, str(job.plugin), remote_path)
+    async_plugin_results = group(async_synchronize_directory.s(node, str(job.plugin), plugin)
                                  for node, cases in distributions.items()).apply_async()
-    while not async_script_results.ready():
+    while not async_plugin_results.ready():
         sleep(2)
     executor = executor if executor else job.executor
     testcases_results = group(
-        run_testcase.s(node, remote_path, testcase,
+        run_testcase.s(node, plugin, testcase,
                        executor, job.params, sync_case, job.policy)
         for node, node_testcases in distributions.items()
         for testcase in node_testcases
@@ -93,33 +93,34 @@ def execute_with_plugin(job, job_execution_id, distributions, total_cases, execu
 
 
 @app.task
-def execute_without_plugin(job_execution_id, distributions, script):
+def execute_without_plugin(job_execution_id, distributions):
     for node, test_cases in distributions.items():
-        local_path = os.path.join(settings.SCRIPTS_ROOT, str(job_execution_id))
+        local_path = os.path.join(
+            settings.TARGET_SCRIPTS_ROOT, str(job_execution_id))
         remote_path = settings.TARGET_SCRIPTS_ROOT
         selected_testcases = JobLog.objects.filter(id__in=test_cases)
-        build_pytest_project(local_path, selected_testcases, script)
+        build_pytest_project(local_path, selected_testcases)
         async_synchronize_directory(node, local_path, remote_path)
         execute_step_on_node(os.path.join(
             remote_path, 'main.py'), node[0], node[1])
 
 
 @app.task
-def run_testcase(node, script=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
+def run_testcase(node, plugin=None, testcase=None, executor=None, params={}, sync_case=False, policy='0'):
     joblog_id = testcase[0]
     try:
         update_execution_case(joblog_id, status=Status.RUNNING.value,
                               run_time=datetime.now(), finished=None, executor=executor)
-        if (node and script):
+        if (node and plugin):
             teststeps = get_testcase_object(joblog_id, sync_case).steps
             if (policy == '0'):
                 # 并发执行
                 execute_steps_concurrent(
-                    joblog_id, node, script, params, teststeps)
+                    joblog_id, node, plugin, params, teststeps)
             else:
                 # 顺序执行
                 execute_steps_sequential(
-                    joblog_id, node, script, params, teststeps)
+                    joblog_id, node, plugin, params, teststeps)
     except Exception as e:
         if testcase:
             update_execution_case(
@@ -128,11 +129,11 @@ def run_testcase(node, script=None, testcase=None, executor=None, params={}, syn
 
 
 @app.task
-def run_step(joblog_id, node, script, params, step):
+def run_step(joblog_id, node, plugin, params, step):
     if 'exp' in step and step.get('exp'):
         try:
             step = execute_step_on_node(
-                node, script, params, step)
+                node, plugin, params, step)
             step = ast.literal_eval(step)
         except Exception as e:
             step['result'] = Result.BLOCK.value
@@ -148,19 +149,19 @@ def run_step(joblog_id, node, script, params, step):
 
 
 @app.task
-def execute_steps_concurrent(joblog_id, node, script, params, steps):
+def execute_steps_concurrent(joblog_id, node, plugin, params, steps):
     """并发执行并更新执行结果"""
-    step_group = group(run_step.s(joblog_id, node, script, params, step)
+    step_group = group(run_step.s(joblog_id, node, plugin, params, step)
                        for step in steps)
     callback = ignore_results_and_update_status.s(joblog_id)
     chord(step_group)(callback)
 
 
 @app.task
-def execute_steps_sequential(joblog_id, node, script, params, steps):
+def execute_steps_sequential(joblog_id, node, plugin, params, steps):
     """顺序执行并更新执行结果"""
     for i, step in enumerate(steps):
-        run_step(joblog_id, node, script, params, step)
+        run_step(joblog_id, node, plugin, params, step)
     update_joblog_status_from_result(joblog_id)
 
 
@@ -191,4 +192,3 @@ def monitor_and_update_progress(testcases_results, job_id, total_cases):
         # 更新任务进度
         percentage = (completed/total_cases)*100
         update_job(job_id, percentage=percentage)
-

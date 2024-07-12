@@ -34,7 +34,7 @@ class JobSerializer(CustomModelSerializer):
     env = BaseNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
     nodes = BaseNameWritableRelatedField(many=True)
-    plugin = BaseNameWritableRelatedField()
+    plugin = BaseNameWritableRelatedField(null=True, black=True)
     job_execution = SerializerMethodField()
 
     def get_job_execution(self, instance):

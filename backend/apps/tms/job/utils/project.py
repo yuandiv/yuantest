@@ -39,13 +39,12 @@ def write_content_to_file(filename, content):
         file.write(content)
 
 
-def build_pytest_project(local_path, testcases, main_script):
+def build_pytest_project(local_path, testcases):
     """根据选择的用例信息，在本地生成pytest测试项目
 
     Args:
         local_path (str): 本地存放路径（临时）
         testcases (list): JobLog列表
-        main_script (str): pytest执行入口脚本内容
     """
     for testcase in testcases:
         # 获取父级产品和模块
@@ -61,12 +60,15 @@ def build_pytest_project(local_path, testcases, main_script):
         ensure_directory(product_path)
         ensure_directory(module_path)
 
+        main_script_content = """
+        """
+
         # 写入各自的.py文件
         write_content_to_file(os.path.join(
-            product_path, "conftest.py"), 'aaa' or "# Empty script\n")
+            product_path, "conftest.py"), 'aaa' or "# Empty porduct script\n")
         write_content_to_file(os.path.join(
-            product_path, "main.py"), main_script or "# Empty script\n")
+            product_path, "main.py"), main_script_content or "# Empty main script\n")
         write_content_to_file(os.path.join(
-            module_path, "conftest.py"), module.script or "# Empty script\n")
+            module_path, "conftest.py"), module.script or "# Empty module script\n")
         write_content_to_file(os.path.join(
             module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
