@@ -61,6 +61,15 @@ def build_pytest_project(local_path, testcases):
         ensure_directory(module_path)
 
         main_script_content = """
+        import pytest
+
+        def main():
+            # 执行当前目录文件夹下的所有测试用例
+            # 使用 -v 参数使输出更加详终，使用 -s 参数允许打印输出
+            pytest.main(['-vs', '.'])
+
+        if __name__ == '__main__':
+            main()
         """
 
         # 写入各自的.py文件
