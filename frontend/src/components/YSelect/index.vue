@@ -2,6 +2,8 @@
   <el-select
     v-bind="$attrs"
     :v-loading="loading"
+    :empty-values="[null]"
+    :value-on-clear="null"
     @visible-change="visibleChange"
     filterable
     clearable

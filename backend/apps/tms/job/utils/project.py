@@ -76,8 +76,8 @@ def build_pytest_project(local_path, testcases):
         write_content_to_file(os.path.join(
             product_path, "conftest.py"), 'aaa' or "# Empty porduct script\n")
         write_content_to_file(os.path.join(
-            product_path, "main.py"), main_script_content or "# Empty main script\n")
-        write_content_to_file(os.path.join(
             module_path, "conftest.py"), module.script or "# Empty module script\n")
         write_content_to_file(os.path.join(
             module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
+        write_content_to_file(os.path.join(
+            local_path, "main.py"), main_script_content or "# Empty main script\n")

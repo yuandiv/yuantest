@@ -19,8 +19,7 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(job_id, job_execution.id, [(testcase.id, [
-        ]) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
+        run_task.delay(job_id, job_execution.id, [(testcase.id,[]) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
 def stop(job_id):
@@ -98,11 +97,12 @@ def execute_without_plugin(job_execution_id, distributions):
         local_path = os.path.join(
             settings.TARGET_SCRIPTS_ROOT, str(job_execution_id))
         remote_path = settings.TARGET_SCRIPTS_ROOT
-        selected_testcases = JobLog.objects.filter(id__in=test_cases)
+        test_case_ids = [test_case[0] for test_case in test_cases]
+        selected_testcases = JobLog.objects.filter(id__in=test_case_ids)
         build_pytest_project(local_path, selected_testcases)
         async_synchronize_directory(node, local_path, remote_path)
-        execute_step_on_node(os.path.join(
-            remote_path, 'main.py'), node[0], node[1])
+        execute_step_on_node(node, os.path.join(
+            remote_path, str(job_execution_id), 'main.py'))
 
 
 @app.task
@@ -175,7 +175,7 @@ def async_synchronize_directory(node, local_path, remote_path):
     """使用 rsync 将目录同步复制到远程位置"""
     # 安全地构建命令
     rsync_command = [
-        'rsync', '-avz', f'./{local_path}',
+        'rsync', '-avz', f'{local_path}',
         f'{node[1]}@{node[0]}:{remote_path}'
     ]
     # 不使用 shell=True 安全地执行 rsync 命令

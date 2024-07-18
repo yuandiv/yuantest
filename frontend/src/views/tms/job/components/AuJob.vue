@@ -121,8 +121,8 @@
                     <template #content>
                       <div>
                         执行级别影响执行、分析、重试等操作的颗粒度
-                        <br />用例级：用例中各个步骤存在关联
-                        <br />步骤级：用例中各个步骤不存在关联
+                        <br />用例级：用例中各个步骤存在关联，可不依赖插件完成自动化执行
+                        <br />步骤级：用例中各个步骤不存在关联, 需依赖执行插件完成自动化执行
                       </div>
                     </template>
                     <el-icon>
@@ -132,7 +132,7 @@
                   执行级别
                 </span>
               </template>
-              <el-radio-group v-model="form.level">
+              <el-radio-group v-model="form.level" @change="handleLevelChange">
                 <el-radio value="0">用例级</el-radio>
                 <el-radio value="1">步骤级</el-radio>
               </el-radio-group>
@@ -146,8 +146,9 @@
                     <template #content>
                       <div>
                         执行策略影响执行的耗时，不影响执行结果，具体如下：
-                        <br />并发执行：用例中各个步骤无需按需执行，并发执行；
-                        <br />顺序执行：用例中各个步骤需要按需执行，顺序执行。
+                        <br />执行级别为用例级时，执行策略自动切换为并发执行
+                        <br />执行级别为步骤级，执行策略选择并发执行时：用例中各个步骤无需按序执行，并发执行；
+                        <br />执行级别为步骤级，执行策略选择顺序执行时：用例中各个步骤需要按序执行，顺序执行。
                       </div>
                     </template>
                     <el-icon>
@@ -167,26 +168,6 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <!-- <el-row>
-          <el-col>
-            <el-form-item prop="script">
-              <template #label>
-                <span>
-                  <el-tooltip
-                    content="说明：执行脚本用于实现执行细节，此处填写执行脚本路径"
-                    placement="top"
-                  >
-                    <el-icon>
-                      <question-filled />
-                    </el-icon>
-                  </el-tooltip>
-                  执行脚本
-                </span>
-              </template>
-              <y-code-editor v-model="form.script" language="python" />
-            </el-form-item>
-          </el-col>
-        </el-row> -->
         <el-row>
           <el-col>
             <el-form-item prop="plugin">
@@ -359,7 +340,13 @@ const data = reactive({
     nodes: [{ required: true, message: "执行节点不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
-    // script: [{ required: true, message: "执行脚本不能为空", trigger: "blur" }],
+    plugin: [
+      {
+        required: computed(() => form.value.level === "1"),
+        message: "执行插件不能为空",
+        trigger: "blur",
+      },
+    ],
   },
 });
 
@@ -373,9 +360,16 @@ const props = defineProps({
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 切换手动/测试任务/测试专项任务类型 */
+/** 切换手动/自动化测试任务 */
 function handleTypeChange(val) {
   automate.value = val === "1" ? true : false;
+}
+
+/** 执行级别为用例级时，执行策略自动切换为并发模块 */
+function handleLevelChange(val) {
+  if (val === "0") {
+    form.value.policy = "0";
+  }
 }
 
 /** 选中产品信息变更事件 */
@@ -440,12 +434,9 @@ function reset() {
     tcs: [],
     type: "0",
     status: "0",
-    // script: "0",
     policy: "0",
     level: "0",
     params: JSON.stringify(defaultParams.value),
-    // script:
-    //   'class Node:\r\n    """任务执行器"""\r\n    def main(self):\r\n        """主函数"""\r\n        pass',
   };
   proxy.resetForm("addRef");
 }

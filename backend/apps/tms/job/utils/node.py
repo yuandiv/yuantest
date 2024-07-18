@@ -25,8 +25,11 @@ def execute_step_on_node(node, plugin, params=None, step=None):
         params (json, optional): 执行参数. Defaults to None.
         step (list, optional): 执行步骤. Defaults to None.
     """
-    print("="*80)
-    command = f'python3 {plugin} -p {params} -s "{step}"'
-    print(command)
+    command = f'python3 {plugin}'
+    if params is not None:
+        command += f' -p {params}'
+    if step is not None:
+        command += f' -s "{step}"'
+    print(f'command:{command}')
     result = Connection(node[0], user=node[1]).run(command, hide=True)
     return result.stdout.strip()
