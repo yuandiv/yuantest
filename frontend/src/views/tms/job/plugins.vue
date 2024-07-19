@@ -143,6 +143,15 @@
       </el-table-column>
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
+          <el-tooltip content="预览" placement="top">
+            <el-button
+              link
+              type="primary"
+              icon="View"
+              @click="handleScript(scope.row)"
+              v-hasPermi="['tms:jobPlugins:view']"
+            />
+          </el-tooltip>
           <el-tooltip content="下载" placement="top">
             <el-button
               link
@@ -176,7 +185,7 @@
     <!-- 添加或修改岗位对话框 -->
     <y-file-upload
       v-model="open"
-      :url="url"
+      url="/tms/job/plugin/"
       :title="title"
       @submited="submited"
       @close="open = false"
@@ -184,12 +193,20 @@
       :limit="10"
       :fileSize="10"
     />
+    <pre-view
+      v-model="preview"
+      :file="file"
+      :title="title"
+      @close="preview = false"
+    >
+    </pre-view>
   </div>
 </template>
 
 <script setup name="JobPlugin">
 import { listJobPlugin, delJobPlugin } from "@/api/tms/job/plugin";
 import { listUser } from "@/api/sys/user";
+import PreView from "./components/PreView";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute();
@@ -204,7 +221,8 @@ const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
-const url = ref(`/tms/job/plugin/`);
+const preview = ref(false);
+const file = ref("");
 
 // 列显隐信息
 const columns = ref([
@@ -265,6 +283,13 @@ function handleSelectionChange(selection) {
 }
 
 /** 上传按钮操作 */
+function handleScript(row) {
+  preview.value = true;
+  file.value = row.url;
+  title.value = "插件预览";
+}
+
+/** 上传按钮操作 */
 function handleUpload() {
   open.value = true;
   title.value = "插件上传";
@@ -297,7 +322,7 @@ function handleDelete(row) {
 function handleDownLoad(row) {
   let url = row.url;
   proxy.download(
-    "tools/analysis/file/download/",
+    "tms/job/plugin/download/",
     {
       url,
     },

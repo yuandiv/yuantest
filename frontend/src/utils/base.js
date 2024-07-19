@@ -385,3 +385,37 @@ export function stopRefresh() {
   clearInterval(nIntervId);
   nIntervId = null;
 }
+
+/**
+ * 将接口数据转换为所需的格式
+ * 例如：[
+  {"create_time": "2024-05-24", "count": 1},
+  {"create_time": "2023-06-07", "count": 1}
+  ]
+ * @param {*} data 
+ * @returns 
+ */
+export function countDataByCreateTime(data) {
+  const counts = {};
+
+  // 遍历每条记录，提取日期部分，并计数
+  data.forEach(item => {
+    // 提取日期部分（假设create_time总是有效且格式正确）
+    const date = item.create_time.split(' ')[0];
+
+    // 如果该日期已存在于counts对象中，则增加其计数，否则初始化为1
+    if (counts[date]) {
+      counts[date]++;
+    } else {
+      counts[date] = 1;
+    }
+  });
+
+  // 将counts对象转换为数组
+  const result = [];
+  for (const [date, count] of Object.entries(counts)) {
+    result.push({ create_time: date, count: count });
+  }
+
+  return result;
+}
