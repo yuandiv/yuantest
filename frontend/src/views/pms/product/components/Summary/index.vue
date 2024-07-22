@@ -11,17 +11,17 @@
     <el-row :gutter="32">
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <raddar-chart />
+          <req-chart />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <pie-chart />
+          <case-chart />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <bar-chart />
+          <bug-chart />
         </div>
       </el-col>
     </el-row>
@@ -31,9 +31,9 @@
 <script setup name="Summary">
 import PanelGroup from "./components/PanelGroup";
 import LineChart from "./components/LineChart";
-import RaddarChart from "./components/RaddarChart";
-import PieChart from "./components/PieChart";
-import BarChart from "./components/BarChart";
+import ReqChart from "./components/ReqChart";
+import CaseChart from "./components/CaseChart";
+import BugChart from "./components/BugChart";
 import { listRequirement } from "@/api/pms/requirement";
 import { listModule } from "@/api/pms/module";
 import { listVersion } from "@/api/pms/version";

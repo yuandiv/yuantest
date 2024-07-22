@@ -94,6 +94,10 @@ function processChartData(data) {
 
 function setOptions(data) {
   chartRef.value.setOption({
+    title: {
+      text: "统计信息",
+      left: "center",
+    },
     xAxis: {
       data: data.create_time,
       boundaryGap: false,
