@@ -20,7 +20,8 @@ class RequirementSerializer(CustomModelSerializer):
     owner = UserNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True)
     reviewers = UserNameWritableRelatedField(many=True)
-    testcase_set = BaseNameWritableRelatedField(many=True)
+    testcase_set = BaseNameWritableRelatedField(
+        many=True, required=False, allow_empty=True, allow_null=True)
     bugs = serializers.SerializerMethodField()
 
     def get_bugs(self, instance):

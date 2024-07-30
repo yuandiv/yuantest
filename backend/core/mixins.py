@@ -53,7 +53,8 @@ class ImportSerializerMixin:
             # 导出excel 表
             response = HttpResponse(content_type='application/msexcel')
             response['Access-Control-Expose-Headers'] = f'Content-Disposition'
-            response['Content-Disposition'] = f'attachment;filename={quote(str(f"导入{get_verbose_name(queryset)}模板.xlsx"))}'
+            response['Content-Disposition'] = f'attachment;filename={
+                quote(str(f"导入{get_verbose_name(queryset)}模板.xlsx"))}'
             wb = Workbook()
             ws = wb.active
             row = get_column_letter(len(self.import_field_dict) + 1)
@@ -98,7 +99,7 @@ class ExportSerializerMixin:
     """
     自定义导出功能
     """
-    export_resources =None
+    export_resources = None
 
     @action(methods=['POST'], detail=False, url_path='export')
     def export_data(self, request: Request, *args, **kwargs):
@@ -109,10 +110,13 @@ class ExportSerializerMixin:
         :param kwargs:
         :return:
         """
-        queryset = self.filter_queryset(self.get_queryset().filter(id__in=request.data['ids'].split(',')))
+        queryset = self.filter_queryset(self.get_queryset().filter(
+            id__in=request.data['ids'].split(',')))
         export_resources = self.export_resources if self.export_resources else resources.modelresource_factory(
             model=queryset.model)
-        dataset = export_resources().export(queryset)
+        # 默认导出所有包含的字段信息，导出字段筛选功能预留
+        kwargs['export_fields'] = export_resources.fields
+        dataset = export_resources().export(queryset, **kwargs)
         file_name = f'{quote(str(f"导出{get_verbose_name(queryset)}"))}'
         file_format = request.data.get('format')
         if file_format == 'json':

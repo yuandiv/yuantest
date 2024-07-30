@@ -69,21 +69,18 @@
   </el-row>
 </template>
 
-<script>
-export default {
-  components: {},
-  props: {
-    counts: {
-      type: Object,
-      default: {},
-    },
+<script setup name="PanelGroup">
+const emit = defineEmits(["handleSetLineChartData"]);
+const props = defineProps({
+  counts: {
+    type: Object,
+    default: {},
   },
-  methods: {
-    handleSetLineChartData(type) {
-      this.$emit("handleSetLineChartData", type);
-    },
-  },
-};
+});
+
+function handleSetLineChartData(type) {
+  emit("handleSetLineChartData", type);
+}
 </script>
 
 <style lang="scss" scoped>

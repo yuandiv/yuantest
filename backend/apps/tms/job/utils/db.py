@@ -140,4 +140,3 @@ def finalize_execution(job_id, job_execution_id):
     update_job(job_id, status=Status.SUCCESS.value, finished=datetime.now())
     update_execution(job_execution_id,
                      status=Status.SUCCESS.value, finished=datetime.now())
-

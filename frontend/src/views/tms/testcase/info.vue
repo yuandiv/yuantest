@@ -14,7 +14,7 @@
             plain
             icon="EditPen"
             @click="handleScript"
-            v-hasPermi="['tms:testcase:script']"
+            v-hasPermi="['tms:testcase:edit']"
             >脚本
           </el-button>
         </el-col>

@@ -22,12 +22,14 @@
 
 <script>
 import Summary from "./components/Summary";
+import Testcase from "./components/Testcase";
 import Setting from "./components/Setting";
 
 export default {
   name: "ProductInfo",
   components: {
     Summary,
+    Testcase,
     Setting,
   },
   data() {
@@ -38,6 +40,10 @@ export default {
         {
           label: "概览",
           name: "summary",
+        },
+        {
+          label: "用例",
+          name: "testcase",
         },
         {
           label: "设置",

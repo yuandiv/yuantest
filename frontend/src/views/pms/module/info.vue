@@ -13,7 +13,7 @@
           plain
           icon="EditPen"
           @click="handleScript"
-          v-hasPermi="['pms:mod:script']"
+          v-hasPermi="['pms:mod:edit']"
           >脚本
         </el-button>
       </el-col>

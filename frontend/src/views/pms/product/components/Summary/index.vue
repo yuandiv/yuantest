@@ -11,17 +11,17 @@
     <el-row :gutter="32">
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <req-chart />
+          <req-chart ref="reqChartContainer" :counts="reqCounts" />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <case-chart />
+          <case-chart ref="caseChartContainer" :counts="caseCounts" />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <bug-chart />
+          <bug-chart ref="bugChartContainer" :counts="bugCounts" />
         </div>
       </el-col>
     </el-row>
@@ -29,6 +29,7 @@
 </template>
 
 <script setup name="Summary">
+const { proxy } = getCurrentInstance();
 import PanelGroup from "./components/PanelGroup";
 import LineChart from "./components/LineChart";
 import ReqChart from "./components/ReqChart";
@@ -57,6 +58,53 @@ const counts = reactive({
   testcase: 0,
   bug: 0,
 });
+
+const reqCounts = reactive({
+  草稿: 0,
+  评审中: 0,
+  已激活: 0,
+  已变更: 0,
+  已关闭: 0,
+});
+const bugCounts = reactive({
+  致命: 0,
+  严重: 0,
+  一般: 0,
+  提示: 0,
+});
+const caseCounts = reactive({
+  L1: 0,
+  L2: 0,
+  L3: 0,
+  L4: 0,
+  L5: 0,
+});
+
+// 状态描述映射
+const reqStatusDescriptions = {
+  0: "草稿",
+  1: "评审中",
+  2: "已激活",
+  3: "已变更",
+  4: "已关闭",
+};
+
+// 状态描述映射
+const caseLevelDescriptions = {
+  0: "L1",
+  1: "L2",
+  2: "L3",
+  3: "L4",
+  4: "L5",
+};
+
+// 状态描述映射
+const bugGravityDescriptions = {
+  3: "致命",
+  2: "严重",
+  1: "一般",
+  0: "提示",
+};
 
 const lineChartDataMaps = reactive({
   requirement: [],
@@ -91,9 +139,30 @@ onMounted(async () => {
         const response = await fetcher();
         counts[key] = response.total;
         lineChartDataMaps[key] = countDataByCreateTime(response.data);
+        if (key == "requirement") {
+          // 遍历数据，增加需求状态的计数
+          response.data.forEach((item) => {
+            reqCounts[reqStatusDescriptions[item.status]]++;
+          });
+        }
+        if (key == "testcase") {
+          // 遍历数据，增加需求状态的计数
+          response.data.forEach((item) => {
+            caseCounts[caseLevelDescriptions[item.level]]++;
+          });
+        }
+        if (key == "bug") {
+          // 遍历数据，增加需求状态的计数
+          response.data.forEach((item) => {
+            bugCounts[bugGravityDescriptions[item.gravity]]++;
+          });
+        }
       })
     );
     activeLineChartData.value = lineChartDataMaps.requirement; // Set initial chart data
+    proxy.$refs.reqChartContainer.initChart();
+    proxy.$refs.caseChartContainer.initChart();
+    proxy.$refs.bugChartContainer.initChart();
   } catch (error) {
     console.error("Failed to fetch data:", error);
   }
@@ -102,8 +171,6 @@ onMounted(async () => {
 
 <style lang="scss" scoped>
 .summary-container {
-  // position: relative;
-
   .chart-wrapper {
     background: #fff;
     padding: 16px 16px 0;

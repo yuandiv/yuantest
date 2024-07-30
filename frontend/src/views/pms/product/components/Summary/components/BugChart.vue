@@ -1,92 +1,103 @@
 <template>
-  <div :class="className" :style="{ height: height, width: width }" />
+  <div
+    :class="className"
+    :style="{ height: height, width: width }"
+    ref="chartContainer"
+  />
 </template>
 
-<script>
+<script setup>
 import * as echarts from "echarts";
 
 const animationDuration = 6000;
 
-export default {
-  props: {
-    className: {
-      type: String,
-      default: "chart",
-    },
-    width: {
-      type: String,
-      default: "100%",
-    },
-    height: {
-      type: String,
-      default: "300px",
-    },
+// 定义 props
+const props = defineProps({
+  className: {
+    type: String,
+    default: "chart",
   },
-  data() {
-    return {
-      chart: null,
-    };
+  width: {
+    type: String,
+    default: "100%",
   },
-  mounted() {
-    this.$nextTick(() => {
-      this.initChart();
-    });
+  height: {
+    type: String,
+    default: "300px",
   },
-  beforeDestroy() {
-    if (!this.chart) {
-      return;
-    }
-    this.chart.dispose();
-    this.chart = null;
+  counts: {
+    type: Object,
+    default: {},
   },
-  methods: {
-    initChart() {
-      this.chart = echarts.init(this.$el, "macarons");
+});
 
-      this.chart.setOption({
-        tooltip: {
-          trigger: "item",
-          axisPointer: {
-            // 坐标轴指示器，坐标轴触发有效
-            type: "shadow", // 默认为直线，可选为：'line' | 'shadow'
+const chartContainer = ref(null);
+let chartInstance = null;
+
+// 初始化图表的函数
+const initChart = () => {
+  if (chartContainer.value) {
+    chartInstance = echarts.init(chartContainer.value, "macarons");
+
+    chartInstance.setOption({
+      tooltip: {
+        trigger: "item",
+        axisPointer: {
+          type: "shadow",
+        },
+      },
+      grid: {
+        top: 10,
+        left: "2%",
+        right: "2%",
+        bottom: "3%",
+        containLabel: true,
+      },
+      xAxis: [
+        {
+          type: "category",
+          data: Object.keys(props.counts),
+          axisTick: {
+            alignWithLabel: true,
           },
         },
-        grid: {
-          top: 10,
-          left: "2%",
-          right: "2%",
-          bottom: "3%",
-          containLabel: true,
+      ],
+      yAxis: [
+        {
+          type: "value",
+          axisTick: {
+            show: false,
+          },
         },
-        xAxis: [
-          {
-            type: "category",
-            data: ["致命", "严重", "一般", "提示"],
-            axisTick: {
-              alignWithLabel: true,
-            },
-          },
-        ],
-        yAxis: [
-          {
-            type: "value",
-            axisTick: {
-              show: false,
-            },
-          },
-        ],
-        series: [
-          {
-            name: "缺陷分布（未关闭）",
-            type: "bar",
-            stack: "vistors",
-            barWidth: "60%",
-            data: [30, 52, 200, 334],
-            animationDuration,
-          },
-        ],
-      });
-    },
-  },
+      ],
+      series: [
+        {
+          name: "缺陷分布（未关闭）",
+          type: "bar",
+          stack: "vistors",
+          barWidth: "60%",
+          data: Object.values(props.counts),
+          animationDuration,
+        },
+      ],
+    });
+  }
 };
+
+// 组件挂载时初始化图表
+onMounted(() => {
+  initChart();
+});
+
+// 组件销毁前清理资源
+onBeforeUnmount(() => {
+  if (chartInstance) {
+    chartInstance.dispose();
+    chartInstance = null;
+  }
+});
+
+defineExpose({
+  initChart,
+});
 </script>
