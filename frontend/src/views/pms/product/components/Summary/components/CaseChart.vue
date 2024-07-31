@@ -9,6 +9,8 @@
 <script setup>
 import * as echarts from "echarts";
 
+const animationDuration = 6000;
+
 // 使用 defineProps 定义 props
 const props = defineProps({
   className: {
@@ -40,23 +42,42 @@ function initChart() {
     chartInstance.setOption({
       tooltip: {
         trigger: "item",
-        formatter: "{a} <br/>{b} : {c} ({d}%)",
+        axisPointer: {
+          type: "shadow",
+        },
       },
-      legend: {
-        left: "center",
-        bottom: "10",
-        data: Object.keys(props.counts),
+      grid: {
+        top: 10,
+        left: "2%",
+        right: "2%",
+        bottom: "3%",
+        containLabel: true,
       },
+      xAxis: [
+        {
+          type: "category",
+          data: Object.keys(props.counts),
+          axisTick: {
+            alignWithLabel: true,
+          },
+        },
+      ],
+      yAxis: [
+        {
+          type: "value",
+          axisTick: {
+            show: false,
+          },
+        },
+      ],
       series: [
         {
-          name: "用例分布",
-          type: "pie",
-          roseType: "radius",
-          radius: [15, 95],
-          center: ["50%", "38%"],
+          name: "用例级别",
+          type: "bar",
+          stack: "vistors",
+          barWidth: "60%",
           data: Object.values(props.counts),
-          animationEasing: "cubicInOut",
-          animationDuration: 2600,
+          animationDuration,
         },
       ],
     });

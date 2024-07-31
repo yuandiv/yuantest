@@ -31,5 +31,5 @@ class TestCaseTreeSelectSerializer(CustomModelSerializer):
 
     class Meta:
         model = TestCase
-        fields = ('id', 'name', 'type')
+        fields = ('id', 'name', 'number', 'type')
         read_only_fields = ["id"]

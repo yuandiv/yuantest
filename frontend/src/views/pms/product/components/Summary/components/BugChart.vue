@@ -72,7 +72,7 @@ const initChart = () => {
       ],
       series: [
         {
-          name: "缺陷分布（未关闭）",
+          name: "缺陷严重性",
           type: "bar",
           stack: "vistors",
           barWidth: "60%",

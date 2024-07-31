@@ -48,9 +48,9 @@
         <h4><strong>删除产品</strong></h4>
       </div>
       <div class="card-body">
-        <el-label
-          >如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！</el-label
-        >
+        <h4>
+          如果您删除产品，其相关的模块、迭代、版本、等均为自动删除，请慎重考虑！
+        </h4>
         <el-button
           type="danger"
           style="float: right"

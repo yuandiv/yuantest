@@ -140,6 +140,15 @@ h6 {
   background: #ffffff none;
   border-radius: 4px;
   width: 100%;
+  max-height: 500px; /* 设置最大高度，当内容超过最大高度时显示垂直滚动条*/
+  overflow-y: auto; /* 显示水平滚动条*/
+  overflow-x: auto; /* 显示水平滚动条 */
+  .el-tree-node__label {
+    white-space: nowrap; /* 不换行 */
+    overflow: hidden; /* 隐藏溢出的部分 */
+    text-overflow: ellipsis; /* 使用省略号表示被截断的文本 */
+    max-width: 90%; /* 最大宽度限制，防止文本占满整个节点 */
+  }
 }
 
 .pagination-container .el-pagination {
@@ -299,4 +308,15 @@ h6 {
 /* 表格右侧工具栏样式 */
 .right-toolbar {
   margin-left: auto;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-pagination {
+  flex-direction: row-reverse;
+  position: relative;
 }

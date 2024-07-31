@@ -1,19 +1,14 @@
 <template>
   <div>
     <el-card>
-      <div class="card-header">
-        <h4><strong>缺陷解决情况</strong></h4>
+      <div v-if="props.title" class="card-header">
+        <h4>
+          <strong>{{ props.title }}</strong>
+        </h4>
       </div>
       <div class="card-body">
         <el-table v-loading="loading" :data="bugList">
           <el-table-column type="selection" width="55" align="center" />
-          <el-table-column
-            label="ID"
-            width="100"
-            align="center"
-            prop="id"
-            sortable
-          />
           <el-table-column
             label="缺陷编号"
             width="180"
@@ -160,7 +155,7 @@
 </template>
 
 <script setup name="BugsCard">
-import { listBug } from "@/api/pms/bug";
+import { listBug } from "@/api/tms/bug";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -181,8 +176,20 @@ const total = ref(0);
 const loading = ref(false);
 const bugList = ref([]);
 
+const props = defineProps({
+  title: {
+    type: String,
+    default: undefined,
+  },
+  module: {
+    type: String,
+    default: undefined,
+  },
+});
+
 const data = reactive({
   queryParams: {
+    module: props.module,
     page: 1,
     limit: 10,
   },
@@ -191,26 +198,16 @@ const data = reactive({
 const { queryParams } = toRefs(data);
 
 /** 查询列表 */
-function getList() {
+function getList(queryParams) {
   loading.value = true;
-  listBug(queryParams.value).then((response) => {
+  listBug(queryParams).then((response) => {
     loading.value = false;
     bugList.value = response.data;
     total.value = response.total;
   });
 }
-getList();
+
+defineExpose({
+  getList,
+});
 </script>
-
-<style scoped>
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.card-pagination {
-  flex-direction: row-reverse;
-  position: relative;
-}
-</style>

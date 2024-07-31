@@ -13,58 +13,64 @@
         :name="item.name"
       >
         <keep-alive>
-          <component :is="item.name" v-if="item.name == activeName"></component>
+          <component
+            :is="components[item.name]"
+            v-if="item.name === activeName"
+          ></component>
         </keep-alive>
       </el-tab-pane>
     </el-tabs>
   </div>
 </template>
 
-<script>
+<script setup>
 import Summary from "./components/Summary";
+import Bug from "./components/Bug";
 import Testcase from "./components/Testcase";
+import Scripts from "./components/Scripts";
 import Setting from "./components/Setting";
 
-export default {
-  name: "ProductInfo",
-  components: {
-    Summary,
-    Testcase,
-    Setting,
+const fristTab = ref("summary");
+const activeName = ref("summary");
+const tabs = ref([
+  {
+    label: "概览",
+    name: "summary",
   },
-  data() {
-    return {
-      fristTab: "summary", // 默认打开第一个
-      activeName: "summary",
-      tabs: [
-        {
-          label: "概览",
-          name: "summary",
-        },
-        {
-          label: "用例",
-          name: "testcase",
-        },
-        {
-          label: "设置",
-          name: "setting",
-        },
-      ],
-    };
+  {
+    label: "缺陷",
+    name: "bug",
   },
-  methods: {
-    handleClick(tab, event) {
-      this.activeName = tab.paneName;
-    },
+  {
+    label: "用例",
+    name: "testcase",
   },
+  {
+    label: "脚本",
+    name: "scripts",
+  },
+  {
+    label: "设置",
+    name: "setting",
+  },
+]);
+
+// 组件映射
+const components = {
+  summary: Summary,
+  bug: Bug,
+  testcase: Testcase,
+  scripts: Scripts,
+  setting: Setting,
 };
+
+function handleClick(tab, event) {
+  activeName.value = tab.paneName;
+}
 </script>
 
 <style>
 .demo-tabs > .el-tabs__comp {
-  /* padding: 32px; */
   color: #6b778c;
-  /* font-size: 32px; */
-  /* font-weight: 600; */
 }
 </style>

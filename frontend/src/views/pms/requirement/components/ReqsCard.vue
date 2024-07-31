@@ -1,6 +1,6 @@
 <template>
   <el-card>
-    <div class="card-header">
+    <div v-if="props.title" class="card-header">
       <h4>
         <strong>{{ props.title }}</strong>
       </h4>
@@ -109,7 +109,7 @@ const requirementList = ref([]);
 const props = defineProps({
   title: {
     type: String,
-    default: "需求信息",
+    default: undefined,
   },
   version: {
     type: String,
@@ -134,26 +134,13 @@ const data = reactive({
 const { queryParams } = toRefs(data);
 
 /** 查询列表 */
-function getList() {
+function getList(queryParams) {
   loading.value = true;
-  listRequirement(queryParams.value).then((res) => {
+  listRequirement(queryParams).then((res) => {
     requirementList.value = res.data;
     total.value = res.total;
     loading.value = false;
   });
 }
-getList();
+getList(queryParams.value);
 </script>
-
-<style scoped>
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.card-pagination {
-  flex-direction: row-reverse;
-  position: relative;
-}
-</style>

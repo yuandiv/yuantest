@@ -483,16 +483,3 @@ getInfo();
 getHistorys();
 getRecords();
 </script>
-
-<style scoped>
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.card-pagination {
-  flex-direction: row-reverse;
-  position: relative;
-}
-</style>

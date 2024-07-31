@@ -71,7 +71,7 @@ const initChart = () => {
       ],
       series: [
         {
-          name: "需求状态分布",
+          name: "需求状态",
           type: "bar",
           stack: "vistors",
           barWidth: "60%",

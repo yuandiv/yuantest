@@ -146,13 +146,13 @@ onMounted(async () => {
           });
         }
         if (key == "testcase") {
-          // 遍历数据，增加需求状态的计数
+          // 遍历数据，增加用例级别的计数
           response.data.forEach((item) => {
             caseCounts[caseLevelDescriptions[item.level]]++;
           });
         }
         if (key == "bug") {
-          // 遍历数据，增加需求状态的计数
+          // 遍历数据，增加需缺陷严重性的计数
           response.data.forEach((item) => {
             bugCounts[bugGravityDescriptions[item.gravity]]++;
           });

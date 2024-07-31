@@ -3,7 +3,7 @@
     <el-row :gutter="20">
       <!-- 部门搜索 -->
       <el-col :span="4" :xs="24">
-        <div class="head-container">
+        <div>
           <el-input
             v-model="deptName"
             placeholder="请输入部门名称"
@@ -12,7 +12,7 @@
             style="margin-bottom: 20px"
           />
         </div>
-        <div class="head-container">
+        <div>
           <el-tree
             :data="deptOptions"
             :props="{ label: 'label', children: 'children' }"
