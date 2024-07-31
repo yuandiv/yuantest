@@ -409,7 +409,7 @@ CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'  # 字母验�
 # ******************** Celery配置 ***************** #
 # ================================================= #
 
-CELERY_BROKER_URL = 'amqp://guest:guest@192.168.18.169:5672'
+CELERY_BROKER_URL = 'amqp://guest:guest@localhost:5672'
 CELERY_RESULT_BACKEND = 'django-db'
 CELERY_CACHE_BACKEND = 'django-cache'
 CELERY_ACCEPT_CONTENT = ['application/json']

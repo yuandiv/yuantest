@@ -176,8 +176,7 @@ class JobExecutionViewSet(CustomModelViewSet):
                                        case_analysis['case'], case_analysis['script'], case_analysis['bug']])
             case_analysis_rate = 100 if (case_analysis_total == 0) else '%.2f' % (
                 (case_analysis_total - case_analysis['todo']) / case_analysis_total * 100)
-            case_analysis['summary'] = f'共计：{
-                case_analysis_total} 个异常，分析完成率：{case_analysis_rate} %'
+            case_analysis['summary'] = f'共计：{case_analysis_total} 个异常，分析完成率：{case_analysis_rate} %'
             data['case_analysis'] = case_analysis
 
             step_analysis = {}
@@ -190,8 +189,7 @@ class JobExecutionViewSet(CustomModelViewSet):
                                        step_analysis['case'], step_analysis['script'], step_analysis['bug']])
             step_analysis_rate = 100 if (step_analysis_total == 0) else '%.2f' % (
                 (step_analysis_total - step_analysis['todo']) / step_analysis_total * 100)
-            step_analysis['summary'] = f'共计：{
-                step_analysis_total} 个异常，分析完成率：{step_analysis_rate} %'
+            step_analysis['summary'] = f'共计：{step_analysis_total} 个异常，分析完成率：{step_analysis_rate} %'
             data['step_analysis'] = step_analysis
 
             return JsonResponse(data=data, msg="获取统计信息成功")

@@ -83,8 +83,8 @@ def update_execution_step(joblog_id, step):
                         job_log.steps = steps
                         job_log.save()  # 更新记录
                     else:
-                        print(f"Index {index} out of range for joblog {
-                            joblog_id}")
+                        print(
+                            f"Index {index} out of range for joblog {joblog_id}")
                 else:
                     print(f"step id is None '{step}'")
             else:

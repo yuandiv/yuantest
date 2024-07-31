@@ -32,7 +32,6 @@ export default defineConfig(({ mode, command }) => {
       proxy: {
         '/api': {
           // 后台地址
-          // target: 'http://192.168.18.229:8000',
           target: 'http://localhost:8000',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '')

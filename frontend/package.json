@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "2.3.1",
-    "@logicflow/core": "^2.0.0-beta.7",
+    "@logicflow/core": "^2.0.0-beta.9",
     "@vueuse/core": "10.11.0",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",
@@ -34,7 +34,7 @@
     "pinia": "2.2.0",
     "regulex_common": "^0.1.1",
     "splitpanes": "^3.1.5",
-    "vue": "3.4.34",
+    "vue": "3.4.35",
     "vue-cropper": "1.0.3",
     "vue-json-pretty": "^2.4.0",
     "vue-router": "4.4.0",
@@ -45,7 +45,7 @@
   "devDependencies": {
     "@types/splitpanes": "^2.2.6",
     "@vitejs/plugin-vue": "5.1.1",
-    "@vue/compiler-sfc": "3.4.34",
+    "@vue/compiler-sfc": "3.4.35",
     "sass": "1.77.8",
     "unplugin-auto-import": "0.18.2",
     "unplugin-vue-components": "^0.27.3",

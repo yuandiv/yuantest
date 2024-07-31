@@ -53,8 +53,7 @@ class ImportSerializerMixin:
             # 导出excel 表
             response = HttpResponse(content_type='application/msexcel')
             response['Access-Control-Expose-Headers'] = f'Content-Disposition'
-            response['Content-Disposition'] = f'attachment;filename={
-                quote(str(f"导入{get_verbose_name(queryset)}模板.xlsx"))}'
+            response['Content-Disposition'] = f'attachment;filename={quote(str(f"导入{get_verbose_name(queryset)}模板.xlsx"))}'
             wb = Workbook()
             ws = wb.active
             row = get_column_letter(len(self.import_field_dict) + 1)
