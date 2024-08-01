@@ -24,7 +24,12 @@
           default-expand-all
           empty-text="加载中，请稍候"
           @node-click="handleNodeClick"
-        />
+        >
+          <!-- 添加自定义节点内容 -->
+          <template #default="{ node, data }">
+            <svg-icon :icon-class="getNodeIconClass(data)" /> {{ node.label }}
+          </template>
+        </el-tree>
       </div>
     </el-col>
     <el-col :span="18" :xs="24">
@@ -204,6 +209,10 @@ async function handleNodeClick(data) {
   } catch (error) {
     console.error(`Failed to fetch ${data.type}:`, error);
   }
+}
+
+function getNodeIconClass(data) {
+  return data.type === "TestCase" ? "testcase" : "folder";
 }
 
 onMounted(getCasesTreeNode);

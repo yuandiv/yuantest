@@ -18,13 +18,19 @@
           :props="{ label: 'number', children: 'children' }"
           :expand-on-click-node="false"
           :filter-node-method="filterNode"
-          ref="caseRef"
+          ref="scriptRef"
           node-key="id"
           highlight-current
           default-expand-all
           empty-text="加载中，请稍候"
           @node-click="handleNodeClick"
-        />
+        >
+          <!-- 添加自定义节点内容 -->
+          <template #default="{ node, data }">
+            <svg-icon :icon-class="getNodeIconClass(data)" />
+            {{ node.label.toLowerCase() }}
+          </template>
+        </el-tree>
       </div>
     </el-col>
     <el-col :span="18" :xs="24">
@@ -56,7 +62,7 @@ const filterNode = (value, data) => !value || data.name.includes(value);
 
 /** 根据名称筛选模块树 */
 watch(nodeName, (val) => {
-  proxy.$refs.caseRef.filter(val);
+  proxy.$refs.scriptRef.filter(val);
 });
 
 /** 查询模块下拉树结构 */
@@ -66,7 +72,9 @@ async function getCasesTreeNode() {
       product: route.params.id,
       showcase: true,
     });
-    caseOptions.value = response.data;
+    let newLeafNode = response.data;
+    addConftestToNonLeafNodes(newLeafNode);
+    caseOptions.value = newLeafNode;
     if (caseOptions.value.length > 0) {
       handleNodeClick(caseOptions.value[0]);
     }
@@ -87,6 +95,22 @@ async function handleNodeClick(data) {
   } catch (error) {
     console.error(`Failed to fetch ${data.type}:`, error);
   }
+}
+
+function addConftestToNonLeafNodes(data) {
+  data.forEach((node) => {
+    if (node.type != "TestCase") {
+      node.children.push({
+        number: "conftest",
+        type: "TestCase",
+      });
+      addConftestToNonLeafNodes(node.children);
+    }
+  });
+}
+
+function getNodeIconClass(data) {
+  return data.type === "TestCase" ? "code" : "folder";
 }
 
 onMounted(getCasesTreeNode);

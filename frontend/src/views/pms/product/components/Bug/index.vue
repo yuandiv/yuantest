@@ -24,7 +24,12 @@
           default-expand-all
           empty-text="加载中，请稍候"
           @node-click="handleNodeClick"
-        />
+        >
+          <!-- 添加自定义节点内容 -->
+          <template #default="{ node, data }">
+            <svg-icon icon-class="folder" /> {{ node.label }}
+          </template>
+        </el-tree>
       </div>
     </el-col>
     <el-col :span="18" :xs="24">

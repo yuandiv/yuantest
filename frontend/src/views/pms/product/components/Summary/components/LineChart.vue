@@ -1,9 +1,15 @@
 <template>
-  <div :class="className" :style="{ height: height, width: width }"></div>
+  <div
+    ref="chartContainer"
+    :class="className"
+    :style="{ height: height, width: width }"
+  ></div>
 </template>
 
 <script setup>
 import * as echarts from "echarts";
+
+const { proxy } = getCurrentInstance();
 
 const props = defineProps({
   className: {
@@ -38,11 +44,10 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  if (chartRef.value) {
+  if (props.autoResize && chartRef.value) {
     window.removeEventListener("resize", resizeChart);
-    chartRef.value.dispose();
-    chartRef.value = null;
   }
+  disposeChart();
 });
 
 watch(
@@ -56,9 +61,8 @@ watch(
 );
 
 function initChart() {
-  if (!chartRef.value) {
-    const el = document.getElementsByClassName(props.className)[0];
-    chartRef.value = echarts.init(el, "macarons");
+  if (proxy.$refs.chartContainer) {
+    chartRef.value = echarts.init(proxy.$refs.chartContainer, "macarons");
     updateChartData(props.chartData);
   }
 }
@@ -93,6 +97,7 @@ function processChartData(data) {
 }
 
 function setOptions(data) {
+  if (!chartRef.value) return;
   chartRef.value.setOption({
     title: {
       text: "统计信息",
@@ -152,6 +157,13 @@ function setOptions(data) {
 function resizeChart() {
   if (chartRef.value) {
     chartRef.value.resize();
+  }
+}
+
+function disposeChart() {
+  if (chartRef.value) {
+    chartRef.value.dispose();
+    chartRef.value = null;
   }
 }
 </script>
