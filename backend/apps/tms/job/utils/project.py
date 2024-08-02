@@ -23,7 +23,7 @@ def get_full_path_for_module(module):
     path = []
     current_module = module
     while current_module:
-        path.append(current_module.name)
+        path.append(current_module.number.lower())
         current_module = current_module.parent
     return os.path.join(*reversed(path))
 
@@ -35,7 +35,7 @@ def write_content_to_file(filename, content):
         filename (str): 文件路径
         content (str): 文件内容
     """
-    with open(filename, 'w') as file:
+    with open(filename, "w") as file:
         file.write(content)
 
 
@@ -53,8 +53,7 @@ def build_pytest_project(local_path, testcases):
 
         # 创建产品、模块和测试用例的路径
         product_path = os.path.join(local_path, product.name)
-        module_path = os.path.join(
-            product_path, get_full_path_for_module(module))
+        module_path = os.path.join(product_path, get_full_path_for_module(module))
 
         # 确保目录存在
         ensure_directory(product_path)
@@ -73,11 +72,22 @@ def build_pytest_project(local_path, testcases):
         """
 
         # 写入各自的.py文件
-        write_content_to_file(os.path.join(
-            product_path, "conftest.py"), 'aaa' or "# Empty porduct script\n")
-        write_content_to_file(os.path.join(
-            module_path, "conftest.py"), module.script or "# Empty module script\n")
-        write_content_to_file(os.path.join(
-            module_path, f"{testcase.number}.py"), testcase.script) if testcase.script else None
-        write_content_to_file(os.path.join(
-            local_path, "main.py"), main_script_content or "# Empty main script\n")
+        write_content_to_file(
+            os.path.join(product_path, "conftest.py"),
+            "aaa" or "# Empty porduct script\n",
+        )
+        write_content_to_file(
+            os.path.join(module_path, "conftest.py"),
+            module.script or "# Empty module script\n",
+        )
+        (
+            write_content_to_file(
+                os.path.join(module_path, f"{testcase.number}.py"), testcase.script
+            )
+            if testcase.script
+            else None
+        )
+        write_content_to_file(
+            os.path.join(local_path, "main.py"),
+            main_script_content or "# Empty main script\n",
+        )

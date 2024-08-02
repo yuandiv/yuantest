@@ -8,7 +8,6 @@
           placeholder="请输入过滤条件"
           clearable
           prefix-icon="Search"
-          style="margin-bottom: 20px"
         />
       </div>
       <div>

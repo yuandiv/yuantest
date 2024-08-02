@@ -1,7 +1,7 @@
 <template>
   <div class="app-container">
     <el-tabs
-      v-model="fristTab"
+      v-model="firstTab"
       class="demo-tabs"
       type="border-card"
       @tab-click="handleClick"
@@ -30,7 +30,7 @@ import Testcase from "./components/Testcase";
 import Scripts from "./components/Scripts";
 import Setting from "./components/Setting";
 
-const fristTab = ref("summary");
+const firstTab = ref("summary");
 const activeName = ref("summary");
 const tabs = ref([
   {

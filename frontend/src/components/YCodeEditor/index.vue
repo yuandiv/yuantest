@@ -5,6 +5,8 @@
 import * as monaco from "monaco-editor";
 import { initializeMonacoWorkers } from "./monacoWorkers";
 
+const { proxy } = getCurrentInstance();
+
 // 定义组件的属性
 const props = defineProps({
   modelValue: String,
@@ -22,9 +24,8 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["update:modelValue", "change", "editor-mounted"]);
-const codeEditorRef = ref(null);
 let editor;
+const emit = defineEmits(["update:modelValue", "change", "editor-mounted"]);
 
 watch(
   () => props.modelValue,
@@ -36,9 +37,16 @@ watch(
   }
 );
 
+watch(
+  () => props.readOnly,
+  (newReadOnly) => {
+    editor.updateOptions({ readOnly: newReadOnly });
+  }
+);
+
 onMounted(() => {
-  if (codeEditorRef.value && !editor) {
-    editor = monaco.editor.create(codeEditorRef.value, {
+  if (proxy.$refs.codeEditorRef && !editor) {
+    editor = monaco.editor.create(proxy.$refs.codeEditorRef, {
       value: props.modelValue,
       language: props.language,
       theme: props.theme,
@@ -47,7 +55,6 @@ onMounted(() => {
       renderSideBySide: false,
       automaticLayout: true, // 自动布局
     });
-
     editor.onDidChangeModelContent(() => {
       const currentValue = editor.getValue();
       emit("update:modelValue", currentValue);

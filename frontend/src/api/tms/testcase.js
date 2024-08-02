@@ -51,3 +51,11 @@ export function delTestCase(id) {
     method: 'delete'
   })
 }
+
+// 生成用例脚本模板
+export function getTemplate(id) {
+  return request({
+    url: `/tms/testcase/${id}/template/`,
+    method: 'get'
+  });
+}

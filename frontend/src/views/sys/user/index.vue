@@ -9,7 +9,6 @@
             placeholder="请输入部门名称"
             clearable
             prefix-icon="Search"
-            style="margin-bottom: 20px"
           />
         </div>
         <div>
