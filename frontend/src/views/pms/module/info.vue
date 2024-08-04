@@ -47,7 +47,7 @@
     <el-row :gutter="10" :loading="loading">
       <!-- 左侧详情展示 -->
       <el-col :lg="16" :xs="24">
-        <reqs-card :module="id" />
+        <reqs-card ref="reqsCardRef" :module="id" />
         <br />
         <el-card>
           <div class="card-header">
@@ -169,6 +169,7 @@ function getInfo() {
   getHistory(id).then((res) => {
     historys.value = res.data;
   });
+  // proxy.$refs.reqsCardRef.getList();
 }
 
 /** 查询某条历史记录 */

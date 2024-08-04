@@ -419,3 +419,23 @@ export function countDataByCreateTime(data) {
 
   return result;
 }
+
+/**
+ * 根据当前节点收集所有节点的ID
+ * @param {*} data 
+ * @returns 
+ */
+export function extractNodeIds(data) {
+  let result = [];
+  function traverse(node) {
+    // 仅提取当前节点的id  
+    result.push(node.id);
+    // 递归遍历子节点  
+    if (node.children && node.children.length > 0) {
+      node.children.forEach(child => traverse(child));
+    }
+  }
+  // 从根节点开始遍历  
+  traverse(data);
+  return result;
+}

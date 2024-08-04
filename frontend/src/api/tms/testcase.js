@@ -59,3 +59,21 @@ export function getTemplate(id) {
     method: 'get'
   });
 }
+
+// 导入脚本
+export function importScript(data) {
+  return request({
+    url: `/tms/testcase/import_script/`,
+    method: 'post',
+    data: data
+  })
+}
+
+// 导出脚本
+export function exportScript(data) {
+  return request({
+    url: `/tms/testcase/export_script/`,
+    method: 'post',
+    data: data
+  })
+}

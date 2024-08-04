@@ -3,27 +3,12 @@
     <!-- 模块搜索 -->
     <el-col :span="6" :xs="24">
       <div>
-        <el-input
-          v-model="nodeName"
-          placeholder="请输入过滤条件"
-          clearable
-          prefix-icon="Search"
-        />
+        <el-input v-model="nodeName" placeholder="请输入过滤条件" clearable prefix-icon="Search" />
       </div>
       <div>
-        <el-tree
-          class="tree-border"
-          :data="caseOptions"
-          :props="{ label: 'name', children: 'children' }"
-          :expand-on-click-node="false"
-          :filter-node-method="filterNode"
-          ref="caseRef"
-          node-key="id"
-          highlight-current
-          default-expand-all
-          empty-text="加载中，请稍候"
-          @node-click="handleNodeClick"
-        >
+        <el-tree class="tree-border" :data="caseOptions" :props="{ label: 'name', children: 'children' }"
+          :expand-on-click-node="false" :filter-node-method="filterNode" ref="caseRef" node-key="id" highlight-current
+          default-expand-all empty-text="加载中，请稍候" @node-click="handleNodeClick">
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
             <svg-icon :icon-class="getNodeIconClass(data)" /> {{ node.label }}
@@ -42,20 +27,12 @@
               form.name
             }}</el-descriptions-item>
             <el-descriptions-item label="所属产品">
-              <router-link
-                v-if="form.product"
-                :to="'/pms/product-info/index/' + form.product.value"
-                class="link-type"
-              >
+              <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value" class="link-type">
                 <span>{{ form.product.label }}</span>
               </router-link>
             </el-descriptions-item>
             <el-descriptions-item label="所属模块">
-              <router-link
-                v-if="form.module"
-                :to="'/pms/module-info/index/' + form.module.value"
-                class="link-type"
-              >
+              <router-link v-if="form.module" :to="'/pms/module-info/index/' + form.module.value" class="link-type">
                 <span>{{ form.module.label }}</span>
               </router-link>
             </el-descriptions-item>
@@ -84,25 +61,26 @@
         </el-card>
         <br />
         <el-card>
-          <div class="card-header">
-            <h4>
-              <strong>用例步骤</strong>
-              <el-tooltip placement="right">
-                <template #content>
-                  <div>
-                    当用例类型为“协议测试”时，可双击步骤所在行，在弹出的对话框中查看步骤详细信息。
-                  </div>
-                </template>
-                <el-icon>
-                  <question-filled />
-                </el-icon>
-              </el-tooltip>
-            </h4>
-          </div>
-          <div class="card-body">
-            <steps-info :form="form" />
-          </div>
+          <steps-info :form="form" />
         </el-card>
+        <br />
+        <el-descriptions direction="vertical" :column="1" border>
+          <el-descriptions-item label="关联需求">
+            <router-link v-for="(item, index) in form.reqs" :to="'/pms/requirement-info/index/' + item.value"
+              class="link-type">
+              <span>{{ index + 1 }}.{{ item.label }}</span>
+              <br />
+            </router-link>
+          </el-descriptions-item>
+          <el-descriptions-item label="关联缺陷" :span="2">
+            <router-link v-for="(item, index) in form.bug_set" :to="'/tms/bug-info/index/' + item.value"
+              class="link-type">
+              <span>{{ index + 1 }}.{{ item.label }}</span>
+              <br />
+            </router-link>
+          </el-descriptions-item>
+        </el-descriptions>
+
       </div>
       <el-card v-else>
         <el-descriptions :column="2" border>
@@ -113,20 +91,12 @@
             form.name
           }}</el-descriptions-item>
           <el-descriptions-item label="所属产品">
-            <router-link
-              v-if="form.product"
-              :to="'/pms/product-info/index/' + form.product.value"
-              class="link-type"
-            >
+            <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value" class="link-type">
               <span>{{ form.product.label }}</span>
             </router-link>
           </el-descriptions-item>
           <el-descriptions-item label="父模块">
-            <router-link
-              v-if="form.parent"
-              :to="'/pms/module-info/index/' + form.parent.value"
-              class="link-type"
-            >
+            <router-link v-if="form.parent" :to="'/pms/module-info/index/' + form.parent.value" class="link-type">
               <span>{{ form.parent.label }}</span>
             </router-link>
           </el-descriptions-item>

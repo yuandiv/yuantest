@@ -35,8 +35,19 @@ def write_content_to_file(filename, content):
         filename (str): 文件路径
         content (str): 文件内容
     """
-    with open(filename, "w") as file:
+    with open(filename, "w", encoding='utf-8') as file:
         file.write(content)
+
+
+def read_content_from_file(filename):
+    """从文件读取内容
+
+    Args:
+        filename (str): 文件路径
+    """
+    with open(filename, "r", encoding='utf-8') as file:
+        content = file.read()
+        return content
 
 
 def build_pytest_project(local_path, testcases):
@@ -52,29 +63,29 @@ def build_pytest_project(local_path, testcases):
         module = testcase.module
 
         # 创建产品、模块和测试用例的路径
-        product_path = os.path.join(local_path, product.name)
-        module_path = os.path.join(product_path, get_full_path_for_module(module))
+        product_path = os.path.join(local_path, product.number.lower())
+        module_path = os.path.join(
+            product_path, get_full_path_for_module(module))
 
         # 确保目录存在
         ensure_directory(product_path)
         ensure_directory(module_path)
 
-        main_script_content = """
-        import pytest
+        main_script_content = """import yuantest
 
-        def main():
-            # 执行当前目录文件夹下的所有测试用例
-            # 使用 -v 参数使输出更加详终，使用 -s 参数允许打印输出
-            pytest.main(['-vs', '.'])
+def main():
+    # 执行当前目录文件夹下的所有测试用例
+    # 使用 -v 参数使输出更加详终，使用 -s 参数允许打印输出
+    yuantest.main(['-vs', '.'])
 
-        if __name__ == '__main__':
-            main()
+    if __name__ == '__main__':
+        main()
         """
 
         # 写入各自的.py文件
         write_content_to_file(
-            os.path.join(product_path, "conftest.py"),
-            "aaa" or "# Empty porduct script\n",
+            os.path.join(product_path, "main.py"),
+            product.script or main_script_content,
         )
         write_content_to_file(
             os.path.join(module_path, "conftest.py"),
@@ -82,12 +93,28 @@ def build_pytest_project(local_path, testcases):
         )
         (
             write_content_to_file(
-                os.path.join(module_path, f"{testcase.number}.py"), testcase.script
+                os.path.join(
+                    module_path, f"{testcase.number.lower()}.py"), testcase.script
             )
             if testcase.script
             else None
         )
-        write_content_to_file(
-            os.path.join(local_path, "main.py"),
-            main_script_content or "# Empty main script\n",
-        )
+
+
+def load_pytest_project(local_path, product, module, testcase):
+    for root, dirs, files in os.walk(local_path):
+        for file in files:
+            model = testcase
+            filename, _ = os.path.splitext(file)
+            number = os.path.basename(root).upper()
+
+            if (filename == 'main'):
+                model = product
+            elif (filename == 'conftest'):
+                model = module
+            else:
+                number, _ = os.path.splitext(
+                    os.path.basename(os.path.join(root, file)))
+                number = number.upper()
+            model.objects.filter(number=number).update(
+                script=read_content_from_file(os.path.join(root, file)))

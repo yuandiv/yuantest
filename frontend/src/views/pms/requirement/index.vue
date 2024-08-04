@@ -5,6 +5,9 @@
       <el-form-item label="产品名称" prop="product">
         <y-select v-model="queryParams.product" placeholder="请选择产品名称" :optionsFunc="listProduct" />
       </el-form-item>
+      <el-form-item label="模块名称" prop="product">
+        <y-select v-model="queryParams.module" placeholder="请选择模块名称" :optionsFunc="listModule" />
+      </el-form-item>
       <el-form-item label="需求名称" prop="name">
         <el-input v-model="queryParams.name" placeholder="请输入需求名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
@@ -75,37 +78,39 @@
       </el-table-column>
       <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
+        :show-overflow-tooltip="true" sortable />
+      <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <y-dict-tag :options="pms_req_origin" :value="scope.row.origin" />
         </template>
       </el-table-column>
-      <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[5].visible"
+      <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[6].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <y-dict-tag :options="pms_req_classify" :value="scope.row.classify" />
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" v-if="columns[6].visible" sortable>
+      <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
         <template #default="scope">
           <y-dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[7].visible" sortable
+      <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
 
-      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[8].visible" sortable
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[9].visible" width="160" sortable
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[10].visible" width="160" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[10].visible" sortable
+      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[11].visible" sortable
+      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
         :show-overflow-tooltip="true" />
 
       <el-table-column label="操作" fixed="right" align="center" width="250">
@@ -180,6 +185,7 @@
 
 <script setup name="ReqList">
 import { listProduct } from "@/api/pms/product"
+import { listModule } from "@/api/pms/module"
 import { listRequirement, getRequirement, addRequirement, updateRequirement, delRequirement } from "@/api/pms/requirement";
 import AuReq from "./components/AuReq";
 import AdCase from "./components/AdCase";
@@ -224,19 +230,21 @@ const columns = ref([
   { key: 1, label: `需求编号`, visible: false },
   { key: 2, label: `需求名称`, visible: true },
   { key: 3, label: `所属产品`, visible: true },
-  { key: 4, label: `需求来源`, visible: true },
-  { key: 5, label: `需求分类`, visible: true },
-  { key: 6, label: `状态`, visible: true },
-  { key: 7, label: `负责人`, visible: true },
-  { key: 8, label: `创建人`, visible: true },
-  { key: 9, label: `创建时间`, visible: true },
-  { key: 10, label: `缺陷数`, visible: true },
-  { key: 11, label: `用例数`, visible: true },
+  { key: 4, label: `所属产品`, visible: true },
+  { key: 5, label: `需求来源`, visible: true },
+  { key: 6, label: `需求分类`, visible: true },
+  { key: 7, label: `状态`, visible: true },
+  { key: 8, label: `负责人`, visible: true },
+  { key: 9, label: `创建人`, visible: true },
+  { key: 10, label: `创建时间`, visible: true },
+  { key: 11, label: `缺陷数`, visible: true },
+  { key: 12, label: `用例数`, visible: true },
 ]);
 
 const data = reactive({
   queryParams: {
     product: undefined,
+    module: undefined,
     name: undefined,
     status: undefined,
     page: 1,

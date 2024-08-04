@@ -3,27 +3,12 @@
     <!-- 模块搜索 -->
     <el-col :span="6" :xs="24">
       <div>
-        <el-input
-          v-model="nodeName"
-          placeholder="请输入过滤条件"
-          clearable
-          prefix-icon="Search"
-        />
+        <el-input v-model="nodeName" placeholder="请输入过滤条件" clearable prefix-icon="Search" />
       </div>
       <div>
-        <el-tree
-          class="tree-border"
-          :data="moduleOptions"
-          :props="{ label: 'name', children: 'children' }"
-          :expand-on-click-node="false"
-          :filter-node-method="filterNode"
-          ref="caseRef"
-          node-key="id"
-          highlight-current
-          default-expand-all
-          empty-text="加载中，请稍候"
-          @node-click="handleNodeClick"
-        >
+        <el-tree class="tree-border" :data="moduleOptions" :props="{ label: 'name', children: 'children' }"
+          :expand-on-click-node="false" :filter-node-method="filterNode" ref="caseRef" node-key="id" highlight-current
+          default-expand-all empty-text="加载中，请稍候" @node-click="handleNodeClick">
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
             <svg-icon icon-class="folder" /> {{ node.label }}
@@ -39,6 +24,7 @@
 
 <script setup>
 import { treeselect } from "@/api/pms/module";
+import { extractNodeIds } from "@/utils/base";
 import BugsCard from "@/views/tms/bug/components/BugsCard";
 
 const route = useRoute();
@@ -47,16 +33,6 @@ const { proxy } = getCurrentInstance();
 const nodeName = ref("");
 const moduleOptions = ref([]);
 const nodeId = ref("");
-
-const data = reactive({
-  queryParams: {
-    module: undefined,
-    page: 1,
-    limit: 10,
-  },
-});
-
-const { queryParams } = toRefs(data);
 
 /** 通过条件过滤节点 */
 const filterNode = (value, data) => !value || data.name.includes(value);
@@ -81,9 +57,10 @@ async function getTreeNode() {
 }
 
 /** 节点单击事件 */
-async function handleNodeClick(data) {
-  queryParams.value.module = data.id;
-  proxy.$refs.bugsCardRef.getList(queryParams.value);
+async function handleNodeClick(data, node, item, event) {
+  // let modules = extractNodeIds(data);
+  // proxy.$refs.bugsCardRef.getList({ module_in: modules }); // 当前不支持包含关系查询
+  proxy.$refs.bugsCardRef.getList({ module: data.id });
 }
 
 onMounted(getTreeNode);

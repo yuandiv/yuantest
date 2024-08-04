@@ -9,7 +9,7 @@ from datetime import datetime
 from apps.tms.job.utils.db import *
 from apps.tms.job.utils.node import execute_step_on_node
 from apps.tms.job.utils.distribute import distribute_cases_to_node, distribute_cases_by_order
-from apps.tms.job.utils.project import build_pytest_project
+from apps.tms.testcase.project import build_pytest_project
 from application import settings
 
 
@@ -19,7 +19,8 @@ def start(job_id):
                run_time=datetime.now(), finished=None)
     job_execution = init_execution(job_id)
     if (job_execution.job.type == '1'):
-        run_task.delay(job_id, job_execution.id, [(testcase.id,[]) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
+        run_task.delay(job_id, job_execution.id, [(testcase.id, [
+        ]) for testcase in JobLog.objects.filter(job_execution=job_execution.id)])
 
 
 def stop(job_id):

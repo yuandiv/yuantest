@@ -33,6 +33,11 @@ class Product(CoreModel):
         verbose_name="产品类型",
         help_text="产品类型"
     )
+    script = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name="执行脚本"
+    )
 
     def __str__(self) -> str:
         return self.name

@@ -1,22 +1,9 @@
 <template>
   <div class="app-container">
-    <el-tabs
-      v-model="firstTab"
-      class="demo-tabs"
-      type="border-card"
-      @tab-click="handleClick"
-    >
-      <el-tab-pane
-        v-for="(item, index) in tabs"
-        :key="index"
-        :label="item.label"
-        :name="item.name"
-      >
+    <el-tabs v-model="firstTab" class="demo-tabs" type="border-card" @tab-click="handleClick">
+      <el-tab-pane v-for="(item, index) in tabs" :key="index" :label="item.label" :name="item.name">
         <keep-alive>
-          <component
-            :is="components[item.name]"
-            v-if="item.name === activeName"
-          ></component>
+          <component :is="components[item.name]" v-if="item.name === activeName"></component>
         </keep-alive>
       </el-tab-pane>
     </el-tabs>
@@ -25,9 +12,10 @@
 
 <script setup>
 import Summary from "./components/Summary";
-import Bug from "./components/Bug";
+import Requirement from "./components/Requirement";
 import Testcase from "./components/Testcase";
 import Scripts from "./components/Scripts";
+import Bug from "./components/Bug";
 import Setting from "./components/Setting";
 
 const firstTab = ref("summary");
@@ -38,8 +26,8 @@ const tabs = ref([
     name: "summary",
   },
   {
-    label: "缺陷",
-    name: "bug",
+    label: "需求",
+    name: "requirement",
   },
   {
     label: "用例",
@@ -50,6 +38,10 @@ const tabs = ref([
     name: "scripts",
   },
   {
+    label: "缺陷",
+    name: "bug",
+  },
+  {
     label: "设置",
     name: "setting",
   },
@@ -58,9 +50,10 @@ const tabs = ref([
 // 组件映射
 const components = {
   summary: Summary,
-  bug: Bug,
+  requirement: Requirement,
   testcase: Testcase,
   scripts: Scripts,
+  bug: Bug,
   setting: Setting,
 };
 
@@ -70,7 +63,7 @@ function handleClick(tab, event) {
 </script>
 
 <style>
-.demo-tabs > .el-tabs__comp {
+.demo-tabs>.el-tabs__comp {
   color: #6b778c;
 }
 </style>

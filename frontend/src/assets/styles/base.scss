@@ -140,7 +140,7 @@ h6 {
   background: #ffffff none;
   border-radius: 4px;
   width: 100%;
-  max-height: 500px; /* 设置最大高度，当内容超过最大高度时显示垂直滚动条*/
+  max-height: 600px; /* 设置最大高度，当内容超过最大高度时显示垂直滚动条*/
   overflow-y: auto; /* 显示水平滚动条*/
   overflow-x: auto; /* 显示水平滚动条 */
   .el-tree-node__label {

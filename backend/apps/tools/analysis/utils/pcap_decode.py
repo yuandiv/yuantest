@@ -1,4 +1,4 @@
-# coding:UTF-8
+# -*- coding: utf-8 -*-
 
 
 from scapy.all import *
@@ -22,7 +22,7 @@ class PcapDecode:
 
     def load_protocol_file(self, file_path):
         protocol_dict = dict()
-        with open(file_path, 'r', encoding='UTF-8') as f:
+        with open(file_path, 'r', encoding='utf-8') as f:
             lines = f.readlines()
         for line in lines:
             key, value = line.strip('\r\n').split(':')

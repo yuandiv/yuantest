@@ -1,9 +1,5 @@
 <template>
-  <div
-    :class="className"
-    :style="{ height: height, width: width }"
-    ref="chartContainer"
-  />
+  <div :class="className" :style="{ height: height, width: width }" ref="chartContainer" />
 </template>
 
 <script setup>
@@ -72,7 +68,7 @@ function initChart() {
       ],
       series: [
         {
-          name: "用例级别",
+          name: "用例状态",
           type: "bar",
           stack: "vistors",
           barWidth: "60%",
