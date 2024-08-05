@@ -8,7 +8,7 @@ from datetime import datetime
 from core.initialize import Initialize
 from apps.sys.models import Menu, DictType, DictData
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
 
 
@@ -24,7 +24,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "产品类型",
                 "type": "pms_product_type",
-                "remark": "产品类型列表"
+                "remark": "产品类型列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -34,7 +34,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求分类",
                 "type": "pms_req_classify",
-                "remark": "产品需求分类列表"
+                "remark": "产品需求分类列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -44,7 +44,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求关闭类型",
                 "type": "pms_req_close",
-                "remark": "需求关闭类型列表"
+                "remark": "需求关闭类型列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -54,7 +54,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求来源",
                 "type": "pms_req_origin",
-                "remark": "产品需求来源列表"
+                "remark": "产品需求来源列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -64,7 +64,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求状态",
                 "type": "pms_req_status",
-                "remark": "需求状态列表"
+                "remark": "需求状态列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -74,7 +74,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求阶段",
                 "type": "pms_req_stage",
-                "remark": "需求阶段列表"
+                "remark": "需求阶段列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -84,7 +84,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "需求评审结果",
                 "type": "pms_req_review",
-                "remark": "需求评审结果列表"
+                "remark": "需求评审结果列表",
             },
         ]
         dict_data = [
@@ -101,7 +101,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "正常类型"
+                "remark": "正常类型",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -116,7 +116,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "多分支类型"
+                "remark": "多分支类型",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -131,7 +131,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "多平台类型"
+                "remark": "多平台类型",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -146,7 +146,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品功能类需求"
+                "remark": "产品功能类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -161,7 +161,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品性能类需求"
+                "remark": "产品性能类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -176,7 +176,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品接口类需求"
+                "remark": "产品接口类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -191,7 +191,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品安全类需求"
+                "remark": "产品安全类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -206,7 +206,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品体验类需求"
+                "remark": "产品体验类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -221,7 +221,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品改进类需求"
+                "remark": "产品改进类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -236,7 +236,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品其他类需求"
+                "remark": "产品其他类需求",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -251,7 +251,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "已完成"
+                "remark": "已完成",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -266,7 +266,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "重复"
+                "remark": "重复",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -281,7 +281,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "延期"
+                "remark": "延期",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -296,7 +296,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "不做"
+                "remark": "不做",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -311,7 +311,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "已取消"
+                "remark": "已取消",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -326,7 +326,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "设计如此"
+                "remark": "设计如此",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -341,7 +341,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "客户/用户"
+                "remark": "客户/用户",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -356,7 +356,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品经理"
+                "remark": "产品经理",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -371,7 +371,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "市场"
+                "remark": "市场",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -386,7 +386,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "运营"
+                "remark": "运营",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -401,7 +401,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "技术支持"
+                "remark": "技术支持",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -416,7 +416,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "竞争对手"
+                "remark": "竞争对手",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -431,7 +431,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "合作伙伴"
+                "remark": "合作伙伴",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -446,7 +446,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "开发人员"
+                "remark": "开发人员",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -461,7 +461,7 @@ class Init(Initialize):
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "测试人员"
+                "remark": "测试人员",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -476,7 +476,7 @@ class Init(Initialize):
                 "value": "9",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "产品缺陷"
+                "remark": "产品缺陷",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -491,7 +491,7 @@ class Init(Initialize):
                 "value": "10",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "相关会议"
+                "remark": "相关会议",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -506,7 +506,7 @@ class Init(Initialize):
                 "value": "11",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "博客论坛"
+                "remark": "博客论坛",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -521,7 +521,7 @@ class Init(Initialize):
                 "value": "12",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "其他"
+                "remark": "其他",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -536,7 +536,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "草稿"
+                "remark": "草稿",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -551,7 +551,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "评审中"
+                "remark": "评审中",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -566,7 +566,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "已激活"
+                "remark": "已激活",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -581,7 +581,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "已变更"
+                "remark": "已变更",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -596,7 +596,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": "已关闭"
+                "remark": "已关闭",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -611,7 +611,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "未开始"
+                "remark": "未开始",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -626,7 +626,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "已计划"
+                "remark": "已计划",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -641,7 +641,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "已计划"
+                "remark": "已计划",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -656,7 +656,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "开发中"
+                "remark": "开发中",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -671,7 +671,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "开发完毕"
+                "remark": "开发完毕",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -686,7 +686,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "测试中"
+                "remark": "测试中",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -701,7 +701,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "测试完毕"
+                "remark": "测试完毕",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -716,7 +716,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "已验收"
+                "remark": "已验收",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -731,7 +731,7 @@ class Init(Initialize):
                 "value": "8",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "已发布"
+                "remark": "已发布",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -746,7 +746,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": "确认通过"
+                "remark": "确认通过",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -761,7 +761,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": "有待明确"
+                "remark": "有待明确",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -776,7 +776,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "撤销变更"
+                "remark": "撤销变更",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -791,7 +791,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": "拒绝"
+                "remark": "拒绝",
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -1261,5 +1261,5 @@ def main(reset=False):
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

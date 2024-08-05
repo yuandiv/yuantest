@@ -19,17 +19,17 @@ class VersionViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Version.objects.all()
     serializer_class = VersionSerializer
+    list_serializer_class = ListVersionSerializer
     filter_class = VersionFilter
     import_resources = VersionResouces
     export_resources = VersionResouces
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(
-            self.get_queryset())
-        serializer = VersionTreeSelectSerializer(
-            queryset, many=True, request=request)
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = VersionTreeSelectSerializer(queryset, many=True, request=request)
         data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

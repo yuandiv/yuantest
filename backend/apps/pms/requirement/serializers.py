@@ -6,22 +6,43 @@ from apps.tms.models import Bug
 from .models import Requirement
 
 
+class ListRequirementSerializer(CustomModelSerializer):
+    """
+    产品需求-列表序列化器
+    """
+
+    product_name = serializers.CharField(read_only=True, source="product.name")
+    module_name = serializers.CharField(read_only=True, source="module.name")
+    owner_name = serializers.CharField(read_only=True, source="owner.name")
+
+    class Meta:
+        model = Requirement
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
 class RequirementSerializer(CustomModelSerializer):
     """
-    产品需求-查询序列化器
+    产品需求-查询、新增、修改序列化器
     """
+
     product = BaseNameWritableRelatedField()
     parent = BaseNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True)
+        required=False, allow_empty=True, allow_null=True
+    )
     module = BaseNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True)
+        required=False, allow_empty=True, allow_null=True
+    )
     version = BaseNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True)
+        required=False, allow_empty=True, allow_null=True
+    )
     owner = UserNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True)
+        required=False, allow_empty=True, allow_null=True
+    )
     reviewers = UserNameWritableRelatedField(many=True)
     testcase_set = BaseNameWritableRelatedField(
-        many=True, required=False, allow_empty=True, allow_null=True)
+        many=True, required=False, allow_empty=True, allow_null=True
+    )
     bugs = serializers.SerializerMethodField()
 
     def get_bugs(self, instance):
@@ -29,8 +50,7 @@ class RequirementSerializer(CustomModelSerializer):
         for related_case in instance.testcase_set.all():
             for related_bug in related_case.bug_set.all():
                 related_bugs.add(related_bug)
-        related_bugs_serializer = RequirementBugSerializer(
-            related_bugs, many=True)
+        related_bugs_serializer = RequirementBugSerializer(related_bugs, many=True)
         return related_bugs_serializer.data
 
     class Meta:
@@ -41,9 +61,9 @@ class RequirementSerializer(CustomModelSerializer):
 
 class RequirementBugSerializer(CustomModelSerializer):
     """
-    关联缺陷-序列化器
+    产品需求-关联缺陷序列化器
     """
 
     class Meta:
         model = Bug
-        fields = ('id', 'number')
+        fields = ("id", "number")

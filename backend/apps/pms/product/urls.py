@@ -5,8 +5,7 @@ from django.urls import path
 from apps.pms.product.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', ProductViewSet)
+router.register(r"", ProductViewSet)
 
-urlpatterns = [
-]
+urlpatterns = []
 urlpatterns += router.urls

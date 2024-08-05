@@ -18,19 +18,21 @@ class RequirementViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
+    list_serializer_class = ListRequirementSerializer
     filter_class = RequirementFilter
     import_resources = RequirementResouces
     export_resources = RequirementResouces
 
-    @action(methods=['PUT'], detail=True, permission_classes=[])
+    @action(methods=["PUT"], detail=True, permission_classes=[])
     def change_status(self, request, *args, **kwargs):
         """修改状态"""
-        instance = Requirement.objects.filter(id=kwargs.get('pk')).first()
+        instance = Requirement.objects.filter(id=kwargs.get("pk")).first()
         if instance:
-            instance.status = request.data['status']
+            instance.status = request.data["status"]
             instance.save()
-            return JsonResponse(data={'status': instance.status}, msg="修改成功")
+            return JsonResponse(data={"status": instance.status}, msg="修改成功")
         else:
             return JsonResponse(msg="修改失败")

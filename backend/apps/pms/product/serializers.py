@@ -9,8 +9,10 @@ class ProductSerializer(CustomModelSerializer):
     """
     执行日志-序列化器
     """
+
     owner = UserNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True)
+        required=False, allow_empty=True, allow_null=True
+    )
 
     class Meta:
         model = Product

@@ -19,23 +19,23 @@ class ModuleViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
+    list_serializer_class = ListModuleSerializer
     filter_class = ModuleFilter
     import_resources = ModuleResouces
     export_resources = ModuleResouces
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def prefix(self, request, *args, **kwargs):
-        module = Module.objects.get(id=request.query_params['id'])
-        data = module.product.number + '_' + module.number + '_'
+        module = Module.objects.get(id=request.query_params["id"])
+        data = module.product.number + "_" + module.number + "_"
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
-        queryset = self.filter_queryset(
-            self.get_queryset())
-        serializer = ModuleTreeSelectSerializer(
-            queryset, many=True, request=request)
+        queryset = self.filter_queryset(self.get_queryset())
+        serializer = ModuleTreeSelectSerializer(queryset, many=True, request=request)
         data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

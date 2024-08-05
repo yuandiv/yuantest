@@ -15,6 +15,7 @@ class ProductViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     filter_class = ProductFilter
