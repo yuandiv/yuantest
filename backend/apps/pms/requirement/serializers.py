@@ -14,6 +14,18 @@ class ListRequirementSerializer(CustomModelSerializer):
     product_name = serializers.CharField(read_only=True, source="product.name")
     module_name = serializers.CharField(read_only=True, source="module.name")
     owner_name = serializers.CharField(read_only=True, source="owner.name")
+    bugs_count = serializers.SerializerMethodField()
+    testcases_count = serializers.SerializerMethodField()
+
+    def get_testcases_count(self, instance):
+        return len(instance.testcase_set.all())
+
+    def get_bugs_count(self, instance):
+        related_bugs = set()
+        for related_case in instance.testcase_set.all():
+            for related_bug in related_case.bug_set.all():
+                related_bugs.add(related_bug)
+        return len(related_bugs)
 
     class Meta:
         model = Requirement

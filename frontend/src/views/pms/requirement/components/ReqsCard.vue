@@ -9,7 +9,7 @@
       <el-table v-loading="loading" :data="requirementList">
         <el-table-column label="序号" width="100" align="center" type="index">
           <template #default="scope">
-            {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
+            {{ computeIndex(scope.$index) }}
           </template>
         </el-table-column>
         <el-table-column label="优先级" width="100" align="center" prop="priority" sortable :show-overflow-tooltip="true">
@@ -67,7 +67,7 @@ const requirementList = ref([]);
 const props = defineProps({
   title: {
     type: String,
-    default: undefined,
+    default: '需求信息',
   },
   version: {
     type: String,
@@ -79,29 +79,39 @@ const props = defineProps({
   },
 });
 
-const data = reactive({
-  queryParams: {
-    version: props.version,
-    module: props.module,
-    status: undefined,
-    page: 1,
-    limit: 10,
-  },
+// 初始化 queryParams
+const queryParams = reactive({
+  version: props.version,
+  module: props.module,
+  status: undefined,
+  page: 1,
+  limit: 10,
 });
 
-const { queryParams } = toRefs(data);
-
-/** 查询列表 */
-function getList(queryParams) {
-  loading.value = true;
-  listRequirement(queryParams).then((res) => {
-    requirementList.value = res.data;
-    total.value = res.total;
-    loading.value = false;
-  });
+function computeIndex(index) {
+  return index + (queryParams.page - 1) * queryParams.limit + 1;
 }
 
-defineExpose({
-  getList,
-});
+/** 监控Props变化，并更新查询参数 */
+watch([() => props.module, () => props.version], ([newModule, newVersion], [oldModule, oldVersion]) => {
+  if (newModule !== oldModule || newVersion !== oldVersion) {
+    queryParams.module = newModule;
+    queryParams.version = newVersion;
+    getList();
+  }
+}, { immediate: true });
+
+/** 查询列表 */
+async function getList() {
+  loading.value = true;
+  try {
+    const response = await listRequirement(queryParams);
+    requirementList.value = response.data;
+    total.value = response.total;
+  } catch (error) {
+    console.error('Failed to fetch requirements:', error);
+  } finally {
+    loading.value = false;
+  }
+}
 </script>

@@ -47,7 +47,8 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="versionList" @selection-change="handleSelectionChange" border>
+    <el-table v-loading="loading" row-key="id" :data="versionList" @selection-change="handleSelectionChange"
+      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" border>
       <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -64,7 +65,7 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" align="center" prop="product.label" v-if="columns[2].visible"
+      <el-table-column label="所属产品" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
       <el-table-column label="状态" align="center" prop="status" v-if="columns[3].visible" sortable>
         <template #default="scope">
@@ -171,8 +172,8 @@ function getList() {
   listVersion(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       loading.value = false;
-      versionList.value = response.data;
-      total.value = response.total;
+      versionList.value = proxy.handleTree(response.data, "id");
+      total.value = versionList.value.length;
     }
   );
 }

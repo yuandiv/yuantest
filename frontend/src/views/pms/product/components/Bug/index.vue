@@ -17,14 +17,13 @@
       </div>
     </el-col>
     <el-col :span="18" :xs="24">
-      <bugs-card ref="bugsCardRef" :module="nodeId"></bugs-card>
+      <bugs-card :module="module"></bugs-card>
     </el-col>
   </el-row>
 </template>
 
 <script setup>
 import { treeselect } from "@/api/pms/module";
-import { extractNodeIds } from "@/utils/base";
 import BugsCard from "@/views/tms/bug/components/BugsCard";
 
 const route = useRoute();
@@ -32,7 +31,7 @@ const { proxy } = getCurrentInstance();
 
 const nodeName = ref("");
 const moduleOptions = ref([]);
-const nodeId = ref("");
+const module = ref(undefined);
 
 /** 通过条件过滤节点 */
 const filterNode = (value, data) => !value || data.name.includes(value);
@@ -57,10 +56,8 @@ async function getTreeNode() {
 }
 
 /** 节点单击事件 */
-async function handleNodeClick(data, node, item, event) {
-  // let modules = extractNodeIds(data);
-  // proxy.$refs.bugsCardRef.getList({ module_in: modules }); // 当前不支持包含关系查询
-  proxy.$refs.bugsCardRef.getList({ module: data.id });
+async function handleNodeClick(data) {
+  module.value = data.id;
 }
 
 onMounted(getTreeNode);

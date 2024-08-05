@@ -17,14 +17,13 @@
       </div>
     </el-col>
     <el-col :span="18" :xs="24">
-      <reqs-card ref="reqsCardRef" :module="nodeId"></reqs-card>
+      <reqs-card ref="reqsCardRef" :module="module"></reqs-card>
     </el-col>
   </el-row>
 </template>
 
 <script setup>
 import { treeselect } from "@/api/pms/module";
-import { extractNodeIds } from "@/utils/base"
 import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
 
 const route = useRoute();
@@ -32,7 +31,7 @@ const { proxy } = getCurrentInstance();
 
 const nodeName = ref("");
 const moduleOptions = ref([]);
-const nodeId = ref("");
+const module = ref(undefined);
 
 /** 通过条件过滤节点 */
 const filterNode = (value, data) => !value || data.name.includes(value);
@@ -50,17 +49,19 @@ async function getTreeNode() {
       showcase: false,
     });
     moduleOptions.value = response.data;
-    handleNodeClick(moduleOptions.value[0]);
+    if (moduleOptions.value.length > 0) {
+      handleNodeClick(moduleOptions.value[0]); // 默认选择第一个节点
+    }
   } catch (error) {
     console.error("Failed to fetch tree node:", error);
   }
 }
 
 /** 节点单击事件 */
-async function handleNodeClick(data, node, item, event) {
-  // let modules = extractNodeIds(data);
-  // proxy.$refs.reqsCardRef.getList({ module_in: modules }); // 当前不支持包含关系查询
-  proxy.$refs.reqsCardRef.getList({ module: data.id });
+async function handleNodeClick(data) {
+  module.value = data.id
+  console.log(module.value)
+  // proxy.$refs.reqsCardRef.getList()
 }
 
 onMounted(getTreeNode);

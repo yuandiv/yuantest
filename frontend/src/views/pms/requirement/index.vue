@@ -53,22 +53,17 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="requirementList" @selection-change="handleSelectionChange" border>
+    <el-table v-loading="loading" row-key="id" :data="requirementList" @selection-change="handleSelectionChange"
+      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" border>
       <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[0].visible" sortable
-        :show-overflow-tooltip="true">
-        <template #default="scope">
-          <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
-        </template>
-      </el-table-column>
-      <el-table-column label="需求编号" width="300" align="center" prop="id" v-if="columns[1].visible"
+      <el-table-column label="需求编号" width="300" align="center" prop="id" v-if="columns[0].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[2].visible" sortable
+      <el-table-column label="需求名称" width="300" align="center" prop="name" v-if="columns[1].visible" sortable
         :show-overflow-tooltip="true">
         <template #default="scope">
           <router-link :to="'/pms/requirement-info/index/' + scope.row.id" class="link-type">
@@ -76,20 +71,26 @@
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column label="所属产品" width="120" align="center" prop="product.label" v-if="columns[3].visible"
+      <el-table-column label="所属产品" width="120" align="center" prop="product_name" v-if="columns[2].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="所属模块" width="120" align="center" prop="module.label" v-if="columns[4].visible"
+      <el-table-column label="所属模块" width="120" align="center" prop="module_name" v-if="columns[3].visible"
         :show-overflow-tooltip="true" sortable />
-      <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[5].visible"
+      <el-table-column label="需求来源" width="120" align="center" prop="origin" v-if="columns[4].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <y-dict-tag :options="pms_req_origin" :value="scope.row.origin" />
         </template>
       </el-table-column>
-      <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[6].visible"
+      <el-table-column label="需求分类" width="120" align="center" prop="classify" v-if="columns[5].visible"
         :show-overflow-tooltip="true" sortable>
         <template #default="scope">
           <y-dict-tag :options="pms_req_classify" :value="scope.row.classify" />
+        </template>
+      </el-table-column>
+      <el-table-column label="优先级" width="100" align="center" prop="priority" v-if="columns[6].visible" sortable
+        :show-overflow-tooltip="true">
+        <template #default="scope">
+          <y-dict-tag :options="sys_priority_level" :value="scope.row.priority" />
         </template>
       </el-table-column>
       <el-table-column label="状态" align="center" prop="status" v-if="columns[7].visible" sortable>
@@ -97,7 +98,7 @@
           <y-dict-tag :options="pms_req_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="负责人" width="100" align="center" prop="owner.label" v-if="columns[8].visible" sortable
+      <el-table-column label="负责人" width="100" align="center" prop="owner_name" v-if="columns[8].visible" sortable
         :show-overflow-tooltip="true" />
 
       <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[9].visible" sortable
@@ -108,16 +109,16 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="缺陷数" width="100" align="center" prop="bugs.length" v-if="columns[11].visible" sortable
+      <el-table-column label="缺陷数" width="100" align="center" prop="bugs_count" v-if="columns[11].visible" sortable
         :show-overflow-tooltip="true" />
-      <el-table-column label="用例数" width="100" align="center" prop="tcs.length" v-if="columns[12].visible" sortable
+      <el-table-column label="用例数" width="100" align="center" prop="testcases_count" v-if="columns[12].visible" sortable
         :show-overflow-tooltip="true" />
 
       <el-table-column label="操作" fixed="right" align="center" width="250">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit" @click="handleEdit(scope.row)"
-              v-hasPermi="['pms:requirement:edit']">
+            <el-button :disabled="scope.row.status == '4'" link type="primary" icon="Edit"
+              @click="handleEdit(scope.row)" v-hasPermi="['pms:requirement:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="评审" placement="top">
@@ -164,8 +165,8 @@
     </reviewer-select>
 
     <!-- 开始评审对话框 -->
-    <req-review :id="id" v-model="openReReq" :title="title" :getMethod="getRequirement" :updateMethod="updateRequirement"
-      @submited="submited" @close="openReReq = false">
+    <req-review :id="id" v-model="openReReq" :title="title" :getMethod="getRequirement"
+      :updateMethod="updateRequirement" @submited="submited" @close="openReReq = false">
     </req-review>
 
     <!-- 关闭需求对话框 -->
@@ -226,13 +227,13 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 0, label: `优先级`, visible: true },
-  { key: 1, label: `需求编号`, visible: false },
-  { key: 2, label: `需求名称`, visible: true },
+  { key: 0, label: `需求编号`, visible: false },
+  { key: 1, label: `需求名称`, visible: true },
+  { key: 2, label: `所属产品`, visible: true },
   { key: 3, label: `所属产品`, visible: true },
-  { key: 4, label: `所属产品`, visible: true },
-  { key: 5, label: `需求来源`, visible: true },
-  { key: 6, label: `需求分类`, visible: true },
+  { key: 4, label: `需求来源`, visible: true },
+  { key: 5, label: `需求分类`, visible: true },
+  { key: 6, label: `优先级`, visible: true },
   { key: 7, label: `状态`, visible: true },
   { key: 8, label: `负责人`, visible: true },
   { key: 9, label: `创建人`, visible: true },
@@ -260,8 +261,8 @@ function getList() {
   listRequirement(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       loading.value = false;
-      requirementList.value = response.data;
-      total.value = response.total;
+      requirementList.value = proxy.handleTree(response.data, "id");
+      total.value = requirementList.value.length;
     }
   );
 }
