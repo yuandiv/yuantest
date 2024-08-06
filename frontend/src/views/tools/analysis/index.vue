@@ -21,7 +21,8 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['tools:analysis:add']">新增</el-button>
+        <el-button type="primary" plain icon="Plus" @click="handleAdd"
+          v-hasPermi="['tools:analysis:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="info" plain icon="Edit" :disabled="single" @click="handleUpdate"
@@ -44,7 +45,8 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="jobList" @selection-change="handleSelectionChange" border>
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="jobList" @selection-change="handleSelectionChange"
+      border>
       <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -283,19 +285,17 @@ function handleStop(row) {
 };
 
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  idsn.value = row.name || idsn.value;
-  proxy.$modal
-    .confirm('是否确认删除名称为"' + idsn.value + '"的任务吗?')
-    .then(function () {
-      return delAnalysisJob(ids.value);
-    }).then(() => {
-      proxy.$modal.msgSuccess("删除成功");
-      getList();
-    }).catch((err) => {
-      proxy.$modal.msgError(`数据删除失败：${err}`);
-    });
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的任务信息？');
+    await delAnalysisJob(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 /** 详细日志按钮操作 */
@@ -309,6 +309,8 @@ function submited() {
   getList();
 }
 
-getList();
+onMounted(() => {
+  getList();
+})
 
 </script>

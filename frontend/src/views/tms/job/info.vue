@@ -54,7 +54,7 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange" border>
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -348,18 +348,17 @@ function handleJobLog(row) {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除执行日志编号为"' + ids.value + '"的数据项?')
-    .then(function () {
-      return delJobLog(ids.value);
-    })
-    .then(() => {
-      proxy.$modal.msgSuccess("删除成功");
-      getList();
-    })
-    .catch(() => { });
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的执行日志？');
+    await delJobLog(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 /** 格式化用例数据 */
@@ -382,5 +381,8 @@ function submited() {
   getList();
 }
 
-getList();
+onMounted(() => {
+  getList();
+})
+
 </script>

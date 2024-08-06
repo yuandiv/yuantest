@@ -32,7 +32,8 @@
             <el-table-column label="产品名称" align="center" prop="product.label" v-if="columns[0].visible" sortable />
             <el-table-column label="接口名称" align="center" prop="protocol.label" v-if="columns[1].visible" sortable />
             <el-table-column label="接口类型" align="center" prop="type" v-if="columns[2].visible" sortable />
-            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[3].visible" sortable width="160">
+            <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[3].visible" sortable
+                width="160">
                 <template #default="scope">
                     <span>{{ parseTime(scope.row.create_time) }}</span>
                 </template>
@@ -40,8 +41,8 @@
         </el-table>
 
         <!--列表分页-->
-        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-            @pagination="getList" />
+        <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page"
+            v-model:limit="queryParams.limit" @pagination="getList" />
     </div>
 </template>
 
@@ -51,9 +52,6 @@ import { listProtocolType } from "@/api/rms/protocol/type";
 import { listProtocolField } from "@/api/rms/protocol/field";
 
 const { proxy } = getCurrentInstance();
-const { sys_yes_no } = proxy.useDict(
-    "sys_yes_no",
-);
 
 const binding = ref([]);
 const loading = ref(false);

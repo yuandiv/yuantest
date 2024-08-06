@@ -2,11 +2,11 @@
 
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
-from core.response import JsonResponse
-from apps.pms.models import Requirement
-from apps.pms.requirement.serializers import *
-from apps.pms.requirement.resources import *
-from apps.pms.requirement.filters import *
+from .models import Requirement
+from .serializers import *
+from .resources import *
+from .filters import *
+from .permission import RequirementPermission
 
 
 class RequirementViewSet(CustomModelViewSet):
@@ -25,14 +25,4 @@ class RequirementViewSet(CustomModelViewSet):
     filter_class = RequirementFilter
     import_resources = RequirementResouces
     export_resources = RequirementResouces
-
-    @action(methods=["PUT"], detail=True, permission_classes=[])
-    def change_status(self, request, *args, **kwargs):
-        """修改状态"""
-        instance = Requirement.objects.filter(id=kwargs.get("pk")).first()
-        if instance:
-            instance.status = request.data["status"]
-            instance.save()
-            return JsonResponse(data={"status": instance.status}, msg="修改成功")
-        else:
-            return JsonResponse(msg="修改失败")
+    permission_classes = [RequirementPermission]

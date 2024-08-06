@@ -50,12 +50,3 @@ export function delRequirement(id) {
     method: 'delete'
   })
 }
-
-// 需求状态修改
-export function changeReqStatus(data) {
-  return request({
-    url: `/pms/requirement/${data.id}/change_status/`,
-    method: 'put',
-    data: data
-  })
-}

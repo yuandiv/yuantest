@@ -32,12 +32,14 @@
         <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="DataLine" @click="handleFlowAnalysis" v-hasPermi="['tools:analysis:list']">
+        <el-button type="primary" plain icon="DataLine" @click="handleFlowAnalysis"
+          v-hasPermi="['tools:analysis:list']">
           流量统计
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Tickets" @click="handleProtoAnalysis" v-hasPermi="['tools:analysis:list']">
+        <el-button type="primary" plain icon="Tickets" @click="handleProtoAnalysis"
+          v-hasPermi="['tools:analysis:list']">
           协议统计
         </el-button>
       </el-col>
@@ -50,7 +52,8 @@
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table v-loading="loading" row-key="id" :data="infoList" @selection-change="handleSelectionChange">
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="infoList"
+      @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" align="center" prop="index" width="100" />
       <el-table-column label="时间" align="center" prop="time" width="180" v-if="columns[0].visible" />
@@ -195,5 +198,8 @@ function handleDownLoad(row) {
     row.name
   );
 }
-getList();
+
+onMounted(() => {
+  getList();
+})
 </script>

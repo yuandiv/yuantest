@@ -53,8 +53,9 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table v-loading="loading" row-key="id" :data="requirementList" @selection-change="handleSelectionChange"
-      :tree-props="{ children: 'children', hasChildren: 'hasChildren' }" border>
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="requirementList"
+      @selection-change="handleSelectionChange" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+      border>
       <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -200,7 +201,6 @@ const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
 
 const id = ref(null);
 const ids = ref([]);
-const idsn = ref([]);
 const title = ref("");
 const total = ref(0);
 const single = ref(true);
@@ -286,7 +286,6 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
-  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -346,24 +345,22 @@ function handleClose(row) {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  idsn.value = row.name || idsn.value
-  proxy.$modal
-    .confirm(
-      '是否确认删除需求名称为"' +
-      idsn.value +
-      '"的数据项? 若确认删除，该需求关联信息也将被删除！'
-    )
-    .then(() => {
-      return delRequirement(ids.value);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的需求信息？');
+    await delRequirement(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
+
+onMounted(() => {
+  getList();
+})
 
 /** 添加/修改对象后触发事件 */
 function submited() {
@@ -374,6 +371,4 @@ function submited() {
 defineExpose({
   handleQuery,
 });
-
-getList()
 </script>

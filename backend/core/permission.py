@@ -1,30 +1,10 @@
 # -*- coding: utf-8 -*-
 
 import re
-
 from django.contrib.auth.models import AnonymousUser
 from django.db.models import F
 from rest_framework.permissions import BasePermission
-
 from apps.sys.models import WhiteList
-
-
-def ValidationApi(reqApi, validApi):
-    """
-    验证当前用户是否有接口权限
-    :param reqApi: 当前请求的接口
-    :param validApi: 用于验证的接口
-    :return: True或者False
-    """
-    if validApi is not None:
-        valid_api = validApi.replace('{id}', '.*?')
-        matchObj = re.match(valid_api, reqApi, re.M | re.I)
-        if matchObj:
-            return True
-        else:
-            return False
-    else:
-        return False
 
 
 class AnonymousUserPermission(BasePermission):
@@ -38,60 +18,59 @@ class AnonymousUserPermission(BasePermission):
         return True
 
 
-def ReUUID(api):
-    """
-    将接口的uuid替换掉
-    :param api:
-    :return:
-    """
-    pattern = re.compile(r'[a-f\d]{4}(?:[a-f\d]{4}-){4}[a-f\d]{12}/$')
-    m = pattern.search(api)
-    if m:
-        res = apps.replace(m.group(0), ".*/")
-        return res
-    else:
-        return None
-
-
 class CustomPermission(BasePermission):
     """自定义权限"""
 
     def has_permission(self, request, view):
         if isinstance(request.user, AnonymousUser):
             return False
-        # 对ViewSet下的def方法进行权限判断
-        # 当权限为空时,则可以访问
-        is_head = getattr(view, 'head', None)
-        if is_head:
-            head_kwargs = getattr(view.head, 'kwargs', None)
-            if head_kwargs:
-                _permission_classes = getattr(
-                    head_kwargs, 'permission_classes', None)
-                if _permission_classes is None:
-                    return True
         # 判断是否是超级管理员
         if request.user.is_superuser:
             return True
         else:
-            api = request.path  # 当前请求接口
-            method = request.method  # 当前请求方法
-            methodList = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+            # 1、对ViewSet下的def方法进行权限判断
+            is_head = getattr(view, "head", None)
+            if is_head:
+                head_kwargs = getattr(view.head, "kwargs", None)
+                if head_kwargs:
+                    _permission_classes = getattr(
+                        head_kwargs, "permission_classes", None
+                    )
+                    # 当权限为空时,则可以访问
+                    if _permission_classes is None:
+                        return True
+
+            # 2、对黑白名单进行权限判断
+            # 当前请求接口
+            api = request.path
+            # 当前请求方法
+            method = request.method
+            methodList = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
             method = methodList.index(method)
-            # ***接口白名单***
+            # 2.1、对白名单进行权限判断
             white_list = WhiteList.objects.values(
-                permission__api=F('url'), permission__method=F('method'))
+                permission__api=F("url"), permission__method=F("method")
+            )
             white_list = [
-                str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
-                item in white_list if item.get('permission__api')]
+                str(item.get("permission__api").replace("{id}", ".*?"))
+                + ":"
+                + str(item.get("permission__method"))
+                for item in white_list
+                if item.get("permission__api")
+            ]
             # ********#
             if not hasattr(request.user, "roles"):
                 return False
             userApiList = request.user.roles.values(
-                'permission__api', 'permission__method')  # 获取当前用户的角色拥有的所有接口
+                "permission__api", "permission__method"
+            )  # 获取当前用户的角色拥有的所有接口
             ApiList = [
-                str(item.get('permission__api').replace('{id}', '.*?')) + ":" + str(item.get('permission__method')) for
-                item in
-                userApiList if item.get('permission__api')]
+                str(item.get("permission__api").replace("{id}", ".*?"))
+                + ":"
+                + str(item.get("permission__method"))
+                for item in userApiList
+                if item.get("permission__api")
+            ]
             new_api_ist = white_list + ApiList
             new_api = api + ":" + str(method)
             for item in new_api_ist:

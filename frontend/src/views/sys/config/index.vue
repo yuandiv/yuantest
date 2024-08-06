@@ -45,7 +45,8 @@
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table v-loading="loading" row-key="id" :data="configList" @selection-change="handleSelectionChange">
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="configList"
+      @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -53,7 +54,8 @@
         </template>
       </el-table-column>
       <el-table-column label="编号" align="center" prop="id" width="300" v-if="columns[0].visible" />
-      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
+      <el-table-column label="参数名称" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" />
       <el-table-column label="参数键名" align="center" prop="key" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="参数键值" align="center" prop="value" v-if="columns[3].visible" />
       <el-table-column label="系统内置" align="center" prop="type" v-if="columns[4].visible">
@@ -61,7 +63,8 @@
           <y-dict-tag :options="sys_yes_no" :value="scope.row.type" />
         </template>
       </el-table-column>
-      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true" v-if="columns[5].visible" />
+      <el-table-column label="备注" align="center" prop="remark" :show-overflow-tooltip="true"
+        v-if="columns[5].visible" />
       <el-table-column label="创建时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
@@ -128,7 +131,6 @@ import {
 const { proxy } = getCurrentInstance();
 const { sys_yes_no } = proxy.useDict("sys_yes_no");
 
-const configList = ref([]);
 const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
@@ -138,6 +140,7 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const dateRange = ref([]);
+const configList = ref([]);
 
 // 列显隐信息
 const columns = ref([
@@ -249,20 +252,24 @@ function submitForm() {
     }
   });
 }
+
 /** 删除按钮操作 */
-function handleDelete(row) {
-  const ids = row.id || ids.value;
-  proxy.$modal
-    .confirm('是否确认删除参数编号为"' + ids + '"的数据项？')
-    .then(function () {
-      return delConfig(ids);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的参数信息？');
+    await delConfig(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
+
+onMounted(() => {
+  getList();
+})
 
 
 /** 刷新缓存按钮操作 */
@@ -271,6 +278,4 @@ function handleRefreshCache() {
     proxy.$modal.msgSuccess("刷新缓存成功");
   });
 }
-
-getList();
 </script>

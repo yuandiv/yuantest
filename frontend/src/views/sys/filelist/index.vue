@@ -31,7 +31,8 @@
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table v-loading="loading" row-key="id" :data="fileList" @selection-change="handleSelectionChange">
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="fileList"
+      @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="50" align="center" type="index">
         <template #default="scope">
@@ -40,7 +41,8 @@
       </el-table-column>
       <el-table-column label="编号" width="300" align="center" prop="id" :show-overflow-tooltip="true"
         v-if="columns[0].visible" />
-      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true" v-if="columns[1].visible" />
+      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true"
+        v-if="columns[1].visible" />
       <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
       <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
         v-if="columns[3].visible" />
@@ -91,7 +93,6 @@ const open = ref(false);
 const loading = ref(true);
 const showSearch = ref(false);
 const ids = ref([]);
-const idsn = ref([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
@@ -109,22 +110,16 @@ const columns = ref([
 ]);
 
 const data = reactive({
-  form: {},
   queryParams: {
     code: undefined,
     name: undefined,
     status: undefined,
     page: 1,
     limit: 10,
-  },
-  rules: {
-    name: [{ required: true, message: "岗位名称不能为空", trigger: "blur" }],
-    code: [{ required: true, message: "岗位编码不能为空", trigger: "blur" }],
-    sort: [{ required: true, message: "岗位顺序不能为空", trigger: "blur" }],
-  },
+  }
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { queryParams } = toRefs(data);
 
 /** 查询岗位列表 */
 function getList() {
@@ -150,7 +145,6 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
-  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -161,28 +155,25 @@ function handleUpload() {
   title.value = "文件上传";
 };
 
-/** 删除后同步选中项 */
-function afterDelSuccessed() {
-  ids.value = []
-  idsn.value = []
-};
-
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  idsn.value = row.name || idsn.value
-  proxy.$modal
-    .confirm('是否确认删除文件"' + idsn.value + '"吗？')
-    .then(function () {
-      return delFiles(ids.value);
-    })
-    .then(() => {
-      getList();
-      afterDelSuccessed()
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => { });
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的文件信息？');
+    await delFiles(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
+
+onMounted(() => {
+  getList();
+})
+
+
 
 /** 下载按钮操作 */
 function handleDownLoad(row) {
@@ -200,6 +191,4 @@ function handleDownLoad(row) {
 function submited() {
   getList();
 }
-
-getList();
 </script>

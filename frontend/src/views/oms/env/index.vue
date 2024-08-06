@@ -1,42 +1,19 @@
 <template>
   <div class="app-container">
     <!--对象搜索树型列表-->
-    <el-form
-      :model="queryParams"
-      ref="queryRef"
-      :inline="true"
-      v-show="showSearch"
-      label-width="68px"
-    >
+    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="环境名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入环境名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入环境名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="环境状态" prop="status">
-        <y-select
-          v-model="queryParams.status"
-          placeholder="请选择环境状态"
-          :options="sys_enable_disable"
-        />
+        <y-select v-model="queryParams.status" placeholder="请选择环境状态" :options="sys_enable_disable" />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
-        <el-date-picker
-          v-model="dateRange"
-          value-format="YYYY-MM-DD"
-          type="daterange"
-          range-separator="-"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-        ></el-date-picker>
+        <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD" type="daterange" range-separator="-"
+          start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -44,136 +21,55 @@
     <!--对象操作-->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['oms:env:add']"
-          >新增
+        <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['oms:env:add']">新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="Edit"
-          :disabled="single"
-          @click="handleEdit"
-          v-hasPermi="['oms:env:edit']"
-          >修改</el-button
-        >
+        <el-button type="success" plain icon="Edit" :disabled="single" @click="handleEdit"
+          v-hasPermi="['oms:env:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="Delete"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['oms:env:delete']"
-          >删除</el-button
-        >
+        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['oms:env:delete']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="Upload"
-          @click="handleImport"
-          v-hasPermi="['oms:env:import']"
-          >导入
+        <el-button type="warning" plain icon="Upload" @click="handleImport" v-hasPermi="['oms:env:import']">导入
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <y-export
-          :url="'oms/env/export/'"
-          :ids="ids"
-          :filename="'env_data'"
-          v-hasPermi="['oms:env:export']"
-        />
+        <y-export :url="'oms/env/export/'" :ids="ids" :filename="'env_data'" v-hasPermi="['oms:env:export']" />
       </el-col>
-      <y-right-toolbar
-        v-model:showSearch="showSearch"
-        @queryTable="getList"
-        :columns="columns"
-      />
+      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
     </el-row>
 
     <!--对象列表-->
-    <el-table
-      v-loading="loading"
-      row-key="id"
-      :data="envList"
-      @selection-change="handleSelectionChange"
-      border
-    >
-      <el-table-column
-        type="selection"
-        width="55"
-        align="center"
-        reserve-selection
-      />
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="envList" @selection-change="handleSelectionChange"
+      border>
+      <el-table-column type="selection" width="55" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column
-        label="名称"
-        align="center"
-        prop="name"
-        v-if="columns[0].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      >
+      <el-table-column label="名称" align="center" prop="name" v-if="columns[0].visible" sortable
+        :show-overflow-tooltip="true">
         <template #default="scope">
-          <router-link
-            :to="'/oms/env-info/index/' + scope.row.id"
-            class="link-type"
-          >
+          <router-link :to="'/oms/env-info/index/' + scope.row.id" class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
       </el-table-column>
-      <el-table-column
-        label="网络拓扑"
-        align="center"
-        prop="topo"
-        v-if="columns[1].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      ></el-table-column>
-      <el-table-column
-        label="状态"
-        align="center"
-        width="100"
-        prop="status"
-        v-if="columns[2].visible"
-        sortable
-      >
+      <el-table-column label="网络拓扑" align="center" prop="topo" v-if="columns[1].visible" sortable
+        :show-overflow-tooltip="true"></el-table-column>
+      <el-table-column label="状态" align="center" width="100" prop="status" v-if="columns[2].visible" sortable>
         <template #default="scope">
           <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column
-        label="创建人"
-        width="100"
-        align="center"
-        prop="creator_name"
-        v-if="columns[3].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="创建时间"
-        align="center"
-        prop="create_time"
-        v-if="columns[4].visible"
-        width="160"
-        sortable
-        :show-overflow-tooltip="true"
-      >
+      <el-table-column label="创建人" width="100" align="center" prop="creator_name" v-if="columns[3].visible" sortable
+        :show-overflow-tooltip="true" />
+      <el-table-column label="创建时间" align="center" prop="create_time" v-if="columns[4].visible" width="160" sortable
+        :show-overflow-tooltip="true">
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -181,23 +77,12 @@
       <el-table-column label="操作" fixed="right" align="center" width="100">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
-            <el-button
-              link
-              type="primary"
-              icon="Edit"
-              @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:env:edit']"
-            >
+            <el-button link type="primary" icon="Edit" @click="handleEdit(scope.row)" v-hasPermi="['oms:env:edit']">
             </el-button>
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button
-              link
-              type="primary"
-              icon="Delete"
-              @click="handleDelete(scope.row)"
-              v-hasPermi="['oms:env:delete']"
-            >
+            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
+              v-hasPermi="['oms:env:delete']">
             </el-button>
           </el-tooltip>
         </template>
@@ -205,26 +90,12 @@
     </el-table>
 
     <!--列表分页-->
-    <y-pagination
-      v-show="total > 0"
-      :total="total"
-      v-model:page="queryParams.page"
-      v-model:limit="queryParams.limit"
-      @pagination="getList"
-    />
+    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+      @pagination="getList" />
 
     <!-- 添加或修改对话框 -->
-    <au-env
-      :id="id"
-      v-model="open"
-      :title="title"
-      :operate="operate"
-      :getMethod="getEnv"
-      :addMethod="addEnv"
-      :updateMethod="updateEnv"
-      @submited="submited"
-      @close="open = false"
-    >
+    <au-env :id="id" v-model="open" :title="title" :operate="operate" :getMethod="getEnv" :addMethod="addEnv"
+      :updateMethod="updateEnv" @submited="submited" @close="open = false">
     </au-env>
 
     <!-- 导入对话框-->
@@ -241,7 +112,6 @@ const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const id = ref(null);
 const ids = ref([]);
-const idsn = ref([]);
 const open = ref(false);
 const title = ref("");
 const total = ref(0);
@@ -312,7 +182,6 @@ function resetQuery() {
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
   ids.value = selection.map((item) => item.id);
-  idsn.value = selection.map((item) => item.name);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 }
@@ -339,20 +208,22 @@ function handleImport() {
 }
 
 /** 删除按钮操作 */
-function handleDelete(row) {
-  ids.value = row.id || ids.value;
-  idsn.value = row.name || idsn.value;
-  proxy.$modal
-    .confirm('是否确认删除环境名称为"' + idsn.value + '"的数据项?')
-    .then(() => {
-      return delEnv(ids.value);
-    })
-    .then(() => {
-      getList();
-      proxy.$modal.msgSuccess("删除成功");
-    })
-    .catch(() => {});
+async function handleDelete(row) {
+  ids.value = [row.id] || ids.value;
+  try {
+    await proxy.$modal.confirm('是否确认删除选中的环境信息？');
+    await delEnv(ids.value);
+    proxy.$modal.msgSuccess("删除成功");
+    proxy.$refs.tableRef.clearSelection()
+    getList();
+  } catch (error) {
+    console.error(error);
+  }
 }
+
+onMounted(() => {
+  getList();
+})
 
 /** 添加/修改对象后触发事件 */
 function submited() {
@@ -363,6 +234,4 @@ function submited() {
 defineExpose({
   handleQuery,
 });
-
-getList();
 </script>

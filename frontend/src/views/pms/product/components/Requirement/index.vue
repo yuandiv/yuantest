@@ -60,8 +60,6 @@ async function getTreeNode() {
 /** 节点单击事件 */
 async function handleNodeClick(data) {
   module.value = data.id
-  console.log(module.value)
-  // proxy.$refs.reqsCardRef.getList()
 }
 
 onMounted(getTreeNode);
