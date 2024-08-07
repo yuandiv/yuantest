@@ -29,150 +29,148 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/zh-hans/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--z8%exyzt7e_%i@1+#1mm=%lb5=^fx_57=1@a+_y7bg5-w%)sm'
+SECRET_KEY = "django-insecure--z8%exyzt7e_%i@1+#1mm=%lb5=^fx_57=1@a+_y7bg5-w%)sm"
 
 # 初始化plugins插件路径到环境变量中
-PLUGINS_PATH = os.path.join(BASE_DIR, 'plugins')
-[sys.path.insert(0, os.path.join(PLUGINS_PATH, ele)) for ele in os.listdir(PLUGINS_PATH) if
- os.path.isdir(os.path.join(PLUGINS_PATH, ele)) and not ele.startswith('__')]
+PLUGINS_PATH = os.path.join(BASE_DIR, "plugins")
+[
+    sys.path.insert(0, os.path.join(PLUGINS_PATH, ele))
+    for ele in os.listdir(PLUGINS_PATH)
+    if os.path.isdir(os.path.join(PLUGINS_PATH, ele)) and not ele.startswith("__")
+]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = locals().get('DEBUG', True)
-ALLOWED_HOSTS = locals().get('ALLOWED_HOSTS', ['*'])
+DEBUG = locals().get("DEBUG", True)
+ALLOWED_HOSTS = locals().get("ALLOWED_HOSTS", ["*"])
 
 # Application definition
 
 INSTALLED_APPS = [
-    'daphne',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'django_comment_migrate',
-    'django_celery_results',
-    'django_celery_beat',
+    "daphne",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django_comment_migrate",
+    "django_celery_results",
+    "django_celery_beat",
     # websocket
-    'channels',
+    "channels",
     # REST API
-    'rest_framework',
+    "rest_framework",
     # model过滤
-    'django_filters',
+    "django_filters",
     # 解决跨域问题
-    'corsheaders',
+    "corsheaders",
     # Swagger 生成器
-    'drf_yasg',
+    "drf_yasg",
     # 验证码获取
-    'captcha',
+    "captcha",
     # 导入导出
-    'import_export',
+    "import_export",
     # 版本跟踪
-    'reversion',
+    "reversion",
     # Apps
-    'apps.sys',
-    'apps.pms',
-    'apps.tms',
-    'apps.rms',
-    'apps.oms',
-    'apps.tools'
-
+    "apps.sys",
+    "apps.pms",
+    "apps.tms",
+    "apps.rms",
+    "apps.oms",
+    "apps.tools",
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
     # 跨域中间件
-    'corsheaders.middleware.CorsMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # 自定义日志中间件
-    'core.middleware.ApiLoggingMiddleware',
+    "core.middleware.ApiLoggingMiddleware",
 ]
 
-ROOT_URLCONF = 'application.urls'
+ROOT_URLCONF = "application.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [os.path.join(BASE_DIR, "templates")],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'application.wsgi.application'
-ASGI_APPLICATION = 'application.asgi.application'
+WSGI_APPLICATION = "application.wsgi.application"
+ASGI_APPLICATION = "application.asgi.application"
 
 # 频道后端，这里采用内存存储，默认是redis
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer"
-    }
-}
+CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 
 # Database
 DATABASES = {
-    'default': {
-        'ENGINE': DATABASE_ENGINE,
-        'NAME': DATABASE_NAME,
-        'USER': DATABASE_USER,
-        'PASSWORD': DATABASE_PASSWORD,
-        'HOST': DATABASE_HOST,
-        'PORT': DATABASE_PORT,
+    "default": {
+        "ENGINE": DATABASE_ENGINE,
+        "NAME": DATABASE_NAME,
+        "USER": DATABASE_USER,
+        "PASSWORD": DATABASE_PASSWORD,
+        "HOST": DATABASE_HOST,
+        "PORT": DATABASE_PORT,
     }
 }
-AUTH_USER_MODEL = 'sys.Users'
-USERNAME_FIELD = 'username'
+AUTH_USER_MODEL = "sys.Users"
+USERNAME_FIELD = "username"
 
 # Password validation
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-        'OPTIONS': {
-            'min_length': 9,
-        }
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {
+            "min_length": 9,
+        },
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
 PASSWORD_HASHERS = [
-    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
-    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
-    'django.contrib.auth.hashers.Argon2PasswordHasher',
-    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
-    'django.contrib.auth.hashers.BCryptPasswordHasher',
-    'django.contrib.auth.hashers.ScryptPasswordHasher',
-    'django.contrib.auth.hashers.SHA1PasswordHasher',
-    'django.contrib.auth.hashers.MD5PasswordHasher',
-    'django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher',
-    'django.contrib.auth.hashers.UnsaltedMD5PasswordHasher'
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    "django.contrib.auth.hashers.BCryptPasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+    "django.contrib.auth.hashers.SHA1PasswordHasher",
+    "django.contrib.auth.hashers.MD5PasswordHasher",
+    "django.contrib.auth.hashers.UnsaltedSHA1PasswordHasher",
+    "django.contrib.auth.hashers.UnsaltedMD5PasswordHasher",
 ]
 
 # Internationalization
-LANGUAGE_CODE = 'zh-hans'
+LANGUAGE_CODE = "zh-hans"
 
-TIME_ZONE = 'Asia/Shanghai'
+TIME_ZONE = "Asia/Shanghai"
 
 USE_I18N = True
 
@@ -186,8 +184,8 @@ USE_TZ = False
 STATICFILES_DIRS = [
     BASE_DIR / "staticfiles",
 ]
-STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'static'
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "static"
 
 STORAGES = {
     "default": {
@@ -195,13 +193,13 @@ STORAGES = {
     },
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-    }
+    },
 }
 
 # 管理用户上传的文件
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'  # 资源文件路径
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"  # 资源文件路径
 
 # 跨域配置
 CORS_ORIGIN_ALLOW_ALL = True
@@ -209,84 +207,86 @@ CORS_ORIGIN_ALLOW_ALL = True
 # 指明在跨域访问中，后端是否支持对cookie的操作
 CORS_ALLOW_CREDENTIALS = True
 
-SCRIPTS_ROOT = BASE_DIR / 'scripts'  # 资源文件路径
+SCRIPTS_ROOT = BASE_DIR / "scripts"  # 资源文件路径
 
-TARGET_SCRIPTS_ROOT = '/home/school/'  # 资源文件路径
+TARGET_SCRIPTS_ROOT = "/home/school/"  # 资源文件路径
 
 # ================================================= #
 # ********************* 日志配置 ******************* #
 # ================================================= #
 
 # log 配置部分BEGIN #
-SERVER_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'server.log')
-ERROR_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'error.log')
-TASK_LOGS_FILE = os.path.join(BASE_DIR, 'logs', 'task.log')
-if not os.path.exists(os.path.join(BASE_DIR, 'logs')):
-    os.makedirs(os.path.join(BASE_DIR, 'logs'))
+SERVER_LOGS_FILE = os.path.join(BASE_DIR, "logs", "server.log")
+ERROR_LOGS_FILE = os.path.join(BASE_DIR, "logs", "error.log")
+TASK_LOGS_FILE = os.path.join(BASE_DIR, "logs", "task.log")
+if not os.path.exists(os.path.join(BASE_DIR, "logs")):
+    os.makedirs(os.path.join(BASE_DIR, "logs"))
 
-SIMPLE_LOG_FORMAT = '[%(asctime)s][%(levelname)s] %(message)s'
-TASK_LOG_FORMAT = '[%(asctime)s][%(name)s][%(levelname)s] %(message)s'
-STANDARD_LOG_FORMAT = '[%(asctime)s][%(name)s.%(funcName)s():%(lineno)d] [%(levelname)s] %(message)s'
+SIMPLE_LOG_FORMAT = "[%(asctime)s][%(levelname)s] %(message)s"
+TASK_LOG_FORMAT = "[%(asctime)s][%(name)s][%(levelname)s] %(message)s"
+STANDARD_LOG_FORMAT = (
+    "[%(asctime)s][%(name)s.%(funcName)s():%(lineno)d] [%(levelname)s] %(message)s"
+)
 
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'formatters': {
-        'simple': {
-            'format': SIMPLE_LOG_FORMAT,
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {
+            "format": SIMPLE_LOG_FORMAT,
         },
-        'task': {
-            'format': TASK_LOG_FORMAT,
+        "task": {
+            "format": TASK_LOG_FORMAT,
         },
-        'standard': {
-            'format': STANDARD_LOG_FORMAT,
-            'datefmt': '%Y-%m-%d %H:%M:%S',
-        }
+        "standard": {
+            "format": STANDARD_LOG_FORMAT,
+            "datefmt": "%Y-%m-%d %H:%M:%S",
+        },
     },
-    'handlers': {
-        'server': {
-            'level': 'INFO',
-            'class': 'logging.handlers.RotatingFileHandler',
-            'filename': SERVER_LOGS_FILE,
-            'maxBytes': 1024 * 1024 * 50,  # 50 MB
-            'backupCount': 5,  # 最多备份5个
-            'formatter': 'standard',
-            'encoding': 'utf-8',
+    "handlers": {
+        "server": {
+            "level": "INFO",
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": SERVER_LOGS_FILE,
+            "maxBytes": 1024 * 1024 * 50,  # 50 MB
+            "backupCount": 5,  # 最多备份5个
+            "formatter": "standard",
+            "encoding": "utf-8",
         },
-        'error': {
-            'level': 'ERROR',
-            'class': 'logging.handlers.RotatingFileHandler',
-            'filename': ERROR_LOGS_FILE,
-            'maxBytes': 1024 * 1024 * 50,  # 50 MB
-            'backupCount': 3,  # 最多备份3个
-            'formatter': 'standard',
-            'encoding': 'utf-8',
+        "error": {
+            "level": "ERROR",
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": ERROR_LOGS_FILE,
+            "maxBytes": 1024 * 1024 * 50,  # 50 MB
+            "backupCount": 3,  # 最多备份3个
+            "formatter": "standard",
+            "encoding": "utf-8",
         },
-        'task': {
-            'level': 'INFO',
-            'class': 'logging.handlers.RotatingFileHandler',
-            'filename': TASK_LOGS_FILE,
-            'maxBytes': 1024 * 1024 * 50,  # 50 MB
-            'backupCount': 3,  # 最多备份3个
-            'formatter': 'task',
-            'encoding': 'utf-8',
+        "task": {
+            "level": "INFO",
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": TASK_LOGS_FILE,
+            "maxBytes": 1024 * 1024 * 50,  # 50 MB
+            "backupCount": 3,  # 最多备份3个
+            "formatter": "task",
+            "encoding": "utf-8",
         },
-        'console': {
-            'level': 'INFO',
-            'class': 'logging.StreamHandler',
-            'formatter': 'simple',
-        }
+        "console": {
+            "level": "INFO",
+            "class": "logging.StreamHandler",
+            "formatter": "simple",
+        },
     },
-    'loggers': {
-        'django': {
-            'handlers': ['console', 'server',  'error'],
-            'level': 'INFO',
+    "loggers": {
+        "django": {
+            "handlers": ["console", "server", "error"],
+            "level": "INFO",
         },
-        'apps.tms.tasks': {
-            'handlers': ['task'],
-            'level': 'INFO',
-        }
-    }
+        "apps.tms.tasks": {
+            "handlers": ["task"],
+            "level": "INFO",
+        },
+    },
 }
 
 # ================================================= #
@@ -294,67 +294,61 @@ LOGGING = {
 # ================================================= #
 
 REST_FRAMEWORK = {
-    'DATETIME_FORMAT': "%Y-%m-%d %H:%M:%S",  # 日期时间格式配置
-    'DATE_FORMAT': "%Y-%m-%d",
-    'DEFAULT_FILTER_BACKENDS': (
-        'django_filters.rest_framework.DjangoFilterBackend',
-        'core.filters.CustomDjangoFilterBackend',
-        'rest_framework.filters.SearchFilter',
-        'rest_framework.filters.OrderingFilter',
+    "DATETIME_FORMAT": "%Y-%m-%d %H:%M:%S",  # 日期时间格式配置
+    "DATE_FORMAT": "%Y-%m-%d",
+    "DEFAULT_FILTER_BACKENDS": (
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "core.filters.CustomDjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
     ),
-    'DEFAULT_PAGINATION_CLASS': 'core.pagination.CustomPagination',  # 自定义分页
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-        'rest_framework.authentication.SessionAuthentication',
+    "DEFAULT_PAGINATION_CLASS": "core.pagination.CustomPagination",  # 自定义分页
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
     ),
-    'DEFAULT_PERMISSION_CLASSES': [
-        # 有身份 或者 只读访问(self.list,self.retrieve)
-        # AllowAny:允许所有; IsAdminUser:is_staff=True才能访问 —— 管理员(员工)权限; IsAuthenticated:只有经过身份认证确定用户身份才能访问
-        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
     ],
-    'EXCEPTION_HANDLER': 'core.exception.CustomExceptionHandler',  # 自定义的异常处理
+    "EXCEPTION_HANDLER": "core.exception.CustomExceptionHandler",  # 自定义的异常处理
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
 # ================================================= #
 
-AUTHENTICATION_BACKENDS = [
-    'core.backends.CustomBackend'
-]
+AUTHENTICATION_BACKENDS = ["core.backends.CustomBackend"]
 # ================================================= #
 # ****************** simplejwt配置 ***************** #
 # ================================================= #
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
-    'ROTATE_REFRESH_TOKENS': True,
-    'BLACKLIST_AFTER_ROTATION': False,
-    'UPDATE_LAST_LOGIN': False,
-
-    'ALGORITHM': 'HS256',
-    'SIGNING_KEY': SECRET_KEY,
-    'VERIFYING_KEY': None,
-    'AUDIENCE': None,
-    'ISSUER': None,
-    'JWK_URL': None,
-    'LEEWAY': 0,
-
-    'AUTH_HEADER_TYPES': ('Bearer',),
-    'AUTH_HEADER_NAME': 'HTTP_AUTHORIZATION',
-    'USER_ID_FIELD': 'id',
-    'USER_ID_CLAIM': 'user_id',
-    'USER_AUTHENTICATION_RULE': 'rest_framework_simplejwt.authentication.default_user_authentication_rule',
-
-    'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken', 'rest_framework_simplejwt.tokens.SlidingToken'),
-    'TOKEN_TYPE_CLAIM': 'token_type',
-    'TOKEN_USER_CLASS': 'rest_framework_simplejwt.models.TokenUser',
-
-    'JTI_CLAIM': 'jti',
-
-    'SLIDING_TOKEN_REFRESH_EXP_CLAIM': 'refresh_exp',
-    'SLIDING_TOKEN_LIFETIME': timedelta(minutes=5),
-    'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=1),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": False,
+    "UPDATE_LAST_LOGIN": False,
+    "ALGORITHM": "HS256",
+    "SIGNING_KEY": SECRET_KEY,
+    "VERIFYING_KEY": None,
+    "AUDIENCE": None,
+    "ISSUER": None,
+    "JWK_URL": None,
+    "LEEWAY": 0,
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+    "USER_AUTHENTICATION_RULE": "rest_framework_simplejwt.authentication.default_user_authentication_rule",
+    "AUTH_TOKEN_CLASSES": (
+        "rest_framework_simplejwt.tokens.AccessToken",
+        "rest_framework_simplejwt.tokens.SlidingToken",
+    ),
+    "TOKEN_TYPE_CLAIM": "token_type",
+    "TOKEN_USER_CLASS": "rest_framework_simplejwt.models.TokenUser",
+    "JTI_CLAIM": "jti",
+    "SLIDING_TOKEN_REFRESH_EXP_CLAIM": "refresh_exp",
+    "SLIDING_TOKEN_LIFETIME": timedelta(minutes=5),
+    "SLIDING_TOKEN_REFRESH_LIFETIME": timedelta(days=1),
 }
 
 # ====================================#
@@ -362,29 +356,24 @@ SIMPLE_JWT = {
 # ====================================#
 SWAGGER_SETTINGS = {
     # 基础样式
-    'SECURITY_DEFINITIONS': {
-        "basic": {
-            'type': 'basic'
-        }
-    },
+    "SECURITY_DEFINITIONS": {"basic": {"type": "basic"}},
     # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
-
-    'LOGIN_URL': 'sys/apiLogin',
-    # 'LOGIN_URL': 'rest_framework:login',
-    'LOGOUT_URL': 'rest_framework:logout',
-    'SHOW_REQUEST_HEADERS': True,
-    'USE_SESSION_AUTH': True,
-    'DOC_EXPANSION': 'list',
+    # "LOGIN_URL": "sys/apiLogin",
+    "LOGIN_URL": "rest_framework:login",
+    "LOGOUT_URL": "rest_framework:logout",
+    "SHOW_REQUEST_HEADERS": True,
+    "USE_SESSION_AUTH": True,
+    "DOC_EXPANSION": "list",
     # 'DOC_EXPANSION': None,
     # 接口文档中方法列表以首字母升序排列
-    'APIS_SORTER': 'alpha',
+    "APIS_SORTER": "alpha",
     # 如果支持json提交, 则接口文档中包含json输入框
-    'JSON_EDITOR': True,
+    "JSON_EDITOR": True,
     # 方法列表字母排序
-    'OPERATIONS_SORTER': 'alpha',
-    'VALIDATOR_URL': None,
-    'AUTO_SCHEMA_TYPE': 1,  # 分组根据url层级分，0、1 或 2 层
-    'DEFAULT_AUTO_SCHEMA_CLASS': 'core.swagger.CustomSwaggerAutoSchema',
+    "OPERATIONS_SORTER": "alpha",
+    "VALIDATOR_URL": None,
+    "AUTO_SCHEMA_TYPE": 1,  # 分组根据url层级分，0、1 或 2 层
+    "DEFAULT_AUTO_SCHEMA_CLASS": "core.swagger.CustomSwaggerAutoSchema",
 }
 
 # ================================================= #
@@ -394,27 +383,27 @@ CAPTCHA_STATE = True
 CAPTCHA_IMAGE_SIZE = (160, 60)  # 设置 captcha 图片大小
 CAPTCHA_LENGTH = 4  # 字符个数
 CAPTCHA_TIMEOUT = 1  # 超时(minutes)
-CAPTCHA_OUTPUT_FORMAT = '%(image)s %(text_field)s %(hidden_field)s '
+CAPTCHA_OUTPUT_FORMAT = "%(image)s %(text_field)s %(hidden_field)s "
 CAPTCHA_FONT_SIZE = 40  # 字体大小
-CAPTCHA_FOREGROUND_COLOR = '#0033FF'  # 前景色
-CAPTCHA_BACKGROUND_COLOR = '#F5F7F4'  # 背景色
+CAPTCHA_FOREGROUND_COLOR = "#0033FF"  # 前景色
+CAPTCHA_BACKGROUND_COLOR = "#F5F7F4"  # 背景色
 CAPTCHA_NOISE_FUNCTIONS = (
-    'captcha.helpers.noise_arcs',  # 线
-    'captcha.helpers.noise_dots',  # 点
+    "captcha.helpers.noise_arcs",  # 线
+    "captcha.helpers.noise_dots",  # 点
 )
-CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.random_char_challenge'  # 字母验证码
+CAPTCHA_CHALLENGE_FUNCT = "captcha.helpers.random_char_challenge"  # 字母验证码
 # CAPTCHA_CHALLENGE_FUNCT = 'captcha.helpers.math_challenge'  # 加减乘除验证码
 
 # ================================================= #
 # ******************** Celery配置 ***************** #
 # ================================================= #
 
-CELERY_BROKER_URL = 'amqp://guest:guest@localhost:5672'
-CELERY_RESULT_BACKEND = 'django-db'
-CELERY_CACHE_BACKEND = 'django-cache'
-CELERY_ACCEPT_CONTENT = ['application/json']
-CELERY_TASK_SERIALIZER = 'json'
-CELERY_RESULT_SERIALIZER = 'json'
+CELERY_BROKER_URL = "amqp://guest:guest@localhost:5672"
+CELERY_RESULT_BACKEND = "django-db"
+CELERY_CACHE_BACKEND = "django-cache"
+CELERY_ACCEPT_CONTENT = ["application/json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_ACKS_LATE = True
 CELERY_RESULT_PERSISTENT = True
@@ -425,9 +414,9 @@ CELERYD_MAX_TASKS_PER_CHILD = 100
 # ================================================= #
 # ******************** 其他配置 ******************** #
 # ================================================= #
-DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 API_LOG_ENABLE = True
-API_LOG_METHODS = ['POST', 'UPDATE', 'DELETE', 'PUT']
+API_LOG_METHODS = ["POST", "UPDATE", "DELETE", "PUT"]
 API_MODEL_MAP = {
     "/token/": "登录模块",
     "/api/login/": "登录模块",

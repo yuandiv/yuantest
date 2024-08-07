@@ -6,7 +6,7 @@ from .models import Requirement
 from .serializers import *
 from .resources import *
 from .filters import *
-from .permission import RequirementPermission
+from .permission import *
 
 
 class RequirementViewSet(CustomModelViewSet):

@@ -1,10 +1,27 @@
 # -*- coding: utf-8 -*-
-
 import re
-from django.contrib.auth.models import AnonymousUser
 from django.db.models import F
+from django.contrib.auth.models import AnonymousUser
 from rest_framework.permissions import BasePermission
+from typing import Any, List
+from rest_access_policy import AccessPolicy
 from apps.sys.models import WhiteList
+
+
+class UserAccessPolicy(AccessPolicy):
+    """
+    自定义用户组/角色值
+    """
+
+    def get_user_group_values(self, user) -> List[str]:
+        return list(user.roles.values_list("key", flat=True))
+
+
+class CustomAccessPolicy(UserAccessPolicy):
+    """自定义访问策略"""
+
+    id_prefix = "id:"
+    group_prefix = "role:"
 
 
 class AnonymousUserPermission(BasePermission):
