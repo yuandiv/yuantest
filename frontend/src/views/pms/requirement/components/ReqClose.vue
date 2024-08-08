@@ -61,7 +61,7 @@ function open() {
 
 /** 重置Form方法 */
 function reset() {
-    form.value.close = "0"
+    form.value.close = "draft"
     form.value.remark = ""
 }
 
@@ -69,7 +69,7 @@ function reset() {
 function submit() {
     proxy.$refs["closeReqRef"].validate((valid) => {
         if (valid) {
-            form.value.status = "4" // 将需求状态置为 “已关闭”
+            form.value.status = "closed" // 将需求状态置为 “已关闭”
             props.updateMethod(form.value).then((res) => {
                 proxy.$modal.msgSuccess("关闭成功");
                 submited()

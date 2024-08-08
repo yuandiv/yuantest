@@ -243,9 +243,14 @@ function handleImport() {
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
   try {
-    await proxy.$modal.confirm('是否确认删除选中的字段信息？');
+    if (row.id) {
+      await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
+    }
+    else {
+      await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
+    }
+    ids.value = [row.id] || ids.value;
     await delProtocolField(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()
@@ -254,10 +259,6 @@ async function handleDelete(row) {
     console.error(error);
   }
 }
-
-onMounted(() => {
-  getList();
-})
 
 /** 返回按钮操作 */
 function handleBack() {
@@ -268,4 +269,8 @@ function handleBack() {
 function submited() {
   getList();
 }
+
+onMounted(() => {
+  getList();
+})
 </script>

@@ -104,19 +104,19 @@ function changeCommentOptions(val) {
             seenClose.value = false
             break;
         case '2': //撤销变更
-            form.value.status = "2" // 将需求状态置为 “激活”
+            form.value.status = "activated" // 将需求状态置为 “激活”
             seenOwner.value = false
             seenPriority.value = false
             seenClose.value = true
             break;
         case '3': //拒绝
-            form.value.status = "4" // 将需求状态置为 “已关闭”
+            form.value.status = "closed" // 将需求状态置为 “已关闭”
             seenOwner.value = false
             seenPriority.value = false
             seenClose.value = true
             break;
         default: //确认通过
-            form.value.status = "2" // 将需求状态置为 “激活”
+            form.value.status = "activated" // 将需求状态置为 “激活”
             seenOwner.value = true
             seenPriority.value = true
             seenClose.value = false

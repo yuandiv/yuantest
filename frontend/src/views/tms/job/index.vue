@@ -60,12 +60,11 @@
       <el-table-column label="任务名称" width="300" align="center" prop="name" :show-overflow-tooltip="true"
         v-if="columns[1].visible" sortable>
         <template #default="scope">
-          <router-link :to="
-              '/tms/job-info/index?job=' +
-              scope.row.id +
-              '&job_execution=' +
-              scope.row.job_execution
-            " class="link-type">
+          <router-link :to="'/tms/job-info/index?job=' +
+      scope.row.id +
+      '&job_execution=' +
+      scope.row.job_execution
+      " class="link-type">
             <span>{{ scope.row.name }}</span>
           </router-link>
         </template>
@@ -311,9 +310,14 @@ function handleStop(row) {
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
   try {
-    await proxy.$modal.confirm('是否确认删除选中的任务信息？');
+    if (row.id) {
+      await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
+    }
+    else {
+      await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
+    }
+    ids.value = [row.id] || ids.value;
     await delJob(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()
@@ -322,10 +326,6 @@ async function handleDelete(row) {
     console.error(error);
   }
 }
-
-onMounted(() => {
-  getList();
-})
 
 /** 统计信息按钮操作 */
 function handleStatistical(row) {
@@ -354,4 +354,8 @@ function handleLog(row) {
 function submited() {
   getList();
 }
+
+onMounted(() => {
+  getList();
+})
 </script>

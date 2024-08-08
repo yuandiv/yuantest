@@ -8,7 +8,7 @@ from datetime import datetime
 from core.initialize import Initialize
 from apps.sys.models import Users, Post, Menu, DictType, DictData, Dept, Role, Config
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
 
 
@@ -26,7 +26,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统启用",
                 "type": "sys_enable_disable",
-                "remark": "系统启用类型"
+                "remark": "系统启用类型",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -36,7 +36,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统结果",
                 "type": "sys_success_fail",
-                "remark": "系统结果类型"
+                "remark": "系统结果类型",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -46,7 +46,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统是否",
                 "type": "sys_yes_no",
-                "remark": "系统是否列表"
+                "remark": "系统是否列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -56,7 +56,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "用户性别",
                 "type": "sys_user_sex",
-                "remark": "用户性别列表"
+                "remark": "用户性别列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -66,7 +66,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "菜单状态",
                 "type": "sys_show_hide",
-                "remark": "菜单显示与隐藏状态列表"
+                "remark": "菜单显示与隐藏状态列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -76,7 +76,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "优先级",
                 "type": "sys_priority_level",
-                "remark": "系统优先级列表"
+                "remark": "系统优先级列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -86,7 +86,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "严重性",
                 "type": "sys_gravity_level",
-                "remark": "系统严重性列表"
+                "remark": "系统严重性列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -96,7 +96,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "通知类型",
                 "type": "sys_notice_type",
-                "remark": "系统通知类型列表"
+                "remark": "系统通知类型列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -106,7 +106,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统任务状态",
                 "type": "sys_job_status",
-                "remark": "系统任务类型列表"
+                "remark": "系统任务类型列表",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -116,7 +116,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统HTTP请求类型",
                 "type": "sys_http_method",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -126,7 +126,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "系统状态",
                 "type": "sys_normal_abnormal",
-                "remark": "系统状态类型"
+                "remark": "系统状态类型",
             },
         ]
         dict_data = [
@@ -143,7 +143,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -158,7 +158,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -173,7 +173,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -188,7 +188,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -203,7 +203,7 @@ class Init(Initialize):
                 "value": "Y",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": "系统默认是"
+                "remark": "系统默认是",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -218,7 +218,7 @@ class Init(Initialize):
                 "value": "N",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -233,7 +233,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -248,7 +248,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -263,7 +263,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -278,7 +278,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -293,7 +293,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -308,7 +308,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -323,7 +323,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -338,7 +338,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -353,7 +353,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -368,7 +368,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -383,7 +383,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -398,7 +398,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -413,7 +413,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -428,7 +428,7 @@ class Init(Initialize):
                 "value": "GET",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -443,7 +443,7 @@ class Init(Initialize):
                 "value": "POST",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -458,7 +458,7 @@ class Init(Initialize):
                 "value": "PUT",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -473,7 +473,7 @@ class Init(Initialize):
                 "value": "PATCH",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -488,7 +488,7 @@ class Init(Initialize):
                 "value": "DELETE",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -503,7 +503,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -518,7 +518,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -533,7 +533,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -548,7 +548,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -563,7 +563,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -583,7 +583,7 @@ class Init(Initialize):
                 "name": "研发部门",
                 "owner": "",
                 "phone": "",
-                "parent_id": None
+                "parent_id": None,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -594,7 +594,7 @@ class Init(Initialize):
                 "name": "测试部门",
                 "owner": "",
                 "phone": "",
-                "parent_id": self.dept_belong_id
+                "parent_id": self.dept_belong_id,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -605,7 +605,7 @@ class Init(Initialize):
                 "name": "运维部门",
                 "owner": "",
                 "phone": "",
-                "parent_id": self.dept_belong_id
+                "parent_id": self.dept_belong_id,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -616,7 +616,7 @@ class Init(Initialize):
                 "name": "开发一部",
                 "owner": "",
                 "phone": "",
-                "parent_id": self.dept_belong_id
+                "parent_id": self.dept_belong_id,
             },
         ]
         self.save(Dept, self.dept_data, "部门信息")
@@ -1542,7 +1542,7 @@ class Init(Initialize):
                 "key": "superadmin",
                 "admin": True,
                 "data_scope": 0,
-                'sort': 1,
+                "sort": 1,
                 "menu": [],
                 "remark": "超级管理员",
             }
@@ -1571,7 +1571,7 @@ class Init(Initialize):
                 "mobile": "15191571081",
                 "name": "超级管理员",
                 "gender": 1,
-                "dept_id": self.dept_belong_id
+                "dept_id": self.dept_belong_id,
             }
         ]
         self.save(Users, data, "用户表")
@@ -1579,10 +1579,10 @@ class Init(Initialize):
     def run(self):
         self.init_dict()
         # self.init_dept()
-        self.init_post()
+        # self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
+        # self.init_role()
         # self.init_users()
 
 
@@ -1591,5 +1591,5 @@ def main(reset=False):
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

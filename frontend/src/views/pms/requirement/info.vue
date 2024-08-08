@@ -8,7 +8,7 @@
         </el-col>
         <el-col :span="1.5">
           <el-button type="success" plain icon="MagicStick" @click="handleActive"
-            v-hasPermi="['pms:requirement:active']" :disabled="form.status != '4'">
+            v-hasPermi="['pms:requirement:active']" :disabled="form.status != 'closed'">
             激活
           </el-button>
         </el-col>
@@ -24,13 +24,13 @@
         </el-col>
         <el-col :span="1.5">
           <el-button type="warning" plain icon="Switch" @click="handleChange" v-hasPermi="['pms:requirement:change']"
-            :disabled="form.status != '2'">
+            :disabled="form.status != 'activated'">
             变更
           </el-button>
         </el-col>
         <el-col :span="1.5">
           <el-button type="info" plain icon="SwitchButton" @click="handleClose" v-hasPermi="['pms:requirement:close']"
-            :disabled="form.status == '4'">关闭
+            :disabled="form.status == 'closed'">关闭
           </el-button>
         </el-col>
         <el-col :span="1.5">
@@ -240,7 +240,7 @@ function handleBack() {
 }
 
 function handleActive() {
-  form.value.status = "2"; // 将需求状态重置为 “激活”
+  form.value.status = "activated"; // 将需求状态重置为 “激活”
   updateRequirement(form.value).then((res) => {
     proxy.$modal.msgSuccess("激活成功");
     getInfo();

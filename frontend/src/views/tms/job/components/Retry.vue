@@ -1,63 +1,20 @@
 <template>
   <y-dialog @close="emit('close')" width="1000px" append-to-body>
     <div style="display: flex; justify-content: flex-end">
-      <el-tooltip
-        content="同步用例即自动更新用例，这将包括用例的所有信息，为保证过程可信，请慎用！"
-        placeholder="top"
-      >
-        <el-switch
-          v-model="syncCases"
-          inline-prompt
-          active-text="开启同步用例"
-          inactive-text="关闭同步用例"
-        ></el-switch>
+      <el-tooltip content="同步用例即自动更新用例，这将包括用例的所有信息，为保证过程可信，请慎用！" placeholder="top">
+        <el-switch v-model="syncCases" inline-prompt active-text="开启同步用例" inactive-text="关闭同步用例"></el-switch>
       </el-tooltip>
     </div>
-    <el-table
-      ref="retryRef"
-      :data="props.data"
-      row-key="id"
-      :tree-props="{ children: treePropsChildren }"
-      @selection-change="handleSelectionChange"
-      @select="handleRowSelect"
-      @select-all="handleSelectAll"
-      :select-on-indeterminate="false"
-      :row-class-name="tableRowClassName"
-      border
-      style="width: 100%"
-      max-height="800"
-    >
+    <el-table ref="retryRef" :data="props.data" row-key="id" :tree-props="{ children: treePropsChildren }"
+      @selection-change="handleSelectionChange" @select="handleRowSelect" @select-all="handleSelectAll"
+      :select-on-indeterminate="false" :row-class-name="tableRowClassName" border style="width: 100%" max-height="800">
       <el-table-column type="selection" width="55" />
-      <el-table-column
-        label="用例编号"
-        prop="number"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="用例名称"
-        prop="name"
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="用例步骤"
-        v-if="props.level === '1' && !syncCases"
-        align="center"
-      >
-        <el-table-column
-          label="描述"
-          prop="step"
-          :show-overflow-tooltip="true"
-        />
-        <el-table-column
-          label="预期值"
-          prop="exp"
-          :show-overflow-tooltip="true"
-        />
-        <el-table-column
-          label="实际值"
-          prop="actual"
-          :show-overflow-tooltip="true"
-        >
+      <el-table-column label="用例编号" prop="number" :show-overflow-tooltip="true" />
+      <el-table-column label="用例名称" prop="name" :show-overflow-tooltip="true" />
+      <el-table-column label="用例步骤" v-if="props.level === '1' && !syncCases" align="center">
+        <el-table-column label="描述" prop="step" :show-overflow-tooltip="true" />
+        <el-table-column label="预期值" prop="exp" :show-overflow-tooltip="true" />
+        <el-table-column label="实际值" prop="actual" :show-overflow-tooltip="true">
           <template #default="scope">
             <span>{{ scope.row.actual }}</span>
           </template>

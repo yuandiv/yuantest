@@ -308,7 +308,8 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.SessionAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticatedOrReadOnly",
+        "rest_framework.permissions.IsAuthenticated",
+        "core.permission.CustomPermission",
     ],
     "EXCEPTION_HANDLER": "core.exception.CustomExceptionHandler",  # 自定义的异常处理
 }

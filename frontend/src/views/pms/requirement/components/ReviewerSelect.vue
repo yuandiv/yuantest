@@ -60,7 +60,7 @@ function open() {
 function submit() {
     proxy.$refs["closeReqRef"].validate((valid) => {
         if (valid) {
-            form.value.status = "1" // 将需求状态置为 “评审中”
+            form.value.status = "reviewing" // 将需求状态置为 “评审中”
             props.updateMethod(form.value).then((res) => {
                 proxy.$modal.msgSuccess("添加评审人成功");
                 submited()

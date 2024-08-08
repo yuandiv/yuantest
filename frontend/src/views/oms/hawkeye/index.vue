@@ -187,9 +187,14 @@ function handleAnalysis(row) {
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
   try {
-    await proxy.$modal.confirm('是否确认删除选中的鹰眼监控日志？');
+    if (row.id) {
+      await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
+    }
+    else {
+      await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
+    }
+    ids.value = [row.id] || ids.value;
     await delHawkeye(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()
@@ -213,12 +218,12 @@ function handleClean() {
     .catch(() => { });
 }
 
-onMounted(() => {
-  getList();
-})
-
 /** 添加/修改对象后触发事件 */
 function submited() {
   getList();
 }
+
+onMounted(() => {
+  getList();
+})
 </script>

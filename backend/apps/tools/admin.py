@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 
 from django.contrib import admin
+from .models import AnalysisJob, AnalysisFile, AnalysisInfo
 
-# Register your models here.
+admin.site.register(AnalysisJob)
+admin.site.register(AnalysisFile)
+admin.site.register(AnalysisInfo)

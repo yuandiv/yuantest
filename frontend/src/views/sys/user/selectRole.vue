@@ -1,81 +1,37 @@
 <template>
   <!-- 授权用户 -->
-  <el-dialog
-    title="选择角色"
-    v-model="visible"
-    width="800px"
-    top="5vh"
-    append-to-body
-  >
+  <el-dialog title="选择角色" v-model="visible" width="800px" top="5vh" append-to-body>
     <el-form :model="queryParams" ref="queryRef" :inline="true">
       <el-form-item label="角色名称" prop="name">
-        <el-input
-          v-model="queryParams.name"
-          placeholder="请输入角色名称"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.name" placeholder="请输入角色名称" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="权限字符" prop="key">
-        <el-input
-          v-model="queryParams.key"
-          placeholder="请输入权限字符"
-          clearable
-          @keyup.enter="handleQuery"
-        />
+        <el-input v-model="queryParams.key" placeholder="请输入权限字符" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery"
-          >搜索</el-button
-        >
+        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
     <el-row>
-      <el-table
-        @row-click="clickRow"
-        ref="refTable"
-        :data="roleList"
-        @selection-change="handleSelectionChange"
-        height="260px"
-      >
+      <el-table @row-click="clickRow" ref="refTable" :data="roleList" @selection-change="handleSelectionChange"
+        height="260px">
         <el-table-column type="selection" width="55"></el-table-column>
-        <el-table-column
-          label="角色名称"
-          prop="name"
-          :show-overflow-tooltip="true"
-        />
-        <el-table-column
-          label="权限字符"
-          prop="key"
-          :show-overflow-tooltip="true"
-        />
+        <el-table-column label="角色名称" prop="name" :show-overflow-tooltip="true" />
+        <el-table-column label="权限字符" prop="key" :show-overflow-tooltip="true" />
         <el-table-column label="状态" align="center" prop="status">
           <template #default="scope">
-            <y-dict-tag
-              :options="sys_enable_disable"
-              :value="scope.row.status"
-            />
+            <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column
-          label="创建时间"
-          align="center"
-          prop="create_time"
-          width="180"
-        >
+        <el-table-column label="创建时间" align="center" prop="create_time" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.create_time) }}</span>
           </template>
         </el-table-column>
       </el-table>
-      <y-pagination
-        v-show="total > 0"
-        :total="total"
-        v-model:page="queryParams.page"
-        v-model:limit="queryParams.limit"
-        @pagination="getList"
-      />
+      <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
+        @pagination="getList" />
     </el-row>
     <template #footer>
       <div class="dialog-footer">

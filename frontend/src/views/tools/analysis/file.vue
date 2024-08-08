@@ -163,9 +163,14 @@ function handleUpload() {
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
   try {
-    await proxy.$modal.confirm('是否确认删除选中的文件信息？');
+    if (row.id) {
+      await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
+    }
+    else {
+      await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
+    }
+    ids.value = [row.id] || ids.value;
     await delAnalysisFile(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()

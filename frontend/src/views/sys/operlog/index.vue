@@ -42,9 +42,9 @@
     </el-row>
 
     <!-- 列表展示 -->
-    <el-table ref="operlogRef" v-loading="loading" row-key="id" :data="operlogList"
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="operlogList"
       @selection-change="handleSelectionChange" :default-sort="defaultSort" @sort-change="handleSortChange">
-      <el-table-column ref="tableRef" type="selection" width="50" align="center" reserve-selection />
+      <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
@@ -126,7 +126,7 @@
           <el-col :span="24">
             <el-form-item label="异常信息：" v-if="form.status === 1">{{
       form.errorMsg
-    }}</el-form-item>
+              }}</el-form-item>
           </el-col>
         </el-row>
       </el-form>
@@ -214,7 +214,7 @@ function resetQuery() {
   dateRange.value = [];
   queryParams.value.page = 1;
   proxy.resetForm("queryRef");
-  proxy.$refs["operlogRef"].sort(
+  proxy.$refs.tableRef.sort(
     defaultSort.value.prop,
     defaultSort.value.order
   );
@@ -263,5 +263,7 @@ function handleClean() {
     .catch(() => { });
 }
 
-getList();
+onMounted(() => {
+  getList();
+})
 </script>

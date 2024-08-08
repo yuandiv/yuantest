@@ -54,7 +54,8 @@
     </el-row>
 
     <!--对象列表-->
-    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="joblogList" @selection-change="handleSelectionChange" border>
+    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="joblogList"
+      @selection-change="handleSelectionChange" border>
       <el-table-column type="selection" width="50" align="center" reserve-selection />
       <el-table-column label="序号" width="100" align="center" type="index">
         <template #default="scope">
@@ -349,9 +350,14 @@ function handleJobLog(row) {
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
   try {
-    await proxy.$modal.confirm('是否确认删除选中的执行日志？');
+    if (row.id) {
+      await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
+    }
+    else {
+      await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
+    }
+    ids.value = [row.id] || ids.value;
     await delJobLog(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()
