@@ -15,8 +15,7 @@ class BugSerializer(CustomModelSerializer):
     product = BaseNameWritableRelatedField()
     version = BaseNameWritableRelatedField()
     module = BaseNameWritableRelatedField()
-    towner = UserNameWritableRelatedField()
-    downer = UserNameWritableRelatedField()
+    owner = UserNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
     reqs = serializers.SerializerMethodField()
 

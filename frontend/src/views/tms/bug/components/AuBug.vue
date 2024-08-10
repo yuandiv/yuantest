@@ -84,38 +84,22 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="测试负责人" prop="towner">
+          <el-form-item label="负责人" prop="owner">
             <y-select
-              v-model="form.towner"
-              placeholder="请选择测试负责人"
+              v-model="form.owner"
+              placeholder="请选择负责人"
               :optionsFunc="listUser"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="开发负责人" prop="downer">
-            <y-select
-              v-model="form.downer"
-              placeholder="请选择开发负责人"
-              :optionsFunc="listUser"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="期望解决时间" prop="finished_expect">
+          <el-form-item label="期望解决时间" prop="resolved_time_expected">
             <el-date-picker
-              v-model="form.finished_expect"
+              v-model="form.resolved_time_expected"
               type="datetime"
               placeholder="请选择期望解决时间"
               style="width: 100%"
             />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="是否线上缺陷" prop="is_online">
-            <y-radio v-model="form.is_online" :options="sys_yes_no" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -134,10 +118,10 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="缺陷描述" prop="desc">
+          <el-form-item label="缺陷描述" prop="description">
             <y-editor
               editorId="editorBugDesc"
-              v-model="form.desc"
+              v-model="form.description"
               placeholder="请输入缺陷描述"
             />
           </el-form-item>
@@ -200,20 +184,14 @@ const data = reactive({
     type: [{ required: true, message: "缺陷类型不能为空", trigger: "blur" }],
     gravity: [{ required: true, message: "严重性不能为空", trigger: "blur" }],
     priority: [{ required: true, message: "优先级不能为空", trigger: "blur" }],
-    finished_expect: [
+    resolved_time_expected: [
       { required: true, message: "期望解决时间不能为空", trigger: "blur" },
     ],
-    towner: [
-      { required: true, message: "测试负责人不能为空", trigger: "blur" },
-    ],
-    downer: [
-      { required: true, message: "开发负责人不能为空", trigger: "blur" },
-    ],
+    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "关联用例不能为空", trigger: "blur" }],
-    is_online: [
-      { required: true, message: "是否线上缺陷不能为空", trigger: "blur" },
+    description: [
+      { required: true, message: "缺陷描述不能为空", trigger: "blur" },
     ],
-    desc: [{ required: true, message: "缺陷描述不能为空", trigger: "blur" }],
   },
 });
 
@@ -257,8 +235,8 @@ function open() {
 /** 重置Form方法 */
 function reset() {
   form.value = {
-    is_online: "N",
-    status: "0",
+    gravity: "0",
+    status: "new",
     priority: "0",
   };
   proxy.resetForm("addRef");

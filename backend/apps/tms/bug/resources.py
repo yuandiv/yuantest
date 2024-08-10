@@ -15,14 +15,12 @@ class BugResouces(CustomerModelResource):
                           widget=ForeignKeyWidget(Module, field='name'))
     version = Field(attribute='version',
                            widget=ForeignKeyWidget(Version, field='name'))
-    towner = Field(attribute='towner',
-                          widget=ForeignKeyWidget(Users, field='name'))
-    downer = Field(attribute='downer',
+    owner = Field(attribute='owner',
                           widget=ForeignKeyWidget(Users, field='name'))
 
     class Meta:
         model = Bug
         fields = ('number', 'name', 'product', 'module', 'version', 'gravity',
-                  'towner', 'downer', 'finished_expect', 'is_online', 'status', 'remark')
+                  'owner', 'expected_resolve_time', 'status', 'remark')
         import_id_fields = ('number',)
         export_order = fields

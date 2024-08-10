@@ -8,7 +8,7 @@ from datetime import datetime
 from core.initialize import Initialize
 from apps.sys.models import Menu, DictType, DictData
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
 
 
@@ -28,7 +28,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "任务状态",
                 "type": "tms_job_status",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -38,7 +38,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "任务类型",
                 "type": "tms_job_type",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -48,7 +48,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "缺陷分类",
                 "type": "tms_bug_type",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -56,9 +56,19 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
-                "name": "缺陷关闭类型",
-                "type": "tms_bug_close_type",
-                "remark": ""
+                "name": "缺陷状态",
+                "type": "tms_bug_status",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "缺陷解决类型",
+                "type": "tms_bug_resolved_type",
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -68,7 +78,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "用例类型",
                 "type": "tms_tc_type",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -78,7 +88,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "适用阶段",
                 "type": "tms_tc_stage",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -88,7 +98,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "用例执行结果",
                 "type": "tms_tc_result",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -98,7 +108,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "结果分析",
                 "type": "tms_tc_analysis",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -108,7 +118,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "用例级别",
                 "type": "tms_tc_level",
-                "remark": ""
+                "remark": "",
             },
         ]
         dict_data = [
@@ -125,7 +135,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -140,7 +150,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -155,7 +165,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -170,7 +180,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -185,7 +195,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -200,7 +210,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -215,7 +225,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -230,7 +240,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -245,7 +255,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -260,7 +270,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -275,7 +285,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -290,7 +300,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -305,7 +315,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -320,7 +330,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -335,7 +345,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -350,7 +360,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -365,7 +375,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -380,7 +390,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -395,7 +405,7 @@ class Init(Initialize):
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -404,13 +414,88 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_status",
+                "sort": 1,
+                "label": "新建",
+                "value": "new",
+                "tagType": "default",
+                "tagClass": "",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_bug_status",
+                "sort": 2,
+                "label": "已激活",
+                "value": "activated",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_bug_status",
+                "sort": 3,
+                "label": "已解决",
+                "value": "resolved",
+                "tagType": "default",
+                "tagClass": "primary",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_bug_status",
+                "sort": 4,
+                "label": "已关闭",
+                "value": "closed",
+                "tagType": "info",
+                "tagClass": "",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_bug_status",
+                "sort": 5,
+                "label": "已挂起",
+                "value": "pending",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "tms_bug_resolved_type",
                 "sort": 1,
                 "label": "已解决",
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -419,13 +504,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 2,
                 "label": "设计如此",
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -434,13 +519,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 3,
                 "label": "重复提交",
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -449,13 +534,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 4,
                 "label": "无法重现",
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -464,13 +549,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 5,
                 "label": "延期处理",
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -479,13 +564,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 6,
                 "label": "外部原因",
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -494,13 +579,13 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "default": True,
                 "id": uuid.uuid4(),
-                "type": "tms_bug_close_type",
+                "type": "tms_bug_resolved_type",
                 "sort": 7,
                 "label": "不予解决",
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -515,7 +600,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -530,7 +615,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -545,7 +630,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -560,7 +645,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -575,7 +660,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -590,7 +675,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -605,7 +690,7 @@ class Init(Initialize):
                 "value": "6",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -620,7 +705,7 @@ class Init(Initialize):
                 "value": "7",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -635,7 +720,7 @@ class Init(Initialize):
                 "value": "8",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -650,7 +735,7 @@ class Init(Initialize):
                 "value": "9",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -665,7 +750,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -680,7 +765,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -695,7 +780,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -710,7 +795,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -725,7 +810,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -740,7 +825,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -755,7 +840,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -770,7 +855,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -785,7 +870,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -800,7 +885,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -815,7 +900,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -830,7 +915,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -845,7 +930,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -860,7 +945,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -875,7 +960,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -890,7 +975,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "danger",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -905,7 +990,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "warning",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -920,7 +1005,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "primary",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -935,7 +1020,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "success",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -950,7 +1035,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "info",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -1435,5 +1520,5 @@ def main(reset=False):
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

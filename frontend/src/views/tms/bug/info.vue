@@ -44,7 +44,7 @@
               <h4><strong>缺陷描述</strong></h4>
             </div>
             <div class="card-body">
-              <div v-html="form.desc"></div>
+              <div v-html="form.description"></div>
             </div>
           </el-card>
           <br />
@@ -113,11 +113,8 @@
                     />
                   </el-descriptions-item>
                   <el-descriptions-item label="期望解决时间">{{
-                    form.finished_expect
+                    form.resolved_time_expected
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="是否线上缺陷">
-                    <y-dict-tag :options="sys_yes_no" :value="form.is_online" />
-                  </el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name
                   }}</el-descriptions-item>
@@ -126,7 +123,7 @@
                   }}</el-descriptions-item>
                   <el-descriptions-item label="状态">
                     <y-dict-tag
-                      :options="sys_enable_disable"
+                      :options="tms_bug_status"
                       :value="form.status"
                     />
                   </el-descriptions-item>
@@ -201,13 +198,13 @@ import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
 const {
-  sys_enable_disable,
+  tms_bug_status,
   sys_priority_level,
   sys_gravity_level,
   tms_bug_type,
   sys_yes_no,
 } = proxy.useDict(
-  "sys_enable_disable",
+  "tms_bug_status",
   "sys_priority_level",
   "sys_gravity_level",
   "tms_bug_type",
