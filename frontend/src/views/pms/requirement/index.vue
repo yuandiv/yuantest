@@ -281,11 +281,11 @@ function isEditButtonDisabled(row) {
   }
 
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
@@ -296,11 +296,11 @@ function editButtonContent(row) {
   }
 
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return "您不是该需求的负责人，无法进行编辑操作";
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return "您不是该需求的负责人，无法进行编辑操作";
+  //   }
+  // }
   return "编辑";
 }
 
@@ -311,11 +311,11 @@ function isReviewButtonDisabled(row) {
   }
 
   // 检查当前用户是否属于需求的评审人员
-  if (user.value) {
-    if (!row.reviewers.includes(user.value)) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   if (!row.reviewers.includes(user.value)) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
@@ -326,11 +326,11 @@ function reviewButtonContent(row) {
   }
 
   // 检查当前用户是否属于需求的评审人员
-  if (user.value) {
-    if (!row.reviewers.includes(user.value)) {
-      return "您不是该需求的评审人员，无法进行评审操作";
-    }
-  }
+  // if (user.value) {
+  //   if (!row.reviewers.includes(user.value)) {
+  //     return "您不是该需求的评审人员，无法进行评审操作";
+  //   }
+  // }
   return "评审";
 }
 
@@ -339,12 +339,12 @@ function isChangeButtonDisabled(row) {
   if (row.status !== "activated") {
     return true;
   }
-  if (user.value) {
-    // 检查当前用户是否为需求的负责人
-    if (row.owner !== user.value) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   // 检查当前用户是否为需求的负责人
+  //   if (row.owner !== user.value) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
@@ -353,32 +353,32 @@ function changeButtonContent(row) {
   if (row.status !== "activated") {
     return "该需求不是已激活状态，无法进行变更操作";
   }
-  if (user.value) {
-    // 检查当前用户是否为需求的负责人
-    if (row.owner !== user.value) {
-      return "您不是该需求的负责人，无法进行变更操作";
-    }
-  }
+  // if (user.value) {
+  //   // 检查当前用户是否为需求的负责人
+  //   if (row.owner !== user.value) {
+  //     return "您不是该需求的负责人，无法进行变更操作";
+  //   }
+  // }
   return "激活";
 }
 
 function isBindingCaseButtonDisabled(row) {
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
 function bindingCaseButtonContent(row) {
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return "您不是该需求的负责人，无法进行添加用例操作";
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return "您不是该需求的负责人，无法进行添加用例操作";
+  //   }
+  // }
   return "添加用例";
 }
 
@@ -388,11 +388,11 @@ function isCloseButtonDisabled(row) {
     return true;
   }
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
@@ -402,31 +402,31 @@ function closeButtonContent(row) {
     return "该需求是已关闭状态";
   }
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return "您不是该需求的负责人，无法进行关闭操作";
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return "您不是该需求的负责人，无法进行关闭操作";
+  //   }
+  // }
   return "关闭";
 }
 
 function isDeleteButtonDisabled(row) {
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return true;
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return true;
+  //   }
+  // }
   return false;
 }
 
 function deleteButtonContent(row) {
   // 检查当前用户是否为需求的负责人
-  if (user.value) {
-    if (row.owner !== user.value) {
-      return "您不是该需求负责人，无法进行删除操作";
-    }
-  }
+  // if (user.value) {
+  //   if (row.owner !== user.value) {
+  //     return "您不是该需求负责人，无法进行删除操作";
+  //   }
+  // }
   return "删除";
 }
 
@@ -438,7 +438,7 @@ async function getList() {
       proxy.addDateRange(queryParams.value, dateRange.value)
     );
     requirementList.value = proxy.handleTree(response.data, "id");
-    total.value = requirementList.value.length;
+    total.value = response.total;
 
     const userInfo = await useUserStore().getInfo();
     user.value = userInfo.data.user.id;

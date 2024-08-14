@@ -178,7 +178,7 @@ function getList() {
     (response) => {
       loading.value = false;
       moduleList.value = proxy.handleTree(response.data, "id");
-      total.value = moduleList.value.length;
+      total.value = response.total;
     }
   );
 }

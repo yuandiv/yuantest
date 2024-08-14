@@ -283,12 +283,13 @@ function handleStart(row) {
       useUserStore()
         .getInfo()
         .then((res) => {
-          row.executor = res.data.user.id;
-          updateJob(row).then((res) => {
-            startJob(ids.value).then(() => {
-              getList();
-              proxy.$modal.msgSuccess("任务开始执行");
-            });
+          // row.executor = res.data.user.id;
+          // updateJob(row).then((res) => {
+            
+          // });
+          startJob(ids.value).then(() => {
+            getList();
+            proxy.$modal.msgSuccess("任务开始执行");
           });
         });
     });

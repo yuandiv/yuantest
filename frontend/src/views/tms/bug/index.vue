@@ -113,7 +113,7 @@
           </el-tooltip>
           <el-tooltip v-if="scope.row.status !== 'resolved'" content="激活" placement="top">
             <el-button link type="primary" icon="MagicStick" @click="handleActive(scope.row)"
-              v-hasPermi="['tms:bug:activated']" :disabled="!['new', 'closed'].includes(scope.row.status)">
+              v-hasPermi="['tms:bug:activated']" :disabled="!['new', 'closed', 'pending'].includes(scope.row.status)">
             </el-button>
           </el-tooltip>
           <el-tooltip content="解决" placement="top">
