@@ -185,7 +185,7 @@ async function handleDelete(row) {
     else {
       await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
     }
-    ids.value = [row.id] || ids.value;
+    ids.value = row.id ? [row.id] : ids.value;
     await delJobPlugin(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()

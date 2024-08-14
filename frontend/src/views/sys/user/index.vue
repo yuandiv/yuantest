@@ -64,8 +64,8 @@
           <el-table-column label="序号" width="100" align="center" type="index">
             <template #default="scope">
               {{
-              scope.$index + (queryParams.page - 1) * queryParams.limit + 1
-              }}
+      scope.$index + (queryParams.page - 1) * queryParams.limit + 1
+    }}
             </template>
           </el-table-column>
           <el-table-column label="编号" width="300" align="center" prop="id" v-if="columns[0].visible" />
@@ -75,8 +75,7 @@
             :show-overflow-tooltip="true" />
           <el-table-column label="部门" align="center" prop="dept.label" v-if="columns[3].visible"
             :show-overflow-tooltip="true" />
-          <el-table-column label="手机号码" align="center" prop="mobile" v-if="columns[4].visible"
-            width="120" />
+          <el-table-column label="手机号码" align="center" prop="mobile" v-if="columns[4].visible" width="120" />
           <el-table-column label="状态" align="center" prop="status" v-if="columns[5].visible">
             <template #default="scope">
               <el-switch v-model="scope.row.status" active-value="0" inactive-value="1"
@@ -437,7 +436,7 @@ function handleResetPwd(row) {
             proxy.$modal.msgSuccess("修改成功");
           });
         })
-        .catch(() => {});
+        .catch(() => { });
     });
 }
 
@@ -537,7 +536,7 @@ async function handleDelete(row) {
     else {
       await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
     }
-    ids.value = [row.id] || ids.value;
+    ids.value = row.id ? [row.id] : ids.value;
     await delUser(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()

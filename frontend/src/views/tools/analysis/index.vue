@@ -253,7 +253,7 @@ function handleUpdate(row) {
 
 /** 开始分析*/
 function handleStart(row) {
-  ids.value = [row.id] || ids.value
+  ids.value = row.id ? [row.id] : ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要开始分析"' + idsn.value + '"任务吗?')
@@ -272,7 +272,7 @@ function handleStart(row) {
 
 /** 停止分析*/
 function handleStop(row) {
-  ids.value = [row.id] || ids.value
+  ids.value = row.id ? [row.id] : ids.value
   idsn.value = row.name || idsn.value
   proxy.$modal
     .confirm('确认要停止分析"' + idsn.value + '"任务吗?')
@@ -293,7 +293,7 @@ async function handleDelete(row) {
     else {
       await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
     }
-    ids.value = [row.id] || ids.value;
+    ids.value = row.id ? [row.id] : ids.value;
     await delAnalysisJob(ids.value);
     proxy.$modal.msgSuccess("删除成功");
     proxy.$refs.tableRef.clearSelection()

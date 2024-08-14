@@ -237,7 +237,7 @@ function handleView(row) {
 }
 /** 删除按钮操作 */
 function handleDelete(row) {
-  ids.value = [row.id] || ids.value;
+  ids.value = row.id ? [row.id] : ids.value;
   proxy.$modal
     .confirm('是否确认删除日志编号为"' + ids.value + '"的数据项?')
     .then(function () {
