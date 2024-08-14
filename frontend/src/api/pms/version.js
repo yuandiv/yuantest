@@ -51,7 +51,7 @@ export function delVersion(id) {
   })
 }
 
-// 查询部门下拉树结构
+// 查询版本下拉树结构
 export function treeselect(query) {
   return request({
     url: '/pms/version/treeselect/',

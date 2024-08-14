@@ -6,9 +6,10 @@
         <el-input v-model="nodeName" placeholder="请输入过滤条件" clearable prefix-icon="Search" />
       </div>
       <div>
-        <el-tree class="tree-border" :data="caseOptions" :props="{ label: 'name', children: 'children' }"
-          :expand-on-click-node="false" :filter-node-method="filterNode" ref="caseRef" node-key="id" highlight-current
-          default-expand-all empty-text="加载中，请稍候" @node-click="handleNodeClick">
+        <el-tree ref="testCaseRef" class="tree-border" :data="caseOptions"
+          :props="{ label: 'name', children: 'children' }" :expand-on-click-node="false"
+          :filter-node-method="filterNode" node-key="id" highlight-current default-expand-all empty-text="加载中，请稍候"
+          @node-click="handleNodeClick">
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
             <svg-icon :icon-class="getNodeIconClass(data)" /> {{ node.label }}
@@ -21,11 +22,11 @@
         <el-card>
           <el-descriptions :column="2" border>
             <el-descriptions-item label="用例编号">{{
-              form.number
-            }}</el-descriptions-item>
+    form.number
+  }}</el-descriptions-item>
             <el-descriptions-item label="用例名称">{{
-              form.name
-            }}</el-descriptions-item>
+      form.name
+    }}</el-descriptions-item>
             <el-descriptions-item label="所属产品">
               <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value" class="link-type">
                 <span>{{ form.product.label }}</span>
@@ -49,11 +50,11 @@
               <y-dict-tag :options="sys_yes_no" :value="form.isauto" />
             </el-descriptions-item>
             <el-descriptions-item label="创建人">{{
-              form.creator_name
-            }}</el-descriptions-item>
+    form.creator_name
+  }}</el-descriptions-item>
             <el-descriptions-item label="创建时间">{{
-              form.create_time
-            }}</el-descriptions-item>
+      form.create_time
+    }}</el-descriptions-item>
             <el-descriptions-item label="状态">
               <y-dict-tag :options="sys_enable_disable" :value="form.status" />
             </el-descriptions-item>
@@ -85,11 +86,11 @@
       <el-card v-else>
         <el-descriptions :column="2" border>
           <el-descriptions-item label="模块编号">{{
-            form.number
-          }}</el-descriptions-item>
+    form.number
+  }}</el-descriptions-item>
           <el-descriptions-item label="模块名称">{{
-            form.name
-          }}</el-descriptions-item>
+      form.name
+    }}</el-descriptions-item>
           <el-descriptions-item label="所属产品">
             <router-link v-if="form.product" :to="'/pms/product-info/index/' + form.product.value" class="link-type">
               <span>{{ form.product.label }}</span>
@@ -102,10 +103,10 @@
           </el-descriptions-item>
           <el-descriptions-item label="创建人">{{
             form.creator_name
-          }}</el-descriptions-item>
+            }}</el-descriptions-item>
           <el-descriptions-item label="创建时间">{{
             form.create_time
-          }}</el-descriptions-item>
+            }}</el-descriptions-item>
           <el-descriptions-item label="状态">
             <y-dict-tag :options="sys_enable_disable" :value="form.status" />
           </el-descriptions-item>
@@ -147,7 +148,7 @@ const filterNode = (value, data) => !value || data.name.includes(value);
 
 /** 根据名称筛选模块树 */
 watch(nodeName, (val) => {
-  proxy.$refs.caseRef.filter(val);
+  proxy.$refs.testCaseRef.filter(val);
 });
 
 /** 查询模块下拉树结构 */

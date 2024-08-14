@@ -359,7 +359,7 @@ function changeButtonContent(row) {
   //     return "您不是该需求的负责人，无法进行变更操作";
   //   }
   // }
-  return "激活";
+  return "变更";
 }
 
 function isBindingCaseButtonDisabled(row) {

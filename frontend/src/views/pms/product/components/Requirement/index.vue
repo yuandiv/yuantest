@@ -6,9 +6,10 @@
         <el-input v-model="nodeName" placeholder="请输入过滤条件" clearable prefix-icon="Search" />
       </div>
       <div>
-        <el-tree class="tree-border" :data="moduleOptions" :props="{ label: 'name', children: 'children' }"
-          :expand-on-click-node="false" :filter-node-method="filterNode" ref="caseRef" node-key="id" highlight-current
-          default-expand-all empty-text="加载中，请稍候" @node-click="handleNodeClick">
+        <el-tree ref="requirementRef" class="tree-border" :data="moduleOptions"
+          :props="{ label: 'name', children: 'children' }" :expand-on-click-node="false"
+          :filter-node-method="filterNode" node-key="id" highlight-current default-expand-all empty-text="加载中，请稍候"
+          @node-click="handleNodeClick">
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
             <svg-icon icon-class="folder" /> {{ node.label }}
@@ -38,7 +39,7 @@ const filterNode = (value, data) => !value || data.name.includes(value);
 
 /** 根据名称筛选模块树 */
 watch(nodeName, (val) => {
-  proxy.$refs.caseRef.filter(val);
+  proxy.$refs.requirementRef.filter(val);
 });
 
 /** 查询模块下拉树结构 */

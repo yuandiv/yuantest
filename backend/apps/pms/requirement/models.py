@@ -12,7 +12,7 @@ class Requirement(CoreModel):
         related_name="requirement_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="产品信息",
+        verbose_name="所属产品",
     )
     module = models.ForeignKey(
         null=True,
@@ -21,7 +21,7 @@ class Requirement(CoreModel):
         related_name="requirement_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="模块信息",
+        verbose_name="所属模块",
     )
     version = models.ForeignKey(
         null=True,
@@ -30,7 +30,7 @@ class Requirement(CoreModel):
         related_name="requirement_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="版本信息",
+        verbose_name="所属版本",
     )
     owner = models.ForeignKey(
         to="sys.Users",

@@ -198,7 +198,7 @@ function open() {
           JSON.stringify(form.value.params) == "{}"
             ? undefined
             : form.value.params;
-        queryParams.value.product = form.value.product;
+        queryParams.value.product = form.value.product.value;
         queryParams.value.protocol = form.value.protocol;
         queryParams.value.packet = form.value.packet;
         loading.value = false;

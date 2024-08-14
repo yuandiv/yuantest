@@ -1,32 +1,18 @@
 <template>
-  <el-select
-    v-bind="$attrs"
-    :v-loading="loading"
-    :empty-values="[null]"
-    :value-on-clear="null"
-    @visible-change="visibleChange"
-    filterable
-    clearable
-  >
+  <el-select v-bind="$attrs" :v-loading="loading" :empty-values="[null]" :value-on-clear="null"
+    @visible-change="visibleChange" filterable clearable>
     <!-- 特定的页脚插槽 -->
-    <el-option
-      v-for="item in calculateOptions"
-      :key="item"
-      :label="
-        item.label
-          ? item.label
-          : item[props.descKey]
-          ? item.name + `(${item[props.descKey]})`
-          : item.name
-      "
-      :value="
-        item[props.valueKey]
-          ? item[props.valueKey]
-          : item.id
-          ? item.id
-          : item.value
-      "
-    />
+    <el-option v-for="item in calculateOptions" :key="item" :label="item.label
+    ? item.label
+    : item[props.descKey]
+      ? item.name + `(${item[props.descKey]})`
+      : item.name
+    " :value="item[props.valueKey]
+    ? item[props.valueKey]
+    : item.id
+      ? item.id
+      : item.value
+    " />
     <!-- 动态渲染 footer 插槽 -->
     <template v-if="$slots.footer" #footer>
       <slot name="footer"></slot>

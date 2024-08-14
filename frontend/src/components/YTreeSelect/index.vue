@@ -1,7 +1,7 @@
 <template>
-    <el-tree-select :v-loading="loading" style="width: 100%" :data="calculateOptions" node-key="label" :props="treeProps"
-        :render-after-expand="false" :placeholder="placeholder" @visible-change="visibleChange" check-strictly filterable
-        clearable :empty-values="[null]" :value-on-clear="null">
+    <el-tree-select :v-loading="loading" style="width: 100%" :data="calculateOptions" node-key="label"
+        :props="treeProps" :render-after-expand="false" :placeholder="placeholder" @visible-change="visibleChange"
+        check-strictly filterable clearable :empty-values="[null]" :value-on-clear="null">
     </el-tree-select>
 </template>
 <script setup name="YTreeSelect">

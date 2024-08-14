@@ -1,63 +1,36 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form
-      ref="addRef"
-      :model="form"
-      :rules="rules"
-      size="default"
-      label-width="120px"
-    >
+    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col :span="12">
           <el-form-item label="模块名称" prop="name">
-            <el-input
-              v-model="form.name"
-              placeholder="请输入模块名称"
-              clearable
-            />
+            <el-input v-model="form.name" placeholder="请输入模块名称" clearable />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="模块编号" prop="number">
-            <el-input
-              v-model="form.number"
-              placeholder="请输入模块编号"
-              clearable
-            />
+            <el-input v-model="form.number" placeholder="请输入模块编号" clearable />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select
-              v-model="form.product"
-              placeholder="请选择所属产品"
-              :optionsFunc="listProduct"
-              @change="changeProductOptions"
-            />
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
+              @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="父模块" prop="parent">
-            <y-tree-select
-              v-model="form.parent"
-              placeholder="请选择父模块"
-              :optionsFunc="treeselect"
-              :optionsParams:="queryParams"
-              @change="handleParentChanged"
-            />
+            <y-tree-select v-model="form.parent" placeholder="请选择父模块" :optionsFunc="treeselect"
+              :optionsParams="queryParams" @change="handleParentChanged" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select
-              v-model="form.owner"
-              placeholder="请选择所负责人"
-              :optionsFunc="listUser"
-            />
+            <y-select v-model="form.owner" placeholder="请选择所负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
@@ -69,11 +42,7 @@
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <el-input
-              v-model="form.remark"
-              type="textarea"
-              placeholder="请输入备注信息"
-            />
+            <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -102,6 +71,7 @@ const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
+    nopaginate: true
   },
   rules: {
     name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],
@@ -140,7 +110,7 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.value.product = form.value.product;
+        queryParams.value.product = form.value.product.value;
       });
     default:
       reset();

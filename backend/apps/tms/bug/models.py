@@ -18,7 +18,7 @@ class Bug(CoreModel):
         related_name="bug_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="产品信息",
+        verbose_name="所属产品",
     )
     module = models.ForeignKey(
         to="pms.Module",

@@ -60,9 +60,6 @@ const emit = defineEmits(['submited', 'close'])
 
 const data = reactive({
   form: {},
-  queryParams: {
-    product: undefined,
-  },
   rules: {
     number: [
       { required: true, message: "产品编号不能为空", trigger: "blur" },
@@ -72,7 +69,7 @@ const data = reactive({
   }
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form, rules } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: "" },
@@ -88,7 +85,6 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.value.product = form.value.product;
       });
     default:
       reset()

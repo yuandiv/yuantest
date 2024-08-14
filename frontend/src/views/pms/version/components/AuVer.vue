@@ -78,8 +78,7 @@ const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
-    version: undefined,
-    name: undefined,
+    nopaginate: true
   },
   rules: {
     product: [
@@ -102,8 +101,6 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
-  form.value.version = undefined;
-  form.value.module = undefined;
   form.value.parent = undefined;
 }
 
@@ -121,11 +118,10 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.value.product = form.value.product;
-        queryParams.value.version = form.value.version;
+        queryParams.value.product = form.value.product.value;
       });
     default:
-      reset()
+      reset();
   }
 }
 
@@ -144,12 +140,12 @@ function submit() {
       if (form.value.id != undefined) {
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          submited()
+          submited();
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          submited()
+          submited();
         });
       }
     }

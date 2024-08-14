@@ -50,13 +50,13 @@
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
             <y-tree-select v-model="form.module" placeholder="请选择所属模块" :optionsFunc="selectModule"
-              :optionsParams:="queryParams" @change="changeModuleOptions" />
+              :optionsParams="queryParams" @change="changeModuleOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属版本" prop="version">
             <y-tree-select v-model="form.version" placeholder="请选择所属版本" :optionsFunc="selectVersion"
-              :optionsParams:="queryParams" @change="changeVersionOptions" />
+              :optionsParams="queryParams" @change="changeVersionOptions" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -181,7 +181,12 @@ function open() {
     case "update":
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
-        queryParams.value.product = form.value.product;
+        queryParams.value.product = form.value.product.value;
+      });
+    case "change":
+      props.getMethod(props.id).then((res) => {
+        form.value = res.data;
+        queryParams.value.product = form.value.product.value;
       });
     default:
       reset();

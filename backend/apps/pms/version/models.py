@@ -14,8 +14,7 @@ class Version(CoreModel):
         related_name="version_set",
         on_delete=models.CASCADE,
         db_constraint=False,
-        verbose_name="产品信息",
-        help_text="产品信息",
+        verbose_name="所属产品",
     )
     owner = models.ForeignKey(
         null=True,
@@ -25,7 +24,6 @@ class Version(CoreModel):
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
-        help_text="负责人",
     )
     parent = models.ForeignKey(
         null=True,
@@ -35,24 +33,13 @@ class Version(CoreModel):
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父版本",
-        help_text="父版本",
     )
-    name = models.CharField(
-        max_length=128, verbose_name="版本名称", help_text="版本名称"
-    )
+    name = models.CharField(max_length=128, verbose_name="版本名称")
     source = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
-        verbose_name="源码地址",
-        help_text="源码地址",
+        null=True, blank=True, max_length=256, verbose_name="源码地址"
     )
     download = models.CharField(
-        null=True,
-        blank=True,
-        max_length=256,
-        verbose_name="下载地址",
-        help_text="下载地址",
+        null=True, blank=True, max_length=256, verbose_name="下载地址"
     )
 
     def __str__(self) -> str:

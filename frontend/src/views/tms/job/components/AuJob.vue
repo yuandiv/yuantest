@@ -1,12 +1,6 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form
-      ref="addRef"
-      :model="form"
-      :rules="rules"
-      size="default"
-      label-width="120px"
-    >
+    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
       <el-row>
         <el-col :span="24">
           <el-form-item label="任务名称" prop="name">
@@ -17,96 +11,53 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="任务类型" prop="type">
-            <y-select
-              v-model="form.type"
-              placeholder="请选择任务类型"
-              :options="tms_job_type"
-              @change="handleTypeChange"
-            />
+            <y-select v-model="form.type" placeholder="请选择任务类型" :options="tms_job_type" @change="handleTypeChange" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select
-              v-model="form.owner"
-              placeholder="请选择负责人"
-              :optionsFunc="listUser"
-            />
+            <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select
-              v-model="form.product"
-              placeholder="请选择所属产品"
-              :optionsFunc="listProduct"
-              @change="changeProductOptions"
-            />
+            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
+              @change="changeProductOptions" />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="测试计划" prop="testplan">
-            <y-select
-              v-model="form.testplan"
-              placeholder="请选择测试计划"
-              :optionsFunc="listTestPlan"
-              :optionsParams="queryParams"
-              @change="changeTestPlanOptions"
-            />
+            <y-select v-model="form.testplan" placeholder="请选择测试计划" :optionsFunc="listTestPlan"
+              :optionsParams="queryParams" @change="changeTestPlanOptions" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="执行节点" prop="nodes">
-            <y-select
-              v-model="form.nodes"
-              placeholder="请选择执行节点"
-              :optionsFunc="listNode"
-              multiple
-            />
+            <y-select v-model="form.nodes" placeholder="请选择执行节点" :optionsFunc="listNode" multiple />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="测试环境" prop="env">
-            <y-select
-              v-model="form.env"
-              placeholder="请选择测试环境"
-              :optionsFunc="listEnv"
-            />
+            <y-select v-model="form.env" placeholder="请选择测试环境" :optionsFunc="listEnv" />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">
           <el-form-item label="测试用例" prop="tcs" style="font-weight: bold">
-            <el-checkbox
-              v-model="caseExpand"
-              @change="handleCheckedTreeExpand($event)"
-              >展开/折叠
+            <el-checkbox v-model="caseExpand" @change="handleCheckedTreeExpand($event)">展开/折叠
             </el-checkbox>
-            <el-checkbox
-              v-model="caseNodeAll"
-              @change="handleCheckedTreeNodeAll($event)"
-              >全选/全不选
+            <el-checkbox v-model="caseNodeAll" @change="handleCheckedTreeNodeAll($event)">全选/全不选
             </el-checkbox>
-            <el-checkbox
-              v-model="caseCheckStrictly"
-              @change="handleCheckedTreeConnect($event)"
-              >父子联动
+            <el-checkbox v-model="caseCheckStrictly" @change="handleCheckedTreeConnect($event)">父子联动
             </el-checkbox>
-            <el-tree
-              class="tree-border"
-              :data="caseOptions"
-              show-checkbox
-              ref="caseRef"
-              node-key="id"
-              :check-strictly="!caseCheckStrictly"
-              empty-text="加载中，请稍候"
-              :props="{ label: 'name', children: 'children' }"
-            >
+            <el-tree class="tree-border" :data="caseOptions" show-checkbox ref="caseRef" node-key="id"
+              :check-strictly="!caseCheckStrictly" empty-text="加载中，请稍候"
+              :props="{ label: 'name', children: 'children' }">
             </el-tree>
           </el-form-item>
         </el-col>
@@ -158,10 +109,7 @@
                   执行策略
                 </span>
               </template>
-              <el-radio-group
-                v-model="form.policy"
-                :disabled="form.level == '0'"
-              >
+              <el-radio-group v-model="form.policy" :disabled="form.level == '0'">
                 <el-radio value="0">并发执行</el-radio>
                 <el-radio value="1">顺序执行</el-radio>
               </el-radio-group>
@@ -187,11 +135,7 @@
                   执行插件
                 </span>
               </template>
-              <y-select
-                v-model="form.plugin"
-                placeholder="请选择执行插件"
-                :optionsFunc="listJobPlugin"
-              >
+              <y-select v-model="form.plugin" placeholder="请选择执行插件" :optionsFunc="listJobPlugin">
                 <template #footer>
                   <el-button text bg size="small" @click="handleJobPlugins">
                     插件管理
@@ -264,25 +208,11 @@
         </el-row>
       </div>
       <el-form-item label="备注" prop="remark">
-        <el-input
-          v-model="form.remark"
-          type="textarea"
-          :rows="5"
-          placeholder="请输入备注信息"
-        />
+        <el-input v-model="form.remark" type="textarea" :rows="5" placeholder="请输入备注信息" />
       </el-form-item>
     </el-form>
-    <y-dialog
-      title="Cron表达式生成器"
-      v-model="openCron"
-      append-to-body
-      destroy-on-close
-    >
-      <crontab
-        @submit="submitCronTab"
-        @close="openCron = false"
-        :expression="expression"
-      >
+    <y-dialog title="Cron表达式生成器" v-model="openCron" append-to-body destroy-on-close>
+      <crontab @submit="submitCronTab" @close="openCron = false" :expression="expression">
       </crontab>
     </y-dialog>
 
@@ -340,6 +270,7 @@ const data = reactive({
     nodes: [{ required: true, message: "执行节点不能为空", trigger: "blur" }],
     env: [{ required: true, message: "测试环境不能为空", trigger: "blur" }],
     tcs: [{ required: true, message: "执行用例不能为空", trigger: "blur" }],
+    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
     plugin: [
       {
         required: computed(() => form.value.level === "1"),
@@ -372,7 +303,7 @@ function handleLevelChange(val) {
   }
 }
 
-/** 选中产品信息变更事件 */
+/** 选中所属产品变更事件 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
   treeselect(queryParams.value).then((response) => {
