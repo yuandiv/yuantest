@@ -58,6 +58,8 @@ import YSelect from "@/components/YSelect"
 import YRadio from "@/components/YRadio"
 // 代码编辑器组件
 import YCodeEditor from "@/components/YCodeEditor"
+// 拓扑编辑器组件
+import YTopoEditor from "@/components/YTopoEditor"
 
 const app = createApp(App)
 
@@ -92,6 +94,7 @@ app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
 app.component('YCodeEditor', YCodeEditor)
+app.component('YTopoEditor', YTopoEditor)
 
 app.use(router)
 app.use(store)
