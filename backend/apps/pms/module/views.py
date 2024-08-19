@@ -30,7 +30,17 @@ class ModuleViewSet(CustomModelViewSet):
     @action(methods=["GET"], detail=False, permission_classes=[])
     def prefix(self, request, *args, **kwargs):
         module = Module.objects.get(id=request.query_params["id"])
-        data = module.product.number + "_" + module.number + "_"
+
+        prefix_list = [module.product.number]
+        # 检查是否有父模块，如果有，添加相关信息
+        if module.parent:
+            prefix_list.append(module.parent.number)
+
+            # 再检查父模块的父模块
+            if module.parent.parent:
+                prefix_list.insert(1, module.parent.parent.number)  # 确保顺序正确
+        prefix_list.append(module.number)
+        data = "_".join(prefix_list)
         return JsonResponse(data=data, msg="获取成功")
 
     @action(methods=["GET"], detail=False, permission_classes=[])
