@@ -87,6 +87,9 @@ class Requirement(CoreModel):
     )
     desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
     criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")
+    status = models.CharField(
+        default="draft", max_length=32, verbose_name="状态", help_text="状态"
+    )
 
     class Meta:
         unique_together = (("product", "name"),)

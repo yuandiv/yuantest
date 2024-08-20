@@ -50,3 +50,12 @@ export function delRequirement(id) {
     method: 'delete'
   })
 }
+
+// 查询需求下拉树结构
+export function treeselect(query) {
+  return request({
+    url: '/pms/requirement/treeselect/',
+    method: 'get',
+    params: query
+  })
+}

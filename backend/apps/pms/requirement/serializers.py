@@ -79,3 +79,14 @@ class RequirementBugSerializer(CustomModelSerializer):
     class Meta:
         model = Bug
         fields = ("id", "number")
+
+
+class RequirementTreeSelectSerializer(CustomModelSerializer):
+    """
+    产品需求-树型菜单序列化器
+    """
+
+    class Meta:
+        model = Requirement
+        fields = ["id", "name", "parent"]
+        read_only_fields = ["id"]

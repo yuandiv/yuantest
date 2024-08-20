@@ -7,5 +7,7 @@ from apps.pms.requirement.views import *
 router = routers.SimpleRouter()
 router.register(r"", RequirementViewSet)
 
-urlpatterns = []
+urlpatterns = [
+    path("treeselect/", RequirementViewSet.as_view({"get": "treeselect"})),
+]
 urlpatterns += router.urls

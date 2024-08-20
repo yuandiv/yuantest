@@ -82,11 +82,11 @@ const caseCounts = reactive({
 
 // 状态描述映射
 const reqStatusDescriptions = {
-  0: "草稿",
-  1: "评审中",
-  2: "已激活",
-  3: "已变更",
-  4: "已关闭",
+  draft: "草稿",
+  reviewing: "评审中",
+  activated: "已激活",
+  changed: "已变更",
+  closed: "已关闭",
 };
 
 // 状态描述映射
