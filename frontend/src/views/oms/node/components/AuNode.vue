@@ -131,8 +131,10 @@ function open() {
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
       });
+      break;
     default:
       reset();
+      break;
   }
 }
 

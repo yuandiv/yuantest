@@ -227,8 +227,10 @@ function open() {
         queryParams.value.version = form.value.version.value;
         queryParams.value.module = form.value.module.value;
       });
+      break;
     default:
       reset();
+      break;
   }
 }
 

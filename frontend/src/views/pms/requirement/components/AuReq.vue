@@ -6,6 +6,7 @@
       :rules="rules"
       size="default"
       label-width="120px"
+      v-loading="loading"
     >
       <el-row>
         <el-col>
@@ -180,6 +181,7 @@ const { sys_priority_level, pms_req_origin, pms_req_classify } = proxy.useDict(
   "pms_req_classify"
 );
 
+const loading = ref(false);
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
@@ -242,20 +244,32 @@ function handleParentChanged(val) {
 }
 
 /** 打开对话框事件 */
-function open() {
+async function open() {
   switch (props.operate) {
     case "update":
-      props.getMethod(props.id).then((res) => {
-        form.value = res.data;
+      loading.value = true;
+      try {
+        const response = await props.getMethod(props.id);
+        form.value = response.data;
         queryParams.value.product = form.value.product.value;
-      });
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+        loading.value = false;
+      }
+      break;
     case "change":
-      props.getMethod(props.id).then((res) => {
-        form.value = res.data;
+      try {
+        const response = await props.getMethod(props.id);
+        form.value = response.data;
         queryParams.value.product = form.value.product.value;
-      });
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+      break;
     default:
       reset();
+      break;
   }
 }
 
@@ -273,26 +287,29 @@ function reset() {
 }
 
 /** 提交按钮事件 */
-function submit(value, type) {
-  proxy.$refs["addRef"].validate((valid) => {
-    if (valid) {
-      if (form.value.id != undefined) {
-        // 修改修改后，进入评审状态
-        form.value.status = "reviewing";
-        form.value.reviewers = proxy.formatOptions(form.value.reviewers);
-        props.updateMethod(form.value).then((res) => {
-          proxy.$modal.msgSuccess("修改成功");
-          submited();
-        });
-      } else {
-        form.value.status = type === "save" ? "draft" : "reviewing";
-        props.addMethod(form.value).then((res) => {
-          proxy.$modal.msgSuccess("新增成功");
-          submited();
-        });
-      }
-    }
+async function submit(value, type) {
+  // 异步验证表单
+  const valid = await new Promise((resolve) => {
+    proxy.$refs["addRef"].validate(resolve);
   });
+  if (!valid) return;
+
+  try {
+    if (form.value.id != undefined) {
+      form.value.status = "reviewing";
+      form.value.reviewers = proxy.formatOptions(form.value.reviewers);
+      await props.updateMethod(form.value);
+      proxy.$modal.msgSuccess("修改成功");
+    } else {
+      form.value.status = type === "save" ? "draft" : "reviewing";
+      await props.addMethod(form.value);
+      proxy.$modal.msgSuccess("新增成功");
+    }
+    submited();
+  } catch (error) {
+    console.error("Submission failed:", error);
+    proxy.$modal.msgError("提交失败：" + error.message);
+  }
 }
 
 /** submited事件 */

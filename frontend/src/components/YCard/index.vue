@@ -123,8 +123,10 @@ function handleCommand(command) {
   switch (command) {
     case "add":
       handleAdd();
+      break;
     default:
       cardRefresh();
+      break;
   }
 }
 </script>

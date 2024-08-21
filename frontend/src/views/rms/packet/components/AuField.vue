@@ -1,6 +1,12 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col :span="12">
           <el-form-item label="字段名称" prop="name">
@@ -16,12 +22,19 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="字段类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择字段类型" :options="rms_field_type" />
+            <y-select
+              v-model="form.type"
+              placeholder="请选择字段类型"
+              :options="rms_field_type"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="字段长度" prop="length">
-            <el-input-number v-model="form.length" placeholder="请输入字段长度" />
+            <el-input-number
+              v-model="form.length"
+              placeholder="请输入字段长度"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -35,7 +48,11 @@
       <el-row>
         <el-col :span="24">
           <el-form-item label="备注" prop="remark">
-            <y-editor editorId="editorPacketFieldRemark" v-model="form.remark" placeholder="请输入备注信息" />
+            <y-editor
+              editorId="editorPacketFieldRemark"
+              v-model="form.remark"
+              placeholder="请输入备注信息"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -91,8 +108,10 @@ function open() {
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
       });
+      break;
     default:
       reset();
+      break;
   }
 }
 
