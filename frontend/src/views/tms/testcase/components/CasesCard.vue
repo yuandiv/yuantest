@@ -1,6 +1,6 @@
 <template>
   <el-card>
-    <div class="card-header">
+    <div v-if="props.title" class="card-header">
       <h4>
         <strong>{{ props.title }}</strong>
       </h4>
@@ -12,28 +12,61 @@
             {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
           </template>
         </el-table-column>
-        <el-table-column label="用例级别" width="100" align="center" prop="level" sortable :show-overflow-tooltip="true">
+        <el-table-column
+          label="用例级别"
+          width="100"
+          align="center"
+          prop="level"
+          sortable
+          :show-overflow-tooltip="true"
+        >
           <template #default="scope">
             <y-dict-tag :options="tms_tc_level" :value="scope.row.level" />
           </template>
         </el-table-column>
 
-        <el-table-column label="用例编号" width="300" align="center" prop="number" sortable :show-overflow-tooltip="true">
+        <el-table-column
+          label="用例编号"
+          width="300"
+          align="center"
+          prop="number"
+          sortable
+          :show-overflow-tooltip="true"
+        >
           <template #default="scope">
-            <router-link :to="'/tms/testcase-info/index/' + scope.row.id" class="link-type">
+            <router-link
+              :to="'/tms/testcase-info/index/' + scope.row.id"
+              class="link-type"
+            >
               <span>{{ scope.row.number }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="用例名称" width="100" align="center" prop="name" :show-overflow-tooltip="true" sortable />
+        <el-table-column
+          label="用例名称"
+          width="100"
+          align="center"
+          prop="name"
+          :show-overflow-tooltip="true"
+          sortable
+        />
         <el-table-column label="状态" align="center" prop="status" sortable>
           <template #default="scope">
-            <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
+            <y-dict-tag
+              :options="sys_enable_disable"
+              :value="scope.row.status"
+            />
           </template>
         </el-table-column>
       </el-table>
-      <y-pagination class="card-pagination" v-show="total > 0" :total="total" v-model:page="queryParams.page"
-        v-model:limit="queryParams.limit" @pagination="getList" />
+      <y-pagination
+        class="card-pagination"
+        v-show="total > 0"
+        :total="total"
+        v-model:page="queryParams.page"
+        v-model:limit="queryParams.limit"
+        @pagination="getList"
+      />
     </div>
   </el-card>
 </template>
@@ -74,12 +107,16 @@ const queryParams = reactive({
 });
 
 /** 监控Props变化，并更新查询参数 */
-watch([() => props.module], ([newModule], [oldModule]) => {
-  if (newModule !== oldModule) {
-    queryParams.module = newModule;
-    getList();
-  }
-}, { immediate: true });
+watch(
+  [() => props.module],
+  ([newModule], [oldModule]) => {
+    if (newModule !== oldModule) {
+      queryParams.module = newModule;
+      getList();
+    }
+  },
+  { immediate: true }
+);
 
 /** 查询列表 */
 async function getList() {
@@ -89,7 +126,7 @@ async function getList() {
     testCaseList.value = response.data;
     total.value = response.total;
   } catch (error) {
-    console.error('Failed to fetch testcases:', error);
+    console.error("Failed to fetch testcases:", error);
   } finally {
     loading.value = false;
   }

@@ -708,7 +708,7 @@ async function getList() {
     const response = await listRequirement(
       proxy.addDateRange(queryParams.value, dateRange.value)
     );
-    requirementList.value = proxy.handleTree(response.data, "id");
+    requirementList.value = response.data;
     total.value = response.total;
 
     const userInfo = await useUserStore().getInfo();

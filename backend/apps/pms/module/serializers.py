@@ -3,8 +3,11 @@
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 from rest_framework import serializers
-from apps.tms.models import TestCase
+from apps.tms.models import TestCase, Bug
+from apps.tms.bug.serializers import BugTreeSelectSerializer
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
+from apps.pms.models import Requirement
+from apps.pms.requirement.serializers import RequirementTreeSelectSerializer
 from .models import Module
 
 
@@ -56,6 +59,16 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
         if self.request.query_params.get("showcase") == "true":
             queryset = TestCase.objects.filter(module=instance.id, status="0")
             children = TestCaseTreeSelectSerializer(
+                queryset, many=True, request=self.request
+            ).data
+        if self.request.query_params.get("showreq") == "true":
+            queryset = Requirement.objects.filter(module=instance.id)
+            children = RequirementTreeSelectSerializer(
+                queryset, many=True, request=self.request
+            ).data
+        if self.request.query_params.get("showbug") == "true":
+            queryset = Bug.objects.filter(module=instance.id)
+            children = BugTreeSelectSerializer(
                 queryset, many=True, request=self.request
             ).data
         return children

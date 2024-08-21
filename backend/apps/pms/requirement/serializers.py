@@ -86,7 +86,12 @@ class RequirementTreeSelectSerializer(CustomModelSerializer):
     产品需求-树型菜单序列化器
     """
 
+    type = serializers.SerializerMethodField(read_only=True)
+
+    def get_type(self, instance):
+        return instance._meta.object_name
+
     class Meta:
         model = Requirement
-        fields = ["id", "name", "parent"]
+        fields = ["id", "name", "parent", "type"]
         read_only_fields = ["id"]
