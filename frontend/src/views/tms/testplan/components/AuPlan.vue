@@ -1,48 +1,85 @@
 <template>
-  <y-dialog @open="open" @close='emit("close")' width="1000px" append-to-body>
-    <el-form ref="addRef" :model="form" :rules="rules" size="default" label-width="120px">
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+    <el-form
+      ref="addRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col :span="12">
           <el-form-item label="计划名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入计划名称" clearable />
+            <el-input
+              v-model="form.name"
+              placeholder="请输入计划名称"
+              clearable
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="负责人" prop="owner">
-            <y-select v-model="form.owner" placeholder="请选择负责人" :optionsFunc="listUser" />
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择负责人"
+              :optionsFunc="listUser"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-              @change="changeProductOptions" />
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属版本" prop="version">
-            <y-tree-select v-model="form.version" :optionsFunc="treeselect" :optionsParams="queryParams"
-              @change="changeVersionOptions" placeholder="请选择所属版本" />
+            <y-tree-select
+              v-model="form.version"
+              :optionsFunc="treeselect"
+              :optionsParams="queryParams"
+              @change="changeVersionOptions"
+              placeholder="请选择所属版本"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="开始时间" prop="scheduled_start">
-            <el-date-picker v-model="form.scheduled_start" type="datetime" placeholder="请选择计划开始时间" style="width: 100%" />
+            <el-date-picker
+              v-model="form.scheduled_start"
+              type="datetime"
+              placeholder="请选择计划开始时间"
+              style="width: 100%"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="结束时间" prop="scheduled_end">
-            <el-date-picker v-model="form.scheduled_end" type="datetime" placeholder="请选择计划结束时间" style="width: 100%" />
+            <el-date-picker
+              v-model="form.scheduled_end"
+              type="datetime"
+              placeholder="请选择计划结束时间"
+              style="width: 100%"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <y-editor editorId="editorPlanRemark" v-model="form.remark" placeholder="请输入备注信息" />
+            <y-editor
+              editorId="editorPlanRemark"
+              v-model="form.remark"
+              placeholder="请输入备注信息"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -51,21 +88,20 @@
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
         <el-button type="warning" @click="reset">重置</el-button>
-        <el-button @click='emit("close")'>取消</el-button>
+        <el-button @click="emit('close')">取消</el-button>
       </div>
     </template>
   </y-dialog>
 </template>
 
 <script setup name="AuTestPlan">
-
 import { listProduct } from "@/api/pms/product";
 import { treeselect } from "@/api/pms/version";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(['submited', 'close'])
+const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
   form: {},
@@ -96,6 +132,8 @@ const props = defineProps({
 function changeProductOptions(val) {
   queryParams.value.product = val;
   form.value.version = undefined;
+  form.value.requirements = [];
+  form.value.testcases = [];
 }
 
 /** 获取选中的模块对象信息 */
@@ -114,7 +152,7 @@ function open() {
       });
       break;
     default:
-      reset()
+      reset();
       break;
   }
 }
@@ -132,14 +170,15 @@ function submit() {
   proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
+        console.log(form.value);
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
-          submited()
+          submited();
         });
       } else {
         props.addMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("新增成功");
-          submited()
+          submited();
         });
       }
     }
@@ -148,7 +187,7 @@ function submit() {
 
 /** submited事件 */
 function submited() {
-  emit('submited')
-  emit('close')
+  emit("submited");
+  emit("close");
 }
 </script>

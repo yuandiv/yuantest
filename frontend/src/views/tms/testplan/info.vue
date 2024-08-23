@@ -10,6 +10,26 @@
         </el-col>
         <el-col :span="1.5">
           <el-button
+            type="success"
+            plain
+            icon="Connection"
+            @click="handleAddReqs"
+            v-hasPermi="['tms:testplan:addReq']"
+            >添加需求
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="success"
+            plain
+            icon="Connection"
+            @click="handleAddCases"
+            v-hasPermi="['tms:testplan:addCase']"
+            >添加用例
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
             type="warning"
             plain
             icon="Edit"
@@ -28,6 +48,7 @@
             >删除
           </el-button>
         </el-col>
+
         <y-history-toolbar
           :prefix="form.prefix"
           :historys="historys"
@@ -39,9 +60,42 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <reqs-card :module="id" />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>需求信息</strong></h4>
+            </div>
+            <div class="card-body">
+              <div>
+                <router-link
+                  v-for="(item, index) in form.requirements"
+                  :to="'/pms/requirement-info/index/' + item.value"
+                  class="link-type"
+                >
+                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <br />
+                </router-link>
+              </div>
+            </div>
+          </el-card>
+
           <br />
-          <cases-card :module="id" />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>用例信息</strong></h4>
+            </div>
+            <div class="card-body">
+              <div>
+                <router-link
+                  v-for="(item, index) in form.testcases"
+                  :to="'/pms/requirement-info/index/' + item.value"
+                  class="link-type"
+                >
+                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <br />
+                </router-link>
+              </div>
+            </div>
+          </el-card>
           <br />
           <el-card>
             <div class="card-header">
@@ -142,6 +196,30 @@
       @close="open = false"
     >
     </au-plan>
+
+    <!-- 添加或修改需求对话框 -->
+    <ad-reqs
+      :id="id"
+      v-model="openAdReqs"
+      :title="title"
+      :getMethod="getTestPlan"
+      :updateMethod="updateTestPlan"
+      @submited="submited"
+      @close="openAdReqs = false"
+    >
+    </ad-reqs>
+
+    <!-- 添加或修改用例对话框 -->
+    <ad-cases
+      :id="id"
+      v-model="openAdCases"
+      :title="title"
+      :getMethod="getTestPlan"
+      :updateMethod="updateTestPlan"
+      @submited="submited"
+      @close="openAdCases = false"
+    >
+    </ad-cases>
   </div>
 </template>
 
@@ -152,9 +230,9 @@ import {
   updateTestPlan,
   delTestPlan,
 } from "@/api/tms/testplan";
-import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
-import CasesCard from "@/views/tms/testcase/components/CasesCard";
 import AuPlan from "./components/AuPlan";
+import AdReqs from "./components/AdReqs";
+import AdCases from "./components/AdCases";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
@@ -166,6 +244,8 @@ const loading = ref(false);
 const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
+const openAdReqs = ref(false);
+const openAdCases = ref(false);
 
 const data = reactive({
   form: {},
@@ -196,6 +276,20 @@ function handleBack() {
   proxy.$router.back();
 }
 
+/** 添加需求操作 */
+function handleAddReqs() {
+  id.value = form.value.id;
+  openAdReqs.value = true;
+  title.value = "添加需求";
+}
+
+/** 添加用例操作 */
+function handleAddCases() {
+  id.value = form.value.id;
+  openAdCases.value = true;
+  title.value = "添加用例";
+}
+
 /** 修改操作 */
 function handleEdit() {
   id.value = form.value.id;
@@ -221,5 +315,8 @@ function handleDelete() {
 function submited() {
   getInfo();
 }
-getInfo();
+
+onMounted(() => {
+  getInfo();
+});
 </script>

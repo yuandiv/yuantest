@@ -15,7 +15,9 @@ class TestPlanViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = TestPlan.objects.all()
     serializer_class = TestPlanSerializer
+    list_serializer_class = ListTestPlanSerializer
     import_resources = TestPlanImportResouces
     export_resources = TestPlanExportResouces

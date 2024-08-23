@@ -26,13 +26,13 @@
         >
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
-            <svg-icon :icon-class="getNodeIconClass(data)" /> {{ node.label }}
+            <svg-icon icon-class="requirement" /> {{ node.label }}
           </template>
         </el-tree>
       </div>
     </el-col>
     <el-col :span="18" :xs="24">
-      <div v-if="nodeType === 'Requirement'">
+      <div>
         <el-card>
           <div class="card-header">
             <h4>
@@ -53,6 +53,15 @@
                   <span>{{ form.product.label }}</span>
                 </router-link>
               </el-descriptions-item>
+              <el-descriptions-item label="父需求">
+                <router-link
+                  v-if="form.parent"
+                  :to="'/pms/requirement-info/index/' + form.parent.value"
+                  class="link-type"
+                >
+                  <span>{{ form.parent.label }}</span>
+                </router-link>
+              </el-descriptions-item>
               <el-descriptions-item label="所属模块">
                 <router-link
                   v-if="form.module"
@@ -62,9 +71,7 @@
                   <span>{{ form.module.label }}</span>
                 </router-link>
               </el-descriptions-item>
-              <el-descriptions-item label="负责人">{{
-                form.owner_name
-              }}</el-descriptions-item>
+
               <el-descriptions-item label="需求来源">
                 <y-dict-tag :options="pms_req_origin" :value="form.origin" />
               </el-descriptions-item>
@@ -92,6 +99,9 @@
                   :value="form.priority"
                 />
               </el-descriptions-item>
+              <el-descriptions-item label="负责人">{{
+                form.owner_name
+              }}</el-descriptions-item>
               <el-descriptions-item label="状态">
                 <y-dict-tag :options="pms_req_status" :value="form.status" />
               </el-descriptions-item>
@@ -142,7 +152,7 @@
               <el-descriptions-item label="关联缺陷" :span="2">
                 <router-link
                   v-for="(item, index) in form.bugs"
-                  :to="'/tms/bug-info/index/' + item.value"
+                  :to="'/tms/bug-info/index/' + item.id"
                   class="link-type"
                 >
                   <span>{{ index + 1 }}.{{ item.number }}</span>
@@ -152,57 +162,6 @@
             </el-descriptions>
           </div>
         </el-card>
-      </div>
-      <div v-else>
-        <el-card>
-          <div class="card-header">
-            <h4>
-              <strong>基本信息</strong>
-            </h4>
-          </div>
-          <div class="card-body">
-            <el-descriptions :column="2" border>
-              <el-descriptions-item label="模块编号">{{
-                form.number
-              }}</el-descriptions-item>
-              <el-descriptions-item label="模块名称">{{
-                form.name
-              }}</el-descriptions-item>
-              <el-descriptions-item label="所属产品">
-                <router-link
-                  v-if="form.product"
-                  :to="'/pms/product-info/index/' + form.product.value"
-                  class="link-type"
-                >
-                  <span>{{ form.product.label }}</span>
-                </router-link>
-              </el-descriptions-item>
-              <el-descriptions-item label="父模块">
-                <router-link
-                  v-if="form.parent"
-                  :to="'/pms/module-info/index/' + form.parent.value"
-                  class="link-type"
-                >
-                  <span>{{ form.parent.label }}</span>
-                </router-link>
-              </el-descriptions-item>
-              <el-descriptions-item label="创建人">{{
-                form.creator_name
-              }}</el-descriptions-item>
-              <el-descriptions-item label="创建时间">{{
-                form.create_time
-              }}</el-descriptions-item>
-              <el-descriptions-item label="状态">
-                <y-dict-tag
-                  :options="sys_enable_disable"
-                  :value="form.status"
-                />
-              </el-descriptions-item>
-            </el-descriptions>
-          </div>
-        </el-card>
-        <br />
-        <reqs-card ref="reqsCardRef" :module="module"></reqs-card>
       </div>
       <br />
       <el-card>
@@ -220,32 +179,23 @@
 </template>
 
 <script setup>
-import { getModule, treeselect } from "@/api/pms/module";
-import { getRequirement } from "@/api/pms/requirement";
-import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
+import { getRequirement, treeselect } from "@/api/pms/requirement";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
 
-const {
-  sys_enable_disable,
-  pms_req_status,
-  pms_req_origin,
-  pms_req_classify,
-  sys_priority_level,
-} = proxy.useDict(
-  "sys_enable_disable",
-  "pms_req_status",
-  "pms_req_origin",
-  "pms_req_classify",
-  "sys_priority_level"
-);
+const { pms_req_status, pms_req_origin, pms_req_classify, sys_priority_level } =
+  proxy.useDict(
+    "pms_req_status",
+    "pms_req_origin",
+    "pms_req_classify",
+    "sys_priority_level"
+  );
 
 const form = ref({});
 const nodeName = ref("");
 const nodeType = ref("Module");
 const treeOptions = ref([]);
-const module = ref(undefined);
 
 /** 通过条件过滤节点 */
 const filterNode = (value, data) => !value || data.name.includes(value);
@@ -260,7 +210,6 @@ async function getRequirementTreeNode() {
   try {
     const response = await treeselect({
       product: route.params.id,
-      showreq: true,
     });
     treeOptions.value = response.data;
     if (treeOptions.value.length > 0) {
@@ -275,21 +224,11 @@ async function getRequirementTreeNode() {
 async function handleNodeClick(data) {
   nodeType.value = data.type;
   try {
-    const res =
-      data.type === "Requirement"
-        ? await getRequirement(data.id)
-        : await getModule(data.id);
-    form.value = res.data;
-    if (data.type === "Module") {
-      module.value = data.id;
-    }
+    const response = await getRequirement(data.id);
+    form.value = response.data;
   } catch (error) {
     console.error(`Failed to fetch ${data.type}:`, error);
   }
-}
-
-function getNodeIconClass(data) {
-  return data.type === "Requirement" ? "requirement" : "folder";
 }
 
 onMounted(getRequirementTreeNode);

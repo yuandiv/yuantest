@@ -231,10 +231,28 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="用例数"
+        width="100"
+        align="center"
+        prop="testcases_count"
+        v-if="columns[7].visible"
+        sortable
+        :show-overflow-tooltip="true"
+      />
+      <el-table-column
+        label="缺陷数"
+        width="100"
+        align="center"
+        prop="bugs_count"
+        v-if="columns[8].visible"
+        sortable
+        :show-overflow-tooltip="true"
+      />
+      <el-table-column
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[7].visible"
+        v-if="columns[9].visible"
         sortable
       >
         <template #default="scope">
@@ -246,7 +264,7 @@
         width="100"
         align="center"
         prop="owner_name"
-        v-if="columns[8].visible"
+        v-if="columns[10].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -256,7 +274,7 @@
         width="100"
         align="center"
         prop="creator_name"
-        v-if="columns[9].visible"
+        v-if="columns[11].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -264,7 +282,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[10].visible"
+        v-if="columns[12].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -273,24 +291,6 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column
-        label="缺陷数"
-        width="100"
-        align="center"
-        prop="bugs_count"
-        v-if="columns[11].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="用例数"
-        width="100"
-        align="center"
-        prop="testcases_count"
-        v-if="columns[12].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
 
       <el-table-column label="操作" fixed="right" align="center" width="250">
         <template #default="scope">
@@ -445,16 +445,16 @@
     </req-close>
 
     <!-- 添加用例对话框 -->
-    <ad-case
+    <ad-cases
       :id="id"
-      v-model="openAdCase"
+      v-model="openAdCases"
       :title="title"
       :getMethod="getRequirement"
       :updateMethod="updateRequirement"
       @submited="submited"
-      @close="openAdCase = false"
+      @close="openAdCases = false"
     >
-    </ad-case>
+    </ad-cases>
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
@@ -472,7 +472,7 @@ import {
   delRequirement,
 } from "@/api/pms/requirement";
 import AuReq from "./components/AuReq";
-import AdCase from "./components/AdCase";
+import AdCases from "./components/AdCases";
 import ReqClose from "./components/ReqClose";
 import ReqReview from "./components/ReqReview";
 import ReviewerSelect from "./components/ReviewerSelect";
@@ -500,7 +500,7 @@ const openAuReq = ref(false);
 const openReReq = ref(false);
 const openRsReq = ref(false);
 const openClReq = ref(false);
-const openAdCase = ref(false);
+const openAdCases = ref(false);
 const showSearch = ref(false);
 const requirementList = ref([]);
 
@@ -524,12 +524,12 @@ const columns = ref([
   { key: 4, label: `需求来源`, visible: true },
   { key: 5, label: `需求分类`, visible: true },
   { key: 6, label: `优先级`, visible: true },
-  { key: 7, label: `状态`, visible: true },
-  { key: 8, label: `负责人`, visible: true },
-  { key: 9, label: `创建人`, visible: true },
-  { key: 10, label: `创建时间`, visible: true },
-  { key: 11, label: `缺陷数`, visible: true },
-  { key: 12, label: `用例数`, visible: true },
+  { key: 7, label: `缺陷数`, visible: true },
+  { key: 8, label: `用例数`, visible: true },
+  { key: 9, label: `状态`, visible: true },
+  { key: 10, label: `负责人`, visible: true },
+  { key: 11, label: `创建人`, visible: true },
+  { key: 12, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -786,7 +786,7 @@ function handleChange(row) {
 /** 关联用例操作 */
 function handleBindingCase(row) {
   id.value = row.id || ids.value;
-  openAdCase.value = true;
+  openAdCases.value = true;
   title.value = "关联用例";
 }
 

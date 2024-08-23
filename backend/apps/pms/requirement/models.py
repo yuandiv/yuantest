@@ -19,7 +19,7 @@ class Requirement(CoreModel):
         blank=True,
         to="pms.Module",
         related_name="requirement_set",
-        on_delete=models.CASCADE,
+        on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="所属模块",
     )

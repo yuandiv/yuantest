@@ -2,7 +2,8 @@
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
-from apps.tms.models import Bug
+from apps.tms.models import Bug, TestCase
+from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
 from .models import Requirement
 
 
@@ -87,11 +88,21 @@ class RequirementTreeSelectSerializer(CustomModelSerializer):
     """
 
     type = serializers.SerializerMethodField(read_only=True)
+    children = serializers.SerializerMethodField(read_only=True)
 
     def get_type(self, instance):
         return instance._meta.object_name
 
+    def get_children(self, instance):
+        children = []
+        if self.request.query_params.get("showcase") == "true":
+            queryset = instance.testcase_set.filter(status="0")
+            children = TestCaseTreeSelectSerializer(
+                queryset, many=True, request=self.request
+            ).data
+        return children
+
     class Meta:
         model = Requirement
-        fields = ["id", "name", "parent", "type"]
+        fields = ["id", "name", "type", "parent", "children"]
         read_only_fields = ["id"]

@@ -12,6 +12,10 @@ class ListVersionSerializer(CustomModelSerializer):
     """
 
     product_name = serializers.CharField(read_only=True, source="product.name")
+    bugs_count = serializers.SerializerMethodField()
+
+    def get_bugs_count(self, instance):
+        return len(instance.bug_set.all())
 
     class Meta:
         model = Version

@@ -149,6 +149,7 @@
       <el-table-column
         label="模块编号"
         align="center"
+        width="180"
         prop="number"
         v-if="columns[1].visible"
         :show-overflow-tooltip="true"
@@ -157,8 +158,36 @@
       <el-table-column
         label="所属产品"
         align="center"
+        width="180"
         prop="product_name"
         v-if="columns[2].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="需求数"
+        align="center"
+        width="120"
+        prop="reqs_count"
+        v-if="columns[3].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="用例数"
+        align="center"
+        width="120"
+        prop="cases_count"
+        v-if="columns[4].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="缺陷数"
+        align="center"
+        width="120"
+        prop="bugs_count"
+        v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
       />
@@ -166,7 +195,7 @@
         label="状态"
         align="center"
         prop="status"
-        v-if="columns[3].visible"
+        v-if="columns[6].visible"
         sortable
       >
         <template #default="scope">
@@ -176,16 +205,18 @@
       <el-table-column
         label="创建人"
         align="center"
+        width="120"
         prop="creator_name"
-        v-if="columns[4].visible"
+        v-if="columns[7].visible"
         sortable
         :show-overflow-tooltip="true"
       />
       <el-table-column
         label="创建时间"
         align="center"
+        width="160"
         prop="create_time"
-        v-if="columns[5].visible"
+        v-if="columns[8].visible"
         sortable
         :show-overflow-tooltip="true"
       >
@@ -193,15 +224,6 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-
-      <el-table-column
-        label="备注"
-        align="center"
-        prop="remark"
-        v-if="columns[6].visible"
-        :show-overflow-tooltip="true"
-        sortable
-      />
 
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
@@ -297,10 +319,12 @@ const columns = ref([
   { key: 0, label: `模块名称`, visible: true },
   { key: 1, label: `模块编号`, visible: true },
   { key: 2, label: `所属产品`, visible: true },
-  { key: 3, label: `状态`, visible: true },
-  { key: 4, label: `创建人`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
-  { key: 6, label: `备注`, visible: false },
+  { key: 3, label: `需求数`, visible: true },
+  { key: 4, label: `用例数`, visible: true },
+  { key: 5, label: `缺陷数`, visible: true },
+  { key: 6, label: `状态`, visible: true },
+  { key: 7, label: `创建人`, visible: true },
+  { key: 8, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

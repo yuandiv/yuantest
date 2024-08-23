@@ -1,48 +1,83 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form ref="auRef" :model="form" :rules="rules" size="default" label-width="120px">
+    <el-form
+      ref="auRef"
+      :model="form"
+      :rules="rules"
+      size="default"
+      label-width="120px"
+    >
       <el-row>
         <el-col>
           <el-form-item label="用例名称" prop="name">
-            <el-input v-model="form.name" placeholder="请输入用例名称" clearable />
+            <el-input
+              v-model="form.name"
+              placeholder="请输入用例名称"
+              clearable
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
-            <y-select v-model="form.product" placeholder="请选择所属产品" :optionsFunc="listProduct"
-              @change="changeProductOptions" />
+            <y-select
+              v-model="form.product"
+              placeholder="请选择所属产品"
+              :optionsFunc="listProduct"
+              @change="changeProductOptions"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="所属模块" prop="module">
-            <y-tree-select v-model="form.module" :optionsFunc="treeselect" :optionsParams="queryParams"
-              @change="changeModuleOptions" placeholder="请选择所属模块" />
+            <y-tree-select
+              v-model="form.module"
+              :optionsFunc="selectModule"
+              :optionsParams="queryParams"
+              @change="changeModuleOptions"
+              placeholder="请选择所属模块"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="用例编号" prop="number">
-            <el-input v-model="form.number" placeholder="请输入用例编号" clearable />
+            <el-input
+              v-model="form.number"
+              placeholder="请输入用例编号"
+              clearable
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="用例类型" prop="type">
-            <y-select v-model="form.type" placeholder="请选择用例类型" :options="tms_tc_type" />
+            <y-select
+              v-model="form.type"
+              placeholder="请选择用例类型"
+              :options="tms_tc_type"
+            />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="用例级别" prop="level">
-            <y-select v-model="form.level" placeholder="请选择用例级别" :options="tms_tc_level" />
+            <y-select
+              v-model="form.level"
+              placeholder="请选择用例级别"
+              :options="tms_tc_level"
+            />
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item label="适用阶段" prop="stage">
-            <y-select v-model="form.stage" placeholder="请选择适用阶段" :options="tms_tc_stage" />
+            <y-select
+              v-model="form.stage"
+              placeholder="请选择适用阶段"
+              :options="tms_tc_stage"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -62,29 +97,51 @@
         <el-row>
           <el-col>
             <el-form-item label="预置条件" prop="precondition">
-              <el-input v-model="form.precondition" placeholder="请输入预置条件" type="textarea" />
+              <el-input
+                v-model="form.precondition"
+                placeholder="请输入预置条件"
+                type="textarea"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col>
-            <el-form-item label="操作步骤" prop="steps" style="font-weight: bold">
-              <steps :loading="loading" :type="form.type" :module="form.module" :steps="form.steps" />
+            <el-form-item
+              label="操作步骤"
+              prop="steps"
+              style="font-weight: bold"
+            >
+              <steps
+                :loading="loading"
+                :type="form.type"
+                :module="form.module"
+                :steps="form.steps"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col>
             <el-form-item label="自动化参数" prop="params">
-              <el-input v-model="form.params" placeholder="请输入自动化参数" type="textarea" />
+              <el-input
+                v-model="form.params"
+                placeholder="请输入自动化参数"
+                type="textarea"
+              />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col>
             <el-form-item label="关联需求" prop="reqs">
-              <y-select v-model="form.reqs" placeholder="请选择关联需求" :optionsFunc="listRequirement"
-                :optionsParams="queryParams" multiple />
+              <y-tree-select
+                v-model="form.reqs"
+                :optionsFunc="selectRequirement"
+                :optionsParams="queryParams"
+                placeholder="请选择关联需求"
+                multiple
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -92,7 +149,11 @@
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <y-editor editorId="editorCaseRemark" v-model="form.remark" placeholder="请输入备注信息" />
+            <y-editor
+              editorId="editorCaseRemark"
+              v-model="form.remark"
+              placeholder="请输入备注信息"
+            />
           </el-form-item>
         </el-col>
       </el-row>
@@ -110,8 +171,11 @@
 <script setup name="AuCase">
 import { isEmpty } from "@/utils/validate";
 import { listProduct } from "@/api/pms/product";
-import { prefix, treeselect } from "@/api/pms/module";
-import { listRequirement } from "@/api/pms/requirement";
+import { prefix, treeselect as selectModule } from "@/api/pms/module";
+import {
+  listRequirement,
+  treeselect as selectRequirement,
+} from "@/api/pms/requirement";
 import Steps from "./Steps";
 
 const { proxy } = getCurrentInstance();
@@ -142,7 +206,7 @@ const data = reactive({
     name: undefined,
     type: undefined,
     status: undefined,
-    nopaginate: true
+    nopaginate: true,
   },
   rules: {
     number: [{ required: true, message: "用例编号不能为空", trigger: "blur" }],

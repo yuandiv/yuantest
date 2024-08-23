@@ -6,8 +6,6 @@ from rest_framework import serializers
 from apps.tms.models import TestCase, Bug
 from apps.tms.bug.serializers import BugTreeSelectSerializer
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
-from apps.pms.models import Requirement
-from apps.pms.requirement.serializers import RequirementTreeSelectSerializer
 from .models import Module
 
 
@@ -17,6 +15,18 @@ class ListModuleSerializer(CustomModelSerializer):
     """
 
     product_name = serializers.CharField(read_only=True, source="product.name")
+    reqs_count = serializers.SerializerMethodField()
+    cases_count = serializers.SerializerMethodField()
+    bugs_count = serializers.SerializerMethodField()
+
+    def get_reqs_count(self, instance):
+        return len(instance.requirement_set.all())
+
+    def get_cases_count(self, instance):
+        return len(instance.testcase_set.all())
+
+    def get_bugs_count(self, instance):
+        return len(instance.bug_set.all())
 
     class Meta:
         model = Module
@@ -59,11 +69,6 @@ class ModuleTreeSelectSerializer(CustomModelSerializer):
         if self.request.query_params.get("showcase") == "true":
             queryset = TestCase.objects.filter(module=instance.id, status="0")
             children = TestCaseTreeSelectSerializer(
-                queryset, many=True, request=self.request
-            ).data
-        if self.request.query_params.get("showreq") == "true":
-            queryset = Requirement.objects.filter(module=instance.id)
-            children = RequirementTreeSelectSerializer(
                 queryset, many=True, request=self.request
             ).data
         if self.request.query_params.get("showbug") == "true":

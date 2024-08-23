@@ -520,12 +520,3 @@ function submited() {
   emit("close");
 }
 </script>
-
-<style>
-.tree-border {
-  height: 400px;
-  /* 设置容器的固定高度 */
-  overflow-y: auto;
-  /* 添加垂直滚动条，以防内容溢出 */
-}
-</style>
