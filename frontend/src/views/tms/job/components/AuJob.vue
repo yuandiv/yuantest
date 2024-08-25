@@ -37,6 +37,27 @@
       </el-row>
       <el-row>
         <el-col :span="12">
+          <el-form-item label="执行节点" prop="nodes">
+            <y-select
+              v-model="form.nodes"
+              placeholder="请选择执行节点"
+              :optionsFunc="listNode"
+              multiple
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="测试环境" prop="env">
+            <y-select
+              v-model="form.env"
+              placeholder="请选择测试环境"
+              :optionsFunc="listEnv"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="所属产品" prop="product">
             <y-select
               v-model="form.product"
@@ -54,27 +75,6 @@
               :optionsFunc="listTestPlan"
               :optionsParams="queryParams"
               @change="changeTestPlanOptions"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="执行节点" prop="nodes">
-            <y-select
-              v-model="form.nodes"
-              placeholder="请选择执行节点"
-              :optionsFunc="listNode"
-              multiple
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="测试环境" prop="env">
-            <y-select
-              v-model="form.env"
-              placeholder="请选择测试环境"
-              :optionsFunc="listEnv"
             />
           </el-form-item>
         </el-col>

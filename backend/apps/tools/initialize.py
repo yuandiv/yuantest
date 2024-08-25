@@ -8,19 +8,15 @@ from datetime import datetime
 from core.initialize import Initialize
 from apps.sys.models import Menu, DictType, DictData
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
 
 
 class Init(Initialize):
 
     def init_dict(self):
-        dict_type = [
-
-        ]
-        dict_data = [
-
-        ]
+        dict_type = []
+        dict_data = []
         self.save(DictType, dict_type, "字典类型")
         self.save(DictData, dict_data, "字典数据")
 
@@ -45,7 +41,7 @@ class Init(Initialize):
                 "nesting": True,
                 "redirect": "noRedirect",
                 "parent_id": None,
-                "sort": 5,
+                "sort": 999,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -105,5 +101,5 @@ def main(reset=False):
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

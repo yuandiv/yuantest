@@ -34,17 +34,23 @@ class ListTestPlanSerializer(CustomModelSerializer):
 
     def get_bug_rate(self, instance):
         related_bugs = set()
-        for related_case in instance.testcases.all():
+        testcases = instance.testcases.all()
+        for related_case in instance.testcases.iterator():
             for related_bug in related_case.bug_set.filter(version=instance.version):
                 related_bugs.add(related_bug)
-        return "{}%".format(len(related_bugs) / len(instance.testcases.all()) * 100)
+        return "{}%".format(
+            len(related_bugs) / len(testcases) * 100 if (len(testcases) > 0) else 0
+        )
 
     def get_reqs_coverage(self, instance):
         total_cases = 0
-        for req in instance.requirements.iterator():
-            if len(req.testcase_set.all()) > 0:
+        requirements = instance.requirements.all()
+        for requirement in instance.requirements.iterator():
+            if len(requirement.testcase_set.all()) > 0:
                 total_cases += 1
-        return "{}%".format(total_cases / len(instance.requirements.all()) * 100)
+        return "{}%".format(
+            total_cases / len(requirements) * 100 if (len(requirements) > 0) else 0
+        )
 
     class Meta:
         model = TestPlan

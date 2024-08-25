@@ -8,7 +8,7 @@ from datetime import datetime
 from core.initialize import Initialize
 from apps.sys.models import Menu, DictType, DictData
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'application.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
 
 
@@ -24,7 +24,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "主机类型",
                 "type": "oms_host_type",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -34,7 +34,7 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "name": "操作系统",
                 "type": "oms_oper_system",
-                "remark": ""
+                "remark": "",
             },
         ]
         dict_data = [
@@ -51,7 +51,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -66,7 +66,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -81,7 +81,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -96,7 +96,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -111,7 +111,7 @@ class Init(Initialize):
                 "value": "4",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -126,7 +126,7 @@ class Init(Initialize):
                 "value": "5",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": ""
+                "remark": "",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -141,7 +141,7 @@ class Init(Initialize):
                 "value": "0",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "Linux"
+                "remark": "Linux",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -156,7 +156,7 @@ class Init(Initialize):
                 "value": "1",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "Windwos"
+                "remark": "Windwos",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -171,7 +171,7 @@ class Init(Initialize):
                 "value": "2",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "Mac OS"
+                "remark": "Mac OS",
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -186,7 +186,7 @@ class Init(Initialize):
                 "value": "3",
                 "tagType": "default",
                 "tagClass": "",
-                "remark": "其他"
+                "remark": "其他",
             },
         ]
         self.save(DictType, dict_type, "字典类型")
@@ -311,6 +311,19 @@ class Init(Initialize):
                 "perms": "oms:env:export",
                 "parent_id": oms_env,
                 "sort": 6,
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "添加主机",
+                "type": "F",
+                "icon": "#",
+                "perms": "oms:env:addHost",
+                "parent_id": oms_env,
+                "sort": 7,
             },
             {
                 "dept_belong_id": self.dept_belong_id,
@@ -526,5 +539,5 @@ def main(reset=False):
     pass
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
