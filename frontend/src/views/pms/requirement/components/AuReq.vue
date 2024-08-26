@@ -15,6 +15,7 @@
               v-model="form.name"
               placeholder="请输入需求名称"
               clearable
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -27,6 +28,7 @@
               placeholder="请选择所属产品"
               :optionsFunc="listProduct"
               @change="changeProductOptions"
+              :disabled="['update', 'change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -36,6 +38,7 @@
               v-model="form.priority"
               placeholder="请选择优先级"
               :options="sys_priority_level"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -69,6 +72,7 @@
               v-model="form.origin"
               placeholder="请选择需求来源"
               :options="pms_req_origin"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -78,6 +82,7 @@
               v-model="form.classify"
               placeholder="请选择需求分类"
               :options="pms_req_classify"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -91,6 +96,7 @@
               :optionsFunc="selectModule"
               :optionsParams="queryParams"
               @change="changeModuleOptions"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -102,6 +108,7 @@
               :optionsFunc="selectVersion"
               :optionsParams="queryParams"
               @change="changeVersionOptions"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -115,6 +122,7 @@
               :optionsFunc="selectRequirement"
               :optionsParams="queryParams"
               @change="handleParentChanged"
+              :disabled="['change'].includes(props.operate)"
             />
           </el-form-item>
         </el-col>
@@ -246,6 +254,7 @@ function handleParentChanged(val) {
 /** 打开对话框事件 */
 async function open() {
   switch (props.operate) {
+    case "change":
     case "update":
       loading.value = true;
       try {
@@ -256,15 +265,6 @@ async function open() {
         console.error("Error fetching data:", error);
       } finally {
         loading.value = false;
-      }
-      break;
-    case "change":
-      try {
-        const response = await props.getMethod(props.id);
-        form.value = response.data;
-        queryParams.value.product = form.value.product.value;
-      } catch (error) {
-        console.error("Error fetching data:", error);
       }
       break;
     default:

@@ -1,60 +1,133 @@
 <template>
   <div class="app-container">
-    <el-form :model="queryParams" ref="queryRef" v-show="showSearch" :inline="true">
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      v-show="showSearch"
+      :inline="true"
+    >
       <el-form-item label="用户名称" prop="username">
-        <el-input v-model="queryParams.username" placeholder="请输入用户名称" clearable @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.username"
+          placeholder="请输入用户名称"
+          clearable
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="手机号码" prop="mobile">
-        <el-input v-model="queryParams.mobile" placeholder="请输入手机号码" clearable @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.mobile"
+          placeholder="请输入手机号码"
+          clearable
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+        <el-button type="primary" plain icon="Back" @click="handleBack"
+          >返回</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Plus" @click="handleAuthUserAdd" v-hasPermi="['sys:role:add']">添加用户
+        <el-button
+          type="primary"
+          plain
+          icon="Plus"
+          @click="handleAuthUserAdd"
+          v-hasPermi="['sys:role:add']"
+          >添加用户
         </el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="CircleClose" :disabled="multiple" @click="handleAuthUserRemove"
-          v-hasPermi="['sys:role:delete']">取消授权</el-button>
+        <el-button
+          type="danger"
+          plain
+          icon="CircleClose"
+          :disabled="multiple"
+          @click="handleAuthUserRemove"
+          v-hasPermi="['sys:role:delete']"
+          >取消授权</el-button
+        >
       </el-col>
       <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
     </el-row>
 
-    <el-table v-loading="loading" :data="userList" ref="userRef" @selection-change="handleSelectionChange">
+    <el-table
+      v-loading="loading"
+      :data="userList"
+      ref="userRef"
+      @selection-change="handleSelectionChange"
+    >
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="用户名称" prop="username" :show-overflow-tooltip="true" />
-      <el-table-column label="用户昵称" prop="name" :show-overflow-tooltip="true" />
-      <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
-      <el-table-column label="手机" prop="mobile" :show-overflow-tooltip="true" />
+      <el-table-column
+        label="用户名称"
+        prop="username"
+        :show-overflow-tooltip="true"
+      />
+      <el-table-column
+        label="用户昵称"
+        prop="name"
+        :show-overflow-tooltip="true"
+      />
+      <el-table-column
+        label="邮箱"
+        prop="email"
+        :show-overflow-tooltip="true"
+      />
+      <el-table-column
+        label="手机"
+        prop="mobile"
+        :show-overflow-tooltip="true"
+      />
       <el-table-column label="状态" align="center" prop="status">
         <template #default="scope">
           <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="创建时间" align="center" prop="create_time" width="180">
+      <el-table-column
+        label="创建时间"
+        align="center"
+        prop="create_time"
+        width="180"
+      >
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right" align="center">
         <template #default="scope">
-          <el-button link type="primary" icon="CircleClose" @click="handleAuthUserRemove(scope.row)"
-            v-hasPermi="['sys:role:delete']">取消授权</el-button>
+          <el-button
+            link
+            type="primary"
+            icon="CircleClose"
+            @click="handleAuthUserRemove(scope.row)"
+            v-hasPermi="['sys:role:delete']"
+            >取消授权</el-button
+          >
         </template>
       </el-table-column>
     </el-table>
 
-    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
-    <select-user ref="selectRef" :roleId="queryParams.roleId" @ok="handleQuery" />
+    <y-pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page="queryParams.page"
+      v-model:limit="queryParams.limit"
+      @pagination="getList"
+    />
+    <select-user
+      ref="selectRef"
+      :roleId="queryParams.roleId"
+      @ok="handleQuery"
+    />
   </div>
 </template>
 
@@ -123,8 +196,8 @@ function handleAuthUserAdd() {
 
 /** 取消授权按钮操作 */
 function handleAuthUserRemove(row) {
-  userIds.value = [row.id] || userIds.value;
-  userNames.value = row.name || userNames.value;
+  userIds.value = row.id ? [row.id] : userIds.value;
+  userNames.value = row.name ? row.name : userNames.value;
   proxy.$modal
     .confirm('确认要取消用户"' + userNames.value + '"的授权吗？')
     .then(function () {
@@ -137,10 +210,10 @@ function handleAuthUserRemove(row) {
       proxy.$modal.msgSuccess("取消授权成功");
       getList();
     })
-    .catch(() => { });
+    .catch(() => {});
 }
 
 onMounted(() => {
   getList();
-})
+});
 </script>

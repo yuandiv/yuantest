@@ -26,6 +26,7 @@
               placeholder="请选择所属产品"
               :optionsFunc="listProduct"
               @change="changeProductOptions"
+              :disabled="props.operate === 'update'"
             />
           </el-form-item>
         </el-col>

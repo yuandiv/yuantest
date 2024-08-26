@@ -26,6 +26,7 @@
               placeholder="请选择所属产品"
               :optionsFunc="listProduct"
               @change="changeProductOptions"
+              :disabled="props.operate === 'update'"
             />
           </el-form-item>
         </el-col>
@@ -254,6 +255,7 @@ function changeModuleOptions(val) {
 /** 打开对话框事件 */
 function open() {
   switch (props.operate) {
+    case "copy":
     case "update":
       loading.value = true;
       props.getMethod(props.id).then((res) => {
@@ -296,6 +298,9 @@ function reset() {
 
 /** 提交按钮事件 */
 function submit() {
+  if (props.operate === "copy") {
+    form.value.id = undefined;
+  }
   proxy.$refs["auRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
