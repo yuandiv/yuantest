@@ -151,6 +151,13 @@
       </el-row>
       <el-row>
         <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag :tags="form.tags" :closable="true" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"

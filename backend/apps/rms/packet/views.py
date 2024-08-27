@@ -11,36 +11,37 @@ from apps.rms.packet.filters import *
 
 class PacketTypeViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    报文类型管理接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
+
     queryset = PacketType.objects.all()
     serializer_class = PacketTypeSerializer
     filter_class = PacketTypeFilter
     import_resources = PacketTypeResouces
     export_resources = PacketTypeResouces
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = PacketType.objects.all()
-        serializer = PacketTreeSelectSerializer(
-            queryset, many=True, request=request)
+        serializer = PacketTreeSelectSerializer(queryset, many=True, request=request)
         return JsonResponse(data=serializer.data, msg="获取成功")
 
 
 class PacketFieldViewSet(CustomModelViewSet):
     """
-    协议字段接口
+    报文字段接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
+
     queryset = PacketField.objects.all()
     serializer_class = PacketFieldSerializer
     filter_class = PacketFieldFilter

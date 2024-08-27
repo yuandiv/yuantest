@@ -139,7 +139,7 @@
       />
       <el-table-column
         label="版本名称"
-        width="300"
+        min-width="300"
         align="center"
         prop="name"
         v-if="columns[1].visible"
@@ -158,6 +158,7 @@
       <el-table-column
         label="所属产品"
         align="center"
+        min-width="300"
         prop="product_name"
         v-if="columns[2].visible"
         :show-overflow-tooltip="true"
@@ -171,10 +172,20 @@
         v-if="columns[3].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/bug/?version=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.bugs_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="状态"
         align="center"
+        width="120"
         prop="status"
         v-if="columns[4].visible"
         sortable
@@ -186,6 +197,7 @@
       <el-table-column
         label="创建人"
         align="center"
+        width="180"
         prop="creator_name"
         v-if="columns[5].visible"
         sortable
@@ -194,9 +206,9 @@
       <el-table-column
         label="创建时间"
         align="center"
+        width="180"
         prop="create_time"
         v-if="columns[6].visible"
-        width="160"
         sortable
         :show-overflow-tooltip="true"
       >
@@ -273,6 +285,8 @@ import AuVer from "./components/AuVer";
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
+const route = useRoute();
+
 const id = ref(null);
 const ids = ref([]);
 const open = ref(false);
@@ -307,7 +321,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: undefined,
+    product: route.query.product,
     name: undefined,
     status: undefined,
     page: 1,

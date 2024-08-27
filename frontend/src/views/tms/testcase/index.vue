@@ -392,6 +392,8 @@ const { sys_enable_disable, tms_tc_level, tms_tc_stage, tms_tc_type } =
     "tms_tc_type"
   );
 
+const route = useRoute();
+
 const id = ref(null);
 const ids = ref([]);
 const open = ref(false);
@@ -432,8 +434,9 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: undefined,
-    module: undefined,
+    product: route.query.product,
+    module: route.query.module,
+    reqs:route.query.reqs,
     page: 1,
     limit: 10,
   },

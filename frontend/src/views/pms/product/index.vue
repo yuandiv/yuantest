@@ -130,7 +130,7 @@
       <el-table-column
         label="产品名称"
         align="center"
-        width="300"
+        min-width="300"
         prop="name"
         v-if="columns[0].visible"
         :show-overflow-tooltip="true"
@@ -175,7 +175,16 @@
         v-if="columns[3].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/pms/module/?product=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.mods_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="版本数"
         align="center"
@@ -184,7 +193,16 @@
         v-if="columns[4].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/pms/version/?product=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.vers_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="需求数"
         align="center"
@@ -193,7 +211,16 @@
         v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/pms/requirement/?product=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.reqs_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="用例数"
         align="center"
@@ -202,7 +229,16 @@
         v-if="columns[6].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/testcase/?product=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.cases_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="缺陷数"
         align="center"
@@ -211,11 +247,20 @@
         v-if="columns[7].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/bug/?product=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.bugs_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="负责人"
         align="center"
-        width="120"
+        width="180"
         prop="owner.label"
         v-if="columns[8].visible"
         :show-overflow-tooltip="true"

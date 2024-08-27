@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "django_comment_migrate",
     "django_celery_results",
     "django_celery_beat",
+    "taggit",
     # websocket
     "channels",
     # REST API

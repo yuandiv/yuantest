@@ -13,7 +13,7 @@ from utils.tree import list2tree
 
 class RequirementViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    需求管理接口
     list:查询
     create:新增
     update:修改

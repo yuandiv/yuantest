@@ -6,46 +6,52 @@ from rest_framework.request import Request
 from rest_framework.serializers import ModelSerializer
 from django.utils.functional import cached_property
 from rest_framework.utils.serializer_helpers import BindingDict
+from taggit.serializers import TagListSerializerField, TaggitSerializer
 import reversion
 
 from apps.sys.models import Users
 from django_restql.mixins import DynamicFieldsMixin
 
 
-class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
+class CustomModelSerializer(TaggitSerializer, DynamicFieldsMixin, ModelSerializer):
     """
     增强DRF的ModelSerializer，可自动更新模型的审计字段记录
     """
 
+    tags = TagListSerializerField()
+
     # 创建人的审计字段名称, 默认creator, 继承使用时可自定义覆盖
-    creator_field_id = 'creator'
+    creator_field_id = "creator"
     creator_name = serializers.SlugRelatedField(
-        slug_field="name", source="creator", read_only=True)
+        slug_field="name", source="creator", read_only=True
+    )
     # 数据所属部门字段
-    dept_belong_id_field_name = 'dept_belong_id'
+    dept_belong_id_field_name = "dept_belong_id"
     # 添加默认时间返回格式
     create_time = serializers.DateTimeField(
-        format="%Y-%m-%d %H:%M:%S", required=False, read_only=True)
-    update_time = serializers.DateTimeField(
-        format="%Y-%m-%d %H:%M:%S", required=False)
+        format="%Y-%m-%d %H:%M:%S", required=False, read_only=True
+    )
+    update_time = serializers.DateTimeField(format="%Y-%m-%d %H:%M:%S", required=False)
 
     # 修改人的审计字段名称, 默认modifier, 继承使用时可自定义覆盖
-    modifier_field_id = 'modifier'
+    modifier_field_id = "modifier"
     modifier_name = serializers.SerializerMethodField(read_only=True)
 
     def get_modifier_name(self, instance):
-        if not hasattr(instance, 'modifier'):
+        if not hasattr(instance, "modifier"):
             return None
-        queryset = Users.objects.filter(
-            id=instance.modifier).values_list('name', flat=True).first()
+        queryset = (
+            Users.objects.filter(id=instance.modifier)
+            .values_list("name", flat=True)
+            .first()
+        )
         if queryset:
             return queryset
         return None
 
-
     def __init__(self, instance=None, data=empty, request=None, **kwargs):
         super().__init__(instance, data, **kwargs)
-        self.request: Request = request or self.context.get('request', None)
+        self.request: Request = request or self.context.get("request", None)
 
     def save(self, **kwargs):
         return super().save(**kwargs)
@@ -55,35 +61,37 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
             if self.creator_field_id in self.fields.fields:
                 validated_data[self.creator_field_id] = self.request.user
 
-            if self.dept_belong_id_field_name in self.fields.fields and validated_data.get(
-                    self.dept_belong_id_field_name, None) is None:
+            if (
+                self.dept_belong_id_field_name in self.fields.fields
+                and validated_data.get(self.dept_belong_id_field_name, None) is None
+            ):
                 validated_data[self.dept_belong_id_field_name] = getattr(
-                    self.request.user, 'dept_id', None)
+                    self.request.user, "dept_id", None
+                )
         return super().create(validated_data)
 
     @reversion.create_revision(manage_manually=False, atomic=True)
     def update(self, instance, validated_data):
         if self.request:
             if hasattr(self.instance, self.modifier_field_id):
-                validated_data[self.modifier_field_id] = self.get_request_user_id(
-                    )
-                if isinstance(validated_data.get('prefix'), int):
-                    validated_data['prefix'] += 1
+                validated_data[self.modifier_field_id] = self.get_request_user_id()
+                if isinstance(validated_data.get("prefix"), int):
+                    validated_data["prefix"] += 1
         return super().update(instance, validated_data)
 
     def get_request_username(self):
-        if getattr(self.request, 'user', None):
-            return getattr(self.request.user, 'username', None)
+        if getattr(self.request, "user", None):
+            return getattr(self.request.user, "username", None)
         return None
 
     def get_request_name(self):
-        if getattr(self.request, 'user', None):
-            return getattr(self.request.user, 'name', None)
+        if getattr(self.request, "user", None):
+            return getattr(self.request.user, "name", None)
         return None
 
     def get_request_user_id(self):
-        if getattr(self.request, 'user', None):
-            return getattr(self.request.user, 'id', None)
+        if getattr(self.request, "user", None):
+            return getattr(self.request.user, "id", None)
         return None
 
     @cached_property
@@ -92,30 +100,29 @@ class CustomModelSerializer(DynamicFieldsMixin, ModelSerializer):
         for key, value in self.get_fields().items():
             fields[key] = value
 
-        if not hasattr(self, '_context'):
+        if not hasattr(self, "_context"):
             return fields
         is_root = self.root == self
         parent_is_list_root = self.parent == self.root and getattr(
-            self.parent, 'many', False)
+            self.parent, "many", False
+        )
         if not (is_root or parent_is_list_root):
             return fields
 
         try:
-            request = self.request or self.context['request']
+            request = self.request or self.context["request"]
         except KeyError:
             return fields
-        params = getattr(
-            request, 'query_params', getattr(request, 'GET', None)
-        )
+        params = getattr(request, "query_params", getattr(request, "GET", None))
         if params is None:
             pass
         try:
-            filter_fields = params.get('_fields', None).split(',')
+            filter_fields = params.get("_fields", None).split(",")
         except AttributeError:
             filter_fields = None
 
         try:
-            omit_fields = params.get('_exclude', None).split(',')
+            omit_fields = params.get("_exclude", None).split(",")
         except AttributeError:
             omit_fields = []
 

@@ -11,24 +11,24 @@ from apps.rms.protocol.filters import *
 
 class ProtocolTypeViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    协议类型管理接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
+
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
     filter_class = ProtocolTypeFilter
     import_resources = ProtocolTypeResouces
     export_resources = ProtocolTypeResouces
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = ProtocolType.objects.all()
-        serializer = ProtocolTreeSelectSerializer(
-            queryset, many=True, request=request)
+        serializer = ProtocolTreeSelectSerializer(queryset, many=True, request=request)
         return JsonResponse(data=serializer.data, msg="获取成功")
 
 
@@ -41,6 +41,7 @@ class ProtocolFieldViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
     filter_class = ProtocolFieldFilter

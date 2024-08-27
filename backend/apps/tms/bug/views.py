@@ -9,13 +9,14 @@ from apps.tms.bug.filters import *
 
 class BugViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    缺陷管理接口
     list:查询
     create:新增
     update:修改
     retrieve:单例
     destroy:删除
     """
+
     queryset = Bug.objects.all()
     serializer_class = BugSerializer
     filter_class = BugFilter

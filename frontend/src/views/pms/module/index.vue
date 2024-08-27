@@ -130,7 +130,7 @@
       </el-table-column>
       <el-table-column
         label="模块名称"
-        width="300"
+        min-width="300"
         align="center"
         prop="name"
         v-if="columns[0].visible"
@@ -158,7 +158,7 @@
       <el-table-column
         label="所属产品"
         align="center"
-        width="180"
+        min-width="180"
         prop="product_name"
         v-if="columns[2].visible"
         :show-overflow-tooltip="true"
@@ -172,7 +172,16 @@
         v-if="columns[3].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/pms/requirement/?module=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.reqs_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="用例数"
         align="center"
@@ -181,7 +190,16 @@
         v-if="columns[4].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/testcase/?module=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.cases_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="缺陷数"
         align="center"
@@ -190,10 +208,20 @@
         v-if="columns[5].visible"
         :show-overflow-tooltip="true"
         sortable
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/bug/?module=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.bugs_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="状态"
         align="center"
+        width="120"
         prop="status"
         v-if="columns[6].visible"
         sortable
@@ -293,6 +321,8 @@ import AuMod from "./components/AuMod";
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
+const route = useRoute();
+
 const id = ref(null);
 const ids = ref([]);
 const open = ref(false);
@@ -329,7 +359,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: undefined,
+    product: route.query.product,
     name: undefined,
     status: undefined,
     page: 1,

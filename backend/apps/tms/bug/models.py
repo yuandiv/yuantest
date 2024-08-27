@@ -51,7 +51,6 @@ class Bug(CoreModel):
         unique=True, max_length=128, default=timestamp_bug, verbose_name="缺陷编号"
     )
     name = models.CharField(max_length=128, verbose_name="缺陷名称")
-    tags = models.CharField(max_length=50, default="0", verbose_name="标签")
     type = models.CharField(max_length=50, default="0", verbose_name="缺陷类型")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级")
     gravity = models.CharField(max_length=50, default="0", verbose_name="严重性")

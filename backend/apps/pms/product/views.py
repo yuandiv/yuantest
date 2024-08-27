@@ -8,7 +8,7 @@ from apps.pms.product.filters import *
 
 class ProductViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    产品管理接口
     list:查询
     create:新增
     update:修改

@@ -1579,11 +1579,11 @@ class Init(Initialize):
     def run(self):
         self.init_dict()
         # self.init_dept()
-        self.init_post()
+        # self.init_post()
         self.init_config()
         self.init_menu()
-        self.init_role()
-        self.init_users()
+        # self.init_role()
+        # self.init_users()
 
 
 def main(reset=False):

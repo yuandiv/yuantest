@@ -145,7 +145,7 @@
       </el-table-column>
       <el-table-column
         label="需求编号"
-        width="300"
+        min-width="300"
         align="center"
         prop="id"
         v-if="columns[0].visible"
@@ -154,8 +154,8 @@
       />
       <el-table-column
         label="需求名称"
-        width="300"
         align="center"
+        min-width="300"
         prop="name"
         v-if="columns[1].visible"
         sortable
@@ -172,7 +172,7 @@
       </el-table-column>
       <el-table-column
         label="所属产品"
-        width="120"
+        min-width="180"
         align="center"
         prop="product_name"
         v-if="columns[2].visible"
@@ -234,11 +234,20 @@
         label="用例数"
         width="100"
         align="center"
-        prop="testcases_count"
+        prop="cases_count"
         v-if="columns[7].visible"
         sortable
         :show-overflow-tooltip="true"
-      />
+      >
+        <template #default="scope">
+          <router-link
+            :to="`/tms/testcase/?reqs=${scope.row.id}`"
+            class="link-type"
+          >
+            <span>{{ scope.row.cases_count }}</span>
+          </router-link>
+        </template>
+      </el-table-column>
       <el-table-column
         label="缺陷数"
         width="100"
@@ -251,6 +260,7 @@
       <el-table-column
         label="状态"
         align="center"
+        width="120"
         prop="status"
         v-if="columns[9].visible"
         sortable
@@ -261,7 +271,7 @@
       </el-table-column>
       <el-table-column
         label="负责人"
-        width="100"
+        width="180"
         align="center"
         prop="owner_name"
         v-if="columns[10].visible"
@@ -271,7 +281,7 @@
 
       <el-table-column
         label="创建人"
-        width="100"
+        width="180"
         align="center"
         prop="creator_name"
         v-if="columns[11].visible"
@@ -487,6 +497,8 @@ const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
     "pms_req_classify"
   );
 
+const route = useRoute();
+
 const id = ref(null);
 const ids = ref([]);
 const title = ref("");
@@ -534,8 +546,8 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: undefined,
-    module: undefined,
+    product: route.query.product,
+    module: route.query.module,
     name: undefined,
     status: undefined,
     page: 1,

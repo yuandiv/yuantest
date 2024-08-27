@@ -3,6 +3,7 @@ import { createApp } from 'vue'
 import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
 import locale from 'element-plus/es/locale/lang/zh-cn' // 中文语言
 
 import '@/assets/styles/index.scss' // global css
@@ -60,6 +61,8 @@ import YRadio from "@/components/YRadio"
 import YCodeEditor from "@/components/YCodeEditor"
 // 拓扑编辑器组件
 import YTopoEditor from "@/components/YTopoEditor"
+// 动态编辑标签
+import YTag from "@/components/YTag"
 
 const app = createApp(App)
 
@@ -95,6 +98,7 @@ app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
 app.component('YCodeEditor', YCodeEditor)
 app.component('YTopoEditor', YTopoEditor)
+app.component('YTag', YTag)
 
 app.use(router)
 app.use(store)

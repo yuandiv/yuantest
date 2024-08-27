@@ -12,7 +12,7 @@ from utils.tree import list2tree
 
 class ModuleViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    模块管理接口
     list:查询
     create:新增
     update:修改

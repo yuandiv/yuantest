@@ -12,7 +12,7 @@ from apps.pms.version.filters import *
 
 class VersionViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    版本管理接口
     list:查询
     create:新增
     update:修改

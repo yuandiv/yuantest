@@ -14,7 +14,7 @@ import os
 
 class TestCaseViewSet(CustomModelViewSet):
     """
-    协议管理接口
+    测试用例管理接口
     list:查询
     create:新增
     update:修改
@@ -65,14 +65,14 @@ if __name__ == '__main__':
 
     @action(methods=["POST"], detail=False, url_path="import_script")
     def import_script(self, request, *args, **kwargs):
-        local_path = request.data.get('path')
-        product_id = request.data.get('product')
+        local_path = request.data.get("path")
+        product_id = request.data.get("product")
         product = Product.objects.filter(id=product_id).first()
 
         if not product:
             return JsonResponse(data=[], msg="产品不存在")
 
-        if (os.path.basename(local_path) != product.number.lower()):
+        if os.path.basename(local_path) != product.number.lower():
             return JsonResponse(data=[], msg="路径与产品编号不匹配")
 
         load_pytest_project(local_path, Product, Module, TestCase)
@@ -81,7 +81,7 @@ if __name__ == '__main__':
 
     @action(methods=["POST"], detail=False, url_path="export_script")
     def export_script(self, request, *args, **kwargs):
-        local_path = request.data.pop('path')
+        local_path = request.data.pop("path")
         # 使用字典推导式来转换字典
         filters_dict = {k: v for k, v in request.data.items()}
         # 使用**操作符将字典转换为filter的参数
