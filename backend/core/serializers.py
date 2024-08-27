@@ -18,7 +18,7 @@ class CustomModelSerializer(TaggitSerializer, DynamicFieldsMixin, ModelSerialize
     增强DRF的ModelSerializer，可自动更新模型的审计字段记录
     """
 
-    tags = TagListSerializerField()
+    tags = TagListSerializerField(required=False, allow_empty=True)
 
     # 创建人的审计字段名称, 默认creator, 继承使用时可自定义覆盖
     creator_field_id = "creator"

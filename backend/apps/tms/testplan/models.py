@@ -45,13 +45,17 @@ class TestPlan(CoreModel):
     )
     name = models.CharField(max_length=256, verbose_name="计划名称")
     scheduled_start = models.DateTimeField(
-        null=True, blank=True, help_text="计划启动时间"
+        null=True, blank=True, verbose_name="计划启动时间"
     )
     scheduled_end = models.DateTimeField(
-        null=True, blank=True, help_text="计划完成时间"
+        null=True, blank=True, verbose_name="计划完成时间"
     )
-    actual_start = models.DateTimeField(null=True, blank=True, help_text="实际启动时间")
-    actual_end = models.DateTimeField(null=True, blank=True, help_text="实际完成时间")
+    actual_start = models.DateTimeField(
+        null=True, blank=True, verbose_name="实际启动时间"
+    )
+    actual_end = models.DateTimeField(
+        null=True, blank=True, verbose_name="实际完成时间"
+    )
 
     def __str__(self) -> str:
         return self.name

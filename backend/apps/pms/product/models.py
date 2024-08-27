@@ -14,17 +14,10 @@ class Product(CoreModel):
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
-        help_text="负责人",
     )
-    name = models.CharField(
-        unique=True, max_length=128, verbose_name="产品名称", help_text="产品名称"
-    )
-    number = models.CharField(
-        max_length=128, verbose_name="产品编号", help_text="产品编号"
-    )
-    type = models.CharField(
-        max_length=50, default="0", verbose_name="产品类型", help_text="产品类型"
-    )
+    name = models.CharField(unique=True, max_length=128, verbose_name="产品名称")
+    number = models.CharField(max_length=128, verbose_name="产品编号")
+    type = models.CharField(max_length=50, default="0", verbose_name="产品类型")
     script = models.TextField(null=True, blank=True, verbose_name="执行脚本")
 
     def __str__(self) -> str:

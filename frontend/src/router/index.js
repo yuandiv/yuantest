@@ -271,6 +271,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/tms/testreport-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:testreport:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/tms/testreport/info'),
+        name: 'TestReportInfo',
+        meta: { title: '报告详情', activeMenu: '/tms/testreport' }
+      }
+    ]
+  },
+  {
     path: '/rms/protocol-info',
     component: Layout,
     hidden: true,

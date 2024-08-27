@@ -67,7 +67,7 @@ class CoreModel(models.Model):
     )
     params = models.JSONField(default=dict, verbose_name="参数")
     remark = models.TextField(null=True, blank=True, verbose_name="备注信息")
-    tags = TaggableManager(verbose_name="标签", through=UUIDTaggedItem)
+    tags = TaggableManager(blank=True, verbose_name="标签", through=UUIDTaggedItem)
 
     class Meta:
         abstract = True

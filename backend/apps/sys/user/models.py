@@ -8,69 +8,39 @@ from core.models import CoreModel, table_prefix
 
 class Users(AbstractUser, CoreModel):
     username = models.CharField(
-        unique=True,
-        max_length=150,
-        db_index=True,
-        verbose_name='用户账号',
-        help_text="用户账号"
+        unique=True, max_length=150, db_index=True, verbose_name="用户账号"
     )
     email = models.EmailField(
-        null=True,
-        blank=True,
-        max_length=255,
-        verbose_name="邮箱",
-        help_text="邮箱"
+        null=True, blank=True, max_length=255, verbose_name="邮箱"
     )
     mobile = models.CharField(
-        null=True,
-        blank=True,
-        max_length=255,
-        verbose_name="电话",
-        help_text="电话"
+        null=True, blank=True, max_length=255, verbose_name="电话"
     )
     avatar = models.CharField(
-        null=True,
-        blank=True,
-        max_length=255,
-        verbose_name="头像",
-        help_text="头像"
+        null=True, blank=True, max_length=255, verbose_name="头像"
     )
-    name = models.CharField(
-        max_length=40,
-        verbose_name="姓名",
-        help_text="姓名"
-    )
-    gender = models.CharField(
-        max_length=32,
-        default="2",
-        verbose_name="性别",
-        help_text="性别"
-    )
+    name = models.CharField(max_length=40, verbose_name="姓名")
+    gender = models.CharField(max_length=32, default="2", verbose_name="性别")
     post = models.ManyToManyField(
-        to='sys.Post',
-        verbose_name='关联岗位',
-        db_constraint=False,
-        help_text="关联岗位"
+        to="sys.Post", verbose_name="关联岗位", db_constraint=False
     )
     roles = models.ManyToManyField(
-        to='sys.Role',
+        to="sys.Role",
         related_name="user_set",
-        verbose_name='关联角色',
+        verbose_name="关联角色",
         db_constraint=False,
-        help_text="关联角色"
     )
     dept = models.ForeignKey(
         null=True,
         blank=True,
-        to='sys.Dept',
+        to="sys.Dept",
         on_delete=models.PROTECT,
         db_constraint=False,
-        verbose_name='所属部门',
-        help_text="关联部门"
+        verbose_name="所属部门",
     )
 
     class Meta:
         db_table = table_prefix + "system_users"
-        verbose_name = '用户管理'
+        verbose_name = "用户管理"
         verbose_name_plural = verbose_name
-        ordering = ('-create_time',)
+        ordering = ("-create_time",)

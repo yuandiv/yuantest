@@ -30,6 +30,16 @@
         </el-col>
         <el-col :span="1.5">
           <el-button
+            type="success"
+            plain
+            icon="Tickets"
+            @click="handleGenReport"
+            v-hasPermi="['tms:testplan:genReport']"
+            >生成报告
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
             type="warning"
             plain
             icon="Edit"
@@ -223,6 +233,16 @@
       @close="openAdCases = false"
     >
     </ad-cases>
+    <au-report
+      :id="id"
+      v-model="openAuReport"
+      :title="title"
+      :getMethod="getTestPlan"
+      :updateMethod="updateTestPlan"
+      @submited="submited"
+      @close="openAuReport = false"
+    >
+    </au-report>
   </div>
 </template>
 
@@ -236,6 +256,7 @@ import {
 import AuPlan from "./components/AuPlan";
 import AdReqs from "./components/AdReqs";
 import AdCases from "./components/AdCases";
+import AuReport from "@/views/tms/testreport/components/AuReport";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
@@ -249,6 +270,7 @@ const activeName = ref("1");
 const historys = ref([]);
 const openAdReqs = ref(false);
 const openAdCases = ref(false);
+const openAuReport = ref(false);
 
 const data = reactive({
   form: {},
@@ -291,6 +313,13 @@ function handleAddCases() {
   id.value = form.value.id;
   openAdCases.value = true;
   title.value = "添加用例";
+}
+
+/** 生成报告操作 */
+function handleGenReport() {
+  id.value = form.value.id;
+  openAuReport.value = true;
+  title.value = "生成报告";
 }
 
 /** 修改操作 */

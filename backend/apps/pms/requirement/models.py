@@ -38,14 +38,12 @@ class Requirement(CoreModel):
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
-        help_text="负责人",
     )
     reviewers = models.ManyToManyField(
         to="sys.Users",
         related_name="requirement_reviewers_set",
         db_constraint=False,
         verbose_name="评审人",
-        help_text="评审人",
     )
     parent = models.ForeignKey(
         null=True,
@@ -55,7 +53,6 @@ class Requirement(CoreModel):
         on_delete=models.CASCADE,
         db_constraint=False,
         verbose_name="父需求",
-        help_text="父需求",
     )
     closed_by = models.ForeignKey(
         null=True,
@@ -65,31 +62,17 @@ class Requirement(CoreModel):
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="关闭人",
-        help_text="关闭人",
     )
-    name = models.CharField(
-        max_length=128, verbose_name="需求名称", help_text="需求名称"
-    )
-    origin = models.CharField(
-        max_length=50, default="0", verbose_name="需求来源", help_text="需求来源"
-    )
-    classify = models.CharField(
-        max_length=50, default="0", verbose_name="需求分类", help_text="需求分类"
-    )
-    priority = models.CharField(
-        max_length=50, default="0", verbose_name="优先级", help_text="优先级"
-    )
+    name = models.CharField(max_length=128, verbose_name="需求名称")
+    origin = models.CharField(max_length=50, default="0", verbose_name="需求来源")
+    classify = models.CharField(max_length=50, default="0", verbose_name="需求分类")
+    priority = models.CharField(max_length=50, default="0", verbose_name="优先级")
     closed_type = models.CharField(
-        max_length=50,
-        default="0",
-        verbose_name="需求关闭类型",
-        help_text="需求关闭类型",
+        max_length=50, default="0", verbose_name="需求关闭类型"
     )
-    desc = models.TextField(verbose_name="需求描述", help_text="需求描述")
-    criteria = models.TextField(verbose_name="验收标准", help_text="验收标准")
-    status = models.CharField(
-        default="draft", max_length=32, verbose_name="状态", help_text="状态"
-    )
+    desc = models.TextField(verbose_name="需求描述")
+    criteria = models.TextField(verbose_name="验收标准")
+    status = models.CharField(default="draft", max_length=32, verbose_name="状态")
 
     class Meta:
         unique_together = (("product", "name"),)

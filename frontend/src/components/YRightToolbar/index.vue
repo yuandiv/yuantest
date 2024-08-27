@@ -32,7 +32,7 @@
           style="padding-left: 12px"
           v-if="showColumnsType == 'checkbox'"
         >
-          <el-button size="mini" circle icon="Menu" />
+          <el-button size="default" circle icon="Menu" />
           <template #dropdown>
             <el-dropdown-menu>
               <template v-for="item in columns" :key="item.key">
