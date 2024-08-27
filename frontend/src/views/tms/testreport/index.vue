@@ -15,10 +15,10 @@
           :optionsFunc="listProduct"
         />
       </el-form-item>
-      <el-form-item label="报告标题" prop="name">
+      <el-form-item label="报告名称" prop="name">
         <el-input
           v-model="queryParams.name"
-          placeholder="请输入报告标题"
+          placeholder="请输入报告名称"
           clearable
           @keyup.enter="handleQuery"
         />
@@ -103,7 +103,7 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="报告标题"
+        label="报告名称"
         min-width="300"
         align="center"
         prop="name"
@@ -251,7 +251,7 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 0, label: `报告标题`, visible: true },
+  { key: 0, label: `报告名称`, visible: true },
   { key: 1, label: `所属产品`, visible: true },
   { key: 2, label: `状态`, visible: true },
   { key: 3, label: `创建人`, visible: true },

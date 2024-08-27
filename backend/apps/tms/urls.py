@@ -7,6 +7,7 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path("testplan/", include("apps.tms.testplan.urls")),
+    path("testdesign/", include("apps.tms.testdesign.urls")),
     path("testcase/", include("apps.tms.testcase.urls")),
     path("job/", include("apps.tms.job.urls")),
     path("bug/", include("apps.tms.bug.urls")),

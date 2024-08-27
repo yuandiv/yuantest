@@ -8,7 +8,7 @@ import reversion
 
 @reversion.register()
 class TestReport(CoreModel):
-    name = models.CharField(max_length=256, verbose_name="报告标题")
+    name = models.CharField(max_length=256, verbose_name="报告名称")
     product = models.ForeignKey(
         to="pms.Product",
         related_name="testreport_set",

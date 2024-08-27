@@ -148,7 +148,7 @@
           <br />
           <el-card>
             <div class="card-header">
-              <h4><strong>备注信息</strong></h4>
+              <h4><strong>测试总结</strong></h4>
             </div>
             <div class="card-body">
               <div v-html="form.remark"></div>
@@ -162,7 +162,7 @@
             <el-tabs v-model="activeName">
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
-                  <el-descriptions-item label="报告标题">{{
+                  <el-descriptions-item label="报告名称">{{
                     form.name
                   }}</el-descriptions-item>
                   <el-descriptions-item label="所属产品">

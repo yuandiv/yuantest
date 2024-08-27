@@ -201,6 +201,20 @@ export const dynamicRoutes = [
     ]
   },
   {
+    path: '/tms/testdesign-info',
+    component: Layout,
+    hidden: true,
+    permissions: ['tms:testdesign:list'],
+    children: [
+      {
+        path: 'index/:id(\\S+)',
+        component: () => import('@/views/tms/testdesign/info'),
+        name: 'TestDesignInfo',
+        meta: { title: '设计详情', activeMenu: '/tms/testdesign' }
+      }
+    ]
+  },
+  {
     path: '/tms/testcase-info',
     component: Layout,
     hidden: true,

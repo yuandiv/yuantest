@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/base";
 
-// 查询报告列表
+// 查询测试报告列表
 export function listTestReport(query) {
   return request({
     url: '/tms/testreport/',
@@ -10,7 +10,7 @@ export function listTestReport(query) {
   })
 }
 
-// 查询报告详细
+// 查询测试报告详细
 export function getTestReport(id) {
   return request({
     url: `/tms/testreport/${parseStrEmpty(id)}/`,
@@ -18,7 +18,7 @@ export function getTestReport(id) {
   })
 }
 
-// 查询报告详细历史
+// 查询测试报告详细历史
 export function getHistory(id) {
   return request({
     url: `/tms/testreport/${id}/history/`,
@@ -26,7 +26,7 @@ export function getHistory(id) {
   })
 }
 
-// 新增报告
+// 新增测试报告
 export function addTestReport(data) {
   return request({
     url: '/tms/testreport/',
@@ -35,7 +35,7 @@ export function addTestReport(data) {
   })
 }
 
-// 修改报告
+// 修改测试报告
 export function updateTestReport(data) {
   return request({
     url: `/tms/testreport/${data.id}/`,
@@ -44,7 +44,7 @@ export function updateTestReport(data) {
   })
 }
 
-// 删除报告
+// 删除测试报告
 export function delTestReport(id) {
   return request({
     url: `/tms/testreport/${id}/`,

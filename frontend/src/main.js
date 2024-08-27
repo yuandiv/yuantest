@@ -63,6 +63,9 @@ import YCodeEditor from "@/components/YCodeEditor"
 import YTopoEditor from "@/components/YTopoEditor"
 // 动态编辑标签
 import YTag from "@/components/YTag"
+// 思维导图组件
+import YMind from "@/components/YMind"
+
 
 const app = createApp(App)
 
@@ -99,6 +102,8 @@ app.component('YRadio', YRadio)
 app.component('YCodeEditor', YCodeEditor)
 app.component('YTopoEditor', YTopoEditor)
 app.component('YTag', YTag)
+app.component('YMind', YMind)
+
 
 app.use(router)
 app.use(store)
