@@ -47,8 +47,11 @@
             </div>
             <div class="card-body">
               <el-text>
-                共 0 个研发需求，用例覆盖率 0%。<br />
-                共测试了1个版本。共有0个用例，共执行0个用例，产生了0个结果，失败的用例有0个。<br />
+                共 {{ form.reqs_count }} 个研发需求，用例覆盖率
+                {{ form.reqs_coverage }}。<br />
+                共测试了1个版本。共有{{
+                  form.cases_count
+                }}个用例，共执行0个用例，产生了0个结果，失败的用例有0个。<br />
                 共发现0个Bug ， 遗留0个Bug 。 重新激活0个Bug 。
                 用例执行产生0个Bug 。 有效Bug率（方案为已解决或延期 /
                 状态为已解决或已关闭）：0%，用例发现Bug率（用例创建的Bug /
@@ -66,10 +69,10 @@
               <div>
                 <router-link
                   v-for="(item, index) in form.requirements"
-                  :to="'/pms/requirement-info/index/' + item.value"
+                  :to="'/pms/requirement-info/index/' + item.id"
                   class="link-type"
                 >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <span>{{ index + 1 }}.{{ item.name }}</span>
                   <br />
                 </router-link>
               </div>
@@ -85,10 +88,10 @@
               <div>
                 <router-link
                   v-for="(item, index) in form.bugs"
-                  :to="'/pms/bug-info/index/' + item.value"
+                  :to="'/pms/bug-info/index/' + item.id"
                   class="link-type"
                 >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <span>{{ index + 1 }}.{{ item.name }}</span>
                   <br />
                 </router-link>
               </div>
@@ -104,10 +107,10 @@
               <div>
                 <router-link
                   v-for="(item, index) in form.testcases"
-                  :to="'/pms/requirement-info/index/' + item.value"
+                  :to="'/pms/test-info/index/' + item.id"
                   class="link-type"
                 >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <span>{{ index + 1 }}.{{ item.name }}</span>
                   <br />
                 </router-link>
               </div>
@@ -123,10 +126,10 @@
               <div>
                 <router-link
                   v-for="(item, index) in form.bugs"
-                  :to="'/pms/bug-info/index/' + item.value"
+                  :to="'/pms/bug-info/index/' + item.id"
                   class="link-type"
                 >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
+                  <span>{{ index + 1 }}.{{ item.name }}</span>
                   <br />
                 </router-link>
               </div>
@@ -143,8 +146,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例结果统计"
-                    ref="caseResultsChartContainer"
-                    :data="caseResults"
+                    ref="casesResultChartContainer"
+                    :data="form.cases_status"
                   />
                 </el-col>
               </el-row>
@@ -152,8 +155,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例类型统计"
-                    ref="caseTypesChartContainer"
-                    :data="caseTypes"
+                    ref="casesTypeChartContainer"
+                    :data="form.cases_type"
                   />
                 </el-col>
               </el-row>
@@ -161,8 +164,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例模块统计"
-                    ref="caseModulesChartContainer"
-                    :data="caseModules"
+                    ref="casesModuleChartContainer"
+                    :data="form.cases_module"
                   />
                 </el-col>
               </el-row>
@@ -170,17 +173,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例执行人统计"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
-                  />
-                </el-col>
-              </el-row>
-              <el-row>
-                <el-col :lg="24" :xs="12">
-                  <y-basic-bar-chart
-                    title="缺陷重要程度阶段分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="casesExecutorChartContainer"
+                    :data="form.cases_executor"
                   />
                 </el-col>
               </el-row>
@@ -188,8 +182,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷严重级别分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsGravityChartContainer"
+                    :data="form.bugs_gravity"
                   />
                 </el-col>
               </el-row>
@@ -197,8 +191,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷类型分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsTypeChartContainer"
+                    :data="form.bugs_type"
                   />
                 </el-col>
               </el-row>
@@ -206,8 +200,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷状态分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsStatusChartContainer"
+                    :data="form.bugs_status"
                   />
                 </el-col>
               </el-row>
@@ -215,8 +209,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷解决方案分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsResolvedTypeChartContainer"
+                    :data="form.bugs_resolved_type"
                   />
                 </el-col>
               </el-row>
@@ -224,8 +218,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷模块分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsModuleChartContainer"
+                    :data="form.bugs_module"
                   />
                 </el-col>
               </el-row>
@@ -233,17 +227,8 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷创建者分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
-                  />
-                </el-col>
-              </el-row>
-              <el-row>
-                <el-col :lg="24" :xs="12">
-                  <y-basic-bar-chart
-                    title="缺陷解决者分布"
-                    ref="caseExecutorsChartContainer"
-                    :data="caseExecutors"
+                    ref="bugsCreatorChartContainer"
+                    :data="form.bugs_creator"
                   />
                 </el-col>
               </el-row>
@@ -368,51 +353,65 @@ const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
 
-const caseResults = reactive([
-  { value: 1048, name: "通过" },
-  { value: 735, name: "失败" },
-  { value: 580, name: "阻塞" },
-  { value: 484, name: "忽略" },
-]);
-
-const caseTypes = reactive([
-  { value: 1048, name: "通过" },
-  { value: 735, name: "失败" },
-  { value: 580, name: "阻塞" },
-  { value: 484, name: "忽略" },
-]);
-
-const caseModules = reactive([
-  { value: 1048, name: "通过" },
-  { value: 735, name: "失败" },
-  { value: 580, name: "阻塞" },
-  { value: 484, name: "忽略" },
-]);
-
-const caseExecutors = reactive([
-  { value: 1048, name: "通过" },
-  { value: 735, name: "失败" },
-  { value: 580, name: "阻塞" },
-  { value: 484, name: "忽略" },
-]);
-
 const data = reactive({
-  form: {},
+  form: {
+    cases_status: [],
+    cases_type: [],
+    cases_module: [],
+    cases_executor: [],
+    bugs_gravity: [],
+    bugs_type: [],
+    bugs_status: [],
+    bugs_resolved_type: [],
+    bugs_module: [],
+    bugs_creator: [],
+  },
 });
 
 const { form } = toRefs(data);
 
 /** 获取报告详情 */
-function getInfo() {
-  loading.value = true;
-  const id = proxy.$route.params.id;
-  getTestReport(id).then((response) => {
-    form.value = response.data;
+async function getInfo() {
+  try {
+    // 显示加载状态
+    loading.value = true;
+
+    // 获取报告ID
+    const id = proxy.$route.params.id;
+
+    // 等待获取测试报告数据
+    const reportResponse = await getTestReport(id);
+    form.value = reportResponse.data;
+
+    // 等待获取历史数据
+    const historyResponse = await getHistory(id);
+    historys.value = historyResponse.data;
+
+    // 所有异步操作完成后，关闭加载状态
     loading.value = false;
-  });
-  getHistory(id).then((res) => {
-    historys.value = res.data;
-  });
+
+    // 初始化图表
+    if (proxy.$refs.casesResultChartContainer) {
+      proxy.$refs.casesResultChartContainer.initChart();
+    }
+    if (proxy.$refs.casesTypeChartContainer) {
+      proxy.$refs.casesTypeChartContainer.initChart();
+    }
+    if (proxy.$refs.casesModuleChartContainer) {
+      proxy.$refs.casesModuleChartContainer.initChart();
+    }
+    if (proxy.$refs.casesExecutorChartContainer) {
+      proxy.$refs.casesExecutorChartContainer.initChart();
+    }
+    if (proxy.$refs.bugsGravityChartContainer) {
+      proxy.$refs.bugsGravityChartContainer.initChart();
+    }
+  } catch (error) {
+    // 处理错误，例如显示错误消息或记录日志
+    console.error("Failed to fetch report or history:", error);
+    // 根据需要设置loading状态
+    loading.value = false;
+  }
 }
 
 /** 查询某条历史记录 */

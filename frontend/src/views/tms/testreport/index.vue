@@ -124,7 +124,7 @@
         label="所属产品"
         width="200"
         align="center"
-        prop="product.label"
+        prop="product_name"
         v-if="columns[1].visible"
         :show-overflow-tooltip="true"
         sortable
