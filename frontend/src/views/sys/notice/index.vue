@@ -85,10 +85,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="公告类型" prop="type">
-              <el-select v-model="form.type" placeholder="请选择">
-                <el-option v-for="dict in sys_notice_type" :key="dict.value" :label="dict.label" :value="dict.value">
-                </el-option>
-              </el-select>
+              <y-select v-model="form.type" placeholder="请选择" :options="sys_notice_type"/>
             </el-form-item>
           </el-col>
           <el-col :span="24">

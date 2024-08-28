@@ -11,17 +11,29 @@
     <el-row :gutter="32">
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <req-chart ref="reqChartContainer" :counts="reqCounts" />
+          <y-basic-bar-chart
+            ref="reqChartContainer"
+            :data="reqCounts"
+            tooltip="需求状态"
+          />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <case-chart ref="caseChartContainer" :counts="caseCounts" />
+          <y-basic-bar-chart
+            ref="caseChartContainer"
+            :data="caseCounts"
+            tooltip="用例状态"
+          />
         </div>
       </el-col>
       <el-col :xs="24" :sm="24" :lg="8">
         <div class="chart-wrapper">
-          <bug-chart ref="bugChartContainer" :counts="bugCounts" />
+          <y-basic-bar-chart
+            ref="bugChartContainer"
+            :data="bugCounts"
+            tooltip="缺陷严重性"
+          />
         </div>
       </el-col>
     </el-row>
@@ -32,9 +44,6 @@
 const { proxy } = getCurrentInstance();
 import PanelGroup from "./components/PanelGroup";
 import LineChart from "./components/LineChart";
-import ReqChart from "./components/ReqChart";
-import CaseChart from "./components/CaseChart";
-import BugChart from "./components/BugChart";
 import { listRequirement } from "@/api/pms/requirement";
 import { listModule } from "@/api/pms/module";
 import { listVersion } from "@/api/pms/version";

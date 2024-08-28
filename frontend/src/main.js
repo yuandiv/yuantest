@@ -65,6 +65,11 @@ import YTopoEditor from "@/components/YTopoEditor"
 import YTag from "@/components/YTag"
 // 思维导图组件
 import YMind from "@/components/YMind"
+// 基础饼图组件
+import YBasicPieChart from "@/components/YBasicPieChart"
+// 基础柱状图组件
+import YBasicBarChart from "@/components/YBasicBarChart"
+
 
 
 const app = createApp(App)
@@ -103,7 +108,8 @@ app.component('YCodeEditor', YCodeEditor)
 app.component('YTopoEditor', YTopoEditor)
 app.component('YTag', YTag)
 app.component('YMind', YMind)
-
+app.component('YBasicPieChart', YBasicPieChart)
+app.component('YBasicBarChart', YBasicBarChart)
 
 app.use(router)
 app.use(store)

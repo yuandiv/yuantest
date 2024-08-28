@@ -87,7 +87,7 @@
       ref="tableRef"
       v-loading="loading"
       row-key="id"
-      :data="testplanList"
+      :data="testdesignList"
       @selection-change="handleSelectionChange"
       border
     >
@@ -122,7 +122,7 @@
       </el-table-column>
       <el-table-column
         label="所属产品"
-        width="180"
+        width="200"
         align="center"
         prop="product.label"
         v-if="columns[1].visible"
@@ -131,7 +131,7 @@
       />
       <el-table-column
         label="创建人"
-        width="100"
+        width="180"
         align="center"
         prop="creator_name"
         v-if="columns[2].visible"
@@ -154,16 +154,6 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
-          <el-tooltip content="下载" placement="top">
-            <el-button
-              link
-              type="primary"
-              icon="Bottom"
-              @click="handleDownload(scope.row)"
-              v-hasPermi="['tms:testdesign:download']"
-            >
-            </el-button>
-          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button
               link
@@ -225,7 +215,6 @@ import AuDesign from "./components/AuDesign";
 import { listProduct } from "@/api/pms/product";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const id = ref(null);
 const ids = ref([]);
@@ -238,7 +227,7 @@ const multiple = ref(true);
 const operate = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
-const testplanList = ref([]);
+const testdesignList = ref([]);
 
 /*** 导入参数 */
 const upload = reactive({
@@ -275,7 +264,7 @@ function getList() {
   listTestDesign(proxy.addDateRange(queryParams.value, dateRange.value)).then(
     (response) => {
       loading.value = false;
-      testplanList.value = response.data;
+      testdesignList.value = response.data;
       total.value = response.total;
     }
   );
@@ -318,9 +307,6 @@ function handleEdit(row) {
   open.value = true;
   title.value = "修改设计";
 }
-
-/** 下载按钮操作 */
-function handleDownload() {}
 
 /** 删除按钮操作 */
 async function handleDelete(row) {

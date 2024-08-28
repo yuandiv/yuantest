@@ -40,13 +40,14 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
+          <!-- 测试概述 -->
           <el-card>
             <div class="card-header">
               <h4><strong>测试概述</strong></h4>
             </div>
             <div class="card-body">
               <el-text>
-                共 0 个研发需求，预计 0 个工时，用例覆盖率 0%。<br />
+                共 0 个研发需求，用例覆盖率 0%。<br />
                 共测试了1个版本。共有0个用例，共执行0个用例，产生了0个结果，失败的用例有0个。<br />
                 共发现0个Bug ， 遗留0个Bug 。 重新激活0个Bug 。
                 用例执行产生0个Bug 。 有效Bug率（方案为已解决或延期 /
@@ -56,6 +57,7 @@
             </div>
           </el-card>
           <br />
+          <!-- 测试范围 -->
           <el-card>
             <div class="card-header">
               <h4><strong>测试范围</strong></h4>
@@ -74,6 +76,7 @@
             </div>
           </el-card>
           <br />
+          <!-- 测试缺陷 -->
           <el-card>
             <div class="card-header">
               <h4><strong>测试缺陷</strong></h4>
@@ -92,6 +95,7 @@
             </div>
           </el-card>
           <br />
+          <!-- 测试用例 -->
           <el-card>
             <div class="card-header">
               <h4><strong>测试用例</strong></h4>
@@ -110,6 +114,7 @@
             </div>
           </el-card>
           <br />
+          <!-- 遗留缺陷 -->
           <el-card>
             <div class="card-header">
               <h4><strong>遗留缺陷</strong></h4>
@@ -128,24 +133,124 @@
             </div>
           </el-card>
           <br />
+          <!-- 分析统计 -->
           <el-card>
             <div class="card-header">
               <h4><strong>分析统计</strong></h4>
             </div>
             <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.bugs"
-                  :to="'/pms/bug-info/index/' + item.value"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
-                  <br />
-                </router-link>
-              </div>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-pie-chart
+                    title="按用例结果统计"
+                    ref="caseResultsChartContainer"
+                    :data="caseResults"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-pie-chart
+                    title="按用例类型统计"
+                    ref="caseTypesChartContainer"
+                    :data="caseTypes"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-pie-chart
+                    title="按用例模块统计"
+                    ref="caseModulesChartContainer"
+                    :data="caseModules"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-pie-chart
+                    title="按用例执行人统计"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷重要程度阶段分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷严重级别分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷类型分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷状态分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷解决方案分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷模块分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷创建者分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :lg="24" :xs="12">
+                  <y-basic-bar-chart
+                    title="缺陷解决者分布"
+                    ref="caseExecutorsChartContainer"
+                    :data="caseExecutors"
+                  />
+                </el-col>
+              </el-row>
             </div>
           </el-card>
           <br />
+          <!-- 测试总结 -->
           <el-card>
             <div class="card-header">
               <h4><strong>测试总结</strong></h4>
@@ -174,7 +279,7 @@
                       <span>{{ form.product.label }}</span>
                     </router-link>
                   </el-descriptions-item>
-                  <el-descriptions-item label="测试计划">
+                  <el-descriptions-item label="测试报告">
                     <router-link
                       v-if="form.testplan"
                       :to="'/tms/testplan-info/index/' + form.testplan.value"
@@ -229,16 +334,28 @@
         </el-col>
       </el-row>
     </div>
+    <au-report
+      :id="id"
+      v-model="open"
+      :title="title"
+      :operate="operate"
+      :getMethod="getTestReport"
+      :updateMethod="updateTestReport"
+      @submited="submited"
+      @close="open = false"
+    >
+    </au-report>
   </div>
 </template>
 
 <script setup name="TestReportInfo">
 import {
   getTestReport,
-  getHistory,
   updateTestReport,
   delTestReport,
+  getHistory,
 } from "@/api/tms/testreport";
+import AuReport from "./components/AuReport";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
@@ -251,13 +368,41 @@ const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
 
+const caseResults = reactive([
+  { value: 1048, name: "通过" },
+  { value: 735, name: "失败" },
+  { value: 580, name: "阻塞" },
+  { value: 484, name: "忽略" },
+]);
+
+const caseTypes = reactive([
+  { value: 1048, name: "通过" },
+  { value: 735, name: "失败" },
+  { value: 580, name: "阻塞" },
+  { value: 484, name: "忽略" },
+]);
+
+const caseModules = reactive([
+  { value: 1048, name: "通过" },
+  { value: 735, name: "失败" },
+  { value: 580, name: "阻塞" },
+  { value: 484, name: "忽略" },
+]);
+
+const caseExecutors = reactive([
+  { value: 1048, name: "通过" },
+  { value: 735, name: "失败" },
+  { value: 580, name: "阻塞" },
+  { value: 484, name: "忽略" },
+]);
+
 const data = reactive({
   form: {},
 });
 
 const { form } = toRefs(data);
 
-/** 获取计划详情 */
+/** 获取报告详情 */
 function getInfo() {
   loading.value = true;
   const id = proxy.$route.params.id;
@@ -284,13 +429,13 @@ function handleBack() {
 function handleEdit() {
   id.value = form.value.id;
   open.value = true;
-  title.value = "修改计划";
+  title.value = "修改报告";
 }
 
 /** 删除按钮操作 */
 function handleDelete() {
   proxy.$modal
-    .confirm('是否确认删除计划名称为"' + form.value.name + '"的数据项?')
+    .confirm('是否确认删除报告名称为"' + form.value.name + '"的数据项?')
     .then(() => {
       return delTestReport(form.value.id);
     })
@@ -310,3 +455,5 @@ onMounted(() => {
   getInfo();
 });
 </script>
+
+<style></style>

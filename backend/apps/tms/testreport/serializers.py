@@ -11,7 +11,6 @@ class ListTestReportSerializer(CustomModelSerializer):
     """
 
     product = BaseNameWritableRelatedField()
-    owner = UserNameWritableRelatedField()
     testplan = BaseNameWritableRelatedField()
 
     class Meta:
@@ -28,6 +27,7 @@ class TestReportSerializer(CustomModelSerializer):
     product = BaseNameWritableRelatedField()
     owner = UserNameWritableRelatedField()
     testplan = BaseNameWritableRelatedField()
+    participants = UserNameWritableRelatedField(many=True)
 
     class Meta:
         model = TestReport

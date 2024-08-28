@@ -20,7 +20,6 @@
 </template>
 
 <script setup>
-import { TakeawayBox, SuitcaseLine, Suitcase } from "@element-plus/icons-vue";
 import MindMap from "simple-mind-map";
 import MiniMap from "simple-mind-map/src/plugins/MiniMap.js";
 import Watermark from "simple-mind-map/src/plugins/Watermark.js";
@@ -30,13 +29,12 @@ import ExportXMind from "simple-mind-map/src/plugins/ExportXMind.js";
 import Export from "simple-mind-map/src/plugins/Export.js";
 import Drag from "simple-mind-map/src/plugins/Drag.js";
 import Select from "simple-mind-map/src/plugins/Select.js";
-import RichText from "simple-mind-map/src/plugins/RichText.js";
 import AssociativeLine from "simple-mind-map/src/plugins/AssociativeLine.js";
 import TouchEvent from "simple-mind-map/src/plugins/TouchEvent.js";
 import NodeImgAdjust from "simple-mind-map/src/plugins/NodeImgAdjust.js";
-import SearchPlugin from "simple-mind-map/src/plugins/Search.js";
+import Search from "simple-mind-map/src/plugins/Search.js";
 import Painter from "simple-mind-map/src/plugins/Painter.js";
-import ScrollbarPlugin from "simple-mind-map/src/plugins/Scrollbar.js";
+import Scrollbar from "simple-mind-map/src/plugins/Scrollbar.js";
 import Formula from "simple-mind-map/src/plugins/Formula.js";
 import Cooperate from "simple-mind-map/src/plugins/Cooperate.js";
 
@@ -52,45 +50,46 @@ MindMap.usePlugin(MiniMap)
   .usePlugin(AssociativeLine)
   .usePlugin(NodeImgAdjust)
   .usePlugin(TouchEvent)
-  .usePlugin(SearchPlugin)
+  .usePlugin(Search)
   .usePlugin(Painter)
-  .usePlugin(Formula);
+  .usePlugin(Scrollbar)
+  .usePlugin(Formula)
+  .usePlugin(Cooperate);
 
-const mindMapContainerRef = ref();
 let mindMap = null;
+const mindMapContainerRef = ref();
 
 const props = defineProps({
-  nodes: {
-    type: Object,
-    default: {
-      data: {
-        text: "Root Node",
-      },
-      children: [
-        {
-          data: {
-            text: "Child Node 1",
-            image: "",
-            imageTitle: "",
-            hyperlink: "",
-            note: "",
-          },
-          children: [],
-        },
-        {
-          data: {
-            text: "Child Node 2",
-            image: "",
-            imageTitle: "",
-            hyperlink: "",
-            note: "",
-          },
-          children: [],
-        },
-      ],
-    },
-  },
+  params: Object,
   filename: { type: String, default: "思维导图" },
+});
+
+const rootDefault = ref({
+  data: {
+    text: "Root Node",
+  },
+  children: [
+    {
+      data: {
+        text: "Child Node 1",
+        image: "",
+        imageTitle: "",
+        hyperlink: "",
+        note: "",
+      },
+      children: [],
+    },
+    {
+      data: {
+        text: "Child Node 2",
+        image: "",
+        imageTitle: "",
+        hyperlink: "",
+        note: "",
+      },
+      children: [],
+    },
+  ],
 });
 
 // 如果点击的节点，那么代表被点击的节点
@@ -100,10 +99,13 @@ const showContextMenu = ref(false);
 // 菜单显示的位置
 const menuPosition = ref({ x: 0, y: 0 });
 
-async function init() {
+function init(data) {
+  if (mindMap) {
+    mindMap.destroy();
+  }
   mindMap = new MindMap({
     el: mindMapContainerRef.value,
-    data: props.nodes,
+    data: data,
     editable: true, // 开启编辑模式
     mousewheelAction: "move", // zoom（放大缩小）、move（上下移动）
     // 当mousewheelAction设为move时，可以通过该属性控制鼠标滚动一下视图移动的步长，单位px
@@ -151,14 +153,14 @@ async function init() {
   mindMap.on("expand_btn_click", hide);
 }
 
-// 隐藏右侧菜单
+/** 隐藏右侧菜单 */
 const hide = () => {
   menuPosition.value = { x: 0, y: 0 };
   showContextMenu.value = false;
   currentNode.value = null;
 };
 
-// 添加节点
+/** 添加节点 */
 const addChildNode = () => {
   if (mindMap) {
     mindMap.execCommand("INSERT_CHILD_NODE");
@@ -166,14 +168,15 @@ const addChildNode = () => {
   showContextMenu.value = false; // 关闭菜单
 };
 
-// 添加同级节点
+/** 添加同级节点 */
 const addSameNode = () => {
   if (mindMap) {
     mindMap.execCommand("INSERT_NODE");
   }
   showContextMenu.value = false; // 关闭菜单
 };
-// 删除节点
+
+/** 删除节点 */
 const removeNode = () => {
   if (mindMap && currentNode.value) {
     mindMap.execCommand("REMOVE_NODE");
@@ -181,7 +184,7 @@ const removeNode = () => {
   showContextMenu.value = false; // 关闭菜单
 };
 
-// 复制节点
+/** 复制节点 */
 const copyNode = () => {
   if (mindMap && currentNode.value) {
     mindMap.renderer.copy();
@@ -189,7 +192,7 @@ const copyNode = () => {
   showContextMenu.value = false; // 关闭菜单
 };
 
-// 粘贴节点
+/** 粘贴节点 */
 const pasteNode = () => {
   if (mindMap && currentNode.value) {
     mindMap.renderer.paste();
@@ -197,28 +200,38 @@ const pasteNode = () => {
   showContextMenu.value = false; // 关闭菜单
 };
 
-// 导出为图片
-const exportMindMap = () => {
+/** 导出功能 */
+const exportMindMap = (type) => {
   if (mindMap) {
-    mindMap.export("png", true, props.filename);
+    mindMap.export(type, true, props.filename);
   }
 };
 
-const submitMindMap = () => {
+/** 查询数据 */
+const getMindData = () => {
   if (mindMap) {
-    const data = mindMap.getData(true);
-    console.log(data);
+    return mindMap.getData(true);
   }
 };
 
-const saveMindMap = () => {
-  if (mindMap) {
-    mindMap.export("xmind", true, props.filename);
-  }
-};
+/** 监听 props.params 变化并初始化 */
+watch(
+  () => props.params,
+  (newVal, oldVal) => {
+    if (newVal !== oldVal) {
+      if (Reflect.ownKeys(newVal).length === 0) {
+        init(rootDefault.value);
+      } else {
+        init(props.params.root);
+      }
+    }
+  },
+  { deep: true }
+);
 
-onMounted(async () => {
-  init();
+defineExpose({
+  getMindData,
+  exportMindMap,
 });
 </script>
 <style lang="scss" scoped>

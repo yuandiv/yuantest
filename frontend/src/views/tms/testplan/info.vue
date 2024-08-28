@@ -237,8 +237,7 @@
       :id="id"
       v-model="openAuReport"
       :title="title"
-      :getMethod="getTestPlan"
-      :updateMethod="updateTestPlan"
+      :addMethod="addTestReport"
       @submited="submited"
       @close="openAuReport = false"
     >
@@ -256,6 +255,7 @@ import {
 import AuPlan from "./components/AuPlan";
 import AdReqs from "./components/AdReqs";
 import AdCases from "./components/AdCases";
+import { addTestReport } from "@/api/tms/testreport";
 import AuReport from "@/views/tms/testreport/components/AuReport";
 
 const { proxy } = getCurrentInstance();

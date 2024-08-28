@@ -1,13 +1,17 @@
 <template>
-  <div :class="className" :style="{ height: height, width: width }" ref="chartContainer" />
+  <div
+    :class="className"
+    :style="{ height: height, width: width }"
+    ref="chartContainer"
+  />
 </template>
 
 <script setup>
 import * as echarts from "echarts";
 
-const animationDuration = 6000;
+const animationDuration = 3000;
 
-// 使用 defineProps 定义 props
+// 接收 props
 const props = defineProps({
   className: {
     type: String,
@@ -21,25 +25,49 @@ const props = defineProps({
     type: String,
     default: "300px",
   },
-  counts: {
+  title: {
+    type: String,
+    default: "",
+  },
+  data: {
     type: Object,
     default: {},
+  },
+  tooltip: {
+    type: String,
+    default: "",
   },
 });
 
 const chartContainer = ref(null);
 let chartInstance = null;
 
-// 初始化图表的函数
-function initChart() {
+const initChart = () => {
   if (chartContainer.value) {
     chartInstance = echarts.init(chartContainer.value, "macarons");
 
     chartInstance.setOption({
+      title: {
+        text: props.title,
+        left: "center",
+      },
       tooltip: {
         trigger: "item",
         axisPointer: {
           type: "shadow",
+        },
+      },
+      legend: {},
+      toolbox: {
+        show: true,
+        feature: {
+          dataZoom: {
+            yAxisIndex: "none",
+          },
+          dataView: { readOnly: false },
+          magicType: { type: ["line", "bar"] },
+          restore: {},
+          saveAsImage: {},
         },
       },
       grid: {
@@ -52,7 +80,7 @@ function initChart() {
       xAxis: [
         {
           type: "category",
-          data: Object.keys(props.counts),
+          data: Object.keys(props.data),
           axisTick: {
             alignWithLabel: true,
           },
@@ -68,24 +96,22 @@ function initChart() {
       ],
       series: [
         {
-          name: "用例状态",
+          name: props.tooltip,
           type: "bar",
           stack: "vistors",
           barWidth: "60%",
-          data: Object.values(props.counts),
+          data: Object.values(props.data),
           animationDuration,
         },
       ],
     });
   }
-}
+};
 
-// 组件挂载时初始化图表
 onMounted(() => {
   initChart();
 });
 
-// 组件销毁前清理资源
 onBeforeUnmount(() => {
   if (chartInstance) {
     chartInstance.dispose();

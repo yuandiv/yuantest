@@ -122,7 +122,7 @@
       </el-table-column>
       <el-table-column
         label="所属产品"
-        width="180"
+        width="200"
         align="center"
         prop="product.label"
         v-if="columns[1].visible"
@@ -131,7 +131,7 @@
       />
       <el-table-column
         label="创建人"
-        width="100"
+        width="180"
         align="center"
         prop="creator_name"
         v-if="columns[2].visible"
@@ -154,16 +154,6 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
-          <el-tooltip content="下载" placement="top">
-            <el-button
-              link
-              type="primary"
-              icon="Bottom"
-              @click="handleDownload(scope.row)"
-              v-hasPermi="['tms:testreport:download']"
-            >
-            </el-button>
-          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button
               link
@@ -318,9 +308,6 @@ function handleEdit(row) {
   open.value = true;
   title.value = "修改报告";
 }
-
-/** 下载按钮操作 */
-function handleDownload() {}
 
 /** 删除按钮操作 */
 async function handleDelete(row) {
