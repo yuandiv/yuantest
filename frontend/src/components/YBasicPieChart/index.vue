@@ -76,10 +76,16 @@ function initChart() {
   }
 }
 
-// 组件挂载时初始化图表
-onMounted(() => {
-  initChart();
-});
+/** 监听 props.data 变化并初始化 */
+watch(
+  () => props.data,
+  (newVal, oldVal) => {
+    if (newVal !== oldVal) {
+      initChart();
+    }
+  },
+  { deep: true }
+);
 
 // 组件销毁前清理资源
 onBeforeUnmount(() => {
@@ -87,9 +93,5 @@ onBeforeUnmount(() => {
     chartInstance.dispose();
     chartInstance = null;
   }
-});
-
-defineExpose({
-  initChart,
 });
 </script>

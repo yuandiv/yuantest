@@ -28,7 +28,7 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
-  chartData: {
+  data: {
     type: Array,
     required: true,
   },
@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
 });
 
 watch(
-  () => props.chartData,
+  () => props.data,
   (newVal) => {
     if (chartRef.value) {
       updateChartData(newVal);
@@ -63,7 +63,7 @@ watch(
 function initChart() {
   if (proxy.$refs.chartContainer) {
     chartRef.value = echarts.init(proxy.$refs.chartContainer, "macarons");
-    updateChartData(props.chartData);
+    updateChartData(props.data);
   }
 }
 
@@ -73,27 +73,25 @@ function updateChartData(data) {
 
 function processChartData(data) {
   // 初始化结果结构
-  let result = { create_time: [], count: [] };
+  let result = { name: [], value: [] };
 
   // 填充结果结构
   data.forEach((item) => {
-    result.create_time.push(item.create_time);
-    result.count.push(item.count);
+    result.name.push(item.name);
+    result.value.push(item.value);
   });
 
-  // 对日期进行排序，并根据排序的索引重新排列 count 数组
-  let sortedIndices = result.create_time
+  // 对日期进行排序，并根据排序的索引重新排列 value 数组
+  let sortedIndices = result.name
     .map((item, index) => ({ item, index }))
     .sort((a, b) => new Date(a.item) - new Date(b.item))
     .map((data) => data.index);
 
-  // 根据排序后的索引创建新的 create_time 和 count 数组
-  let sortedCreateTime = sortedIndices.map(
-    (index) => result.create_time[index]
-  );
-  let sortedCount = sortedIndices.map((index) => result.count[index]);
+  // 根据排序后的索引创建新的 name 和 value 数组
+  let sortedCreateTime = sortedIndices.map((index) => result.name[index]);
+  let sortedCount = sortedIndices.map((index) => result.value[index]);
 
-  return { create_time: sortedCreateTime, count: sortedCount };
+  return { name: sortedCreateTime, value: sortedCount };
 }
 
 function setOptions(data) {
@@ -104,7 +102,7 @@ function setOptions(data) {
       left: "center",
     },
     xAxis: {
-      data: data.create_time,
+      data: data.name,
       boundaryGap: false,
       axisTick: {
         show: true,
@@ -146,7 +144,7 @@ function setOptions(data) {
           color: "#3888fa",
           width: 2,
         },
-        data: data.count,
+        data: data.value,
         animationDuration: 2800,
         animationEasing: "quadraticOut",
       },

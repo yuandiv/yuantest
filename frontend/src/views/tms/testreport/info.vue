@@ -146,7 +146,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例结果统计"
-                    ref="casesResultChartContainer"
                     :data="form.cases_status"
                   />
                 </el-col>
@@ -155,7 +154,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例类型统计"
-                    ref="casesTypeChartContainer"
                     :data="form.cases_type"
                   />
                 </el-col>
@@ -164,7 +162,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例模块统计"
-                    ref="casesModuleChartContainer"
                     :data="form.cases_module"
                   />
                 </el-col>
@@ -173,7 +170,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-pie-chart
                     title="按用例执行人统计"
-                    ref="casesExecutorChartContainer"
                     :data="form.cases_executor"
                   />
                 </el-col>
@@ -182,7 +178,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷严重级别分布"
-                    ref="bugsGravityChartContainer"
                     :data="form.bugs_gravity"
                   />
                 </el-col>
@@ -191,7 +186,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷类型分布"
-                    ref="bugsTypeChartContainer"
                     :data="form.bugs_type"
                   />
                 </el-col>
@@ -200,7 +194,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷状态分布"
-                    ref="bugsStatusChartContainer"
                     :data="form.bugs_status"
                   />
                 </el-col>
@@ -209,7 +202,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷解决方案分布"
-                    ref="bugsResolvedTypeChartContainer"
                     :data="form.bugs_resolved_type"
                   />
                 </el-col>
@@ -218,7 +210,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷模块分布"
-                    ref="bugsModuleChartContainer"
                     :data="form.bugs_module"
                   />
                 </el-col>
@@ -227,7 +218,6 @@
                 <el-col :lg="24" :xs="12">
                   <y-basic-bar-chart
                     title="缺陷创建者分布"
-                    ref="bugsCreatorChartContainer"
                     :data="form.bugs_creator"
                   />
                 </el-col>
@@ -389,23 +379,6 @@ async function getInfo() {
 
     // 所有异步操作完成后，关闭加载状态
     loading.value = false;
-
-    // 初始化图表
-    if (proxy.$refs.casesResultChartContainer) {
-      proxy.$refs.casesResultChartContainer.initChart();
-    }
-    if (proxy.$refs.casesTypeChartContainer) {
-      proxy.$refs.casesTypeChartContainer.initChart();
-    }
-    if (proxy.$refs.casesModuleChartContainer) {
-      proxy.$refs.casesModuleChartContainer.initChart();
-    }
-    if (proxy.$refs.casesExecutorChartContainer) {
-      proxy.$refs.casesExecutorChartContainer.initChart();
-    }
-    if (proxy.$refs.bugsGravityChartContainer) {
-      proxy.$refs.bugsGravityChartContainer.initChart();
-    }
   } catch (error) {
     // 处理错误，例如显示错误消息或记录日志
     console.error("Failed to fetch report or history:", error);

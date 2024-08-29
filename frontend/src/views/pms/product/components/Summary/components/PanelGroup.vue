@@ -1,68 +1,68 @@
 <template>
   <el-row :gutter="40" class="panel-group">
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('requirement')">
+      <div class="card-panel" @click="handleTimedChartData('requirement')">
         <div class="card-panel-icon-wrapper icon-requirement">
           <svg-icon icon-class="requirement" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">需求统计</div>
-          <label class="card-panel-num">{{ counts.requirement }}</label>
+          <label class="card-panel-num">{{ data.requirement }}</label>
         </div>
       </div>
     </el-col>
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('module')">
+      <div class="card-panel" @click="handleTimedChartData('module')">
         <div class="card-panel-icon-wrapper icon-module">
           <svg-icon icon-class="module" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">模块统计</div>
-          <label class="card-panel-num">{{ counts.module }}</label>
+          <label class="card-panel-num">{{ data.module }}</label>
         </div>
       </div>
     </el-col>
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('version')">
+      <div class="card-panel" @click="handleTimedChartData('version')">
         <div class="card-panel-icon-wrapper icon-version">
           <svg-icon icon-class="version" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">版本统计</div>
-          <label class="card-panel-num">{{ counts.version }}</label>
+          <label class="card-panel-num">{{ data.version }}</label>
         </div>
       </div>
     </el-col>
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('job')">
+      <div class="card-panel" @click="handleTimedChartData('job')">
         <div class="card-panel-icon-wrapper icon-job">
           <svg-icon icon-class="job" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">任务统计</div>
-          <label class="card-panel-num">{{ counts.job }}</label>
+          <label class="card-panel-num">{{ data.job }}</label>
         </div>
       </div>
     </el-col>
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('testcase')">
+      <div class="card-panel" @click="handleTimedChartData('testcase')">
         <div class="card-panel-icon-wrapper icon-testcase">
           <svg-icon icon-class="testcase" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">用例统计</div>
-          <label class="card-panel-num">{{ counts.testcase }}</label>
+          <label class="card-panel-num">{{ data.testcase }}</label>
         </div>
       </div>
     </el-col>
     <el-col :xs="12" :sm="12" :lg="4" class="card-panel-col">
-      <div class="card-panel" @click="handleSetLineChartData('bug')">
+      <div class="card-panel" @click="handleTimedChartData('bug')">
         <div class="card-panel-icon-wrapper icon-bug">
           <svg-icon icon-class="bug" class-name="card-panel-icon" />
         </div>
         <div class="card-panel-description">
           <div class="card-panel-text">缺陷统计</div>
-          <label class="card-panel-num">{{ counts.bug }}</label>
+          <label class="card-panel-num">{{ data.bug }}</label>
         </div>
       </div>
     </el-col>
@@ -70,16 +70,16 @@
 </template>
 
 <script setup name="PanelGroup">
-const emit = defineEmits(["handleSetLineChartData"]);
+const emit = defineEmits(["handleTimedChartData"]);
 const props = defineProps({
-  counts: {
+  data: {
     type: Object,
     default: {},
   },
 });
 
-function handleSetLineChartData(type) {
-  emit("handleSetLineChartData", type);
+function handleTimedChartData(type) {
+  emit("handleTimedChartData", type);
 }
 </script>
 

@@ -108,18 +108,21 @@ const initChart = () => {
   }
 };
 
-onMounted(() => {
-  initChart();
-});
+/** 监听 props.data 变化并初始化 */
+watch(
+  () => props.data,
+  (newVal, oldVal) => {
+    if (newVal !== oldVal) {
+      initChart();
+    }
+  },
+  { deep: true }
+);
 
 onBeforeUnmount(() => {
   if (chartInstance) {
     chartInstance.dispose();
     chartInstance = null;
   }
-});
-
-defineExpose({
-  initChart,
 });
 </script>

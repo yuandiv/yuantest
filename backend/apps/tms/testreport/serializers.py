@@ -3,7 +3,6 @@ from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 from rest_framework import serializers
 from collections import defaultdict
-from apps.tms.job.utils.results import status_dict
 from apps.tms.models import Job, JobLog, Bug
 from apps.pms.requirement.serializers import ListRequirementSerializer
 from apps.tms.testcase.serializers import TestCaseSerializer
@@ -106,11 +105,7 @@ class TestReportSerializer(CustomModelSerializer):
                 status_counts[status_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        cases_status = [
-            {"value": count, "name": name} for name, count in status_counts.items()
-        ]
-
-        return cases_status
+        return [{"value": count, "name": name} for name, count in status_counts.items()]
 
     def get_cases_type(self, instance):
         type_counts = defaultdict(int)
@@ -126,11 +121,7 @@ class TestReportSerializer(CustomModelSerializer):
                 type_counts[type_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        cases_type = [
-            {"value": count, "name": name} for name, count in type_counts.items()
-        ]
-
-        return cases_type
+        return [{"value": count, "name": name} for name, count in type_counts.items()]
 
     def get_cases_module(self, instance):
         module_counts = defaultdict(int)
@@ -143,28 +134,24 @@ class TestReportSerializer(CustomModelSerializer):
                 module_counts[module_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        cases_module = [
-            {"value": count, "name": name} for name, count in module_counts.items()
-        ]
-        return cases_module
+        return [{"value": count, "name": name} for name, count in module_counts.items()]
 
     def get_cases_executor(self, instance):
         executor_counts = defaultdict(int)
 
         for testcase in instance.testplan.testcases.iterator():
             # jobs = Job.objects.filter(testplan=instance.testplan)
-            executor = JobLog.objects.filter(number=testcase.number).last().executor
-            executor_name = executor.name if executor else None
-
-            # 如果状态名存在，则增加其计数
-            if executor_name:
-                executor_counts[executor_name] += 1
+            joblog = JobLog.objects.filter(number=testcase.number).last()
+            if joblog:
+                executor = joblog.executor
+                if executor:
+                    executor_name = executor.name
+                    executor_counts[executor_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        cases_executor = [
+        return [
             {"value": count, "name": name} for name, count in executor_counts.items()
         ]
-        return cases_executor
 
     def get_bugs_gravity(self, instance):
         gravity_counts = defaultdict(int)
@@ -182,10 +169,9 @@ class TestReportSerializer(CustomModelSerializer):
                     gravity_counts[gravity_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_gravity = [
+        return [
             {"value": count, "name": name} for name, count in gravity_counts.items()
         ]
-        return bugs_gravity
 
     def get_bugs_type(self, instance):
         type_counts = defaultdict(int)
@@ -203,10 +189,7 @@ class TestReportSerializer(CustomModelSerializer):
                     type_counts[type_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_type = [
-            {"value": count, "name": name} for name, count in type_counts.items()
-        ]
-        return bugs_type
+        return [{"value": count, "name": name} for name, count in type_counts.items()]
 
     def get_bugs_status(self, instance):
         status_counts = defaultdict(int)
@@ -224,10 +207,7 @@ class TestReportSerializer(CustomModelSerializer):
                     status_counts[status_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_status = [
-            {"value": count, "name": name} for name, count in status_counts.items()
-        ]
-        return bugs_status
+        return [{"value": count, "name": name} for name, count in status_counts.items()]
 
     def get_bugs_resolved_type(self, instance):
         resolved_type_counts = defaultdict(int)
@@ -245,11 +225,10 @@ class TestReportSerializer(CustomModelSerializer):
                     resolved_type_counts[resolved_type_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_resolved_type = [
+        return [
             {"value": count, "name": name}
             for name, count in resolved_type_counts.items()
         ]
-        return bugs_resolved_type
 
     def get_bugs_module(self, instance):
         module_counts = defaultdict(int)
@@ -262,26 +241,22 @@ class TestReportSerializer(CustomModelSerializer):
                 module_counts[module_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_module = [
-            {"value": count, "name": name} for name, count in module_counts.items()
-        ]
-        return bugs_module
+        return [{"value": count, "name": name} for name, count in module_counts.items()]
 
     def get_bugs_creator(self, instance):
         creator_counts = defaultdict(int)
 
         for testcase in instance.testplan.testcases.iterator():
             bug = Bug.objects.filter(tcs=testcase).last()
-            creator_name = bug.creator.name if bug else None
-            # 如果状态名存在，则增加其计数
-            if creator_name:
-                creator_counts[creator_name] += 1
+            if bug:
+                if bug.creator:
+                    creator_name = bug.creator.name
+                    creator_counts[creator_name] += 1
 
         # 将 defaultdict 转换为普通字典
-        bugs_creator = [
+        return [
             {"value": count, "name": name} for name, count in creator_counts.items()
         ]
-        return bugs_creator
 
     class Meta:
         model = TestReport
