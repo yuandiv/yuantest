@@ -28,6 +28,15 @@ class Job(CoreModel):
         db_constraint=False,
         verbose_name="负责人",
     )
+    testplan = models.ForeignKey(
+        null=True,
+        blank=True,
+        to="tms.TestPlan",
+        related_name="job_set",
+        on_delete=models.DO_NOTHING,
+        db_constraint=False,
+        verbose_name="测试计划",
+    )
     env = models.ForeignKey(
         to="oms.Env",
         related_name="job_set",
@@ -234,14 +243,10 @@ def media_file_name(instance, filename):
 class JobPlugin(CoreModel):
     """任务插件"""
 
-    name = models.CharField(
-        null=True, blank=True, max_length=50, verbose_name="名称"
-    )
+    name = models.CharField(null=True, blank=True, max_length=50, verbose_name="名称")
     file = models.FileField(upload_to=media_file_name)
     size = models.IntegerField(default=0, verbose_name="文件大小")
-    md5sum = models.CharField(
-        blank=True, max_length=36, verbose_name="文件md5"
-    )
+    md5sum = models.CharField(blank=True, max_length=36, verbose_name="文件md5")
 
     def __str__(self) -> str:
         return self.file.url

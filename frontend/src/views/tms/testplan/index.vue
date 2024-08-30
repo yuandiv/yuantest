@@ -129,7 +129,7 @@
       </el-table-column>
       <el-table-column
         label="计划名称"
-        width="300"
+        min-width="300"
         align="center"
         prop="name"
         v-if="columns[0].visible"
@@ -182,37 +182,10 @@
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="缺陷数"
-        width="100"
-        align="center"
-        prop="bugs_count"
-        v-if="columns[5].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="需求覆盖"
-        width="120"
-        align="center"
-        prop="reqs_coverage"
-        v-if="columns[6].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
-        label="缺陷占比"
-        width="120"
-        align="center"
-        prop="bug_rate"
-        v-if="columns[7].visible"
-        sortable
-        :show-overflow-tooltip="true"
-      />
-      <el-table-column
         label="计划开始时间"
         align="center"
         prop="scheduled_start"
-        v-if="columns[8].visible"
+        v-if="columns[5].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -225,7 +198,7 @@
         label="计划结束时间"
         align="center"
         prop="scheduled_end"
-        v-if="columns[9].visible"
+        v-if="columns[6].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -237,8 +210,9 @@
       <el-table-column
         label="状态"
         align="center"
+        witdh="120"
         prop="status"
-        v-if="columns[10].visible"
+        v-if="columns[7].visible"
         sortable
       >
         <template #default="scope">
@@ -247,10 +221,10 @@
       </el-table-column>
       <el-table-column
         label="创建人"
-        width="100"
+        width="120"
         align="center"
         prop="creator_name"
-        v-if="columns[11].visible"
+        v-if="columns[8].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -258,7 +232,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[12].visible"
+        v-if="columns[9].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -365,14 +339,11 @@ const columns = ref([
   { key: 2, label: `所属版本`, visible: true },
   { key: 3, label: `需求数`, visible: true },
   { key: 4, label: `用例数`, visible: true },
-  { key: 5, label: `缺陷数`, visible: true },
-  { key: 6, label: `需求覆盖`, visible: true },
-  { key: 7, label: `缺陷占比`, visible: true },
-  { key: 8, label: `计划开始时间`, visible: true },
-  { key: 9, label: `计划结束时间`, visible: true },
-  { key: 10, label: `状态`, visible: true },
-  { key: 11, label: `创建人`, visible: true },
-  { key: 12, label: `创建时间`, visible: true },
+  { key: 5, label: `计划开始时间`, visible: true },
+  { key: 6, label: `计划结束时间`, visible: true },
+  { key: 7, label: `状态`, visible: true },
+  { key: 8, label: `创建人`, visible: true },
+  { key: 9, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({

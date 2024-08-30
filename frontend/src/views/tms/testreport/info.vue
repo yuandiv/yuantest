@@ -60,81 +60,13 @@
             </div>
           </el-card>
           <br />
-          <!-- 测试范围 -->
-          <el-card>
-            <div class="card-header">
-              <h4><strong>测试范围</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.requirements"
-                  :to="'/pms/requirement-info/index/' + item.id"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.name }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
+          <reqs-card :testplan_set="id" title="测试范围" />
           <br />
-          <!-- 测试缺陷 -->
-          <el-card>
-            <div class="card-header">
-              <h4><strong>测试缺陷</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.bugs"
-                  :to="'/pms/bug-info/index/' + item.id"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.name }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
+          <bugs-card :testplan_set="id" title="测试缺陷" />
           <br />
-          <!-- 测试用例 -->
-          <el-card>
-            <div class="card-header">
-              <h4><strong>测试用例</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.testcases"
-                  :to="'/pms/test-info/index/' + item.id"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.name }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
+          <cases-card :testplan_set="id" title="测试用例" />
           <br />
-          <!-- 遗留缺陷 -->
-          <el-card>
-            <div class="card-header">
-              <h4><strong>遗留缺陷</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.bugs"
-                  :to="'/pms/bug-info/index/' + item.id"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.name }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
+          <bugs-card :testplan_set="id" title="遗留缺陷" />
           <br />
           <!-- 分析统计 -->
           <el-card>
@@ -331,6 +263,9 @@ import {
   getHistory,
 } from "@/api/tms/testreport";
 import AuReport from "./components/AuReport";
+import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
+import CasesCard from "@/views/tms/testcase/components/CasesCard";
+import BugsCard from "@/views/tms/bug/components/BugsCard";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");

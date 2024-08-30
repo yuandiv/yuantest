@@ -4,39 +4,77 @@
       <!-- 模块搜索 -->
       <el-col :span="6" :xs="24">
         <div>
-          <el-input v-model="nodeName" placeholder="请输入过滤条件" clearable prefix-icon="Search" />
+          <el-input
+            v-model="nodeName"
+            placeholder="请输入过滤条件"
+            clearable
+            prefix-icon="Search"
+          />
         </div>
         <div>
-          <el-tree ref="scriptTreeRef" class="tree-border" :data="caseOptions"
-            :props="{ label: 'number', children: 'children' }" :expand-on-click-node="true"
-            :filter-node-method="filterNode" node-key="id" highlight-current default-expand-all empty-text="加载中，请稍候"
-            @node-click="handleNodeClick">
+          <el-tree
+            ref="scriptTreeRef"
+            class="tree-border"
+            :data="caseOptions"
+            :props="{ label: 'number', children: 'children' }"
+            :expand-on-click-node="true"
+            :filter-node-method="filterNode"
+            node-key="id"
+            highlight-current
+            default-expand-all
+            empty-text="加载中，请稍候"
+            @node-click="handleNodeClick"
+          >
             <!-- 添加自定义节点内容 -->
             <template #default="{ node, data }">
               <svg-icon :icon-class="getNodeIconClass(data)" />
-              {{ node.label.toLowerCase() }}
+              <span class="el-tree-node__label">{{
+                node.label.toLowerCase()
+              }}</span>
             </template>
           </el-tree>
         </div>
       </el-col>
       <el-col :span="18" :xs="24">
         <div>
-          <el-button v-if="nodeType === NODE_TYPES.TESTCASE" @click="toggleScriptTemplate">模板</el-button>
-          <el-button v-if="nodeType === NODE_TYPES.ROOT" @click="toggleScriptImport">导入</el-button>
-          <el-button v-if="[NODE_TYPES.ROOT, NODE_TYPES.MODULE].includes(nodeType)"
-            @click="toggleScriptExport">导出</el-button>
+          <el-button
+            v-if="nodeType === NODE_TYPES.TESTCASE"
+            @click="toggleScriptTemplate"
+            >模板</el-button
+          >
+          <el-button
+            v-if="nodeType === NODE_TYPES.ROOT"
+            @click="toggleScriptImport"
+            >导入</el-button
+          >
+          <el-button
+            v-if="[NODE_TYPES.ROOT, NODE_TYPES.MODULE].includes(nodeType)"
+            @click="toggleScriptExport"
+            >导出</el-button
+          >
           <el-button @click="toggleScriptEdit">{{ editButtonText }}</el-button>
           <el-button @click="toggleScriptSave">保存</el-button>
           <span style="float: right">{{ scriptName }}</span>
         </div>
         <div style="margin-top: 5px">
-          <y-code-editor ref="editorRef" v-model="form.script" language="python" :readOnly="readOnly"
-            style="height: 600px" />
+          <y-code-editor
+            ref="editorRef"
+            v-model="form.script"
+            language="python"
+            :readOnly="readOnly"
+            style="height: 600px"
+          />
         </div>
       </el-col>
     </el-row>
-    <import-export :operate="operate" :product="product" :module="module" v-model="openImportExport"
-      :title="titleImportExport" @close="openImportExport = false" />
+    <import-export
+      :operate="operate"
+      :product="product"
+      :module="module"
+      v-model="openImportExport"
+      :title="titleImportExport"
+      @close="openImportExport = false"
+    />
   </div>
 </template>
 

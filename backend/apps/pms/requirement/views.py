@@ -24,6 +24,8 @@ class RequirementViewSet(CustomModelViewSet):
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
     list_serializer_class = ListRequirementSerializer
+    create_serializer_class = CreateUpdateRequirementSerializer
+    update_serializer_class = CreateUpdateRequirementSerializer
     filter_class = RequirementFilter
     import_resources = RequirementResouces
     export_resources = RequirementResouces

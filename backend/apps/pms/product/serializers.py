@@ -8,26 +8,17 @@ from collections import defaultdict
 from apps.sys.models import DictData
 
 
-class ProductSerializer(CustomModelSerializer):
+class ListProductSerializer(CustomModelSerializer):
     """
-    执行日志-序列化器
+    产品列表-序列化器
     """
 
-    owner = UserNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True
-    )
+    owner_name = serializers.CharField(read_only=True, source="owner.name")
     mods_count = serializers.SerializerMethodField()
     vers_count = serializers.SerializerMethodField()
     reqs_count = serializers.SerializerMethodField()
     cases_count = serializers.SerializerMethodField()
     bugs_count = serializers.SerializerMethodField()
-
-    reqs_status = serializers.SerializerMethodField()
-    cases_status = serializers.SerializerMethodField()
-    bugs_status = serializers.SerializerMethodField()
-
-    total_counts = serializers.SerializerMethodField()
-    timed_counts = serializers.SerializerMethodField()
 
     def get_mods_count(self, instance):
         return len(instance.module_set.all())
@@ -43,6 +34,41 @@ class ProductSerializer(CustomModelSerializer):
 
     def get_bugs_count(self, instance):
         return len(instance.bug_set.all())
+
+    class Meta:
+        model = Product
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class CreateUpdateProductSerializer(CustomModelSerializer):
+    """
+    产品创建/更新-序列化器
+    """
+
+    owner = UserNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True
+    )
+
+    class Meta:
+        model = Product
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class ProductSerializer(CustomModelSerializer):
+    """
+    产品详情-序列化器
+    """
+
+    owner_name = serializers.CharField(read_only=True, source="owner.name")
+
+    reqs_status = serializers.SerializerMethodField()
+    cases_status = serializers.SerializerMethodField()
+    bugs_status = serializers.SerializerMethodField()
+
+    total_counts = serializers.SerializerMethodField()
+    timed_counts = serializers.SerializerMethodField()
 
     def get_reqs_status(self, instance):
         status_counts = defaultdict(int)

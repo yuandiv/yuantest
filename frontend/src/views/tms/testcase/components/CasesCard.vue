@@ -27,7 +27,7 @@
 
         <el-table-column
           label="用例编号"
-          width="300"
+          min-width="300"
           align="center"
           prop="number"
           sortable
@@ -44,7 +44,6 @@
         </el-table-column>
         <el-table-column
           label="用例名称"
-          width="100"
           align="center"
           prop="name"
           :show-overflow-tooltip="true"
@@ -89,11 +88,11 @@ const props = defineProps({
     type: String,
     default: "用例信息",
   },
-  testplan: {
+  module: {
     type: String,
     default: undefined,
   },
-  module: {
+  testplan_set: {
     type: String,
     default: undefined,
   },
@@ -108,10 +107,11 @@ const queryParams = reactive({
 
 /** 监控Props变化，并更新查询参数 */
 watch(
-  [() => props.module],
-  ([newModule], [oldModule]) => {
-    if (newModule !== oldModule) {
+  [() => props.module, () => props.testplan_set],
+  ([newModule, newTestPlan], [oldModule, oldTestPlan]) => {
+    if (newModule !== oldModule || newTestPlan !== oldTestPlan) {
       queryParams.module = newModule;
+      queryParams.testplan_set = newTestPlan;
       getList();
     }
   },

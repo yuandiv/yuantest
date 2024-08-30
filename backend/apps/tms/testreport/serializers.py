@@ -36,11 +36,9 @@ class TestReportSerializer(CustomModelSerializer):
 
     reqs_count = serializers.SerializerMethodField()
     cases_count = serializers.SerializerMethodField()
+    bugs_count = serializers.SerializerMethodField()
+    bug_rate = serializers.SerializerMethodField()
     reqs_coverage = serializers.SerializerMethodField()
-
-    requirements = serializers.SerializerMethodField()
-    testcases = serializers.SerializerMethodField()
-    bugs = serializers.SerializerMethodField()
 
     cases_status = serializers.SerializerMethodField()
     cases_type = serializers.SerializerMethodField()
@@ -59,6 +57,27 @@ class TestReportSerializer(CustomModelSerializer):
     def get_cases_count(self, instance):
         return len(instance.testplan.testcases.all())
 
+    def get_bugs_count(self, instance):
+        related_bugs = set()
+        for related_case in instance.testplan.testcases.all():
+            for related_bug in related_case.bug_set.filter(
+                version=instance.testplan.version
+            ):
+                related_bugs.add(related_bug)
+        return len(related_bugs)
+
+    def get_bug_rate(self, instance):
+        related_bugs = set()
+        testcases = instance.testplan.testcases.all()
+        for related_case in instance.testplan.testcases.iterator():
+            for related_bug in related_case.bug_set.filter(
+                version=instance.testplan.version
+            ):
+                related_bugs.add(related_bug)
+        return "{}%".format(
+            len(related_bugs) / len(testcases) * 100 if (len(testcases) > 0) else 0
+        )
+
     def get_reqs_coverage(self, instance):
         total_cases = 0
         requirements = instance.testplan.requirements.all()
@@ -68,28 +87,6 @@ class TestReportSerializer(CustomModelSerializer):
         return "{}%".format(
             total_cases / len(requirements) * 100 if (len(requirements) > 0) else 0
         )
-
-    def get_requirements(self, instance):
-        queryset = instance.testplan.requirements.all()
-        serializer = ListRequirementSerializer(
-            queryset, many=True, request=self.request
-        )
-        return serializer.data
-
-    def get_testcases(self, instance):
-        queryset = instance.testplan.testcases.all()
-        serializer = TestCaseSerializer(queryset, many=True, request=self.request)
-        return serializer.data
-
-    def get_bugs(self, instance):
-        related_bugs = []
-        for related_case in instance.testplan.testcases.iterator():
-            for related_bug in related_case.bug_set.filter(
-                version=instance.testplan.version
-            ):
-                related_bugs.append(related_bug)
-        serializer = BugSerializer(related_bugs, many=True, request=self.request)
-        return serializer.data
 
     def get_cases_status(self, instance):
         status_counts = defaultdict(int)
@@ -143,9 +140,8 @@ class TestReportSerializer(CustomModelSerializer):
             # jobs = Job.objects.filter(testplan=instance.testplan)
             joblog = JobLog.objects.filter(number=testcase.number).last()
             if joblog:
-                executor = joblog.executor
-                if executor:
-                    executor_name = executor.name
+                executor_name = joblog.executor
+                if executor_name:
                     executor_counts[executor_name] += 1
 
         # 将 defaultdict 转换为普通字典

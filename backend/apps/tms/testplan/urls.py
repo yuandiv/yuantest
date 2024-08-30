@@ -2,11 +2,10 @@
 
 from rest_framework import routers
 from django.urls import path
-from apps.tms.testplan.views import *
+from .views import *
 
 router = routers.SimpleRouter()
-router.register(r'', TestPlanViewSet)
+router.register(r"", TestPlanViewSet)
 
-urlpatterns = [
-]
+urlpatterns = []
 urlpatterns += router.urls

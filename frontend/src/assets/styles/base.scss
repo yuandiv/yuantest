@@ -149,6 +149,10 @@ h6 {
     text-overflow: ellipsis; /* 使用省略号表示被截断的文本 */
     max-width: 90%; /* 最大宽度限制，防止文本占满整个节点 */
   }
+  .svg-icon {
+    flex-shrink: 0; /* 防止图标缩小 */
+    margin-right: 2px; /* 保持与文字的间距 */
+  }
 }
 
 .pagination-container .el-pagination {

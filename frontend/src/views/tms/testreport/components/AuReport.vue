@@ -127,6 +127,9 @@ const data = reactive({
       { required: true, message: "测试计划不能为空", trigger: "blur" },
     ],
     owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    participants: [
+      { required: true, message: "参与人不能为空", trigger: "blur" },
+    ],
     description: [{ required: true, message: "总结不能为空", trigger: "blur" }],
   },
 });

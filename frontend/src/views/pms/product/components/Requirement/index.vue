@@ -26,7 +26,8 @@
         >
           <!-- 添加自定义节点内容 -->
           <template #default="{ node, data }">
-            <svg-icon icon-class="requirement" /> {{ node.label }}
+            <svg-icon icon-class="requirement" />
+            <span class="el-tree-node__label">{{ node.label }}</span>
           </template>
         </el-tree>
       </div>

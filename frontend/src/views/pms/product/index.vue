@@ -261,7 +261,7 @@
         label="负责人"
         align="center"
         width="180"
-        prop="owner.label"
+        prop="owner_name"
         v-if="columns[8].visible"
         :show-overflow-tooltip="true"
         sortable

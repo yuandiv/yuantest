@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from core.viewset import CustomModelViewSet
-from apps.tms.models import TestPlan
-from apps.tms.testplan.serializers import *
-from apps.tms.testplan.resources import *
+from .models import TestPlan
+from .serializers import *
+from .resources import *
 
 
 class TestPlanViewSet(CustomModelViewSet):

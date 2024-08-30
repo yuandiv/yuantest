@@ -70,51 +70,9 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <el-card>
-            <div class="card-header">
-              <h4><strong>需求信息</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.requirements"
-                  :to="'/pms/requirement-info/index/' + item.value"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
-
+          <reqs-card :testplan_set="id" title="需求信息" />
           <br />
-          <el-card>
-            <div class="card-header">
-              <h4><strong>用例信息</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <router-link
-                  v-for="(item, index) in form.testcases"
-                  :to="'/pms/requirement-info/index/' + item.value"
-                  class="link-type"
-                >
-                  <span>{{ index + 1 }}.{{ item.label }}</span>
-                  <br />
-                </router-link>
-              </div>
-            </div>
-          </el-card>
-          <br />
-          <el-card>
-            <div class="card-header">
-              <h4><strong>备注信息</strong></h4>
-            </div>
-            <div class="card-body">
-              <div v-html="form.remark"></div>
-            </div>
-          </el-card>
+          <cases-card :testplan_set="id" title="用例信息" />
         </el-col>
 
         <!-- 右侧属性展示 -->
@@ -257,11 +215,13 @@ import AdReqs from "./components/AdReqs";
 import AdCases from "./components/AdCases";
 import { addTestReport } from "@/api/tms/testreport";
 import AuReport from "@/views/tms/testreport/components/AuReport";
+import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
+import CasesCard from "@/views/tms/testcase/components/CasesCard";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
-const id = ref(null);
+const id = proxy.$route.params.id;
 const open = ref(false);
 const title = ref("");
 const loading = ref(false);
@@ -281,7 +241,6 @@ const { form } = toRefs(data);
 /** 获取计划详情 */
 function getInfo() {
   loading.value = true;
-  const id = proxy.$route.params.id;
   getTestPlan(id).then((response) => {
     form.value = response.data;
     loading.value = false;
