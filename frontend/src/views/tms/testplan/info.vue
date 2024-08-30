@@ -262,28 +262,24 @@ function handleBack() {
 
 /** 添加需求操作 */
 function handleAddReqs() {
-  id.value = form.value.id;
   openAdReqs.value = true;
   title.value = "添加需求";
 }
 
 /** 添加用例操作 */
 function handleAddCases() {
-  id.value = form.value.id;
   openAdCases.value = true;
   title.value = "添加用例";
 }
 
 /** 生成报告操作 */
 function handleGenReport() {
-  id.value = form.value.id;
   openAuReport.value = true;
   title.value = "生成报告";
 }
 
 /** 修改操作 */
 function handleEdit() {
-  id.value = form.value.id;
   open.value = true;
   title.value = "修改计划";
 }

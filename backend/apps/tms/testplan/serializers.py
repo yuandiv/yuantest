@@ -36,6 +36,12 @@ class TestPlanSerializer(CustomModelSerializer):
     product = BaseNameWritableRelatedField()
     version = BaseNameWritableRelatedField()
     owner = UserNameWritableRelatedField()
+    requirements = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, many=True
+    )
+    testcases = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, many=True
+    )
 
     class Meta:
         model = TestPlan

@@ -334,7 +334,6 @@ function handleBack() {
 
 /** 修改操作 */
 function handleEdit() {
-  id.value = form.value.id;
   open.value = true;
   title.value = "修改报告";
 }

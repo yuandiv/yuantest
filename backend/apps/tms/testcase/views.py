@@ -3,10 +3,10 @@
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from apps.tms.models import TestCase
-from apps.tms.testcase.serializers import *
-from apps.tms.testcase.resources import *
-from apps.tms.testcase.filters import *
+from .models import TestCase
+from .serializers import *
+from .resources import *
+from .filters import *
 from datetime import datetime
 from .project import load_pytest_project, build_pytest_project
 import os
