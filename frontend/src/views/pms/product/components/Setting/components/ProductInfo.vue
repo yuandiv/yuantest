@@ -16,7 +16,7 @@
             this.selectDictLabel(this.dicts["pms_product_type"], this.form.type)
           }}</el-descriptions-item>
           <el-descriptions-item label="负责人">{{
-            this.form.owner_name
+            this.form.owner.label
           }}</el-descriptions-item>
           <el-descriptions-item label="创建人">{{
             this.form.creator_name

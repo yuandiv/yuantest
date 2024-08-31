@@ -10,7 +10,7 @@ from apps.sys.models import DictData
 
 class ListProductSerializer(CustomModelSerializer):
     """
-    产品列表-序列化器
+    产品管理-列表序列化器
     """
 
     owner_name = serializers.CharField(read_only=True, source="owner.name")
@@ -41,27 +41,14 @@ class ListProductSerializer(CustomModelSerializer):
         read_only_fields = ["id"]
 
 
-class CreateUpdateProductSerializer(CustomModelSerializer):
+class ProductSerializer(CustomModelSerializer):
     """
-    产品创建/更新-序列化器
+    产品管理-查询、新增、编辑序列化器
     """
 
     owner = UserNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True
     )
-
-    class Meta:
-        model = Product
-        fields = "__all__"
-        read_only_fields = ["id"]
-
-
-class ProductSerializer(CustomModelSerializer):
-    """
-    产品详情-序列化器
-    """
-
-    owner_name = serializers.CharField(read_only=True, source="owner.name")
 
     reqs_status = serializers.SerializerMethodField()
     cases_status = serializers.SerializerMethodField()
