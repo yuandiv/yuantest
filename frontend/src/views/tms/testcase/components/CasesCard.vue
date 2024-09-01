@@ -92,7 +92,7 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
-  testplan_set: {
+  testplan: {
     type: String,
     default: undefined,
   },
@@ -107,11 +107,11 @@ const queryParams = reactive({
 
 /** 监控Props变化，并更新查询参数 */
 watch(
-  [() => props.module, () => props.testplan_set],
+  [() => props.module, () => props.testplan],
   ([newModule, newTestPlan], [oldModule, oldTestPlan]) => {
     if (newModule !== oldModule || newTestPlan !== oldTestPlan) {
       queryParams.module = newModule;
-      queryParams.testplan_set = newTestPlan;
+      queryParams.testplan = newTestPlan;
       getList();
     }
   },

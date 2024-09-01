@@ -70,9 +70,9 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <reqs-card :testplan_set="id" title="需求信息" />
+          <reqs-card :testplan="id" title="需求信息" />
           <br />
-          <cases-card :testplan_set="id" title="用例信息" />
+          <cases-card :testplan="id" title="用例信息" />
         </el-col>
 
         <!-- 右侧属性展示 -->

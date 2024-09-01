@@ -119,7 +119,7 @@ const props = defineProps({
     type: String,
     default: undefined,
   },
-  testplan_set: {
+  testplan: {
     type: String,
     default: undefined,
   },
@@ -140,7 +140,7 @@ function computeIndex(index) {
 
 /** 监控Props变化，并更新查询参数 */
 watch(
-  [() => props.module, () => props.version, () => props.testplan_set],
+  [() => props.module, () => props.version, () => props.testplan],
   (
     [newModule, newVersion, newTestPlan],
     [oldModule, oldVersion, oldTestPlan]
@@ -152,7 +152,7 @@ watch(
     ) {
       queryParams.module = newModule;
       queryParams.version = newVersion;
-      queryParams.testplan_set = newTestPlan;
+      queryParams.testplan = newTestPlan;
       getList();
     }
   },
