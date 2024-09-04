@@ -20,5 +20,5 @@ class ProductViewSet(CustomModelViewSet):
     list_serializer_class = ListProductSerializer
     serializer_class = ProductSerializer
     filterset_class = ProductFilterSet
-    import_resources = ProductResouces
-    export_resources = ProductResouces
+    import_resources = ImportProductResources
+    export_resources = ExportProductResources

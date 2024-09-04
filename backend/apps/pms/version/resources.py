@@ -10,7 +10,7 @@ from apps.sys.models import Users
 class VersionResouces(CustomerModelResource):
     product = Field(attribute="product", widget=ForeignKeyWidget(Product, field="name"))
     parent = Field(attribute="parent", widget=ForeignKeyWidget(Version, field="name"))
-    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="name"))
+    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="username"))
 
     class Meta:
         model = Version

@@ -2,7 +2,7 @@
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
-from apps.tms.models import Bug, TestCase
+from apps.tms.models import Bug
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
 from .models import Requirement
 

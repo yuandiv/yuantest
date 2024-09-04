@@ -4,7 +4,7 @@ from core.resources import CustomerModelResource
 from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Product, Module, Requirement
-from apps.pms.module.widget import ModuleForeignKeyWidget
+from apps.pms.module.widgets import ModuleForeignKeyWidget
 from apps.sys.models import Users
 
 
@@ -13,7 +13,7 @@ class RequirementResouces(CustomerModelResource):
     module = Field(
         attribute="module", widget=ModuleForeignKeyWidget(Module, field="name")
     )
-    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="name"))
+    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="username"))
 
     class Meta:
         model = Requirement

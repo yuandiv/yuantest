@@ -9,7 +9,7 @@ from apps.pms.models import Product, Module
 from apps.tms.models import TestCase
 from apps.rms.packet.serializers import PacketField, PacketFieldBindingSerializer
 from apps.rms.protocol.serializers import ProtocolField, ProtocolFieldBindingSerializer
-from apps.tms.testcase.widget import *
+from apps.pms.module.widgets import ModuleForeignKeyWidget
 
 
 class TestCaseImportResouces(CustomerModelResource):
