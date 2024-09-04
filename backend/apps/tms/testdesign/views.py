@@ -3,6 +3,7 @@
 from core.viewset import CustomModelViewSet
 from .models import TestDesign
 from .serializers import *
+from .filters import *
 
 
 class TestDesignViewSet(CustomModelViewSet):
@@ -18,3 +19,4 @@ class TestDesignViewSet(CustomModelViewSet):
     queryset = TestDesign.objects.all()
     serializer_class = TestDesignSerializer
     list_serializer_class = ListTestDesignSerializer
+    filterset_class = TestDesignFilterSet

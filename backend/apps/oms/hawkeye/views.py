@@ -16,8 +16,9 @@ class HawkeyeViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Hawkeye.objects.all()
     serializer_class = HawkeyeSerializer
-    filter_class = HawkeyeFilter
+    filterset_class = HawkeyeFilterSet
     import_resources = HawkeyeResouces
     export_resources = HawkeyeResouces

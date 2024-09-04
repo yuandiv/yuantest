@@ -3,8 +3,9 @@
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from apps.sys.models import WhiteList
-from apps.sys.whitelist.serializers import *
+from .models import *
+from .serializers import *
+from .filters import *
 
 
 class WhiteListViewSet(CustomModelViewSet):
@@ -16,6 +17,7 @@ class WhiteListViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = WhiteList.objects.all()
     serializer_class = WhiteListSerializer
-    # permission_classes = []
+    filterset_class = WhiteListFilterSet

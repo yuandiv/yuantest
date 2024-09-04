@@ -21,15 +21,15 @@ class UserViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Users.objects.exclude(is_superuser=1).all()
     serializer_class = UserSerializer
-    filter_class = UsersFilter
+    filterset_class = UsersFilterSet
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
-    filter_fields = ['name', 'username', 'gender', 'is_active', 'dept', ]
-    search_fields = ['username', 'name', 'gender', 'dept__name', 'role__name']
+    search_fields = ["username", "name", "gender", "dept__name", "role__name"]
 
-    @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
+    @action(methods=["GET"], detail=False, permission_classes=[IsAuthenticated])
     def get_info(self, request):
         """修改当前用户信息"""
         user = request.user
@@ -37,52 +37,55 @@ class UserViewSet(CustomModelViewSet):
             "permissions": ["*:*:*"],
             "roles": ["admin"],
             "user": {
-                'id': user.id,
-                'admin': user.is_superuser,
-                'avatar': user.avatar,
-                'create_time': user.create_time,
-                'delFlag': '0',
-                'email': user.email,
-                'last_login': user.last_login,
-                'username': user.username,
-            }
+                "id": user.id,
+                "admin": user.is_superuser,
+                "avatar": user.avatar,
+                "create_time": user.create_time,
+                "delFlag": "0",
+                "email": user.email,
+                "last_login": user.last_login,
+                "username": user.username,
+            },
         }
-        if (not user.is_superuser):
-            permissions_list = user.roles.values_list('menu__id', flat=True)
-            permissions = Menu.objects.filter(id__in=permissions_list).exclude(
-                perms=None).values_list('perms', flat=True)
-            roles = user.roles.values_list('key', flat=True)
-            data['permissions'] = permissions
-            data['roles'] = roles
-            data['user'] = UserSerializer(user, request=request).data
+        if not user.is_superuser:
+            permissions_list = user.roles.values_list("menu__id", flat=True)
+            permissions = (
+                Menu.objects.filter(id__in=permissions_list)
+                .exclude(perms=None)
+                .values_list("perms", flat=True)
+            )
+            roles = user.roles.values_list("key", flat=True)
+            data["permissions"] = permissions
+            data["roles"] = roles
+            data["user"] = UserSerializer(user, request=request).data
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=['GET'], detail=False, permission_classes=[IsAuthenticated])
+    @action(methods=["GET"], detail=False, permission_classes=[IsAuthenticated])
     def get_profile(self, request):
         """获取当前用户信息"""
         data = UserSerializer(request.user, request=request).data
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=['PUT'], detail=False, permission_classes=[IsAuthenticated])
+    @action(methods=["PUT"], detail=False, permission_classes=[IsAuthenticated])
     def update_profile(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
         return JsonResponse(msg="修改成功")
 
-    @action(methods=['PUT'], detail=False, permission_classes=[])
+    @action(methods=["PUT"], detail=False, permission_classes=[])
     def avatar(self, request, *args, **kwargs):
         """UserProfile上传用户图像"""
         return JsonResponse(msg="上传成功")
 
-    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
     def change_password(self, request, *args, **kwargs):
         """密码修改"""
-        instance = Users.objects.filter(id=kwargs.get('pk')).first()
+        instance = Users.objects.filter(id=kwargs.get("pk")).first()
         data = request.data
-        old_pwd = data.get('oldPassword')
-        new_pwd = data.get('newPassword')
-        new_pwd2 = data.get('newPassword2')
+        old_pwd = data.get("oldPassword")
+        new_pwd = data.get("newPassword")
+        new_pwd2 = data.get("newPassword2")
         if instance:
             if new_pwd != new_pwd2:
                 return JsonResponse(msg="两次密码不匹配")
@@ -95,24 +98,24 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
-    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
     def change_status(self, request, *args, **kwargs):
         """修改状态"""
-        instance = Users.objects.filter(id=kwargs.get('pk')).first()
+        instance = Users.objects.filter(id=kwargs.get("pk")).first()
         if instance:
-            instance.status = request.data['status']
+            instance.status = request.data["status"]
             instance.save()
-            return JsonResponse(data={'status': instance.status}, msg="修改成功")
+            return JsonResponse(data={"status": instance.status}, msg="修改成功")
         else:
             return JsonResponse(msg="修改失败")
 
-    @action(methods=['PUT'], detail=True, permission_classes=[IsAuthenticated])
+    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
     def reset_password(self, request, *args, **kwargs):
         """密码重置"""
-        instance = Users.objects.filter(id=kwargs.get('pk')).first()
+        instance = Users.objects.filter(id=kwargs.get("pk")).first()
         data = request.data
-        new_pwd = data.get('newPassword')
-        new_pwd2 = data.get('newPassword2')
+        new_pwd = data.get("newPassword")
+        new_pwd2 = data.get("newPassword2")
         if instance:
             if new_pwd != new_pwd2:
                 return JsonResponse(msg="两次密码不匹配")
@@ -123,31 +126,30 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def get_related(self, request, *args, **kwargs):
         """通过用户id获取授权角色列表"""
-        user = Users.objects.get(id=request.query_params['userId'])
+        user = Users.objects.get(id=request.query_params["userId"])
         serializer = RoleSerializer(user.roles, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def get_unrelated(self, request, *args, **kwargs):
         """通过用户id获取未授权角色列表"""
-        roles = Role.objects.exclude(
-            user_set=request.query_params['userId'])
+        roles = Role.objects.exclude(user_set=request.query_params["userId"])
         serializer = RoleSerializer(roles, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=['PUT'], detail=False, permission_classes=[])
+    @action(methods=["PUT"], detail=False, permission_classes=[])
     def add_unrelated(self, request, *args, **kwargs):
         """通过用户id为所选角色授权"""
-        user = Users.objects.get(id=request.data.get('userId'))
+        user = Users.objects.get(id=request.data.get("userId"))
         user.roles.add(*request.data.get("roleIds"))
         return JsonResponse(msg="添加授权成功")
 
-    @action(methods=['PUT'], detail=False, permission_classes=[])
+    @action(methods=["PUT"], detail=False, permission_classes=[])
     def remove_related(self, request, *args, **kwargs):
         """通过用户id取消所有授权角色"""
-        user = Users.objects.get(id=request.data.get('userId'))
+        user = Users.objects.get(id=request.data.get("userId"))
         user.roles.remove(*request.data.get("roleIds"))
         return JsonResponse(msg="取消授权成功")

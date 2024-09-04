@@ -4,6 +4,7 @@ from core.viewset import CustomModelViewSet
 from .models import TestPlan
 from .serializers import *
 from .resources import *
+from .filters import *
 
 
 class TestPlanViewSet(CustomModelViewSet):
@@ -19,5 +20,6 @@ class TestPlanViewSet(CustomModelViewSet):
     queryset = TestPlan.objects.all()
     serializer_class = TestPlanSerializer
     list_serializer_class = ListTestPlanSerializer
+    filterset_class = TestPlanFilterSet
     import_resources = TestPlanImportResouces
     export_resources = TestPlanExportResouces

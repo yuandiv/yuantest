@@ -24,7 +24,7 @@ class TestCaseViewSet(CustomModelViewSet):
 
     queryset = TestCase.objects.all()
     serializer_class = TestCaseSerializer
-    filter_class = TestCaseFilter
+    filterset_class = TestCaseFilterSet
     import_resources = TestCaseImportResouces
     export_resources = TestCaseExportResouces
 

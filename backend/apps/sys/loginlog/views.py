@@ -14,6 +14,7 @@ class LoginLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = LoginLog.objects.all()
     serializer_class = LoginLogSerializer
-    filter_class = LoginLogFilter
+    filterset_class = LoginLogFilterSet

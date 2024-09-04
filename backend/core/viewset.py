@@ -23,15 +23,15 @@ class CustomModelViewSet(
     统一标准的返回格式，新增、查询、修改可使用不同序列化器
     (1)ORM性能优化, 尽可能使用values_queryset形式
     (2)xxx_serializer_class 某个方法下使用的序列化器(xxx=create|update|list|retrieve|destroy)
-    (3)filter_fields = '__all__' 默认支持全部model中的字段查询(除json字段外)
+    (3)filterset_fields = '__all__' 默认支持全部model中的字段查询(仅限Django支持的基础字段类型)
     (4)xxxx_resources 导入导出ResourceModule
     """
 
     values_queryset = None
     search_fields = ()
-    filter_fields = "__all__"
     ordering_fields = "__all__"
-    filter_class = None
+    filterset_class = None
+    filterset_fields = "__all__"
     list_serializer_class = None
     create_serializer_class = None
     update_serializer_class = None
@@ -62,8 +62,7 @@ class CustomModelViewSet(
             return action_serializer_class
         return super().get_serializer_class()
 
-        # 通过many=True直接改造原有的API，使其可以批量创建
-
+    # 通过many=True直接改造原有的API，使其可以批量创建
     def get_serializer(self, *args, **kwargs):
         serializer_class = self.get_serializer_class()
         kwargs.setdefault("context", self.get_serializer_context())

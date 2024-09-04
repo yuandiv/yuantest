@@ -23,7 +23,7 @@ class ModuleViewSet(CustomModelViewSet):
     queryset = Module.objects.all()
     serializer_class = ModuleSerializer
     list_serializer_class = ListModuleSerializer
-    filter_class = ModuleFilter
+    filterset_class = ModuleFilterSet
     import_resources = ModuleResouces
     export_resources = ModuleResouces
 

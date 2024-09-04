@@ -17,9 +17,10 @@ class DictTypeViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = DictType.objects.all()
     serializer_class = DictTypeSerializer
-    filter_class = DictTypeFilter
+    filterset_class = DictTypeFilterSet
     update_serializer_class = DictTypeSerializer
 
 
@@ -32,6 +33,7 @@ class DictDataViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = DictData.objects.all()
     serializer_class = DictDataSerializer
-    filter_class = DictDataFilter
+    filterset_class = DictDataFilterSet

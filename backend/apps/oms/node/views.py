@@ -16,8 +16,9 @@ class NodeViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Node.objects.all()
     serializer_class = NodeSerializer
-    filter_class = NodeFilter
+    filterset_class = NodeFilterSet
     import_resources = NodeResouces
     export_resources = NodeResouces

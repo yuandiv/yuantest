@@ -15,6 +15,7 @@ class ConfigViewSet(CustomModelViewSet):
     retrieve:详情
     destroy:删除
     """
+
     queryset = Config.objects.all()
     serializer_class = ConfigSerializer
-    filter_class = ConfigFilter
+    filterset_class = ConfigFilterSet

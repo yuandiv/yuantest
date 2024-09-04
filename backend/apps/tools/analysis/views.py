@@ -19,11 +19,12 @@ class AnalysisJobViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = AnalysisJob.objects.all()
     serializer_class = AnalysisJobSerializer
-    filter_class = AnalysisJobFilter
+    filterset_class = AnalysisJobFilterSet
 
-    @action(methods=['PUT'], detail=False, permission_classes=[])
+    @action(methods=["PUT"], detail=False, permission_classes=[])
     def start(self, request, *args, **kwargs):
         """
         开始执行任务
@@ -35,7 +36,7 @@ class AnalysisJobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
 
-    @action(methods=['PUT'], detail=False, permission_classes=[])
+    @action(methods=["PUT"], detail=False, permission_classes=[])
     def stop(self, request, *args, **kwargs):
         """
         开始执行任务
@@ -57,15 +58,15 @@ class AnalysisFileViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = AnalysisFile.objects.all()
     serializer_class = AnalysisFileSerializer
-    filter_fields = ['name', 'job']
-    permission_classes = []
+    filterset_class = AnalysisFileFilterSet
 
-    @action(methods=['POST'], detail=False, permission_classes=[])
+    @action(methods=["POST"], detail=False, permission_classes=[])
     def download(self, request, pk=None, *args, **kwargs):
-        file_name = request.data.get('url')
-        response = FileResponse(open(file_name, 'rb'))
+        file_name = request.data.get("url")
+        response = FileResponse(open(file_name, "rb"))
         return response
 
 
@@ -78,5 +79,7 @@ class AnalysisInfoViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = AnalysisInfo.objects.all()
     serializer_class = AnalysisInfoSerializer
+    filterset_class = AnalysisInfoFilterSet

@@ -21,7 +21,7 @@ class ProtocolTypeViewSet(CustomModelViewSet):
 
     queryset = ProtocolType.objects.all()
     serializer_class = ProtocolTypeSerializer
-    filter_class = ProtocolTypeFilter
+    filterset_class = ProtocolTypeFilterSet
     import_resources = ProtocolTypeResouces
     export_resources = ProtocolTypeResouces
 
@@ -44,6 +44,6 @@ class ProtocolFieldViewSet(CustomModelViewSet):
 
     queryset = ProtocolField.objects.all()
     serializer_class = ProtocolFieldSerializer
-    filter_class = ProtocolFieldFilter
+    filterset_class = ProtocolFieldFilterSet
     import_resources = ProtocolFieldResouces
     export_resources = ProtocolFieldResouces

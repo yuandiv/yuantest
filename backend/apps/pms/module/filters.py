@@ -3,7 +3,8 @@ from django_filters.filters import *
 from .models import *
 
 
-class ModuleFilter(FilterSet):
+class ModuleFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -11,4 +12,4 @@ class ModuleFilter(FilterSet):
 
     class Meta:
         model = Module
-        fields = ["start_time", "end_time"]
+        fields = ["name", "product", "status", "start_time", "end_time"]

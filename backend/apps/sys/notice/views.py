@@ -3,8 +3,9 @@
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from apps.sys.models import Notice
-from apps.sys.notice.serializers import *
+from .models import *
+from .serializers import *
+from .filters import *
 
 
 class NoticeViewSet(CustomModelViewSet):
@@ -16,5 +17,7 @@ class NoticeViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Notice.objects.all()
     serializer_class = NoticeSerializer
+    filterset_class = NoticeFilterSet

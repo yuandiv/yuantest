@@ -18,8 +18,9 @@ class InterfaceViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Interface.objects.all()
     serializer_class = InterfaceSerializer
-    filter_class = InterfaceFilter
+    filterset_class = InterfaceFilterSet
     import_resources = InterfaceResouces
     export_resources = InterfaceResouces

@@ -6,6 +6,7 @@ from core.response import JsonResponse
 from apps.sys.models import Dept
 from apps.sys.dept.serializers import *
 from utils.tree import list2tree
+from .filters import *
 
 
 class DeptViewSet(CustomModelViewSet):
@@ -17,22 +18,23 @@ class DeptViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Dept.objects.all()
     serializer_class = DeptSerializer
     create_serializer_class = DeptCreateUpdateSerializer
     update_serializer_class = DeptCreateUpdateSerializer
+    filterset_class = DeptFilterSet
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = Dept.objects.all()
-        serializer = DeptTreeSelectSerializer(
-            queryset, many=True, request=request)
+        serializer = DeptTreeSelectSerializer(queryset, many=True, request=request)
         data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def exclude(self, request, *args, **kwargs):
-        queryset = Dept.objects.filter().exclude(id=kwargs.get('pk')).all()
+        queryset = Dept.objects.filter().exclude(id=kwargs.get("pk")).all()
         serializer = DeptSerializer(queryset, many=True, request=request)
         data = serializer.data
         return JsonResponse(data=data, msg="获取成功")

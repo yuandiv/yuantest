@@ -4,7 +4,8 @@ from .models import *
 from apps.tms.models import TestPlan
 
 
-class TestCaseFilter(FilterSet):
+class TestCaseFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -21,4 +22,18 @@ class TestCaseFilter(FilterSet):
 
     class Meta:
         model = TestCase
-        fields = ["start_time", "end_time", "testplan"]
+        fields = [
+            "name",
+            "number",
+            "product",
+            "module",
+            "level",
+            "type",
+            "stage",
+            "isauto",
+            "testplan",
+            "creator",
+            "status",
+            "start_time",
+            "end_time",
+        ]

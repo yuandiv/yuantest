@@ -21,7 +21,7 @@ class PacketTypeViewSet(CustomModelViewSet):
 
     queryset = PacketType.objects.all()
     serializer_class = PacketTypeSerializer
-    filter_class = PacketTypeFilter
+    filterset_class = PacketTypeFilterSet
     import_resources = PacketTypeResouces
     export_resources = PacketTypeResouces
 
@@ -44,6 +44,6 @@ class PacketFieldViewSet(CustomModelViewSet):
 
     queryset = PacketField.objects.all()
     serializer_class = PacketFieldSerializer
-    filter_class = PacketFieldFilter
+    filterset_class = PacketFieldFilterSet
     import_resources = PacketFieldResouces
     export_resources = PacketFieldResouces

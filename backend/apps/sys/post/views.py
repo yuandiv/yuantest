@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from core.viewset import CustomModelViewSet
-from apps.sys.models import Post
-from apps.sys.post.serializers import *
+from .models import Post
+from .serializers import *
+from .filters import *
 
 
 class PostViewSet(CustomModelViewSet):
@@ -14,5 +15,7 @@ class PostViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Post.objects.all()
     serializer_class = PostSerializer
+    filterset_class = PostFilterSet

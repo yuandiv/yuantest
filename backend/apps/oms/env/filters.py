@@ -4,11 +4,11 @@ from .models import *
 
 
 class EnvFilter(FilterSet):
-    start_time = DateFilter(field_name='create_time',
-                            lookup_expr='gte', label='开始日期')
-    end_time = DateFilter(field_name='create_time',
-                          lookup_expr='lt', label='结束日期')
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
         model = Env
-        fields = ['start_time', 'end_time']
+        fields = ["name", "status", "start_time", "end_time"]

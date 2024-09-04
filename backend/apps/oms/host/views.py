@@ -16,8 +16,9 @@ class HostViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Host.objects.all()
     serializer_class = HostSerializer
-    filter_class = HostFilter
+    filterset_class = HostFilterSet
     import_resources = HostResouces
     export_resources = HostResouces

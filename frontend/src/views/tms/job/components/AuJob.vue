@@ -464,7 +464,7 @@ function handleCheckedTreeExpand(value) {
   }
 }
 
-/** 数据分析文件列表查询 */
+/** 任务插件列表查询 */
 function handleJobPlugins() {
   router.push({
     path: "/tms/job-plugin/index",

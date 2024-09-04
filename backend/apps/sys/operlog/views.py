@@ -15,6 +15,7 @@ class OperLogViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = OperLog.objects.all()
     serializer_class = OperLogSerializer
-    filter_class = OperLogFilter
+    filterset_class = OperLogFilterSet

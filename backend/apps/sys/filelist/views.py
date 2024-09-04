@@ -5,6 +5,7 @@ from apps.sys.filelist.serializers import FileSerializer
 from core.viewset import CustomModelViewSet
 from rest_framework.decorators import action
 from django.http import FileResponse
+from .filters import *
 
 
 class FileViewSet(CustomModelViewSet):
@@ -16,13 +17,13 @@ class FileViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = FileList.objects.all()
     serializer_class = FileSerializer
-    filter_fields = ['name', ]
-    permission_classes = []
+    filterset_class = FileListFilterSet
 
-    @action(methods=['POST'], detail=False, permission_classes=[])
+    @action(methods=["POST"], detail=False, permission_classes=[])
     def download(self, request, pk=None, *args, **kwargs):
-        file_name = request.data.get('url')
-        response = FileResponse(open(file_name, 'rb'))
+        file_name = request.data.get("url")
+        response = FileResponse(open(file_name, "rb"))
         return response

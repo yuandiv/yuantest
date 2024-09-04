@@ -3,12 +3,13 @@ from django_filters.filters import *
 from .models import *
 
 
-class InterfaceFilter(FilterSet):
-    start_time = DateFilter(field_name='create_time',
-                            lookup_expr='gte', label='开始日期')
-    end_time = DateFilter(field_name='create_time',
-                          lookup_expr='lt', label='结束日期')
+class InterfaceFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
         model = Interface
-        fields = ['start_time', 'end_time']
+        fields = ["name", "product", "type", "start_time", "end_time"]

@@ -23,7 +23,7 @@ class VersionViewSet(CustomModelViewSet):
     queryset = Version.objects.all()
     serializer_class = VersionSerializer
     list_serializer_class = ListVersionSerializer
-    filter_class = VersionFilter
+    filterset_class = VersionFilterSet
     import_resources = VersionResouces
     export_resources = VersionResouces
 

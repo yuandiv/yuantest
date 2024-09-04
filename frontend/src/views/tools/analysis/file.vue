@@ -1,15 +1,32 @@
 <template>
   <div class="app-container">
     <!-- 对象搜索 -->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form
+      :model="queryParams"
+      ref="queryRef"
+      :inline="true"
+      v-show="showSearch"
+      label-width="68px"
+    >
       <el-form-item label="文件名称" prop="name">
-        <el-input v-model="queryParams.name" placeholder="请输入文件名称" clearable @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.name"
+          placeholder="请输入文件名称"
+          clearable
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
-      <el-form-item label="创建人" prop="status">
-        <y-select v-model="queryParams.creator" placeholder="请选择创建人" :optionsFunc="listUser" />
+      <el-form-item label="创建人" prop="creator">
+        <y-select
+          v-model="queryParams.creator"
+          placeholder="请选择创建人"
+          :optionsFunc="listUser"
+        />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery"
+          >搜索</el-button
+        >
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -17,42 +34,110 @@
     <!-- 对象操作 -->
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Back" @click="handleBack">返回</el-button>
+        <el-button type="primary" plain icon="Back" @click="handleBack"
+          >返回</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="primary" plain icon="Upload" @click="handleUpload"
-          v-hasPermi="['tools:analysis:upload']">上传</el-button>
+        <el-button
+          type="primary"
+          plain
+          icon="Upload"
+          @click="handleUpload"
+          v-hasPermi="['tools:analysis:upload']"
+          >上传</el-button
+        >
       </el-col>
       <el-col :span="1.5">
-        <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-          v-hasPermi="['tools:analysis:delete']">删除</el-button>
+        <el-button
+          type="danger"
+          plain
+          icon="Delete"
+          :disabled="multiple"
+          @click="handleDelete"
+          v-hasPermi="['tools:analysis:delete']"
+          >删除</el-button
+        >
       </el-col>
-      <y-right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns" />
+      <y-right-toolbar
+        v-model:showSearch="showSearch"
+        @queryTable="getList"
+        :columns="columns"
+      />
     </el-row>
 
     <!-- 对象列表 -->
-    <el-table ref="tableRef" v-loading="loading" row-key="id" :data="fileList"
-      @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="50" align="center" reserve-selection />
+    <el-table
+      ref="tableRef"
+      v-loading="loading"
+      row-key="id"
+      :data="fileList"
+      @selection-change="handleSelectionChange"
+    >
+      <el-table-column
+        type="selection"
+        width="50"
+        align="center"
+        reserve-selection
+      />
       <el-table-column label="序号" width="50" align="center" type="index">
         <template #default="scope">
           {{ scope.$index + (queryParams.page - 1) * queryParams.limit + 1 }}
         </template>
       </el-table-column>
-      <el-table-column label="编号" width="300" align="center" prop="id" :show-overflow-tooltip="true"
-        v-if="columns[0].visible" />
-      <el-table-column label="文件名称" align="center" prop="name" :show-overflow-tooltip="true"
-        v-if="columns[1].visible" />
-      <el-table-column label="文件地址" align="center" prop="url" :show-overflow-tooltip="true" v-if="columns[2].visible" />
-      <el-table-column label="文件MD5" align="center" prop="md5sum" :show-overflow-tooltip="true"
-        v-if="columns[3].visible" />
-      <el-table-column label="文件大小" align="center" prop="size" :show-overflow-tooltip="true" v-if="columns[4].visible">
+      <el-table-column
+        label="编号"
+        width="300"
+        align="center"
+        prop="id"
+        :show-overflow-tooltip="true"
+        v-if="columns[0].visible"
+      />
+      <el-table-column
+        label="文件名称"
+        align="center"
+        prop="name"
+        :show-overflow-tooltip="true"
+        v-if="columns[1].visible"
+      />
+      <el-table-column
+        label="文件地址"
+        align="center"
+        prop="url"
+        :show-overflow-tooltip="true"
+        v-if="columns[2].visible"
+      />
+      <el-table-column
+        label="文件MD5"
+        align="center"
+        prop="md5sum"
+        :show-overflow-tooltip="true"
+        v-if="columns[3].visible"
+      />
+      <el-table-column
+        label="文件大小"
+        align="center"
+        prop="size"
+        :show-overflow-tooltip="true"
+        v-if="columns[4].visible"
+      >
         <template #default="scope">
           {{ `${scope.row.size}(字节)` }}
         </template>
       </el-table-column>
-      <el-table-column label="创建人" align="center" prop="creator_name" v-if="columns[5].visible" />
-      <el-table-column label="上传时间" align="center" prop="create_time" width="180" v-if="columns[6].visible">
+      <el-table-column
+        label="创建人"
+        align="center"
+        prop="creator_name"
+        v-if="columns[5].visible"
+      />
+      <el-table-column
+        label="上传时间"
+        align="center"
+        prop="create_time"
+        width="180"
+        v-if="columns[6].visible"
+      >
         <template #default="scope">
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
@@ -60,23 +145,46 @@
       <el-table-column label="操作" fixed="right" with="100" align="center">
         <template #default="scope">
           <el-tooltip content="下载" placement="top">
-            <el-button link type="primary" icon="Download" @click="handleDownLoad(scope.row)"
-              v-hasPermi="['tools:analysis:download']" />
+            <el-button
+              link
+              type="primary"
+              icon="Download"
+              @click="handleDownLoad(scope.row)"
+              v-hasPermi="['tools:analysis:download']"
+            />
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
-            <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)"
-              v-hasPermi="['tools:analysis:delete']" />
+            <el-button
+              link
+              type="primary"
+              icon="Delete"
+              @click="handleDelete(scope.row)"
+              v-hasPermi="['tools:analysis:delete']"
+            />
           </el-tooltip>
         </template>
       </el-table-column>
     </el-table>
 
-    <y-pagination v-show="total > 0" :total="total" v-model:page="queryParams.page" v-model:limit="queryParams.limit"
-      @pagination="getList" />
+    <y-pagination
+      v-show="total > 0"
+      :total="total"
+      v-model:page="queryParams.page"
+      v-model:limit="queryParams.limit"
+      @pagination="getList"
+    />
 
     <!-- 添加或修改岗位对话框 -->
-    <y-file-upload v-model="open" :url="url" :title="title" @submited="submited" @close="open = false"
-      :fileType="'.pcap'" :limit="5" :fileSize="10" />
+    <y-file-upload
+      v-model="open"
+      :url="url"
+      :title="title"
+      @submited="submited"
+      @close="open = false"
+      :fileType="'.pcap'"
+      :limit="5"
+      :fileSize="10"
+    />
   </div>
 </template>
 
@@ -166,14 +274,13 @@ async function handleDelete(row) {
   try {
     if (row.id) {
       await proxy.$modal.confirm(`确认是否删除 "${row.name}" ？`);
-    }
-    else {
+    } else {
       await proxy.$modal.confirm("确认是否删除所有已勾选信息？");
     }
     ids.value = row.id ? [row.id] : ids.value;
     await delAnalysisFile(ids.value);
     proxy.$modal.msgSuccess("删除成功");
-    proxy.$refs.tableRef.clearSelection()
+    proxy.$refs.tableRef.clearSelection();
     getList();
   } catch (error) {
     console.error(error);
@@ -199,5 +306,5 @@ function submited() {
 
 onMounted(() => {
   getList();
-})
+});
 </script>

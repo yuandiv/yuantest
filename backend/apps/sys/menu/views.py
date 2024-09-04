@@ -7,6 +7,7 @@ from apps.sys.models import Menu
 from apps.sys.menu.serializers import *
 from rest_framework.response import Response
 from utils.tree import list2tree
+from .filters import *
 
 
 class MenuViewSet(CustomModelViewSet):
@@ -18,18 +19,17 @@ class MenuViewSet(CustomModelViewSet):
     retrieve:单例
     destroy:删除
     """
+
     queryset = Menu.objects.all()
     serializer_class = MenuSerializer
     create_serializer_class = MenuCreateSerializer
     update_serializer_class = MenuCreateSerializer
-    search_fields = ['name', 'status']
-    filter_fields = ['parent', 'name', 'status', 'visible', 'cache']
+    filterset_class = MenuFilterSet
     extra_filter_backends = []
 
-    @action(methods=['GET'], detail=False, permission_classes=[])
+    @action(methods=["GET"], detail=False, permission_classes=[])
     def treeselect(self, request, *args, **kwargs):
         queryset = Menu.objects.all()
-        serializer = MenuTreeSelectSerializer(
-            queryset, many=True, request=request)
+        serializer = MenuTreeSelectSerializer(queryset, many=True, request=request)
         data = list2tree(serializer.data)
         return JsonResponse(data=data, msg="获取成功")

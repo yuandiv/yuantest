@@ -3,12 +3,26 @@ from django_filters.filters import *
 from .models import *
 
 
-class JobFilter(FilterSet):
-    start_time = DateFilter(field_name='create_time',
-                            lookup_expr='gte', label='开始日期')
-    end_time = DateFilter(field_name='create_time',
-                          lookup_expr='lt', label='结束日期')
+class JobFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
         model = Job
-        fields = ['start_time', 'end_time']
+        fields = [
+            "name",
+            "product",
+            "type",
+            "policy",
+            "env",
+            "level",
+            "testplan",
+            "owner",
+            "creator",
+            "status",
+            "start_time",
+            "end_time",
+        ]

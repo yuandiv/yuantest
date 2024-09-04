@@ -1,43 +1,21 @@
 # -*- coding: utf-8 -*-
 
 # import operator
-from collections import OrderedDict
+
 import re
-
-# from functools import reduce
-
-# import six
+from collections import OrderedDict
+from django.db import models
 from django.db.models import Q, F
-
-# from django.db.models.constants import LOOKUP_SEP
-from django_filters import utils
-
-# from django_filters.filters import *
+from django.db.models.constants import LOOKUP_SEP
+from django_filters.constants import ALL_FIELDS
+from timezone_field import TimeZoneField
 from django_filters.rest_framework import DjangoFilterBackend
 from django_filters.utils import get_model_field
-from rest_framework.filters import BaseFilterBackend, SearchFilter, OrderingFilter
+from django_filters.conf import settings
+from rest_framework.filters import BaseFilterBackend
 
 from apps.sys.models import Dept, WhiteList
 from taggit.managers import TaggableManager
-
-
-def get_dept(dept_id: int, dept_all_list=None, dept_list=None):
-    """
-    递归获取部门的所有下级部门
-    :param dept_id: 需要获取的部门id
-    :param dept_all_list: 所有部门列表
-    :param dept_list: 递归部门list
-    :return:
-    """
-    if not dept_all_list:
-        dept_all_list = Dept.objects.all().values("id", "parent")
-    if dept_list is None:
-        dept_list = [dept_id]
-    for ele in dept_all_list:
-        if ele.get("parent") == dept_id:
-            dept_list.append(ele.get("id"))
-            get_dept(ele.get("id"), dept_all_list, dept_list)
-    return list(set(dept_list))
 
 
 class DataLevelPermissionsFilter(BaseFilterBackend):
@@ -52,6 +30,24 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
     4. 只为仅本人数据权限时只返回过滤本人数据，并且部门为自己本部门(考虑到用户会变部门，只能看当前用户所在的部门数据)
     5. 自定数据权限 获取部门，根据部门过滤
     """
+
+    def get_dept(self, dept_id: int, dept_all_list=None, dept_list=None):
+        """
+        递归获取部门的所有下级部门
+        :param dept_id: 需要获取的部门id
+        :param dept_all_list: 所有部门列表
+        :param dept_list: 递归部门list
+        :return:
+        """
+        if not dept_all_list:
+            dept_all_list = Dept.objects.all().values("id", "parent")
+        if dept_list is None:
+            dept_list = [dept_id]
+        for ele in dept_all_list:
+            if ele.get("parent") == dept_id:
+                dept_list.append(ele.get("id"))
+                self.get_dept(ele.get("id"), dept_all_list, dept_list)
+        return list(set(dept_list))
 
     def filter_queryset(self, request, queryset, view):
         """
@@ -79,10 +75,7 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
                 continue
             else:
                 return queryset
-        """
-        判断是否为超级管理员:
-        如果不是超级管理员,则进入下一步权限判断
-        """
+        # 判断是否为超级管理员，如果不是超级管理员，则进入下一步权限判断
         if request.user.is_superuser == False:
             # 0. 获取用户的部门id，没有部门则返回空
             user_dept_id = getattr(request.user, "dept_id", None)
@@ -133,120 +126,10 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
                     dept_list.append(user_dept_id)
                 elif ele == 1:
                     dept_list.extend(
-                        get_dept(
+                        self.get_dept(
                             user_dept_id,
                         )
                     )
             return queryset.filter(dept_belong_id__in=list(set(dept_list)))
         else:
             return queryset
-
-
-class CustomDjangoFilterBackend(DjangoFilterBackend, SearchFilter, OrderingFilter):
-
-    def get_filterset_class(self, view, queryset=None):
-        """
-        Return the `FilterSet` class used to filter the queryset.
-        """
-        filterset_class = getattr(view, "filterset_class", self.filterset_base)
-        filterset_fields = getattr(view, "filterset_fields", None)
-
-        # TODO: remove assertion in 2.1
-        if filterset_class is None and hasattr(view, "filter_class"):
-            utils.deprecate(
-                "`%s.filter_class` attribute should be renamed `filterset_class`."
-                % view.__class__.__name__
-            )
-            filterset_class = getattr(view, "filter_class", None)
-
-        # TODO: remove assertion in 2.1
-        if filterset_fields is None and hasattr(view, "filter_fields"):
-            utils.deprecate(
-                "`%s.filter_fields` attribute should be renamed `filterset_fields`."
-                % view.__class__.__name__
-            )
-            filterset_fields = getattr(view, "filter_fields", None)
-
-        if filterset_class:
-            filterset_model = filterset_class._meta.model
-
-            # FilterSets do not need to specify a Meta class
-            if filterset_model and queryset is not None:
-                assert issubclass(
-                    queryset.model, filterset_model
-                ), "FilterSet model %s does not match queryset model %s" % (
-                    filterset_model,
-                    queryset.model,
-                )
-
-        class AutoFilterSet(filterset_class):
-            MetaBase = getattr(filterset_class, "Meta", object)
-
-            @classmethod
-            def get_filters(cls):
-                """
-                Get all filters for the filterset. This is the combination of declared and
-                generated filters.
-                """
-
-                # No model specified - skip filter generation
-                if not cls._meta.model:
-                    return cls.declared_filters.copy()
-
-                # Determine the filters that should be included on the filterset.
-                filters = OrderedDict()
-                fields = cls.get_fields()
-                undefined = []
-
-                for field_name, lookups in fields.items():
-                    field = get_model_field(cls._meta.model, field_name)
-                    from django.db import models
-                    from timezone_field import TimeZoneField
-
-                    # skip filter model
-                    if isinstance(
-                        field, (models.JSONField, TimeZoneField, TaggableManager)
-                    ):
-                        continue
-                    # warn if the field doesn't exist.
-                    if field is None:
-                        undefined.append(field_name)
-
-                    for lookup_expr in lookups:
-                        filter_name = cls.get_filter_name(field_name, lookup_expr)
-
-                        # If the filter is explicitly declared on the class, skip generation
-                        if filter_name in cls.declared_filters:
-                            filters[filter_name] = cls.declared_filters[filter_name]
-                            continue
-
-                        if field is not None:
-                            if isinstance(field, models.fields.CharField):
-                                filters[filter_name] = cls.filter_for_field(
-                                    field, field_name, "contains"
-                                )
-                            else:
-                                filters[filter_name] = cls.filter_for_field(
-                                    field, field_name, lookup_expr
-                                )
-
-                # Allow Meta.fields to contain declared filters *only* when a list/tuple
-                if isinstance(cls._meta.fields, (list, tuple)):
-                    undefined = [f for f in undefined if f not in cls.declared_filters]
-
-                if undefined:
-                    raise TypeError(
-                        "'Meta.fields' must not contain non-model field names: %s"
-                        % ", ".join(undefined)
-                    )
-
-                # Add in declared filters. This is necessary since we don't enforce adding
-                # declared filters to the 'Meta.fields' option
-                filters.update(cls.declared_filters)
-                return filters
-
-            class Meta(MetaBase):
-                model = queryset.model
-                fields = filterset_fields
-
-        return AutoFilterSet

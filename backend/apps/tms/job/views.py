@@ -24,7 +24,7 @@ class JobViewSet(CustomModelViewSet):
 
     queryset = Job.objects.all()
     serializer_class = JobSerializer
-    filter_class = JobFilter
+    filterset_class = JobFilterSet
     list_serializer_class = JobListSerializer
 
     @action(methods=["PUT"], detail=False, permission_classes=[])
@@ -326,7 +326,6 @@ class JobPluginViewSet(CustomModelViewSet):
 
     queryset = JobPlugin.objects.all()
     serializer_class = JobPluginSerializer
-    filter_fields = ["name"]
     permission_classes = []
 
     @action(methods=["POST"], detail=False, permission_classes=[])

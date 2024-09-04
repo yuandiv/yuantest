@@ -26,7 +26,7 @@ class RequirementViewSet(CustomModelViewSet):
     list_serializer_class = ListRequirementSerializer
     create_serializer_class = CreateUpdateRequirementSerializer
     update_serializer_class = CreateUpdateRequirementSerializer
-    filter_class = RequirementFilter
+    filterset_class = RequirementFilterSet
     import_resources = RequirementResouces
     export_resources = RequirementResouces
     permission_classes = [RequirementPermission]
