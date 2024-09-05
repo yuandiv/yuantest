@@ -3,6 +3,9 @@ from import_export.fields import Field
 
 
 class CustomerModelResource(resources.ModelResource):
+
+    auto_import_headers = True
+
     def get_export_headers(self, fields=None):
         vnames = {i.name: i.verbose_name for i in self.Meta.model._meta.fields}
         return [

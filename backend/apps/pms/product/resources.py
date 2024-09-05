@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-
+from core.resources import CustomerModelResource
 from import_export.fields import Field
-from import_export.resources import ModelResource
 from import_export.widgets import ForeignKeyWidget
 from apps.sys.models import DictData, Users
 from apps.sys.dict.widgets import DictDataLabelWidget
 from .models import Product
 
 
-class ImportProductResources(ModelResource):
+class ImportProductResources(CustomerModelResource):
+    auto_import_headers = False
+
     name = Field(attribute="name", column_name="产品名称")
     number = Field(attribute="number", column_name="产品编号")
     type = Field(
@@ -33,7 +34,7 @@ class ImportProductResources(ModelResource):
         import_id_fields = ("number",)
 
 
-class ExportProductResources(ModelResource):
+class ExportProductResources(CustomerModelResource):
     name = Field(attribute="name", column_name="产品名称")
     number = Field(attribute="number", column_name="产品编号")
     type = Field(column_name="产品类型")

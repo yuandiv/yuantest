@@ -12,6 +12,16 @@
           <el-button
             type="success"
             plain
+            icon="Refresh"
+            @click="handleRefresh"
+            v-hasPermi="['tms:testdesign:query']"
+            >刷新
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="success"
+            plain
             icon="Coin"
             @click="handleSave"
             v-hasPermi="['tms:testdesign:save']"
@@ -83,6 +93,11 @@ async function getInfo() {
 /** 返回按钮操作 */
 function handleBack() {
   proxy.$router.back();
+}
+
+/** 刷新按钮操作 */
+function handleRefresh() {
+  getInfo();
 }
 
 /** 保存按钮操作 */

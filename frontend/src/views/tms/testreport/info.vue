@@ -60,13 +60,25 @@
             </div>
           </el-card>
           <br />
-          <reqs-card :testplan="form.testplan.value" title="测试范围" />
+          <reqs-card
+            :testplan="form.testplan ? form.testplan.value : null"
+            title="测试范围"
+          />
           <br />
-          <bugs-card :testplan="form.testplan.value" title="测试缺陷" />
+          <bugs-card
+            :testplan="form.testplan ? form.testplan.value : null"
+            title="测试缺陷"
+          />
           <br />
-          <cases-card :testplan="form.testplan.value" title="测试用例" />
+          <cases-card
+            :testplan="form.testplan ? form.testplan.value : null"
+            title="测试用例"
+          />
           <br />
-          <bugs-card :testplan="form.testplan.value" title="遗留缺陷" />
+          <bugs-card
+            :testplan="form.testplan ? form.testplan.value : null"
+            title="遗留缺陷"
+          />
           <br />
           <!-- 分析统计 -->
           <el-card>
@@ -357,7 +369,7 @@ function submited() {
   getInfo();
 }
 
-onMounted(() => {
+onMounted(async () => {
   getInfo();
 });
 </script>

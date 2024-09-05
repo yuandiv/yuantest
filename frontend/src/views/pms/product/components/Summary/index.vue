@@ -46,7 +46,7 @@ const handleTimedChartData = (type) => {
 };
 
 /** 获取报告详情 */
-async function getInfo() {
+const getInfo = async () => {
   try {
     // 获取报告ID
     const id = proxy.$route.params.id;
@@ -59,9 +59,9 @@ async function getInfo() {
     // 处理错误，例如显示错误消息或记录日志
     console.error("Failed to fetch report or history:", error);
   }
-}
+};
 
 onMounted(() => {
-  getInfo();
+  getInfo;
 });
 </script>

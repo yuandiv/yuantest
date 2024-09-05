@@ -6,7 +6,7 @@ from django.db import transaction
 from django.http import HttpResponse
 from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
-from openpyxl.worksheet.table import Table, TableStyleInfo
+from openpyxl.worksheet.table import Table
 from rest_framework.request import Request
 from core.request import get_verbose_name
 from core.response import JsonResponse
@@ -62,14 +62,6 @@ class ImportSerializerMixin:
             column = 10
             ws.append(["序号", *self.import_field_dict.values()])
             tab = Table(displayName="Table1", ref=f"A1:{row}{column}")  # 名称管理器
-            style = TableStyleInfo(
-                name="TableStyleLight11",
-                showFirstColumn=True,
-                showLastColumn=True,
-                showRowStripes=True,
-                showColumnStripes=True,
-            )
-            tab.tableStyleInfo = style
             ws.add_table(tab)
             wb.save(response)
             return response
@@ -85,7 +77,7 @@ class ImportSerializerMixin:
             if self.import_resources
             else resources.modelresource_factory(model=queryset.model)
         )
-        import_resources._meta.skip_unchanged = not override
+        import_resources._meta.skip_unchanged = override
         file_format = Path(import_file.name).suffix.lstrip(".")
         if file_format == "csv":
             dataset.load(
@@ -93,6 +85,8 @@ class ImportSerializerMixin:
             )
         else:
             dataset.load(import_file.read())
+        if import_resources.auto_import_headers:
+            dataset.headers = import_resources().set_import_headers(dataset.headers)
         result = import_resources().import_data(
             dataset, dry_run=True, raise_errors=True
         )
