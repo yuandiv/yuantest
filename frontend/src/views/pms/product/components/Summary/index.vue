@@ -61,7 +61,5 @@ const getInfo = async () => {
   }
 };
 
-onMounted(() => {
-  getInfo;
-});
+onMounted(getInfo);
 </script>
