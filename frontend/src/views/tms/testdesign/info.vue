@@ -50,7 +50,7 @@
           </el-dropdown>
         </el-col>
       </el-row>
-      <div :loading="loading">
+      <div v-loading="loading">
         <y-mind
           ref="designMindRef"
           :params="form.params"
@@ -96,8 +96,8 @@ function handleBack() {
 }
 
 /** 刷新按钮操作 */
-function handleRefresh() {
-  getInfo();
+async function handleRefresh() {
+  await getInfo();
 }
 
 /** 保存按钮操作 */
@@ -123,7 +123,7 @@ function handleCommand(type) {
   proxy.$refs.designMindRef.exportMindMap(type);
 }
 
-onMounted(() => {
-  getInfo();
+onMounted(async () => {
+  await getInfo();
 });
 </script>

@@ -141,9 +141,15 @@
                       :value="form.priority"
                     />
                   </el-descriptions-item>
-                  <el-descriptions-item label="父需求">{{
-                    form.parent
-                  }}</el-descriptions-item>
+                  <el-descriptions-item label="父需求">
+                    <router-link
+                      v-if="form.parent"
+                      :to="'/pms/requirement-info/index/' + form.parent.value"
+                      class="link-type"
+                    >
+                      <span>{{ form.parent.label }}</span>
+                    </router-link>
+                  </el-descriptions-item>
                   <el-descriptions-item label="需求来源">
                     <y-dict-tag
                       :options="pms_req_origin"

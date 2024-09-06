@@ -23,7 +23,7 @@ class TestPlanImportResouces(CustomerModelResource):
 
 class TestPlanExportResouces(CustomerModelResource):
     product = Field(attribute="product", widget=ForeignKeyWidget(Product, field="name"))
-    version = Field(attribute="module", widget=ForeignKeyWidget(Version, field="name"))
+    version = Field(attribute="version", widget=ForeignKeyWidget(Version, field="name"))
 
     class Meta:
         model = TestPlan

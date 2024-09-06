@@ -6,6 +6,7 @@
       :rules="rules"
       size="default"
       label-width="120px"
+      v-loading="loading"
     >
       <el-row>
         <el-col :span="12">
@@ -113,6 +114,8 @@ import { listUser } from "@/api/sys/user";
 const { proxy } = getCurrentInstance();
 const emit = defineEmits(["submited", "close"]);
 
+const loading = ref(false);
+
 const data = reactive({
   form: {},
   queryParams: {
@@ -154,10 +157,12 @@ function changeProductOptions(val) {
 function open() {
   switch (props.operate) {
     case "update":
+      loading.value = true;
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
         queryParams.value.product = form.value.product.value;
         queryParams.value.testplan = form.value.testplan.value;
+        loading.value = false;
       });
       break;
     default:

@@ -131,4 +131,9 @@ async function getList() {
     loading.value = false;
   }
 }
+
+/** Expose方法 */
+defineExpose({
+  getList,
+});
 </script>

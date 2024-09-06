@@ -70,9 +70,9 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <reqs-card :testplan="id" title="需求信息" />
+          <reqs-card ref="reqsCardRef" :testplan="id" title="需求信息" />
           <br />
-          <cases-card :testplan="id" title="用例信息" />
+          <cases-card ref="casesCardRef" :testplan="id" title="用例信息" />
         </el-col>
 
         <!-- 右侧属性展示 -->
@@ -239,15 +239,19 @@ const data = reactive({
 const { form } = toRefs(data);
 
 /** 获取计划详情 */
-function getInfo() {
-  loading.value = true;
-  getTestPlan(id).then((response) => {
+async function getInfo() {
+  loading.value = true; // 开始加载
+  try {
+    const response = await getTestPlan(id);
     form.value = response.data;
-    loading.value = false;
-  });
-  getHistory(id).then((res) => {
-    historys.value = res.data;
-  });
+
+    const historyResponse = await getHistory(id);
+    historys.value = historyResponse.data;
+  } catch (error) {
+    console.error("Failed to fetch data:", error); // 错误处理
+  } finally {
+    loading.value = false; // 确保在最后关闭加载状态
+  }
 }
 
 /** 查询某条历史记录 */
@@ -299,11 +303,40 @@ function handleDelete() {
 }
 
 /** 添加/修改对象后触发事件 */
-function submited() {
-  getInfo();
+async function submited() {
+  try {
+    // 假设 getInfo 是一个异步函数，用于获取或更新数据
+    await getInfo();
+
+    // 使用 Vue 的 nextTick 确保 DOM 更新完成后再执行后续操作
+    await nextTick();
+
+    // 直接调用抽象出的函数，不捕获 getList 的异常，因为 getList 内部已经处理了
+    callGetListIfExists(proxy.$refs.reqsCardRef);
+    callGetListIfExists(proxy.$refs.casesCardRef);
+  } catch (error) {
+    // 处理 submited 函数执行过程中出现的错误，但不包括 getList 的错误
+    console.error(
+      "Error in submited function (excluding getList errors):",
+      error
+    );
+    // 在这里可以添加更多的错误处理逻辑，如通知用户、记录日志等
+  }
 }
 
-onMounted(() => {
-  getInfo();
+/**
+ * 检查 ref 是否存在并且其 getList 是一个函数，如果是，则调用它
+ * 注意：这里不捕获 getList 的异常，因为假设 getList 内部已经处理了
+ * @param {Object} ref - Vue 组件的引用
+ */
+function callGetListIfExists(ref) {
+  if (ref && typeof ref.getList === "function") {
+    // 直接调用 getList，不捕获异常
+    ref.getList();
+  }
+}
+
+onMounted(async () => {
+  await getInfo();
 });
 </script>
