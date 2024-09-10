@@ -65,9 +65,9 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="备注" prop="desc">
+          <el-form-item label="备注" prop="review_remark">
             <el-input
-              v-model="form.remark"
+              v-model="form.review_remark"
               type="textarea"
               :rows="5"
               placeholder="请输入备注信息"

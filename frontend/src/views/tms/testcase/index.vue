@@ -182,7 +182,7 @@
       </el-table-column>
       <el-table-column
         label="用例编号"
-        width="300"
+        min-width="300"
         align="center"
         prop="number"
         v-if="columns[1].visible"
@@ -200,7 +200,7 @@
       </el-table-column>
       <el-table-column
         label="用例名称"
-        width="300"
+        min-width="300"
         align="center"
         prop="name"
         v-if="columns[2].visible"
@@ -209,7 +209,7 @@
       />
       <el-table-column
         label="所属产品"
-        width="120"
+        min-width="200"
         align="center"
         prop="product.label"
         v-if="columns[3].visible"
@@ -436,7 +436,7 @@ const data = reactive({
   queryParams: {
     product: route.query.product,
     module: route.query.module,
-    reqs:route.query.reqs,
+    reqs: route.query.reqs,
     page: 1,
     limit: 10,
   },

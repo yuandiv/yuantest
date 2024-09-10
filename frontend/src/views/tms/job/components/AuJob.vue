@@ -337,13 +337,9 @@ const defaultParams = ref({});
 const data = reactive({
   form: {},
   queryParams: {
-    name: undefined,
     product: undefined,
     protocol: undefined,
     showcase: true,
-    status: undefined,
-    page: 1,
-    limit: 10,
   },
   rules: {
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],

@@ -211,9 +211,6 @@ const data = reactive({
     product: undefined,
     protocol: undefined,
     packet: undefined,
-    name: undefined,
-    type: undefined,
-    status: undefined,
     nopaginate: true,
   },
   rules: {

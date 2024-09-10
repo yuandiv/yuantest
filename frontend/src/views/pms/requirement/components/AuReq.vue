@@ -159,9 +159,9 @@
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
-            <el-input
+            <y-editor
+              editorId="editorReqRemark"
               v-model="form.remark"
-              type="textarea"
               placeholder="请输入备注信息"
             />
           </el-form-item>
@@ -205,7 +205,6 @@ const data = reactive({
     product: undefined,
     module: undefined,
     version: undefined,
-    name: undefined,
   },
   rules: {
     product: [{ required: true, message: "所属产品不能为空", trigger: "blur" }],

@@ -73,6 +73,7 @@ class Requirement(CoreModel):
     desc = models.TextField(verbose_name="需求描述")
     criteria = models.TextField(verbose_name="验收标准")
     status = models.CharField(default="draft", max_length=32, verbose_name="状态")
+    review_remark = models.TextField(null=True, blank=True, verbose_name="评审标准")
 
     class Meta:
         unique_together = (("product", "name"),)

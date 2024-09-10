@@ -119,7 +119,7 @@
             </h4>
           </div>
           <div class="card-body">
-            {{ form.description }}
+            <div v-html="form.description"></div>
           </div>
         </el-card>
         <br />

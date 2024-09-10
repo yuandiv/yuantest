@@ -115,7 +115,6 @@ const data = reactive({
   queryParams: {
     product: undefined,
     version: undefined,
-    name: undefined,
   },
   rules: {
     name: [{ required: true, message: "需求名称不能为空", trigger: "blur" }],

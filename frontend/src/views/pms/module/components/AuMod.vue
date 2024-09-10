@@ -110,7 +110,6 @@ const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
-    nopaginate: true,
   },
   rules: {
     name: [{ required: true, message: "模块名称不能为空", trigger: "blur" }],

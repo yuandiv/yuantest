@@ -16,11 +16,13 @@
         />
       </el-form-item>
       <el-form-item label="模块名称" prop="module">
-        <y-select
+        <y-tree-select
           v-model="queryParams.module"
-          placeholder="请选择模块名称"
-          :optionsFunc="listModule"
-          :optionsParams="queryParams"
+          placeholder="请选择所属模块"
+          :optionsFunc="selectModule"
+          :optionsParams="{
+            product: queryParams.product,
+          }"
         />
       </el-form-item>
       <el-form-item label="需求名称" prop="name">
@@ -473,7 +475,7 @@
 
 <script setup name="ReqList">
 import { listProduct } from "@/api/pms/product";
-import { listModule } from "@/api/pms/module";
+import { treeselect as selectModule } from "@/api/pms/module";
 import {
   listRequirement,
   getRequirement,
@@ -548,8 +550,6 @@ const data = reactive({
   queryParams: {
     product: route.query.product,
     module: route.query.module,
-    name: undefined,
-    status: undefined,
     page: 1,
     limit: 10,
   },

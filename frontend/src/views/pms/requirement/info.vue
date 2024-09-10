@@ -109,7 +109,7 @@
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
-              {{ form.remark }}
+              <div v-html="form.remark"></div>
             </div>
           </el-card>
         </el-col>
