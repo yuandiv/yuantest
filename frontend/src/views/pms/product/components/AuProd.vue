@@ -56,18 +56,22 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="标签" prop="tags">
-            <y-tag :tags="form.tags" :closable="true" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"
               type="textarea"
               placeholder="请输入备注信息"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag
+              :tags="form.tags"
+              :closable="true"
+              @update:tags="handleTagsUpdate"
             />
           </el-form-item>
         </el-col>
@@ -112,6 +116,11 @@ const props = defineProps({
   addMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
+
+/** 更新标签方法 */
+function handleTagsUpdate(data) {
+  form.value.tags = data;
+}
 
 /** 打开对话框事件 */
 function open() {

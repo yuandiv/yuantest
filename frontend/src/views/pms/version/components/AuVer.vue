@@ -80,18 +80,22 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="标签" prop="tags">
-            <y-tag :tags="form.tags" :closable="true" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"
               type="textarea"
               placeholder="请输入备注信息"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag
+              :tags="form.tags"
+              :closable="true"
+              @update:tags="handleTagsUpdate"
             />
           </el-form-item>
         </el-col>
@@ -150,6 +154,11 @@ function handleParentChanged(val) {
     proxy.$modal.msgWarning("不应选择该版本为父版本");
     form.value.parent = undefined;
   }
+}
+
+/** 更新标签方法 */
+function handleTagsUpdate(data) {
+  form.value.tags = data;
 }
 
 /** 打开对话框事件 */

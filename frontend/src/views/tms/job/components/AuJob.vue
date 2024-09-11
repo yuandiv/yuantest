@@ -266,19 +266,23 @@
       </div>
       <el-row>
         <el-col>
-          <el-form-item label="标签" prop="tags">
-            <y-tag :tags="form.tags" :closable="true" />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col>
           <el-form-item label="备注" prop="remark">
             <el-input
               v-model="form.remark"
               type="textarea"
               :rows="5"
               placeholder="请输入备注信息"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag
+              :tags="form.tags"
+              :closable="true"
+              @update:tags="handleTagsUpdate"
             />
           </el-form-item>
         </el-col>
@@ -405,6 +409,12 @@ function submitCronTab(value) {
   form.value.cron = value;
 }
 
+/** 更新标签方法 */
+function handleTagsUpdate(data) {
+  form.value.tags = data;
+}
+
+/** 获取树节点及其选中状态 */
 function getTreeNodes(treeNodes, checkedKeys) {
   treeNodes(queryParams.value).then((response) => {
     caseOptions.value = response.data;

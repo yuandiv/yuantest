@@ -41,6 +41,17 @@
           </el-form-item>
         </el-col>
       </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag
+              :tags="form.tags"
+              :closable="true"
+              @update:tags="handleTagsUpdate"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
@@ -83,6 +94,11 @@ const props = defineProps({
 /** 获取选中的产品对象信息 */
 function changeProductOptions(val) {
   queryParams.value.product = val;
+}
+
+/** 更新标签方法 */
+function handleTagsUpdate(data) {
+  form.value.tags = data;
 }
 
 /** 打开对话框事件 */

@@ -72,13 +72,7 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <el-row>
-        <el-col>
-          <el-form-item label="标签" prop="tags">
-            <y-tag :tags="form.tags" :closable="true" />
-          </el-form-item>
-        </el-col>
-      </el-row>
+
       <el-row>
         <el-col>
           <el-form-item label="备注" prop="remark">
@@ -86,6 +80,17 @@
               editorId="editorPlanRemark"
               v-model="form.remark"
               placeholder="请输入备注信息"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
+          <el-form-item label="标签" prop="tags">
+            <y-tag
+              :tags="form.tags"
+              :closable="true"
+              @update:tags="handleTagsUpdate"
             />
           </el-form-item>
         </el-col>
@@ -147,6 +152,11 @@ function changeVersionOptions(val) {
   queryParams.value.version = val;
 }
 
+/** 更新标签方法 */
+function handleTagsUpdate(data) {
+  form.value.tags = data;
+}
+
 /** 打开对话框事件 */
 function open() {
   switch (props.operate) {
@@ -176,7 +186,6 @@ function submit() {
   proxy.$refs["addRef"].validate((valid) => {
     if (valid) {
       if (form.value.id != undefined) {
-        console.log(form.value);
         props.updateMethod(form.value).then((res) => {
           proxy.$modal.msgSuccess("修改成功");
           submited();
