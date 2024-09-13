@@ -67,13 +67,20 @@ class Requirement(CoreModel):
     origin = models.CharField(max_length=50, default="0", verbose_name="需求来源")
     classify = models.CharField(max_length=50, default="0", verbose_name="需求分类")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级")
-    closed_type = models.CharField(
-        max_length=50, default="0", verbose_name="需求关闭类型"
-    )
     desc = models.TextField(verbose_name="需求描述")
     criteria = models.TextField(verbose_name="验收标准")
     status = models.CharField(default="draft", max_length=32, verbose_name="状态")
-    review_remark = models.TextField(null=True, blank=True, verbose_name="评审标准")
+    closed_type = models.CharField(
+        max_length=50, null=True, blank=True, verbose_name="需求关闭类型"
+    )
+    closed_remark = models.TextField(null=True, blank=True, verbose_name="关闭说明")
+    review_result = models.CharField(
+        max_length=50,
+        null=True,
+        blank=True,
+        verbose_name="评审结果",
+    )
+    review_remark = models.TextField(null=True, blank=True, verbose_name="评审说明")
 
     class Meta:
         unique_together = (("product", "name"),)

@@ -260,7 +260,7 @@
         :show-overflow-tooltip="true"
       />
       <el-table-column
-        label="状态"
+        label="需求状态"
         align="center"
         width="120"
         prop="status"
@@ -272,21 +272,48 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="评审结果"
+        align="center"
+        width="120"
+        prop="review_result"
+        v-if="columns[10].visible"
+        sortable
+      >
+        <template #default="scope">
+          <y-dict-tag
+            :options="pms_req_review"
+            :value="scope.row.review_result"
+          />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="关闭类型"
+        align="center"
+        width="120"
+        prop="closed_type"
+        v-if="columns[11].visible"
+        sortable
+      >
+        <template #default="scope">
+          <y-dict-tag :options="pms_req_close" :value="scope.row.closed_type" />
+        </template>
+      </el-table-column>
+      <el-table-column
         label="负责人"
-        width="180"
+        width="120"
         align="center"
         prop="owner_name"
-        v-if="columns[10].visible"
+        v-if="columns[12].visible"
         sortable
         :show-overflow-tooltip="true"
       />
 
       <el-table-column
         label="创建人"
-        width="180"
+        width="120"
         align="center"
         prop="creator_name"
-        v-if="columns[11].visible"
+        v-if="columns[13].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -294,7 +321,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[12].visible"
+        v-if="columns[14].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -491,13 +518,21 @@ import ReviewerSelect from "./components/ReviewerSelect";
 import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
-  proxy.useDict(
-    "pms_req_status",
-    "sys_priority_level",
-    "pms_req_origin",
-    "pms_req_classify"
-  );
+const {
+  pms_req_status,
+  sys_priority_level,
+  pms_req_origin,
+  pms_req_classify,
+  pms_req_review,
+  pms_req_close,
+} = proxy.useDict(
+  "pms_req_status",
+  "sys_priority_level",
+  "pms_req_origin",
+  "pms_req_classify",
+  "pms_req_review",
+  "pms_req_close"
+);
 
 const route = useRoute();
 
@@ -540,10 +575,12 @@ const columns = ref([
   { key: 6, label: `优先级`, visible: true },
   { key: 7, label: `缺陷数`, visible: true },
   { key: 8, label: `用例数`, visible: true },
-  { key: 9, label: `状态`, visible: true },
-  { key: 10, label: `负责人`, visible: true },
-  { key: 11, label: `创建人`, visible: true },
-  { key: 12, label: `创建时间`, visible: true },
+  { key: 9, label: `需求状态`, visible: true },
+  { key: 10, label: `评审结果`, visible: false },
+  { key: 11, label: `关闭类型`, visible: false },
+  { key: 12, label: `负责人`, visible: true },
+  { key: 13, label: `创建人`, visible: true },
+  { key: 14, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -811,7 +848,10 @@ function handleClose(row) {
 
 function handleActive(row) {
   const oldStatus = row.status;
-  row.status = "activated"; // 将需求状态重置为 “激活”
+  // 激活需求后，将需求状态重置为 “草稿”，并清空已评审信息
+  row.status = "draft";
+  row.review_result = "";
+  row.closed_type = "";
   updateRequirement(row)
     .then((res) => {
       getList();

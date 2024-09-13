@@ -310,13 +310,18 @@ async function submit(value, type) {
   if (!valid) return;
 
   try {
+    // 若选择存储为 "草稿"，则修改需求状态为草稿，否则修改需求状态为 "评审中"
+    form.value.status = type === "save" ? "draft" : "reviewing";
     if (form.value.id != undefined) {
-      form.value.status = "reviewing";
+      // 需求修改后，将状态置为"评审中"，并清空已评审信息
+      form.value.review_result = "";
+      form.value.review_remark = "";
+      form.value.closed_type = "";
+      form.value.closed_remark = "";
       form.value.reviewers = proxy.formatOptions(form.value.reviewers);
       await props.updateMethod(form.value);
       proxy.$modal.msgSuccess("修改成功");
     } else {
-      form.value.status = type === "save" ? "draft" : "reviewing";
       await props.addMethod(form.value);
       proxy.$modal.msgSuccess("新增成功");
     }

@@ -1,10 +1,20 @@
 <template>
-  <el-dialog class="y-dialog" :fullscreen="fullscreen" width="1000px" append-to-body>
+  <el-dialog
+    class="y-dialog"
+    :fullscreen="fullscreen"
+    width="1000px"
+    append-to-body
+    destroy-on-close
+  >
     <template #header>
       <div>
         <slot name="title">
           <div v-if="history" class="y-history-toolbar">
-            <y-history-toolbar :prefix="prefix" :historys="historys" :command="command" />
+            <y-history-toolbar
+              :prefix="prefix"
+              :historys="historys"
+              :command="command"
+            />
             <div class="title">{{ title }}</div>
           </div>
           <div v-else>{{ title }}</div>
@@ -29,27 +39,24 @@
 </template>
 
 <script setup name="YDialog">
-
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(['fullscreenChange'])
+const emit = defineEmits(["fullscreenChange"]);
 
 const fullscreen = ref(false);
 const props = defineProps({
-
   title: { type: String, default: "Dialog" },
   maxhight: { type: String, default: "100px" },
   history: { type: Boolean, default: false },
   prefix: { type: Number, default: 0 },
   historys: { type: Array, default: [] },
   command: { type: Function, default: undefined },
-})
+});
 
 function toggleFullscreen() {
   fullscreen.value = !fullscreen.value;
-  proxy.$emit('fullscreenChange', fullscreen.value);
+  proxy.$emit("fullscreenChange", fullscreen.value);
 }
-
 </script>
 
 <style lang="scss" scoped>

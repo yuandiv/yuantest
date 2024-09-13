@@ -31,7 +31,6 @@
 
 <script setup name="BugClose">
 const { proxy } = getCurrentInstance();
-const { pms_req_close } = proxy.useDict("pms_req_close");
 
 const emit = defineEmits(["submited", "close"]);
 

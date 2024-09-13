@@ -112,6 +112,24 @@
               <div v-html="form.remark"></div>
             </div>
           </el-card>
+          <br />
+          <el-card v-if="form.review_remark">
+            <div class="card-header">
+              <h4><strong>评审说明</strong></h4>
+            </div>
+            <div class="card-body">
+              <div v-html="form.review_remark"></div>
+            </div>
+          </el-card>
+          <br />
+          <el-card v-if="form.closed_type">
+            <div class="card-header">
+              <h4><strong>关闭说明</strong></h4>
+            </div>
+            <div class="card-body">
+              <div v-html="form.closed_type"></div>
+            </div>
+          </el-card>
         </el-col>
 
         <!-- 右侧属性展示 -->
@@ -160,6 +178,18 @@
                     <y-dict-tag
                       :options="pms_req_classify"
                       :value="form.classify"
+                    />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="评审结果">
+                    <y-dict-tag
+                      :options="pms_req_review"
+                      :value="form.review_result"
+                    />
+                  </el-descriptions-item>
+                  <el-descriptions-item label="关闭类型">
+                    <y-dict-tag
+                      :options="pms_req_close"
+                      :value="form.closed_type"
                     />
                   </el-descriptions-item>
                   <el-descriptions-item label="负责人">{{
@@ -299,13 +329,21 @@ import ReqClose from "./components/ReqClose";
 import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
-const { pms_req_status, sys_priority_level, pms_req_origin, pms_req_classify } =
-  proxy.useDict(
-    "pms_req_status",
-    "sys_priority_level",
-    "pms_req_origin",
-    "pms_req_classify"
-  );
+const {
+  pms_req_status,
+  sys_priority_level,
+  pms_req_origin,
+  pms_req_classify,
+  pms_req_review,
+  pms_req_close,
+} = proxy.useDict(
+  "pms_req_status",
+  "sys_priority_level",
+  "pms_req_origin",
+  "pms_req_classify",
+  "pms_req_review",
+  "pms_req_close"
+);
 
 const data = reactive({
   form: {},
@@ -436,11 +474,19 @@ function handleBack() {
 }
 
 function handleActive() {
-  form.value.status = "activated"; // 将需求状态重置为 “激活”
-  updateRequirement(form.value).then((res) => {
-    proxy.$modal.msgSuccess("激活成功");
-    getInfo();
-  });
+  const oldStatus = form.value.status;
+  // 激活需求后，将需求状态重置为 “草稿”，并清空已评审信息
+  form.value.status = "draft";
+  form.value.review_result = "";
+  form.value.closed_type = "";
+  updateRequirement(form.value)
+    .then((res) => {
+      getInfo();
+      proxy.$modal.msgSuccess("激活成功");
+    })
+    .catch((error) => {
+      form.value.status = oldStatus;
+    });
 }
 
 /** 关联用例操作 */
