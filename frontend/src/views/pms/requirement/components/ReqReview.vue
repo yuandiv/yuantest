@@ -126,6 +126,7 @@ function open() {
   props.getMethod(props.id).then((res) => {
     form.value = res.data;
     form.value.rtime = new Date();
+    changeReviewResultOptions(form.value.review_result);
   });
 }
 

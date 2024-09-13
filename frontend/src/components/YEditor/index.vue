@@ -121,17 +121,11 @@ const handleChange = (editor) => {
   emit("update:modelValue", editor.getHtml());
 };
 
+// 模拟 ajax 异步获取内容
 onMounted(() => {
-  watch(
-    () => props.modelValue,
-    (val) => {
-      if (val === null || val === valueHtml.value) return;
-      valueHtml.value = val;
-    },
-    {
-      immediate: true,
-    }
-  );
+  setTimeout(() => {
+    valueHtml.value = props.modelValue;
+  }, 1500);
 });
 
 // 组件销毁时，也及时销毁编辑器，重要！

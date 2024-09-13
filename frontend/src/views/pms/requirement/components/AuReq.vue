@@ -297,6 +297,7 @@ function reset() {
     classify: "0",
     desc: "",
     criteria: "",
+    remark: "",
   };
   proxy.resetForm("addRef");
 }
