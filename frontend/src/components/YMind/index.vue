@@ -86,6 +86,8 @@
 </template>
 
 <script setup>
+const { proxy } = getCurrentInstance();
+
 import MindMap from "simple-mind-map";
 import MiniMap from "simple-mind-map/src/plugins/MiniMap.js";
 import Watermark from "simple-mind-map/src/plugins/Watermark.js";
@@ -211,7 +213,7 @@ const showContextMenu = ref(false);
 const menuPosition = ref({ x: 0, y: 0 });
 // 支持的组织结构
 
-const currentTheme = ref("classic");
+const currentTheme = ref("default");
 const themes = ref([
   { value: "default", label: "默认" },
   { value: "classic", label: "经典" },
@@ -388,7 +390,7 @@ const pasteNode = () => {
 };
 
 /** 导出功能 */
-const exportMindMap = (type) => {
+const onExport = (type) => {
   if (mindMap) {
     mindMap.export(type, true, props.name);
   }
@@ -439,26 +441,88 @@ const changeTheme = (theme) => {
   mindMap.setTheme(theme);
 };
 
-const handleChange = (file) => {
-  ElMessageBox.confirm("是否直接替换当前思维导图?", "警告", {
-    confirmButtonText: "确认",
-    cancelButtonText: "取消",
-    type: "warning",
-  })
-    .then(() => {
-      const { raw } = file;
-      xmind.parseXmindFile(raw).then((data) => {
-        mindMap.setData(data);
-      });
-    })
-    .catch(() => {});
+// 导入文件
+const onInput = (e) => {
+  let file = e.target.files[0];
+  let reg = /\.(smm|xmind|json|xlsx|md)$/;
+  if (!reg.test(file.name)) {
+    proxy.$modal.msgWarning("请选择.smm、.json、.xmind、.xlsx、.md文件！");
+    return;
+  }
+  if (/\.(smm|json)$/.test(file.name)) {
+    handleSmm(file);
+  } else if (/\.xmind$/.test(file.name)) {
+    handleXmind(file);
+  } else if (/\.xlsx$/.test(file.name)) {
+    handleExcel(file);
+  } else if (/\.md$/.test(file.name)) {
+    handleMd(file);
+  }
+  proxy.$modal.msgSuccess("导入成功！");
+};
+
+// 处理.smm、.json文件
+const handleSmm = (file) => {
+  let fileReader = new FileReader();
+  fileReader.readAsText(file);
+  fileReader.onload = (evt) => {
+    try {
+      let data = JSON.parse(evt.target.result);
+      if (typeof data !== "object") {
+        throw new Error("文件内容有误");
+      }
+      setData(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+};
+
+// 处理.xmind文件
+const handleXmind = async (file) => {
+  try {
+    let data = await MindMap.xmind.parseXmindFile(file);
+    setData(data);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// 处理.xlsx文件
+const handleExcel = async (file) => {
+  // 略
+};
+
+// 处理markdown文件
+const handleMd = async (file) => {
+  let fileReader = new FileReader();
+  fileReader.readAsText(file);
+  fileReader.onload = async (evt) => {
+    try {
+      let data = await MindMap.markdown.transformMarkdownTo(evt.target.result);
+      setData(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+};
+
+// 导入数据
+const setData = (data) => {
+  if (data.root) {
+    mindMap.setFullData(data);
+  } else {
+    mindMap.setData(data);
+  }
+  mindMap.view.reset();
 };
 
 defineExpose({
   activeNodes,
   activedPanel,
   getMindData,
-  exportMindMap,
+  onInput,
+  onExport,
 });
 </script>
 <style lang="scss" scoped>

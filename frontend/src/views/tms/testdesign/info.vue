@@ -77,6 +77,7 @@
           </el-button>
           <template #dropdown>
             <el-dropdown-menu>
+              <el-dropdown-item command="smm">SMM</el-dropdown-item>
               <el-dropdown-item command="json">JSON</el-dropdown-item>
               <el-dropdown-item command="png">PNG</el-dropdown-item>
               <el-dropdown-item command="svg">SVG</el-dropdown-item>
@@ -93,7 +94,15 @@
       <y-mind ref="designMindRef" :mindData="form.params" :name="form.name" />
     </div>
     <!-- 导入对话框-->
-    <y-import :upload="upload" fileType=".xmind" @submited="submited" />
+    <el-dialog v-model="showInportDialog" title="导入文件" width="500">
+      <input v-if="showInput" type="file" @input="onInput" />
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="resetInput">重置</el-button>
+          <el-button @click="showInportDialog = false">取消</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -103,16 +112,8 @@ import { getTestDesign, updateTestDesign } from "@/api/tms/testdesign";
 const { proxy } = getCurrentInstance();
 
 const loading = ref(false);
-
-/*** 导入参数 */
-const upload = reactive({
-  // 是否显示弹出层
-  open: false,
-  // 弹出层标题
-  title: "",
-  // 上传的地址
-  url: import.meta.env.VITE_APP_BASE_API + "/tms/testdesign/import/",
-});
+const showInput = ref(true);
+const showInportDialog = ref(false);
 
 const data = reactive({
   form: {},
@@ -181,18 +182,26 @@ async function handleSave() {
 
 /** 导入按钮操作 */
 function handleImport() {
-  upload.title = "设计导入";
-  upload.open = true;
+  showInportDialog.value = true;
+}
+
+/** 选择文件事件 */
+function onInput(e) {
+  proxy.$refs.designMindRef.onInput(e);
+  showInportDialog.value = false;
+}
+
+/** 重置已选择的文件按钮操作 */
+function resetInput() {
+  showInput.value = false;
+  nextTick(() => {
+    showInput.value = true;
+  });
 }
 
 /** 导出按钮操作 */
 function handleCommand(type) {
-  proxy.$refs.designMindRef.exportMindMap(type);
-}
-
-/** 添加/修改对象后触发事件 */
-async function submited() {
-  await getInfo();
+  proxy.$refs.designMindRef.onExport(type);
 }
 
 onMounted(async () => {
