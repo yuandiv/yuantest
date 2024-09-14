@@ -128,7 +128,7 @@
                     />
                   </el-descriptions-item>
                   <el-descriptions-item label="标签">
-                    <y-tag :tags="form.tags" :editable="false" />
+                    <y-tag v-model="form.tags" :editable="false" />
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>

@@ -161,11 +161,7 @@
       <el-row>
         <el-col>
           <el-form-item label="标签" prop="tags">
-            <y-tag
-              :tags="form.tags"
-              :closable="true"
-              @update:tags="handleTagsUpdate"
-            />
+            <y-tag v-model="form.tags" :closable="true" />
           </el-form-item>
         </el-col>
       </el-row>

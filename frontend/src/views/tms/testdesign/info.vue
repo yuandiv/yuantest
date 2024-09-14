@@ -1,63 +1,99 @@
 <template>
-  <div>
-    <div class="app-container">
-      <!--对象操作-->
-      <el-row :gutter="10" class="mb8">
-        <el-col :span="1.5">
-          <el-button type="primary" plain icon="Back" @click="handleBack">
-            返回
+  <div class="app-container">
+    <!--对象操作-->
+    <el-row :gutter="10" class="mb8">
+      <el-col :span="1.5">
+        <el-button type="primary" plain icon="Back" @click="handleBack">
+          返回
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="Refresh"
+          @click="handleRefresh"
+          v-hasPermi="['tms:testdesign:query']"
+          >刷新
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="Cherry"
+          @click="handleIcons"
+          v-hasPermi="['tms:testdesign:query']"
+          >图标
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="Cherry"
+          @click="handleLayout"
+          v-hasPermi="['tms:testdesign:query']"
+          >结构
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="Cherry"
+          @click="handleTheme"
+          v-hasPermi="['tms:testdesign:query']"
+          >主题
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="Coin"
+          @click="handleSave"
+          v-hasPermi="['tms:testdesign:save']"
+          >保存
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="warning"
+          plain
+          icon="Upload"
+          @click="handleImport"
+          v-hasPermi="['tms:testdesign:import']"
+          >导入
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-dropdown
+          @command="handleCommand"
+          v-hasPermi="['tms:testdesign:export']"
+        >
+          <el-button type="warning" plain icon="Download">
+            导出<el-icon class="el-icon--right"><arrow-down /></el-icon>
           </el-button>
-        </el-col>
-        <el-col :span="1.5">
-          <el-button
-            type="success"
-            plain
-            icon="Refresh"
-            @click="handleRefresh"
-            v-hasPermi="['tms:testdesign:query']"
-            >刷新
-          </el-button>
-        </el-col>
-        <el-col :span="1.5">
-          <el-button
-            type="success"
-            plain
-            icon="Coin"
-            @click="handleSave"
-            v-hasPermi="['tms:testdesign:save']"
-            >保存
-          </el-button>
-        </el-col>
-        <el-col :span="1.5">
-          <el-dropdown
-            @command="handleCommand"
-            v-hasPermi="['tms:testdesign:export']"
-          >
-            <el-button type="warning" plain icon="Download">
-              导出<el-icon class="el-icon--right"><arrow-down /></el-icon>
-            </el-button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="json">JSON</el-dropdown-item>
-                <el-dropdown-item command="png">PNG</el-dropdown-item>
-                <el-dropdown-item command="svg">SVG</el-dropdown-item>
-                <el-dropdown-item command="pdf">PDF</el-dropdown-item>
-                <el-dropdown-item command="png">PNG</el-dropdown-item>
-                <el-dropdown-item command="xmind">XMind</el-dropdown-item>
-                <el-dropdown-item command="md">MarkDown</el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </el-col>
-      </el-row>
-      <div v-loading="loading">
-        <y-mind
-          ref="designMindRef"
-          :params="form.params"
-          :filename="form.name"
-        />
-      </div>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="json">JSON</el-dropdown-item>
+              <el-dropdown-item command="png">PNG</el-dropdown-item>
+              <el-dropdown-item command="svg">SVG</el-dropdown-item>
+              <el-dropdown-item command="pdf">PDF</el-dropdown-item>
+              <el-dropdown-item command="png">PNG</el-dropdown-item>
+              <el-dropdown-item command="xmind">XMind</el-dropdown-item>
+              <el-dropdown-item command="md">MarkDown</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+      </el-col>
+    </el-row>
+    <div v-loading="loading">
+      <y-mind ref="designMindRef" :mindData="form.params" :name="form.name" />
     </div>
+    <!-- 导入对话框-->
+    <y-import :upload="upload" fileType=".xmind" @submited="submited" />
   </div>
 </template>
 
@@ -67,6 +103,16 @@ import { getTestDesign, updateTestDesign } from "@/api/tms/testdesign";
 const { proxy } = getCurrentInstance();
 
 const loading = ref(false);
+
+/*** 导入参数 */
+const upload = reactive({
+  // 是否显示弹出层
+  open: false,
+  // 弹出层标题
+  title: "",
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + "/tms/testdesign/import/",
+});
 
 const data = reactive({
   form: {},
@@ -100,6 +146,21 @@ async function handleRefresh() {
   await getInfo();
 }
 
+/** 图标按钮操作 */
+async function handleIcons() {
+  proxy.$refs.designMindRef.activedPanel = "icon";
+}
+
+/** 结构按钮操作 */
+async function handleLayout() {
+  proxy.$refs.designMindRef.activedPanel = "layout";
+}
+
+/** 主题按钮操作 */
+async function handleTheme() {
+  proxy.$refs.designMindRef.activedPanel = "theme";
+}
+
 /** 保存按钮操作 */
 async function handleSave() {
   try {
@@ -118,9 +179,20 @@ async function handleSave() {
   }
 }
 
+/** 导入按钮操作 */
+function handleImport() {
+  upload.title = "设计导入";
+  upload.open = true;
+}
+
 /** 导出按钮操作 */
 function handleCommand(type) {
   proxy.$refs.designMindRef.exportMindMap(type);
+}
+
+/** 添加/修改对象后触发事件 */
+async function submited() {
+  await getInfo();
 }
 
 onMounted(async () => {

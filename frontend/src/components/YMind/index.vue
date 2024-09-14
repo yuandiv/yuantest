@@ -16,6 +16,72 @@
         <li @click="pasteNode">粘贴节点</li>
       </ul>
     </div>
+    <div class="active-panel" v-show="!props.readonly && activedPanel !== ''">
+      <!-- 图标 -->
+      <div class="active-panel-box" v-if="activedPanel === 'icon'">
+        <div class="title">
+          选择图标
+          <span class="close" @click="activedPanel = ''">×</span>
+        </div>
+        <div class="content icon">
+          <div
+            class="icon-group"
+            v-for="group of nodeIconList"
+            :key="group.type"
+          >
+            <div class="group-title">
+              {{ group.name }}
+            </div>
+            <div class="group-content">
+              <span
+                class="icon-item"
+                :class="activeNodes.length === 0 ? 'disabled' : ''"
+                v-for="icon of group.list"
+                :key="icon.name"
+                @click="setIcon(group.type, icon.name)"
+                v-html="icon.icon"
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主题 -->
+      <div class="active-panel-box" v-else-if="activedPanel === 'theme'">
+        <div class="title">
+          选择主题
+          <span class="close" @click="activedPanel = ''">×</span>
+        </div>
+        <div class="content">
+          <li
+            v-for="item of themes"
+            :key="item.value"
+            @click="changeTheme(item.value)"
+          >
+            <img :src="`/src/assets/images/themes/${item.value}.jpg`" />
+            <div>{{ item.label }}</div>
+          </li>
+        </div>
+      </div>
+
+      <!-- 结构 -->
+      <div class="active-panel-box" v-else-if="activedPanel === 'layout'">
+        <div class="title">
+          选择结构
+          <span class="close" @click="activedPanel = ''">×</span>
+        </div>
+        <div class="content">
+          <li
+            v-for="item of layouts"
+            :key="item.value"
+            @click="changeLayout(item.value)"
+          >
+            <img :src="`/src/assets/images/layout/${item.value}.png`" />
+            <div>{{ item.label }}</div>
+          </li>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -37,6 +103,8 @@ import Painter from "simple-mind-map/src/plugins/Painter.js";
 import Scrollbar from "simple-mind-map/src/plugins/Scrollbar.js";
 import Formula from "simple-mind-map/src/plugins/Formula.js";
 import Cooperate from "simple-mind-map/src/plugins/Cooperate.js";
+import { nodeIconList } from "simple-mind-map/src/svg/icons";
+import xmind from "simple-mind-map/src/parse/xmind.js";
 
 // 注册插件
 MindMap.usePlugin(MiniMap)
@@ -56,12 +124,49 @@ MindMap.usePlugin(MiniMap)
   .usePlugin(Formula)
   .usePlugin(Cooperate);
 
+// 主题
+import cactus from "./themes/cactus";
+import classic5 from "./themes/classic5";
+import classic6 from "./themes/classic6";
+import classic7 from "./themes/classic7";
+import dark3 from "./themes/dark3";
+import dark4 from "./themes/dark4";
+import darkNightLceBlade from "./themes/darkNightLceBlade";
+import index from "./themes/index";
+import lemonBubbles from "./themes/lemonBubbles";
+import morandi from "./themes/morandi";
+import neonLamp from "./themes/neonLamp";
+import oreo from "./themes/oreo";
+import rose from "./themes/rose";
+import seaBlueLine from "./themes/seaBlueLine";
+import shallowSea from "./themes/shallowSea";
+
+MindMap.defineTheme("cactus", cactus);
+MindMap.defineTheme("classic5", classic5);
+MindMap.defineTheme("classic6", classic6);
+MindMap.defineTheme("classic7", classic7);
+MindMap.defineTheme("dark3", dark3);
+MindMap.defineTheme("dark4", dark4);
+MindMap.defineTheme("darkNightLceBlade", darkNightLceBlade);
+MindMap.defineTheme("index", index);
+MindMap.defineTheme("lemonBubbles", lemonBubbles);
+MindMap.defineTheme("morandi", morandi);
+MindMap.defineTheme("neonLamp", neonLamp);
+MindMap.defineTheme("oreo", oreo);
+MindMap.defineTheme("rose", rose);
+MindMap.defineTheme("seaBlueLine", seaBlueLine);
+MindMap.defineTheme("shallowSea", shallowSea);
+
 let mindMap = null;
 const mindMapContainerRef = ref();
 
 const props = defineProps({
-  params: Object,
-  filename: { type: String, default: "思维导图" },
+  mindData: { type: Object, default: {} },
+  name: { type: String, default: "思维导图" },
+  readonly: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const rootDefault = ref({
@@ -92,12 +197,80 @@ const rootDefault = ref({
   ],
 });
 
-// 如果点击的节点，那么代表被点击的节点
+// 当前节点
 const currentNode = shallowRef(null);
+// 当前激活节点
+const activeNodes = shallowRef([]);
+// 当前节点图标列表
+const currentIconList = ref([]);
+// 当前激活右侧工具栏
+const activedPanel = ref("");
 // 是否显示菜单
 const showContextMenu = ref(false);
 // 菜单显示的位置
 const menuPosition = ref({ x: 0, y: 0 });
+// 支持的组织结构
+
+const currentTheme = ref("classic");
+const themes = ref([
+  { value: "default", label: "默认" },
+  { value: "classic", label: "经典" },
+  { value: "classic2", label: "经典2" },
+  { value: "classic3", label: "经典3" },
+  { value: "classic4", label: "经典4" },
+  { value: "classic5", label: "经典5" },
+  { value: "classic6", label: "经典6" },
+  { value: "classic7", label: "经典7" },
+  { value: "simpleBlack", label: "简约黑" },
+  { value: "dark", label: "暗色" },
+  { value: "dark2", label: "暗色2" },
+  { value: "dark3", label: "暗色3" },
+  { value: "dark4", label: "暗色4" },
+  { value: "darkNightLceBlade", label: "暗夜兵刃" },
+  { value: "neonLamp", label: "霓虹灯" },
+  { value: "orangeJuice", label: "橙汁" },
+  { value: "blackGold", label: "黑金" },
+  { value: "lateNightOffice", label: "深夜办公室" },
+  { value: "blackHumour", label: "黑色幽默" },
+  { value: "mint", label: "薄荷" },
+  { value: "pinkGrape", label: "粉红葡萄" },
+  { value: "romanticPurple", label: "浪漫紫" },
+  { value: "earthYellow", label: "泥土黄" },
+  { value: "freshGreen", label: "清新绿" },
+  { value: "freshRed", label: "清新红" },
+  { value: "brainImpairedPink", label: "脑残粉" },
+  { value: "blueSky", label: "天空蓝" },
+  { value: "classicBlue", label: "经典蓝" },
+  { value: "classicGreen", label: "经典绿" },
+  { value: "skyGreen", label: "天清绿" },
+  { value: "vitalityOrange", label: "活力橙" },
+  { value: "autumn", label: "秋天" },
+  { value: "avocado", label: "牛油果" },
+  { value: "cactus", label: "仙人掌" },
+  { value: "lemonBubbles", label: "柠檬气泡" },
+  { value: "coffee", label: "咖啡" },
+  { value: "courseGreen", label: "课程绿" },
+  { value: "gold", label: "金色vip" },
+  { value: "greenLeaf", label: "绿叶" },
+  { value: "minions", label: "小黄人" },
+  { value: "morandi", label: "莫兰迪" },
+  { value: "redSpirit", label: "红色精神" },
+  { value: "oreo", label: "奥利奥" },
+  { value: "rose", label: "玫瑰" },
+  { value: "seaBlueLine", label: "海蓝线" },
+  { value: "shallowSea", label: "浅海" },
+]);
+const currentLayout = ref("mindMap");
+const layouts = ref([
+  { value: "mindMap", label: "思维导图" },
+  { value: "logicalStructure", label: "逻辑结构图" },
+  { value: "organizationStructure", label: "组织结构图" },
+  { value: "catalogOrganization", label: "目录组织图" },
+  { value: "timeline", label: "时间轴" },
+  { value: "timeline2", label: "时间轴2" },
+  { value: "fishbone", label: "鱼骨图" },
+  { value: "verticalTimeline", label: "垂直时间轴" },
+]);
 
 function init(data) {
   if (mindMap) {
@@ -106,36 +279,17 @@ function init(data) {
   mindMap = new MindMap({
     el: mindMapContainerRef.value,
     data: data,
-    editable: true, // 开启编辑模式
-    mousewheelAction: "move", // zoom（放大缩小）、move（上下移动）
-    // 当mousewheelAction设为move时，可以通过该属性控制鼠标滚动一下视图移动的步长，单位px
-    mousewheelMoveStep: 100,
-    // 鼠标缩放是否以鼠标当前位置为中心点，否则以画布中心点
-    mouseScaleCenterUseMousePosition: true,
-    // 当mousewheelAction设为zoom时，或者按住Ctrl键时，默认向前滚动是缩小，向后滚动是放大，如果该属性设为true，那么会反过来
-    mousewheelZoomActionReverse: true,
-    // 禁止鼠标滚轮缩放，你仍旧可以使用api进行缩放
-    disableMouseWheelZoom: false,
-    layout: "logicalStructure",
-    // 连线的粗细
-    lineWidth: 1,
-    // 连线的颜色
-    lineColor: "#549688",
-    // 连线样式
-    lineDasharray: "none",
-    // 连线风格，支持三种
-    // 1.曲线（curve）。仅logicalStructure、mindMap、verticalTimeline三种结构支持。
-    // 2.直线（straight）。
-    // 3.直连（direct）。仅logicalStructure、mindMap、organizationStructure、verticalTimeline四种结构支持。
-    lineStyle: "curve",
-    // 曲线连接时，根节点和其他节点的连接线样式保持统一，默认根节点为 ( 型，其他节点为 { 型，设为true后，都为 { 型。仅logicalStructure、mindMap两种结构支持。
-    rootLineKeepSameInCurve: true,
-    // 直线连接(straight)时，连线的圆角大小，设置为0代表没有圆角，仅支持logicalStructure、mindMap、verticalTimeline三种结构
-    lineRadius: 5,
-    // 连线尾部是否显示标记，目前只支持箭头
-    showLineMarker: false,
-    // 概要连线的粗细
-    generalizationLineWidth: 1,
+    theme: currentTheme.value,
+    layout: currentLayout.value,
+    readonly: props.readonly,
+    nodeTextEditZIndex: 1000,
+    nodeNoteTooltipZIndex: 1000,
+    initRootNodePosition: ["center", "center"],
+  });
+
+  // 节点激活事件
+  mindMap.on("node_active", (node, activeNodeList) => {
+    activeNodes.value = activeNodeList;
   });
 
   // 节点右键事件
@@ -152,6 +306,39 @@ function init(data) {
   mindMap.on("draw_click", hide);
   mindMap.on("expand_btn_click", hide);
 }
+
+/** 监听 props.mindData 变化并初始化 */
+watch(
+  () => props.mindData,
+  (newVal, oldVal) => {
+    if (newVal !== oldVal) {
+      if (Reflect.ownKeys(newVal).length === 0) {
+        init(rootDefault.value);
+      } else {
+        init(props.mindData.root);
+      }
+    }
+  },
+  { deep: true }
+);
+
+// 激活节点是否含有根节点
+const hasRoot = computed(() => {
+  return (
+    activeNodes.value.findIndex((node) => {
+      return node.isRoot;
+    }) !== -1
+  );
+});
+
+// 激活节点是否含有概要节点
+const hasGeneralization = computed(() => {
+  return (
+    activeNodes.value.findIndex((node) => {
+      return node.isGeneralization;
+    }) !== -1
+  );
+});
 
 /** 隐藏右侧菜单 */
 const hide = () => {
@@ -203,7 +390,7 @@ const pasteNode = () => {
 /** 导出功能 */
 const exportMindMap = (type) => {
   if (mindMap) {
-    mindMap.export(type, true, props.filename);
+    mindMap.export(type, true, props.name);
   }
 };
 
@@ -214,22 +401,62 @@ const getMindData = () => {
   }
 };
 
-/** 监听 props.params 变化并初始化 */
-watch(
-  () => props.params,
-  (newVal, oldVal) => {
-    if (newVal !== oldVal) {
-      if (Reflect.ownKeys(newVal).length === 0) {
-        init(rootDefault.value);
-      } else {
-        init(props.params.root);
-      }
+const setIcon = (type, name) => {
+  if (activeNodes.value.length === 0) return;
+  let key = type + "_" + name;
+  // 检查当前节点是否存在该图标
+  let index = currentIconList.value.findIndex((item) => {
+    return item === key;
+  });
+  // 存在则删除icon
+  if (index !== -1) {
+    currentIconList.value.splice(index, 1);
+  } else {
+    // 否则判断当前图标是否和要插入的图标是一个组的
+    let typeIndex = currentIconList.value.findIndex((item) => {
+      return item.split("_")[0] === type;
+    });
+    // 是一个组的则进行替换
+    if (typeIndex !== -1) {
+      currentIconList.value.splice(typeIndex, 1, key);
+    } else {
+      // 否则添加icon
+      currentIconList.value.push(key);
     }
-  },
-  { deep: true }
-);
+  }
+  activeNodes.value.forEach((node) => {
+    node.setIcon([...currentIconList.value]);
+  });
+};
+
+const changeLayout = (layout) => {
+  currentLayout.value = layout;
+  mindMap.setLayout(layout);
+};
+
+const changeTheme = (theme) => {
+  currentTheme.value = theme;
+  mindMap.setTheme(theme);
+};
+
+const handleChange = (file) => {
+  ElMessageBox.confirm("是否直接替换当前思维导图?", "警告", {
+    confirmButtonText: "确认",
+    cancelButtonText: "取消",
+    type: "warning",
+  })
+    .then(() => {
+      const { raw } = file;
+      xmind.parseXmindFile(raw).then((data) => {
+        mindMap.setData(data);
+      });
+    })
+    .catch(() => {});
+};
 
 defineExpose({
+  activeNodes,
+  activedPanel,
   getMindData,
   exportMindMap,
 });
@@ -291,5 +518,96 @@ defineExpose({
 
 .context-menu li:hover {
   background-color: #f0f0f0;
+}
+
+$iconSize: 1.4rem;
+
+.active-panel {
+  position: absolute;
+  top: 10rem;
+  right: 5px;
+  bottom: 10rem;
+  width: 16rem;
+  background: white;
+  user-select: none;
+  .active-panel-box {
+    height: 100%;
+    .title {
+      height: 3rem;
+      line-height: 3rem;
+      padding: 0 0.8rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #ccc;
+      .close {
+        float: right;
+        cursor: pointer;
+        font-size: 1.3rem;
+      }
+    }
+    .content {
+      height: calc(100% - 3rem);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 1rem;
+      &.icon {
+        padding-right: 0.5rem;
+      }
+
+      .icon-group {
+        margin-top: 1rem;
+        line-height: 2;
+        &:first-child {
+          margin-top: 0;
+        }
+      }
+      .group-title {
+        font-weight: bold;
+      }
+      .group-content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        .icon-item {
+          width: $iconSize;
+          height: $iconSize;
+          margin-right: 0.4rem;
+          margin-top: 0.4rem;
+          cursor: pointer;
+          &.disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+          }
+          svg {
+            width: $iconSize;
+            height: $iconSize;
+          }
+        }
+      }
+
+      li {
+        list-style: none;
+        text-align: center;
+        margin-top: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        &:first-child {
+          margin-top: 0;
+        }
+        &:hover {
+          cursor: pointer;
+          box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        &.active {
+          border: 1px solid #67c23a;
+          box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        img {
+          width: 100%;
+          height: 8rem;
+        }
+      }
+    }
+  }
 }
 </style>

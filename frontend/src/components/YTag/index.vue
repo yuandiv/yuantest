@@ -26,9 +26,9 @@
 </template>
 
 <script setup name="YTag">
-const emit = defineEmits(["update:tags"]);
+const emit = defineEmits(["update:modelValue"]);
 const props = defineProps({
-  tags: { type: Array, default: () => [] },
+  modelValue: { type: Array, default: () => [] },
   editable: { type: Boolean, default: true },
 });
 
@@ -36,13 +36,6 @@ const inputValue = ref("");
 const inputVisible = ref(false);
 const inputRef = ref();
 const tagColors = ref({});
-/** 创建响应式副本，初始化localTags，为每个标签添加text和color属性 */
-const localTags = ref(
-  props.tags.map((tag) => ({
-    text: tag,
-    color: tagColors.value[tag] || (tagColors.value[tag] = randomType()),
-  }))
-);
 
 /** 随机设置Tag element风格样式 */
 const randomType = () => {
@@ -50,9 +43,17 @@ const randomType = () => {
   return types[Math.floor(Math.random() * types.length)];
 };
 
-/** 监听 props.tags 的变化，以便更新 localTags */
+/** 创建响应式副本，初始化localTags，为每个标签添加text和color属性 */
+const localTags = ref(
+  props.modelValue.map((tag) => ({
+    text: tag,
+    color: tagColors.value[tag] || (tagColors.value[tag] = randomType()),
+  }))
+);
+
+/** 监听 props.modelValue 的变化，以便更新 localTags */
 watch(
-  () => props.tags,
+  () => props.modelValue,
   (newTags) => {
     localTags.value = newTags.map((tag) => ({
       text: tag,
@@ -74,7 +75,7 @@ const handleClose = (text) => {
     localTags.value.splice(index, 1);
     // 向父组件发送纯文本数组
     emit(
-      "update:tags",
+      "update:modelValue",
       localTags.value.map((tag) => tag.text)
     );
     delete tagColors.value[text];
@@ -103,7 +104,7 @@ const handleInputConfirm = () => {
     });
     // 向父组件发送纯文本数组
     emit(
-      "update:tags",
+      "update:modelValue",
       localTags.value.map((tag) => tag.text)
     );
   }

@@ -13,6 +13,8 @@ const props = defineProps({
 
 const emit = defineEmits(["update:modelValue"]);
 
+const loading = ref(false);
+
 // 设置上传的请求头部
 const headers = { Authorization: "Bearer " + getToken(tokenKey.access) };
 
@@ -123,8 +125,10 @@ const handleChange = (editor) => {
 
 // 模拟 ajax 异步获取内容
 onMounted(() => {
+  loading.value = true;
   setTimeout(() => {
     valueHtml.value = props.modelValue;
+    loading.value = false;
   }, 1500);
 });
 
@@ -148,15 +152,17 @@ const customPaste = (editor, event, callback) => {
       :mode="mode"
       style="border-bottom: 1px solid #ccc"
     />
-    <Editor
-      :defaultConfig="editorConfig"
-      :mode="mode"
-      v-model="valueHtml"
-      style="height: 400px; overflow-y: hidden"
-      @onCreated="handleCreated"
-      @onChange="handleChange"
-      @customPaste="customPaste"
-    />
+    <div v-loading="loading">
+      <Editor
+        :defaultConfig="editorConfig"
+        :mode="mode"
+        v-model="valueHtml"
+        style="height: 400px; overflow-y: hidden"
+        @onCreated="handleCreated"
+        @onChange="handleChange"
+        @customPaste="customPaste"
+      />
+    </div>
   </div>
 </template>
 

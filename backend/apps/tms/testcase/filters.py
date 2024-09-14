@@ -27,6 +27,7 @@ class TestCaseFilterSet(FilterSet):
             "number",
             "product",
             "module",
+            "reqs",
             "level",
             "type",
             "stage",
