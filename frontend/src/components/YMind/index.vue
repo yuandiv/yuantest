@@ -171,7 +171,7 @@ const props = defineProps({
   },
 });
 
-const rootDefault = ref({
+const defaultData = ref({
   data: {
     text: "Root Node",
   },
@@ -274,9 +274,15 @@ const layouts = ref([
   { value: "verticalTimeline", label: "垂直时间轴" },
 ]);
 
-function init(data) {
+function init() {
   if (mindMap) {
     mindMap.destroy();
+  }
+  let data = defaultData.value;
+  if (props.mindData.root) {
+    data = props.mindData.root;
+    currentLayout.value = props.mindData.layout;
+    currentTheme.value = props.mindData.theme.template;
   }
   mindMap = new MindMap({
     el: mindMapContainerRef.value,
@@ -314,11 +320,7 @@ watch(
   () => props.mindData,
   (newVal, oldVal) => {
     if (newVal !== oldVal) {
-      if (Reflect.ownKeys(newVal).length === 0) {
-        init(rootDefault.value);
-      } else {
-        init(props.mindData.root);
-      }
+      init();
     }
   },
   { deep: true }
@@ -481,7 +483,7 @@ const handleSmm = (file) => {
 // 处理.xmind文件
 const handleXmind = async (file) => {
   try {
-    let data = await MindMap.xmind.parseXmindFile(file);
+    let data = await xmind.parseXmindFile(file);
     setData(data);
   } catch (error) {
     console.log(error);
