@@ -446,9 +446,9 @@ const changeTheme = (theme) => {
 // 导入文件
 const onInput = (e) => {
   let file = e.target.files[0];
-  let reg = /\.(smm|xmind|json|xlsx|md)$/;
+  let reg = /\.(smm|xmind|json|md)$/;
   if (!reg.test(file.name)) {
-    proxy.$modal.msgWarning("请选择.smm、.json、.xmind、.xlsx、.md文件！");
+    proxy.$modal.msgWarning("请选择.smm、.json、.xmind、.md文件！");
     return;
   }
   if (/\.(smm|json)$/.test(file.name)) {
