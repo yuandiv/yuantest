@@ -31,7 +31,7 @@ class RequirementViewSet(CustomModelViewSet):
     export_resources = RequirementResouces
     permission_classes = [RequirementPermission]
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = RequirementTreeSelectSerializer(

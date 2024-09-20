@@ -21,7 +21,7 @@ class HistoryModelMixin:
     Retrieve a model instance.
     """
 
-    @action(methods=["GET"], detail=True, url_path="history")
+    @action(detail=True, methods=["GET"])
     def history(self, request, *args, **kwargs):
         instance = self.get_object()
         versions = Version.objects.get_for_object(instance).reverse()
@@ -38,7 +38,7 @@ class ImportSerializerMixin:
     import_resources = None
 
     @transaction.atomic  # Django 事务,防止出错
-    @action(methods=["GET", "POST"], detail=False, url_path="import")
+    @action(detail=False, methods=["GET", "POST"], url_path="import")
     def import_data(self, request: Request, *args, **kwargs):
         """
         导入模板
@@ -105,7 +105,7 @@ class ExportSerializerMixin:
 
     export_resources = None
 
-    @action(methods=["POST"], detail=False, url_path="export")
+    @action(detail=False, methods=["POST"], url_path="export")
     def export_data(self, request: Request, *args, **kwargs):
         """
         导出功能

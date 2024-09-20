@@ -412,7 +412,6 @@ CELERYD_MAX_TASKS_PER_CHILD = 100
 # ================================================= #
 # ******************** 其他配置 ******************** #
 # ================================================= #
-DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 API_LOG_ENABLE = True
 API_LOG_METHODS = ["POST", "UPDATE", "DELETE", "PUT"]
 API_MODEL_MAP = {

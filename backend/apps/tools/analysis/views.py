@@ -24,7 +24,7 @@ class AnalysisJobViewSet(CustomModelViewSet):
     serializer_class = AnalysisJobSerializer
     filterset_class = AnalysisJobFilterSet
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def start(self, request, *args, **kwargs):
         """
         开始执行任务
@@ -36,7 +36,7 @@ class AnalysisJobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def stop(self, request, *args, **kwargs):
         """
         开始执行任务
@@ -63,7 +63,7 @@ class AnalysisFileViewSet(CustomModelViewSet):
     serializer_class = AnalysisFileSerializer
     filterset_class = AnalysisFileFilterSet
 
-    @action(methods=["POST"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
         file_name = request.data.get("url")
         response = FileResponse(open(file_name, "rb"))

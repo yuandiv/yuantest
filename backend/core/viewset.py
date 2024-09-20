@@ -125,7 +125,7 @@ class CustomModelViewSet(
         ),
         operation_summary="批量删除",
     )
-    @action(methods=["delete"], detail=False)
+    @action(detail=False, methods=["delete"])
     def multiple_delete(self, request, *args, **kwargs):
         request_data = request.data
         keys = request_data.get("keys", None)

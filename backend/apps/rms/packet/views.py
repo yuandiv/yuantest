@@ -25,7 +25,7 @@ class PacketTypeViewSet(CustomModelViewSet):
     import_resources = PacketTypeResouces
     export_resources = PacketTypeResouces
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = PacketType.objects.all()
         serializer = PacketTreeSelectSerializer(queryset, many=True, request=request)

@@ -25,7 +25,7 @@ class ProtocolTypeViewSet(CustomModelViewSet):
     import_resources = ProtocolTypeResouces
     export_resources = ProtocolTypeResouces
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = ProtocolType.objects.all()
         serializer = ProtocolTreeSelectSerializer(queryset, many=True, request=request)

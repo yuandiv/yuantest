@@ -28,7 +28,7 @@ class TestCaseViewSet(CustomModelViewSet):
     import_resources = TestCaseImportResouces
     export_resources = TestCaseExportResouces
 
-    @action(methods=["GET"], detail=True, url_path="template")
+    @action(detail=True, methods=["GET"])
     def template(self, request, *args, **kwargs):
         py_content = f"""#!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -63,7 +63,7 @@ if __name__ == '__main__':
         )
         return JsonResponse(data=py_content, msg="模板生成成功")
 
-    @action(methods=["POST"], detail=False, url_path="import_script")
+    @action(detail=False, methods=["POST"])
     def import_script(self, request, *args, **kwargs):
         local_path = request.data.get("path")
         product_id = request.data.get("product")
@@ -79,7 +79,7 @@ if __name__ == '__main__':
 
         return JsonResponse(data=[], msg="导入成功")
 
-    @action(methods=["POST"], detail=False, url_path="export_script")
+    @action(detail=False, methods=["POST"])
     def export_script(self, request, *args, **kwargs):
         local_path = request.data.pop("path")
         # 使用字典推导式来转换字典

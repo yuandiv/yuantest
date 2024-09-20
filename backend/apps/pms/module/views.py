@@ -27,7 +27,7 @@ class ModuleViewSet(CustomModelViewSet):
     import_resources = ModuleResouces
     export_resources = ModuleResouces
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def prefix(self, request, *args, **kwargs):
         module = Module.objects.get(id=request.query_params["id"])
         prefix_list = [module.product.number]
@@ -35,7 +35,7 @@ class ModuleViewSet(CustomModelViewSet):
         data = "_".join(prefix_list)
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         serializer = ModuleTreeSelectSerializer(queryset, many=True, request=request)

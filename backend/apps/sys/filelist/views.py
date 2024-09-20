@@ -22,7 +22,7 @@ class FileViewSet(CustomModelViewSet):
     serializer_class = FileSerializer
     filterset_class = FileListFilterSet
 
-    @action(methods=["POST"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
         file_name = request.data.get("url")
         response = FileResponse(open(file_name, "rb"))

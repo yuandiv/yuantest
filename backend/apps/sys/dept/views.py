@@ -25,16 +25,9 @@ class DeptViewSet(CustomModelViewSet):
     update_serializer_class = DeptCreateUpdateSerializer
     filterset_class = DeptFilterSet
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = Dept.objects.all()
         serializer = DeptTreeSelectSerializer(queryset, many=True, request=request)
         data = list2tree(serializer.data)
-        return JsonResponse(data=data, msg="获取成功")
-
-    @action(methods=["GET"], detail=False, permission_classes=[])
-    def exclude(self, request, *args, **kwargs):
-        queryset = Dept.objects.filter().exclude(id=kwargs.get("pk")).all()
-        serializer = DeptSerializer(queryset, many=True, request=request)
-        data = serializer.data
         return JsonResponse(data=data, msg="获取成功")

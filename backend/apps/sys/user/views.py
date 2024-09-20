@@ -29,7 +29,7 @@ class UserViewSet(CustomModelViewSet):
     update_serializer_class = UserUpdateSerializer
     search_fields = ["username", "name", "gender", "dept__name", "role__name"]
 
-    @action(methods=["GET"], detail=False, permission_classes=[IsAuthenticated])
+    @action(detail=False, methods=["GET"], permission_classes=[IsAuthenticated])
     def get_info(self, request):
         """修改当前用户信息"""
         user = request.user
@@ -60,25 +60,25 @@ class UserViewSet(CustomModelViewSet):
             data["user"] = UserSerializer(user, request=request).data
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=["GET"], detail=False, permission_classes=[IsAuthenticated])
+    @action(detail=False, methods=["GET"], permission_classes=[IsAuthenticated])
     def get_profile(self, request):
         """获取当前用户信息"""
         data = UserSerializer(request.user, request=request).data
         return JsonResponse(data=data, msg="获取成功")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[IsAuthenticated])
+    @action(detail=False, methods=["PUT"], permission_classes=[IsAuthenticated])
     def update_profile(self, request):
         """修改当前用户信息"""
         user = request.user
         Users.objects.filter(id=user.id).update(**request.data)
         return JsonResponse(msg="修改成功")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def avatar(self, request, *args, **kwargs):
         """UserProfile上传用户图像"""
         return JsonResponse(msg="上传成功")
 
-    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
+    @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def change_password(self, request, *args, **kwargs):
         """密码修改"""
         instance = Users.objects.filter(id=kwargs.get("pk")).first()
@@ -98,7 +98,7 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
-    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
+    @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def change_status(self, request, *args, **kwargs):
         """修改状态"""
         instance = Users.objects.filter(id=kwargs.get("pk")).first()
@@ -109,7 +109,7 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="修改失败")
 
-    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
+    @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def reset_password(self, request, *args, **kwargs):
         """密码重置"""
         instance = Users.objects.filter(id=kwargs.get("pk")).first()
@@ -126,28 +126,28 @@ class UserViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="未获取到用户")
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def get_related(self, request, *args, **kwargs):
         """通过用户id获取授权角色列表"""
         user = Users.objects.get(id=request.query_params["userId"])
         serializer = RoleSerializer(user.roles, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def get_unrelated(self, request, *args, **kwargs):
         """通过用户id获取未授权角色列表"""
         roles = Role.objects.exclude(user_set=request.query_params["userId"])
         serializer = RoleSerializer(roles, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def add_unrelated(self, request, *args, **kwargs):
         """通过用户id为所选角色授权"""
         user = Users.objects.get(id=request.data.get("userId"))
         user.roles.add(*request.data.get("roleIds"))
         return JsonResponse(msg="添加授权成功")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def remove_related(self, request, *args, **kwargs):
         """通过用户id取消所有授权角色"""
         user = Users.objects.get(id=request.data.get("userId"))

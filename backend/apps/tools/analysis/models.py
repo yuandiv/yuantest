@@ -96,6 +96,6 @@ class AnalysisInfo(models.Model):
 
     class Meta:
         db_table = table_prefix + "tools_analysis_info"
-        verbose_name = "数据包详情"
+        verbose_name = "数据分析结果"
         verbose_name_plural = verbose_name
         ordering = ("index",)

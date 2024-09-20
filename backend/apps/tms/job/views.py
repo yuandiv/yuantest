@@ -27,7 +27,7 @@ class JobViewSet(CustomModelViewSet):
     filterset_class = JobFilterSet
     list_serializer_class = JobListSerializer
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def start(self, request, *args, **kwargs):
         """
         开始执行任务
@@ -39,7 +39,7 @@ class JobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
 
-    @action(methods=["PUT"], detail=True, permission_classes=[])
+    @action(detail=True, methods=["PUT"])
     def retry(self, request, *args, **kwargs):
         """
         开始重试任务
@@ -56,7 +56,7 @@ class JobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def stop(self, request, *args, **kwargs):
         """
         停止执行任务
@@ -68,7 +68,7 @@ class JobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def stop_no_wait(self, request, *args, **kwargs):
         """
         停止执行任务
@@ -94,7 +94,7 @@ class JobExecutionViewSet(CustomModelViewSet):
     queryset = JobExecution.objects.all()
     serializer_class = JobExecutionSerializer
 
-    @action(methods=["GET"], detail=True, url_path="result")
+    @action(detail=True, methods=["GET"])
     def result(self, request, *args, **kwargs):
         try:
             data = {"number": [], "pass": [], "fail": [], "block": [], "norun": []}
@@ -328,7 +328,7 @@ class JobPluginViewSet(CustomModelViewSet):
     serializer_class = JobPluginSerializer
     permission_classes = []
 
-    @action(methods=["POST"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
         file_name = request.data.get("url")
         response = FileResponse(open(file_name, "rb"))

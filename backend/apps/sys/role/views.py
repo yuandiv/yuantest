@@ -25,21 +25,21 @@ class RoleViewSet(CustomModelViewSet):
     create_serializer_class = RoleCreateUpdateSerializer
     update_serializer_class = RoleCreateUpdateSerializer
 
-    @action(methods=["GET"], detail=True, permission_classes=[])
+    @action(detail=True, methods=["GET"])
     def get_menus(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的菜单"""
         queryset = Role.objects.filter(id=kwargs.get("pk"))
         serializer = RoleMenuTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["GET"], detail=True, permission_classes=[])
+    @action(detail=True, methods=["GET"])
     def get_depts(self, request, *args, **kwargs):
         """通过角色id获取该角色用于的部门"""
         queryset = Role.objects.filter(id=kwargs.get("pk"))
         serializer = RoleDeptTreeselectSerializer(queryset, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["PUT"], detail=True, permission_classes=[IsAuthenticated])
+    @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def change_status(self, request, *args, **kwargs):
         """修改状态"""
         instance = Role.objects.filter(id=kwargs.get("pk")).first()
@@ -50,7 +50,7 @@ class RoleViewSet(CustomModelViewSet):
         else:
             return JsonResponse(msg="修改失败")
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def get_related(self, request, *args, **kwargs):
         """通过角色id获取授权用户列表"""
         role = Role.objects.get(id=request.query_params["roleId"])
@@ -58,7 +58,7 @@ class RoleViewSet(CustomModelViewSet):
         serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def get_unrelated(self, request, *args, **kwargs):
         """通过角色id获取未授权用户列表"""
         users = Users.objects.exclude(
@@ -67,14 +67,14 @@ class RoleViewSet(CustomModelViewSet):
         serializer = UserSerializer(users, many=True)
         return JsonResponse(data=serializer.data)
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def add_unrelated(self, request, *args, **kwargs):
         """通过角色id为所选用户授权"""
         role = Role.objects.get(id=request.data.get("roleId"))
         role.user_set.add(*request.data.get("userIds"))
         return JsonResponse(msg="添加授权成功")
 
-    @action(methods=["PUT"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["PUT"])
     def remove_related(self, request, *args, **kwargs):
         """通过角色id取消所有授权用户"""
         role = Role.objects.get(id=request.data.get("roleId"))

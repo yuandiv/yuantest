@@ -178,15 +178,21 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
                     for field_name, lookups in fields.items():
                         field = get_model_field(cls._meta.model, field_name)
 
-                        # 不进行 过滤的model 类
+                        # Field types without filtering.
                         if isinstance(
-                            field, (models.JSONField, TimeZoneField, TaggableManager)
+                            field,
+                            (
+                                models.FileField,
+                                models.JSONField,
+                                TimeZoneField,
+                                TaggableManager,
+                            ),
                         ):
                             continue
                         # warn if the field doesn't exist.
                         if field is None:
                             undefined.append(field_name)
-                        # 更新默认字符串搜索为模糊搜索
+                        # Update default string search to fuzzy search.
                         if (
                             isinstance(field, (models.CharField))
                             and filterset_fields == "__all__"

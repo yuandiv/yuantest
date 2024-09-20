@@ -83,37 +83,18 @@ class Job(CoreModel):
     finished = models.DateTimeField(null=True, blank=True, verbose_name="完成时间")
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志")
 
-    @property
-    def enabled_nodes(self):
-        """
-        返回节点机列表
-        """
-        enabled_nodes = []
-        nodes = self.nodes.all()
-        for node in nodes:
-            if node.enable == "0":
-                enabled_nodes.append(
-                    {
-                        "address": node.address,
-                        "os": node.os,
-                        "username": node.username,
-                        "password": node.password,
-                    }
-                )
-        return enabled_nodes
-
     def __str__(self) -> str:
         return self.name
 
     class Meta:
         db_table = table_prefix + "tms_job"
-        verbose_name = "任务管理"
+        verbose_name = "执行任务管理"
         verbose_name_plural = verbose_name
         ordering = ("-create_time",)
 
 
 class JobExecutionManager(models.Manager):
-    def delete_old_job_executions(self, max_age: int):
+    def delete_old_job_execution(self, max_age: int):
         """
         Delete old job executions from the database.
 
@@ -146,13 +127,11 @@ class JobExecution(CoreModel):
         return f"{self.id}: job '{self.job_id}' ({self.status})"
 
     class Meta:
-        db_table = table_prefix + "tms_job_executions"
-        verbose_name = "执行管理"
+        db_table = table_prefix + "tms_job_execution"
+        verbose_name = "执行记录管理"
         ordering = ("-run_time",)
         constraints = [
-            UniqueConstraint(
-                fields=["job_id", "run_time"], name="unique_job_executions"
-            )
+            UniqueConstraint(fields=["job_id", "run_time"], name="unique_job_execution")
         ]
 
 
@@ -229,7 +208,7 @@ class JobLog(CoreModel):
 
     class Meta:
         db_table = table_prefix + "tms_joblog"
-        verbose_name = "执行日志"
+        verbose_name = "执行结果管理"
         verbose_name_plural = verbose_name
         ordering = ("create_time",)
 

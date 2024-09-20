@@ -27,7 +27,7 @@ class MenuViewSet(CustomModelViewSet):
     filterset_class = MenuFilterSet
     extra_filter_backends = []
 
-    @action(methods=["GET"], detail=False, permission_classes=[])
+    @action(detail=False, methods=["GET"])
     def treeselect(self, request, *args, **kwargs):
         queryset = Menu.objects.all()
         serializer = MenuTreeSelectSerializer(queryset, many=True, request=request)
