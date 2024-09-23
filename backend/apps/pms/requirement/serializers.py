@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
-from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
+from core.relations import (
+    BaseNameWritableRelatedField,
+    BaseCaseNameWritableRelatedField,
+    UserNameWritableRelatedField,
+)
 from apps.tms.models import Bug
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
 from .models import Requirement
@@ -82,7 +86,7 @@ class RequirementSerializer(CustomModelSerializer):
         required=False, allow_empty=True, allow_null=True
     )
     reviewers = UserNameWritableRelatedField(many=True)
-    testcase_set = BaseNameWritableRelatedField(
+    testcase_set = BaseCaseNameWritableRelatedField(
         many=True, required=False, allow_empty=True, allow_null=True
     )
     bugs = serializers.SerializerMethodField()

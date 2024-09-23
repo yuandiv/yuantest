@@ -59,11 +59,6 @@
             <el-input v-model="form.number" placeholder="请输入主机型号" />
           </el-form-item>
         </el-col>
-        <el-col :span="12">
-          <el-form-item label="是否启用" prop="enable">
-            <y-radio v-model="form.enable" :options="sys_enable_disable" />
-          </el-form-item>
-        </el-col>
       </el-row>
       <el-row>
         <el-col :span="24">

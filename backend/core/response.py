@@ -24,7 +24,12 @@ class JsonResponse(Response):
         exception=False,
         content_type=None,
     ):
-        data = {"code": code, "data": data, "msg": msg, "total": len(data)}
+        data = {
+            "code": code,
+            "data": data,
+            "msg": msg,
+            "total": len(data) if isinstance(data, list) else 1,
+        }
         if paginate:
             data["msg"] = msg
             data["page"] = page

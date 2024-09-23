@@ -27,7 +27,7 @@ class HostViewSet(CustomModelViewSet):
     export_resources = HostResouces
 
     # 自定义action: 申请主机
-    @action(detail=False, methods=["post"])
+    @action(detail=False, methods=["GET"])
     def achieve(self, request, *args, **kwargs):
         try:
             filters = {
@@ -47,12 +47,13 @@ class HostViewSet(CustomModelViewSet):
             return JsonResponse(
                 msg=f"Host {host.name} has been successfully allocated.",
                 status=status.HTTP_200_OK,
+                data=HostSerializer(host, many=False, request=request).data,
             )
         except ValueError as e:
             return JsonResponse(msg=str(e), status=status.HTTP_400_BAD_REQUEST)
 
     # 自定义action: 释放主机
-    @action(detail=True, methods=["post"])
+    @action(detail=True, methods=["GET"])
     def release(self, request, pk=None, *args, **kwargs):
         try:
             released_host = HostManager.release_host(pk)

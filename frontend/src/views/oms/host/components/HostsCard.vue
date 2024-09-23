@@ -43,7 +43,7 @@
           <el-table-column label="状态" align="center" prop="status" sortable>
             <template #default="scope">
               <y-dict-tag
-                :options="sys_enable_disable"
+                :options="oms_host_status"
                 :value="scope.row.status"
               />
             </template>
@@ -68,9 +68,9 @@
 import { listHost } from "@/api/oms/host";
 
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable, oms_host_type } = proxy.useDict(
-  "sys_enable_disable",
-  "oms_host_type"
+const { oms_host_type, oms_host_status } = proxy.useDict(
+  "oms_host_type",
+  "oms_host_status"
 );
 
 const total = ref(0);
