@@ -50,3 +50,11 @@ export function delHost(id) {
     method: 'delete'
   })
 }
+
+// 释放占用主机
+export function releaseHost(id) {
+  return request({
+    url: `/oms/host/${id}/release/`,
+    method: 'get'
+  })
+}

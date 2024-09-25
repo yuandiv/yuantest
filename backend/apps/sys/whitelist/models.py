@@ -5,19 +5,8 @@ from core.models import CoreModel, table_prefix
 
 
 class WhiteList(CoreModel):
-    url = models.CharField(max_length=200, verbose_name="url")
-    METHOD_CHOICES = (
-        (0, "GET"),
-        (1, "POST"),
-        (2, "PUT"),
-        (3, "DELETE"),
-    )
-    method = models.IntegerField(
-        null=True, blank=True, default=0, verbose_name="接口请求方法"
-    )
-    enable_datasource = models.BooleanField(
-        blank=True, default=True, verbose_name="激活数据权限"
-    )
+    url = models.CharField(max_length=200, verbose_name="请求地址")
+    method = models.CharField(default="GET", verbose_name="接口方法")
 
     class Meta:
         db_table = table_prefix + "system_whitelist"

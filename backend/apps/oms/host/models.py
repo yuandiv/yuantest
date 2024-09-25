@@ -3,6 +3,7 @@
 from django.db import models, transaction
 from core.models import CoreModel, table_prefix
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from apps.sys.dict.models import DictData
 
 """测试主机对象"""
 
@@ -56,8 +57,11 @@ class HostManager:
             with transaction.atomic():
                 host = Host.objects.select_for_update().get(id=host_id)
                 if host.status == new_status:
+                    new_status_label = DictData.objects.get(
+                        type="oms_host_status", value=new_status
+                    ).label
                     raise ValidationError(
-                        f"The host is already in the desired state: {new_status}"
+                        f"The host is already in the desired state: {new_status_label}"
                     )
                 host.status = new_status
                 host.save()
@@ -76,7 +80,7 @@ class HostManager:
             with transaction.atomic():
                 host = Host.objects.select_for_update().filter(**filters).first()
                 if not host:
-                    raise ValueError("No available hosts that match the criteria.")
+                    raise ValueError("No available hosts that match the queryset.")
                 return HostManager.set_host_status(host.id, "1")
         except Host.DoesNotExist:
             raise ValueError("Failed to fetch any hosts for allocation.")

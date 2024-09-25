@@ -204,6 +204,17 @@
 
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
+          <el-tooltip content="释放" placement="top">
+            <el-button
+              link
+              type="primary"
+              icon="Refresh"
+              @click="handleRelease(scope.row)"
+              v-hasPermi="['oms:host:release']"
+              :disabled="scope.row.status !== '1'"
+            >
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button
               link
@@ -263,6 +274,7 @@ import {
   delHost,
   addHost,
   updateHost,
+  releaseHost,
 } from "@/api/oms/host";
 import AuHost from "./components/AuHost";
 
@@ -362,6 +374,13 @@ function handleEdit(row) {
   operate.value = "update";
   open.value = true;
   title.value = "修改主机";
+}
+
+/** 释放按钮操作 */
+async function handleRelease(row) {
+  await releaseHost(row.id);
+  getList();
+  proxy.$modal.msgSuccess("释放成功");
 }
 
 /** 导入按钮操作 */
