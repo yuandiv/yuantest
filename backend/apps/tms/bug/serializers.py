@@ -4,6 +4,7 @@ from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 from apps.pms.models import Requirement
+from apps.sys.models import DictData
 from .models import Bug
 
 
@@ -48,7 +49,14 @@ class BugTreeSelectSerializer(CustomModelSerializer):
     缺陷管理-树型菜单序列化器
     """
 
+    name = serializers.SerializerMethodField(read_only=True)
     type = serializers.SerializerMethodField(read_only=True)
+
+    def get_name(self, instance):
+        status_lable = DictData.objects.get(
+            type="tms_bug_status", value=instance.status
+        ).label
+        return f"【{status_lable}】{instance.name}"
 
     def get_type(self, instance):
         return instance._meta.object_name

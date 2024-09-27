@@ -9,6 +9,7 @@ from core.relations import (
 from apps.tms.models import Bug
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
 from .models import Requirement
+from apps.sys.models import DictData
 
 
 class ListRequirementSerializer(CustomModelSerializer):
@@ -110,6 +111,14 @@ class RequirementBugSerializer(CustomModelSerializer):
     产品需求-关联缺陷序列化器
     """
 
+    number = serializers.SerializerMethodField(read_only=True)
+
+    def get_number(self, instance):
+        gravity_lable = DictData.objects.get(
+            type="sys_gravity_level", value=instance.gravity
+        ).label
+        return f"【{gravity_lable}】 {instance.number}"
+
     class Meta:
         model = Bug
         fields = ("id", "number")
@@ -120,8 +129,15 @@ class RequirementTreeSelectSerializer(CustomModelSerializer):
     产品需求-树型菜单序列化器
     """
 
+    name = serializers.SerializerMethodField(read_only=True)
     type = serializers.SerializerMethodField(read_only=True)
     children = serializers.SerializerMethodField(read_only=True)
+
+    def get_name(self, instance):
+        priority_lable = DictData.objects.get(
+            type="sys_priority_level", value=instance.priority
+        ).label
+        return f"【{priority_lable}】{instance.name}"
 
     def get_type(self, instance):
         return instance._meta.object_name

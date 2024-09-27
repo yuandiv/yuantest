@@ -35,8 +35,8 @@ class BaseNameWritableRelatedField(WritableRelatedField):
 
 class BaseCaseNameWritableRelatedField(WritableRelatedField):
     def to_representation(self, value):
-        level = DictData.objects.get(type="tms_tc_level", value=value.level).label
-        return {"value": str(value.id), "label": f"【{level} {value.name}】"}
+        level_label = DictData.objects.get(type="tms_tc_level", value=value.level).label
+        return {"value": str(value.id), "label": f"【{level_label}】 {value.name}"}
 
 
 class UserNameWritableRelatedField(WritableRelatedField):
