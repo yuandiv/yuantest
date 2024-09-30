@@ -10,6 +10,7 @@ from apps.tms.models import TestCase
 from apps.rms.packet.serializers import PacketField, PacketFieldBindingSerializer
 from apps.rms.protocol.serializers import ProtocolField, ProtocolFieldBindingSerializer
 from apps.pms.module.widgets import ModuleForeignKeyWidget
+from apps.sys.models import DictData
 
 
 class TestCaseImportResouces(CustomerModelResource):
@@ -82,7 +83,16 @@ class TestCaseImportResouces(CustomerModelResource):
             row.pop("样本数据")
             row.pop("样本规则")
             row.pop("绑定信息")
-            return super().import_row(row, instance, **kwargs)
+        row["level"] = DictData.objects.get(
+            type="tms_tc_level", label=row.get("level")
+        ).value
+        row["type"] = DictData.objects.get(
+            type="tms_tc_type", label=row.get("type")
+        ).value
+        row["stage"] = DictData.objects.get(
+            type="tms_tc_stage", label=row.get("stage")
+        ).value
+        return super().import_row(row, instance, **kwargs)
 
     class Meta:
         model = TestCase
@@ -133,6 +143,18 @@ class TestCaseExportResouces(CustomerModelResource):
         )
         import_id_fields = ("number",)
         export_order = fields
+
+    @staticmethod
+    def dehydrate_level(instance: TestCase):
+        return DictData.objects.get(type="tms_tc_level", value=instance.level).label
+
+    @staticmethod
+    def dehydrate_type(instance: TestCase):
+        return DictData.objects.get(type="tms_tc_type", value=instance.type).label
+
+    @staticmethod
+    def dehydrate_stage(instance: TestCase):
+        return DictData.objects.get(type="tms_tc_stage", value=instance.type).label
 
     @staticmethod
     def dehydrate_step(instance: TestCase):

@@ -42,9 +42,14 @@
           </div>
           <div class="card-body">
             <el-descriptions :column="2" border>
-              <el-descriptions-item label="需求名称">{{
-                form.name
-              }}</el-descriptions-item>
+              <el-descriptions-item label="需求名称">
+                <router-link
+                  :to="'/pms/requirement-info/index/' + form.id"
+                  class="link-type"
+                >
+                  <span>{{ form.name }}</span>
+                </router-link>
+              </el-descriptions-item>
               <el-descriptions-item label="所属产品">
                 <router-link
                   v-if="form.product"
