@@ -28,6 +28,7 @@ class RequirementFilterSet(FilterSet):
             "product",
             "module",
             "classify",
+            "priority",
             "creator",
             "status",
             "start_time",

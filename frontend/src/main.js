@@ -59,6 +59,8 @@ import YSelect from "@/components/YSelect"
 import YRadio from "@/components/YRadio"
 // 代码编辑器组件
 import YCodeEditor from "@/components/YCodeEditor"
+// 内容比对组件
+import YDiffEditor from "@/components/YDiffEditor"
 // 拓扑编辑器组件
 import YTopoEditor from "@/components/YTopoEditor"
 // 动态编辑标签
@@ -105,6 +107,7 @@ app.component('YDialog', YDialog)
 app.component('YSelect', YSelect)
 app.component('YRadio', YRadio)
 app.component('YCodeEditor', YCodeEditor)
+app.component('YDiffEditor', YDiffEditor)
 app.component('YTopoEditor', YTopoEditor)
 app.component('YTag', YTag)
 app.component('YMind', YMind)

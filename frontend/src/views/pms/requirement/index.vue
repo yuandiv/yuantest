@@ -40,6 +40,13 @@
           :options="pms_req_classify"
         />
       </el-form-item>
+      <el-form-item label="优先级" prop="priority">
+        <y-select
+          v-model="queryParams.priority"
+          placeholder="请选择优先级"
+          :options="sys_priority_level"
+        />
+      </el-form-item>
       <el-form-item label="需求状态" prop="status">
         <y-select
           v-model="queryParams.status"

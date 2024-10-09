@@ -54,6 +54,15 @@
         <el-button
           type="primary"
           plain
+          icon="Suitcase"
+          @click="handleJobPlugins"
+          >插件</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="primary"
+          plain
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['tms:job:add']"
@@ -484,6 +493,13 @@ function handleUpdate(row) {
   operate.value = "update";
   open.value = true;
   title.value = "修改任务";
+}
+
+/** 任务插件列表查询 */
+function handleJobPlugins() {
+  router.push({
+    path: "/tms/job-plugin/index",
+  });
 }
 
 /** 开始执行*/
