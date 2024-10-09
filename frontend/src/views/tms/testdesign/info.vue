@@ -9,7 +9,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="success"
+          type="primary"
           plain
           icon="Refresh"
           @click="handleRefresh"
@@ -19,7 +19,27 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="success"
+          type="primary"
+          plain
+          icon="Cherry"
+          @click="handleTags"
+          v-hasPermi="['tms:testdesign:query']"
+          >标签
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="primary"
+          plain
+          icon="Cherry"
+          @click="handleNotes"
+          v-hasPermi="['tms:testdesign:query']"
+          >备注
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="primary"
           plain
           icon="Cherry"
           @click="handleIcons"
@@ -29,7 +49,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="success"
+          type="primary"
           plain
           icon="Cherry"
           @click="handleLayout"
@@ -39,7 +59,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="success"
+          type="primary"
           plain
           icon="Cherry"
           @click="handleTheme"
@@ -49,7 +69,7 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="success"
+          type="primary"
           plain
           icon="Coin"
           @click="handleSave"
@@ -145,6 +165,16 @@ function handleBack() {
 /** 刷新按钮操作 */
 async function handleRefresh() {
   await getInfo();
+}
+
+/** 标签按钮操作 */
+async function handleTags() {
+  proxy.$refs.designMindRef.activedPanel = "tag";
+}
+
+/** 备注按钮操作 */
+async function handleNotes() {
+  proxy.$refs.designMindRef.activedPanel = "note";
 }
 
 /** 图标按钮操作 */

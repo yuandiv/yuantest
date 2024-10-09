@@ -81,6 +81,38 @@
           </li>
         </div>
       </div>
+
+      <!-- 标签 -->
+      <div class="active-panel-box" v-else-if="activedPanel === 'tag'">
+        <div class="title">
+          选择标签
+          <span class="close" @click="activedPanel = ''">×</span>
+        </div>
+        <div class="content">
+          <y-tag v-model="tagModel" :closable="true" />
+        </div>
+      </div>
+
+      <!-- 备注 -->
+      <div class="active-panel-box" v-else-if="activedPanel === 'note'">
+        <div class="title">
+          添加备注
+          <span class="close" @click="activedPanel = ''">×</span>
+        </div>
+        <div class="content">
+          <textarea
+            style="
+              min-height: 31px;
+              height: 250px;
+              resize: vertical;
+              border: ridge;
+            "
+            class="el-textarea"
+            v-model="noteModel"
+            placeholder="请输入内容"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -173,12 +205,12 @@ const props = defineProps({
 
 const defaultData = ref({
   data: {
-    text: "Root Node",
+    text: "根节点",
   },
   children: [
     {
       data: {
-        text: "Child Node 1",
+        text: "二级节点",
         image: "",
         imageTitle: "",
         hyperlink: "",
@@ -188,7 +220,7 @@ const defaultData = ref({
     },
     {
       data: {
-        text: "Child Node 2",
+        text: "二级节点",
         image: "",
         imageTitle: "",
         hyperlink: "",
@@ -212,6 +244,36 @@ const showContextMenu = ref(false);
 // 菜单显示的位置
 const menuPosition = ref({ x: 0, y: 0 });
 // 支持的组织结构
+
+const tagModel = computed({
+  get() {
+    if (activeNodes.value.length > 0) {
+      let firstNode = activeNodes.value[0];
+      return firstNode.getData("tag") || [];
+    }
+    return [];
+  },
+  set(value) {
+    activeNodes.value.forEach((node) => {
+      node.setTag(value);
+    });
+  },
+});
+
+const noteModel = computed({
+  get() {
+    if (activeNodes.value.length > 0) {
+      let firstNode = activeNodes.value[0];
+      return firstNode.getData("note") || "";
+    }
+    return "";
+  },
+  set(value) {
+    activeNodes.value.forEach((node) => {
+      node.setNote(value);
+    });
+  },
+});
 
 const currentTheme = ref("default");
 const themes = ref([
