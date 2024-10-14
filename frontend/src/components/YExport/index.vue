@@ -17,24 +17,21 @@
 const { proxy } = getCurrentInstance();
 
 const props = defineProps({
-  url: { type: String, default: '' },
+  url: { type: String, default: "" },
   ids: { type: Object, default: {} },
-  filename: { type: String, default: 'data' },
+  filename: { type: String, default: "data" },
   config: { type: Object, default: {} },
-})
+});
 
 function handleCommand(format) {
-  let url = props.url
+  let url = props.url;
   if (props.ids.length > 0) {
-    let params = { 'ids': props.ids, 'format': format }
-    let filename = `${props.filename}_${new Date().getTime()}.${format}`
-    let config = props.config
-    proxy.download(
-      url, params, filename, config
-    );
+    let params = { ids: props.ids, format: format };
+    let filename = `${props.filename}_${new Date().getTime()}.${format}`;
+    let config = props.config;
+    proxy.download(url, filename, params, config);
   } else {
     proxy.$modal.msg("请勾选需要导出的数据项！");
   }
 }
-
 </script>

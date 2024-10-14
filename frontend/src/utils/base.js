@@ -268,11 +268,16 @@ export function tansParams(params) {
 * @param {*} params  参数
 */
 export function tansDownloadParams(params) {
-  let formData = new FormData()
-  for (const [key, value] of Object.entries(params)) {
-    formData.append(key, value)
+  if (Object.keys(params).length === 0) {
+    // 当 params 为空对象时，根据需要进行处理
+    return null;
   }
-  return formData
+
+  let formData = new FormData();
+  for (const [key, value] of Object.entries(params)) {
+    formData.append(key, value);
+  }
+  return formData;
 }
 
 /**

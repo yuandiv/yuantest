@@ -94,11 +94,9 @@ const props = defineProps({
 function downloadTemplate() {
   let url = props.upload.temp_url;
   let name = props.upload.temp_name;
-  proxy.download(
-    "sys/file/download/",
-    { url },
-    `${name}_${new Date().getTime()}.xlsx`
-  );
+  proxy.download("sys/file/download/", `${name}_${new Date().getTime()}.xlsx`, {
+    url,
+  });
 }
 
 // 上传前校检格式和大小

@@ -33,6 +33,16 @@
             type="success"
             plain
             icon="Tickets"
+            @click="handleGenOutline"
+            v-hasPermi="['tms:testplan:genReport']"
+            >生成大纲
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="success"
+            plain
+            icon="Tickets"
             @click="handleGenReport"
             v-hasPermi="['tms:testplan:genReport']"
             >生成报告
@@ -274,6 +284,18 @@ function handleAddReqs() {
 function handleAddCases() {
   openAdCases.value = true;
   title.value = "添加用例";
+}
+
+/** 生成报告操作 */
+function handleGenOutline() {
+  try {
+    let url = `tms/testplan/${form.value.id}/outline/`;
+    let filename = `${form.value.name}测试大纲_V${Date.now()}`;
+    proxy.download(url, filename);
+  } catch (error) {
+    // 处理 submited 函数执行过程中出现的错误，但不包括 getList 的错误
+    console.error("Error in generate outline document:", error);
+  }
 }
 
 /** 生成报告操作 */
