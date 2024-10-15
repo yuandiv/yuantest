@@ -44,20 +44,23 @@ def create_test_case_table(doc, testcase):
     for i, title in enumerate(row_titles):
         table.cell(i, 0).text = title
         table.cell(i, 1).merge(table.cell(i, 3))
-        table.rows[i].cells[0].paragraphs[0].runs[0].bold = True
-        table.rows[i].cells[0].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        table.cell(i, 0).paragraphs[0].runs[0].bold = True
+        table.cell(i, 0).paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     details = [
         testcase.get("name", ""),
         testcase.get("remark", ""),
         handle_steps(testcase.get("steps", []), "step"),
-        handle_steps(testcase.get("steps", []), "result"),
         handle_steps(testcase.get("steps", []), "exp"),
+        handle_steps(testcase.get("steps", []), "result"),
         "通过",
     ]
 
     for i, detail in enumerate(details):
-        table.rows[i].cells[1].text = detail
+        table.cell(i, 1).text = detail
+        # 获取单元格的段落并设置对齐方式为左对齐
+        for paragraph in table.cell(i, 1).paragraphs:
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     set_table_borders(table)
 
