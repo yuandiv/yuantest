@@ -15,7 +15,7 @@
           :optionsFunc="listProduct"
         />
       </el-form-item>
-      <el-form-item label="缺陷编号" prop="name">
+      <el-form-item label="缺陷编号" prop="number">
         <el-input
           v-model="queryParams.number"
           placeholder="请输入缺陷编号"

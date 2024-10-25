@@ -182,6 +182,7 @@ const data = reactive({
     product: undefined,
     version: undefined,
     module: undefined,
+    nopaginate: true,
   },
   rules: {
     name: [{ required: true, message: "缺陷名称不能为空", trigger: "blur" }],

@@ -61,7 +61,12 @@ class TestPlanViewSet(CustomModelViewSet):
                 {
                     "name": tc.name,
                     "steps": tc.steps,
-                    "remark": BeautifulSoup(tc.remark, "lxml").get_text(strip=True),
+                    "remark": (
+                        BeautifulSoup(tc.remark, "lxml").get_text(strip=True)
+                        if tc.remark
+                        else ""
+                    ),
+                    "precondition": tc.precondition,
                 }
                 for tc in requirement.testcase_set.all()
                 if tc.id in testplan_testcase_ids

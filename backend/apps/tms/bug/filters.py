@@ -13,6 +13,7 @@ class BugFilterSet(FilterSet):
     class Meta:
         model = Bug
         fields = [
+            "number",
             "name",
             "product",
             "module",

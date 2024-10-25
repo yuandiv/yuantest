@@ -31,10 +31,11 @@ def handle_steps(steps, type="step"):
 
 def create_test_case_table(doc, testcase):
     """根据给定的测试用例数据创建测试用例表格"""
-    table = doc.add_table(rows=6, cols=4)
+    table = doc.add_table(rows=7, cols=4)
     row_titles = [
         "测试用例",
         "测试说明",
+        "预置条件",
         "测试步骤",
         "预期结果",
         "测试结果",
@@ -50,6 +51,7 @@ def create_test_case_table(doc, testcase):
     details = [
         testcase.get("name", ""),
         testcase.get("remark", ""),
+        testcase.get("precondition", ""),
         handle_steps(testcase.get("steps", []), "step"),
         handle_steps(testcase.get("steps", []), "exp"),
         handle_steps(testcase.get("steps", []), "result"),
@@ -57,7 +59,7 @@ def create_test_case_table(doc, testcase):
     ]
 
     for i, detail in enumerate(details):
-        table.cell(i, 1).text = detail
+        table.cell(i, 1).text = detail if detail else ""
         # 获取单元格的段落并设置对齐方式为左对齐
         for paragraph in table.cell(i, 1).paragraphs:
             paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
