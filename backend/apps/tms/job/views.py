@@ -93,6 +93,7 @@ class JobExecutionViewSet(CustomModelViewSet):
 
     queryset = JobExecution.objects.all()
     serializer_class = JobExecutionSerializer
+    filterset_class = JobExecutionFilterSet
 
     @action(detail=True, methods=["GET"])
     def result(self, request, *args, **kwargs):
@@ -311,6 +312,7 @@ class JobLogViewSet(CustomModelViewSet):
     list_serializer_class = JobLogListSerializer
     create_serializer_class = JobLogCreateUpdateSerializer
     update_serializer_class = JobLogCreateUpdateSerializer
+    filterset_class = JobLogFilterSet
     export_resources = JobLogResources
 
 

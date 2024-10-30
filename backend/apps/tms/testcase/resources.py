@@ -154,7 +154,7 @@ class TestCaseExportResouces(CustomerModelResource):
 
     @staticmethod
     def dehydrate_stage(instance: TestCase):
-        return DictData.objects.get(type="tms_tc_stage", value=instance.type).label
+        return DictData.objects.get(type="tms_tc_stage", value=instance.stage).label
 
     @staticmethod
     def dehydrate_step(instance: TestCase):

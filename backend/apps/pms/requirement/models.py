@@ -1,5 +1,6 @@
 from django.db import models
 from core.models import CoreModel, table_prefix
+from apps.sys.models import DictData
 import reversion
 
 """测试需求对象"""
@@ -63,7 +64,7 @@ class Requirement(CoreModel):
         db_constraint=False,
         verbose_name="关闭人",
     )
-    name = models.CharField(max_length=128, verbose_name="需求名称")
+    name = models.CharField(max_length=256, verbose_name="需求名称")
     origin = models.CharField(max_length=50, default="0", verbose_name="需求来源")
     classify = models.CharField(max_length=50, default="0", verbose_name="需求分类")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级")
@@ -91,3 +92,7 @@ class Requirement(CoreModel):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def classify_label(self):
+        return DictData.objects.get(type="pms_req_classify", value=self.classify).label

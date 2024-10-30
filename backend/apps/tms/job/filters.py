@@ -26,3 +26,42 @@ class JobFilterSet(FilterSet):
             "start_time",
             "end_time",
         ]
+
+
+class JobExecutionFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
+
+    class Meta:
+        model = JobExecution
+        fields = [
+            "status",
+            "start_time",
+            "end_time",
+        ]
+
+
+class JobLogFilterSet(FilterSet):
+    name = CharFilter(lookup_expr="contains")
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
+
+    class Meta:
+        model = JobLog
+        fields = [
+            "job",
+            "job_execution",
+            "testcase",
+            "number",
+            "name",
+            "type",
+            "analysis",
+            "status",
+            "start_time",
+            "end_time",
+        ]

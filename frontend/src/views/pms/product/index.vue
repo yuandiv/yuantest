@@ -291,8 +291,18 @@
           <span>{{ parseTime(scope.row.create_time) }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="100">
+      <el-table-column label="操作" fixed="right" align="center" width="120">
         <template #default="scope">
+          <el-tooltip content="同步" placement="top">
+            <el-button
+              link
+              type="primary"
+              icon="RefreshLeft"
+              @click="handleSync(scope.row)"
+              v-hasPermi="['pms:product:sync']"
+            >
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="修改" placement="top">
             <el-button
               link
@@ -342,6 +352,15 @@
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
+
+    <!-- 同步对话框-->
+    <prod-sync
+      :id="id"
+      :title="title"
+      v-model="openProdSync"
+      @close="openProdSync = false"
+    >
+    </prod-sync>
   </div>
 </template>
 
@@ -354,6 +373,7 @@ import {
   delProduct,
 } from "@/api/pms/product";
 import AuProd from "./components/AuProd";
+import ProdSync from "./components/ProdSync";
 
 const { proxy } = getCurrentInstance();
 const { pms_product_type, sys_enable_disable } = proxy.useDict(
@@ -373,6 +393,7 @@ const operate = ref("add");
 const dateRange = ref([]);
 const showSearch = ref(false);
 const productList = ref([]);
+const openProdSync = ref(false);
 
 /*** 导入参数 */
 const upload = reactive({
@@ -446,6 +467,13 @@ function handleAdd() {
   operate.value = "add";
   open.value = true;
   title.value = "添加产品";
+}
+
+/** 同步按钮操作 */
+function handleSync(row) {
+  id.value = row.id || ids.value;
+  openProdSync.value = true;
+  title.value = "产品同步";
 }
 
 /** 修改按钮操作 */

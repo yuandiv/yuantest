@@ -30,16 +30,12 @@ class TestPlanViewSet(CustomModelViewSet):
 
     @action(detail=True, methods=["POST"])
     def outline(self, request, pk=None, *args, **kwargs):
+        # 预加载相关的testcase并获取目标testplan
         testplan = TestPlan.objects.prefetch_related("requirements__testcase_set").get(
             id=pk
         )
-
-        # 加载并构建分类标签映射字典
-        classify_values = {req.classify for req in testplan.requirements.all()}
-        classify_map = DictData.objects.filter(
-            type="pms_req_classify", value__in=classify_values
-        ).values_list("value", "label")
-        classify_map = dict(classify_map)
+        # 获取所有需求并创建需求分类到名称的映射字典
+        requirements = testplan.requirements.all()
 
         dataset = []
         classify_dict = {}
@@ -47,25 +43,22 @@ class TestPlanViewSet(CustomModelViewSet):
         # 预加载和缓存测试计划的测试用例IDs
         testplan_testcase_ids = set(testplan.testcases.values_list("id", flat=True))
 
-        for requirement in testplan.requirements.all():
-            classify_name = classify_map.get(
-                requirement.classify, "Unknown Classification"
-            )
+        for requirement in requirements:
+            classify_name = requirement.classify_label
             # 检查是否已经添加了这个分类
             if classify_name not in classify_dict:
                 classify_node = {"name": classify_name, "children": []}
                 classify_dict[classify_name] = classify_node
                 dataset.append(classify_node)
+            else:
+                classify_node = classify_dict[classify_name]
 
             testcases_data = [
                 {
                     "name": tc.name,
                     "steps": tc.steps,
-                    "remark": (
-                        BeautifulSoup(tc.remark, "lxml").get_text(strip=True)
-                        if tc.remark
-                        else ""
-                    ),
+                    "module": tc.module.name,
+                    "description": tc.description,
                     "precondition": tc.precondition,
                 }
                 for tc in requirement.testcase_set.all()
@@ -78,4 +71,4 @@ class TestPlanViewSet(CustomModelViewSet):
                     "children": testcases_data,
                 }
             )
-        return generate_outline(dataset=dataset)
+        return generate_outline(dataset=dataset, params=request.data)

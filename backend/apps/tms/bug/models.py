@@ -63,8 +63,14 @@ class Bug(CoreModel):
     resolved_time = models.DateTimeField(
         null=True, blank=True, verbose_name="实际解决时间"
     )
-    resolved_version = models.CharField(
-        max_length=50, blank=True, verbose_name="解决版本"
+    resolved_version = models.ForeignKey(
+        null=True,
+        blank=True,
+        to="pms.Version",
+        related_name="bug_resolved_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="解决版本",
     )
     resolved_description = models.TextField(blank=True, verbose_name="解决描述")
     activated_description = models.TextField(blank=True, verbose_name="激活描述")

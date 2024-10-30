@@ -201,6 +201,8 @@
       @close="openAdCases = false"
     >
     </ad-cases>
+
+    <!-- 添加或修改报告对话框 -->
     <au-report
       :id="id"
       v-model="openAuReport"
@@ -210,6 +212,15 @@
       @close="openAuReport = false"
     >
     </au-report>
+
+    <!-- 添加或修改用例对话框 -->
+    <outline-setting
+      :id="id"
+      v-model="openOutlineSetting"
+      :title="title"
+      @close="openOutlineSetting = false"
+    >
+    </outline-setting>
   </div>
 </template>
 
@@ -223,6 +234,7 @@ import {
 import AuPlan from "./components/AuPlan";
 import AdReqs from "./components/AdReqs";
 import AdCases from "./components/AdCases";
+import OutlineSetting from "./components/OutlineSetting";
 import { addTestReport } from "@/api/tms/testreport";
 import AuReport from "@/views/tms/testreport/components/AuReport";
 import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
@@ -241,6 +253,7 @@ const historys = ref([]);
 const openAdReqs = ref(false);
 const openAdCases = ref(false);
 const openAuReport = ref(false);
+const openOutlineSetting = ref(false);
 
 const data = reactive({
   form: {},
@@ -286,16 +299,10 @@ function handleAddCases() {
   title.value = "添加用例";
 }
 
-/** 生成报告操作 */
+/** 生成大纲操作 */
 function handleGenOutline() {
-  try {
-    let url = `tms/testplan/${form.value.id}/outline/`;
-    let filename = `${form.value.name}测试大纲_V${Date.now()}`;
-    proxy.download(url, filename);
-  } catch (error) {
-    // 处理 submited 函数执行过程中出现的错误，但不包括 getList 的错误
-    console.error("Error in generate outline document:", error);
-  }
+  openOutlineSetting.value = true;
+  title.value = "生成设置";
 }
 
 /** 生成报告操作 */

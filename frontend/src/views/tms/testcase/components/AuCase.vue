@@ -149,6 +149,17 @@
       </div>
       <el-row>
         <el-col>
+          <el-form-item label="测试说明" prop="description">
+            <el-input
+              v-model="form.description"
+              placeholder="请输入测试说明"
+              type="textarea"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
           <el-form-item label="备注" prop="remark">
             <y-editor
               editorId="editorCaseRemark"

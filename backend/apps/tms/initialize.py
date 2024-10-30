@@ -449,7 +449,7 @@ class Init(Initialize):
                 "label": "已解决",
                 "value": "resolved",
                 "tagType": "default",
-                "tagClass": "primary",
+                "tagClass": "",
                 "remark": "",
             },
             {

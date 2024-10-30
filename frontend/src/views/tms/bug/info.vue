@@ -44,7 +44,7 @@
               <h4><strong>缺陷描述</strong></h4>
             </div>
             <div class="card-body">
-              <div v-html="form.description"></div>
+              <div class="editor-content" v-html="form.description"></div>
             </div>
           </el-card>
           <br />
@@ -275,7 +275,14 @@ function handleDelete() {
 /** 添加/修改对象后触发事件 */
 function submited() {
   getInfo();
-  // open.value = false;
 }
 getInfo();
 </script>
+
+<style>
+/* 只调整编辑器中的图片大小 */
+.editor-content img {
+  width: 100%;
+  height: auto;
+}
+</style>

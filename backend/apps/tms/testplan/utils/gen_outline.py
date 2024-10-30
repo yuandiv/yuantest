@@ -29,18 +29,53 @@ def handle_steps(steps, type="step"):
     return "\n".join(f"{step.get('id')}.{step.get(type, '')}" for step in steps)
 
 
-def create_test_case_table(doc, testcase):
+def create_test_case_table(doc, testcase, params):
     """根据给定的测试用例数据创建测试用例表格"""
-    table = doc.add_table(rows=7, cols=4)
-    row_titles = [
-        "测试用例",
-        "测试说明",
-        "预置条件",
-        "测试步骤",
-        "预期结果",
-        "测试结果",
-        "测试结论",
-    ]
+    row_titles = []
+    title_case_name = (
+        params.get("titleCaseName") if params.get("titleCaseName") else "用例名称"
+    )
+    if params.get("hasCaseName"):
+        row_titles.append(title_case_name)
+    title_case_module = (
+        params.get("titleCaseModule") if params.get("titleCaseModule") else "模块名称"
+    )
+    if params.get("hasCaseModule"):
+        row_titles.append(title_case_module)
+    title_case_desc = (
+        params.get("titleCaseDesc") if params.get("titleCaseDesc") else "测试说明"
+    )
+    if params.get("hasCaseDesc"):
+        row_titles.append(title_case_desc)
+    title_case_prec = (
+        params.get("titleCasePrec") if params.get("titleCasePrec") else "预置条件"
+    )
+    if params.get("hasCasePrec"):
+        row_titles.append(title_case_prec)
+    title_case_steps = (
+        params.get("titleCaseSteps") if params.get("titleCaseSteps") else "测试步骤"
+    )
+    if params.get("hasCaseSteps"):
+        row_titles.append(title_case_steps)
+    title_case_exps = (
+        params.get("titleCaseExps") if params.get("titleCaseExps") else "预期结果"
+    )
+    if params.get("hasCaseExps"):
+        row_titles.append(title_case_exps)
+    title_case_actuals = (
+        params.get("titleCaseActuals") if params.get("titleCaseActuals") else "实际结果"
+    )
+    if params.get("hasCaseActuals"):
+        row_titles.append(title_case_actuals)
+    title_case_conclusion = (
+        params.get("titleCaseConclusion")
+        if params.get("titleCaseConclusion")
+        else "测试结论"
+    )
+    if params.get("hasCaseConclusion"):
+        row_titles.append(title_case_conclusion)
+
+    table = doc.add_table(rows=len(row_titles), cols=4)
 
     for i, title in enumerate(row_titles):
         table.cell(i, 0).text = title
@@ -50,7 +85,8 @@ def create_test_case_table(doc, testcase):
 
     details = [
         testcase.get("name", ""),
-        testcase.get("remark", ""),
+        testcase.get("module", ""),
+        testcase.get("description", ""),
         testcase.get("precondition", ""),
         handle_steps(testcase.get("steps", []), "step"),
         handle_steps(testcase.get("steps", []), "exp"),
@@ -67,7 +103,7 @@ def create_test_case_table(doc, testcase):
     set_table_borders(table)
 
 
-def generate_outline(title="测试大纲", dataset=[]):
+def generate_outline(title="测试大纲", dataset=[], params={}):
     """基于给定数据集生成文档大纲"""
     doc_path = os.path.join(STATIC_ROOT, "template_outline.docx")
     doc = Document(doc_path)
@@ -82,7 +118,7 @@ def generate_outline(title="测试大纲", dataset=[]):
             doc.add_heading(requirement.get("name", "默认需求"), level=2)
             for testcase in requirement.get("children", []):
                 doc.add_heading(testcase.get("name", "默认测试用例"), level=3)
-                create_test_case_table(doc, testcase)
+                create_test_case_table(doc, testcase, params)
 
     file_stream = io.BytesIO()
     doc.save(file_stream)

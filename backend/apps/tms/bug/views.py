@@ -20,5 +20,5 @@ class BugViewSet(CustomModelViewSet):
     queryset = Bug.objects.all()
     serializer_class = BugSerializer
     filterset_class = BugFilterSet
-    import_resources = BugResouces
-    export_resources = BugResouces
+    import_resources = BugResources
+    export_resources = BugResources

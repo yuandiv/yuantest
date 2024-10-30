@@ -15,6 +15,9 @@ class BugSerializer(CustomModelSerializer):
 
     product = BaseNameWritableRelatedField()
     version = BaseNameWritableRelatedField()
+    resolved_version = BaseNameWritableRelatedField(
+        required=False, allow_empty=True, allow_null=True
+    )
     module = BaseNameWritableRelatedField()
     owner = UserNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)

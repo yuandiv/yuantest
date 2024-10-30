@@ -28,7 +28,7 @@
               class="tree-border"
               :data="reqOptions"
               show-checkbox
-              ref="reqRef"
+              ref="reqTreeRef"
               node-key="id"
               :check-strictly="!reqCheckStrictly"
               empty-text="加载中，请稍候"
@@ -57,7 +57,7 @@ const { proxy } = getCurrentInstance();
 const emit = defineEmits(["submited", "close"]);
 
 const reqOptions = ref([]);
-const reqRef = ref(null);
+const reqTreeRef = ref(null);
 const reqExpand = ref(true);
 const reqNodeAll = ref(false);
 const reqCheckStrictly = ref(true);
@@ -91,7 +91,7 @@ function open() {
         if (checkedKeys) {
           checkedKeys.forEach((v) => {
             nextTick(() => {
-              reqRef.value.setChecked(v.value, true, false);
+              reqTreeRef.value.setChecked(v.value, true, false);
             });
           });
         }
@@ -123,13 +123,13 @@ function submit() {
 function handleCheckedTreeExpand(value) {
   let treeList = reqOptions.value;
   for (let i = 0; i < treeList.length; i++) {
-    reqRef.value.store.nodesMap[treeList[i].id].expanded = value;
+    reqTreeRef.value.store.nodesMap[treeList[i].id].expanded = value;
   }
 }
 
 /** 树权限（全选/全不选） */
 function handleCheckedTreeNodeAll(value) {
-  reqRef.value.setCheckedNodes(value ? reqOptions.value : []);
+  reqTreeRef.value.setCheckedNodes(value ? reqOptions.value : []);
 }
 
 /** 树权限（父子联动） */
@@ -147,7 +147,7 @@ function handleRelatedCases(value) {
 function getAllCheckedKeys(nodeType) {
   // 目前被选中的用例节点
   let checkedKeys = [];
-  let checkedNodes = reqRef.value.getCheckedNodes();
+  let checkedNodes = reqTreeRef.value.getCheckedNodes();
 
   checkedNodes.forEach(function (node) {
     if (node.type == nodeType) {
@@ -157,7 +157,7 @@ function getAllCheckedKeys(nodeType) {
 
   // 半选中的用例节点
   let halfCheckedKeys = [];
-  let halfCheckedNodes = reqRef.value.getHalfCheckedNodes();
+  let halfCheckedNodes = reqTreeRef.value.getHalfCheckedNodes();
   halfCheckedNodes.forEach(function (node) {
     if (node.type == nodeType) {
       halfCheckedKeys.push(node.id);
