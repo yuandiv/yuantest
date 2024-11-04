@@ -38,6 +38,7 @@ class JobExecutionFilterSet(FilterSet):
     class Meta:
         model = JobExecution
         fields = [
+            "job",
             "status",
             "start_time",
             "end_time",
