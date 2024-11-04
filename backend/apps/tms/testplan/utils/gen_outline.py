@@ -113,9 +113,26 @@ def create_test_case_table(doc, testcase, params):
     set_table_borders(table)
 
 
+def replace_text_in_paragraphs(paragraphs, replacements):
+    for paragraph in paragraphs:
+        if paragraph.text:
+            for old, new in replacements.items():
+                paragraph.text = paragraph.text.replace(old, new)
+
+
+def replace_text_in_tables(tables, replacements):
+    for table in tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    if paragraph.text:
+                        for old, new in replacements.items():
+                            paragraph.text = paragraph.text.replace(old, new)
+
+
 def generate_outline(title="测试大纲", dataset=[], params={}):
     """基于给定数据集生成文档大纲"""
-    doc_path = os.path.join(STATIC_ROOT, "template_outline.docx")
+    doc_path = os.path.join(STATIC_ROOT, params.get("template"))
     doc = Document(doc_path)
     doc._body.clear_content()
 
