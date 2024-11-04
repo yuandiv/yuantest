@@ -33,13 +33,12 @@ class ProductViewSet(CustomModelViewSet):
         target_product = Product.objects.get(id=request.data.get("target"))
         items = request.data.get("items")
         for item in items:
-            sync_item(item, product, None, target_product)
-            if item.get("type") == "Requirement":
-                sync_item(item, product, None, target_product)
+            if item.get("type") == "Requirement" and item.get("parent") == None:
+                sync_item(item, product, target_product)
         return JsonResponse(data=[], msg="同步成功")
 
 
-def sync_item(item, product, parent_requirement, target_product):
+def sync_item(item, product, target_product, parent_requirement=None):
     if item.get("type") == "Requirement":
         new_requirement = sync_requirement(
             node=item, product=product, parent_requirement=parent_requirement
@@ -59,12 +58,12 @@ def sync_item(item, product, parent_requirement, target_product):
         sync_item(
             child,
             product,
+            target_product,
             (
                 new_requirement
                 if item.get("type") == "Requirement"
                 else parent_requirement
             ),
-            target_product,
         )
 
 
@@ -95,6 +94,8 @@ def sync_requirement(node, product, parent_requirement):
 
 def sync_testcase(node, product, module, requirement, target_product):
     testcase = TestCase.objects.get(id=node.get("id"))
+    if not module:
+        module = sync_module(product=product, module=testcase.module)
     defaults = {
         "module": module,
         "name": testcase.name,

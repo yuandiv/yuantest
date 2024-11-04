@@ -358,6 +358,7 @@
       :id="id"
       :title="title"
       v-model="openProdSync"
+      @submited="submited"
       @close="openProdSync = false"
     >
     </prod-sync>

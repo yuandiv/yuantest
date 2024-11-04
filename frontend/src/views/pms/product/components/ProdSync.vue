@@ -62,12 +62,12 @@
 </template>
 
 <script setup name="ProdSync">
-import { listProduct } from "@/api/pms/product";
+import { listProduct, syncProduct } from "@/api/pms/product";
 import { treeselect } from "@/api/pms/requirement";
 
 const { proxy } = getCurrentInstance();
 
-const emit = defineEmits(["close"]);
+const emit = defineEmits(["submited", "close"]);
 
 const reqOptions = ref([]);
 const reqTreeRef = ref(null);
@@ -113,12 +113,15 @@ function submit() {
   proxy.$refs["prodSyncRef"].validate((valid) => {
     if (valid) {
       try {
-        console.log(reqTreeRef.value.data);
-        // props.updateMethod(reqTreeRef.value.data).then((res) => {
-        //   proxy.$modal.msgSuccess("添加成功");
-        //   submited();
-        // });
-        emit("close");
+        let syncParams = {
+          id: props.id,
+          target: queryParams.value.product,
+          items: reqTreeRef.value.getCheckedNodes(),
+        };
+        syncProduct(syncParams).then((res) => {
+          proxy.$modal.msgSuccess("同步成功");
+          submited();
+        });
       } catch (error) {
         console.error("Error in sync product data:", error);
       }
@@ -147,6 +150,12 @@ function handleCheckedTreeConnect(value) {
 /** 需求对应的用例节点 */
 function handleRelatedCases(value) {
   queryParams.value.showcase != true;
-  open();
+  changeProductOptions(queryParams.value.product);
+}
+
+/** submited事件 */
+function submited() {
+  emit("submited");
+  emit("close");
 }
 </script>
