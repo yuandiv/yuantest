@@ -1,10 +1,18 @@
 from django_filters.rest_framework import FilterSet
-from django_filters.filters import *
+from django_filters import FilterSet, CharFilter, DateFilter, BaseInFilter, CharFilter
 from .models import *
+from django.db.models import Q
+from functools import reduce
+import operator
 
 
-class FileListFilterSet(FilterSet):
+class ListCharFilter(BaseInFilter, CharFilter):
+    pass
+
+
+class FileFilterSet(FilterSet):
     name = CharFilter(lookup_expr="contains")
+    suffix = ListCharFilter(field_name="name", method="filter_suffix")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -12,4 +20,11 @@ class FileListFilterSet(FilterSet):
 
     class Meta:
         model = FileList
-        fields = ["id", "name", "creator", "start_time", "end_time"]
+        fields = ["id", "name", "creator", "start_time", "end_time", "suffix"]
+
+    def filter_suffix(self, queryset, name, value):
+        # 使用Q对象来构建动态OR查询
+        if value:
+            queries = [Q(**{f"{name}__iendswith": suffix}) for suffix in value]
+            queryset = queryset.filter(reduce(operator.or_, queries))
+        return queryset

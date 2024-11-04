@@ -214,13 +214,13 @@
     </au-report>
 
     <!-- 添加或修改用例对话框 -->
-    <outline-setting
+    <setting
       :id="id"
-      v-model="openOutlineSetting"
+      v-model="openSetting"
       :title="title"
-      @close="openOutlineSetting = false"
+      @close="openSetting = false"
     >
-    </outline-setting>
+    </setting>
   </div>
 </template>
 
@@ -234,7 +234,7 @@ import {
 import AuPlan from "./components/AuPlan";
 import AdReqs from "./components/AdReqs";
 import AdCases from "./components/AdCases";
-import OutlineSetting from "./components/OutlineSetting";
+import Setting from "./components/Setting";
 import { addTestReport } from "@/api/tms/testreport";
 import AuReport from "@/views/tms/testreport/components/AuReport";
 import ReqsCard from "@/views/pms/requirement/components/ReqsCard";
@@ -253,7 +253,7 @@ const historys = ref([]);
 const openAdReqs = ref(false);
 const openAdCases = ref(false);
 const openAuReport = ref(false);
-const openOutlineSetting = ref(false);
+const openSetting = ref(false);
 
 const data = reactive({
   form: {},
@@ -301,7 +301,7 @@ function handleAddCases() {
 
 /** 生成大纲操作 */
 function handleGenOutline() {
-  openOutlineSetting.value = true;
+  openSetting.value = true;
   title.value = "生成设置";
 }
 

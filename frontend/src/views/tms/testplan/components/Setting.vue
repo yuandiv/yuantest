@@ -1,19 +1,11 @@
 <template>
   <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
-    <el-form
-      ref="genRef"
-      :model="form"
-      :rules="rules"
-      size="default"
-      label-width="180px"
-    >
-      <el-tabs
-        v-model="activeName"
-        tab-position="left"
-        @tab-click="handleClick"
-      >
-        <el-tab-pane label="模板设置" name="template"> </el-tab-pane>
-        <el-tab-pane label="表格设置" name="matedata">
+    <el-tabs v-model="activeName" tab-position="left">
+      <el-tab-pane label="模板设置" name="template">
+        <word-template ref="wordTemplateRef" />
+      </el-tab-pane>
+      <el-tab-pane label="表格设置" name="matedata">
+        <el-form ref="genRef" :model="form" size="default" label-width="180px">
           <el-row>
             <el-col :span="12">
               <el-form-item label="用例名称" prop="hasCaseName">
@@ -166,9 +158,10 @@
               </el-form-item>
             </el-col>
           </el-row>
-        </el-tab-pane>
-      </el-tabs>
-    </el-form>
+        </el-form>
+      </el-tab-pane>
+    </el-tabs>
+
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
@@ -179,7 +172,9 @@
   </y-dialog>
 </template>
 
-<script setup name="OutlineSetting">
+<script setup name="Setting">
+import WordTemplate from "./WordTemplate";
+
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(["close"]);
@@ -190,14 +185,9 @@ const activeName = ref("template");
 
 const data = reactive({
   form: {},
-  queryParams: {
-    showcase: true,
-    product: undefined,
-  },
-  rules: {},
 });
 
-const { queryParams, form, rules } = toRefs(data);
+const { form } = toRefs(data);
 
 const props = defineProps({
   id: { type: String, default: "" },
@@ -223,20 +213,22 @@ function reset() {
   proxy.resetForm("genRef");
 }
 
-const handleClick = (tab, event) => {
-  // console.log(tab, event);
-};
-
 /** 提交按钮事件 */
 function submit() {
   proxy.$refs["genRef"].validate((valid) => {
     if (valid) {
       try {
-        let url = `tms/testplan/${props.id}/outline/`;
-        let params = form.value;
-        let filename = `测试大纲_V${Date.now()}`;
-        proxy.download(url, filename, params);
-        emit("close");
+        let template = proxy.$refs.wordTemplateRef.currentRow;
+        if (template) {
+          let url = `tms/testplan/${props.id}/outline/`;
+          form.value.template = template;
+          let params = form.value;
+          let filename = `测试大纲_V${Date.now()}`;
+          proxy.download(url, filename, params);
+          emit("close");
+        } else {
+          proxy.$modal.msgWarning("请选择生成模板！");
+        }
       } catch (error) {
         console.error("Error in generate outline document:", error);
       }

@@ -20,7 +20,7 @@ class FileViewSet(CustomModelViewSet):
 
     queryset = FileList.objects.all()
     serializer_class = FileSerializer
-    filterset_class = FileListFilterSet
+    filterset_class = FileFilterSet
 
     @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
