@@ -32,48 +32,69 @@ def handle_steps(steps, type="step"):
 def create_test_case_table(doc, testcase, params):
     """根据给定的测试用例数据创建测试用例表格"""
     row_titles = []
-    title_case_name = (
-        params.get("titleCaseName") if params.get("titleCaseName") else "用例名称"
-    )
-    if params.get("hasCaseName"):
+    row_details = []
+
+    if params.get("hasCaseName") == "0":
+        title_case_name = (
+            params.get("titleCaseName") if params.get("titleCaseName") else "用例名称"
+        )
         row_titles.append(title_case_name)
-    title_case_module = (
-        params.get("titleCaseModule") if params.get("titleCaseModule") else "模块名称"
-    )
-    if params.get("hasCaseModule"):
+        row_details.append(testcase.get("name", ""))
+
+    if params.get("hasCaseModule") == "0":
+        title_case_module = (
+            params.get("titleCaseModule")
+            if params.get("titleCaseModule")
+            else "模块名称"
+        )
         row_titles.append(title_case_module)
-    title_case_desc = (
-        params.get("titleCaseDesc") if params.get("titleCaseDesc") else "测试说明"
-    )
-    if params.get("hasCaseDesc"):
+        row_details.append(testcase.get("module", ""))
+
+    if params.get("hasCaseDesc") == "0":
+        title_case_desc = (
+            params.get("titleCaseDesc") if params.get("titleCaseDesc") else "测试说明"
+        )
         row_titles.append(title_case_desc)
-    title_case_prec = (
-        params.get("titleCasePrec") if params.get("titleCasePrec") else "预置条件"
-    )
-    if params.get("hasCasePrec"):
+        row_details.append(testcase.get("description", ""))
+
+    if params.get("hasCasePrec") == "0":
+        title_case_prec = (
+            params.get("titleCasePrec") if params.get("titleCasePrec") else "预置条件"
+        )
         row_titles.append(title_case_prec)
-    title_case_steps = (
-        params.get("titleCaseSteps") if params.get("titleCaseSteps") else "测试步骤"
-    )
-    if params.get("hasCaseSteps"):
+        row_details.append(testcase.get("precondition", ""))
+
+    if params.get("hasCaseSteps") == "0":
+        title_case_steps = (
+            params.get("titleCaseSteps") if params.get("titleCaseSteps") else "测试步骤"
+        )
         row_titles.append(title_case_steps)
-    title_case_exps = (
-        params.get("titleCaseExps") if params.get("titleCaseExps") else "预期结果"
-    )
-    if params.get("hasCaseExps"):
+        row_details.append(handle_steps(testcase.get("steps", []), "step"))
+
+    if params.get("hasCaseExps") == "0":
+        title_case_exps = (
+            params.get("titleCaseExps") if params.get("titleCaseExps") else "预期结果"
+        )
         row_titles.append(title_case_exps)
-    title_case_actuals = (
-        params.get("titleCaseActuals") if params.get("titleCaseActuals") else "实际结果"
-    )
-    if params.get("hasCaseActuals"):
+        row_details.append(handle_steps(testcase.get("steps", []), "exp"))
+
+    if params.get("hasCaseActuals") == "0":
+        title_case_actuals = (
+            params.get("titleCaseActuals")
+            if params.get("titleCaseActuals")
+            else "实际结果"
+        )
         row_titles.append(title_case_actuals)
-    title_case_conclusion = (
-        params.get("titleCaseConclusion")
-        if params.get("titleCaseConclusion")
-        else "测试结论"
-    )
-    if params.get("hasCaseConclusion"):
+        row_details.append(handle_steps(testcase.get("steps", []), "result"))
+
+    if params.get("hasCaseConclusion") == "0":
+        title_case_conclusion = (
+            params.get("titleCaseConclusion")
+            if params.get("titleCaseConclusion")
+            else "测试结论"
+        )
         row_titles.append(title_case_conclusion)
+        row_details.append("通过")
 
     table = doc.add_table(rows=len(row_titles), cols=4)
 
@@ -83,18 +104,7 @@ def create_test_case_table(doc, testcase, params):
         table.cell(i, 0).paragraphs[0].runs[0].bold = True
         table.cell(i, 0).paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-    details = [
-        testcase.get("name", ""),
-        testcase.get("module", ""),
-        testcase.get("description", ""),
-        testcase.get("precondition", ""),
-        handle_steps(testcase.get("steps", []), "step"),
-        handle_steps(testcase.get("steps", []), "exp"),
-        handle_steps(testcase.get("steps", []), "result"),
-        "通过",
-    ]
-
-    for i, detail in enumerate(details):
+    for i, detail in enumerate(row_details):
         table.cell(i, 1).text = detail if detail else ""
         # 获取单元格的段落并设置对齐方式为左对齐
         for paragraph in table.cell(i, 1).paragraphs:

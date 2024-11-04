@@ -58,3 +58,12 @@ export function delProduct(id) {
     method: 'delete'
   })
 }
+
+// 同步产品信息
+export function syncProduct(data) {
+  return request({
+    url: `/pms/product/${data.id}/sync/`,
+    method: 'put',
+    data: data
+  })
+}
