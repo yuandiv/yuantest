@@ -39,7 +39,7 @@
           plain
           icon="Upload"
           @click="handleUpload"
-          v-hasPermi="['tools:analysis:upload']"
+          v-hasPermi="['tms:testplan:query']"
           >上传</el-button
         >
       </el-col>
@@ -50,7 +50,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['tools:analysis:delete']"
+          v-hasPermi="['tms:testplan:delete']"
           >删除</el-button
         >
       </el-col>

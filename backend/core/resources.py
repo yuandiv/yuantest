@@ -6,10 +6,11 @@ class CustomerModelResource(resources.ModelResource):
 
     auto_import_headers = True
 
-    def get_export_headers(self, fields=None):
+    def get_export_headers(self, selected_fields=None):
         vnames = {i.name: i.verbose_name for i in self.Meta.model._meta.fields}
         return [
-            vnames.get(i.split("__")[0], i) for i in super().get_export_headers(fields)
+            vnames.get(i.split("__")[0], i)
+            for i in super().get_export_headers(selected_fields)
         ]
 
     def set_import_headers(self, headers):

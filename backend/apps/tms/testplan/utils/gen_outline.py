@@ -4,8 +4,9 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-from application.settings import STATIC_ROOT
+from application.settings import BASE_DIR
 from django.http import FileResponse
+from pathlib import Path
 
 
 def set_table_borders(table, color="000000", size=9, style="single"):
@@ -132,7 +133,7 @@ def replace_text_in_tables(tables, replacements):
 
 def generate_outline(title="测试大纲", dataset=[], params={}):
     """基于给定数据集生成文档大纲"""
-    doc_path = os.path.join(STATIC_ROOT, params.get("template"))
+    doc_path = BASE_DIR.joinpath(Path(params.get("template")).relative_to("/"))
     doc = Document(doc_path)
     doc._body.clear_content()
 
