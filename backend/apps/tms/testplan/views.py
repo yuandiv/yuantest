@@ -37,7 +37,13 @@ class TestPlanViewSet(CustomModelViewSet):
         # 获取所有需求并创建需求分类到名称的映射字典
         requirements = testplan.requirements.all()
 
-        dataset = []
+        dataset = {
+            "product_name": testplan.product.name,
+            "product_number": testplan.product.number,
+            "product_version": testplan.version.name,
+            "product_description": testplan.product.remark,
+            "product_requirements_testcases": [],
+        }
         classify_dict = {}
 
         # 预加载和缓存测试计划的测试用例IDs
@@ -49,7 +55,7 @@ class TestPlanViewSet(CustomModelViewSet):
             if classify_name not in classify_dict:
                 classify_node = {"name": classify_name, "children": []}
                 classify_dict[classify_name] = classify_node
-                dataset.append(classify_node)
+                dataset["product_requirements_testcases"].append(classify_node)
             else:
                 classify_node = classify_dict[classify_name]
 

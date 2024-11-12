@@ -37,6 +37,16 @@
         <el-button
           type="primary"
           plain
+          icon="Suitcase"
+          @click="handleTemplateParams"
+          v-hasPermi="['tms:testplan:query']"
+          >配置</el-button
+        >
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="primary"
+          plain
           icon="Upload"
           @click="handleUpload"
           v-hasPermi="['tms:testplan:query']"
@@ -179,9 +189,15 @@
       :title="title"
       @submited="submited"
       @close="open = false"
-      :fileType="'.doc,docx'"
+      :fileType="'.doc,.docx'"
       :limit="5"
       :fileSize="10"
+    />
+
+    <word-template-params
+      v-model="openTemplateParams"
+      title="模板参数"
+      @close="openTemplateParams = false"
     />
   </div>
 </template>
@@ -189,6 +205,7 @@
 <script setup name="WordTemplate">
 import { listFiles, delFiles } from "@/api/sys/files";
 import { listUser } from "@/api/sys/user";
+import WordTemplateParams from "./WordTemplateParams";
 
 const { proxy } = getCurrentInstance();
 
@@ -206,6 +223,7 @@ const multiple = ref(true);
 const total = ref(0);
 const title = ref("");
 const currentRow = ref(null);
+const openTemplateParams = ref(false);
 
 // 列显隐信息
 const columns = ref([
@@ -256,6 +274,12 @@ function resetQuery() {
 /** 单选框选中数据 */
 function handleRadioChange(row) {
   currentRow.value = row.url;
+}
+
+/** 配置按钮操作 */
+function handleTemplateParams() {
+  openTemplateParams.value = true;
+  title.value = "模板参数";
 }
 
 /** 上传按钮操作 */

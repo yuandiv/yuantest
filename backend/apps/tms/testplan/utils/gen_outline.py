@@ -7,6 +7,7 @@ from docx.oxml import OxmlElement
 from application.settings import BASE_DIR
 from django.http import FileResponse
 from pathlib import Path
+from docx.shared import Pt
 
 
 def set_table_borders(table, color="000000", size=9, style="single"):
@@ -113,40 +114,96 @@ def create_test_case_table(doc, testcase, params):
 
     set_table_borders(table)
 
-
-def replace_text_in_paragraphs(paragraphs, replacements):
-    for paragraph in paragraphs:
-        if paragraph.text:
-            for old, new in replacements.items():
-                paragraph.text = paragraph.text.replace(old, new)
+    return table
 
 
-def replace_text_in_tables(tables, replacements):
-    for table in tables:
-        for row in table.rows:
-            for cell in row.cells:
-                for paragraph in cell.paragraphs:
-                    if paragraph.text:
-                        for old, new in replacements.items():
-                            paragraph.text = paragraph.text.replace(old, new)
-
-
-def generate_outline(title="测试大纲", dataset=[], params={}):
+def generate_outline(title="测试大纲", dataset={}, params={}):
     """基于给定数据集生成文档大纲"""
     doc_path = BASE_DIR.joinpath(Path(params.get("template")).relative_to("/"))
     doc = Document(doc_path)
-    doc._body.clear_content()
 
-    heading = doc.add_heading(title, 0)
-    heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for paragraph in doc.paragraphs:
+        if "{{product_name}}" in paragraph.text:
+            paragraph.text = paragraph.text.replace(
+                "{{product_name}}", dataset.get("product_name")
+            )
 
-    for data in dataset:
-        doc.add_heading(data.get("name", "默认名称"), level=1)
-        for requirement in data.get("children", []):
-            doc.add_heading(requirement.get("name", "默认需求"), level=2)
-            for testcase in requirement.get("children", []):
-                doc.add_heading(testcase.get("name", "默认测试用例"), level=3)
-                create_test_case_table(doc, testcase, params)
+        if "{{product_number}}" in paragraph.text:
+            paragraph.text = paragraph.text.replace(
+                "{{product_number}}", dataset.get("product_number")
+            )
+
+        if "{{product_version}}" in paragraph.text:
+            paragraph.text = paragraph.text.replace(
+                "{{product_version}}", dataset.get("product_version")
+            )
+
+        if "{{product_description}}" in paragraph.text:
+            paragraph.text = paragraph.text.replace(
+                "{{product_description}}", dataset.get("product_description")
+            )
+
+        if "{{product_requirements}}" in paragraph.text:
+            # 获取段落的父对象（通常是一个cell或者doc本身）
+            parent_element = paragraph._element.getparent()
+            # 找到段落在其父对象中的索引
+            index_of_paragraph = parent_element.index(paragraph._element)
+            for classify in dataset.get("product_requirements_testcases"):
+                heading_1 = doc.add_heading(
+                    f"{classify.get("name", "XX")}测试", level=2
+                )
+                parent_element.insert(index_of_paragraph, heading_1._element)
+                index_of_paragraph += 1
+                for requirement in classify.get("children", []):
+                    heading_2 = doc.add_heading(
+                        f"{requirement.get("name", "XX")}", level=3
+                    )
+                    parent_element.insert(index_of_paragraph, heading_2._element)
+                    index_of_paragraph += 1
+
+            # 清除占位符文本
+            parent_element.remove(paragraph._element)
+
+        if "{{product_requirements_testcases}}" in paragraph.text:
+            # 获取段落的父对象（通常是一个cell或者doc本身）
+            parent_element = paragraph._element.getparent()
+            # 找到段落在其父对象中的索引
+            index_of_paragraph = parent_element.index(paragraph._element)
+
+            for classify in dataset.get("product_requirements_testcases"):
+                heading_1 = doc.add_heading(
+                    f"{classify.get("name", "XX")}测试", level=2
+                )
+                parent_element.insert(index_of_paragraph, heading_1._element)
+                index_of_paragraph += 1
+                for requirement in classify.get("children", []):
+                    heading_2 = doc.add_heading(
+                        f"{requirement.get("name", "XX")}", level=3
+                    )
+                    parent_element.insert(index_of_paragraph, heading_2._element)
+                    index_of_paragraph += 1
+                    for testcase in requirement.get("children", []):
+                        heading_3 = doc.add_heading(testcase.get("name", "XX"), level=4)
+                        parent_element.insert(index_of_paragraph, heading_3._element)
+                        index_of_paragraph += 1
+
+                        # 添加 “测试方法”
+                        test_method_paragraph = doc.add_paragraph(style="Normal")
+                        run_bold = test_method_paragraph.add_run("测试方法：")
+                        run_bold.bold = True
+                        test_method_paragraph.add_run("□目测 □运行 □其他")
+
+                        parent_element.insert(
+                            index_of_paragraph, test_method_paragraph._element
+                        )
+                        index_of_paragraph += 1
+
+                        table = create_test_case_table(doc, testcase, params)
+                        parent_element.insert(index_of_paragraph, table._element)
+                        index_of_paragraph += 1
+
+            # 清除占位符文本
+            parent_element.remove(paragraph._element)
 
     file_stream = io.BytesIO()
     doc.save(file_stream)
