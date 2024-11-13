@@ -8,6 +8,24 @@
         <el-form ref="genRef" :model="form" size="default" label-width="180px">
           <el-row>
             <el-col :span="12">
+              <el-form-item label="用例标题" prop="hasCaseHeading">
+                <y-radio
+                  v-model="form.hasCaseHeading"
+                  :options="sys_enable_disable"
+                />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="测试方法" prop="hasTestMethod">
+                <y-radio
+                  v-model="form.hasTestMethod"
+                  :options="sys_enable_disable"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row>
+            <el-col :span="12">
               <el-form-item label="用例名称" prop="hasCaseName">
                 <y-radio
                   v-model="form.hasCaseName"
@@ -209,6 +227,8 @@ function reset() {
     hasCaseExps: "0",
     hasCaseActuals: "0",
     hasCaseConclusion: "0",
+    hasCaseHeading: "0",
+    hasTestMethod: "0",
   };
   proxy.resetForm("genRef");
 }

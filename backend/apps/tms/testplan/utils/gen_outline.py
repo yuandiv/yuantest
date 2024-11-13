@@ -183,20 +183,26 @@ def generate_outline(title="测试大纲", dataset={}, params={}):
                     parent_element.insert(index_of_paragraph, heading_2._element)
                     index_of_paragraph += 1
                     for testcase in requirement.get("children", []):
-                        heading_3 = doc.add_heading(testcase.get("name", "XX"), level=4)
-                        parent_element.insert(index_of_paragraph, heading_3._element)
-                        index_of_paragraph += 1
+                        if params.get("hasCaseHeading") == "0":
+                            heading_3 = doc.add_heading(
+                                testcase.get("name", "XX"), level=4
+                            )
+                            parent_element.insert(
+                                index_of_paragraph, heading_3._element
+                            )
+                            index_of_paragraph += 1
 
                         # 添加 “测试方法”
-                        test_method_paragraph = doc.add_paragraph(style="Normal")
-                        run_bold = test_method_paragraph.add_run("测试方法：")
-                        run_bold.bold = True
-                        test_method_paragraph.add_run("□目测 □运行 □其他")
+                        if params.get("hasTestMethod") == "0":
+                            test_method_paragraph = doc.add_paragraph(style="Normal")
+                            run_bold = test_method_paragraph.add_run("测试方法：")
+                            run_bold.bold = True
+                            test_method_paragraph.add_run("□目测 □运行 □其他")
 
-                        parent_element.insert(
-                            index_of_paragraph, test_method_paragraph._element
-                        )
-                        index_of_paragraph += 1
+                            parent_element.insert(
+                                index_of_paragraph, test_method_paragraph._element
+                            )
+                            index_of_paragraph += 1
 
                         table = create_test_case_table(doc, testcase, params)
                         parent_element.insert(index_of_paragraph, table._element)
