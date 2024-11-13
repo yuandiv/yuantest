@@ -64,7 +64,26 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="用例级别" prop="level">
+          <el-form-item prop="level">
+            <template #label>
+              <span>
+                <el-tooltip placement="top">
+                  <template #content>
+                    <div>
+                      L1：最基础的功能验证，占比5%；
+                      <br />L2：基本功能验证，占比20%；
+                      <br />L3：重要特性验证，占比60%；
+                      <br />L4：一般功能/非重要功能验证，包括对基本/重要功能的异常验证，占比10%~20%；
+                      <br />L5：非常特殊的输入、场景、阈值条件验证，占比0%~5%。
+                    </div>
+                  </template>
+                  <el-icon>
+                    <question-filled />
+                  </el-icon>
+                </el-tooltip>
+                用例级别
+              </span>
+            </template>
             <y-select
               v-model="form.level"
               placeholder="请选择用例级别"
@@ -149,7 +168,20 @@
       </div>
       <el-row>
         <el-col>
-          <el-form-item label="测试说明" prop="description">
+          <el-form-item prop="description">
+            <template #label>
+              <span>
+                <el-tooltip placement="top">
+                  <template #content>
+                    <div>测试说明用于对用例验证过程和目的进行简单说明。</div>
+                  </template>
+                  <el-icon>
+                    <question-filled />
+                  </el-icon>
+                </el-tooltip>
+                测试说明
+              </span>
+            </template>
             <el-input
               v-model="form.description"
               placeholder="请输入测试说明"
