@@ -2,13 +2,20 @@
 
 from drf_yasg import openapi
 from django.db import transaction
-from drf_yasg.utils import swagger_auto_schema
-from rest_framework.decorators import action
 from rest_framework.viewsets import ModelViewSet
 from core.response import JsonResponse
 from core.filters import DataLevelPermissionsFilter
 from core.mixins import ExportSerializerMixin, ImportSerializerMixin, HistoryModelMixin
 from django_restql.mixins import QueryArgumentsMixin
+from django.core.exceptions import FieldDoesNotExist
+
+
+def has_field(model, field_name):
+    try:
+        model._meta.get_field(field_name)
+        return True
+    except FieldDoesNotExist:
+        return False
 
 
 class CustomModelViewSet(
@@ -109,8 +116,13 @@ class CustomModelViewSet(
 
     def destroy(self, request, *args, **kwargs):
         keys = kwargs.get("pk", None).split(",")
+
         if keys:
-            self.get_queryset().filter(id__in=keys).delete()
+            models = self.get_queryset().filter(id__in=keys)
+            for model in models:
+                if has_field(model, "file"):
+                    model.file.delete()
+            self.perform_destroy(model)
             return JsonResponse(data=[], msg="删除成功")
         else:
             return JsonResponse(msg="未获取到keys字段")
@@ -118,19 +130,3 @@ class CustomModelViewSet(
     keys = openapi.Schema(
         description="主键列表", type=openapi.TYPE_ARRAY, items=openapi.TYPE_STRING
     )
-
-    @swagger_auto_schema(
-        request_body=openapi.Schema(
-            type=openapi.TYPE_OBJECT, required=["keys"], properties={"keys": keys}
-        ),
-        operation_summary="批量删除",
-    )
-    @action(detail=False, methods=["delete"])
-    def multiple_delete(self, request, *args, **kwargs):
-        request_data = request.data
-        keys = request_data.get("keys", None)
-        if keys:
-            self.get_queryset().filter(id__in=keys).delete()
-            return JsonResponse(data=[], msg="删除成功")
-        else:
-            return JsonResponse(msg="未获取到keys字段")

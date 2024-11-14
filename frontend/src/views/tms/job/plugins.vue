@@ -103,7 +103,7 @@
       <el-table-column
         label="插件地址"
         align="center"
-        prop="url"
+        prop="file"
         :show-overflow-tooltip="true"
         v-if="columns[2].visible"
       />
@@ -284,7 +284,7 @@ function handleSelectionChange(selection) {
 /** 上传按钮操作 */
 function handleScript(row) {
   preview.value = true;
-  file.value = row.url;
+  file.value = row.file;
   title.value = "插件预览";
 }
 
@@ -318,9 +318,9 @@ onMounted(() => {
 
 /** 下载按钮操作 */
 function handleDownLoad(row) {
-  let url = row.url;
+  let file = row.file;
   proxy.download("tms/job/plugin/download/", row.name, {
-    url,
+    file,
   });
 }
 

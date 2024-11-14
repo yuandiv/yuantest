@@ -14,14 +14,14 @@ def media_file_name(instance, filename):
 
 class FileList(CoreModel):
     name = models.CharField(null=True, blank=True, max_length=50, verbose_name="名称")
-    url = models.FileField(upload_to=media_file_name)
+    file = models.FileField(upload_to=media_file_name)
     size = models.IntegerField(default=0, verbose_name="文件大小")
     md5sum = models.CharField(blank=True, max_length=36, verbose_name="文件md5")
 
     def save(self, *args, **kwargs):
         if not self.md5sum:  # file is new
             md5 = hashlib.md5()
-            for chunk in self.url.chunks():
+            for chunk in self.file.chunks():
                 md5.update(chunk)
             self.md5sum = md5.hexdigest()
         super(FileList, self).save(*args, **kwargs)

@@ -106,7 +106,7 @@
       <el-table-column
         label="文件地址"
         align="center"
-        prop="url"
+        prop="file"
         :show-overflow-tooltip="true"
         v-if="columns[2].visible"
       />
@@ -280,9 +280,9 @@ async function handleDelete(row) {
 
 /** 下载按钮操作 */
 function handleDownLoad(row) {
-  let url = row.url;
+  let file = row.file;
   proxy.download("sys/file/download/", row.name, {
-    url,
+    file,
   });
 }
 

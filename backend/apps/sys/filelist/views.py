@@ -6,6 +6,8 @@ from core.viewset import CustomModelViewSet
 from rest_framework.decorators import action
 from django.http import FileResponse
 from .filters import *
+from pathlib import Path
+from application.settings import BASE_DIR
 
 
 class FileViewSet(CustomModelViewSet):
@@ -24,6 +26,7 @@ class FileViewSet(CustomModelViewSet):
 
     @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
-        file_name = request.data.get("url")
-        response = FileResponse(open(file_name, "rb"))
+        file_name = request.data.get("file")
+        file_path = BASE_DIR.joinpath(Path(file_name))
+        response = FileResponse(open(file_path, "rb"))
         return response
