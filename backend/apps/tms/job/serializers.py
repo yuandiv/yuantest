@@ -133,7 +133,7 @@ class JobPluginSerializer(CustomModelSerializer):
     file = serializers.SerializerMethodField(read_only=True)
 
     def get_file(self, instance):
-        return "media/" + str(instance.file)
+        return "/media/" + str(instance.file)
 
     class Meta:
         model = JobPlugin

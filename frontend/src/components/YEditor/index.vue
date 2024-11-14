@@ -52,7 +52,6 @@ const editorConfig = {
         const src =
           window.location.origin +
           import.meta.env.VITE_APP_BASE_API +
-          "/" +
           res.data.file;
         insertFn(src, alt, href);
       },
@@ -96,7 +95,7 @@ const editorConfig = {
       // 自定义插入
       customInsert(res, insertFn) {
         // 文件服务器地址
-        const url = import.meta.env.VITE_APP_BASE_API + "/" + res.data.file;
+        const url = import.meta.env.VITE_APP_BASE_API + res.data.file;
         insertFn(url);
       },
       // 单个文件上传成功之后

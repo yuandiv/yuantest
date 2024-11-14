@@ -335,6 +335,6 @@ class JobPluginViewSet(CustomModelViewSet):
     @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
         file_name = request.data.get("file")
-        file_path = BASE_DIR.joinpath(Path(file_name))
+        file_path = BASE_DIR.joinpath(Path(file_name).relative_to("/"))
         response = FileResponse(open(file_path, "rb"))
         return response
