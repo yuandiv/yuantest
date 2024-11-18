@@ -27,4 +27,4 @@ class Product(CoreModel):
         db_table = table_prefix + "pms_product"
         verbose_name = "产品管理"
         verbose_name_plural = verbose_name
-        ordering = ("-update_time",)
+        ordering = ("-create_time",)

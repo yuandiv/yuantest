@@ -82,7 +82,7 @@
       <el-table-column width="55">
         <template #default="scope">
           <el-radio
-            :value="scope.row.url"
+            :value="scope.row.file"
             v-model="currentRow"
             @change="handleRadioChange(scope.row)"
           >
@@ -112,7 +112,7 @@
       <el-table-column
         label="文件地址"
         align="center"
-        prop="url"
+        prop="file"
         :show-overflow-tooltip="true"
         v-if="columns[2].visible"
       />
@@ -273,7 +273,7 @@ function resetQuery() {
 
 /** 单选框选中数据 */
 function handleRadioChange(row) {
-  currentRow.value = row.url;
+  currentRow.value = row.file;
 }
 
 /** 配置按钮操作 */
@@ -307,9 +307,9 @@ async function handleDelete(row) {
 
 /** 下载按钮操作 */
 function handleDownLoad(row) {
-  let url = row.url;
+  let file = row.file;
   proxy.download("/sys/file/download/", row.name, {
-    url,
+    file,
   });
 }
 
