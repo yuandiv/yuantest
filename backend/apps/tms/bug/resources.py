@@ -43,6 +43,13 @@ class BugResources(CustomerModelResource):
         return DictData.objects.get(type="tms_bug_status", value=instance.status).label
 
     @staticmethod
+    def dehydrate_resolved_type(instance: Bug):
+        dict_map = DictData.objects.filter(
+            type="tms_bug_resolved_type", value=instance.resolved_type
+        ).first()
+        return dict_map.label if dict_map else None
+
+    @staticmethod
     def dehydrate_description(instance: Bug):
         return BeautifulSoup(instance.description, "lxml").get_text(
             separator="\n", strip=True
@@ -61,6 +68,7 @@ class BugResources(CustomerModelResource):
             "owner",
             "description",
             "status",
+            "resolved_type",
             "remark",
         )
         import_id_fields = ("number",)

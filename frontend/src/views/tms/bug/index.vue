@@ -244,11 +244,26 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="解决方案"
+        align="center"
+        width="120"
+        prop="resolved_type"
+        v-if="columns[9].visible"
+        sortable
+      >
+        <template #default="scope">
+          <y-dict-tag
+            :options="tms_bug_resolved_type"
+            :value="scope.row.resolved_type"
+          />
+        </template>
+      </el-table-column>
+      <el-table-column
         label="创建人"
         width="100"
         align="center"
         prop="creator_name"
-        v-if="columns[9].visible"
+        v-if="columns[10].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -256,7 +271,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[10].visible"
+        v-if="columns[11].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -427,13 +442,19 @@ import BugPending from "./components/BugPending";
 import { listProduct } from "@/api/pms/product";
 
 const { proxy } = getCurrentInstance();
-const { tms_bug_status, sys_priority_level, sys_gravity_level, tms_bug_type } =
-  proxy.useDict(
-    "tms_bug_status",
-    "sys_priority_level",
-    "sys_gravity_level",
-    "tms_bug_type"
-  );
+const {
+  tms_bug_status,
+  sys_priority_level,
+  sys_gravity_level,
+  tms_bug_type,
+  tms_bug_resolved_type,
+} = proxy.useDict(
+  "tms_bug_status",
+  "sys_priority_level",
+  "sys_gravity_level",
+  "tms_bug_type",
+  "tms_bug_resolved_type"
+);
 
 const route = useRoute();
 
@@ -474,8 +495,9 @@ const columns = ref([
   { key: 6, label: `缺陷类型`, visible: true },
   { key: 7, label: `影响版本`, visible: true },
   { key: 8, label: `状态`, visible: true },
-  { key: 9, label: `创建人`, visible: true },
-  { key: 10, label: `创建时间`, visible: true },
+  { key: 9, label: `解决方案`, visible: true },
+  { key: 10, label: `创建人`, visible: true },
+  { key: 11, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
