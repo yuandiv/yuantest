@@ -31,6 +31,13 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="严重性" prop="gravity">
+        <y-select
+          v-model="queryParams.gravity"
+          placeholder="请选择严重性"
+          :options="tms_gravity_level"
+        />
+      </el-form-item>
       <el-form-item label="缺陷状态" prop="status">
         <y-select
           v-model="queryParams.status"

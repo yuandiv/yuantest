@@ -15,4 +15,12 @@ class UsersFilterSet(FilterSet):
 
     class Meta:
         model = Users
-        fields = ["name", "username", "email", "mobile", "start_time", "end_time"]
+        fields = [
+            "name",
+            "username",
+            "email",
+            "mobile",
+            "start_time",
+            "end_time",
+            "dept",
+        ]
