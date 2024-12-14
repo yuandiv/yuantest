@@ -35,7 +35,7 @@
         <y-select
           v-model="queryParams.gravity"
           placeholder="请选择严重性"
-          :options="tms_gravity_level"
+          :options="sys_gravity_level"
         />
       </el-form-item>
       <el-form-item label="缺陷状态" prop="status">
@@ -112,6 +112,7 @@
           :url="'tms/bug/export/'"
           :ids="ids"
           :filename="'bug_data'"
+          :exportToWord="handleExportToWord"
           v-hasPermi="['tms:bug:export']"
         />
       </el-col>
@@ -602,6 +603,18 @@ function handlePending(row) {
 function handleImport() {
   upload.title = "缺陷导入";
   upload.open = true;
+}
+
+/** 导出为PDF */
+function handleExportToWord() {
+  try {
+    let url = "tms/bug/export_to_word/";
+    let filename = `缺陷报表_${Date.now()}.docx`;
+    let params = { ids: ids.value };
+    proxy.download(url, filename, params);
+  } catch (error) {
+    console.error("Error in generate report document:", error);
+  }
 }
 
 /** 删除按钮操作 */
