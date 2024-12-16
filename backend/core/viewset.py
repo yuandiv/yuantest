@@ -122,11 +122,7 @@ class CustomModelViewSet(
             for model in models:
                 if has_field(model, "file"):
                     model.file.delete()
-            self.perform_destroy(model)
+                self.perform_destroy(model)
             return JsonResponse(data=[], msg="删除成功")
         else:
             return JsonResponse(msg="未获取到keys字段")
-
-    keys = openapi.Schema(
-        description="主键列表", type=openapi.TYPE_ARRAY, items=openapi.TYPE_STRING
-    )

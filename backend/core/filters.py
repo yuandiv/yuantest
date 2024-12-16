@@ -52,8 +52,6 @@ class DataLevelPermissionsFilter(BaseFilterBackend):
         """
         api = request.path  # 当前请求接口
         method = request.method  # 当前请求方法
-        methodList = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
-        method = methodList.index(method)
         # ***接口白名单***
         white_list = WhiteList.objects.filter(status="0").values(
             permission__api=F("url"), permission__method=F("method")
