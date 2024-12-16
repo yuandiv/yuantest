@@ -42,7 +42,8 @@
     "vue-router": "4.4.5",
     "vuedraggable": "^4.1.0",
     "vuex": "^4.0.2",
-    "xterm": "^5.3.0"
+    "xterm": "^5.3.0",
+    "yuantest": "file:"
   },
   "devDependencies": {
     "@types/splitpanes": "^2.2.6",
