@@ -18,6 +18,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="负责人" prop="owner">
+            <y-select
+              v-model="form.owner"
+              placeholder="请选择负责人"
+              :optionsFunc="listUser"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="解决版本" prop="resolved_version">
             <y-select
               v-model="form.resolved_version"
@@ -26,8 +37,6 @@
             />
           </el-form-item>
         </el-col>
-      </el-row>
-      <el-row>
         <el-col :span="12">
           <el-form-item label="解决时间" prop="resolved_time">
             <el-date-picker
@@ -35,15 +44,6 @@
               type="datetime"
               placeholder="请期望解决时间"
               style="width: 100%"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="负责人" prop="owner">
-            <y-select
-              v-model="form.owner"
-              placeholder="请选择负责人"
-              :optionsFunc="listUser"
             />
           </el-form-item>
         </el-col>
@@ -82,8 +82,9 @@ const data = reactive({
   form: {},
   rules: {
     resolved_type: [
-      { required: true, message: "缺陷解决类型不能为空", trigger: "blur" },
+      { required: true, message: "缺陷解决方案不能为空", trigger: "blur" },
     ],
+    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
   },
 });
 

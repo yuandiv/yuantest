@@ -77,6 +77,7 @@ function submit() {
   proxy.$refs["activeBugRef"].validate((valid) => {
     if (valid) {
       form.value.status = "activated"; // 将缺陷状态置为 “已激活”
+      form.value.activations += 1; // 激活次数加1
       form.value.resolved_type = "";
       props.updateMethod(form.value).then((res) => {
         proxy.$modal.msgSuccess("激活成功");

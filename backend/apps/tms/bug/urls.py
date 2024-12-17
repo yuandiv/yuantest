@@ -5,8 +5,8 @@ from django.urls import path
 from apps.tms.bug.views import *
 
 router = routers.SimpleRouter()
-router.register(r'', BugViewSet)
+router.register(r"comment", BugCommentViewSet)
+router.register(r"", BugViewSet)
 
-urlpatterns = [
-]
+urlpatterns = []
 urlpatterns += router.urls

@@ -5,7 +5,7 @@ from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
 from apps.pms.models import Requirement
 from apps.sys.models import DictData
-from .models import Bug
+from .models import Bug, BugComment
 
 
 class BugSerializer(CustomModelSerializer):
@@ -67,4 +67,15 @@ class BugTreeSelectSerializer(CustomModelSerializer):
     class Meta:
         model = Requirement
         fields = ["id", "name", "parent", "type"]
+        read_only_fields = ["id"]
+
+
+class BugCommentSerializer(CustomModelSerializer):
+    """
+    缺陷评论管理-序列化器
+    """
+
+    class Meta:
+        model = BugComment
+        fields = "__all__"
         read_only_fields = ["id"]

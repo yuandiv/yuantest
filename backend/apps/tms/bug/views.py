@@ -81,3 +81,18 @@ class BugViewSet(CustomModelViewSet):
             file_stream, as_attachment=True, filename="缺陷报表.docx"
         )
         return response
+
+
+class BugCommentViewSet(CustomModelViewSet):
+    """
+    缺陷评论管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+
+    queryset = BugComment.objects.all()
+    serializer_class = BugCommentSerializer
+    filterset_class = BugCommentFilterSet

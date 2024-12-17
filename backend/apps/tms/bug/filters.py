@@ -27,3 +27,12 @@ class BugFilterSet(FilterSet):
             "start_time",
             "end_time",
         ]
+
+
+class BugCommentFilterSet(FilterSet):
+
+    class Meta:
+        model = BugComment
+        fields = [
+            "bug",
+        ]

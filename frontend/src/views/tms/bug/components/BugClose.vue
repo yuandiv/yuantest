@@ -6,14 +6,15 @@
       :rules="rules"
       size="default"
       label-width="120px"
+      label-position="top"
     >
       <el-row>
         <el-col>
-          <el-form-item label="备注" prop="closed_description">
+          <el-form-item prop="closed_description">
             <y-editor
               editorId="editorBugClose"
               v-model="form.closed_description"
-              placeholder="请输入备注信息"
+              placeholder="请输入关闭信息"
             />
           </el-form-item>
         </el-col>

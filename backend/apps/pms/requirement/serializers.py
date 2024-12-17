@@ -117,7 +117,7 @@ class RequirementBugSerializer(CustomModelSerializer):
         gravity_lable = DictData.objects.get(
             type="sys_gravity_level", value=instance.gravity
         ).label
-        return f"【{gravity_lable}】 {instance.number}"
+        return f"【{gravity_lable}】 【{instance.number}】{instance.name}"
 
     class Meta:
         model = Bug

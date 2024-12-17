@@ -267,11 +267,20 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="激活次数"
+        align="center"
+        width="120"
+        prop="activations"
+        v-if="columns[10].visible"
+        sortable
+      >
+      </el-table-column>
+      <el-table-column
         label="创建人"
         width="100"
         align="center"
         prop="creator_name"
-        v-if="columns[10].visible"
+        v-if="columns[11].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -279,7 +288,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[11].visible"
+        v-if="columns[12].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -289,7 +298,7 @@
         </template>
       </el-table-column>
 
-      <el-table-column label="操作" fixed="right" align="center" width="200">
+      <el-table-column label="操作" fixed="right" align="center">
         <template #default="scope">
           <el-tooltip content="修改" placement="top">
             <el-button
@@ -354,6 +363,16 @@
             >
             </el-button>
           </el-tooltip>
+          <el-tooltip content="评论" placement="top">
+            <el-button
+              link
+              type="primary"
+              icon="ChatLineSquare"
+              @click="handleComment(scope.row)"
+              v-hasPermi="['tms:bug:comment']"
+            >
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="删除" placement="top">
             <el-button
               link
@@ -390,6 +409,20 @@
       @close="open = false"
     >
     </au-bug>
+
+    <!-- 添加或修改对话框 -->
+    <au-comment
+      :id="id"
+      v-model="openBugComment"
+      :title="title"
+      :operate="operate"
+      :getMethod="getBugComment"
+      :addMethod="addBugComment"
+      :updateMethod="updateBugComment"
+      @submited="submited"
+      @close="openBugComment = false"
+    >
+    </au-comment>
 
     <bug-active
       :id="id"
@@ -442,7 +475,15 @@
 
 <script setup name="BugList">
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
+import {
+  listBugComment,
+  getBugComment,
+  addBugComment,
+  updateBugComment,
+  delBugComment,
+} from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
+import AuComment from "./components/AuComment";
 import BugActive from "./components/BugActive";
 import BugClose from "./components/BugClose";
 import BugResolve from "./components/BugResolve";
@@ -482,6 +523,7 @@ const openActiveBug = ref(false);
 const openCloseBug = ref(false);
 const openResolveBug = ref(false);
 const openPendingBug = ref(false);
+const openBugComment = ref(false);
 
 /*** 导入参数 */
 const upload = reactive({
@@ -504,8 +546,9 @@ const columns = ref([
   { key: 7, label: `影响版本`, visible: true },
   { key: 8, label: `状态`, visible: true },
   { key: 9, label: `解决方案`, visible: true },
-  { key: 10, label: `创建人`, visible: true },
-  { key: 11, label: `创建时间`, visible: true },
+  { key: 10, label: `激活次数`, visible: false },
+  { key: 11, label: `创建人`, visible: true },
+  { key: 12, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
@@ -597,6 +640,13 @@ function handlePending(row) {
   id.value = row.id || ids.value;
   openPendingBug.value = true;
   title.value = "挂起缺陷";
+}
+
+/** 评论按钮操作 */
+function handleComment(row) {
+  id.value = row.id || ids.value;
+  openBugComment.value = true;
+  title.value = "评论缺陷";
 }
 
 /** 导入按钮操作 */

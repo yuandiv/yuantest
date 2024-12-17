@@ -56,6 +56,31 @@
               <div v-html="form.remark"></div>
             </div>
           </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
+              <h4><strong>评论信息</strong></h4>
+            </div>
+            <div class="card-body">
+              <div>
+                <el-timeline style="max-width: 600px">
+                  <el-timeline-item
+                    v-for="(comment, index) in comments"
+                    :key="index"
+                    :timestamp="
+                      comment.create_time + ' ： ' + comment.creator_name
+                    "
+                    type="primary"
+                    :hollow="true"
+                    placement="top"
+                    size="large"
+                  >
+                    <div v-html="comment.content"></div>
+                  </el-timeline-item>
+                </el-timeline>
+              </div>
+            </div>
+          </el-card>
         </el-col>
 
         <!-- 右侧属性展示 -->
@@ -197,6 +222,7 @@
 
 <script setup name="BugInfo">
 import { getBug, getHistory, updateBug, delBug } from "@/api/tms/bug";
+import { listBugComment } from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
 
 const { proxy } = getCurrentInstance();
@@ -221,6 +247,7 @@ const loading = ref(false);
 const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
+const comments = ref([]);
 
 const data = reactive({
   form: {},
@@ -238,6 +265,9 @@ function getInfo() {
   });
   getHistory(id).then((res) => {
     historys.value = res.data;
+  });
+  listBugComment({ bug: id }).then((res) => {
+    comments.value = res.data;
   });
 }
 

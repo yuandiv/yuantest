@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 
+import uuid
 from time import time
 from django.db import models
 from core.models import CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
+from application import settings
 import reversion
 
 
@@ -72,6 +74,7 @@ class Bug(CoreModel):
         db_constraint=False,
         verbose_name="解决版本",
     )
+    activations = models.IntegerField(default=0, verbose_name="激活次数")
     resolved_description = models.TextField(blank=True, verbose_name="解决描述")
     activated_description = models.TextField(blank=True, verbose_name="激活描述")
     pending_description = models.TextField(blank=True, verbose_name="挂起描述")
@@ -86,3 +89,47 @@ class Bug(CoreModel):
 
     def __str__(self) -> str:
         return self.number
+
+
+class BugComment(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+        verbose_name="Id",
+    )
+    bug = models.ForeignKey(
+        to="Bug",
+        related_name="bug_comment_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="缺陷信息",
+    )
+    creator = models.ForeignKey(
+        null=True,
+        to=settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        db_constraint=False,
+        verbose_name="创建人",
+    )
+    create_time = models.DateTimeField(
+        null=True,
+        blank=True,
+        auto_now_add=True,
+        verbose_name="创建时间",
+    )
+    update_time = models.DateTimeField(
+        null=True,
+        blank=True,
+        auto_now=True,
+        verbose_name="修改时间",
+    )
+    content = models.CharField(
+        null=True, blank=True, max_length=256, verbose_name="评论信息"
+    )
+
+    class Meta:
+        db_table = table_prefix + "tms_bug_comment"
+        verbose_name = "缺陷评论管理"
+        verbose_name_plural = verbose_name
+        ordering = ("-update_time",)

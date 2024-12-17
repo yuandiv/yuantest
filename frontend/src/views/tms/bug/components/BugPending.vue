@@ -6,15 +6,16 @@
       :rules="rules"
       size="default"
       label-width="120px"
+      label-position="top"
     >
       <el-row>
         <el-col>
-          <el-form-item label="描述" prop="pending_description">
+          <el-form-item prop="pending_description">
             <el-input
               v-model="form.remark"
               type="textarea"
               :rows="5"
-              placeholder="请输入描述信息"
+              placeholder="请输入挂起信息"
             />
           </el-form-item>
         </el-col>
