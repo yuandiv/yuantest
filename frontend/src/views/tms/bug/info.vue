@@ -233,6 +233,7 @@
       :title="title"
       operate="add"
       :getMethod="getBugComment"
+      :addMethod="addBugComment"
       :updateMethod="updateBugComment"
       @submited="submited"
       @close="openBugComment = false"

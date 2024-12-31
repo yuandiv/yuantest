@@ -23,7 +23,6 @@
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="submit">确定</el-button>
-        <el-button type="warning" @click="reset">重置</el-button>
         <el-button @click="emit('close')">取消</el-button>
       </div>
     </template>
@@ -63,15 +62,8 @@ function open() {
       });
       break;
     default:
-      reset();
       break;
   }
-}
-
-/** 重置Form方法 */
-function reset() {
-  form.value = {};
-  proxy.resetForm("addRef");
 }
 
 /** 提交按钮事件 */
