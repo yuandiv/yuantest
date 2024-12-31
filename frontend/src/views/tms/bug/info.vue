@@ -10,6 +10,16 @@
         </el-col>
         <el-col :span="1.5">
           <el-button
+            type="primary"
+            plain
+            icon="ChatLineSquare"
+            @click="handleComment"
+            v-hasPermi="['tms:bug:comment']"
+            >评论
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
             type="warning"
             plain
             icon="Edit"
@@ -210,20 +220,37 @@
       :id="id"
       v-model="open"
       :title="title"
-      :operate="operate"
+      operate="update"
       :getMethod="getBug"
       :updateMethod="updateBug"
       @submited="submited"
       @close="open = false"
     >
     </au-bug>
+    <au-comment
+      :id="id"
+      v-model="openBugComment"
+      :title="title"
+      operate="add"
+      :getMethod="getBugComment"
+      :updateMethod="updateBugComment"
+      @submited="submited"
+      @close="openBugComment = false"
+    >
+    </au-comment>
   </div>
 </template>
 
 <script setup name="BugInfo">
 import { getBug, getHistory, updateBug, delBug } from "@/api/tms/bug";
+import {
+  getBugComment,
+  addBugComment,
+  updateBugComment,
+} from "@/api/tms/bug/comment";
 import { listBugComment } from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
+import AuComment from "./components/AuComment";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -244,10 +271,10 @@ const id = ref(null);
 const open = ref(false);
 const title = ref("");
 const loading = ref(false);
-const operate = ref("update");
 const activeName = ref("1");
 const historys = ref([]);
 const comments = ref([]);
+const openBugComment = ref(false);
 
 const data = reactive({
   form: {},
@@ -279,6 +306,13 @@ function handleCommand(command) {
 /** 返回按钮操作 */
 function handleBack() {
   proxy.$router.back();
+}
+
+/** 评论按钮操作 */
+function handleComment() {
+  id.value = form.value.id;
+  openBugComment.value = true;
+  title.value = "评论缺陷";
 }
 
 /** 修改操作 */
