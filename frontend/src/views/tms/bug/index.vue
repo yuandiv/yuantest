@@ -274,6 +274,12 @@
         v-if="columns[10].visible"
         sortable
       >
+        <template #default="scope">
+          <y-dict-tag
+            :options="tms_bug_resolved_type"
+            :vlaue="scope.row.resolved_type"
+          />
+        </template>
       </el-table-column>
       <el-table-column
         label="创建人"
@@ -473,7 +479,7 @@
   </div>
 </template>
 
-<script setup name="BugList">
+<script setup name="产品缺陷">
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
 import {
   listBugComment,
