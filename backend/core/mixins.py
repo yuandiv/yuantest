@@ -87,6 +87,7 @@ class ImportSerializerMixin:
             dataset.load(import_file.read())
         if import_resources.auto_import_headers:
             dataset.headers = import_resources().set_import_headers(dataset.headers)
+        import_resources.user = request.user
         result = import_resources().import_data(
             dataset, dry_run=True, raise_errors=True
         )
