@@ -7,12 +7,24 @@ from collections import OrderedDict
 from django.db import models
 from django.db.models import Q, F
 from timezone_field import TimeZoneField
+from django_filters import CharFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from django_filters.utils import get_model_field
 from rest_framework.filters import BaseFilterBackend
-
+from django_filters.filters import DateFilter
 from apps.sys.models import Dept, WhiteList
 from taggit.managers import TaggableManager
+
+
+class MultiTagFilter(CharFilter):
+    def filter(self, qs, value):
+        if value:
+            # 将输入的字符串按逗号分割成多个标签
+            tags = [tag.strip() for tag in value.split(",")]
+            # 对每个标签进行过滤
+            for tag in tags:
+                qs = qs.filter(tags__name__icontains=tag)
+        return qs
 
 
 class DataLevelPermissionsFilter(BaseFilterBackend):
@@ -179,12 +191,7 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
                         # Field types without filtering.
                         if isinstance(
                             field,
-                            (
-                                models.FileField,
-                                models.JSONField,
-                                TimeZoneField,
-                                TaggableManager,
-                            ),
+                            (models.FileField, models.JSONField, TimeZoneField),
                         ):
                             continue
                         # warn if the field doesn't exist.
@@ -230,6 +237,15 @@ class CustomDjangoFilterBackend(DjangoFilterBackend):
                 class Meta(MetaBase):
                     model = queryset.model
                     fields = filterset_fields
+                    filter_overrides = {
+                        TaggableManager: {
+                            "filter_class": MultiTagFilter,
+                            "extra": lambda f: {
+                                "lookup_expr": "icontains",
+                                "field_name": "tags__name",
+                            },
+                        }
+                    }
 
             return AutoFilterSet
 

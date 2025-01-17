@@ -85,15 +85,26 @@
       </el-row>
       <el-row>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="owner">
+          <el-form-item label="测试接口人" prop="towner">
             <y-select
-              v-model="form.owner"
-              placeholder="请选择负责人"
+              v-model="form.towner"
+              placeholder="请选择测试接口人"
               :optionsFunc="listUser"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="开发接口人" prop="downer">
+            <y-select
+              v-model="form.downer"
+              placeholder="请选择开发接口人"
+              :optionsFunc="listUser"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col>
           <el-form-item label="期望解决时间" prop="resolved_time_expected">
             <el-date-picker
               v-model="form.resolved_time_expected"
@@ -195,7 +206,12 @@ const data = reactive({
     resolved_time_expected: [
       { required: true, message: "期望解决时间不能为空", trigger: "blur" },
     ],
-    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    towner: [
+      { required: true, message: "开发接口人不能为空", trigger: "blur" },
+    ],
+    downer: [
+      { required: true, message: "测试接口人不能为空", trigger: "blur" },
+    ],
     tcs: [{ required: true, message: "关联用例不能为空", trigger: "blur" }],
     description: [
       { required: true, message: "缺陷描述不能为空", trigger: "blur" },

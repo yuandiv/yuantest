@@ -1,10 +1,14 @@
 from django_filters.rest_framework import FilterSet
 from django_filters.filters import *
+from django_filters import FilterSet, CharFilter
+from taggit.managers import TaggableManager
+from core.filters import MultiTagFilter
 from .models import *
 
 
 class BugFilterSet(FilterSet):
     name = CharFilter(lookup_expr="contains")
+    number = CharFilter(lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -21,12 +25,23 @@ class BugFilterSet(FilterSet):
             "type",
             "priority",
             "gravity",
-            "owner",
+            "towner",
+            "downer",
+            "tags",
             "creator",
             "status",
             "start_time",
             "end_time",
         ]
+        filter_overrides = {
+            TaggableManager: {
+                "filter_class": MultiTagFilter,
+                "extra": lambda f: {
+                    "lookup_expr": "icontains",
+                    "field_name": "tags__name",
+                },
+            }
+        }
 
 
 class BugCommentFilterSet(FilterSet):

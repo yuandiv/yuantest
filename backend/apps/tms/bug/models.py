@@ -42,12 +42,19 @@ class Bug(CoreModel):
         db_constraint=False,
         verbose_name="关联用例",
     )
-    owner = models.ForeignKey(
+    towner = models.ForeignKey(
         to="sys.Users",
         related_name="bug_towner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
-        verbose_name="负责人",
+        verbose_name="测试接口人",
+    )
+    downer = models.ForeignKey(
+        to="sys.Users",
+        related_name="bug_downer_set",
+        on_delete=models.DO_NOTHING,
+        db_constraint=False,
+        verbose_name="开发接口人",
     )
     number = models.CharField(
         unique=True, max_length=128, default=timestamp_bug, verbose_name="缺陷编号"

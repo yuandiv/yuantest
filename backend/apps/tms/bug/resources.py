@@ -14,7 +14,8 @@ class BugResources(CustomerModelResource):
     product = Field(attribute="product", widget=ForeignKeyWidget(Product, field="name"))
     module = Field(attribute="module", widget=ForeignKeyWidget(Module, field="name"))
     version = Field(attribute="version", widget=ForeignKeyWidget(Version, field="name"))
-    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="name"))
+    towner = Field(attribute="towner", widget=ForeignKeyWidget(Users, field="name"))
+    towner = Field(attribute="downer", widget=ForeignKeyWidget(Users, field="name"))
 
     def import_row(self, row, instance, **kwargs):
         row["type"] = DictData.objects.get(
@@ -65,7 +66,8 @@ class BugResources(CustomerModelResource):
             "type",
             "version",
             "gravity",
-            "owner",
+            "towner",
+            "downer",
             "description",
             "status",
             "resolved_type",
