@@ -6,7 +6,6 @@
       ref="queryRef"
       :inline="true"
       v-show="showSearch"
-      label-width="68px"
     >
       <el-form-item label="产品名称" prop="product">
         <y-select
@@ -43,6 +42,35 @@
           v-model="queryParams.status"
           placeholder="请选择缺陷状态"
           :options="tms_bug_status"
+        />
+      </el-form-item>
+      <el-form-item label="开发接口人" prop="downer">
+        <y-select
+          v-model="queryParams.downer"
+          placeholder="请选择开发接口人"
+          :optionsFunc="listUser"
+        />
+      </el-form-item>
+      <el-form-item label="测试接口人" prop="towner">
+        <y-select
+          v-model="queryParams.towner"
+          placeholder="请选择测试接口人"
+          :optionsFunc="listUser"
+        />
+      </el-form-item>
+      <el-form-item label="创建人" prop="creator">
+        <y-select
+          v-model="queryParams.creator"
+          placeholder="请选择创建人"
+          :optionsFunc="listUser"
+        />
+      </el-form-item>
+      <el-form-item label="标签" prop="tags">
+        <el-input
+          v-model="queryParams.tags"
+          placeholder="请输入标签"
+          clearable
+          @keyup.enter="handleQuery"
         />
       </el-form-item>
       <el-form-item label="创建时间" style="width: 308px">
@@ -240,7 +268,7 @@
         sortable
       />
       <el-table-column
-        label="状态"
+        label="缺陷状态"
         align="center"
         width="120"
         prop="status"
@@ -282,11 +310,29 @@
         </template>
       </el-table-column>
       <el-table-column
+        label="开发接口人"
+        align="center"
+        width="120"
+        prop="downer.label"
+        v-if="columns[11].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
+        label="测试接口人"
+        align="center"
+        width="120"
+        prop="downer.label"
+        v-if="columns[12].visible"
+        :show-overflow-tooltip="true"
+        sortable
+      />
+      <el-table-column
         label="创建人"
         width="100"
         align="center"
         prop="creator_name"
-        v-if="columns[11].visible"
+        v-if="columns[13].visible"
         sortable
         :show-overflow-tooltip="true"
       />
@@ -294,7 +340,7 @@
         label="创建时间"
         align="center"
         prop="create_time"
-        v-if="columns[12].visible"
+        v-if="columns[14].visible"
         width="160"
         sortable
         :show-overflow-tooltip="true"
@@ -495,6 +541,7 @@ import BugClose from "./components/BugClose";
 import BugResolve from "./components/BugResolve";
 import BugPending from "./components/BugPending";
 import { listProduct } from "@/api/pms/product";
+import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
 const {
@@ -547,14 +594,16 @@ const columns = ref([
   { key: 2, label: `严重性`, visible: true },
   { key: 3, label: `缺陷名称`, visible: true },
   { key: 4, label: `所属产品`, visible: true },
-  { key: 5, label: `所属模块`, visible: true },
-  { key: 6, label: `缺陷类型`, visible: true },
-  { key: 7, label: `影响版本`, visible: true },
-  { key: 8, label: `状态`, visible: true },
+  { key: 5, label: `所属模块`, visible: false },
+  { key: 6, label: `缺陷类型`, visible: false },
+  { key: 7, label: `影响版本`, visible: false },
+  { key: 8, label: `缺陷状态`, visible: true },
   { key: 9, label: `解决方案`, visible: true },
   { key: 10, label: `激活次数`, visible: false },
-  { key: 11, label: `创建人`, visible: true },
-  { key: 12, label: `创建时间`, visible: true },
+  { key: 11, label: `测试接口人`, visible: true },
+  { key: 12, label: `开发接口人`, visible: true },
+  { key: 13, label: `创建人`, visible: true },
+  { key: 14, label: `创建时间`, visible: true },
 ]);
 
 const data = reactive({
