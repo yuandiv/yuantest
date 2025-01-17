@@ -151,10 +151,10 @@
                     form.resolved_time_expected
                   }}</el-descriptions-item>
                   <el-descriptions-item label="开发接口人">{{
-                    form.downer.label
+                    form.downer ? form.downer.label : ""
                   }}</el-descriptions-item>
                   <el-descriptions-item label="测试接口人">{{
-                    form.towner.label
+                    form.towner ? form.towner.label : ""
                   }}</el-descriptions-item>
                   <el-descriptions-item label="创建人">{{
                     form.creator_name

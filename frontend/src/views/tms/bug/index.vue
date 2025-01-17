@@ -322,7 +322,7 @@
         label="测试接口人"
         align="center"
         width="120"
-        prop="downer.label"
+        prop="towner.label"
         v-if="columns[12].visible"
         :show-overflow-tooltip="true"
         sortable
