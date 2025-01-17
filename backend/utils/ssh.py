@@ -2,7 +2,7 @@ import re
 import time
 import paramiko
 import logging
-# from fabric import Connection
+from fabric import Connection
 
 # 远程模式
 
@@ -11,35 +11,33 @@ class SSH:
     def __init__(self, host, username, password, port=22):
         self.ssh = paramiko.SSHClient()
         self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-        self.ssh.connect(hostname=host, username=username,
-                         password=password, port=port)
+        self.ssh.connect(hostname=host, username=username, password=password, port=port)
         self.channel = self.ssh.invoke_shell()
         self.sftp = self.ssh.open_sftp()
         time.sleep(0.5)
 
-    def cmd(self, cmd, keywords=r'\[.*\]\#\s*$', times=60):
+    def cmd(self, cmd, keywords=r"\[.*\]\#\s*$", times=60):
         """执行命令"""
         count = 0
-        rrecv = ''
+        rrecv = ""
         try:
             self.channel.send(cmd + "\n")
             while count < times:
                 time.sleep(0.5)
-                buf = self.channel.recv(
-                    1024 * 1024).decode(encoding='utf-8', errors="ignore")
+                buf = self.channel.recv(1024 * 1024).decode(
+                    encoding="utf-8", errors="ignore"
+                )
                 # 处理特殊字符和 ANSI 控制字符
-                buf = re.sub(
-                    r'\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?', '', buf)
+                buf = re.sub(r"\x1b\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]?", "", buf)
                 # 处理Last login
-                buf = re.sub(
-                    r'Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n', '', buf)
+                buf = re.sub(r"Last login:.*from\s\d+\.\d+\.\d+\.\d+\r\r\n", "", buf)
                 count += 1
                 logging.info(buf)
                 rrecv += buf
                 if re.search(keywords, buf):
                     break
         except Exception as ex:
-            logging.error('Error:Command Error!')
+            logging.error("Error:Command Error!")
             rrecv += str(ex)
         return rrecv
 
@@ -55,16 +53,17 @@ class SSH:
         self.close()
 
 
-class SSH2():
+class SSH2:
     def __init__(self, host, username, password) -> None:
         # 初始化连接
-        self.ssh = Connection(host=host, user=username,
-                              connect_kwargs={'password': password})
+        self.ssh = Connection(
+            host=host, user=username, connect_kwargs={"password": password}
+        )
 
     def cmd(self, cmd):
         # 执行远程脚本
         try:
-            result = self.ssh.run(cmd, hide=True)
+            result = self.ssh.run(cmd, hide=True, encoding="utf-8")
         except Exception as e:
             result = []
         return result

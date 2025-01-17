@@ -70,6 +70,10 @@ class JobLogListSerializer(CustomModelSerializer):
     job_type = serializers.CharField(source="job.type")
     executor_name = serializers.SerializerMethodField(read_only=True)
     analyser_name = serializers.SerializerMethodField(read_only=True)
+    module_name = serializers.SerializerMethodField(read_only=True)
+
+    def get_module_name(self, instance):
+        return instance.module.name
 
     def get_executor_name(self, instance):
         if not hasattr(instance, "executor"):

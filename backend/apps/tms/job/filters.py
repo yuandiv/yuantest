@@ -51,6 +51,10 @@ class JobLogFilterSet(FilterSet):
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
     end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
+    module_name = CharFilter(field_name="module", method="search_by_module_name")
+
+    def search_by_module_name(self, queryset, field, value):
+        return queryset.filter(module__name__icontains=value)
 
     class Meta:
         model = JobLog
@@ -65,4 +69,5 @@ class JobLogFilterSet(FilterSet):
             "status",
             "start_time",
             "end_time",
+            "module_name",
         ]
