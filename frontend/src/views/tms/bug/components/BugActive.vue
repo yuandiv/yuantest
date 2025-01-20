@@ -9,10 +9,10 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="owner">
+          <el-form-item label="开发接口人" prop="downer">
             <y-select
-              v-model="form.owner"
-              placeholder="请选择负责人"
+              v-model="form.downer"
+              placeholder="请选择开发接口人"
               :optionsFunc="listUser"
             />
           </el-form-item>
@@ -50,7 +50,9 @@ const emit = defineEmits(["submited", "close"]);
 const data = reactive({
   form: {},
   rules: {
-    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    downer: [
+      { required: true, message: "开发接口人不能为空", trigger: "blur" },
+    ],
   },
 });
 

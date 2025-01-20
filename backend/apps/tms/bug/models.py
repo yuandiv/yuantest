@@ -50,6 +50,8 @@ class Bug(CoreModel):
         verbose_name="测试接口人",
     )
     downer = models.ForeignKey(
+        null=True,
+        blank=True,
         to="sys.Users",
         related_name="bug_downer_set",
         on_delete=models.DO_NOTHING,

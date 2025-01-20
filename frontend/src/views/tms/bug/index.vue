@@ -226,7 +226,15 @@
         v-if="columns[3].visible"
         sortable
         :show-overflow-tooltip="true"
-      />
+      >
+        <template #default="scope">
+          <span>{{
+            `${scope.row.tags.length ? `【${scope.row.tags}】` : ""}${
+              scope.row.name
+            }`
+          }}</span>
+        </template>
+      </el-table-column>
       <el-table-column
         label="所属产品"
         align="center"
