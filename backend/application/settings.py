@@ -73,6 +73,8 @@ INSTALLED_APPS = [
     "import_export",
     # 版本跟踪
     "reversion",
+    # 定时任务
+    "django_apscheduler",
     # Apps
     "apps.sys",
     "apps.pms",
