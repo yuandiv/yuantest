@@ -194,20 +194,20 @@
       :limit="10"
       :fileSize="10"
     />
-    <pre-view
+    <y-file-preview
       v-model="preview"
       :file="file"
       :title="title"
       @close="preview = false"
     >
-    </pre-view>
+    </y-file-preview>
   </div>
 </template>
 
 <script setup name="JobPlugin">
 import { listJobPlugin, delJobPlugin } from "@/api/tms/job/plugin";
 import { listUser } from "@/api/sys/user";
-import PreView from "./components/PreView";
+import YFilePreview from "@/components/YFilePreview";
 
 const { proxy } = getCurrentInstance();
 const route = useRoute();

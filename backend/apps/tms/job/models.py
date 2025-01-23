@@ -60,7 +60,6 @@ class Job(CoreModel):
         max_length=128, null=True, blank=True, verbose_name="任务名称"
     )
     type = models.CharField(max_length=50, default="0", verbose_name="任务类型")
-    tag = models.CharField(max_length=50, default="0", verbose_name="标签")
     policy = models.CharField(max_length=50, default="0", verbose_name="执行策略")
     level = models.CharField(max_length=50, default="0", verbose_name="操作级别")
     plugin = models.ForeignKey(
@@ -216,7 +215,7 @@ class JobLog(CoreModel):
 def media_file_name(instance, filename):
     h = instance.md5sum
     basename, ext = os.path.splitext(filename)
-    return os.path.join("plugins", h[0:1], h[1:2], h + ext.lower())
+    return os.path.join("job/plugins", h[0:1], h[1:2], h + ext.lower())
 
 
 class JobPlugin(CoreModel):

@@ -340,6 +340,20 @@ export const dynamicRoutes = [
       }
     ]
   },
+  {
+    path: '/oms/hawkeye-job',
+    component: Layout,
+    hidden: true,
+    permissions: ['oms:hawkeye:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/oms/hawkeye/job'),
+        name: 'HawkeyeJob',
+        meta: { title: '监控任务', activeMenu: '/oms/hawkeye' }
+      }
+    ]
+  },
 ];
 
 const router = createRouter({

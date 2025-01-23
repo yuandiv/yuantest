@@ -249,7 +249,7 @@
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  执行参数
+                  定时任务
                 </span>
               </template>
               <el-input v-model="form.cron" placeholder="请输入cron执行表达式">
@@ -403,11 +403,6 @@ function handleShowCron() {
 /** 确定后回传值 */
 function submitCronTab(value) {
   form.value.cron = value;
-}
-
-/** 更新标签方法 */
-function handleTagsUpdate(data) {
-  form.value.tags = data;
 }
 
 /** 获取树节点及其选中状态 */
