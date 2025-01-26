@@ -55,7 +55,7 @@ class HawkeyeJobViewSet(CustomModelViewSet):
             return JsonResponse(data={"status": instance.status}, msg="修改成功")
         else:
             return JsonResponse(msg="修改失败")
-
+        
     @action(detail=False, methods=["PUT"])
     def start(self, request, *args, **kwargs):
         """
@@ -68,23 +68,6 @@ class HawkeyeJobViewSet(CustomModelViewSet):
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")
 
-    @action(detail=True, methods=["PUT"])
-    def retry(self, request, *args, **kwargs):
-        """
-        开始重试任务
-        """
-        try:
-            tasks.retry(
-                kwargs.get("pk"),
-                request.data.get("job_execution"),
-                request.data.get("testcases"),
-                request.data.get("sync_case"),
-                request.data.get("executor"),
-            )
-            return JsonResponse(msg="重试成功")
-        except Exception as ex:
-            return JsonResponse(code=500, msg=f"重试失败：{str(ex)}")
-
     @action(detail=False, methods=["PUT"])
     def stop(self, request, *args, **kwargs):
         """
@@ -93,18 +76,6 @@ class HawkeyeJobViewSet(CustomModelViewSet):
         try:
             for data in request.data:
                 tasks.stop(data)
-            return JsonResponse(msg="停止成功")
-        except Exception as ex:
-            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
-
-    @action(detail=False, methods=["PUT"])
-    def stop_no_wait(self, request, *args, **kwargs):
-        """
-        停止执行任务
-        """
-        try:
-            for data in request.data:
-                tasks.stop_no_wait(data)
             return JsonResponse(msg="停止成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
