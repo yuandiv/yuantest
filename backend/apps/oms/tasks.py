@@ -4,10 +4,11 @@ from apps.oms.hawkeye.models import HawkeyeJob
 
 manager = CronJobManager()
 
+
 def start(job_id):
     """开始执行"""
     job = HawkeyeJob.objects.get(id=job_id)
-    
+
     manager.add_job(
         job_id,
         plugin=job.plugin.file.path,
