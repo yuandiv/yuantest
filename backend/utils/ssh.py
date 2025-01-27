@@ -65,7 +65,7 @@ class SSH2:
         try:
             result = self.ssh.run(cmd, hide=True, encoding="utf-8")
         except Exception as e:
-            result = []
+            result = None
         return result
 
     def __exit__(self, exc_type, exc_val, exc_tb):

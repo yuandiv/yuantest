@@ -18,7 +18,7 @@ class Hawkeye(CoreModel):
     log = models.TextField(verbose_name="监控日志")
 
     def __str__(self) -> str:
-        return "%s(%s)" % (self.host.ip, self.log)
+        return "%s(%s)" % (self.host.address, self.message)
 
     class Meta:
         db_table = table_prefix + "oms_hawkeye"

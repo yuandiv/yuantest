@@ -7,5 +7,5 @@ from apps.oms.models import Hawkeye
 class HawkeyeResouces(CustomerModelResource):
     class Meta:
         model = Hawkeye
-        fields = ('host__address', 'info', 'time', 'status')
-        import_id_fields = ('host__address')
+        fields = ("host__address", "message", "create_time", "status")
+        import_id_fields = "host__address"

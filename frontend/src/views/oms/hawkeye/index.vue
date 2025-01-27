@@ -135,7 +135,7 @@
       <el-table-column
         label="监控日志"
         align="center"
-        prop="log"
+        prop="message"
         v-if="columns[1].visible"
         sortable
       />

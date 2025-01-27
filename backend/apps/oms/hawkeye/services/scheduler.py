@@ -43,7 +43,6 @@ class CronJobManager:
         def _execute():
             dynamic_module = import_module_from_path(plugin)
             hawkeye_messages = dynamic_module.main()
-            print(hawkeye_messages)
             Hawkeye.objects.bulk_create([Hawkeye(**ele) for ele in hawkeye_messages])
 
         self.remove_job(job_id)
