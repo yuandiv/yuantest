@@ -66,6 +66,7 @@ class SSH2:
             result = self.ssh.run(cmd, hide=True, encoding="utf-8")
         except Exception as e:
             result = None
+            print(f"执行命令 {cmd} 出错，错误信息：{e}")
         return result
 
     def __exit__(self, exc_type, exc_val, exc_tb):
