@@ -85,11 +85,6 @@ const props = defineProps({
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 更新标签方法 */
-function handleTagsUpdate(data) {
-  form.value.tags = data;
-}
-
 /** 打开对话框事件 */
 function open() {
   switch (props.operate) {

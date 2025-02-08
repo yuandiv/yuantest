@@ -20,7 +20,7 @@
         <y-select
           v-model="queryParams.status"
           placeholder="请选择日志状态"
-          :options="sys_enable_disable"
+          :options="oms_hawkeye_status"
           clearable
         />
       </el-form-item>
@@ -48,12 +48,23 @@
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button
+          type="primary"
+          plain
+          icon="Odometer"
+          @click="handleHawkeyeJob"
+          v-hasPermi="['oms:hawkeyeJob:list']"
+          >任务
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
           type="success"
           plain
           icon="Check"
-          @click="handleAnalysis"
-          v-hasPermi="['oms:hawkeye:list']"
-          >任务
+          @click="handleHawkeyeAnalysis"
+          v-hasPermi="['oms:hawkeyeJob:analysis']"
+          :disabled="isEmpty(selectedCases)"
+          >分析
         </el-button>
       </el-col>
       <el-col :span="1.5">
@@ -130,11 +141,18 @@
         prop="host"
         v-if="columns[0].visible"
         sortable
-        width="100"
+        width="120"
+      />
+      <el-table-column
+        label="主题"
+        align="center"
+        prop="title"
+        v-if="columns[0].visible"
+        sortable
+        width="180"
       />
       <el-table-column
         label="监控日志"
-        align="center"
         prop="message"
         v-if="columns[1].visible"
         sortable
@@ -145,21 +163,21 @@
         prop="status"
         v-if="columns[3].visible"
         sortable
-        width="100"
+        width="80"
       >
         <template #default="scope">
-          <y-dict-tag :options="sys_enable_disable" :value="scope.row.status" />
+          <y-dict-tag :options="oms_hawkeye_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="操作" fixed="right" align="center" width="200">
         <template #default="scope">
-          <el-tooltip content="任务" placement="top">
+          <el-tooltip content="分析" placement="top">
             <el-button
               link
               type="primary"
               icon="Edit"
-              @click="handleEdit(scope.row)"
-              v-hasPermi="['oms:hawkeye:edit']"
+              @click="handleHawkeyeAnalysis(scope.row)"
+              v-hasPermi="['oms:hawkeye:analysis']"
             >
             </el-button>
           </el-tooltip>
@@ -187,18 +205,15 @@
     />
 
     <!-- 监控日志分析对话框 -->
-    <!-- <job
-      :id="id"
-      v-model="open"
+    <analysis
+      :data="selectedCases"
+      v-model="openAnalysis"
       :title="title"
-      :operate="operate"
-      :getMethod="getHawkeye"
-      :addMethod="addHawkeye"
       :updateMethod="updateHawkeye"
       @submited="submited"
-      @close="open = false"
+      @close="openAnalysis = false"
     >
-    </job> -->
+    </analysis>
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
@@ -213,10 +228,11 @@ import {
   addHawkeye,
   updateHawkeye,
 } from "@/api/oms/hawkeye/index.js";
+import Analysis from "./components/Analysis";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
+const { oms_hawkeye_status } = proxy.useDict("oms_hawkeye_status");
 
 const id = ref(null);
 const ids = ref([]);
@@ -230,7 +246,8 @@ const multiple = ref(true);
 const dateRange = ref([]);
 const showSearch = ref(false);
 const hawkeyeList = ref([]);
-const operate = ref("add");
+const selectedCases = ref("add");
+const openAnalysis = ref(false);
 
 /*** 导入参数 */
 const upload = reactive({
@@ -289,11 +306,19 @@ function handleSelectionChange(selection) {
   ips.value = selection.map((item) => item.host.ip);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
+  selectedCases.value = selection.filter((item) => item.status === "0");
 }
 
-/** 修改按钮操作 */
-function handleAnalysis() {
+/** 监控任务按钮操作 */
+function handleHawkeyeJob() {
   router.push("/oms/hawkeye-job/index");
+}
+
+/** 监控任务按钮操作 */
+function handleHawkeyeAnalysis(row) {
+  id.value = row.id;
+  openAnalysis.value = true;
+  title.value = "日志分析";
 }
 
 /** 删除按钮操作 */

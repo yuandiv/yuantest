@@ -597,7 +597,7 @@ function handleRun(row) {
   title.value = "手工执行";
 }
 
-/**查看用例执行历史操作 */
+/**分析用例操作 */
 function handleAnalysis(row) {
   id.value = row.id;
   openAnalysis.value = true;

@@ -26,6 +26,7 @@ class Host(CoreModel):
         null=True, blank=True, max_length=128, verbose_name="密码"
     )
     os = models.CharField(max_length=200, verbose_name="操作系统")
+    enable = models.CharField(default="0", max_length=50, verbose_name="是否启用")
     type = models.CharField(max_length=50, default="0", verbose_name="主机类型")
     pkey = models.CharField(null=True, blank=True, max_length=255, verbose_name="私钥")
     pkey_passwd = models.CharField(

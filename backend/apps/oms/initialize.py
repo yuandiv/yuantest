@@ -46,6 +46,16 @@ class Init(Initialize):
                 "type": "oms_oper_system",
                 "remark": "",
             },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "id": uuid.uuid4(),
+                "name": "鹰眼日志状态",
+                "type": "oms_hawkeye_stutas",
+                "remark": "",
+            },
         ]
         dict_data = [
             {
@@ -242,6 +252,36 @@ class Init(Initialize):
                 "tagType": "default",
                 "tagClass": "",
                 "remark": "其他",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_hawkeye_status",
+                "sort": 1,
+                "label": "待分析",
+                "value": "0",
+                "tagType": "error",
+                "tagClass": "",
+                "remark": "待分析",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "oms_hawkeye_status",
+                "sort": 2,
+                "label": "已分析",
+                "value": "1",
+                "tagType": "success",
+                "tagClass": "",
+                "remark": "已分析",
             },
         ]
         self.save(DictType, dict_type, "字典类型")
