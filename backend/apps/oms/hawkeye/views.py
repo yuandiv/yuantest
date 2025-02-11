@@ -55,7 +55,7 @@ class HawkeyeJobViewSet(CustomModelViewSet):
             return JsonResponse(data={"status": instance.status}, msg="修改成功")
         else:
             return JsonResponse(msg="修改失败")
-        
+
     @action(detail=False, methods=["PUT"])
     def start(self, request, *args, **kwargs):
         """
@@ -63,7 +63,7 @@ class HawkeyeJobViewSet(CustomModelViewSet):
         """
         try:
             for data in request.data:
-                tasks.start(data)
+                tasks.start(data, request.user.dept_belong_id)
             return JsonResponse(msg="执行成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"执行失败：{str(ex)}")

@@ -36,14 +36,26 @@ class CronJobManager:
     def get_job(self, job_id: str):
         return self.scheduler.get_job(job_id)
 
-    def add_job(self, job_id: str, plugin: str, params: list, cron: str):
+    def add_job(
+        self, job_id: str, plugin: str, params: list, cron: str, dept_belong_id: str
+    ):
         """添加/更新定时任务"""
         parse_cron = self._parse_cron(cron)
 
         def _execute():
+            new_hawkeye_list = []
             dynamic_module = import_module_from_path(plugin)
             hawkeye_messages = dynamic_module.main()
-            Hawkeye.objects.bulk_create([Hawkeye(**ele) for ele in hawkeye_messages])
+            for ele in hawkeye_messages:
+                new_message = ele["message"]
+                new_message_obj = Hawkeye.objects.filter(
+                    message=new_message, analysis="0"
+                )
+                if new_message_obj:
+                    break
+                ele["dept_belong_id"] = dept_belong_id
+                new_hawkeye_list.append(Hawkeye(**ele))
+            Hawkeye.objects.bulk_create(new_hawkeye_list)
 
         self.remove_job(job_id)
         self.scheduler.add_job(_execute, trigger=CronTrigger(**parse_cron), id=job_id)

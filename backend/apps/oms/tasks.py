@@ -5,7 +5,7 @@ from apps.oms.hawkeye.models import HawkeyeJob
 manager = CronJobManager()
 
 
-def start(job_id):
+def start(job_id, dept_belong_id):
     """开始执行"""
     job = HawkeyeJob.objects.get(id=job_id)
 
@@ -14,6 +14,7 @@ def start(job_id):
         plugin=job.plugin.file.path,
         params=job.params,
         cron=job.cron,
+        dept_belong_id=dept_belong_id,
     )
 
 

@@ -4,7 +4,7 @@ from .models import *
 
 
 class HawkeyeFilterSet(FilterSet):
-    host = CharFilter(lookup_expr="contains")
+    host = CharFilter(field_name="host__address", lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )

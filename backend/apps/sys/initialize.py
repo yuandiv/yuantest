@@ -1648,7 +1648,7 @@ class Init(Initialize):
         self.init_dict()
         # self.init_dept()
         # self.init_post()
-        self.init_config()
+        # self.init_config()
         self.init_menu()
         # self.init_role()
         # self.init_users()

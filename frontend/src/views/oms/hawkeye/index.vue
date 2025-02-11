@@ -8,7 +8,7 @@
       v-show="showSearch"
       label-width="68px"
     >
-      <el-form-item label="主机" prop="host">
+      <el-form-item label="主机地址" prop="host">
         <el-input
           v-model="queryParams.host"
           placeholder="请输入主机地址"
@@ -16,7 +16,7 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="状态" prop="status">
+      <el-form-item label="日志状态" prop="status">
         <y-select
           v-model="queryParams.status"
           placeholder="请选择日志状态"
@@ -63,7 +63,7 @@
           icon="Check"
           @click="handleHawkeyeAnalysis"
           v-hasPermi="['oms:hawkeyeJob:analysis']"
-          :disabled="isEmpty(selectedCases)"
+          :disabled="isEmpty(selectedLogs)"
           >分析
         </el-button>
       </el-col>
@@ -127,7 +127,7 @@
         label="上报时间"
         align="center"
         prop="create_time"
-        v-if="columns[2].visible"
+        v-if="columns[0].visible"
         sortable
         width="160"
       >
@@ -136,46 +136,70 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="主机"
+        label="主机地址"
         align="center"
         prop="host"
-        v-if="columns[0].visible"
+        v-if="columns[1].visible"
         sortable
         width="120"
       />
       <el-table-column
-        label="主题"
+        label="日志主题"
         align="center"
         prop="title"
-        v-if="columns[0].visible"
+        v-if="columns[2].visible"
         sortable
-        width="180"
+        width="120"
       />
       <el-table-column
-        label="监控日志"
+        label="日志详情"
         prop="message"
-        v-if="columns[1].visible"
-        sortable
-      />
-      <el-table-column
-        label="状态"
-        align="center"
-        prop="status"
         v-if="columns[3].visible"
         sortable
-        width="80"
+        min-width="300"
+      />
+      <el-table-column
+        label="日志状态"
+        align="center"
+        prop="status"
+        v-if="columns[4].visible"
+        sortable
+        width="120"
       >
         <template #default="scope">
           <y-dict-tag :options="oms_hawkeye_status" :value="scope.row.status" />
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" align="center" width="200">
+      <el-table-column
+        label="分析结论"
+        align="center"
+        prop="analysis"
+        v-if="columns[5].visible"
+        sortable
+        width="120"
+      >
+        <template #default="scope">
+          <y-dict-tag
+            :options="oms_hawkeye_analysis"
+            :value="scope.row.analysis"
+          />
+        </template>
+      </el-table-column>
+      <el-table-column
+        label="备注"
+        align="center"
+        prop="remark"
+        v-if="columns[6].visible"
+        sortable
+        min-width="100"
+      />
+      <el-table-column label="操作" fixed="right" align="center" width="100">
         <template #default="scope">
           <el-tooltip content="分析" placement="top">
             <el-button
               link
               type="primary"
-              icon="Edit"
+              icon="Check"
               @click="handleHawkeyeAnalysis(scope.row)"
               v-hasPermi="['oms:hawkeye:analysis']"
             >
@@ -206,7 +230,7 @@
 
     <!-- 监控日志分析对话框 -->
     <analysis
-      :data="selectedCases"
+      :data="selectedLogs"
       v-model="openAnalysis"
       :title="title"
       :updateMethod="updateHawkeye"
@@ -221,6 +245,7 @@
 </template>
 
 <script setup name="HawkeyeManager">
+import { isEmpty } from "@/utils/validate";
 import {
   listHawkeye,
   getHawkeye,
@@ -232,7 +257,10 @@ import Analysis from "./components/Analysis";
 
 const router = useRouter();
 const { proxy } = getCurrentInstance();
-const { oms_hawkeye_status } = proxy.useDict("oms_hawkeye_status");
+const { oms_hawkeye_status, oms_hawkeye_analysis } = proxy.useDict(
+  "oms_hawkeye_status",
+  "oms_hawkeye_analysis"
+);
 
 const id = ref(null);
 const ids = ref([]);
@@ -246,7 +274,7 @@ const multiple = ref(true);
 const dateRange = ref([]);
 const showSearch = ref(false);
 const hawkeyeList = ref([]);
-const selectedCases = ref("add");
+const selectedLogs = ref([]);
 const openAnalysis = ref(false);
 
 /*** 导入参数 */
@@ -260,10 +288,13 @@ const upload = reactive({
 });
 
 const columns = ref([
-  { key: 0, label: `主机IP`, visible: true },
-  { key: 1, label: `监控日志`, visible: true },
-  { key: 2, label: `上报时间`, visible: true },
-  { key: 3, label: `状态`, visible: true },
+  { key: 0, label: `上报时间`, visible: true },
+  { key: 1, label: `主机地址`, visible: true },
+  { key: 2, label: `日志主题`, visible: true },
+  { key: 3, label: `日志详情`, visible: true },
+  { key: 4, label: `分析状态`, visible: true },
+  { key: 5, label: `分析结论`, visible: true },
+  { key: 6, label: `备注`, visible: true },
 ]);
 
 const data = reactive({
@@ -306,7 +337,7 @@ function handleSelectionChange(selection) {
   ips.value = selection.map((item) => item.host.ip);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-  selectedCases.value = selection.filter((item) => item.status === "0");
+  selectedLogs.value = selection.filter((item) => item.status === "0");
 }
 
 /** 监控任务按钮操作 */
@@ -316,6 +347,7 @@ function handleHawkeyeJob() {
 
 /** 监控任务按钮操作 */
 function handleHawkeyeAnalysis(row) {
+  selectedLogs.value = [row];
   id.value = row.id;
   openAnalysis.value = true;
   title.value = "日志分析";

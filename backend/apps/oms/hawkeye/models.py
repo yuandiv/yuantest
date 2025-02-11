@@ -17,7 +17,9 @@ class Hawkeye(CoreModel):
     )
     title = models.CharField(null=True, blank=True, max_length=128, verbose_name="主题")
     message = models.TextField(verbose_name="监控日志")
-    analysis = models.CharField(default="0", max_length=50, verbose_name="分析结论")
+    analysis = models.CharField(
+        null=True, blank=True, max_length=50, verbose_name="分析结论"
+    )
 
     def __str__(self) -> str:
         return "%s(%s)" % (self.host.address, self.message)
