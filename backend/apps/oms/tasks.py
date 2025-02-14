@@ -12,6 +12,7 @@ def start(job_id, dept_belong_id):
     manager.add_job(
         job_id,
         plugin=job.plugin.file.path,
+        hosts=job.hosts.all(),
         params=job.params,
         cron=job.cron,
         dept_belong_id=dept_belong_id,

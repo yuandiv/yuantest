@@ -16,6 +16,22 @@
           @keyup.enter="handleQuery"
         />
       </el-form-item>
+      <el-form-item label="日志主题" prop="title">
+        <el-input
+          v-model="queryParams.title"
+          placeholder="请输入日志主题"
+          clearable
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="日志详情" prop="message">
+        <el-input
+          v-model="queryParams.message"
+          placeholder="请输入日志详情"
+          clearable
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="日志状态" prop="status">
         <y-select
           v-model="queryParams.status"
@@ -24,7 +40,14 @@
           clearable
         />
       </el-form-item>
-
+      <el-form-item label="分析结论" prop="analysis">
+        <y-select
+          v-model="queryParams.analysis"
+          placeholder="请选择分析结论"
+          :options="oms_hawkeye_analysis"
+          clearable
+        />
+      </el-form-item>
       <el-form-item label="上报时间" style="width: 308px">
         <el-date-picker
           v-model="dateRange"

@@ -37,6 +37,13 @@ class HawkeyeJob(CoreModel):
     name = models.CharField(
         max_length=128, null=True, blank=True, verbose_name="任务名称"
     )
+    hosts = models.ManyToManyField(
+        blank=True,
+        to="oms.Host",
+        related_name="hawkeye_job_set",
+        db_constraint=False,
+        verbose_name="主机名称",
+    )
     plugin = models.ForeignKey(
         null=True,
         blank=True,

@@ -40,6 +40,7 @@ class HawkeyeJobSerializer(CustomModelSerializer):
     plugin = BaseNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True
     )
+    hosts = BaseNameWritableRelatedField(many=True)
 
     class Meta:
         model = HawkeyeJob

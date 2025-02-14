@@ -169,17 +169,14 @@
       </el-table-column>
       <el-table-column
         label="任务状态"
+        width="120"
         align="center"
         prop="status"
         v-if="columns[3].visible"
+        sortable
       >
         <template #default="scope">
-          <el-switch
-            v-model="scope.row.status"
-            active-value="0"
-            inactive-value="1"
-            @change="handleStatusChange(scope.row)"
-          ></el-switch>
+          <y-dict-tag :options="tms_job_status" :value="scope.row.status"/>
         </template>
       </el-table-column>
       <el-table-column
@@ -320,7 +317,7 @@ import JobPlugin from "./components/JobPlugin";
 
 const route = useRoute();
 const { proxy } = getCurrentInstance();
-const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
+const { sys_enable_disable,tms_job_status } = proxy.useDict("sys_enable_disable","tms_job_status");
 
 const id = ref(null);
 const ids = ref([]);

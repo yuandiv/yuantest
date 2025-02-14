@@ -53,6 +53,18 @@
             </el-form-item>
           </el-col>
         </el-row>
+        <el-row>
+          <el-col>
+            <el-form-item label="监控主机" prop="hosts">
+              <y-select
+                v-model="form.hosts"
+                placeholder="请选择监控主机"
+                :optionsFunc="listHost"
+                multiple
+              />
+            </el-form-item>
+          </el-col>
+        </el-row>
         <el-row v-if="form.plugin">
           <el-col :span="24">
             <el-form-item prop="params">
@@ -168,6 +180,7 @@
 </template>
 
 <script setup name="AuJob">
+import { listHost } from "@/api/oms/host";
 import { listHawkeyeJobPlugin } from "@/api/oms/hawkeye/job/plugin";
 import Crontab from "@/components/Crontab";
 import JobPlugin from "./JobPlugin";
@@ -192,11 +205,13 @@ const data = reactive({
     name: [{ required: true, message: "任务名称不能为空", trigger: "blur" }],
     plugin: [
       {
-        required: computed(() => form.value.level === "1"),
+        required: true,
         message: "执行插件不能为空",
         trigger: "blur",
       },
     ],
+    hosts: [{ required: true, message: "监控主机不能为空", trigger: "blur" }],
+    params: [{ required: true, message: "执行参数不能为空", trigger: "blur" }],
   },
 });
 

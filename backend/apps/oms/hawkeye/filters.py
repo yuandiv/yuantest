@@ -5,6 +5,9 @@ from .models import *
 
 class HawkeyeFilterSet(FilterSet):
     host = CharFilter(field_name="host__address", lookup_expr="contains")
+    title = CharFilter(lookup_expr="contains")
+    message = CharFilter(lookup_expr="contains")
+    analysis = CharFilter(lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -12,7 +15,15 @@ class HawkeyeFilterSet(FilterSet):
 
     class Meta:
         model = Hawkeye
-        fields = ["host", "status", "start_time", "end_time"]
+        fields = [
+            "host",
+            "title",
+            "message",
+            "analysis",
+            "status",
+            "start_time",
+            "end_time",
+        ]
 
 
 class HawkeyeJobFilterSet(FilterSet):

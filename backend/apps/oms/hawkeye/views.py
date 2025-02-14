@@ -63,6 +63,7 @@ class HawkeyeJobViewSet(CustomModelViewSet):
         """
         try:
             for data in request.data:
+                HawkeyeJob.objects.filter(id=data).update(status='2')
                 tasks.start(data, request.user.dept_belong_id)
             return JsonResponse(msg="执行成功")
         except Exception as ex:
@@ -76,6 +77,7 @@ class HawkeyeJobViewSet(CustomModelViewSet):
         try:
             for data in request.data:
                 tasks.stop(data)
+                HawkeyeJob.objects.filter(id=data).update(status='7')
             return JsonResponse(msg="停止成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
