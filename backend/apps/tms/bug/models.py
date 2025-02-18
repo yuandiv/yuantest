@@ -94,7 +94,7 @@ class Bug(CoreModel):
         db_table = table_prefix + "tms_bug"
         verbose_name = "缺陷管理"
         verbose_name_plural = verbose_name
-        ordering = ("-update_time",)
+        ordering = ("-create_time",)
 
     def __str__(self) -> str:
         return self.number

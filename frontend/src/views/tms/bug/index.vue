@@ -461,7 +461,7 @@
       :id="id"
       v-model="open"
       :title="title"
-      :operate="operate"
+      operate="add"
       :getMethod="getBug"
       :addMethod="addBug"
       :updateMethod="updateBug"

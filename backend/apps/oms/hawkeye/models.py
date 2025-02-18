@@ -28,7 +28,7 @@ class Hawkeye(CoreModel):
         db_table = table_prefix + "oms_hawkeye"
         verbose_name = "鹰眼监控"
         verbose_name_plural = verbose_name
-        ordering = ("-update_time",)
+        ordering = ("-create_time",)
 
 
 class HawkeyeJob(CoreModel):

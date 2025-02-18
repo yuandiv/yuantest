@@ -164,7 +164,7 @@
         prop="host"
         v-if="columns[1].visible"
         sortable
-        width="120"
+        width="110"
       />
       <el-table-column
         label="日志主题"
@@ -172,14 +172,14 @@
         prop="title"
         v-if="columns[2].visible"
         sortable
-        width="120"
+        width="110"
       />
       <el-table-column
         label="日志详情"
         prop="message"
         v-if="columns[3].visible"
         sortable
-        min-width="300"
+        min-width="650"
       />
       <el-table-column
         label="日志状态"
@@ -187,7 +187,7 @@
         prop="status"
         v-if="columns[4].visible"
         sortable
-        width="120"
+        width="110"
       >
         <template #default="scope">
           <y-dict-tag :options="oms_hawkeye_status" :value="scope.row.status" />
@@ -199,7 +199,7 @@
         prop="analysis"
         v-if="columns[5].visible"
         sortable
-        width="120"
+        width="110"
       >
         <template #default="scope">
           <y-dict-tag
