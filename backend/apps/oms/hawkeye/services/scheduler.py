@@ -1,9 +1,10 @@
 import sys
 import importlib.util
 from pathlib import Path
-from apps.oms.hawkeye.models import Hawkeye,HawkeyeJob
+from apps.oms.hawkeye.models import Hawkeye, HawkeyeJob
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
+from django.db import transaction
 
 
 class CronJobManager:
@@ -52,18 +53,20 @@ class CronJobManager:
             new_hawkeye_list = []
             dynamic_module = import_module_from_path(plugin)
             hawkeye_messages, hawkeye_job_detail = dynamic_module.main(hosts, params)
-            for ele in hawkeye_messages:
-                new_message = ele["message"]
-                new_message_obj = Hawkeye.objects.filter(
-                    message=new_message, analysis="0"
-                )
-                if new_message_obj:
-                    break
-                ele["dept_belong_id"] = dept_belong_id
-                new_hawkeye_list.append(Hawkeye(**ele))
-            Hawkeye.objects.bulk_create(new_hawkeye_list)
-            HawkeyeJob.objects.filter(id=job_id).update(detail=hawkeye_job_detail)
-            
+            with transaction.atomic():
+                for ele in hawkeye_messages:
+                    new_message = ele["message"]
+                    new_message_obj = Hawkeye.objects.filter(
+                        message=new_message
+                    ).first()
+                    if new_message_obj:
+                        break
+                    ele["dept_belong_id"] = dept_belong_id
+                    new_hawkeye_list.append(Hawkeye(**ele))
+
+                Hawkeye.objects.bulk_create(new_hawkeye_list)
+                HawkeyeJob.objects.filter(id=job_id).update(detail=hawkeye_job_detail)
+
         self.remove_job(job_id)
         self.scheduler.add_job(_execute, trigger=CronTrigger(**parse_cron), id=job_id)
 

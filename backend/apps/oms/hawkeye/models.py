@@ -16,7 +16,7 @@ class Hawkeye(CoreModel):
         verbose_name="主机信息",
     )
     title = models.CharField(null=True, blank=True, max_length=128, verbose_name="主题")
-    message = models.TextField(verbose_name="监控日志")
+    message = models.TextField(unique=True, verbose_name="监控日志")
     analysis = models.CharField(
         null=True, blank=True, max_length=50, verbose_name="分析结论"
     )

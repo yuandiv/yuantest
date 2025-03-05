@@ -133,9 +133,7 @@ class BugComment(models.Model):
         auto_now=True,
         verbose_name="修改时间",
     )
-    content = models.CharField(
-        null=True, blank=True, max_length=256, verbose_name="评论信息"
-    )
+    content = models.TextField(default="", verbose_name="评论信息")
 
     class Meta:
         db_table = table_prefix + "tms_bug_comment"

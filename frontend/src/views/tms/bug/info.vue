@@ -73,7 +73,7 @@
             </div>
             <div class="card-body">
               <div>
-                <el-timeline style="max-width: 600px">
+                <el-timeline style="max-width: 1000px">
                   <el-timeline-item
                     v-for="(comment, index) in comments"
                     :key="index"
@@ -85,7 +85,7 @@
                     placement="top"
                     size="large"
                   >
-                    <div v-html="comment.content"></div>
+                    <div class="editor-content" v-html="comment.content"></div>
                   </el-timeline-item>
                 </el-timeline>
               </div>

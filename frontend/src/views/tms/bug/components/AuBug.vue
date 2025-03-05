@@ -255,6 +255,8 @@ function reset() {
     gravity: "0",
     status: "new",
     priority: "0",
+    description:
+      '<p><span style="background-color: white;">【简要描述】：必填</span></p><p><span style="background-color: white;">【预期结果】：必填</span></p><p><span style="background-color: white;">【实际结果】：必填</span></p><p><span style="background-color: white;">【定位人】：必填</span></p><p><span style="background-color: white;">【定位结论】：必填</span></p><p><span style="background-color: white;">【被测版本】：必填</span></p><p><span style="background-color: white;">【问题来源】：[手工测试/自动化测试/鹰眼监控]</span></p><p><span style="background-color: white;">【是否重现】：[必然重现/有条件重现/随机重现/无法重现]</span></p><p><span style="background-color: white;">【样本数据】：选填</span></p><p><span style="background-color: white;">【复现步骤】：</span></p><p><span style="background-color: white;">1）XXX</span></p><p><span style="background-color: white;">2）XXX</span></p><p><span style="background-color: white;">3）XXX</span></p><p><span style="background-color: white;">【详细内容】：</span></p><p> </p> ',
   };
   proxy.resetForm("addRef");
 }

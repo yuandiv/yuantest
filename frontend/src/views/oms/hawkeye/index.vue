@@ -164,7 +164,7 @@
         prop="host"
         v-if="columns[1].visible"
         sortable
-        width="110"
+        width="120"
       />
       <el-table-column
         label="日志主题"
@@ -172,7 +172,7 @@
         prop="title"
         v-if="columns[2].visible"
         sortable
-        width="110"
+        width="120"
       />
       <el-table-column
         label="日志详情"
@@ -214,7 +214,7 @@
         prop="remark"
         v-if="columns[6].visible"
         sortable
-        min-width="100"
+        min-width="180"
       />
       <el-table-column label="操作" fixed="right" align="center" width="100">
         <template #default="scope">
