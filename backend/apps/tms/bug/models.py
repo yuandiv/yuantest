@@ -5,6 +5,7 @@ from django.db import models
 from core.models import BaseModel, CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 import reversion
+from apps.sys.models import Users
 
 
 def timestamp_bug():
@@ -96,15 +97,15 @@ class Bug(CoreModel):
                     self._log_status_change(
                         operation="UPDATE",
                         description=f"版本 #{self.prefix}",
-                        creator=self.creator,
+                        operator=Users.objects.get(id=self.modifier),
                     )
             else:
-                self._log_status_change(operation="CREATE", creator=self.creator)
+                self._log_status_change(operation="CREATE", operator=self.creator)
 
         super().save(*args, **kwargs)
 
     def _log_status_change(
-        self, operation=None, description="", extras={}, creator=None
+        self, operation=None, description="", extras={}, operator=None
     ):
         if operation:
             BugOperate.objects.create(
@@ -112,7 +113,7 @@ class Bug(CoreModel):
                 operation=operation,
                 description=description,
                 extras=extras,
-                creator=creator,
+                creator=operator,
             )
 
     class Meta:
