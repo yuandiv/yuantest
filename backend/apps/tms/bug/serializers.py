@@ -24,10 +24,13 @@ class BugSerializer(CustomModelSerializer):
         required=False, allow_empty=True, allow_null=True
     )
     tcs = BaseNameWritableRelatedField(many=True)
-    reqs = serializers.SerializerMethodField()
     related_bugs = BaseNameWritableRelatedField(
         many=True, required=False, allow_empty=True, allow_null=True
     )
+
+    reqs = serializers.SerializerMethodField()
+    activations = serializers.SerializerMethodField()
+    resolved_type = serializers.SerializerMethodField()
 
     def get_reqs(self, instance):
         related_reqs = set()
@@ -36,6 +39,18 @@ class BugSerializer(CustomModelSerializer):
                 related_reqs.add(related_req)
         related_reqs_serializer = BugRequirementSerializer(related_reqs, many=True)
         return related_reqs_serializer.data
+
+    def get_activations(self, instance):
+        return BugOperate.objects.filter(bug=instance.id, operation="ACTIVATE").count()
+
+    def get_resolved_type(self, instance):
+        bug_operate = BugOperate.objects.filter(
+            bug=instance.id, operation="RESOLVE"
+        ).first()
+        if bug_operate:
+            return bug_operate.extras.get("resolved_type")
+        else:
+            return None
 
     class Meta:
         model = Bug
