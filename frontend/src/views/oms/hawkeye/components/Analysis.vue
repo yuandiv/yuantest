@@ -71,24 +71,22 @@ const props = defineProps({
 });
 
 /** 提交按钮事件 */
-function submit() {
+async function submit() {
   try {
-    useUserStore()
-      .getInfo()
-      .then((res) => {
-        props.data.forEach((val) => {
-          val.status = "1";
-          val.tags = form.value.tags;
-          val.remark = form.value.remark;
-          val.analyser = res.data.user.id;
-          val.analysis = form.value.analysis;
-
-          props.updateMethod(val).then(() => {
-            proxy.$modal.msgSuccess("操作成功");
-            submited();
-          });
-        });
+    if (!proxy.$refs.addRef || !(await proxy.$refs.addRef.validate())) return;
+    const userInfo = await useUserStore().getInfo();
+    for (const val of props.data) {
+      await props.updateMethod?.apply({
+        id: val.id,
+        status: "1",
+        tags: form.value.tags || [],
+        remark: form.value.remark,
+        analyser: userInfo.data.user.id,
+        analysis: form.value.analysis,
       });
+    }
+    proxy.$modal.msgSuccess("操作成功");
+    submited();
   } catch (err) {
     proxy.$modal.msgError(`操作失败，失败原因请参考：${err}`);
   }

@@ -310,12 +310,15 @@
         v-if="columns[10].visible"
         sortable
       >
-        <template #default="scope">
-          <y-dict-tag
-            :options="tms_bug_resolved_type"
-            :vlaue="scope.row.resolved_type"
-          />
-        </template>
+      </el-table-column>
+      <el-table-column
+        label="回归次数"
+        align="center"
+        width="120"
+        prop="activations"
+        v-if="columns[10].visible"
+        sortable
+      >
       </el-table-column>
       <el-table-column
         label="开发接口人"
@@ -400,14 +403,14 @@
           </el-tooltip>
           <el-tooltip
             v-if="scope.row.status === 'resolved'"
-            content="关闭"
+            content="验证"
             placement="top"
           >
             <el-button
               link
               type="primary"
-              icon="SwitchButton"
-              @click="handleClose(scope.row)"
+              icon="Compass"
+              @click="handleVerify(scope.row)"
               v-hasPermi="['tms:bug:closed']"
             >
             </el-button>
@@ -461,7 +464,7 @@
       :id="id"
       v-model="open"
       :title="title"
-      operate="add"
+      :operate="operate"
       :getMethod="getBug"
       :addMethod="addBug"
       :updateMethod="updateBug"
@@ -495,16 +498,16 @@
     >
     </bug-active>
 
-    <bug-close
+    <bug-verify
       :id="id"
-      v-model="openCloseBug"
+      v-model="openVerifyBug"
       :title="title"
       :getMethod="getBug"
       :updateMethod="updateBug"
       @submited="submited"
-      @close="openCloseBug = false"
+      @close="openVerifyBug = false"
     >
-    </bug-close>
+    </bug-verify>
 
     <bug-pending
       :id="id"
@@ -519,6 +522,7 @@
 
     <bug-resolve
       :id="id"
+      :product="currentProduct"
       v-model="openResolveBug"
       :title="title"
       :getMethod="getBug"
@@ -536,16 +540,14 @@
 <script setup name="产品缺陷">
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
 import {
-  listBugComment,
   getBugComment,
   addBugComment,
   updateBugComment,
-  delBugComment,
 } from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
 import AuComment from "./components/AuComment";
 import BugActive from "./components/BugActive";
-import BugClose from "./components/BugClose";
+import BugVerify from "./components/BugVerify";
 import BugResolve from "./components/BugResolve";
 import BugPending from "./components/BugPending";
 import { listProduct } from "@/api/pms/product";
@@ -581,10 +583,11 @@ const dateRange = ref([]);
 const showSearch = ref(false);
 const bugList = ref([]);
 const openActiveBug = ref(false);
-const openCloseBug = ref(false);
+const openVerifyBug = ref(false);
 const openResolveBug = ref(false);
 const openPendingBug = ref(false);
 const openBugComment = ref(false);
+const currentProduct = ref(null);
 
 /*** 导入参数 */
 const upload = reactive({
@@ -687,15 +690,16 @@ async function handleActive(row) {
 /** 解决按钮操作 */
 function handleResolve(row) {
   id.value = row.id || ids.value;
+  currentProduct.value = row.product.value;
   openResolveBug.value = true;
   title.value = "解决缺陷";
 }
 
-/** 关闭按钮操作 */
-function handleClose(row) {
+/** 验证按钮操作 */
+function handleVerify(row) {
   id.value = row.id || ids.value;
-  openCloseBug.value = true;
-  title.value = "关闭缺陷";
+  openVerifyBug.value = true;
+  title.value = "验证缺陷";
 }
 
 /** 挂起按钮操作 */
@@ -707,6 +711,7 @@ function handlePending(row) {
 
 /** 评论按钮操作 */
 function handleComment(row) {
+  operate.value = "add";
   id.value = row.id || ids.value;
   openBugComment.value = true;
   title.value = "评论缺陷";

@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 
-import uuid
 from time import time
 from django.db import models
-from core.models import CoreModel, table_prefix
+from core.models import BaseModel, CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
-from application import settings
 import reversion
 
 
@@ -45,7 +43,7 @@ class Bug(CoreModel):
     towner = models.ForeignKey(
         to="sys.Users",
         related_name="bug_towner_set",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.PROTECT,
         db_constraint=False,
         verbose_name="测试接口人",
     )
@@ -54,9 +52,14 @@ class Bug(CoreModel):
         blank=True,
         to="sys.Users",
         related_name="bug_downer_set",
-        on_delete=models.DO_NOTHING,
+        on_delete=models.PROTECT,
         db_constraint=False,
         verbose_name="开发接口人",
+    )
+    related_bugs = models.ManyToManyField(
+        to="self",
+        symmetrical=False,
+        verbose_name="关联缺陷",
     )
     number = models.CharField(
         unique=True, max_length=128, default=timestamp_bug, verbose_name="缺陷编号"
@@ -83,12 +86,27 @@ class Bug(CoreModel):
         db_constraint=False,
         verbose_name="解决版本",
     )
-    activations = models.IntegerField(default=0, verbose_name="激活次数")
-    resolved_description = models.TextField(blank=True, verbose_name="解决描述")
-    activated_description = models.TextField(blank=True, verbose_name="激活描述")
-    pending_description = models.TextField(blank=True, verbose_name="挂起描述")
     closed_time = models.DateTimeField(null=True, blank=True, verbose_name="关闭时间")
-    closed_description = models.TextField(blank=True, verbose_name="挂起描述")
+
+    def save(self, *args, **kwargs):
+        if self.pk:
+            original = Bug.objects.filter(id=self.pk).first()
+            if original:
+                if original.status == self.status:
+                    self._log_status_change(
+                        "UPDATE",
+                        f"版本 #{self.prefix}",
+                    )
+            else:
+                self._log_status_change("CREATE")
+
+        super().save(*args, **kwargs)
+
+    def _log_status_change(self, operation=None, description="", extras={}):
+        if operation:
+            BugOperate.objects.create(
+                bug=self, operation=operation, description=description, extras=extras
+            )
 
     class Meta:
         db_table = table_prefix + "tms_bug"
@@ -100,13 +118,36 @@ class Bug(CoreModel):
         return self.number
 
 
-class BugComment(models.Model):
-    id = models.UUIDField(
-        primary_key=True,
-        default=uuid.uuid4,
-        editable=False,
-        verbose_name="Id",
+class BugOperate(BaseModel):
+    OPERATION_CHOICES = (
+        ("CREATE", "新建"),
+        ("UPDATE", "修改"),
+        ("ACTIVATE", "激活"),
+        ("RESOLVE", "解决"),
+        ("VERIFY", "验证"),
+        ("SUSPEND", "挂起"),
     )
+    bug = models.ForeignKey(
+        to="Bug",
+        related_name="bug_operate_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="缺陷信息",
+    )
+    operation = models.CharField(
+        max_length=50, choices=OPERATION_CHOICES, verbose_name="操作"
+    )
+    description = models.TextField(default="", verbose_name="描述信息")
+    extras = models.JSONField(default=dict, verbose_name="扩展信息")
+
+    class Meta:
+        db_table = table_prefix + "tms_bug_operate"
+        verbose_name = "缺陷操作管理"
+        verbose_name_plural = verbose_name
+        ordering = ("-create_time",)
+
+
+class BugComment(BaseModel):
     bug = models.ForeignKey(
         to="Bug",
         related_name="bug_comment_set",
@@ -114,29 +155,10 @@ class BugComment(models.Model):
         db_constraint=False,
         verbose_name="缺陷信息",
     )
-    creator = models.ForeignKey(
-        null=True,
-        to=settings.AUTH_USER_MODEL,
-        on_delete=models.SET_NULL,
-        db_constraint=False,
-        verbose_name="创建人",
-    )
-    create_time = models.DateTimeField(
-        null=True,
-        blank=True,
-        auto_now_add=True,
-        verbose_name="创建时间",
-    )
-    update_time = models.DateTimeField(
-        null=True,
-        blank=True,
-        auto_now=True,
-        verbose_name="修改时间",
-    )
     content = models.TextField(default="", verbose_name="评论信息")
 
     class Meta:
         db_table = table_prefix + "tms_bug_comment"
         verbose_name = "缺陷评论管理"
         verbose_name_plural = verbose_name
-        ordering = ("-update_time",)
+        ordering = ("-create_time",)

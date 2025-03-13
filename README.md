@@ -78,7 +78,7 @@ yarn lint
 ```
 // 升级前端依赖
 yarn upgrade-interactive --latest
-// 手动后台依赖
+// 升级后台依赖
 pip-review --local --interactive
 ```
 

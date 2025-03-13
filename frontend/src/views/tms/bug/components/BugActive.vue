@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+  <y-dialog @close="emit('close')" width="1000px" append-to-body>
     <el-form
       ref="activeBugRef"
       :model="form"
@@ -20,9 +20,9 @@
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="描述" prop="activation_desc">
+          <el-form-item label="描述" prop="description">
             <el-input
-              v-model="form.remark"
+              v-model="form.description"
               type="textarea"
               :rows="5"
               placeholder="请输入描述信息"
@@ -42,6 +42,8 @@
 </template>
 
 <script setup name="BugActive">
+import { addBugOperate } from "@/api/tms/bug/operate";
+
 const { proxy } = getCurrentInstance();
 import { listUser } from "@/api/sys/user";
 
@@ -59,35 +61,40 @@ const data = reactive({
 const { form, rules } = toRefs(data);
 
 const props = defineProps({
-  id: { type: String, default: "" },
+  id: { type: String, default: undefined },
   getMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 打开对话框事件 */
-function open() {
-  props.getMethod(props.id).then((res) => {
-    form.value = res.data;
-  });
-}
-
 /** 重置Form方法 */
-function reset() {}
+function reset() {
+  form.value = {
+    downer: undefined,
+    description: "",
+  };
+}
 
 /** 提交按钮事件 */
-function submit() {
-  proxy.$refs["activeBugRef"].validate((valid) => {
-    if (valid) {
-      form.value.status = "activated"; // 将缺陷状态置为 “已激活”
-      form.value.activations += 1; // 激活次数加1
-      form.value.resolved_type = "";
-      props.updateMethod(form.value).then((res) => {
-        proxy.$modal.msgSuccess("激活成功");
-        submited();
-      });
-    }
-  });
-}
+const submit = async () => {
+  try {
+    await proxy.$refs["activeBugRef"].validate();
+    const bug = await props.getMethod(props.id);
+    await props.updateMethod({
+      ...bug.data,
+      status: "activated",
+      downer: form.value.downer,
+    });
+    await addBugOperate({
+      bug: props.id,
+      operation: "ACTIVATE",
+      description: form.value.description,
+    });
+    proxy.$modal.msgSuccess("操作成功");
+    submited();
+  } catch (error) {
+    console.error("操作失败:", error);
+  }
+};
 
 /** submited事件 */
 function submited() {

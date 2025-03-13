@@ -3,7 +3,7 @@ from django_filters.filters import *
 from django_filters import FilterSet, CharFilter
 from taggit.managers import TaggableManager
 from core.filters import MultiTagFilter
-from .models import *
+from .models import Bug, BugOperate, BugComment
 
 
 class BugFilterSet(FilterSet):
@@ -42,6 +42,13 @@ class BugFilterSet(FilterSet):
                 },
             }
         }
+
+
+class BugOperateFilterSet(FilterSet):
+
+    class Meta:
+        model = BugOperate
+        fields = ["bug", "operation"]
 
 
 class BugCommentFilterSet(FilterSet):

@@ -48,6 +48,14 @@
           clearable
         />
       </el-form-item>
+      <el-form-item label="备注" prop="remark">
+        <el-input
+          v-model="queryParams.remark"
+          placeholder="请输入备注"
+          clearable
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
       <el-form-item label="上报时间" style="width: 308px">
         <el-date-picker
           v-model="dateRange"
@@ -411,6 +419,7 @@ function handleClean() {
 /** 添加/修改对象后触发事件 */
 function submited() {
   getList();
+  proxy.$refs.tableRef.clearSelection();
 }
 
 onMounted(() => {

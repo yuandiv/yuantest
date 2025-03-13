@@ -3,9 +3,9 @@
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
-from apps.pms.models import Requirement
+from apps.pms.models import Requirement, Version
 from apps.sys.models import DictData
-from .models import Bug, BugComment
+from .models import Bug, BugOperate, BugComment
 
 
 class BugSerializer(CustomModelSerializer):
@@ -25,6 +25,9 @@ class BugSerializer(CustomModelSerializer):
     )
     tcs = BaseNameWritableRelatedField(many=True)
     reqs = serializers.SerializerMethodField()
+    related_bugs = BaseNameWritableRelatedField(
+        many=True, required=False, allow_empty=True, allow_null=True
+    )
 
     def get_reqs(self, instance):
         related_reqs = set()
@@ -70,6 +73,46 @@ class BugTreeSelectSerializer(CustomModelSerializer):
     class Meta:
         model = Requirement
         fields = ["id", "name", "parent", "type"]
+        read_only_fields = ["id"]
+
+
+class BugOperateSerializer(CustomModelSerializer):
+    """
+    缺陷操作管理-序列化器
+    """
+
+    extras = serializers.SerializerMethodField()
+
+    def get_extras(self, instance):
+        if instance.operation == "RESOLVE":
+            resolved_type = instance.extras.get("resolved_type")
+            resolved_version = instance.extras.get("resolved_version")
+            if resolved_type and resolved_version:
+                resolved_type = DictData.objects.get(
+                    type="tms_bug_resolved_type", value=resolved_type
+                ).label
+                resolved_version = Version.objects.get(id=resolved_version).name
+            return {
+                "resolved_type": resolved_type,
+                "resolved_version": resolved_version,
+            }
+        else:
+            return instance.extras
+
+    class Meta:
+        model = BugOperate
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class BugOperateCreateAndUpdateSerializer(CustomModelSerializer):
+    """
+    缺陷操作管理-序列化器
+    """
+
+    class Meta:
+        model = BugOperate
+        fields = "__all__"
         read_only_fields = ["id"]
 
 

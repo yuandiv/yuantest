@@ -8,6 +8,7 @@ class HawkeyeFilterSet(FilterSet):
     title = CharFilter(lookup_expr="contains")
     message = CharFilter(lookup_expr="contains")
     analysis = CharFilter(lookup_expr="contains")
+    remark = CharFilter(lookup_expr="contains")
     start_time = DateFilter(
         field_name="create_time", lookup_expr="gte", label="开始日期"
     )
@@ -21,6 +22,7 @@ class HawkeyeFilterSet(FilterSet):
             "message",
             "analysis",
             "status",
+            "remark",
             "start_time",
             "end_time",
         ]

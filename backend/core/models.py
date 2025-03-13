@@ -19,10 +19,9 @@ class UUIDTaggedItem(GenericUUIDTaggedItemBase, TaggedItemBase):
         verbose_name_plural = _("Tags")
 
 
-class CoreModel(models.Model):
+class BaseModel(models.Model):
     """
-    核心标准抽象模型模型,可直接继承使用
-    增加审计字段, 覆盖字段时, 字段名称请勿修改, 必须统一审计字段名称
+    基础抽象模型
     """
 
     id = models.UUIDField(
@@ -31,7 +30,6 @@ class CoreModel(models.Model):
         editable=False,
         verbose_name="Id",
     )
-    prefix = models.IntegerField(default=0, verbose_name="版本序号")
     creator = models.ForeignKey(
         null=True,
         to=settings.AUTH_USER_MODEL,
@@ -46,15 +44,27 @@ class CoreModel(models.Model):
         auto_now_add=True,
         verbose_name="创建时间",
     )
+    modifier = models.CharField(
+        null=True, blank=True, max_length=256, verbose_name="修改人"
+    )
     update_time = models.DateTimeField(
         null=True,
         blank=True,
         auto_now=True,
         verbose_name="修改时间",
     )
-    modifier = models.CharField(
-        null=True, blank=True, max_length=256, verbose_name="修改人"
-    )
+
+    class Meta:
+        abstract = True
+        verbose_name = "基础抽象模型"
+        verbose_name_plural = verbose_name
+
+
+class SimpleModel(BaseModel):
+    """
+    简单抽象模型
+    """
+
     dept_belong_id = models.CharField(
         null=True,
         blank=True,
@@ -65,13 +75,26 @@ class CoreModel(models.Model):
     sort = models.IntegerField(
         null=True, blank=True, default=1, verbose_name="显示排序"
     )
-    params = models.JSONField(default=dict, verbose_name="参数")
     remark = models.TextField(null=True, blank=True, verbose_name="备注信息")
+
+    class Meta:
+        abstract = True
+        verbose_name = "简单抽象模型"
+        verbose_name_plural = verbose_name
+
+
+class CoreModel(SimpleModel):
+    """
+    核心抽象模型
+    """
+
+    prefix = models.IntegerField(default=0, verbose_name="版本序号")
+    params = models.JSONField(default=dict, verbose_name="参数")
     tags = TaggableManager(blank=True, verbose_name="标签", through=UUIDTaggedItem)
 
     class Meta:
         abstract = True
-        verbose_name = "核心模型"
+        verbose_name = "核心抽象模型"
         verbose_name_plural = verbose_name
 
 

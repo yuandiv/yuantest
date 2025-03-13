@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+  <y-dialog @close="emit('close')" width="1000px" append-to-body>
     <el-form
       ref="pendingBugRef"
       :model="form"
@@ -10,12 +10,12 @@
     >
       <el-row>
         <el-col>
-          <el-form-item prop="pending_description">
+          <el-form-item prop="description">
             <el-input
-              v-model="form.remark"
+              v-model="form.description"
               type="textarea"
               :rows="5"
-              placeholder="请输入挂起信息"
+              placeholder="请输入挂起原因"
             />
           </el-form-item>
         </el-col>
@@ -32,45 +32,56 @@
 </template>
 
 <script setup name="BugPending">
+import { addBugOperate } from "@/api/tms/bug/operate";
+
 const { proxy } = getCurrentInstance();
 
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
   form: {},
-  rules: {},
+  rules: {
+    description: [
+      { required: true, message: "挂起原因不能为空", trigger: "blur" },
+    ],
+  },
 });
 
 const { form, rules } = toRefs(data);
 
 const props = defineProps({
-  id: { type: String, default: "" },
+  id: { type: String, default: undefined },
   getMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 打开对话框事件 */
-function open() {
-  props.getMethod(props.id).then((res) => {
-    form.value = res.data;
-  });
-}
-
 /** 重置Form方法 */
-function reset() {}
+function reset() {
+  form.value = {
+    description: "",
+  };
+}
 
 /** 提交按钮事件 */
-function submit() {
-  proxy.$refs["pendingBugRef"].validate((valid) => {
-    if (valid) {
-      form.value.status = "pending"; // 将缺陷状态置为 “已挂起”
-      props.updateMethod(form.value).then((res) => {
-        proxy.$modal.msgSuccess("关闭成功");
-        submited();
-      });
-    }
-  });
-}
+const submit = async () => {
+  try {
+    await proxy.$refs["pendingBugRef"].validate();
+    const bug = await props.getMethod(props.id);
+    await props.updateMethod({
+      ...bug.data,
+      status: "pending",
+    });
+    await addBugOperate({
+      bug: props.id,
+      operation: "SUSPEND",
+      description: form.value.description,
+    });
+    proxy.$modal.msgSuccess("操作成功");
+    submited();
+  } catch (error) {
+    console.error("操作失败:", error);
+  }
+};
 
 /** submited事件 */
 function submited() {

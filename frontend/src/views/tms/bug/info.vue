@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div :loading="loading" class="app-container">
+    <div class="app-container">
       <!--对象操作-->
       <el-row :gutter="10" class="mb8">
         <el-col :span="1.5">
@@ -16,6 +16,16 @@
             @click="handleComment"
             v-hasPermi="['tms:bug:comment']"
             >评论
+          </el-button>
+        </el-col>
+        <el-col :span="1.5">
+          <el-button
+            type="primary"
+            plain
+            icon="Connection"
+            @click="handleAssociate"
+            v-hasPermi="['tms:bug:associate']"
+            >关联
           </el-button>
         </el-col>
         <el-col :span="1.5">
@@ -49,53 +59,139 @@
       <el-row :gutter="10">
         <!-- 左侧详情展示 -->
         <el-col :lg="16" :xs="24">
-          <el-card>
+          <!-- 描述卡片-->
+          <el-card :loading="loadingDetails">
             <div class="card-header">
-              <h4><strong>缺陷描述</strong></h4>
+              <h4><strong>描述信息</strong></h4>
             </div>
             <div class="card-body">
               <div class="editor-content" v-html="form.description"></div>
             </div>
           </el-card>
-          <br />
-          <el-card>
-            <div class="card-header">
-              <h4><strong>备注信息</strong></h4>
-            </div>
-            <div class="card-body">
-              <div v-html="form.remark"></div>
-            </div>
-          </el-card>
-          <br />
-          <el-card>
-            <div class="card-header">
-              <h4><strong>评论信息</strong></h4>
-            </div>
-            <div class="card-body">
-              <div>
-                <el-timeline style="max-width: 1000px">
-                  <el-timeline-item
-                    v-for="(comment, index) in comments"
-                    :key="index"
-                    :timestamp="
-                      comment.create_time + ' ： ' + comment.creator_name
-                    "
-                    type="primary"
-                    :hollow="true"
-                    placement="top"
-                    size="large"
-                  >
-                    <div class="editor-content" v-html="comment.content"></div>
-                  </el-timeline-item>
-                </el-timeline>
+
+          <!-- 备注卡片 -->
+          <div v-if="form.remark">
+            <br />
+            <el-card>
+              <div class="card-header">
+                <h4><strong>备注信息</strong></h4>
               </div>
-            </div>
-          </el-card>
+              <div class="card-body">
+                <div v-html="form.remark"></div>
+              </div>
+            </el-card>
+          </div>
+
+          <!-- 修复卡片 -->
+          <div :loading="loadingResolutions" v-if="resolutions.length > 0">
+            <br />
+            <el-card>
+              <div class="card-header">
+                <h4><strong>解决信息</strong></h4>
+              </div>
+              <div class="card-body">
+                <div>
+                  <el-timeline style="max-width: 1000px">
+                    <el-timeline-item
+                      v-for="(resolution, index) in resolutions"
+                      :key="index"
+                      :timestamp="
+                        resolution.create_time +
+                        ' ： ' +
+                        resolution.creator_name +
+                        '；   解决方案：' +
+                        (resolution.extras?.resolved_type || '') +
+                        '；   解决版本：' +
+                        (resolution.extras?.resolved_version || '')
+                      "
+                      type="primary"
+                      :hollow="true"
+                      placement="top"
+                      size="large"
+                    >
+                      <div
+                        class="editor-content"
+                        v-html="resolution.description"
+                      ></div>
+                    </el-timeline-item>
+                  </el-timeline>
+                </div>
+              </div>
+            </el-card>
+          </div>
+
+          <!-- 验证卡片 -->
+          <div :loading="loadingVerifications" v-if="verifications.length > 0">
+            <br />
+            <el-card>
+              <div class="card-header">
+                <h4><strong>验证信息</strong></h4>
+              </div>
+              <div class="card-body">
+                <div>
+                  <el-timeline style="max-width: 1000px">
+                    <el-timeline-item
+                      v-for="(verification, index) in verifications"
+                      :key="index"
+                      :timestamp="
+                        verification.create_time +
+                        ' ： ' +
+                        verification.creator_name +
+                        '：   验证结论：' +
+                        (verification.extras?.result || '')
+                      "
+                      type="primary"
+                      :hollow="true"
+                      placement="top"
+                      size="large"
+                    >
+                      <div
+                        class="editor-content"
+                        v-html="verification.description"
+                      ></div>
+                    </el-timeline-item>
+                  </el-timeline>
+                </div>
+              </div>
+            </el-card>
+          </div>
+
+          <!-- 评论卡片 -->
+          <div :loading="loadingComments" v-if="comments.length > 0">
+            <br />
+            <el-card>
+              <div class="card-header">
+                <h4><strong>评论信息</strong></h4>
+              </div>
+              <div class="card-body">
+                <div>
+                  <el-timeline style="max-width: 1000px">
+                    <el-timeline-item
+                      v-for="(comment, index) in comments"
+                      :key="index"
+                      :timestamp="
+                        comment.create_time + ' ： ' + comment.creator_name
+                      "
+                      type="primary"
+                      :hollow="true"
+                      placement="top"
+                      size="large"
+                    >
+                      <div
+                        class="editor-content"
+                        v-html="comment.content"
+                      ></div>
+                    </el-timeline-item>
+                  </el-timeline>
+                </div>
+              </div>
+            </el-card>
+          </div>
         </el-col>
 
         <!-- 右侧属性展示 -->
         <el-col :lg="8" :xs="8">
-          <el-card>
+          <el-card :loading="loadingDetails">
             <el-tabs v-model="activeName">
               <el-tab-pane label="基本信息" name="1">
                 <el-descriptions direction="vertical" :column="1" border>
@@ -195,26 +291,55 @@
                       <br />
                     </router-link>
                   </el-descriptions-item>
+                  <el-descriptions-item label="关联缺陷">
+                    <router-link
+                      v-for="(item, index) in form.related_bugs"
+                      :to="'/tms/bug-info/index/' + item.value"
+                      class="link-type"
+                    >
+                      <span>{{ index + 1 }}.{{ item.label }}</span>
+                      <br />
+                    </router-link>
+                  </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
             </el-tabs>
           </el-card>
           <br />
-          <el-card>
+          <el-card :loading="loadingOperateHistory">
             <div class="card-header">
               <h4><strong>操作记录</strong></h4>
             </div>
             <div class="card-body">
-              <el-collapse>
-                <el-collapse-item
-                  v-for="record in form.history"
-                  :title="record.title"
+              <ul class="list">
+                <li
+                  v-for="(history, index) in operateHistorys"
+                  :key="index"
+                  class="history-item"
                 >
-                  <li v-for="sub in record.content">
-                    {{ sub }}
-                  </li>
-                </el-collapse-item>
-              </el-collapse>
+                  <div
+                    class="avatar"
+                    style="width: 16px; height: 16px; font-size: 12px"
+                  >
+                    <span>{{ index + 1 }}</span>
+                  </div>
+                  <div class="content">
+                    {{ history.create_time }}, 由
+                    <strong>{{ history.creator_name }}</strong>
+                    {{ getActionText(history.operation) }}
+                    <!-- 如果操作为"UPDATE"、"ACTIVATE"、"SUSPEND"，且description不为空则显示 -->
+                    <template
+                      v-if="
+                        ['UPDATE', 'ACTIVATE', 'SUSPEND'].includes(
+                          history.operation
+                        ) && history.description != ''
+                      "
+                    >
+                      ，<strong>{{ history.description }}</strong> </template
+                    >。
+                  </div>
+                </li>
+              </ul>
             </div>
           </el-card>
         </el-col>
@@ -245,6 +370,15 @@
       @close="openBugComment = false"
     >
     </au-comment>
+
+    <bug-associate
+      :id="id"
+      v-model="openBugAssociate"
+      :title="title"
+      @submited="submited"
+      @close="openBugAssociate = false"
+    >
+    </bug-associate>
   </div>
 </template>
 
@@ -256,32 +390,37 @@ import {
   updateBugComment,
 } from "@/api/tms/bug/comment";
 import { listBugComment } from "@/api/tms/bug/comment";
+import { listBugOperate } from "@/api/tms/bug/operate";
 import AuBug from "./components/AuBug";
 import AuComment from "./components/AuComment";
+import BugAssociate from "./components/BugAssociate";
 
 const { proxy } = getCurrentInstance();
-const {
-  tms_bug_status,
-  sys_priority_level,
-  sys_gravity_level,
-  tms_bug_type,
-  sys_yes_no,
-} = proxy.useDict(
-  "tms_bug_status",
-  "sys_priority_level",
-  "sys_gravity_level",
-  "tms_bug_type",
-  "sys_yes_no"
-);
+const { tms_bug_status, sys_priority_level, sys_gravity_level, tms_bug_type } =
+  proxy.useDict(
+    "tms_bug_status",
+    "sys_priority_level",
+    "sys_gravity_level",
+    "tms_bug_type"
+  );
 
 const id = ref(null);
 const open = ref(false);
 const title = ref("");
-const loading = ref(false);
 const activeName = ref("1");
 const historys = ref([]);
 const comments = ref([]);
+const resolutions = ref([]);
+const verifications = ref([]);
+const operateHistorys = ref([]);
 const openBugComment = ref(false);
+const openBugAssociate = ref(false);
+
+const loadingDetails = ref(false);
+const loadingResolutions = ref(false);
+const loadingVerifications = ref(false);
+const loadingComments = ref(false);
+const loadingOperateHistory = ref(false);
 
 const data = reactive({
   form: {},
@@ -290,19 +429,95 @@ const data = reactive({
 const { form } = toRefs(data);
 
 /** 获取缺陷详情 */
-function getInfo() {
-  loading.value = true;
-  const id = proxy.$route.params.id;
-  getBug(id).then((response) => {
-    form.value = response.data;
-    loading.value = false;
-  });
-  getHistory(id).then((res) => {
-    historys.value = res.data;
-  });
-  listBugComment({ bug: id }).then((res) => {
+async function getInfo() {
+  try {
+    const id = proxy.$route.params.id;
+    await Promise.all([
+      loadBaseInfo(id),
+      loadResolutions(id),
+      loadVerifications(id),
+      loadComments(id),
+      loadOperateHistory(id),
+      loadHistory(id),
+    ]);
+  } catch (error) {
+    console.error("初始化数据失败:", error);
+  }
+}
+
+// 获取基础信息（缺陷描述、备注、属性等）
+async function loadBaseInfo(id) {
+  try {
+    loadingDetails.value = true;
+    const res = await getBug(id);
+    form.value = res.data;
+  } catch (error) {
+    console.error("加载基础信息失败:", error);
+  } finally {
+    loadingDetails.value = false;
+  }
+}
+
+// 获取解决信息
+async function loadResolutions(id) {
+  try {
+    loadingResolutions.value = true;
+    const res = await listBugOperate({ bug: id, operation: "RESOLVE" });
+    resolutions.value = res.data;
+  } catch (error) {
+    console.error("加载解决信息失败:", error);
+  } finally {
+    loadingResolutions.value = false;
+  }
+}
+
+// 获取验证信息
+async function loadVerifications(id) {
+  try {
+    loadingVerifications.value = true;
+    const res = await listBugOperate({ bug: id, operation: "VERIFY" });
+    verifications.value = res.data;
+  } catch (error) {
+    console.error("加载验证信息失败:", error);
+  } finally {
+    loadingVerifications.value = false;
+  }
+}
+
+// 获取评论信息
+async function loadComments(id) {
+  try {
+    loadingComments.value = true;
+    const res = await listBugComment({ bug: id });
     comments.value = res.data;
-  });
+  } catch (error) {
+    console.error("加载评论信息失败:", error);
+  } finally {
+    loadingComments.value = false;
+  }
+}
+
+// 获取历史记录
+async function loadHistory(id) {
+  try {
+    const res = await getHistory(id);
+    historys.value = res.data;
+  } catch (error) {
+    console.error("加载历史记录失败:", error);
+  }
+}
+
+// 获取操作历史
+async function loadOperateHistory(id) {
+  try {
+    loadingOperateHistory.value = true;
+    const res = await listBugOperate({ bug: id });
+    operateHistorys.value = res.data;
+  } catch (error) {
+    console.error("加载操作记录失败:", error);
+  } finally {
+    loadingOperateHistory.value = false;
+  }
 }
 
 /** 查询某条历史记录 */
@@ -320,6 +535,13 @@ function handleComment() {
   id.value = form.value.id;
   openBugComment.value = true;
   title.value = "评论缺陷";
+}
+
+/** 关联按钮操作 */
+function handleAssociate() {
+  id.value = form.value.id;
+  openBugAssociate.value = true;
+  title.value = "关联缺陷";
 }
 
 /** 修改操作 */
@@ -343,11 +565,26 @@ function handleDelete() {
     .catch(() => {});
 }
 
-/** 添加/修改对象后触发事件 */
-function submited() {
-  getInfo();
+function getActionText(action) {
+  const actions = {
+    CREATE: "创建",
+    UPDATE: "更新",
+    ACTIVATE: "激活",
+    RESOLVE: "解决",
+    VERIFY: "验证",
+    SUSPEND: "挂起",
+  };
+  return actions[action] || action;
 }
-getInfo();
+
+/** 添加/修改对象后触发事件 */
+async function submited() {
+  await getInfo();
+}
+
+onMounted(async () => {
+  await getInfo();
+});
 </script>
 
 <style>
@@ -355,5 +592,30 @@ getInfo();
 .editor-content img {
   width: 100%;
   height: auto;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.avatar {
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.content {
+  flex: 1;
 }
 </style>

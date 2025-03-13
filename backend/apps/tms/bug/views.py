@@ -1,11 +1,21 @@
 # -*- coding: utf-8 -*-
 
 from core.viewset import CustomModelViewSet
+from core.response import JsonResponse
 from rest_framework.decorators import action
-from apps.tms.models import Bug
-from apps.tms.bug.serializers import *
-from apps.tms.bug.resources import *
-from apps.tms.bug.filters import *
+from .models import Bug, BugOperate, BugComment
+from .serializers import (
+    BugSerializer,
+    BugOperateSerializer,
+    BugCommentSerializer,
+    BugOperateCreateAndUpdateSerializer,
+)
+from .resources import BugResources
+from .filters import (
+    BugFilterSet,
+    BugOperateFilterSet,
+    BugCommentFilterSet,
+)
 from docx import Document
 from bs4 import BeautifulSoup
 from django.http import FileResponse
@@ -81,6 +91,44 @@ class BugViewSet(CustomModelViewSet):
             file_stream, as_attachment=True, filename="缺陷报表.docx"
         )
         return response
+
+    @action(detail=True, methods=["PUT"])
+    def associate_bugs(self, request, *args, **kwargs):
+        try:
+            target_bug = self.get_object()
+            associates = request.data.get("associates", [])
+            bugs_to_associate = Bug.objects.filter(number__in=associates)
+
+            # 如果没有找到对应的Bug，返回错误
+            if len(bugs_to_associate) != len(associates):
+                missing_associates = set(associates) - set(
+                    [bug.number for bug in bugs_to_associate]
+                )
+                return JsonResponse(
+                    code=500, msg=f"未找到以下缺陷：{missing_associates}"
+                )
+
+            target_bug.related_bugs.add(*bugs_to_associate)
+            return JsonResponse(msg="关联成功")
+        except Exception as ex:
+            return JsonResponse(code=500, msg=f"关联失败：{ex}")
+
+
+class BugOperateViewSet(CustomModelViewSet):
+    """
+    缺陷操作管理接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+
+    queryset = BugOperate.objects.all()
+    serializer_class = BugOperateSerializer
+    create_serializer_class = BugOperateCreateAndUpdateSerializer
+    update_serializer_class = BugOperateCreateAndUpdateSerializer
+    filterset_class = BugOperateFilterSet
 
 
 class BugCommentViewSet(CustomModelViewSet):

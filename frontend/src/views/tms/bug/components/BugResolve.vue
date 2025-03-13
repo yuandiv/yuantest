@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
+  <y-dialog @close="emit('close')" width="1000px" append-to-body>
     <el-form
       ref="resolveBugRef"
       :model="form"
@@ -9,51 +9,31 @@
     >
       <el-row>
         <el-col :span="12">
-          <el-form-item label="解决方案" prop="resolved_type">
+          <el-form-item label="解决方案" prop="extras.resolved_type">
             <y-select
-              v-model="form.resolved_type"
+              v-model="form.extras.resolved_type"
               placeholder="请选择解决方案"
               :options="tms_bug_resolved_type"
             />
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="负责人" prop="owner">
+          <el-form-item label="解决版本" prop="extras.resolved_version">
             <y-select
-              v-model="form.owner"
-              placeholder="请选择负责人"
-              :optionsFunc="listUser"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row>
-        <el-col :span="12">
-          <el-form-item label="解决版本" prop="resolved_version">
-            <y-select
-              v-model="form.resolved_version"
+              v-model="form.extras.resolved_version"
               placeholder="请选择解决版本"
               :optionsFunc="listVersion"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="解决时间" prop="resolved_time">
-            <el-date-picker
-              v-model="form.resolved_time"
-              type="datetime"
-              placeholder="请期望解决时间"
-              style="width: 100%"
+              :optionsParams="{ product: props.product }"
             />
           </el-form-item>
         </el-col>
       </el-row>
       <el-row>
         <el-col>
-          <el-form-item label="描述" prop="resolved_description">
+          <el-form-item label="描述" prop="description">
             <y-editor
               editorId="editorBugResolved"
-              v-model="form.resolved_description"
+              v-model="form.description"
               placeholder="请输入描述信息"
             />
           </el-form-item>
@@ -71,56 +51,77 @@
 </template>
 
 <script setup name="BugResolve">
-const { proxy } = getCurrentInstance();
-import { listUser } from "@/api/sys/user";
+import { addBugOperate } from "@/api/tms/bug/operate";
 import { listVersion } from "@/api/pms/version";
+
+const { proxy } = getCurrentInstance();
+
 const { tms_bug_resolved_type } = proxy.useDict("tms_bug_resolved_type");
 
 const emit = defineEmits(["submited", "close"]);
 
 const data = reactive({
-  form: {},
+  form: {
+    description: "",
+    extras: {
+      resolved_type: "",
+      resolved_version: "",
+    },
+  },
   rules: {
-    resolved_type: [
-      { required: true, message: "缺陷解决方案不能为空", trigger: "blur" },
+    "extras.resolved_type": [
+      { required: true, message: "解决方案不能为空", trigger: "blur" },
     ],
-    owner: [{ required: true, message: "负责人不能为空", trigger: "blur" }],
+    "extras.resolved_version": [
+      { required: true, message: "解决版本不能为空", trigger: "blur" },
+    ],
+    description: [
+      { required: true, message: "解决描述不能为空", trigger: "blur" },
+    ],
   },
 });
 
 const { form, rules } = toRefs(data);
 
 const props = defineProps({
-  id: { type: String, default: "" },
+  id: { type: String, default: undefined },
+  product: { type: String, default: undefined },
   getMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
 
-/** 打开对话框事件 */
-function open() {
-  props.getMethod(props.id).then((res) => {
-    form.value = res.data;
-  });
-  reset();
-}
-
 /** 重置Form方法 */
 function reset() {
-  form.value.resolved_type = "0";
+  form.value = {
+    description: "",
+    extras: {
+      resolved_type: "",
+      resolved_version: "",
+    },
+  };
 }
 
 /** 提交按钮事件 */
-function submit() {
-  proxy.$refs["resolveBugRef"].validate((valid) => {
-    if (valid) {
-      form.value.status = "resolved"; // 将缺陷状态置为 “已解决”
-      props.updateMethod(form.value).then((res) => {
-        proxy.$modal.msgSuccess("关闭成功");
-        submited();
-      });
-    }
-  });
-}
+const submit = async () => {
+  try {
+    await proxy.$refs["resolveBugRef"].validate();
+    const bug = await props.getMethod(props.id);
+    await props.updateMethod({ ...bug.data, status: "resolved" });
+    await addBugOperate({
+      bug: props.id,
+      operation: "RESOLVE",
+      description: form.value.description,
+      extras: {
+        resolved_type: form.value.extras.resolved_type,
+        resolved_version: form.value.extras.resolved_version,
+      },
+    });
+    proxy.$modal.msgSuccess("操作成功");
+    submited();
+  } catch (error) {
+    console.error("操作失败:", error);
+  }
+};
 
 /** submited事件 */
 function submited() {

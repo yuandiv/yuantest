@@ -51,3 +51,12 @@ export function delBug(id) {
     method: 'delete'
   })
 }
+
+// 关联缺陷
+export function associateBugs(data) {
+  return request({
+    url: `/tms/bug/${data.id}/associate_bugs/`,
+    method: 'put',
+    data: data
+  })
+}
