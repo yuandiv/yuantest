@@ -94,18 +94,25 @@ class Bug(CoreModel):
             if original:
                 if original.status == self.status:
                     self._log_status_change(
-                        "UPDATE",
-                        f"版本 #{self.prefix}",
+                        operation="UPDATE",
+                        description=f"版本 #{self.prefix}",
+                        creator=self.creator,
                     )
             else:
-                self._log_status_change("CREATE")
+                self._log_status_change(operation="CREATE", creator=self.creator)
 
         super().save(*args, **kwargs)
 
-    def _log_status_change(self, operation=None, description="", extras={}):
+    def _log_status_change(
+        self, operation=None, description="", extras={}, creator=None
+    ):
         if operation:
             BugOperate.objects.create(
-                bug=self, operation=operation, description=description, extras=extras
+                bug=self,
+                operation=operation,
+                description=description,
+                extras=extras,
+                creator=creator,
             )
 
     class Meta:

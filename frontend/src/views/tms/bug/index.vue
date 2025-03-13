@@ -312,15 +312,6 @@
       >
       </el-table-column>
       <el-table-column
-        label="回归次数"
-        align="center"
-        width="120"
-        prop="activations"
-        v-if="columns[10].visible"
-        sortable
-      >
-      </el-table-column>
-      <el-table-column
         label="开发接口人"
         align="center"
         width="120"
