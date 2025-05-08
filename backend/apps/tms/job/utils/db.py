@@ -16,8 +16,9 @@ def init_execution(job_id: str, job_execution_id=None, testcases=None):
             "name": job.name,
             "job_id": job_id,
             "run_time": datetime.now(),
-            "status": Status.RUNNING.value
-        }
+            "status": Status.RUNNING.value,
+            "dept_belong_id": job.dept_belong_id,
+        },
     )
     testcases = testcases if testcases else job.tcs.all()
     for testcase in testcases:
@@ -27,24 +28,26 @@ def init_execution(job_id: str, job_execution_id=None, testcases=None):
 
 @app.task(ignore_result=True)
 def init_execution_case(job: Job, job_execution_id: str, testcase: TestCase):
-    joblog_data = [{
-        "testcase_id": testcase.id,
-        "job_id": job.id,
-        "job_execution_id": job_execution_id,
-        "product": testcase.product,
-        "module": testcase.module,
-        "number": testcase.number,
-        "name": testcase.name,
-        "level": testcase.level,
-        "type": testcase.type,
-        "stage": testcase.stage,
-        "isauto": testcase.isauto,
-        "precondition": testcase.precondition,
-        "steps": testcase.steps,
-        "script": testcase.script,
-        "creator": testcase.creator,
-        "dept_belong_id": testcase.dept_belong_id,
-    }]
+    joblog_data = [
+        {
+            "testcase_id": testcase.id,
+            "job_id": job.id,
+            "job_execution_id": job_execution_id,
+            "product": testcase.product,
+            "module": testcase.module,
+            "number": testcase.number,
+            "name": testcase.name,
+            "level": testcase.level,
+            "type": testcase.type,
+            "stage": testcase.stage,
+            "isauto": testcase.isauto,
+            "precondition": testcase.precondition,
+            "steps": testcase.steps,
+            "script": testcase.script,
+            "creator": testcase.creator,
+            "dept_belong_id": testcase.dept_belong_id,
+        }
+    ]
     Initialize().save(JobLog, joblog_data)
 
 
@@ -75,16 +78,15 @@ def update_execution_step(joblog_id, step):
             job_log = JobLog.objects.select_for_update().filter(id=joblog_id).first()
             if job_log:
                 steps = job_log.steps
-                index = step.get('id', None)
-                if (index):
+                index = step.get("id", None)
+                if index:
                     # 确定索引有效且在列表长度内
                     if index <= len(steps):
-                        steps[index-1] = step
+                        steps[index - 1] = step
                         job_log.steps = steps
                         job_log.save()  # 更新记录
                     else:
-                        print(
-                            f"Index {index} out of range for joblog {joblog_id}")
+                        print(f"Index {index} out of range for joblog {joblog_id}")
                 else:
                     print(f"step id is None '{step}'")
             else:
@@ -105,14 +107,14 @@ def update_joblog_status_from_result(joblog_id):
             job_log = JobLog.objects.select_for_update().filter(id=joblog_id).first()
             if job_log:
                 for step in job_log.steps:
-                    result = step.get('result')
+                    result = step.get("result")
                     pass_count += result == Result.PASS.value
                     fail_count += result == Result.FAIL.value
                     block_count += result == Result.BLOCK.value
                 if fail_count + block_count == 0:
                     status = Status.SUCCESS.value
                 else:
-                    analysis = '0'
+                    analysis = "0"
                     if block_count > 0:
                         status = Status.BLOCK.value
                     else:
@@ -132,11 +134,16 @@ def update_joblog_status_from_result(joblog_id):
 def get_testcase_object(joblog_id, sync_case):
     """根据sync_case标志检索正确的TestCase对象"""
     testcase_log = JobLog.objects.filter(id=joblog_id).first()
-    return TestCase.objects.filter(id=testcase_log.testcase.id).first() if sync_case else testcase_log
+    return (
+        TestCase.objects.filter(id=testcase_log.testcase.id).first()
+        if sync_case
+        else testcase_log
+    )
 
 
 @app.task(ignore_result=True)
 def finalize_execution(job_id, job_execution_id):
     update_job(job_id, status=Status.SUCCESS.value, finished=datetime.now())
-    update_execution(job_execution_id,
-                     status=Status.SUCCESS.value, finished=datetime.now())
+    update_execution(
+        job_execution_id, status=Status.SUCCESS.value, finished=datetime.now()
+    )
