@@ -44,6 +44,7 @@ class UserViewSet(CustomModelViewSet):
                 "delFlag": "0",
                 "email": user.email,
                 "last_login": user.last_login,
+                "name":user.name,
                 "username": user.username,
             },
         }

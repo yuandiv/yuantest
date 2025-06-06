@@ -2,6 +2,7 @@
   <el-drawer
     v-model="showSettings"
     :withHeader="false"
+    :lock-scroll="false"
     direction="rtl"
     size="300px"
   >
@@ -81,37 +82,73 @@
     <h3 class="drawer-title">系统布局配置</h3>
 
     <div class="drawer-item">
-      <span>开启 TopNav</span>
+      <span>开启顶部菜单</span>
       <span class="comp-style">
-        <el-switch v-model="topNav" class="drawer-switch" />
+        <el-switch
+          v-model="settingsStore.topNav"
+          @change="topNavChange"
+          class="drawer-switch"
+        />
       </span>
     </div>
 
     <div class="drawer-item">
-      <span>开启 Tags-Views</span>
+      <span>开启页签视图</span>
       <span class="comp-style">
-        <el-switch v-model="tagsView" class="drawer-switch" />
+        <el-switch v-model="settingsStore.tagsView" class="drawer-switch" />
       </span>
     </div>
 
     <div class="drawer-item">
-      <span>固定 Header</span>
+      <span>显示页签图标</span>
       <span class="comp-style">
-        <el-switch v-model="fixedHeader" class="drawer-switch" />
+        <el-switch
+          v-model="settingsStore.tagsIcon"
+          :disabled="!settingsStore.tagsView"
+          class="drawer-switch"
+        />
       </span>
     </div>
 
     <div class="drawer-item">
-      <span>显示 Logo</span>
+      <span>显示用户昵称</span>
       <span class="comp-style">
-        <el-switch v-model="sidebarLogo" class="drawer-switch" />
+        <el-switch v-model="settingsStore.nickName" class="drawer-switch" />
       </span>
     </div>
 
     <div class="drawer-item">
-      <span>动态标题</span>
+      <span>固定头部区域</span>
       <span class="comp-style">
-        <el-switch v-model="dynamicTitle" class="drawer-switch" />
+        <el-switch v-model="settingsStore.fixedHeader" class="drawer-switch" />
+      </span>
+    </div>
+
+    <div class="drawer-item">
+      <span>显示系统图标</span>
+      <span class="comp-style">
+        <el-switch v-model="settingsStore.sidebarLogo" class="drawer-switch" />
+      </span>
+    </div>
+
+    <div class="drawer-item">
+      <span>显示动态标题</span>
+      <span class="comp-style">
+        <el-switch
+          v-model="settingsStore.dynamicTitle"
+          @change="dynamicTitleChange"
+          class="drawer-switch"
+        />
+      </span>
+    </div>
+
+    <div class="drawer-item">
+      <span>显示版权信息</span>
+      <span class="comp-style">
+        <el-switch
+          v-model="settingsStore.footerVisible"
+          class="drawer-switch"
+        />
       </span>
     </div>
 
@@ -125,9 +162,6 @@
 </template>
 
 <script setup>
-import "@/assets/styles/variables.module.scss";
-import "element-plus/theme-chalk/index.css";
-import { useDynamicTitle } from "@/utils/dynamicTitle";
 import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 import usePermissionStore from "@/store/modules/permission";
@@ -153,75 +187,52 @@ const predefineColors = ref([
 ]);
 
 /** 是否需要topnav */
-const topNav = computed({
-  get: () => storeSettings.value.topNav,
-  set: (val) => {
-    settingsStore.changeSetting({ key: "topNav", value: val });
-    if (!val) {
-      appStore.toggleSideBarHide(false);
-      permissionStore.setSidebarRouters(permissionStore.defaultRoutes);
-    }
-  },
-});
-/** 是否需要tagview */
-const tagsView = computed({
-  get: () => storeSettings.value.tagsView,
-  set: (val) => {
-    settingsStore.changeSetting({ key: "tagsView", value: val });
-  },
-});
-/**是否需要固定头部 */
-const fixedHeader = computed({
-  get: () => storeSettings.value.fixedHeader,
-  set: (val) => {
-    settingsStore.changeSetting({ key: "fixedHeader", value: val });
-  },
-});
-/**是否需要侧边栏的logo */
-const sidebarLogo = computed({
-  get: () => storeSettings.value.sidebarLogo,
-  set: (val) => {
-    settingsStore.changeSetting({ key: "sidebarLogo", value: val });
-  },
-});
-/**是否需要侧边栏的动态网页的title */
-const dynamicTitle = computed({
-  get: () => storeSettings.value.dynamicTitle,
-  set: (val) => {
-    settingsStore.changeSetting({ key: "dynamicTitle", value: val });
-    // 动态设置网页标题
-    useDynamicTitle();
-  },
-});
+function topNavChange(val) {
+  if (!val) {
+    appStore.toggleSideBarHide(false);
+    permissionStore.setSidebarRouters(permissionStore.defaultRoutes);
+  }
+}
+
+/** 是否需要dynamicTitle */
+function dynamicTitleChange() {
+  useSettingsStore().setTitle(useSettingsStore().title);
+}
 
 function themeChange(val) {
-  settingsStore.changeSetting({ key: "theme", value: val });
-  theme.value = val;
+  settingsStore.theme = val;
   handleThemeStyle(val);
 }
+
 function handleTheme(val) {
-  settingsStore.changeSetting({ key: "sideTheme", value: val });
+  settingsStore.sideTheme = val;
   sideTheme.value = val;
 }
+
 function saveSetting() {
   proxy.$modal.loading("正在保存到本地，请稍候...");
   let layoutSetting = {
+    sideTheme: storeSettings.value.sideTheme,
+    theme: storeSettings.value.theme,
     topNav: storeSettings.value.topNav,
     tagsView: storeSettings.value.tagsView,
+    tagsIcon: storeSettings.value.tagsIcon,
+    nickName:storeSettings.value.nickName,
     fixedHeader: storeSettings.value.fixedHeader,
     sidebarLogo: storeSettings.value.sidebarLogo,
     dynamicTitle: storeSettings.value.dynamicTitle,
-    sideTheme: storeSettings.value.sideTheme,
-    theme: storeSettings.value.theme,
+    footerVisible: storeSettings.value.footerVisible,
   };
   localStorage.setItem("layout-setting", JSON.stringify(layoutSetting));
   setTimeout(proxy.$modal.closeLoading(), 1000);
 }
+
 function resetSetting() {
   proxy.$modal.loading("正在清除设置缓存并刷新，请稍候...");
   localStorage.removeItem("layout-setting");
   setTimeout("window.location.reload()", 1000);
 }
+
 function openSetting() {
   showSettings.value = true;
 }
@@ -234,13 +245,15 @@ defineExpose({
 <style lang="scss" scoped>
 .setting-drawer-title {
   margin-bottom: 12px;
-  color: rgba(0, 0, 0, 0.85);
+  color: var(--el-text-color-primary, rgba(0, 0, 0, 0.85));
   line-height: 22px;
   font-weight: bold;
+
   .drawer-title {
     font-size: 14px;
   }
 }
+
 .setting-drawer-block-checbox {
   display: flex;
   justify-content: flex-start;
@@ -259,13 +272,6 @@ defineExpose({
       height: 48px;
     }
 
-    .custom-img {
-      width: 48px;
-      height: 38px;
-      border-radius: 5px;
-      box-shadow: 1px 1px 2px #898484;
-    }
-
     .setting-drawer-block-checbox-selectIcon {
       position: absolute;
       top: 0;
@@ -282,7 +288,7 @@ defineExpose({
 }
 
 .drawer-item {
-  color: rgba(0, 0, 0, 0.65);
+  color: var(--el-text-color-regular, rgba(0, 0, 0, 0.65));
   padding: 12px 0;
   font-size: 14px;
 

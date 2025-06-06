@@ -194,47 +194,63 @@ export function mergeRecursive(source, target) {
  * @param {*} parent 父节点字段 默认 'parent'
  * @param {*} children 孩子节点字段 默认 'children'
  */
-export function handleTree(data, id, parent, children) {
-  let config = {
-    id: id || 'id',
-    parent: parent || 'parent',
-    childrenList: children || 'children'
-  };
-
-  var childrenListMap = {};
-  var nodeIds = {};
-  var tree = [];
-
-  for (let d of data) {
-    let parent = d[config.parent];
-    if (childrenListMap[parent] == null) {
-      childrenListMap[parent] = [];
-    }
-    nodeIds[d[config.id]] = d;
-    childrenListMap[parent].push(d);
+export function handleTree(data = [], id = 'id', parent = 'parent', children = 'children') {
+  // 参数校验 
+  if (!Array.isArray(data))  {
+    console.warn('handleTree:  data should be an array');
+    return [];
   }
-
-  for (let d of data) {
-    let parent = d[config.parent];
-    if (nodeIds[parent] == null) {
-      tree.push(d);
+ 
+  // 使用Map替代普通对象，性能更好 
+  const childrenMap = new Map();
+  const nodeMap = new Map();
+  const tree = [];
+ 
+  // 一次性遍历构建映射关系 
+  for (const item of data) {
+    if (!item || typeof item !== 'object') continue;
+    
+    const parentId = item[parent];
+    const itemId = item[id];
+    
+    // 初始化父节点的children数组 
+    if (!childrenMap.has(parentId))  {
+      childrenMap.set(parentId,  []);
+    }
+    
+    // 将当前项添加到父节点的children中 
+    childrenMap.get(parentId).push(item); 
+    
+    // 存储节点引用 
+    nodeMap.set(itemId,  item);
+  }
+ 
+  // 构建树结构 - 找出所有没有父节点或父节点不存在的项作为根节点 
+  for (const item of data) {
+    if (!item || typeof item !== 'object') continue;
+    
+    const parentId = item[parent];
+    if (!nodeMap.has(parentId))  {
+      tree.push(item); 
     }
   }
-
-  for (let t of tree) {
-    adaptToChildrenList(t);
-  }
-
-  function adaptToChildrenList(o) {
-    if (childrenListMap[o[config.id]] !== null) {
-      o[config.childrenList] = childrenListMap[o[config.id]];
-    }
-    if (o[config.childrenList]) {
-      for (let c of o[config.childrenList]) {
-        adaptToChildrenList(c);
+ 
+  // 递归函数优化：使用尾递归优化
+  const buildTree = (node) => {
+    const nodeId = node[id];
+    if (childrenMap.has(nodeId))  {
+      node[children] = childrenMap.get(nodeId); 
+      for (const child of node[children]) {
+        buildTree(child);
       }
     }
+  };
+ 
+  // 构建完整的树结构 
+  for (const rootNode of tree) {
+    buildTree(rootNode);
   }
+ 
   return tree;
 }
 

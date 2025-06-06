@@ -73,12 +73,6 @@ h6 {
 .el-form .el-form-item__label {
   font-weight: 700;
 }
-
-/* 设置宽度为自动以覆盖内联样式 */
-.el-select__input {
-  width: auto !important;
-}
-
 .el-dialog:not(.is-fullscreen) {
   margin-top: 6vh !important;
 }
@@ -89,15 +83,8 @@ h6 {
   max-height: 70vh;
   padding: 10px 20px 0;
 }
+
 .el-table {
-  .el-table__header {
-    margin-bottom: 0em;
-    margin-top: 0em;
-  }
-  .el-table__body {
-    margin-bottom: 0em;
-    margin-top: 0em;
-  }
   .el-table__header-wrapper,
   .el-table__fixed-header-wrapper {
     th {
@@ -126,18 +113,42 @@ h6 {
 
 /** 表格布局 **/
 .pagination-container {
-  // position: relative;
-  height: 25px;
-  margin-bottom: 10px;
-  margin-top: 15px;
-  padding: 10px 20px !important;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  background-color: transparent !important;
+}
+
+/* 弹窗中的分页器 */
+.el-dialog .pagination-container {
+  position: static !important;
+  margin: 10px 0 0 0;
+  padding: 0 !important;
+
+  .el-pagination {
+    position: static;
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .pagination-container {
+    .el-pagination {
+      > .el-pagination__jump {
+        display: none !important;
+      }
+      > .el-pagination__sizes {
+        display: none !important;
+      }
+    }
+  }
 }
 
 /* tree border */
 .tree-border {
   margin-top: 5px;
-  border: 1px solid #e5e6e7;
-  background: #ffffff none;
+  border: 1px solid var(--el-border-color-light, #e5e6e7);
+  background: var(--el-bg-color, #ffffff) none;
   border-radius: 4px;
   width: 100%;
   max-height: 840px; /* 设置最大高度，当内容超过最大高度时显示垂直滚动条*/
@@ -152,20 +163,6 @@ h6 {
   .svg-icon {
     flex-shrink: 0; /* 防止图标缩小 */
     margin-right: 2px; /* 保持与文字的间距 */
-  }
-}
-
-.pagination-container .el-pagination {
-  right: 0;
-  position: absolute;
-}
-
-@media (max-width: 768px) {
-  .pagination-container .el-pagination > .el-pagination__jump {
-    display: none !important;
-  }
-  .pagination-container .el-pagination > .el-pagination__sizes {
-    display: none !important;
   }
 }
 
@@ -226,8 +223,6 @@ h6 {
 }
 
 .card-box {
-  padding-right: 15px;
-  padding-left: 15px;
   margin-bottom: 10px;
 }
 
@@ -325,12 +320,7 @@ h6 {
   position: relative;
 }
 
-.el-descriptions__body
-  .el-descriptions__table.is-bordered
-  .el-descriptions__cell {
-  width: 80px;
-  word-break: break-word;
-}
-.el-descriptions__content.el-descriptions__cell.is-bordered-content {
-  min-width: 300px;
+/* 分割面板样式 */
+.splitpanes.default-theme .splitpanes__pane {
+  background-color: var(--splitpanes-default-bg) !important;
 }

@@ -1,3 +1,5 @@
+import router from '@/router'
+import { ElMessageBox, } from 'element-plus'
 import { login, logout, getInfo } from '@/api/sys/login'
 import { getToken, setToken, removeToken, tokenKey } from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
@@ -9,6 +11,7 @@ const useUserStore = defineStore(
       token: getToken(tokenKey.access),
       id: '',
       name: '',
+      username:'',
       avatar: '',
       roles: [],
       permissions: []
@@ -45,8 +48,21 @@ const useUserStore = defineStore(
               this.roles = ['ROLE_DEFAULT']
             }
             this.id = user.id
-            this.name = user.username
+            this.name = user.name
+            this.username = user.username
             this.avatar = avatar;
+            /* 初始密码提示 */
+            if(res.isDefaultModifyPwd) {
+              ElMessageBox.confirm('您的密码还是初始密码，请修改密码！',  '安全提示', {  confirmButtonText: '确定',  cancelButtonText: '取消',  type: 'warning' }).then(() => {
+                router.push({ name: 'Profile', params: { activeTab: 'resetPwd' } })
+              }).catch(() => {})
+            }
+            /* 过期密码提示 */
+            if(!res.isDefaultModifyPwd && res.isPasswordExpired) {
+              ElMessageBox.confirm('您的密码已过期，请尽快修改密码！',  '安全提示', {  confirmButtonText: '确定',  cancelButtonText: '取消',  type: 'warning' }).then(() => {
+                router.push({ name: 'Profile', params: { activeTab: 'resetPwd' } })
+              }).catch(() => {})
+            }
             resolve(res)
           }).catch(error => {
             reject(error)

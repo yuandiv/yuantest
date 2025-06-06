@@ -772,5 +772,8 @@ async function handleDelete(row) {
 onMounted(() => {
   getTreeselect();
   getList();
+  proxy.getConfigValue("sys.user.initPassword").then(response => {
+    initPassword.value = response.data[0].value
+  })
 });
 </script>

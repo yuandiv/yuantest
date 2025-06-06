@@ -18,6 +18,14 @@ export function getConfig(id) {
   })
 }
 
+// 根据参数键名查询参数值
+export function getConfigValue(key) {
+  return request({
+    url: urlPrefix + `?key=${key}`,
+    method: 'get'
+  })
+}
+
 // 新增参数配置
 export function addConfig(data) {
   return request({

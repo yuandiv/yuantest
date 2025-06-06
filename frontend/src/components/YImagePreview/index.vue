@@ -1,6 +1,11 @@
 <template>
-  <el-image :src="`${realSrc}`" fit="cover" :style="`width:${realWidth};height:${realHeight};`"
-    :preview-src-list="realSrcList" :preview-teleported="true">
+  <el-image
+    :src="`${realSrc}`"
+    fit="cover"
+    :style="`width:${realWidth};height:${realHeight};`"
+    :preview-src-list="realSrcList"
+    preview-teleported
+  >
     <template #error>
       <div class="image-slot">
         <el-icon><picture-filled /></el-icon>
@@ -15,16 +20,16 @@ import { isExternal } from "@/utils/validate";
 const props = defineProps({
   src: {
     type: String,
-    default: ""
+    default: "",
   },
   width: {
     type: [Number, String],
-    default: ""
+    default: "",
   },
   height: {
     type: [Number, String],
-    default: ""
-  }
+    default: "",
+  },
 });
 
 const realSrc = computed(() => {
@@ -44,7 +49,7 @@ const realSrcList = computed(() => {
   }
   let real_src_list = props.src.split(",");
   let srcList = [];
-  real_src_list.forEach(item => {
+  real_src_list.forEach((item) => {
     if (isExternal(item)) {
       return srcList.push(item);
     }
@@ -67,16 +72,13 @@ const realHeight = computed(() =>
   border-radius: 5px;
   background-color: #ebeef5;
   box-shadow: 0 0 5px 1px #ccc;
-
   :deep(.el-image__inner) {
     transition: all 0.3s;
     cursor: pointer;
-
     &:hover {
       transform: scale(1.2);
     }
   }
-
   :deep(.image-slot) {
     display: flex;
     justify-content: center;

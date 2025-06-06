@@ -127,10 +127,17 @@
         <el-row>
           <el-col :span="24">
             <el-form-item label="上级菜单">
-              <y-tree-select
+              <el-tree-select
                 v-model="form.parent"
-                :options="menuOptions"
+                :data="menuOptions"
+                :props="{
+                  value: 'id',
+                  label: 'name',
+                  children: 'children',
+                }"
+                value-key="id"
                 placeholder="选择上级菜单"
+                check-strictly
               />
             </el-form-item>
           </el-col>
@@ -150,7 +157,7 @@
                   <el-input
                     v-model="form.icon"
                     placeholder="点击选择图标"
-                    @click="showSelectIcon"
+                    @blur="showSelectIcon"
                     readonly
                   >
                     <template #prefix>
@@ -166,7 +173,11 @@
                     </template>
                   </el-input>
                 </template>
-                <icon-select ref="iconSelectRef" @selected="selected" />
+                <icon-select
+                  ref="iconSelectRef"
+                  @selected="selected"
+                  :active-icon="form.icon"
+                />
               </el-popover>
             </el-form-item>
           </el-col>
