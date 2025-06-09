@@ -16,64 +16,54 @@ Including another URLconf
 
 from django.contrib import admin
 from django.conf.urls.static import static
-from django.urls import path, include, re_path
-from drf_yasg import openapi
-from drf_yasg.views import get_schema_view
-from rest_framework import permissions
+from django.urls import path, include
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularRedocView,
+    SpectacularSwaggerView,
+)
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
     TokenVerifyView,
 )
-
 from application import settings
-from core.swagger import CustomOpenAPISchemaGenerator
 
-schema_view = get_schema_view(
-    openapi.Info(
-        title="Snippets API",
-        default_version="v1",
-        description="Test description",
-        terms_of_service="https://www.google.com/policies/terms/",
-        contact=openapi.Contact(email="contact@snippets.local"),
-        license=openapi.License(name="BSD License"),
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    # OpenAPI 3.0 架构端点
+    path(
+        "schema/",
+        SpectacularAPIView.as_view(),
+        name="schema",
     ),
-    public=True,
-    permission_classes=(permissions.AllowAny,),
-    generator_class=CustomOpenAPISchemaGenerator,
-)
+    # Swagger UI 界面
+    path(
+        "",
+        SpectacularSwaggerView.as_view(url_name='schema'),
+        name="swagger-ui",
+    ),
+    # ReDoc 界面
+    path(
+        "redoc/",
+        SpectacularRedocView.as_view(url_name='schema'),
+        name="redoc",
+    ),
+    # DRF 认证端点
+    path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
+    # JWT 认证端点
+    path('token/', TokenObtainPairView.as_view(),  name='token_obtain'),
+    path('token/refresh/', TokenRefreshView.as_view(),  name='token_refresh'),
+    path('token/verify/', TokenVerifyView.as_view(),  name='token_verify'),
+    # 应用路由
+    path("sys/", include("apps.sys.urls")),
+    path("pms/", include("apps.pms.urls")),
+    path("tms/", include("apps.tms.urls")),
+    path("rms/", include("apps.rms.urls")),
+    path("oms/", include("apps.oms.urls")),
+    path("tools/", include("apps.tools.urls")),
+]
 
-urlpatterns = (
-    [
-        re_path(r"^admin/", admin.site.urls),
-        re_path(
-            r"^swagger(?P<format>\.json|\.yaml)$",
-            schema_view.without_ui(cache_timeout=0),
-            name="schema-json",
-        ),
-        re_path(
-            r"^api-auth/", include("rest_framework.urls", namespace="rest_framework")
-        ),
-        path(
-            "",
-            schema_view.with_ui("swagger", cache_timeout=0),
-            name="schema-swagger-ui",
-        ),
-        path(
-            r"redoc/",
-            schema_view.with_ui("redoc", cache_timeout=0),
-            name="schema-redoc",
-        ),
-        path("token", TokenObtainPairView.as_view(), name="token_obtain_pair"),
-        path("token/refresh", TokenRefreshView.as_view(), name="token_refresh"),
-        path("token/verify", TokenVerifyView.as_view(), name="token_verify"),
-        path("sys/", include("apps.sys.urls")),
-        path("pms/", include("apps.pms.urls")),
-        path("tms/", include("apps.tms.urls")),
-        path("rms/", include("apps.rms.urls")),
-        path("oms/", include("apps.oms.urls")),
-        path("tools/", include("apps.tools.urls")),
-    ]
-    + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-)
+# 静态文件和媒体文件服务
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

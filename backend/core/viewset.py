@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-from drf_yasg import openapi
 from django.db import transaction
 from rest_framework.viewsets import ModelViewSet
 from core.response import JsonResponse

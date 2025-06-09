@@ -66,7 +66,7 @@ INSTALLED_APPS = [
     # 解决跨域问题
     "corsheaders",
     # Swagger 生成器
-    "drf_yasg",
+    "drf_spectacular",
     # 验证码获取
     "captcha",
     # 导入导出
@@ -301,14 +301,16 @@ REST_FRAMEWORK = {
     ),
     "DEFAULT_PAGINATION_CLASS": "core.pagination.CustomPagination",  # 自定义分页
     "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
         "core.permission.CustomPermission",
     ],
     "EXCEPTION_HANDLER": "core.exception.CustomExceptionHandler",  # 自定义的异常处理
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
@@ -350,28 +352,41 @@ SIMPLE_JWT = {
 }
 
 # ====================================#
-# ****************swagger设置*********#
+# ********drf-spectacular 配置*********#
 # ====================================#
-SWAGGER_SETTINGS = {
-    # 基础样式
-    "SECURITY_DEFINITIONS": {"basic": {"type": "basic"}},
-    # 如果需要登录才能够查看接口文档, 登录的链接使用restframework自带的.
-    "LOGIN_URL": "sys/apiLogin",
-    # "LOGIN_URL": "rest_framework:login",
-    "LOGOUT_URL": "rest_framework:logout",
-    "SHOW_REQUEST_HEADERS": True,
-    "USE_SESSION_AUTH": True,
-    "DOC_EXPANSION": "list",
-    # 'DOC_EXPANSION': None,
-    # 接口文档中方法列表以首字母升序排列
-    "APIS_SORTER": "alpha",
-    # 如果支持json提交, 则接口文档中包含json输入框
-    "JSON_EDITOR": True,
-    # 方法列表字母排序
-    "OPERATIONS_SORTER": "alpha",
-    "VALIDATOR_URL": None,
-    "AUTO_SCHEMA_TYPE": 1,  # 分组根据url层级分，0、1 或 2 层
-    "DEFAULT_AUTO_SCHEMA_CLASS": "core.swagger.CustomSwaggerAutoSchema",
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "My API",
+    "DESCRIPTION": "API documentation",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,  # 保留基础Schema端点
+    "SCHEMA_PATH_PREFIX": "/api/",  # 统一路径前缀
+    "SCHEMA_PATH_PREFIX_TRIM": True,  # 自动修剪路径前缀
+    "SCHEMA_COERCE_PATH_PK": True,  # 将路径参数中的ID自动转为PK格式
+    "COMPONENT_SPLIT_REQUEST": True,  # 支持请求/响应分离
+    'SWAGGER_UI_SETTINGS': {
+        'deepLinking': True,
+        'persistAuthorization': True,
+        "jsonEditor": True, 
+        'displayOperationId': True,
+        'defaultModelsExpandDepth': 3,
+        'defaultModelExpandDepth': 3,
+        'docExpansion': 'none',
+        'filter': True,
+        'operationsSorter': 'alpha',
+        'tagsSorter': 'alpha',
+        'showExtensions': True,
+        'showCommonExtensions': True,
+        'supportedSubmitMethods': ['get', 'post', 'put', 'delete', 'patch'],
+        'validatorUrl': None,
+    },
+    "TAGS_SORTER": "alpha",  # 标签按字母排序
+    "AUTHENTICATION_SCHEMES": {
+        "basic": {"type": "http", "scheme": "basic"},
+        "bearer": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"},
+        "apiKey": {"type": "apiKey", "in": "header", "name": "Authorization"},
+    },
+    "SHOW_REQUEST_HEADERS": True,  # 显示请求头信息
 }
 
 # ================================================= #
