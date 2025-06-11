@@ -5,15 +5,13 @@ from django.contrib import auth
 from django.contrib.auth import login, logout
 from django.shortcuts import redirect
 from django.utils.translation import gettext_lazy as _
-from drf_spectacular.utils import extend_schema, OpenApiResponse
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
 from core.response import JsonResponse
 from apps.sys.login.serializers import *
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from captcha.views import CaptchaStore, captcha_image
 from rest_framework.throttling import AnonRateThrottle
-from rest_framework.authentication import SessionAuthentication, BasicAuthentication
 
 
 class CaptchaView(APIView):
@@ -25,11 +23,6 @@ class CaptchaView(APIView):
     permission_classes = []
     throttle_classes = [AnonRateThrottle]  # 添加限流防止暴力请求
 
-    @extend_schema(
-        responses={200: OpenApiResponse(description="获取成功")},
-        operation_id="captcha-get",
-        summary="验证码获取"
-    )
     def get(self, request):
         hashkey = CaptchaStore.generate_key()
         id = CaptchaStore.objects.filter(hashkey=hashkey).first().id

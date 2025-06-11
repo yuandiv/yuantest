@@ -310,7 +310,7 @@ REST_FRAMEWORK = {
         "core.permission.CustomPermission",
     ],
     "EXCEPTION_HANDLER": "core.exception.CustomExceptionHandler",  # 自定义的异常处理
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_SCHEMA_CLASS': 'core.schema.CustomAutoSchema',
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
@@ -359,7 +359,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "My API",
     "DESCRIPTION": "API documentation",
     "VERSION": "1.0.0",
-    "SERVE_INCLUDE_SCHEMA": False,  # 保留基础Schema端点
+    "SERVE_INCLUDE_SCHEMA": True,  # 保留基础Schema端点
     "SCHEMA_PATH_PREFIX": "/api/",  # 统一路径前缀
     "SCHEMA_PATH_PREFIX_TRIM": True,  # 自动修剪路径前缀
     "SCHEMA_COERCE_PATH_PK": True,  # 将路径参数中的ID自动转为PK格式
@@ -387,6 +387,12 @@ SPECTACULAR_SETTINGS = {
         "apiKey": {"type": "apiKey", "in": "header", "name": "Authorization"},
     },
     "SHOW_REQUEST_HEADERS": True,  # 显示请求头信息
+    'ENUM_NAME_OVERRIDES': {},  # 枚举覆盖预留 
+    'GENERIC_ADDITIONAL_PROPERTIES': None,  # 处理额外属性 
+    'POSTPROCESSING_HOOKS': [],  # 后处理钩子预留
+    'PREPROCESSING_HOOKS': [
+        'core.schema.custom_preprocessing_hook'   # 预处理钩子预留 
+    ],
 }
 
 # ================================================= #

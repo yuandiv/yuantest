@@ -27,34 +27,41 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
     TokenVerifyView,
 )
+
 from application import settings
+from core.schema  import CustomSchemaGenerator
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     # OpenAPI 3.0 架构端点
     path(
         "schema/",
-        SpectacularAPIView.as_view(),
+        SpectacularAPIView.as_view(generator_class=CustomSchemaGenerator),
         name="schema",
     ),
+    
     # Swagger UI 界面
     path(
         "",
         SpectacularSwaggerView.as_view(url_name='schema'),
         name="swagger-ui",
     ),
+    
     # ReDoc 界面
     path(
         "redoc/",
         SpectacularRedocView.as_view(url_name='schema'),
         name="redoc",
     ),
+    
     # DRF 认证端点
     path("api-auth/", include("rest_framework.urls", namespace="rest_framework")),
+    
     # JWT 认证端点
     path('token/', TokenObtainPairView.as_view(),  name='token_obtain'),
     path('token/refresh/', TokenRefreshView.as_view(),  name='token_refresh'),
     path('token/verify/', TokenVerifyView.as_view(),  name='token_verify'),
+    
     # 应用路由
     path("sys/", include("apps.sys.urls")),
     path("pms/", include("apps.pms.urls")),
