@@ -21,7 +21,7 @@ const headers = { Authorization: "Bearer " + getToken(tokenKey.access) };
 // 编辑器实例，必须用 shallowRef，重要！
 const editorRef = shallowRef();
 // 内容 HTML
-const mode = "simple";
+const mode = "default";
 const valueHtml = ref("");
 const toolbarConfig = {};
 const editorConfig = {

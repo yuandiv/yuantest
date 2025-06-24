@@ -64,7 +64,7 @@ class Requirement(CoreModel):
         db_constraint=False,
         verbose_name="关闭人",
     )
-    name = models.CharField(max_length=256, verbose_name="需求名称")
+    name = models.CharField(max_length=1024, verbose_name="需求名称")
     origin = models.CharField(max_length=50, default="0", verbose_name="需求来源")
     classify = models.CharField(max_length=50, default="0", verbose_name="需求分类")
     priority = models.CharField(max_length=50, default="0", verbose_name="优先级")

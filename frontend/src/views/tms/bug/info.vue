@@ -588,7 +588,13 @@ onMounted(async () => {
 </script>
 
 <style>
-/* 只调整编辑器中的图片大小 */
+/* 调整编辑器中的视频大小 */
+.editor-content video {
+  width: 100%;
+  height: auto;
+}
+
+/* 调整编辑器中的图片大小 */
 .editor-content img {
   width: 100%;
   height: auto;

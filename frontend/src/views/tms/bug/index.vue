@@ -14,6 +14,14 @@
           :optionsFunc="listProduct"
         />
       </el-form-item>
+      <el-form-item label="影响版本" prop="version">
+        <y-select
+          v-model="queryParams.version"
+          placeholder="请选择影响版本"
+          :optionsFunc="listVersion"
+          :optionsParams="{product:queryParams.product,nopaginate:true}"
+        />
+      </el-form-item>
       <el-form-item label="缺陷编号" prop="number">
         <el-input
           v-model="queryParams.number"
@@ -388,7 +396,7 @@
               icon="CircleCheck"
               @click="handleResolve(scope.row)"
               v-hasPermi="['tms:bug:resolved']"
-              :disabled="scope.row.status !== 'activated'"
+              :disabled="!['activated','reactivated'].includes(scope.row.status)"
             >
             </el-button>
           </el-tooltip>
@@ -529,12 +537,8 @@
 </template>
 
 <script setup name="产品缺陷">
+import { listVersion } from "@/api/pms/version"
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
-import {
-  getBugComment,
-  addBugComment,
-  updateBugComment,
-} from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
 import AuComment from "./components/AuComment";
 import BugActive from "./components/BugActive";

@@ -46,11 +46,8 @@ class BugSerializer(CustomModelSerializer):
     def get_resolved_type(self, instance):
         bug_operate = BugOperate.objects.filter(
             bug=instance.id, operation="RESOLVE"
-        ).first()
-        if bug_operate:
-            return bug_operate.extras.get("resolved_type")
-        else:
-            return None
+        ).order_by('-update_time').first()
+        return bug_operate.extras.get("resolved_type") if bug_operate else None
 
     class Meta:
         model = Bug

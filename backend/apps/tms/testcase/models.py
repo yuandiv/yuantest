@@ -23,7 +23,7 @@ class TestCase(CoreModel):
         verbose_name="所属模块",
     )
     number = models.CharField(unique=True, max_length=256, verbose_name="用例编号")
-    name = models.CharField(max_length=256, verbose_name="用例名称")
+    name = models.CharField(max_length=1024, verbose_name="用例名称")
     reqs = models.ManyToManyField(
         to="pms.Requirement",
         related_name="testcase_set",

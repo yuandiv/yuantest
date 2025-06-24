@@ -114,7 +114,7 @@ const submit = async () => {
     const bug = await props.getMethod(props.id);
     await props.updateMethod({
       ...bug.data,
-      status: form.value.extras.result === "PASSED" ? "closed" : "activated",
+      status: form.value.extras.result === "PASSED" ? "closed" : "reactivated",
     });
     await addBugOperate({
       bug: props.id,
