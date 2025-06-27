@@ -153,12 +153,12 @@
       append-to-body
       destroy-on-close
     >
-      <crontab
+      <y-crontab
         @submit="submitCronTab"
         @close="openCron = false"
         :expression="expression"
       >
-      </crontab>
+      </y-crontab>
     </y-dialog>
 
     <!-- 任务插件 -->
@@ -182,7 +182,7 @@
 <script setup name="AuJob">
 import { listHost } from "@/api/oms/host";
 import { listHawkeyeJobPlugin } from "@/api/oms/hawkeye/job/plugin";
-import Crontab from "@/components/Crontab";
+import YCrontab from "@/components/YCrontab";
 import JobPlugin from "./JobPlugin";
 
 const { proxy } = getCurrentInstance();

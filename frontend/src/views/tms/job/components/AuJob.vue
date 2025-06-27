@@ -290,12 +290,12 @@
       append-to-body
       destroy-on-close
     >
-      <crontab
+      <y-crontab
         @submit="submitCronTab"
         @close="openCron = false"
         :expression="expression"
       >
-      </crontab>
+      </y-crontab>
     </y-dialog>
 
     <template #footer>
@@ -316,7 +316,7 @@ import { listEnv } from "@/api/oms/env";
 import { listUser } from "@/api/sys/user";
 import { listNode } from "@/api/oms/node";
 import { treeselect } from "@/api/pms/module";
-import Crontab from "@/components/Crontab";
+import YCrontab from "@/components/YCrontab";
 
 const { proxy } = getCurrentInstance();
 const { tms_job_type } = proxy.useDict("tms_job_type");

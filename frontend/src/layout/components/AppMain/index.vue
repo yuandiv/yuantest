@@ -17,8 +17,8 @@
 </template>
 
 <script setup>
-import copyright from "./Copyright/index";
-import iframeToggle from "./IframeToggle/index";
+import copyright from "../Copyright/index";
+import iframeToggle from "../IframeToggle/index";
 import useTagsViewStore from "@/store/modules/tagsView";
 
 const route = useRoute();

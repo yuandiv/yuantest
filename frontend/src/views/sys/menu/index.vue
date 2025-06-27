@@ -173,7 +173,7 @@
                     </template>
                   </el-input>
                 </template>
-                <icon-select
+                <y-icon-select
                   ref="iconSelectRef"
                   @selected="selected"
                   :active-icon="form.icon"
@@ -387,8 +387,7 @@ import {
   listMenu,
   updateMenu,
 } from "@/api/sys/menu";
-import SvgIcon from "@/components/SvgIcon";
-import IconSelect from "@/components/IconSelect";
+import YIconSelect from "@/components/YIconSelect";
 
 const { proxy } = getCurrentInstance();
 const { sys_show_hide, sys_enable_disable } = proxy.useDict(
