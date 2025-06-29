@@ -1,10 +1,6 @@
 <template>
-  <div class="header-search">
-    <svg-icon
-      class-name="search-icon"
-      icon-class="search"
-      @click.stop="click"
-    />
+  <div>
+    <svg-icon icon-class="search" @click.stop="click" />
     <el-dialog
       v-model="show"
       width="600"
@@ -217,13 +213,13 @@ watch(searchPool, (list) => {
 </script>
 
 <style lang="scss" scoped>
-.header-search {
-  .search-icon {
-    cursor: pointer;
-    font-size: 18px;
-    vertical-align: middle;
-  }
-}
+// .header-search {
+//   .search-icon {
+//     cursor: pointer;
+//     font-size: 18px;
+//     vertical-align: middle;
+//   }
+// }
 
 .result-wrap {
   height: 280px;

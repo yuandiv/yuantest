@@ -17,16 +17,16 @@
       class="topmenu-container"
     />
 
-    <div>
+    <div class="navbar-actions__right">
       <template v-if="appStore.device !== 'mobile'">
         <!-- 搜索 -->
         <div class="navbar-actions__item">
-          <y-header-search id="header-search" />
+          <y-header-search />
         </div>
 
         <!-- 全屏 -->
         <div class="navbar-actions__item">
-          <y-screenfull id="screenfull" />
+          <y-screenfull />
         </div>
 
         <!-- 主题模式 -->
@@ -42,13 +42,13 @@
         <!-- 布局大小 -->
         <div class="navbar-actions__item">
           <el-tooltip content="布局大小" effect="dark" placement="bottom">
-            <y-size-select id="size-select" />
+            <y-size-select />
           </el-tooltip>
         </div>
 
         <!-- 通知 -->
         <div class="navbar-actions__item">
-          <y-badge />
+          <y-notification />
         </div>
       </template>
 
@@ -81,10 +81,7 @@
       </div>
 
       <!-- 系统设置 -->
-      <div
-        @click="setLayout"
-        v-if="settingsStore.showSettings"
-      >
+      <div @click="setLayout" v-if="settingsStore.showSettings">
         <svg-icon icon-class="more-up" />
       </div>
     </div>
@@ -99,7 +96,7 @@ import YHamburger from "@/components/YHamburger";
 import YScreenfull from "@/components/YScreenfull";
 import YSizeSelect from "@/components/YSizeSelect";
 import YHeaderSearch from "@/components/YHeaderSearch";
-import YBadge from "@/components/YBadge";
+import YNotification from "@/components/YNotification";
 import useAppStore from "@/store/modules/app";
 import useUserStore from "@/store/modules/user";
 import useSettingsStore from "@/store/modules/settings";
@@ -128,14 +125,14 @@ function handleCommand(command) {
 // 根据主题和侧边栏配色方案选择样式类
 const navbarActionsClass = computed(() => {
   // 暗黑主题下，所有布局都使用白色文字
-  if (settingsStore.theme === 'dark') {
+  if (settingsStore.theme === "dark") {
     return "navbar-actions--white-text";
   }
   return "navbar-actions--dark-text";
 });
 
 function logout() {
-  ElMessageBox.confirm("确定注销并退出系统吗？", "提示", {
+  ElMessageBox.confirm(" 确定注销并退出系统吗？", "提示", {
     confirmButtonText: "确定",
     cancelButtonText: "取消",
     type: "warning",
@@ -159,65 +156,66 @@ function toggleTheme() {
 </script>
 
 <style lang="scss" scoped>
+$transition-duration: 0.3s;
+$hover-bg-light: rgba(0, 0, 0, 0.04);
+$hover-bg-dark: rgba(255, 255, 255, 0.1);
+
 .navbar-actions {
   display: flex;
   align-items: center;
   height: 100%;
-  overflow: hidden;
   position: relative;
   background: var(--navbar-bg);
   box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
   padding: 0 10px;
-  gap: 4px; /* 添加元素间距 */
- 
-  /* 移除所有浮动布局，改用flex */
+  gap: 4px;
+
   .hamburger-container {
     display: flex;
     align-items: center;
     height: 100%;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: background $transition-duration;
     -webkit-tap-highlight-color: transparent;
     padding: 0 12px;
     margin-right: 4px;
- 
+
     &:hover {
-      background: rgba(0, 0, 0, 0.025);
+      background: $hover-bg-light;
     }
   }
- 
+
   .breadcrumb-container {
     flex: 1;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
- 
+
   .topmenu-container {
     flex: 1;
     overflow: hidden;
   }
- 
-  /* 右侧操作区域 */
-  > div:last-child {
+
+  &__right {
     display: flex;
     align-items: center;
     height: 100%;
     margin-left: auto;
   }
- 
+
   &__item {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 44px;
-    height: 100%;
+    height: 50px;
     padding: 0 8px;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: all $transition-duration;
     border-radius: 4px;
- 
+
     > * {
       display: flex;
       align-items: center;
@@ -225,8 +223,7 @@ function toggleTheme() {
       width: 100%;
       height: 100%;
     }
- 
-    /* 确保 Element Plus 组件可以正常工作 */
+
     :deep(.el-dropdown),
     :deep(.el-tooltip) {
       display: flex;
@@ -235,29 +232,28 @@ function toggleTheme() {
       width: 100%;
       height: 100%;
     }
- 
-    /* 图标样式 */
-    .svg-icon {
-      font-size: 20px;
-      transition: all 0.3s;
+    /* 统一处理所有深层嵌套的SVG图标 */
+    :deep(.svg-icon) {
+      font-size: 18px;
+      transition: all $transition-duration;
     }
- 
+
     &:hover {
-      background: rgba(0, 0, 0, 0.04);
-      
-      .svg-icon {
-        transform: scale(1.1);
+      background: $hover-bg-light;
+
+      :deep(.svg-icon) {
+        color: var(--el-color-primary);
       }
     }
   }
- 
+
   .user-profile {
     display: flex;
     align-items: center;
     height: 100%;
     padding: 0 8px;
     gap: 8px;
- 
+
     &__avatar {
       width: 30px;
       height: 30px;
@@ -265,78 +261,75 @@ function toggleTheme() {
       object-fit: cover;
       border: 1px solid var(--el-border-color-light);
     }
- 
+
     &__name {
       max-width: 120px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: 14px;
-      transition: color 0.3s;
+      transition: color $transition-duration;
     }
   }
 }
- 
+
 /* 暗色主题样式 */
 .navbar-actions--white-text {
   .navbar-actions__item {
     color: rgba(255, 255, 255, 0.85);
- 
-    .svg-icon {
+
+    :deep(.svg-icon) {
       color: rgba(255, 255, 255, 0.85);
     }
- 
+
     &:hover {
-      background: rgba(255, 255, 255, 0.1);
-      
-      .svg-icon {
+      background: $hover-bg-dark;
+      :deep(.svg-icon) {
         color: #fff;
       }
     }
   }
- 
+
   .user-profile {
     &__name {
       color: rgba(255, 255, 255, 0.85);
     }
   }
 }
- 
+
 /* 亮色主题样式 */
 .navbar-actions--dark-text {
   .navbar-actions__item {
     color: var(--el-text-color-regular);
- 
+
     .svg-icon {
       color: var(--el-text-color-regular);
     }
- 
+
     &:hover {
-      background: rgba(0, 0, 0, 0.04);
-      
-      .svg-icon {
+      :deep(.svg-icon) {
         color: var(--el-color-primary);
       }
     }
   }
- 
+
   .user-profile {
     &__name {
       color: var(--el-text-color-regular);
     }
   }
 }
- 
+
 /* 响应式调整 */
 @media screen and (max-width: 768px) {
   .navbar-actions {
     padding: 0 4px;
-    
+
     &__item {
       min-width: 36px;
       padding: 0 4px;
     }
-    
+
     .user-profile {
       &__name {
         display: none;
