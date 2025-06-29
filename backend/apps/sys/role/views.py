@@ -3,7 +3,7 @@
 from rest_framework.decorators import action
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from apps.sys.models import Role, Users
+from apps.sys.models import Role, User
 from apps.sys.user.serializers import UserSerializer
 from apps.sys.role.serializers import *
 from apps.sys.role.filters import *
@@ -61,7 +61,7 @@ class RoleViewSet(CustomModelViewSet):
     @action(detail=False, methods=["GET"])
     def get_unrelated(self, request, *args, **kwargs):
         """通过角色id获取未授权用户列表"""
-        users = Users.objects.exclude(
+        users = User.objects.exclude(
             roles=request.query_params["roleId"], is_superuser=False
         )
         serializer = UserSerializer(users, many=True)

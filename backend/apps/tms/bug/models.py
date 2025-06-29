@@ -5,7 +5,7 @@ from django.db import models
 from core.models import BaseModel, CoreModel, table_prefix
 from django.utils.translation import gettext_lazy as _
 import reversion
-from apps.sys.models import Users
+from apps.sys.models import User
 
 
 def timestamp_bug():
@@ -42,7 +42,7 @@ class Bug(CoreModel):
         verbose_name="关联用例",
     )
     towner = models.ForeignKey(
-        to="sys.Users",
+        to="sys.User",
         related_name="bug_towner_set",
         on_delete=models.PROTECT,
         db_constraint=False,
@@ -51,7 +51,7 @@ class Bug(CoreModel):
     downer = models.ForeignKey(
         null=True,
         blank=True,
-        to="sys.Users",
+        to="sys.User",
         related_name="bug_downer_set",
         on_delete=models.PROTECT,
         db_constraint=False,
@@ -97,7 +97,7 @@ class Bug(CoreModel):
                     self._log_status_change(
                         operation="UPDATE",
                         description=f"版本 #{self.prefix}",
-                        operator=Users.objects.get(id=self.modifier),
+                        operator=User.objects.get(id=self.modifier),
                     )
             else:
                 self._log_status_change(operation="CREATE", operator=self.creator)

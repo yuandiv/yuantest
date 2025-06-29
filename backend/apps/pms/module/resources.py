@@ -4,13 +4,13 @@ from core.resources import CustomerModelResource
 from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
 from apps.pms.models import Module, Product
-from apps.sys.models import Users
+from apps.sys.models import User
 
 
 class ModuleResouces(CustomerModelResource):
     product = Field(attribute="product", widget=ForeignKeyWidget(Product, field="name"))
     parent = Field(attribute="parent", widget=ForeignKeyWidget(Module, field="name"))
-    owner = Field(attribute="owner", widget=ForeignKeyWidget(Users, field="username"))
+    owner = Field(attribute="owner", widget=ForeignKeyWidget(User, field="username"))
 
     class Meta:
         model = Module

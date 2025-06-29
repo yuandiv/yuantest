@@ -34,14 +34,14 @@ class Requirement(CoreModel):
         verbose_name="所属版本",
     )
     owner = models.ForeignKey(
-        to="sys.Users",
+        to="sys.User",
         related_name="requirement_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
     )
     reviewers = models.ManyToManyField(
-        to="sys.Users",
+        to="sys.User",
         related_name="requirement_reviewers_set",
         db_constraint=False,
         verbose_name="评审人",
@@ -58,7 +58,7 @@ class Requirement(CoreModel):
     closed_by = models.ForeignKey(
         null=True,
         blank=True,
-        to="sys.Users",
+        to="sys.User",
         related_name="requirement_closed_by_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

@@ -3,7 +3,7 @@ from django_filters.filters import *
 from .models import *
 
 
-class UsersFilterSet(FilterSet):
+class UserFilterSet(FilterSet):
     name = CharFilter(lookup_expr="contains")
     username = CharFilter(lookup_expr="contains")
     email = CharFilter(lookup_expr="contains")
@@ -14,7 +14,7 @@ class UsersFilterSet(FilterSet):
     end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
-        model = Users
+        model = User
         fields = [
             "name",
             "username",
@@ -23,4 +23,25 @@ class UsersFilterSet(FilterSet):
             "start_time",
             "end_time",
             "dept",
+        ]
+
+
+class UserNotificationFilterSet(FilterSet):
+    title = CharFilter(lookup_expr="contains")
+    content = CharFilter(lookup_expr="contains")
+    start_time = DateFilter(
+        field_name="create_time", lookup_expr="gte", label="开始日期"
+    )
+    end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
+
+    class Meta:
+        model = UserNotification
+        fields = [
+            "title",
+            "content",
+            "type",
+            "is_read",
+            "start_time",
+            "end_time",
+            "user",
         ]

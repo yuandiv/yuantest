@@ -1,198 +1,259 @@
 <template>
-  <div class="header-notification">
-    <el-badge :value="unreadCount" :max="99" class="badge-item">
-      <svg-icon icon-class="bell" @click.stop="toggleNotification" />
-    </el-badge>
-
-    <el-dialog
-      v-model="show"
-      width="600"
-      @close="close"
-      :show-close="false"
-      append-to-body
+  <div class="notification-center">
+    <el-badge
+      :value="unreadCount"
+      :max="99"
+      :hidden="unreadCount === 0"
+      :type="hasUrgentNotification ? 'danger' : 'primary'"
     >
-      <div class="notification-header">
-        <h3>通知消息</h3>
-        <el-button v-if="unreadCount > 0" type="text" @click="markAllAsRead">
-          全部已读
-        </el-button>
-      </div>
+      <el-popover
+        placement="bottom-end"
+        :width="380"
+        trigger="click"
+        v-model:visible="popoverVisible"
+        :popper-class="[
+          'notification-popper',
+          { 'has-unread': unreadCount > 0 },
+        ]"
+      >
+        <template #reference>
+          <svg-icon icon-class="bell" />
+        </template>
 
-      <div class="result-wrap">
-        <el-scrollbar>
-          <div
-            class="notification-item"
-            v-for="(item, index) in notifications"
-            :key="item.id"
-            :class="{
-              unread: !item.read,
-              active: activeIndex === index,
-            }"
-            @mouseenter="activeIndex = index"
-            @mouseleave="activeIndex = -1"
-            @click="handleNotificationClick(item)"
-          >
-            <div class="left">
-              <el-avatar :size="36" :src="item.avatar" />
-            </div>
-            <div class="notification-content">
-              <div class="notification-title">
-                {{ item.title }}
-                <el-tag v-if="!item.read" size="mini" type="danger"
-                  >未读</el-tag
-                >
-              </div>
-              <div class="notification-message">{{ item.message }}</div>
-              <div class="notification-time">{{ formatTime(item.time) }}</div>
-            </div>
-            <svg-icon
-              icon-class="enter"
-              v-show="activeIndex === index"
-              class="enter-icon"
+        <div class="notification-header">
+          <span class="title">消息中心</span>
+          <div class="actions">
+            <el-tooltip content="全部已读" placement="top">
+              <el-button
+                link
+                size="small"
+                :disabled="unreadCount === 0"
+                @click="markAllAsRead"
+              >
+                <el-icon><CircleCheck /></el-icon>
+              </el-button>
+            </el-tooltip>
+            <el-tooltip content="刷新" placement="top">
+              <el-button link size="small" @click="refreshNotifications">
+                <el-icon><Refresh /></el-icon>
+              </el-button>
+            </el-tooltip>
+          </div>
+        </div>
+
+        <el-tabs v-model="activeTab" stretch>
+          <el-tab-pane label="未读" name="unread" lazy>
+            <NotificationList
+              :data="sortedUnreadNotifications"
+              :loading="loading"
+              @read="handleMarkRead"
             />
-          </div>
-          <div v-if="notifications.length === 0" class="empty-notification">
-            <svg-icon icon-class="empty" class="empty-icon" />
-            <p>暂无通知消息</p>
-          </div>
-        </el-scrollbar>
-      </div>
-    </el-dialog>
+            <div class="load-more" v-if="hasMoreUnread">
+              <el-button
+                link
+                :loading="loadingMore"
+                @click="loadMoreNotifications"
+              >
+                加载更多
+              </el-button>
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="全部" name="all" lazy>
+            <NotificationList
+              :data="sortedAllNotifications"
+              :loading="loading"
+              @read="handleMarkRead"
+            />
+            <div class="load-more" v-if="hasMoreAll">
+              <el-button
+                link
+                :loading="loadingMore"
+                @click="loadMoreNotifications"
+              >
+                加载更多
+              </el-button>
+            </div>
+          </el-tab-pane>
+        </el-tabs>
+      </el-popover>
+    </el-badge>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from "vue";
-import { useRouter } from "vue-router";
-import dayjs from "dayjs";
+import { CircleCheck, Refresh } from "@element-plus/icons-vue";
+import { ElMessage } from "element-plus";
+import { websocketService } from "@/services/notification.ws";
+import {
+  getNotifications,
+  markAsRead,
+  markAllAsRead as apiMarkAllAsRead,
+  getUnreadCount,
+} from "@/api/sys/user/notification";
 
-// 模拟通知数据
-const mockNotifications = [
-  {
-    id: 1,
-    title: "系统更新通知",
-    message: "系统将于今晚12点进行维护更新，预计耗时2小时",
-    time: new Date(Date.now() - 1000 * 60 * 5), // 5分钟前
-    read: false,
-    avatar:
-      "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-    link: "/system/notice",
-  },
-  {
-    id: 2,
-    title: "新任务提醒",
-    message: "您有一个新的待办任务需要处理，请及时查看",
-    time: new Date(Date.now() - 1000 * 60 * 30), // 30分钟前
-    read: false,
-    avatar:
-      "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-    link: "/task/list",
-  },
-  {
-    id: 3,
-    title: "审批通过",
-    message: "您的请假申请已通过审批",
-    time: new Date(Date.now() - 1000 * 60 * 60 * 2), // 2小时前
-    read: true,
-    avatar:
-      "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-    link: "/approval/detail/123",
-  },
-  {
-    id: 4,
-    title: "新消息",
-    message: "您收到了一条来自张三的新消息",
-    time: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1天前
-    read: true,
-    avatar:
-      "https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png",
-    link: "/message/detail/456",
-  },
-];
+import NotificationList from "./components/NotificationList";
 
-const show = ref(false);
-const activeIndex = ref(-1);
+// 状态管理
+const activeTab = ref("unread");
+const popoverVisible = ref(false);
 const notifications = ref([]);
-const router = useRouter();
-
-// 计算未读数量
-const unreadCount = computed(() => {
-  return notifications.value.filter((item) => !item.read).length;
+const loading = ref(false);
+const loadingMore = ref(false);
+const pagination = ref({
+  page: 1,
+  pageSize: 10,
+  total: 0,
 });
 
-// 格式化时间显示
-const formatTime = (time) => {
-  const now = dayjs();
-  const target = dayjs(time);
+// 计算属性
+const unreadCount = computed(
+  () => notifications.value.filter((n) => !n.is_read).length
+);
+const hasUrgentNotification = computed(() =>
+  notifications.value.some((n) => !n.is_read && n.priority === "urgent")
+);
 
-  if (now.diff(target, "minute") < 60) {
-    return `${now.diff(target, "minute")}分钟前`;
-  } else if (now.diff(target, "hour") < 24) {
-    return `${now.diff(target, "hour")}小时前`;
-  } else if (now.diff(target, "day") < 30) {
-    return `${now.diff(target, "day")}天前`;
-  } else {
-    return target.format("YYYY-MM-DD");
+const sortedUnreadNotifications = computed(() =>
+  [...notifications.value]
+    .filter((n) => !n.is_read)
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+);
+
+const sortedAllNotifications = computed(() =>
+  [...notifications.value].sort(
+    (a, b) => new Date(b.created_at) - new Date(a.created_at)
+  )
+);
+
+const hasMoreUnread = computed(
+  () => sortedUnreadNotifications.value.length < pagination.value.total
+);
+
+const hasMoreAll = computed(
+  () => sortedAllNotifications.value.length < pagination.value.total
+);
+
+// 方法
+const fetchNotifications = async (reset = false) => {
+  if (reset) {
+    pagination.value.page = 1;
+    notifications.value = [];
+  }
+
+  try {
+    loading.value = true;
+    const params = {
+      page: pagination.value.page,
+      page_size: pagination.value.pageSize,
+    };
+
+    const res = await getNotifications(params);
+    notifications.value = reset
+      ? res.data
+      : [...notifications.value, ...res.data];
+
+    pagination.value.total = res.total;
+  } catch (error) {
+    ElMessage.error(" 获取通知失败: " + error.message);
+  } finally {
+    loading.value = false;
   }
 };
 
-// 切换通知面板
-const toggleNotification = () => {
-  show.value = !show.value;
-};
+const loadMoreNotifications = async () => {
+  if (loadingMore.value) return;
 
-// 关闭通知面板
-const close = () => {
-  show.value = false;
-  activeIndex.value = -1;
-};
-
-// 处理通知点击
-const handleNotificationClick = (item) => {
-  // 标记为已读
-  if (!item.read) {
-    item.read = true;
-    // 这里可以调用API更新服务器状态
+  try {
+    loadingMore.value = true;
+    pagination.value.page += 1;
+    await fetchNotifications(false);
+  } finally {
+    loadingMore.value = false;
   }
-
-  // 跳转到对应页面
-  if (item.link) {
-    router.push(item.link);
-  }
-
-  // 关闭通知面板
-  close();
 };
 
-// 标记全部为已读
-const markAllAsRead = () => {
-  notifications.value.forEach((item) => {
-    item.read = true;
+const handleMarkRead = async (id) => {
+  try {
+    await markAsRead(id);
+    notifications.value = notifications.value.map((n) =>
+      n.id === id ? { ...n, is_read: true } : n
+    );
+    // 更新未读计数
+    const countRes = await getUnreadCount();
+    pagination.value.total = countRes.total;
+  } catch (error) {
+    ElMessage.error(" 标记已读失败: " + error.message);
+  }
+};
+
+const markAllAsRead = async () => {
+  try {
+    await apiMarkAllAsRead();
+    notifications.value = notifications.value.map((n) => ({
+      ...n,
+      is_read: true,
+    }));
+    // 更新未读计数
+    const countRes = await getUnreadCount();
+    pagination.value.total = countRes.total;
+    ElMessage.success(" 全部标记为已读");
+  } catch (error) {
+    ElMessage.error(" 操作失败: " + error.message);
+  }
+};
+
+const refreshNotifications = async () => {
+  await fetchNotifications(true);
+};
+
+// const closePopover = () => {
+//   popoverVisible.value = false;
+// };
+
+// 生命周期
+onMounted(async () => {
+  await fetchNotifications();
+
+  // WebSocket 消息处理
+  websocketService.addMessageHandler((data) => {
+    if (data.event === "new_notification") {
+      notifications.value.unshift(data.notification);
+      pagination.value.total += 1;
+
+      // 如果当前弹出层未打开，显示桌面通知
+      if (!popoverVisible.value && Notification.permission === "granted") {
+        new Notification(data.notification.title, {
+          body: data.notification.content,
+          icon: data.notification.avatar,
+        });
+      }
+    }
   });
-  // 这里可以调用API更新服务器状态
-};
 
-// 初始化数据
-onMounted(() => {
-  // 实际项目中应该从API获取
-  notifications.value = [...mockNotifications];
+  websocketService.init();
+});
+
+onUnmounted(() => {
+  websocketService.removeMessageHandler();
 });
 </script>
 
 <style lang="scss" scoped>
-.svg-icon,
-.navbar-actions__item:hover .svg-icon {
-  font-size: 18px !important;
-}
-.header-notification {
-  .badge-item {
-    align-items: center;
-    cursor: pointer;
+.notification-center {
+  margin-right: 15px;
+  cursor: pointer;
 
-    :deep(.el-badge__content) {
-      top: 10px;
-      right: 5px;
+  .notification-icon {
+    font-size: 20px;
+    transition: transform 0.3s;
+
+    &.has-unread {
+      animation: bell-ring 0.5s ease-in-out;
     }
+  }
+
+  &:hover .notification-icon {
+    transform: scale(1.1);
   }
 }
 
@@ -200,97 +261,41 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 10px 10px;
-  border-bottom: 1px solid #eee;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--el-border-color-light);
 
-  h3 {
-    margin: 0;
+  .title {
+    font-weight: bold;
     font-size: 16px;
-    font-weight: 500;
+  }
+
+  .actions {
+    display: flex;
+    gap: 5px;
   }
 }
 
-.result-wrap {
-  height: 400px;
-  margin: 10px 0;
+.load-more {
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid var(--el-border-color-light);
+}
 
-  .notification-item {
-    display: flex;
-    padding: 12px;
-    border-radius: 4px;
-    transition: all 0.3s;
-    position: relative;
-
-    &.unread {
-      background-color: #f5f7fa;
-    }
-
-    &.active {
-      background-color: var(--el-color-primary-light-9);
-    }
-
-    &:hover {
-      background-color: var(--el-color-primary-light-9);
-      cursor: pointer;
-    }
-
-    .left {
-      margin-right: 12px;
-    }
-
-    .notification-content {
-      flex: 1;
-
-      .notification-title {
-        font-weight: 500;
-        margin-bottom: 4px;
-        display: flex;
-        align-items: center;
-
-        .el-tag {
-          margin-left: 8px;
-        }
-      }
-
-      .notification-message {
-        color: #666;
-        font-size: 13px;
-        margin-bottom: 4px;
-        line-height: 1.4;
-      }
-
-      .notification-time {
-        color: #999;
-        font-size: 12px;
-      }
-    }
-
-    .enter-icon {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--el-color-primary);
-    }
+@keyframes bell-ring {
+  0% {
+    transform: rotate(0deg);
   }
-
-  .empty-notification {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 300px;
-    color: #999;
-
-    .empty-icon {
-      font-size: 60px;
-      margin-bottom: 20px;
-      opacity: 0.5;
-    }
-
-    p {
-      margin: 0;
-    }
+  25% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-15deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }
 </style>

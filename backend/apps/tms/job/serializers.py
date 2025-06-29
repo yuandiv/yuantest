@@ -2,7 +2,7 @@
 
 from rest_framework import serializers
 from apps.tms.models import *
-from apps.sys.models import Users
+from apps.sys.models import User
 from rest_framework.serializers import SerializerMethodField
 from core.serializers import CustomModelSerializer
 from core.relations import BaseNameWritableRelatedField, UserNameWritableRelatedField
@@ -79,7 +79,7 @@ class JobLogListSerializer(CustomModelSerializer):
         if not hasattr(instance, "executor"):
             return None
         queryset = (
-            Users.objects.filter(id=instance.executor)
+            User.objects.filter(id=instance.executor)
             .values_list("name", flat=True)
             .first()
         )
@@ -91,7 +91,7 @@ class JobLogListSerializer(CustomModelSerializer):
         if not hasattr(instance, "analyser"):
             return None
         queryset = (
-            Users.objects.filter(id=instance.analyser)
+            User.objects.filter(id=instance.analyser)
             .values_list("name", flat=True)
             .first()
         )

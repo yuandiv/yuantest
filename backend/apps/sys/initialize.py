@@ -6,7 +6,7 @@ import uuid
 import django
 from datetime import datetime
 from core.initialize import Initialize
-from apps.sys.models import Users, Post, Menu, DictType, DictData, Dept, Role, Config
+from apps.sys.models import User, Post, Menu, DictType, DictData, Dept, Role, Config
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "application.settings")
 django.setup()
@@ -1642,7 +1642,7 @@ class Init(Initialize):
                 "dept_id": self.dept_belong_id,
             }
         ]
-        self.save(Users, data, "用户表")
+        self.save(User, data, "用户表")
 
     def run(self):
         self.init_dict()

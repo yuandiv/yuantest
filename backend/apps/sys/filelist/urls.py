@@ -4,6 +4,6 @@ from rest_framework import routers
 from apps.sys.filelist.views import FileViewSet
 
 router = routers.SimpleRouter()
-router.register(r"file", FileViewSet)
+router.register(r"", FileViewSet)
 urlpatterns = []
 urlpatterns += router.urls

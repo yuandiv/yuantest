@@ -5,8 +5,7 @@ from apps.sys.router.views import *
 from apps.sys.whitelist.views import WhiteListViewSet
 
 router = routers.SimpleRouter()
-router.register(r'whitelist', WhiteListViewSet)
+router.register(r"", WhiteListViewSet)
 
-urlpatterns = [
-]
+urlpatterns = []
 urlpatterns += router.urls

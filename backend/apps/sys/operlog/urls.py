@@ -5,7 +5,6 @@ from django.urls import path
 from apps.sys.operlog.views import OperLogViewSet
 
 router = routers.SimpleRouter()
-router.register(r'operlog', OperLogViewSet)
-urlpatterns = [
-]
+router.register(r"", OperLogViewSet)
+urlpatterns = []
 urlpatterns += router.urls

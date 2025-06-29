@@ -17,14 +17,14 @@ class TestReport(CoreModel):
         verbose_name="所属产品",
     )
     owner = models.ForeignKey(
-        to="sys.Users",
+        to="sys.User",
         related_name="testreport_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,
         verbose_name="负责人",
     )
     participants = models.ManyToManyField(
-        to="sys.Users",
+        to="sys.User",
         related_name="testreport_participants_set",
         db_constraint=False,
         verbose_name="参与人",

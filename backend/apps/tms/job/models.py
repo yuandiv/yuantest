@@ -22,7 +22,7 @@ class Job(CoreModel):
         verbose_name="被测产品",
     )
     owner = models.ForeignKey(
-        to="sys.Users",
+        to="sys.User",
         related_name="job_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

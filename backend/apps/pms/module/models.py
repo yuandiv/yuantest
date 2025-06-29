@@ -17,7 +17,7 @@ class Module(CoreModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to="sys.Users",
+        to="sys.User",
         related_name="module_owner_set",
         on_delete=models.CASCADE,
         db_constraint=False,

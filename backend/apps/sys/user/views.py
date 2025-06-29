@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.hashers import make_password
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
-from apps.sys.models import Users, Menu, Role
+from apps.sys.models import User, Menu, Role
 from apps.sys.user.serializers import *
 from apps.sys.user.filters import *
 from apps.sys.role.serializers import RoleSerializer
@@ -22,9 +22,9 @@ class UserViewSet(CustomModelViewSet):
     destroy:删除
     """
 
-    queryset = Users.objects.exclude(is_superuser=1).all()
+    queryset = User.objects.exclude(is_superuser=1).all()
     serializer_class = UserSerializer
-    filterset_class = UsersFilterSet
+    filterset_class = UserFilterSet
     create_serializer_class = UserCreateSerializer
     update_serializer_class = UserUpdateSerializer
     search_fields = ["username", "name", "gender", "dept__name", "role__name"]
@@ -44,7 +44,7 @@ class UserViewSet(CustomModelViewSet):
                 "delFlag": "0",
                 "email": user.email,
                 "last_login": user.last_login,
-                "name":user.name,
+                "name": user.name,
                 "username": user.username,
             },
         }
@@ -71,7 +71,7 @@ class UserViewSet(CustomModelViewSet):
     def update_profile(self, request):
         """修改当前用户信息"""
         user = request.user
-        Users.objects.filter(id=user.id).update(**request.data)
+        User.objects.filter(id=user.id).update(**request.data)
         return JsonResponse(msg="修改成功")
 
     @action(detail=False, methods=["PUT"])
@@ -82,7 +82,7 @@ class UserViewSet(CustomModelViewSet):
     @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def change_password(self, request, *args, **kwargs):
         """密码修改"""
-        instance = Users.objects.filter(id=kwargs.get("pk")).first()
+        instance = User.objects.filter(id=kwargs.get("pk")).first()
         data = request.data
         old_pwd = data.get("oldPassword")
         new_pwd = data.get("newPassword")
@@ -102,7 +102,7 @@ class UserViewSet(CustomModelViewSet):
     @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def change_status(self, request, *args, **kwargs):
         """修改状态"""
-        instance = Users.objects.filter(id=kwargs.get("pk")).first()
+        instance = User.objects.filter(id=kwargs.get("pk")).first()
         if instance:
             instance.status = request.data["status"]
             instance.save()
@@ -113,7 +113,7 @@ class UserViewSet(CustomModelViewSet):
     @action(detail=True, methods=["PUT"], permission_classes=[IsAuthenticated])
     def reset_password(self, request, *args, **kwargs):
         """密码重置"""
-        instance = Users.objects.filter(id=kwargs.get("pk")).first()
+        instance = User.objects.filter(id=kwargs.get("pk")).first()
         data = request.data
         new_pwd = data.get("newPassword")
         new_pwd2 = data.get("newPassword2")
@@ -130,7 +130,7 @@ class UserViewSet(CustomModelViewSet):
     @action(detail=False, methods=["GET"])
     def get_related(self, request, *args, **kwargs):
         """通过用户id获取授权角色列表"""
-        user = Users.objects.get(id=request.query_params["userId"])
+        user = User.objects.get(id=request.query_params["userId"])
         serializer = RoleSerializer(user.roles, many=True)
         return JsonResponse(data=serializer.data)
 
@@ -144,13 +144,51 @@ class UserViewSet(CustomModelViewSet):
     @action(detail=False, methods=["PUT"])
     def add_unrelated(self, request, *args, **kwargs):
         """通过用户id为所选角色授权"""
-        user = Users.objects.get(id=request.data.get("userId"))
+        user = User.objects.get(id=request.data.get("userId"))
         user.roles.add(*request.data.get("roleIds"))
         return JsonResponse(msg="添加授权成功")
 
     @action(detail=False, methods=["PUT"])
     def remove_related(self, request, *args, **kwargs):
         """通过用户id取消所有授权角色"""
-        user = Users.objects.get(id=request.data.get("userId"))
+        user = User.objects.get(id=request.data.get("userId"))
         user.roles.remove(*request.data.get("roleIds"))
         return JsonResponse(msg="取消授权成功")
+
+
+class UserNotificationViewSet(CustomModelViewSet):
+    """
+    用户通知接口
+    list:查询
+    create:新增
+    update:修改
+    retrieve:单例
+    destroy:删除
+    """
+
+    queryset = UserNotification.objects.all()
+    serializer_class = UserNotificationSerializer
+    filterset_class = UserNotificationFilterSet
+
+    def get_queryset(self):
+        return UserNotification.objects.filter(user=self.request.user)
+
+    @action(detail=False, methods=["get"])
+    def unread_count(self, request):
+        count = self.get_queryset().filter(is_read=False).count()
+        data = {"unread_count": count}
+        return JsonResponse(data=data)
+
+    @action(detail=True, methods=["post"])
+    def mark_read(self, request, pk=None):
+        notification = self.get_object()
+        notification.is_read = True
+        notification.save()
+        return JsonResponse(msg="标记已读成功")
+
+    @action(detail=False, methods=["post"])
+    def batch_read(self, request):
+        updated = UserNotification.objects.filter(
+            user=request.user, is_read=False
+        ).update(is_read=True)
+        return JsonResponse(msg="标记已读成功")

@@ -19,7 +19,7 @@ class Version(CoreModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to="sys.Users",
+        to="sys.User",
         related_name="version_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

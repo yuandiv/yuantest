@@ -9,7 +9,7 @@ class Product(CoreModel):
     owner = models.ForeignKey(
         null=True,
         blank=True,
-        to="sys.Users",
+        to="sys.User",
         related_name="product_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

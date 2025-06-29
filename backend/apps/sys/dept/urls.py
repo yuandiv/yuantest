@@ -4,7 +4,7 @@ from rest_framework import routers
 from apps.sys.dept.views import DeptViewSet
 
 router = routers.SimpleRouter()
-router.register(r"dept", DeptViewSet)
+router.register(r"", DeptViewSet)
 
 urlpatterns = []
 urlpatterns += router.urls

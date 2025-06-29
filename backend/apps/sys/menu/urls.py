@@ -4,7 +4,7 @@ from rest_framework import routers
 from apps.sys.menu.views import MenuViewSet
 
 router = routers.SimpleRouter()
-router.register(r"menu", MenuViewSet)
+router.register(r"", MenuViewSet)
 
 urlpatterns = []
 urlpatterns += router.urls

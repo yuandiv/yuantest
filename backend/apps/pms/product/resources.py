@@ -2,7 +2,7 @@
 from core.resources import CustomerModelResource
 from import_export.fields import Field
 from import_export.widgets import ForeignKeyWidget
-from apps.sys.models import DictData, Users
+from apps.sys.models import DictData, User
 from apps.sys.dict.widgets import DictDataLabelWidget
 from .models import Product
 
@@ -25,7 +25,7 @@ class ImportProductResources(CustomerModelResource):
     owner = Field(
         column_name="负责人",
         attribute="owner",
-        widget=ForeignKeyWidget(Users, field="username"),
+        widget=ForeignKeyWidget(User, field="username"),
     )
     remark = Field(attribute="remark", column_name="备注")
 

@@ -9,7 +9,7 @@ from rest_framework.utils.serializer_helpers import BindingDict
 from taggit.serializers import TagListSerializerField, TaggitSerializer
 import reversion
 
-from apps.sys.models import Users
+from apps.sys.models import User
 from django_restql.mixins import DynamicFieldsMixin
 
 
@@ -41,7 +41,7 @@ class CustomModelSerializer(TaggitSerializer, DynamicFieldsMixin, ModelSerialize
         if not hasattr(instance, "modifier"):
             return None
         queryset = (
-            Users.objects.filter(id=instance.modifier)
+            User.objects.filter(id=instance.modifier)
             .values_list("name", flat=True)
             .first()
         )

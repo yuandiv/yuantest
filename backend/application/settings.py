@@ -132,7 +132,7 @@ DATABASES = {
         "PORT": DATABASE_PORT,
     }
 }
-AUTH_USER_MODEL = "sys.Users"
+AUTH_USER_MODEL = "sys.User"
 USERNAME_FIELD = "username"
 
 # Password validation
@@ -310,7 +310,7 @@ REST_FRAMEWORK = {
         "core.permission.CustomPermission",
     ],
     "EXCEPTION_HANDLER": "core.exception.CustomExceptionHandler",  # 自定义的异常处理
-    'DEFAULT_SCHEMA_CLASS': 'core.schema.CustomAutoSchema',
+    "DEFAULT_SCHEMA_CLASS": "core.schema.CustomAutoSchema",
 }
 # ================================================= #
 # ******************** 登录方式配置 ******************** #
@@ -364,21 +364,21 @@ SPECTACULAR_SETTINGS = {
     "SCHEMA_PATH_PREFIX_TRIM": True,  # 自动修剪路径前缀
     "SCHEMA_COERCE_PATH_PK": True,  # 将路径参数中的ID自动转为PK格式
     "COMPONENT_SPLIT_REQUEST": True,  # 支持请求/响应分离
-    'SWAGGER_UI_SETTINGS': {
-        'deepLinking': True,
-        'persistAuthorization': True,
-        "jsonEditor": True, 
-        'displayOperationId': True,
-        'defaultModelsExpandDepth': 3,
-        'defaultModelExpandDepth': 3,
-        'docExpansion': 'none',
-        'filter': True,
-        'operationsSorter': 'alpha',
-        'tagsSorter': 'alpha',
-        'showExtensions': True,
-        'showCommonExtensions': True,
-        'supportedSubmitMethods': ['get', 'post', 'put', 'delete', 'patch'],
-        'validatorUrl': None,
+    "SWAGGER_UI_SETTINGS": {
+        "deepLinking": True,
+        "persistAuthorization": True,
+        "jsonEditor": True,
+        "displayOperationId": True,
+        "defaultModelsExpandDepth": 3,
+        "defaultModelExpandDepth": 3,
+        "docExpansion": "none",
+        "filter": True,
+        "operationsSorter": "alpha",
+        "tagsSorter": "alpha",
+        "showExtensions": True,
+        "showCommonExtensions": True,
+        "supportedSubmitMethods": ["get", "post", "put", "delete", "patch"],
+        "validatorUrl": None,
     },
     "TAGS_SORTER": "alpha",  # 标签按字母排序
     "AUTHENTICATION_SCHEMES": {
@@ -387,12 +387,10 @@ SPECTACULAR_SETTINGS = {
         "apiKey": {"type": "apiKey", "in": "header", "name": "Authorization"},
     },
     "SHOW_REQUEST_HEADERS": True,  # 显示请求头信息
-    'ENUM_NAME_OVERRIDES': {},  # 枚举覆盖预留 
-    'GENERIC_ADDITIONAL_PROPERTIES': None,  # 处理额外属性 
-    'POSTPROCESSING_HOOKS': [],  # 后处理钩子预留
-    'PREPROCESSING_HOOKS': [
-        'core.schema.custom_preprocessing_hook'   # 预处理钩子预留 
-    ],
+    "ENUM_NAME_OVERRIDES": {},  # 枚举覆盖预留
+    "GENERIC_ADDITIONAL_PROPERTIES": None,  # 处理额外属性
+    "POSTPROCESSING_HOOKS": [],  # 后处理钩子预留
+    "PREPROCESSING_HOOKS": ["core.schema.custom_preprocessing_hook"],  # 预处理钩子预留
 }
 
 # ================================================= #

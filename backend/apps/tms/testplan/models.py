@@ -16,7 +16,7 @@ class TestPlan(CoreModel):
         verbose_name="所属产品",
     )
     owner = models.ForeignKey(
-        to="sys.Users",
+        to="sys.User",
         related_name="testplan_owner_set",
         on_delete=models.DO_NOTHING,
         db_constraint=False,

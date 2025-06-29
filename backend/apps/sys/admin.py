@@ -12,7 +12,7 @@ from .models import (
     Notice,
     OperLog,
     Post,
-    Users,
+    User,
     Role,
     WhiteList,
 )
@@ -27,6 +27,6 @@ admin.site.register(Menu)
 admin.site.register(Notice)
 admin.site.register(OperLog)
 admin.site.register(Post)
-admin.site.register(Users)
+admin.site.register(User)
 admin.site.register(Role)
 admin.site.register(WhiteList)
