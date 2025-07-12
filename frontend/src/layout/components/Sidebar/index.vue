@@ -8,10 +8,10 @@
         :background-color="getMenuBackground"
         :text-color="getMenuTextColor"
         :unique-opened="true"
-        :active-text-color="theme"
+        :active-text-color="primaryColor"
         :collapse-transition="false"
         mode="vertical"
-        :class="sideTheme"
+        :class="sidebarStyle"
       >
         <sidebar-item
           v-for="(route, index) in sidebarRouters"
@@ -39,8 +39,8 @@ const permissionStore = usePermissionStore();
 
 const sidebarRouters = computed(() => permissionStore.sidebarRouters);
 const showLogo = computed(() => settingsStore.sidebarLogo);
-const sideTheme = computed(() => settingsStore.sideTheme);
-const theme = computed(() => settingsStore.theme);
+const sidebarStyle = computed(() => settingsStore.sidebarStyle);
+const primaryColor = computed(() => settingsStore.primaryColor);
 const isCollapse = computed(() => !appStore.sidebar.opened);
 
 // 获取菜单背景色
@@ -48,7 +48,7 @@ const getMenuBackground = computed(() => {
   if (settingsStore.isDark) {
     return "var(--sidebar-bg)";
   }
-  return sideTheme.value === "theme-dark"
+  return sidebarStyle.value === "theme-dark"
     ? variables.menuBg
     : variables.menuLightBg;
 });
@@ -58,7 +58,7 @@ const getMenuTextColor = computed(() => {
   if (settingsStore.isDark) {
     return "var(--sidebar-text)";
   }
-  return sideTheme.value === "theme-dark"
+  return sidebarStyle.value === "theme-dark"
     ? variables.menuText
     : variables.menuLightText;
 });

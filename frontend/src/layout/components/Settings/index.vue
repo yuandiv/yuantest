@@ -4,84 +4,83 @@
     :withHeader="false"
     :lock-scroll="false"
     direction="rtl"
-    size="300px"
   >
-    <div class="setting-drawer-title">
-      <h3 class="drawer-title">主题风格设置</h3>
+    <div>
+      <h3>主题风格设置</h3>
     </div>
-    <div class="setting-drawer-block-checbox">
-      <div
-        class="setting-drawer-block-checbox-item"
-        @click="handleTheme('theme-dark')"
-      >
-        <img src="@/assets/images/dark.svg" alt="dark" />
-        <div
-          v-if="sideTheme === 'theme-dark'"
-          class="setting-drawer-block-checbox-selectIcon"
-          style="display: block"
+    <div class="settings-container">
+      <el-space direction="vertical" alignment="flex-start">
+        <el-space>
+          <el-tooltip
+            key="light"
+            effect="dark"
+            content="暗色侧边栏"
+            placement="top"
+          >
+            <div
+              class="settings-box-item item-left-dark"
+              :class="sidebarStyle === 'theme-dark' ? 'active' : ''"
+              @click="handleSidebarTheme('theme-dark')"
+            ></div>
+          </el-tooltip>
+          <el-tooltip
+            key="light"
+            effect="dark"
+            content="亮色侧边栏"
+            placement="top"
+          >
+            <div
+              class="settings-box-item item-left-light"
+              :class="sidebarStyle === 'theme-light' ? 'active' : ''"
+              @click="handleSidebarTheme('theme-light')"
+            ></div>
+          </el-tooltip>
+        </el-space>
+      </el-space>
+      <el-space>
+        <el-tooltip
+          key="light"
+          effect="dark"
+          content="亮色顶栏"
+          placement="top"
         >
-          <i aria-label="图标: check" class="anticon anticon-check">
-            <svg
-              viewBox="64 64 896 896"
-              data-icon="check"
-              width="1em"
-              height="1em"
-              :fill="theme"
-              aria-hidden="true"
-              focusable="false"
-              class
-            >
-              <path
-                d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 0 0-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"
-              />
-            </svg>
-          </i>
-        </div>
-      </div>
-      <div
-        class="setting-drawer-block-checbox-item"
-        @click="handleTheme('theme-light')"
-      >
-        <img src="@/assets/images/light.svg" alt="light" />
-        <div
-          v-if="sideTheme === 'theme-light'"
-          class="setting-drawer-block-checbox-selectIcon"
-          style="display: block"
+          <div
+            class="settings-box-item item-top-light"
+            :class="headerStyle === 'light' ? 'active' : ''"
+            @click="handleHeaderTheme('light')"
+          ></div>
+        </el-tooltip>
+
+        <el-tooltip
+          key="light"
+          effect="dark"
+          content="主题色顶栏"
+          placement="top"
         >
-          <i aria-label="图标: check" class="anticon anticon-check">
-            <svg
-              viewBox="64 64 896 896"
-              data-icon="check"
-              width="1em"
-              height="1em"
-              :fill="theme"
-              aria-hidden="true"
-              focusable="false"
-              class
-            >
-              <path
-                d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 0 0-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.9c4.1-5.1.4-12.8-6.3-12.8z"
-              />
-            </svg>
-          </i>
-        </div>
+          <div
+            class="settings-box-item item-top-theme"
+            :class="headerStyle === 'theme' ? 'active' : ''"
+            @click="handleHeaderTheme('theme')"
+          ></div>
+        </el-tooltip>
+      </el-space>
+      <div class="setting-item">
+        <span>主题颜色</span>
+        <span class="comp-style">
+          <el-color-picker
+            v-model="primaryColor"
+            :predefine="predefineColors"
+            @change="handleThemeColor"
+          />
+        </span>
       </div>
     </div>
-    <div class="drawer-item">
-      <span>主题颜色</span>
-      <span class="comp-style">
-        <el-color-picker
-          v-model="theme"
-          :predefine="predefineColors"
-          @change="themeChange"
-        />
-      </span>
-    </div>
+
     <el-divider />
 
-    <h3 class="drawer-title">系统布局配置</h3>
+    <h3>系统布局配置</h3>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>开启顶部菜单</span>
       <span class="comp-style">
         <el-switch
@@ -92,14 +91,14 @@
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>开启页签视图</span>
       <span class="comp-style">
         <el-switch v-model="settingsStore.tagsView" class="drawer-switch" />
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>显示页签图标</span>
       <span class="comp-style">
         <el-switch
@@ -110,28 +109,28 @@
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>显示用户昵称</span>
       <span class="comp-style">
         <el-switch v-model="settingsStore.nickName" class="drawer-switch" />
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>固定头部区域</span>
       <span class="comp-style">
         <el-switch v-model="settingsStore.fixedHeader" class="drawer-switch" />
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>显示系统图标</span>
       <span class="comp-style">
         <el-switch v-model="settingsStore.sidebarLogo" class="drawer-switch" />
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>显示动态标题</span>
       <span class="comp-style">
         <el-switch
@@ -142,7 +141,7 @@
       </span>
     </div>
 
-    <div class="drawer-item">
+    <div class="setting-item">
       <span>显示版权信息</span>
       <span class="comp-style">
         <el-switch
@@ -172,8 +171,9 @@ const appStore = useAppStore();
 const settingsStore = useSettingsStore();
 const permissionStore = usePermissionStore();
 const showSettings = ref(false);
-const theme = ref(settingsStore.theme);
-const sideTheme = ref(settingsStore.sideTheme);
+const primaryColor = ref(settingsStore.primaryColor);
+const sidebarStyle = ref(settingsStore.sidebarStyle);
+const headerStyle = ref(settingsStore.headerStyle);
 const storeSettings = computed(() => settingsStore);
 const predefineColors = ref([
   "#409EFF",
@@ -184,6 +184,8 @@ const predefineColors = ref([
   "#00ced1",
   "#1e90ff",
   "#c71585",
+  "#fcb900",
+  "#ff4c52",
 ]);
 
 /** 是否需要topnav */
@@ -199,25 +201,31 @@ function dynamicTitleChange() {
   useSettingsStore().setTitle(useSettingsStore().title);
 }
 
-function themeChange(val) {
-  settingsStore.theme = val;
+function handleThemeColor(val) {
+  settingsStore.primaryColor = val;
   handleThemeStyle(val);
 }
 
-function handleTheme(val) {
-  settingsStore.sideTheme = val;
-  sideTheme.value = val;
+function handleSidebarTheme(val) {
+  settingsStore.sidebarStyle = val;
+  sidebarStyle.value = val;
+}
+
+function handleHeaderTheme(val) {
+  settingsStore.headerStyle = val;
+  headerStyle.value = val;
 }
 
 function saveSetting() {
   proxy.$modal.loading("正在保存到本地，请稍候...");
   let layoutSetting = {
-    sideTheme: storeSettings.value.sideTheme,
-    theme: storeSettings.value.theme,
+    sidebarStyle: storeSettings.value.sidebarStyle,
+    headerStyle: storeSettings.value.headerStyle,
+    primaryColor: storeSettings.value.primaryColor,
     topNav: storeSettings.value.topNav,
     tagsView: storeSettings.value.tagsView,
     tagsIcon: storeSettings.value.tagsIcon,
-    nickName:storeSettings.value.nickName,
+    nickName: storeSettings.value.nickName,
     fixedHeader: storeSettings.value.fixedHeader,
     sidebarLogo: storeSettings.value.sidebarLogo,
     dynamicTitle: storeSettings.value.dynamicTitle,
@@ -243,51 +251,7 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
-.setting-drawer-title {
-  margin-bottom: 12px;
-  color: var(--el-text-color-primary, rgba(0, 0, 0, 0.85));
-  line-height: 22px;
-  font-weight: bold;
-
-  .drawer-title {
-    font-size: 14px;
-  }
-}
-
-.setting-drawer-block-checbox {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  margin-top: 10px;
-  margin-bottom: 20px;
-
-  .setting-drawer-block-checbox-item {
-    position: relative;
-    margin-right: 16px;
-    border-radius: 2px;
-    cursor: pointer;
-
-    img {
-      width: 48px;
-      height: 48px;
-    }
-
-    .setting-drawer-block-checbox-selectIcon {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 100%;
-      padding-top: 15px;
-      padding-left: 24px;
-      color: #1890ff;
-      font-weight: 700;
-      font-size: 14px;
-    }
-  }
-}
-
-.drawer-item {
+.setting-item {
   color: var(--el-text-color-regular, rgba(0, 0, 0, 0.65));
   padding: 12px 0;
   font-size: 14px;
@@ -295,6 +259,175 @@ defineExpose({
   .comp-style {
     float: right;
     margin: -3px 8px 0px 0px;
+  }
+}
+
+.settings-container {
+  color: #444444;
+  .settings-box-item {
+    position: relative;
+    width: 50px;
+    height: 35px;
+    margin: 0 20px 20px 0;
+    background-color: rgb(240 242 245);
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    &.active {
+      &:after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--el-color-primary);
+        position: absolute;
+        left: 50%;
+        bottom: -15px;
+      }
+    }
+  }
+
+  .item-left-light {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 33%;
+      height: 100%;
+      background-color: #fff;
+      content: "";
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+  }
+
+  .item-left-dark {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 33%;
+      height: 100%;
+      background-color: #000;
+      content: "";
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+  }
+
+  .item-top-light {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 33%;
+      background-color: #fff;
+      content: "";
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+    }
+  }
+
+  .item-top-theme {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 33%;
+      background-color: var(--el-color-primary);
+      content: "";
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+    }
+  }
+
+  .theme-color {
+    width: 20px;
+    height: 20px;
+    margin: 8px 8px 0 0;
+    border-radius: 2px;
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    cursor: pointer;
+    &.active {
+      &:after {
+        content: url('data:image/svg+xml;charset=utf-8,<svg width="14" height="14" color="rgb(255 255 255)" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" data-v-042ca774=""><path fill="currentColor" d="M406.656 706.944L195.84 496.256a32 32 0 10-45.248 45.248l256 256 512-512a32 32 0 00-45.248-45.248L406.592 706.944z"></path></svg>');
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: -7px 0 0 -7px;
+        font-size: 14px;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .item-vertical {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 33%;
+      height: 100%;
+      background-color: #000;
+      content: "";
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+  }
+
+  .item-columns {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20%;
+      height: 100%;
+      background-color: #000;
+      content: "";
+      border-top-left-radius: 3px;
+      border-bottom-left-radius: 3px;
+    }
+    .columns-tips-box {
+      transition: inherit;
+      position: relative;
+      top: 0;
+      left: 20%;
+      background-color: #333;
+      content: "";
+      height: 30%;
+      width: 83%;
+      border-top-right-radius: 3px;
+    }
+    .columns-sub-menu {
+      transition: inherit;
+      position: relative;
+      width: 18%;
+      top: 0;
+      left: 20%;
+      background-color: #999;
+      content: "";
+      height: 70%;
+    }
+  }
+
+  .item-transverse {
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 33%;
+      background-color: #333;
+      content: "";
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+    }
   }
 }
 </style>

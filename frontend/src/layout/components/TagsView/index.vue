@@ -76,7 +76,7 @@ const router = useRouter();
 
 const visitedViews = computed(() => useTagsViewStore().visitedViews);
 const routes = computed(() => usePermissionStore().routes);
-const theme = computed(() => useSettingsStore().theme);
+const primaryColor = computed(() => useSettingsStore().primaryColor);
 const tagsIcon = computed(() => useSettingsStore().tagsIcon);
 
 watch(route, () => {
@@ -104,8 +104,8 @@ function isActive(r) {
 function activeStyle(tag) {
   if (!isActive(tag)) return {};
   return {
-    "background-color": theme.value,
-    "border-color": theme.value,
+    "background-color": primaryColor.value,
+    "border-color": primaryColor.value,
   };
 }
 

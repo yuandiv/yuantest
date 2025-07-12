@@ -692,7 +692,7 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
                 "name": "主框架页-侧边栏主题",
-                "key": "sys.index.sideTheme",
+                "key": "sys.index.sidebarStyle",
                 "value": "theme-dark",
                 "type": "Y",
                 "remark": "深色主题theme-dark，浅色主题theme-light",

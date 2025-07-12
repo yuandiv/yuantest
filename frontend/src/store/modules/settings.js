@@ -5,7 +5,7 @@ import { useDynamicTitle } from '@/utils/dynamicTitle'
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 
-const { sideTheme, showSettings, topNav, tagsView, tagsIcon, nickName, fixedHeader, sidebarLogo, dynamicTitle , footerVisible, footerContent } = defaultSettings
+const { sidebarStyle, headerStyle, showSettings, topNav, tagsView, tagsIcon, nickName, fixedHeader, sidebarLogo, dynamicTitle , footerVisible, footerContent } = defaultSettings
 
 const storageSetting = JSON.parse(localStorage.getItem('layout-setting')) || ''
 
@@ -14,9 +14,10 @@ const useSettingsStore = defineStore(
   {
     state: () => ({
       title: '',
-      theme: storageSetting.theme || '#409EFF',
-      sideTheme: storageSetting.sideTheme || sideTheme,
       showSettings: showSettings,
+      primaryColor: storageSetting.primaryColor || '#409EFF',
+      headerStyle: storageSetting.headerStyle || headerStyle,
+      sidebarStyle: storageSetting.sidebarStyle || sidebarStyle,
       topNav: storageSetting.topNav === undefined ? topNav : storageSetting.topNav,
       tagsView: storageSetting.tagsView === undefined ? tagsView : storageSetting.tagsView,
       tagsIcon: storageSetting.tagsIcon === undefined ? tagsIcon : storageSetting.tagsIcon,

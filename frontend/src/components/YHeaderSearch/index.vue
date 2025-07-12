@@ -67,7 +67,7 @@ const show = ref(false);
 const fuse = ref(undefined);
 const headerSearchSelectRef = ref(null);
 const router = useRouter();
-const theme = computed(() => useSettingsStore().theme);
+const primaryColor = computed(() => useSettingsStore().primaryColor);
 const routes = computed(() => usePermissionStore().defaultRoutes);
 
 function click() {
@@ -182,7 +182,7 @@ function querySearch(query) {
 function activeStyle(index) {
   if (index !== activeIndex.value) return {};
   return {
-    "background-color": theme.value,
+    "background-color": primaryColor.value,
     color: "#fff",
   };
 }

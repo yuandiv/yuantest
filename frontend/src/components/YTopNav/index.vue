@@ -7,7 +7,7 @@
   >
     <template v-for="(item, index) in topMenus">
       <el-menu-item
-        :style="{ '--theme': theme }"
+        :style="{ '--theme': primaryColor }"
         :index="item.path"
         :key="index"
         v-if="index < visibleNumber"
@@ -22,7 +22,7 @@
 
     <!-- 顶部菜单超出数量折叠 -->
     <el-sub-menu
-      :style="{ '--theme': theme }"
+      :style="{ '--theme': primaryColor }"
       index="more"
       v-if="topMenus.length > visibleNumber"
     >
@@ -65,7 +65,7 @@ const route = useRoute();
 const router = useRouter();
 
 // 主题颜色
-const theme = computed(() => settingsStore.theme);
+const primaryColor = computed(() => settingsStore.primaryColor);
 // 所有的路由信息
 const routers = computed(() => permissionStore.topbarRouters);
 

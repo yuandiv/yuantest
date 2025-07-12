@@ -14,7 +14,7 @@
     <y-top-nav
       v-if="settingsStore.topNav"
       id="topmenu-container"
-      class="topmenu-container"
+      :class="['topmenu-container',navbarActionsClass]"
     />
 
     <div class="navbar-actions__right">
@@ -122,13 +122,16 @@ function handleCommand(command) {
   }
 }
 
-// 根据主题和侧边栏配色方案选择样式类
 const navbarActionsClass = computed(() => {
   // 暗黑主题下，所有布局都使用白色文字
   if (settingsStore.theme === "dark") {
     return "navbar-actions--white-text";
+  } else {
+    if (settingsStore.headerStyle === "theme") {
+      return "navbar-actions--theme";
+    }
+    return "navbar-actions--dark-text";
   }
-  return "navbar-actions--dark-text";
 });
 
 function logout() {
@@ -271,6 +274,10 @@ $hover-bg-dark: rgba(255, 255, 255, 0.1);
       transition: color $transition-duration;
     }
   }
+}
+
+.navbar-actions--theme {
+  background: var(--el-color-primary) !important;
 }
 
 /* 暗色主题样式 */

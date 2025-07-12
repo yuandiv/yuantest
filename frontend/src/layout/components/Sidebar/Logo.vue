@@ -32,14 +32,14 @@ defineProps({
 
 const title = import.meta.env.VITE_APP_TITLE;
 const settingsStore = useSettingsStore();
-const sideTheme = computed(() => settingsStore.sideTheme);
+const sidebarStyle = computed(() => settingsStore.sidebarStyle);
 
 // 获取Logo背景色
 const getLogoBackground = computed(() => {
   if (settingsStore.isDark) {
     return "var(--sidebar-bg)";
   }
-  return sideTheme.value === "theme-dark"
+  return sidebarStyle.value === "theme-dark"
     ? variables.menuBg
     : variables.menuLightBg;
 });
@@ -49,7 +49,7 @@ const getLogoTextColor = computed(() => {
   if (settingsStore.isDark) {
     return "var(--sidebar-text)";
   }
-  return sideTheme.value === "theme-dark" ? "#fff" : variables.menuLightText;
+  return sidebarStyle.value === "theme-dark" ? "#fff" : variables.menuLightText;
 });
 </script>
 

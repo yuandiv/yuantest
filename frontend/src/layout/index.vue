@@ -2,7 +2,7 @@
   <div
     :class="classObj"
     class="app-wrapper"
-    :style="{ '--current-color': theme }"
+    :style="{ '--current-color': primaryColor }"
   >
     <div
       v-if="device === 'mobile' && sidebar.opened"
@@ -32,8 +32,7 @@ import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 
 const settingsStore = useSettingsStore();
-const theme = computed(() => settingsStore.theme);
-const sideTheme = computed(() => settingsStore.sideTheme);
+const primaryColor = computed(() => settingsStore.primaryColor);
 const sidebar = computed(() => useAppStore().sidebar);
 const device = computed(() => useAppStore().device);
 const needTagsView = computed(() => settingsStore.tagsView);

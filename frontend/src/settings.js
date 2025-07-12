@@ -7,7 +7,12 @@ export default {
   /**
    * 侧边栏主题 深色主题theme-dark，浅色主题theme-light
    */
-  sideTheme: 'theme-dark',
+  sidebarStyle: 'theme-dark',
+
+  /**
+   * 顶栏主题  亮可选择亮色或主题色，亮色默认为 light，主题色为 theme
+   */
+  headerStyle:'light',
 
   /**
    * 是否系统布局配置
