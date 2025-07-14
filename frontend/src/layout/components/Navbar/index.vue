@@ -1,5 +1,5 @@
 <template>
-  <div :class="['navbar-actions', navbarActionsClass]">
+  <div :class="['navbar-actions',navbarActionsClass]">
     <y-hamburger
       id="hamburger-container"
       :is-active="appStore.sidebar.opened"
@@ -109,18 +109,14 @@ function toggleSideBar() {
   appStore.toggleSideBar();
 }
 
-function handleCommand(command) {
-  switch (command) {
-    case "setLayout":
-      setLayout();
-      break;
-    case "logout":
-      logout();
-      break;
-    default:
-      break;
-  }
-}
+const handleCommand = (command) => {
+  const commandHandlers = {
+    setLayout: () => setLayout(),
+    logout: () => logout(),
+  };
+
+  commandHandlers[command]?.();
+};
 
 const navbarActionsClass = computed(() => {
   // 暗黑主题下，所有布局都使用白色文字
@@ -278,6 +274,69 @@ $hover-bg-dark: rgba(255, 255, 255, 0.1);
 
 .navbar-actions--theme {
   background: var(--el-color-primary) !important;
+
+  /* 影响所有直接子元素 */
+  & > * {
+    color: white !important;
+  }
+
+  /* 面包屑 */
+  .breadcrumb-container {
+    :deep(*) {
+      color: white !important;
+    }
+  }
+
+  /* 汉堡菜单 */
+  .hamburger-container {
+    :deep(*) {
+      color: white !important;
+    }
+
+    &:hover {
+      background: $hover-bg-dark !important;
+    }
+  }
+
+  /* 顶部菜单 - 修改部分 */
+  .topmenu-container {
+    :deep(*) {
+      color: white !important;
+      background-color: transparent !important;
+      .el-sub-menu__title {
+        color: inherit !important; // 继承父级颜色
+      }
+    }
+  }
+
+  /* 右侧区域 */
+  .navbar-actions__right {
+    color: white !important;
+
+    /* 影响所有图标 */
+    :deep(.svg-icon) {
+      color: white !important;
+    }
+
+    /* 用户信息 */
+    .user-profile {
+      &__name {
+        color: white !important;
+      }
+    }
+
+    /* 下拉菜单 */
+    :deep(.el-dropdown) {
+      color: white !important;
+    }
+  }
+
+  /* 悬停效果 */
+  .navbar-actions__item {
+    &:hover {
+      background: $hover-bg-dark !important;
+    }
+  }
 }
 
 /* 暗色主题样式 */
