@@ -203,7 +203,7 @@
 </template>
 
 <script setup name="WordTemplate">
-import { listFiles, delFiles } from "@/api/sys/files";
+import { listFiles, delFiles } from "@/api/sys/file";
 import { listUser } from "@/api/sys/user";
 import WordTemplateParams from "./WordTemplateParams";
 

@@ -47,7 +47,7 @@
           plain
           icon="Upload"
           @click="handleUpload"
-          v-hasPermi="['sys:filelist:upload']"
+          v-hasPermi="['sys:file:upload']"
           >上传</el-button
         >
       </el-col>
@@ -58,7 +58,7 @@
           icon="Delete"
           :disabled="multiple"
           @click="handleDelete"
-          v-hasPermi="['sys:filelist:delete']"
+          v-hasPermi="['sys:file:delete']"
           >删除</el-button
         >
       </el-col>
@@ -153,7 +153,7 @@
               type="primary"
               icon="Download"
               @click="handleDownLoad(scope.row)"
-              v-hasPermi="['sys:filelist:download']"
+              v-hasPermi="['sys:file:download']"
             />
           </el-tooltip>
           <el-tooltip content="删除" placement="top">
@@ -162,7 +162,7 @@
               type="primary"
               icon="Delete"
               @click="handleDelete(scope.row)"
-              v-hasPermi="['sys:filelist:delete']"
+              v-hasPermi="['sys:file:delete']"
             />
           </el-tooltip>
         </template>
@@ -187,8 +187,8 @@
   </div>
 </template>
 
-<script setup name="FileList">
-import { listFiles, delFiles } from "@/api/sys/files";
+<script setup name="File">
+import { listFiles, delFiles } from "@/api/sys/file";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();

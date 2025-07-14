@@ -6,7 +6,7 @@ from .models import (
     Dept,
     DictType,
     DictData,
-    FileList,
+    File,
     LoginLog,
     Menu,
     Notice,
@@ -21,7 +21,7 @@ admin.site.register(Config)
 admin.site.register(Dept)
 admin.site.register(DictType)
 admin.site.register(DictData)
-admin.site.register(FileList)
+admin.site.register(File)
 admin.site.register(LoginLog)
 admin.site.register(Menu)
 admin.site.register(Notice)

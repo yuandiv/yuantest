@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from apps.sys.models import FileList
-from apps.sys.filelist.serializers import FileSerializer
+from apps.sys.models import File
+from apps.sys.file.serializers import FileSerializer
 from core.viewset import CustomModelViewSet
 from rest_framework.decorators import action
 from django.http import FileResponse
@@ -20,7 +20,7 @@ class FileViewSet(CustomModelViewSet):
     destroy:删除
     """
 
-    queryset = FileList.objects.all()
+    queryset = File.objects.all()
     serializer_class = FileSerializer
     filterset_class = FileFilterSet
 

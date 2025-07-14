@@ -736,7 +736,7 @@ class Init(Initialize):
         sys_post = uuid.uuid4()
         sys_dict = uuid.uuid4()
         sys_config = uuid.uuid4()
-        sys_filelist = uuid.uuid4()
+        sys_file = uuid.uuid4()
         sys_notice = uuid.uuid4()
         sys_log = uuid.uuid4()
         sys_whitelist = uuid.uuid4()
@@ -1362,13 +1362,13 @@ class Init(Initialize):
                 "update_time": datetime.now(),
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
-                "id": sys_filelist,
+                "id": sys_file,
                 "name": "附件管理",
                 "type": "C",
                 "icon": "documentation",
-                "path": "filelist",
-                "component": "sys/filelist/index",
-                "perms": "sys:filelist:list",
+                "path": "file",
+                "component": "sys/file/index",
+                "perms": "sys:file:list",
                 "parent_id": sys,
                 "sort": 8,
             },
@@ -1381,8 +1381,8 @@ class Init(Initialize):
                 "name": "附件上传",
                 "type": "F",
                 "icon": "#",
-                "perms": "sys:filelist:upload",
-                "parent_id": sys_filelist,
+                "perms": "sys:file:upload",
+                "parent_id": sys_file,
                 "sort": 1,
             },
             {
@@ -1394,8 +1394,8 @@ class Init(Initialize):
                 "name": "附件下载",
                 "type": "F",
                 "icon": "#",
-                "perms": "sys:filelist:download",
-                "parent_id": sys_filelist,
+                "perms": "sys:file:download",
+                "parent_id": sys_file,
                 "sort": 2,
             },
             {
@@ -1407,8 +1407,8 @@ class Init(Initialize):
                 "name": "附件删除",
                 "type": "F",
                 "icon": "#",
-                "perms": "sys:filelist:delete",
-                "parent_id": sys_filelist,
+                "perms": "sys:file:delete",
+                "parent_id": sys_file,
                 "sort": 3,
             },
             {

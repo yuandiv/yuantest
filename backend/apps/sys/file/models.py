@@ -12,7 +12,7 @@ def media_file_name(instance, filename):
     return os.path.join("files", h[0:1], h[1:2], h + ext.lower())
 
 
-class FileList(CoreModel):
+class File(CoreModel):
     name = models.CharField(null=True, blank=True, max_length=50, verbose_name="名称")
     file = models.FileField(upload_to=media_file_name)
     size = models.IntegerField(default=0, verbose_name="文件大小")
@@ -24,10 +24,10 @@ class FileList(CoreModel):
             for chunk in self.file.chunks():
                 md5.update(chunk)
             self.md5sum = md5.hexdigest()
-        super(FileList, self).save(*args, **kwargs)
+        super(File, self).save(*args, **kwargs)
 
     class Meta:
-        db_table = table_prefix + "system_filelist"
+        db_table = table_prefix + "system_file"
         verbose_name = "文件管理"
         verbose_name_plural = verbose_name
         ordering = ("-create_time",)

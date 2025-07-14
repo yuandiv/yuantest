@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework import routers
-from apps.sys.filelist.views import FileViewSet
+from apps.sys.file.views import FileViewSet
 
 router = routers.SimpleRouter()
 router.register(r"", FileViewSet)

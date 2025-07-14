@@ -5,4 +5,4 @@ from django.apps import AppConfig
 
 class SystemConfig(AppConfig):
 
-    name = "apps.sys.filelist"
+    name = "apps.sys.file"

@@ -19,7 +19,7 @@ class FileFilterSet(FilterSet):
     end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
-        model = FileList
+        model = File
         fields = ["id", "name", "creator", "start_time", "end_time", "suffix"]
 
     def filter_suffix(self, queryset, name, value):

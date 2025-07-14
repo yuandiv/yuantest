@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from rest_framework import serializers
-from apps.sys.models import FileList
+from apps.sys.models import File
 from core.serializers import CustomModelSerializer
 
 
@@ -12,7 +12,7 @@ class FileSerializer(CustomModelSerializer):
         return "/media/" + str(instance.file)
 
     class Meta:
-        model = FileList
+        model = File
         fields = "__all__"
 
     def create(self, validated_data):

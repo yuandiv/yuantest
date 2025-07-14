@@ -9,6 +9,6 @@ from apps.sys.post.models import *
 from apps.sys.config.models import *
 from apps.sys.loginlog.models import *
 from apps.sys.operlog.models import *
-from apps.sys.filelist.models import *
+from apps.sys.file.models import *
 from apps.sys.notice.models import *
 from apps.sys.whitelist.models import *
