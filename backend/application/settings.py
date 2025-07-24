@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "apps.tms",
     "apps.rms",
     "apps.oms",
+    "apps.dms",
     "apps.tools",
 ]
 
