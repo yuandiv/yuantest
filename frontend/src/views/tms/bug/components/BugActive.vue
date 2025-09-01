@@ -1,5 +1,5 @@
 <template>
-  <y-dialog @close="emit('close')" width="1000px" append-to-body>
+  <y-dialog @open="open" @close="emit('close')" width="1000px" append-to-body>
     <el-form
       ref="activeBugRef"
       :model="form"
@@ -65,6 +65,13 @@ const props = defineProps({
   getMethod: { type: Function, default: undefined },
   updateMethod: { type: Function, default: undefined },
 });
+
+/** 打开对话框事件 */
+function open(){
+  props.getMethod(props.id).then((res)=>{
+    form.value.downer = res.data.downer;
+  })
+}
 
 /** 重置Form方法 */
 function reset() {

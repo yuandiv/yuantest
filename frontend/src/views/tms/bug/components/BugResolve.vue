@@ -23,7 +23,7 @@
               v-model="form.extras.resolved_version"
               placeholder="请选择解决版本"
               :optionsFunc="listVersion"
-              :optionsParams="{ product: props.product }"
+              :optionsParams="{ product: props.product, nopaginate: true }"
             />
           </el-form-item>
         </el-col>

@@ -94,6 +94,17 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
+          <el-form-item label="开发接口人" prop="downer">
+            <y-select
+              v-model="form.downer"
+              placeholder="请选择开发接口人"
+              :optionsFunc="listUser"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row>
+        <el-col :span="12">
           <el-form-item label="期望解决时间" prop="resolved_time_expected">
             <el-date-picker
               v-model="form.resolved_time_expected"
