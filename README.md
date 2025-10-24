@@ -110,3 +110,5 @@ source /path/to/new/env/bin/activate
 # --no-index 告诉pip不要使用PyPI，--find-links指向下载的包所在的文件夹，pip将从这个目录查找和安装包。
 pip install --no-index --find-links=/path/to/new/downloaded_packages -r /path/to/new/requirements.txt
 ```
+
+AAA
