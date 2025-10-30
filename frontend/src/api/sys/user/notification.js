@@ -1,6 +1,5 @@
 import request from "@/utils/request";
-import { parseStrEmpty } from "@/utils/base";
-export const userPrefix = "/sys//user/notification/";
+export const userPrefix = "/sys/user/notification/";
 
 export function getNotifications(params) {
   return request({

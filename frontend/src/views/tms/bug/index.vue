@@ -19,7 +19,7 @@
           v-model="queryParams.version"
           placeholder="请选择影响版本"
           :optionsFunc="listVersion"
-          :optionsParams="{product:queryParams.product,nopaginate:true}"
+          :optionsParams="{ product: queryParams.product, nopaginate: true }"
         />
       </el-form-item>
       <el-form-item label="缺陷编号" prop="number">
@@ -396,7 +396,9 @@
               icon="CircleCheck"
               @click="handleResolve(scope.row)"
               v-hasPermi="['tms:bug:resolved']"
-              :disabled="!['activated','reactivated'].includes(scope.row.status)"
+              :disabled="
+                !['activated', 'reactivated'].includes(scope.row.status)
+              "
             >
             </el-button>
           </el-tooltip>
@@ -477,7 +479,7 @@
       :id="id"
       v-model="openBugComment"
       :title="title"
-      :operate="operate"
+      operate="add"
       :getMethod="getBugComment"
       :addMethod="addBugComment"
       :updateMethod="updateBugComment"
@@ -537,8 +539,15 @@
 </template>
 
 <script setup name="产品缺陷">
-import { listVersion } from "@/api/pms/version"
+import { listVersion } from "@/api/pms/version";
 import { listBug, getBug, addBug, updateBug, delBug } from "@/api/tms/bug";
+import {
+  listBugComment,
+  getBugComment,
+  addBugComment,
+  updateBugComment,
+  delBugComment,
+} from "@/api/tms/bug/comment";
 import AuBug from "./components/AuBug";
 import AuComment from "./components/AuComment";
 import BugActive from "./components/BugActive";

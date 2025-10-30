@@ -86,6 +86,10 @@ app.config.globalProperties.addDateRange = addDateRange
 app.config.globalProperties.getConfigValue = getConfigValue
 app.config.globalProperties.selectDictLabel = selectDictLabel
 app.config.globalProperties.selectDictLabels = selectDictLabels
+app.config.globalProperties.initOptions = initOptions
+app.config.globalProperties.formatOptions = formatOptions
+app.config.globalProperties.startRefresh = startRefresh
+app.config.globalProperties.stopRefresh = stopRefresh
 
 // 全局组件挂载
 app.component('YDictTag', YDictTag)
