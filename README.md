@@ -41,6 +41,42 @@ YuanTest是一个功能全面的测试管理平台，提供从项目需求到测
 - **菜单管理**: 系统菜单配置
 - **日志管理**: 操作日志和登录日志
 
+## 📸 系统截图（部分）
+
+### 登录界面
+![登录界面](./images/login.png)
+
+### 产品信息
+![产品信息](./images/product_info.png)
+
+### 需求管理
+![添加需求](./images/add_requirement.png)
+
+### 测试设计
+![测试设计](./images/test_design.png)
+
+### 测试计划
+![测试计划](./images/test_plan.png)
+
+### 测试缺陷
+![缺陷列表](./images/bug_list.png)
+
+### 用例管理
+![添加用例](./images/add_testcase.png)
+![脚本生成](./images/auto_gen_test_scripts.png)
+
+### 测试执行
+![测试执行](./images/job_execution.png)
+![测试执行结果统计](./images/job_execution_summary.png)
+
+### 文档管理
+![在线文档](./images/online_doc.png)
+![离线文档](./images/offline_doc.png)
+
+### 工具管理
+![工具管理](./images/regex_tools.png)
+
+
 ## 🛠️ 技术栈
 
 ### 后端技术
