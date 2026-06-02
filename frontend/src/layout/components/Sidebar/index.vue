@@ -43,24 +43,12 @@ const sidebarStyle = computed(() => settingsStore.sidebarStyle);
 const primaryColor = computed(() => settingsStore.primaryColor);
 const isCollapse = computed(() => !appStore.sidebar.opened);
 
-// 获取菜单背景色
 const getMenuBackground = computed(() => {
-  if (settingsStore.isDark) {
-    return "var(--sidebar-bg)";
-  }
-  return sidebarStyle.value === "theme-dark"
-    ? variables.menuBg
-    : variables.menuLightBg;
+  return "var(--sidebar-bg)";
 });
 
-// 获取菜单文字颜色
 const getMenuTextColor = computed(() => {
-  if (settingsStore.isDark) {
-    return "var(--sidebar-text)";
-  }
-  return sidebarStyle.value === "theme-dark"
-    ? variables.menuText
-    : variables.menuLightText;
+  return "var(--sidebar-text)";
 });
 
 const activeMenu = computed(() => {

@@ -29,7 +29,7 @@
         </div>
       </div>
     </template>
-    <el-scrollbar style="hight:{{maxhight}}">
+    <el-scrollbar :style="{ height: maxhight }">
       <slot></slot>
     </el-scrollbar>
     <template #footer>

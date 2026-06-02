@@ -71,9 +71,11 @@ $--color-info: #909399;
   --sidebar-bg: #{$menuBg};
   --sidebar-text: #{$menuText};
   --menu-hover: #{$menuHover};
+  --menu-active-text: #{$menuActiveText};
   
   --navbar-bg: #ffffff;
   --navbar-text: #303133;
+  --navbar-hover: rgba(0, 0, 0, 0.04);
   
   /* splitpanes default-theme 变量 */
   --splitpanes-default-bg: #ffffff;

@@ -119,8 +119,7 @@ const handleCommand = (command) => {
 };
 
 const navbarActionsClass = computed(() => {
-  // 暗黑主题下，所有布局都使用白色文字
-  if (settingsStore.theme === "dark") {
+  if (settingsStore.isDark) {
     return "navbar-actions--white-text";
   } else {
     if (settingsStore.headerStyle === "theme") {

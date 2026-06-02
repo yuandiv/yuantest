@@ -1,4 +1,39 @@
-// 处理主题样式
+const presetCssVarKeys = [
+	'--sidebar-bg',
+	'--sidebar-text',
+	'--menu-hover',
+	'--menu-active-text',
+	'--navbar-bg',
+	'--navbar-text',
+	'--navbar-hover',
+	'--el-bg-color',
+	'--el-bg-color-overlay',
+	'--el-text-color-primary',
+	'--el-text-color-regular',
+	'--el-border-color',
+	'--el-border-color-light',
+	'--tags-bg',
+	'--tags-item-bg',
+	'--tags-item-border',
+	'--tags-item-text',
+	'--tags-item-hover',
+]
+
+export function applyThemePreset(preset) {
+	handleThemeStyle(preset.primaryColor)
+	if (preset.cssVars) {
+		Object.entries(preset.cssVars).forEach(([key, value]) => {
+			document.documentElement.style.setProperty(key, value)
+		})
+	}
+}
+
+export function resetThemeVars() {
+	presetCssVarKeys.forEach((key) => {
+		document.documentElement.style.removeProperty(key)
+	})
+}
+
 export function handleThemeStyle(style) {
 	document.documentElement.style.setProperty('--el-color-primary', style)
 	for (let i = 1; i <= 9; i++) {

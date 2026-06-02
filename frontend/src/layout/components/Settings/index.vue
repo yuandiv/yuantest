@@ -9,10 +9,59 @@
       <h3>主题风格设置</h3>
     </div>
     <div class="settings-container">
+      <div class="preset-section">
+        <div class="preset-label">主题预设</div>
+        <div class="preset-grid">
+          <div
+            class="preset-card"
+            :class="{ active: settingsStore.themePreset === 'default' }"
+            @click="handlePresetSelect('default')"
+          >
+            <div class="preset-preview preset-preview--default">
+              <div class="preset-preview__sidebar" style="background: #304156"></div>
+              <div class="preset-preview__main">
+                <div class="preset-preview__header" style="background: #fff"></div>
+                <div class="preset-preview__accent" style="background: #409EFF"></div>
+              </div>
+            </div>
+            <div class="preset-name">默认</div>
+          </div>
+          <div
+            v-for="preset in themePresets"
+            :key="preset.name"
+            class="preset-card"
+            :class="{ active: settingsStore.themePreset === preset.name }"
+            @click="handlePresetSelect(preset.name)"
+          >
+            <div
+              class="preset-preview"
+              :class="{ 'preset-preview--dark': preset.isDark }"
+            >
+              <div
+                class="preset-preview__sidebar"
+                :style="{ background: preset.cssVars['--sidebar-bg'] }"
+              ></div>
+              <div class="preset-preview__main">
+                <div
+                  class="preset-preview__header"
+                  :style="{ background: preset.cssVars['--navbar-bg'] }"
+                ></div>
+                <div
+                  class="preset-preview__accent"
+                  :style="{ background: preset.primaryColor }"
+                ></div>
+              </div>
+            </div>
+            <div class="preset-name">{{ preset.label }}</div>
+          </div>
+        </div>
+      </div>
+
+      <el-divider content-position="left">自定义调整</el-divider>
+
       <el-space direction="vertical" alignment="flex-start">
         <el-space>
           <el-tooltip
-            key="light"
             effect="dark"
             content="暗色侧边栏"
             placement="top"
@@ -24,7 +73,6 @@
             ></div>
           </el-tooltip>
           <el-tooltip
-            key="light"
             effect="dark"
             content="亮色侧边栏"
             placement="top"
@@ -39,7 +87,6 @@
       </el-space>
       <el-space>
         <el-tooltip
-          key="light"
           effect="dark"
           content="亮色顶栏"
           placement="top"
@@ -52,7 +99,6 @@
         </el-tooltip>
 
         <el-tooltip
-          key="light"
           effect="dark"
           content="主题色顶栏"
           placement="top"
@@ -165,6 +211,7 @@ import useAppStore from "@/store/modules/app";
 import useSettingsStore from "@/store/modules/settings";
 import usePermissionStore from "@/store/modules/permission";
 import { handleThemeStyle } from "@/utils/theme";
+import { themePresets } from "@/config/themePresets";
 
 const { proxy } = getCurrentInstance();
 const appStore = useAppStore();
@@ -188,7 +235,31 @@ const predefineColors = ref([
   "#ff4c52",
 ]);
 
-/** 是否需要topnav */
+watch(
+  () => settingsStore.primaryColor,
+  (val) => {
+    primaryColor.value = val;
+  }
+);
+
+watch(
+  () => settingsStore.sidebarStyle,
+  (val) => {
+    sidebarStyle.value = val;
+  }
+);
+
+watch(
+  () => settingsStore.headerStyle,
+  (val) => {
+    headerStyle.value = val;
+  }
+);
+
+function handlePresetSelect(presetName) {
+  settingsStore.applyPreset(presetName);
+}
+
 function topNavChange(val) {
   if (!val) {
     appStore.toggleSideBarHide(false);
@@ -196,24 +267,27 @@ function topNavChange(val) {
   }
 }
 
-/** 是否需要dynamicTitle */
 function dynamicTitleChange() {
   useSettingsStore().setTitle(useSettingsStore().title);
 }
 
 function handleThemeColor(val) {
   settingsStore.primaryColor = val;
+  settingsStore.themePreset = "custom";
   handleThemeStyle(val);
 }
 
 function handleSidebarTheme(val) {
   settingsStore.sidebarStyle = val;
   sidebarStyle.value = val;
+  settingsStore.themePreset = "custom";
+  settingsStore.syncSidebarVars();
 }
 
 function handleHeaderTheme(val) {
   settingsStore.headerStyle = val;
   headerStyle.value = val;
+  settingsStore.themePreset = "custom";
 }
 
 function saveSetting() {
@@ -222,6 +296,7 @@ function saveSetting() {
     sidebarStyle: storeSettings.value.sidebarStyle,
     headerStyle: storeSettings.value.headerStyle,
     primaryColor: storeSettings.value.primaryColor,
+    themePreset: storeSettings.value.themePreset,
     topNav: storeSettings.value.topNav,
     tagsView: storeSettings.value.tagsView,
     tagsIcon: storeSettings.value.tagsIcon,
@@ -429,5 +504,87 @@ defineExpose({
       border-top-right-radius: 3px;
     }
   }
+}
+
+.preset-section {
+  margin-bottom: 8px;
+}
+
+.preset-label {
+  font-size: 14px;
+  color: var(--el-text-color-regular, rgba(0, 0, 0, 0.65));
+  margin-bottom: 12px;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.preset-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  padding: 6px;
+  transition: all 0.2s ease;
+  text-align: center;
+
+  &:hover {
+    border-color: var(--el-color-primary-light-5, #b3d8ff);
+  }
+
+  &.active {
+    border-color: var(--el-color-primary, #409eff);
+    background-color: var(--el-color-primary-light-9, #ecf5ff);
+  }
+}
+
+.preset-preview {
+  width: 100%;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  background: #f0f2f5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &--dark {
+    background: #1a1a1a;
+  }
+
+  &--default {
+    background: #f0f2f5;
+  }
+}
+
+.preset-preview__sidebar {
+  width: 28%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.preset-preview__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.preset-preview__header {
+  height: 30%;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.preset-preview__accent {
+  height: 12%;
+  margin: 4px 6px;
+  border-radius: 2px;
+}
+
+.preset-name {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--el-text-color-regular, rgba(0, 0, 0, 0.65));
+  line-height: 1.4;
 }
 </style>

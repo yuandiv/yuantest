@@ -4,12 +4,20 @@
 
 <script setup>
 import useSettingsStore from '@/store/modules/settings'
-import { handleThemeStyle } from '@/utils/theme'
+import { handleThemeStyle, applyThemePreset } from '@/utils/theme'
+import { getPresetByName } from '@/config/themePresets'
 
 onMounted(() => {
   nextTick(() => {
-    // 初始化主题样式
-    handleThemeStyle(useSettingsStore().primaryColor)
+    const settingsStore = useSettingsStore()
+    if (settingsStore.themePreset && settingsStore.themePreset !== 'default' && settingsStore.themePreset !== 'custom') {
+      const preset = getPresetByName(settingsStore.themePreset)
+      if (preset) {
+        applyThemePreset(preset)
+        return
+      }
+    }
+    handleThemeStyle(settingsStore.primaryColor)
   })
 })
 </script>
