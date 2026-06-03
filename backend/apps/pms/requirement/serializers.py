@@ -8,7 +8,7 @@ from core.relations import (
 )
 from apps.tms.models import Bug
 from apps.tms.testcase.serializers import TestCaseTreeSelectSerializer
-from .models import Requirement
+from .models import Requirement, RequirementOperate
 from apps.sys.models import DictData
 
 
@@ -154,4 +154,18 @@ class RequirementTreeSelectSerializer(CustomModelSerializer):
     class Meta:
         model = Requirement
         fields = ["id", "name", "type", "parent", "children"]
+        read_only_fields = ["id"]
+
+
+class RequirementOperateSerializer(CustomModelSerializer):
+    class Meta:
+        model = RequirementOperate
+        fields = "__all__"
+        read_only_fields = ["id"]
+
+
+class RequirementOperateCreateAndUpdateSerializer(CustomModelSerializer):
+    class Meta:
+        model = RequirementOperate
+        fields = "__all__"
         read_only_fields = ["id"]

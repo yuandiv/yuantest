@@ -59,3 +59,18 @@ export function treeselect(query) {
     params: query
   })
 }
+
+export function listRequirementOperate(params) {
+  return request({
+    url: '/pms/requirement/operate/',
+    method: 'get',
+    params
+  })
+}
+
+export function getRequirementTransitions(id) {
+  return request({
+    url: `/pms/requirement/${id}/transitions/`,
+    method: 'get'
+  })
+}

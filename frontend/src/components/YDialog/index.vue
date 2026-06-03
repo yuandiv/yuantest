@@ -46,7 +46,7 @@ const emit = defineEmits(["fullscreenChange"]);
 const fullscreen = ref(false);
 const props = defineProps({
   title: { type: String, default: "Dialog" },
-  maxhight: { type: String, default: "100px" },
+  maxhight: { type: String, default: "60vh" },
   history: { type: Boolean, default: false },
   prefix: { type: Number, default: 0 },
   historys: { type: Array, default: [] },

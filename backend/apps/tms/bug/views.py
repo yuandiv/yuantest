@@ -26,12 +26,74 @@ from docx.shared import Inches
 
 
 def remove_base_url(url):
-    # 查找 '/media/' 的位置
     pos = url.find(MEDIA_URL)
     if pos != -1:
-        # 返回 '/media/' 及其后面的部分
         return url[pos:]
-    return url  # 如果没有找到 '/media/', 返回原始 URL
+    return url
+
+
+BUG_TRANSITIONS = {
+    "new": [
+        {
+            "target": "activated",
+            "label": "激活",
+            "operation": "ACTIVATE",
+            "permission": "tms:bug:activated",
+        },
+    ],
+    "activated": [
+        {
+            "target": "resolved",
+            "label": "解决",
+            "operation": "RESOLVE",
+            "permission": "tms:bug:resolved",
+        },
+    ],
+    "reactivated": [
+        {
+            "target": "resolved",
+            "label": "解决",
+            "operation": "RESOLVE",
+            "permission": "tms:bug:resolved",
+        },
+    ],
+    "resolved": [
+        {
+            "target": "closed",
+            "label": "验证通过",
+            "operation": "VERIFY",
+            "permission": "tms:bug:closed",
+        },
+        {
+            "target": "reactivated",
+            "label": "验证不通过",
+            "operation": "VERIFY",
+            "permission": "tms:bug:closed",
+        },
+        {
+            "target": "pending",
+            "label": "挂起",
+            "operation": "SUSPEND",
+            "permission": "tms:bug:pending",
+        },
+    ],
+    "pending": [
+        {
+            "target": "activated",
+            "label": "激活",
+            "operation": "ACTIVATE",
+            "permission": "tms:bug:activated",
+        },
+    ],
+    "closed": [
+        {
+            "target": "activated",
+            "label": "激活",
+            "operation": "ACTIVATE",
+            "permission": "tms:bug:activated",
+        },
+    ],
+}
 
 
 class BugViewSet(CustomModelViewSet):
@@ -49,6 +111,28 @@ class BugViewSet(CustomModelViewSet):
     filterset_class = BugFilterSet
     import_resources = BugResources
     export_resources = BugResources
+
+    def update(self, request, *args, **kwargs):
+        instance = self.get_object()
+        new_status = request.data.get("status")
+        if new_status and new_status != instance.status:
+            valid_transitions = BUG_TRANSITIONS.get(instance.status, [])
+            transition = next(
+                (t for t in valid_transitions if t["target"] == new_status), None
+            )
+            if not transition:
+                return JsonResponse(
+                    code=500,
+                    msg=f"非法状态转换：{instance.status} → {new_status}",
+                )
+            # 校验用户是否拥有对应操作的权限
+            user = request.user
+            if not user.is_superuser and not user.has_perm(transition["permission"]):
+                return JsonResponse(
+                    code=403,
+                    msg=f"您没有权限执行该操作（需要 {transition['permission']} 权限）",
+                )
+        return super().update(request, *args, **kwargs)
 
     @action(detail=False, methods=["POST"])
     def export_to_word(self, request, *args, **kwargs):
@@ -112,6 +196,23 @@ class BugViewSet(CustomModelViewSet):
             return JsonResponse(msg="关联成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"关联失败：{ex}")
+
+    @action(detail=True, methods=["GET"])
+    def transitions(self, request, pk=None):
+        instance = self.get_object()
+        user = request.user
+        transitions = BUG_TRANSITIONS.get(instance.status, [])
+        result = []
+        for t in transitions:
+            item = {**t}
+            item["reachable"] = True
+            item["has_permission"] = user.is_superuser or user.has_perm(
+                t["permission"]
+            )
+            result.append(item)
+        return JsonResponse(
+            data={"current": instance.status, "transitions": result}, msg="获取成功"
+        )
 
 
 class BugOperateViewSet(CustomModelViewSet):

@@ -60,3 +60,10 @@ export function associateBugs(data) {
     data: data
   })
 }
+
+export function getBugTransitions(id) {
+  return request({
+    url: `/tms/bug/${id}/transitions/`,
+    method: 'get'
+  })
+}

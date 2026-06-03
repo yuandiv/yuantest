@@ -106,6 +106,22 @@
           <br />
           <el-card>
             <div class="card-header">
+              <h4><strong>流程状态</strong></h4>
+            </div>
+            <div class="card-body">
+              <y-flow-chart
+                :flowData="requirementFlowConfig.flowData"
+                :currentStatus="form.status || 'draft'"
+                :transitions="transitionsData"
+                :passedNodes="passedNodes"
+                height="260px"
+                @node-click="handleFlowNodeClick"
+              />
+            </div>
+          </el-card>
+          <br />
+          <el-card>
+            <div class="card-header">
               <h4><strong>备注信息</strong></h4>
             </div>
             <div class="card-body">
@@ -322,10 +338,14 @@ import {
   getHistory,
   updateRequirement,
   delRequirement,
+  listRequirementOperate,
+  getRequirementTransitions,
 } from "@/api/pms/requirement";
 import AuReq from "./components/AuReq";
 import AdCases from "./components/AdCases";
 import ReqClose from "./components/ReqClose";
+import YFlowChart from "@/components/YFlowChart";
+import { requirementFlowConfig, getPassedNodes } from "@/config/flowCharts";
 import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
@@ -360,87 +380,47 @@ const openAuReq = ref(false);
 const openAdCase = ref(false);
 const openClReq = ref(false);
 const historys = ref([]);
+const transitionsData = ref([]);
+const operateHistorys = ref([]);
 
 const user = ref(null);
 
+const passedNodes = computed(() => getPassedNodes(operateHistorys.value));
+
+const permittedTargets = computed(() => {
+  return transitionsData.value
+    .filter((t) => t.has_permission)
+    .map((t) => t.target);
+});
+
+const hasTransition = (targetStatus) => {
+  return permittedTargets.value.includes(targetStatus);
+};
+
 const isActiveButtonDisabled = computed(() => {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  // 如果没有触发以上任何条件，说明可以进行评审
-  return false;
+  return !hasTransition("draft");
 });
 
 const isBindingCaseButtonDisabled = computed(() => {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  // 如果没有触发以上任何条件，说明可以进行评审
   return false;
 });
 
 const isEditButtonDisabled = computed(() => {
-  // 检查需求是否已关闭
   if (form.value.status === "closed") {
     return true;
   }
-
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-
-  // 如果以上条件均不满足，则允许编辑
   return false;
 });
 
 const isChangeButtonDisabled = computed(() => {
-  // 检查需求状态是否为已激活
-  if (form.value.status !== "activated") {
-    return true;
-  }
-  // if (user.value) {
-  //   // 检查当前用户是否为需求的负责人
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  // 如果没有触发以上任何条件，说明可以进行评审
-  return false;
+  return !hasTransition("reviewing") || form.value.status !== "activated";
 });
 
 const isCloseButtonDisabled = computed(() => {
-  // 检查需求状态是否为已关闭
-  if (form.value.status === "closed") {
-    return true;
-  }
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-
-  // 如果没有触发以上任何条件，说明可以进行评审
-  return false;
+  return !hasTransition("closed");
 });
 
 const isDeleteButtonDisabled = computed(() => {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (form.value.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  // 如果没有触发以上任何条件，说明可以进行评审
   return false;
 });
 
@@ -453,6 +433,16 @@ async function getInfo() {
 
     const historyResponse = await getHistory(id);
     historys.value = historyResponse.data;
+
+    const operateResponse = await listRequirementOperate({
+      requirement: id,
+      page: 1,
+      limit: 100,
+    });
+    operateHistorys.value = operateResponse.data || [];
+
+    const transitionsResponse = await getRequirementTransitions(id);
+    transitionsData.value = transitionsResponse.data?.transitions || [];
 
     const userInfo = await useUserStore().getInfo();
     user.value = userInfo.data.user.id;
@@ -512,6 +502,26 @@ function handleChange() {
 function handleClose() {
   openClReq.value = true;
   title.value = "关闭需求";
+}
+
+function handleFlowNodeClick(transition) {
+  const { operation, target } = transition;
+  switch (operation) {
+    case "REVIEW":
+      if (target === "reviewing") {
+        handleEdit();
+      }
+      break;
+    case "CHANGE":
+      handleChange();
+      break;
+    case "CLOSE":
+      handleClose();
+      break;
+    case "ACTIVE":
+      handleActive();
+      break;
+  }
 }
 
 /** 删除按钮操作 */

@@ -68,6 +68,25 @@
               <div class="editor-content" v-html="form.description"></div>
             </div>
           </el-card>
+          <div>
+            <br />
+            <el-card>
+              <div class="card-header">
+                <h4><strong>流程状态</strong></h4>
+              </div>
+              <div class="card-body">
+                <y-flow-chart
+                  :flowData="bugFlowConfig.flowData"
+                  :currentStatus="form.status || 'new'"
+                  :transitions="transitionsData"
+                  :passedNodes="passedNodes"
+                  height="240px"
+                  @node-click="handleFlowNodeClick"
+                />
+              </div>
+            </el-card>
+            <br />
+          </div>
 
           <!-- 备注卡片 -->
           <div v-if="form.remark">
@@ -379,11 +398,62 @@
       @close="openBugAssociate = false"
     >
     </bug-associate>
+
+    <bug-active
+      :id="id"
+      v-model="openBugActive"
+      :title="title"
+      :getMethod="getBug"
+      :updateMethod="updateBug"
+      @submited="submited"
+      @close="openBugActive = false"
+    >
+    </bug-active>
+
+    <bug-resolve
+      :id="id"
+      :product="form.product?.value"
+      v-model="openBugResolve"
+      :title="title"
+      :getMethod="getBug"
+      :updateMethod="updateBug"
+      @submited="submited"
+      @close="openBugResolve = false"
+    >
+    </bug-resolve>
+
+    <bug-verify
+      :id="id"
+      v-model="openBugVerify"
+      :title="title"
+      :getMethod="getBug"
+      :updateMethod="updateBug"
+      @submited="submited"
+      @close="openBugVerify = false"
+    >
+    </bug-verify>
+
+    <bug-pending
+      :id="id"
+      v-model="openBugPending"
+      :title="title"
+      :getMethod="getBug"
+      :updateMethod="updateBug"
+      @submited="submited"
+      @close="openBugPending = false"
+    >
+    </bug-pending>
   </div>
 </template>
 
 <script setup name="BugInfo">
-import { getBug, getHistory, updateBug, delBug } from "@/api/tms/bug";
+import {
+  getBug,
+  getHistory,
+  updateBug,
+  delBug,
+  getBugTransitions,
+} from "@/api/tms/bug";
 import {
   getBugComment,
   addBugComment,
@@ -394,6 +464,12 @@ import { listBugOperate } from "@/api/tms/bug/operate";
 import AuBug from "./components/AuBug";
 import AuComment from "./components/AuComment";
 import BugAssociate from "./components/BugAssociate";
+import BugActive from "./components/BugActive";
+import BugResolve from "./components/BugResolve";
+import BugVerify from "./components/BugVerify";
+import BugPending from "./components/BugPending";
+import YFlowChart from "@/components/YFlowChart";
+import { bugFlowConfig, getPassedNodes } from "@/config/flowCharts";
 
 const { proxy } = getCurrentInstance();
 const { tms_bug_status, sys_priority_level, sys_gravity_level, tms_bug_type } =
@@ -415,6 +491,11 @@ const verifications = ref([]);
 const operateHistorys = ref([]);
 const openBugComment = ref(false);
 const openBugAssociate = ref(false);
+const openBugActive = ref(false);
+const openBugResolve = ref(false);
+const openBugVerify = ref(false);
+const openBugPending = ref(false);
+const transitionsData = ref([]);
 
 const loadingDetails = ref(false);
 const loadingResolutions = ref(false);
@@ -428,6 +509,8 @@ const data = reactive({
 
 const { form } = toRefs(data);
 
+const passedNodes = computed(() => getPassedNodes(operateHistorys.value));
+
 /** 获取缺陷详情 */
 async function getInfo() {
   try {
@@ -439,6 +522,7 @@ async function getInfo() {
       loadComments(id),
       loadOperateHistory(id),
       loadHistory(id),
+      loadTransitions(id),
     ]);
   } catch (error) {
     console.error("初始化数据失败:", error);
@@ -520,6 +604,15 @@ async function loadOperateHistory(id) {
   }
 }
 
+async function loadTransitions(id) {
+  try {
+    const res = await getBugTransitions(id);
+    transitionsData.value = res.data?.transitions || [];
+  } catch (error) {
+    console.error("加载转换规则失败:", error);
+  }
+}
+
 /** 查询某条历史记录 */
 function handleCommand(command) {
   form.value = command;
@@ -563,6 +656,32 @@ function handleDelete() {
       handleBack();
     })
     .catch(() => {});
+}
+
+function handleFlowNodeClick(transition) {
+  const { operation } = transition;
+  switch (operation) {
+    case "ACTIVATE":
+      id.value = form.value.id;
+      openBugActive.value = true;
+      title.value = "激活缺陷";
+      break;
+    case "RESOLVE":
+      id.value = form.value.id;
+      openBugResolve.value = true;
+      title.value = "解决缺陷";
+      break;
+    case "VERIFY":
+      id.value = form.value.id;
+      openBugVerify.value = true;
+      title.value = "验证缺陷";
+      break;
+    case "SUSPEND":
+      id.value = form.value.id;
+      openBugPending.value = true;
+      title.value = "挂起缺陷";
+      break;
+  }
 }
 
 function getActionText(action) {

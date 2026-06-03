@@ -35,3 +35,9 @@ class RequirementFilterSet(FilterSet):
             "end_time",
             "testplan",
         ]
+
+
+class RequirementOperateFilterSet(FilterSet):
+    class Meta:
+        model = RequirementOperate
+        fields = ["requirement", "operation"]

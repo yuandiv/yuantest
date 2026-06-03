@@ -1,9 +1,41 @@
 from django.db import models
-from core.models import CoreModel, table_prefix
+from core.models import BaseModel, CoreModel, table_prefix
 from apps.sys.models import DictData
 import reversion
 
 """测试需求对象"""
+
+
+class RequirementOperate(BaseModel):
+    OPERATION_CHOICES = (
+        ("CREATE", "新建"),
+        ("UPDATE", "修改"),
+        ("REVIEW", "评审"),
+        ("CHANGE", "变更"),
+        ("CLOSE", "关闭"),
+        ("ACTIVE", "激活"),
+    )
+    requirement = models.ForeignKey(
+        to="Requirement",
+        related_name="requirement_operate_set",
+        on_delete=models.CASCADE,
+        db_constraint=False,
+        verbose_name="需求信息",
+    )
+    operation = models.CharField(
+        max_length=50, choices=OPERATION_CHOICES, verbose_name="操作"
+    )
+    description = models.TextField(default="", verbose_name="描述信息")
+    extras = models.JSONField(default=dict, verbose_name="扩展信息")
+
+    class Meta:
+        db_table = table_prefix + "pms_requirement_operate"
+        verbose_name = "需求操作管理"
+        verbose_name_plural = verbose_name
+        ordering = ("-create_time",)
+
+    def __str__(self):
+        return f"{self.requirement} - {self.get_operation_display()}"
 
 
 @reversion.register()
@@ -92,6 +124,55 @@ class Requirement(CoreModel):
 
     def __str__(self) -> str:
         return self.name
+
+    def save(self, *args, **kwargs):
+        original_status = None
+        if self.pk:
+            original = Requirement.objects.filter(id=self.pk).first()
+            if original:
+                original_status = original.status
+        super().save(*args, **kwargs)
+        try:
+            if original_status is not None:
+                if original_status != self.status:
+                    operation_map = {
+                        "reviewing": "REVIEW",
+                        "activated": "REVIEW",
+                        "closed": "CLOSE",
+                        "draft": "ACTIVE",
+                    }
+                    operation = operation_map.get(self.status, "UPDATE")
+                    self._log_status_change(operation=operation, operator=self.modifier)
+                else:
+                    self._log_status_change(
+                        operation="UPDATE",
+                        description=f"版本 #{self.prefix}",
+                        operator=self.modifier,
+                    )
+            elif self.pk:
+                self._log_status_change(operation="CREATE", operator=self.creator)
+        except Exception:
+            pass
+
+    def _log_status_change(
+        self, operation=None, description="", extras={}, operator=None
+    ):
+        if operation:
+            from apps.sys.models import User
+
+            creator = None
+            if operator:
+                try:
+                    creator = User.objects.get(id=operator)
+                except (User.DoesNotExist, ValueError):
+                    pass
+            RequirementOperate.objects.create(
+                requirement=self,
+                operation=operation,
+                description=description,
+                extras=extras,
+                creator=creator,
+            )
 
     @property
     def classify_label(self):

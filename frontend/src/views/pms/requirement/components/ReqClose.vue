@@ -73,7 +73,7 @@ function open() {
 
 /** 重置Form方法 */
 function reset() {
-  form.value.close = "draft";
+  form.value.closed_type = "";
   form.value.closed_remark = "";
 }
 

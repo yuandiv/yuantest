@@ -388,7 +388,7 @@
             </el-button>
           </el-tooltip>
           <el-tooltip
-            v-if="scope.row.status != 'closed'"
+            v-if="scope.row.status === 'activated'"
             :content="closeButtonContent(scope.row)"
             placement="top"
           >
@@ -516,6 +516,7 @@ import {
   addRequirement,
   updateRequirement,
   delRequirement,
+  getRequirementTransitions,
 } from "@/api/pms/requirement";
 import AuReq from "./components/AuReq";
 import AdCases from "./components/AdCases";
@@ -602,100 +603,58 @@ const data = reactive({
 const { queryParams } = toRefs(data);
 
 function isEditButtonDisabled(row) {
-  // 检查需求是否已关闭
   if (row.status === "closed") {
     return true;
   }
-
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
   return false;
 }
 
 function editButtonContent(row) {
-  // 检查需求是否已关闭
   if (row.status === "closed") {
     return "该需求是已关闭状态，无法进行编辑操作";
   }
-
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return "您不是该需求的负责人，无法进行编辑操作";
-  //   }
-  // }
   return "编辑";
 }
 
 function isReviewButtonDisabled(row) {
-  // 检查需求状态是否为评审中
-  if (row.status !== "reviewing") {
+  // 草稿状态：可提交评审；评审中状态：可执行评审
+  if (row.status !== "draft" && row.status !== "reviewing") {
     return true;
   }
-
-  // 检查当前用户是否属于需求的评审人员
-  // if (user.value) {
-  //   if (!row.reviewers.includes(user.value)) {
-  //     return true;
-  //   }
-  // }
-  return false;
+  if (!row._permittedTargets) return true;
+  if (row.status === "draft") {
+    return !row._permittedTargets.includes("reviewing");
+  }
+  // reviewing 状态下，评审结果的目标节点(activated/draft/closed)至少有一个有权限
+  return !row._permittedTargets.some((t) => ["activated", "draft", "closed"].includes(t));
 }
 
 function reviewButtonContent(row) {
-  // 检查需求状态是否为评审中
-  if (row.status !== "reviewing") {
-    return "该需求不是评审中状态，无法进行评审操作";
+  if (row.status === "draft") {
+    return "提交评审";
   }
-
-  // 检查当前用户是否属于需求的评审人员
-  // if (user.value) {
-  //   if (!row.reviewers.includes(user.value)) {
-  //     return "您不是该需求的评审人员，无法进行评审操作";
-  //   }
-  // }
-  return "评审";
+  if (row.status === "reviewing") {
+    return "评审";
+  }
+  return "该需求不是草稿或评审中状态，无法进行评审操作";
 }
 
 function isChangeButtonDisabled(row) {
-  // 检查需求状态是否为已激活
   if (row.status !== "activated") {
     return true;
   }
-  // if (user.value) {
-  //   // 检查当前用户是否为需求的负责人
-  //   if (row.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  return false;
+  if (!row._permittedTargets) return true;
+  return !row._permittedTargets.includes("reviewing");
 }
 
 function changeButtonContent(row) {
-  // 检查需求状态是否为已激活
   if (row.status !== "activated") {
     return "该需求不是已激活状态，无法进行变更操作";
   }
-  // if (user.value) {
-  //   // 检查当前用户是否为需求的负责人
-  //   if (row.owner !== user.value) {
-  //     return "您不是该需求的负责人，无法进行变更操作";
-  //   }
-  // }
   return "变更";
 }
 
 function isBindingCaseButtonDisabled(row) {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
   return false;
 }
 
@@ -710,50 +669,26 @@ function bindingCaseButtonContent(row) {
 }
 
 function isCloseButtonDisabled(row) {
-  // 检查需求状态是否为已关闭
-  if (row.status === "closed") {
+  // 只有已激活状态才允许关闭（与后端 REQUIREMENT_TRANSITIONS 对齐）
+  if (row.status !== "activated") {
     return true;
   }
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
-  return false;
+  if (!row._permittedTargets) return true;
+  return !row._permittedTargets.includes("closed");
 }
 
 function closeButtonContent(row) {
-  // 检查需求状态是否为已关闭
-  if (row.status === "closed") {
-    return "该需求是已关闭状态";
+  if (row.status !== "activated") {
+    return "该需求不是已激活状态，无法进行关闭操作";
   }
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return "您不是该需求的负责人，无法进行关闭操作";
-  //   }
-  // }
   return "关闭";
 }
 
 function isDeleteButtonDisabled(row) {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return true;
-  //   }
-  // }
   return false;
 }
 
 function deleteButtonContent(row) {
-  // 检查当前用户是否为需求的负责人
-  // if (user.value) {
-  //   if (row.owner !== user.value) {
-  //     return "您不是该需求负责人，无法进行删除操作";
-  //   }
-  // }
   return "删除";
 }
 
@@ -769,6 +704,20 @@ async function getList() {
 
     const userInfo = await useUserStore().getInfo();
     user.value = userInfo.data.user.id;
+
+    // 为每行需求获取 transitions 权限信息
+    const transitionsPromises = requirementList.value.map(async (row) => {
+      try {
+        const res = await getRequirementTransitions(row.id);
+        const transitions = res.data?.transitions || [];
+        row._permittedTargets = transitions
+          .filter((t) => t.has_permission)
+          .map((t) => t.target);
+      } catch {
+        row._permittedTargets = [];
+      }
+    });
+    await Promise.all(transitionsPromises);
   } catch (error) {
     console.error("Error fetching data:", error);
   } finally {
@@ -823,10 +772,11 @@ function handleImport() {
 /** 评审按钮操作 */
 function handleReview(row) {
   id.value = row.id || ids.value;
-  title.value = "需求评审";
-  if (row.status == "reviewing") {
+  if (row.status === "reviewing") {
+    title.value = "需求评审";
     openReReq.value = true;
-  } else {
+  } else if (row.status === "draft") {
+    title.value = "提交评审";
     openRsReq.value = true;
   }
 }
