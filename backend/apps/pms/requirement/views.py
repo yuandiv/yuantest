@@ -94,7 +94,7 @@ class RequirementViewSet(CustomModelViewSet):
             )
             if not transition:
                 return JsonResponse(
-                    code=500,
+                    code=400,
                     msg=f"非法状态转换：{instance.status} → {new_status}",
                 )
             # 校验用户是否拥有对应操作的权限

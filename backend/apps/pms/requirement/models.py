@@ -149,8 +149,9 @@ class Requirement(CoreModel):
                         description=f"版本 #{self.prefix}",
                         operator=self.modifier,
                     )
-            elif self.pk:
-                self._log_status_change(operation="CREATE", operator=self.creator)
+            if original_status is None:
+                if not self.pk:
+                    self._log_status_change(operation="CREATE", operator=self.creator)
         except Exception:
             pass
 
