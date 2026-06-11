@@ -1,163 +1,144 @@
 # -*- coding: utf-8 -*-
 
+import asyncio
 import json
-import time
-import sys
-import os
-import paramiko
-from channels.generic.websocket import WebsocketConsumer
-from io import BytesIO, StringIO
-from threading import Thread
+import asyncssh
+from channels.generic.websocket import AsyncWebsocketConsumer
+from channels.db import database_sync_to_async
 from django.http.request import QueryDict
-from django.conf import settings
 from .models import Host
 
-SSH_LOG_PATH = os.path.join(settings.BASE_DIR, 'logs', 'terminal.log')
 
-
+@database_sync_to_async
 def get_host_info(id):
     instance = Host.objects.filter(id=id).first()
     if not instance:
         return None
     return instance
 
-# 服务器终端websocket 、继承的WebsocketConsumer为同步方法
 
-
-class TerminalConsumer(WebsocketConsumer):
+class TerminalConsumer(AsyncWebsocketConsumer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.ssh_client = None
+        self.conn = None
         self.chan = None
-        self.id = None
-        self.ssh_info = None
+        self._read_task = None
 
-    # websocket建立连接时执行方法
-    def connect(self):
-        # self.scope["query_string"].decode() 获取websocket中传递的参数
-        # print(self.scope["query_string"].decode())
+    async def connect(self):
         params = self.scope["query_string"].decode()
         dict_params = QueryDict(query_string=params, encoding='utf-8')
-        self.id = dict_params.get('id', None)
-        if not self.id:
-            self.close()
-        self.ssh_info = get_host_info(self.id)
-        if not self.ssh_info:
-            self.close()
-        # 接受所有websocket请求,自定义Sec-WebSocket-Protocol头部返回时也要加上
-        self.accept("JWTLYADMIN")
-        self.initssh()
+        host_id = dict_params.get('id', None)
+        if not host_id:
+            await self.close()
+            return
 
-    def get_client(self):
-        paramiko.util.log_to_file(SSH_LOG_PATH)
-        # 创建SSH客户端
-        ssh = paramiko.SSHClient()
-        # SSH客户端Host策略,目的是接受不在本地Known_host文件下的主机。
-        ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-        # SSH客户端开启连接
-        if self.ssh_info.type == 0:
-            ssh.connect(
-                hostname=self.ssh_info.host,
-                port=self.ssh_info.port,
-                username=self.ssh_info.username,
-                password=self.ssh_info.password
-            )
-        else:
-            tmppkey = self.ssh_info.pkey.encode('utf-8')
-            if sys.version_info[0] == 2:
-                p_file = BytesIO(tmppkey)
-            else:
-                p_file = StringIO(tmppkey)
-            pkey = paramiko.RSAKey.from_private_key(p_file)
-            ssh.connect(
-                hostname=self.ssh_info.host,
-                port=self.ssh_info.port,
-                username=self.ssh_info.username,
-                pkey=pkey
-            )
-        return ssh
+        ssh_info = await get_host_info(host_id)
+        if not ssh_info:
+            await self.close()
+            return
 
-    def loop_read(self):
-        while True:
-            data = self.chan.recv(1024)
-            if not data:
-                self.close()
-                break
+        await self.accept("JWTLYADMIN")
+        await self.initssh(ssh_info)
 
-            self.send(bytes_data=data)
-
-    def initssh(self):
-        """
-        建立ssh连接
-        """
-        self.send(bytes_data=b'Connecting ...\r\n')
+    async def initssh(self, ssh_info):
+        """建立异步 SSH 连接"""
+        await self.send(bytes_data=b'Connecting ...\r\n')
         try:
-            self.ssh_client = self.get_client()
-            # 建立交互式shell连接
-            self.chan = self.ssh_client.invoke_shell(term='xterm')
-            self.chan.transport.set_keepalive(30)
-            rv = Thread(target=self.loop_read)
-            rv.start()
+            connect_kwargs = {
+                'host': ssh_info.address,
+                'port': ssh_info.port or 22,
+                'username': ssh_info.username,
+                'known_hosts': None,
+                'keepalive_interval': 30,
+            }
+            if ssh_info.vtype == 0:
+                # 密码认证
+                connect_kwargs['password'] = ssh_info.get_password()
+            else:
+                # 密钥认证
+                pkey_str = ssh_info.pkey
+                if pkey_str:
+                    connect_kwargs['client_keys'] = [pkey_str]
+                pkey_passwd = ssh_info.get_pkey_passwd()
+                if pkey_passwd:
+                    connect_kwargs['passphrase'] = pkey_passwd
 
+            self.conn = await asyncssh.connect(**connect_kwargs)
+            self.chan = await self.conn.create_process(
+                term_type='xterm',
+                term_size=(80, 24),
+            )
+            self._read_task = asyncio.create_task(self._loop_read())
+
+        except asyncssh.DisconnectError as e:
+            await self.send(text_data='Exception: 目标服务器主动拒绝连接 (%s)\r\n' % e)
+            await self.close()
+        except asyncssh.ConnectionLost as e:
+            await self.send(text_data='Exception: 连接丢失 (%s)\r\n' % e)
+            await self.close()
+        except asyncssh.AuthenticationError as e:
+            await self.send(text_data='Exception: 认证失败 (%s)\r\n' % e)
+            await self.close()
+        except asyncssh.KeyImportError as e:
+            await self.send(text_data='Exception: 密钥格式错误 (%s)\r\n' % e)
+            await self.close()
+        except (OSError, asyncssh.ConnectionRefusedError) as e:
+            await self.send(text_data='Exception: 连接被拒绝 (%s)\r\n' % e)
+            await self.close()
         except Exception as e:
-            e = str(e)
-            errors = ""
-            if e.find('Authentication failed') != -1:
-                errors = '认证失败{}'.format(e)
-            elif e.find('Bad authentication type; allowed types') != -1:
-                errors = '认证失败{}'.format(e)
-            elif e.find('Connection reset by peer') != -1:
-                errors = '目标服务器主动拒绝连接'
-            elif e.find('Error reading SSH protocol banner') != -1:
-                errors = '协议头响应超时'
-            elif not e:
-                errors = 'SSH协议握手超时'
-            else:
-                import traceback
-                errorMsg = traceback.format_exc()
-                errors = '未知错误: {}'.format(errorMsg)
-            self.send(text_data='Exception: %s\r\n' % errors)
-            self.close()
+            await self.send(text_data='Exception: %s\r\n' % e)
+            await self.close()
 
-    # websocket断开时执行方法
-    def disconnect(self, close_code):
+    async def _loop_read(self):
+        """异步读取 SSH 输出并发送到 WebSocket"""
         try:
-            if self.chan:
-                self.chan.close()
-            if self.ssh_client:
-                self.ssh_client.close()
-        except:
+            while not self.chan.stdout.at_eof():
+                data = await self.chan.stdout.read(1024)
+                if data:
+                    if isinstance(data, str):
+                        await self.send(bytes_data=data.encode('utf-8'))
+                    else:
+                        await self.send(bytes_data=data)
+        except (asyncssh.ConnectionLost, asyncssh.DisconnectError):
             pass
+        except Exception:
+            pass
+        finally:
+            if self.chan.exit_status is None:
+                await self.close()
 
-    # 从websocket接收到消息时执行函数
-    def receive(self, text_data=None, bytes_data=None):
+    async def disconnect(self, close_code):
+        """清理 SSH 连接和读取任务"""
+        if self._read_task and not self._read_task.done():
+            self._read_task.cancel()
+            try:
+                await self._read_task
+            except asyncio.CancelledError:
+                pass
+        if self.chan:
+            self.chan.close()
+        if self.conn:
+            self.conn.close()
+            await self.conn.wait_closed()
+
+    async def receive(self, text_data=None, bytes_data=None):
+        """接收前端数据，发送到 SSH channel"""
         data = text_data or bytes_data
-        if len(data) > 10:
-            if data.find('"resize":1') != -1:
-                self.resize(data)
-            else:
-                if self.chan:
-                    self.chan.send(data)
-                else:
-                    self.close()
+        if not data:
+            return
+        if len(data) > 10 and '"resize":1' in data:
+            await self.resize(data)
         else:
             if self.chan:
-                self.chan.send(data)
+                self.chan.stdin.write(data)
             else:
-                self.close()
+                await self.close()
 
-    def resize(self, data):
-        '''
-        @name 调整终端大小
-        @param data<dict> 终端尺寸数据
-        {
-            cols: int 列
-            rows: int 行
-        }
-        '''
+    async def resize(self, data):
+        """调整终端大小"""
         try:
             data = json.loads(data)
-            self.chan.resize_pty(width=data['cols'], height=data['rows'])
-        except:
+            self.chan.change_terminal_size(data['cols'], data['rows'])
+        except Exception:
             pass

@@ -67,30 +67,99 @@ $--color-info: #909399;
 
 // CSS变量定义
 :root {
-  /* 亮色模式变量 */
-  --sidebar-bg: #{$menuBg};
-  --sidebar-text: #{$menuText};
-  --menu-hover: #{$menuHover};
-  --menu-active-text: #{$menuActiveText};
-  
+  /* 基础颜色 */
+  --art-color: #ffffff;
+
+  /* 灰度色系（Light 模式） */
+  --art-gray-100: #f9fafb;
+  --art-gray-200: #f2f4f5;
+  --art-gray-300: #e6eaeb;
+  --art-gray-400: #dbdfe1;
+  --art-gray-500: #949eb7;
+  --art-gray-600: #7987a1;
+  --art-gray-700: #4d5875;
+  --art-gray-800: #383853;
+  --art-gray-900: #323251;
+
+  /* 语义化变量 */
+  --art-card-border: rgba(0, 0, 0, 0.07);
+  --default-border: #e2e8ee;
+  --default-border-dashed: #dbdfe9;
+  --default-bg-color: #fafbfc;          /* 页面底色 */
+  --default-box-color: #ffffff;         /* 卡片背景 */
+  --art-hover-color: #f2f4f5;           /* 悬停 */
+  --art-active-color: #f2f4f5;          /* 激活 */
+  --art-el-active-color: #f2f4f5;       /* Element 激活 */
+
+  /* 阴影系统 */
+  --art-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --art-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04);
+  --art-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* 圆角系统 */
+  --art-radius-sm: 6px;
+  --art-radius-md: 8px;
+  --art-radius-lg: 12px;
+  --art-radius-xl: 16px;
+
+  /* 动画时长 */
+  --art-duration-fast: 0.15s;
+  --art-duration-base: 0.2s;
+  --art-duration-slow: 0.3s;
+
+  /* 侧边栏变量（保留旧名，向后兼容，默认亮色：白底+深色文字） */
+  --sidebar-bg: #{$menuLightBg};
+  --sidebar-text: #{$menuLightText};
+  --menu-hover: #{$menuLightHover};
+  --menu-active-text: #{$menuLightActiveText};
+
+  /* 顶栏变量 */
   --navbar-bg: #ffffff;
   --navbar-text: #303133;
   --navbar-hover: rgba(0, 0, 0, 0.04);
-  
-  /* splitpanes default-theme 变量 */
-  --splitpanes-default-bg: #ffffff;
 
+  /* splitpanes 变量 */
+  --splitpanes-default-bg: #ffffff;
 }
 
 // 暗黑模式变量
 html.dark {
-  /* 默认通用 */
+  /* 基础颜色 */
+  --art-color: #000000;
+
+  /* 灰度色系（Dark 模式 - 反转） */
+  --art-gray-100: #110f0f;
+  --art-gray-200: #17171c;
+  --art-gray-300: #393946;
+  --art-gray-400: #505062;
+  --art-gray-500: #73738c;
+  --art-gray-600: #8f8fa3;
+  --art-gray-700: #ababba;
+  --art-gray-800: #c7c7d1;
+  --art-gray-900: #e3e3e8;
+
+  /* Element Plus 变量（暗黑） */
   --el-bg-color: #141414;
   --el-bg-color-overlay: #1d1e1f;
   --el-text-color-primary: #ffffff;
   --el-text-color-regular: #d0d0d0;
   --el-border-color: #434343;
   --el-border-color-light: #434343;
+
+  /* 语义化变量（暗黑） */
+  --art-card-border: rgba(255, 255, 255, 0.07);
+  --default-border: rgba(255, 255, 255, 0.1);
+  --default-border-dashed: #363843;
+  --default-bg-color: #070707;
+  --default-box-color: #161618;
+  --art-hover-color: rgba(255, 255, 255, 0.08);  /* 暗色侧边栏菜单 hover 背景 */
+  --art-active-color: rgba(255, 255, 255, 0.12);
+  --art-el-active-color: #2e2e38;
+
+  /* 阴影系统（暗黑） */
+  --art-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --art-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --art-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
 
   /* 侧边栏 */
   --sidebar-bg: #141414;
@@ -121,7 +190,7 @@ html.dark {
   --blockquote-bg: #1d1e1f;
   --blockquote-border: #303030;
   --blockquote-text: #d0d0d0;
-  
+
   /* Cron 时间表达式 模式变量 */
   --cron-border: #303030;
 
@@ -201,7 +270,7 @@ html.dark {
       background-color: var(--el-bg-color-overlay);
     }
   }
-  
+
   /* 下拉菜单样式覆盖 */
   .el-dropdown-menu__item:not(.is-disabled):focus, .el-dropdown-menu__item:not(.is-disabled):hover{
     background-color: var(--navbar-hover) !important;
@@ -213,7 +282,7 @@ html.dark {
     border-left-color: var(--blockquote-border) !important;
     color: var(--blockquote-text) !important;
   }
-  
+
   /* 时间表达式标题样式覆盖 */
   .popup-result .title {
     background: var(--cron-border);

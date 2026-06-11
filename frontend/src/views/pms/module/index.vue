@@ -316,12 +316,14 @@ import {
   delModule,
 } from "@/api/pms/module";
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 import AuMod from "./components/AuMod";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
 
 const route = useRoute();
+const productStore = useProductStore();
 
 const id = ref(null);
 const ids = ref([]);
@@ -359,7 +361,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: route.query.product,
+    product: productStore.currentProduct?.id || route.query.product,
     name: undefined,
     status: undefined,
     page: 1,
@@ -368,6 +370,16 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 /** 查询列表 */
 function getList() {

@@ -13,3 +13,12 @@ class HostSerializer(CustomModelSerializer):
         model = Host
         fields = "__all__"
         read_only_fields = ["id"]
+
+    def to_representation(self, instance):
+        """返回时对密码字段脱敏"""
+        ret = super().to_representation(instance)
+        if ret.get("password"):
+            ret["password"] = "******"
+        if ret.get("pkey_passwd"):
+            ret["pkey_passwd"] = "******"
+        return ret

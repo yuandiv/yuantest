@@ -34,7 +34,7 @@
             @mouseleave="activeIndex = -1"
           >
             <div class="left">
-              <svg-icon class="menu-icon" :icon-class="item.icon" />
+              <svg-icon v-if="item.icon && item.icon !== '#'" class="menu-icon" :icon-class="item.icon" />
             </div>
             <div class="search-info" @click="change(item)">
               <div class="menu-title">

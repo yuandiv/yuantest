@@ -57,6 +57,13 @@ class HawkeyeJob(CoreModel):
         max_length=256, null=True, blank=True, verbose_name="cron表达式"
     )
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志")
+    alert_config = models.JSONField(
+        null=True,
+        blank=True,
+        default=None,
+        verbose_name="告警配置",
+        help_text='{"channels": ["dingtalk"], "webhook_url": "", "threshold": {}, "recipients": []}',
+    )
 
     def __str__(self) -> str:
         return self.name

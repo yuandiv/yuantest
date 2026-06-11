@@ -1,6 +1,6 @@
 from django_filters.rest_framework import FilterSet
 from django_filters.filters import *
-from .models import *
+from apps.oms.host.models import Host
 
 
 class NodeFilterSet(FilterSet):
@@ -12,5 +12,5 @@ class NodeFilterSet(FilterSet):
     end_time = DateFilter(field_name="create_time", lookup_expr="lt", label="结束日期")
 
     class Meta:
-        model = Node
+        model = Host
         fields = ["name", "address", "status", "start_time", "end_time"]

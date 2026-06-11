@@ -1,5 +1,5 @@
 <template>
-  <svg :class="svgClass" aria-hidden="true">
+  <svg v-if="isIcon" :class="svgClass" aria-hidden="true">
     <use :xlink:href="iconName" :fill="color" />
   </svg>
 </template>
@@ -21,7 +21,9 @@ export default defineComponent({
     },
   },
   setup(props) {
+    const isIcon = computed(() => props.iconClass && props.iconClass !== '#')
     return {
+      isIcon,
       iconName: computed(() => `#icon-${props.iconClass}`),
       svgClass: computed(() => {
         if (props.className) {

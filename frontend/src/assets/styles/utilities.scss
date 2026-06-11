@@ -1,0 +1,59 @@
+// 全局工具类
+// 参考 Art Design Pro 风格，提供统一的布局、动画、边框、圆角、鼠标等工具类
+
+/* ========== 布局工具类 ========== */
+.flex-c  { display: flex; align-items: center; }
+.flex-b  { display: flex; justify-content: space-between; }
+.flex-cc { display: flex; align-items: center; justify-content: center; }
+.flex-cb { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+
+/* ========== 过渡动画 ========== */
+.tad-fast { transition: all var(--art-duration-fast); }
+.tad-200  { transition: all var(--art-duration-base); }
+.tad-300  { transition: all var(--art-duration-slow); }
+
+/* ========== 边框 ========== */
+.border-full-d { border: 1px solid var(--default-border); }
+.border-b-d    { border-bottom: 1px solid var(--default-border); }
+.border-t-d    { border-top: 1px solid var(--default-border); }
+.border-l-d    { border-left: 1px solid var(--default-border); }
+.border-r-d    { border-right: 1px solid var(--default-border); }
+
+/* 卡片边框（更弱） */
+.border-card {
+  border: 1px solid var(--art-card-border);
+}
+
+/* ========== 自定义圆角 ========== */
+.rounded-custom-xs { border-radius: var(--art-radius-sm); }
+.rounded-custom-sm { border-radius: var(--art-radius-md); }
+.rounded-custom-md { border-radius: var(--art-radius-lg); }
+.rounded-custom-lg { border-radius: var(--art-radius-xl); }
+
+/* ========== 阴影 ========== */
+.shadow-custom-sm { box-shadow: var(--art-shadow-sm); }
+.shadow-custom-md { box-shadow: var(--art-shadow-md); }
+.shadow-custom-lg { box-shadow: var(--art-shadow-lg); }
+
+/* ========== 鼠标 ========== */
+.c-p { cursor: pointer; }
+
+/* ========== 背景 ========== */
+.bg-page { background-color: var(--default-bg-color); }
+.bg-box  { background-color: var(--default-box-color); }
+
+/* ========== 文字色（语义灰度） ========== */
+.text-g-100 { color: var(--art-gray-100); }
+.text-g-200 { color: var(--art-gray-200); }
+.text-g-300 { color: var(--art-gray-300); }
+.text-g-400 { color: var(--art-gray-400); }
+.text-g-500 { color: var(--art-gray-500); }
+.text-g-600 { color: var(--art-gray-600); }
+.text-g-700 { color: var(--art-gray-700); }
+.text-g-800 { color: var(--art-gray-800); }
+.text-g-900 { color: var(--art-gray-900); }
+
+/* ========== 背景色（语义灰度） ========== */
+.bg-g-100 { background-color: var(--art-gray-100); }
+.bg-g-200 { background-color: var(--art-gray-200); }

@@ -555,6 +555,7 @@ import BugVerify from "./components/BugVerify";
 import BugResolve from "./components/BugResolve";
 import BugPending from "./components/BugPending";
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 import { listUser } from "@/api/sys/user";
 
 const { proxy } = getCurrentInstance();
@@ -573,6 +574,7 @@ const {
 );
 
 const route = useRoute();
+const productStore = useProductStore();
 
 const id = ref(null);
 const ids = ref([]);
@@ -623,7 +625,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: route.query.product,
+    product: productStore.currentProduct?.id || route.query.product,
     version: route.query.version,
     module: route.query.module,
     name: undefined,
@@ -633,6 +635,16 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 /** 查询列表 */
 function getList() {

@@ -54,15 +54,6 @@
         <el-button
           type="primary"
           plain
-          icon="Suitcase"
-          @click="handleJobPlugins"
-          >插件</el-button
-        >
-      </el-col>
-      <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
           icon="Plus"
           @click="handleAdd"
           v-hasPermi="['tms:job:add']"
@@ -174,24 +165,11 @@
         </template>
       </el-table-column>
       <el-table-column
-        label="任务类型"
-        width="110"
-        align="center"
-        prop="type"
-        :show-overflow-tooltip="true"
-        v-if="columns[2].visible"
-        sortable
-      >
-        <template #default="scope">
-          <y-dict-tag :options="tms_job_type" :value="scope.row.type" />
-        </template>
-      </el-table-column>
-      <el-table-column
         label="执行状态"
         width="110"
         align="center"
         prop="status"
-        v-if="columns[3].visible"
+        v-if="columns[2].visible"
         sortable
       >
         <template #default="scope">
@@ -202,7 +180,7 @@
         label="执行进度"
         width="250"
         align="center"
-        v-if="columns[4].visible"
+        v-if="columns[3].visible"
         sortable
       >
         <template #default="scope">
@@ -238,7 +216,7 @@
         align="center"
         prop="finished"
         width="180"
-        v-if="columns[7].visible"
+        v-if="columns[6].visible"
         sortable
       >
         <template #default="scope">
@@ -302,11 +280,7 @@
             >
             </el-button>
           </el-tooltip>
-          <el-tooltip
-            v-if="scope.row.type === '1'"
-            content="日志"
-            placement="top"
-          >
+          <el-tooltip content="日志" placement="top">
             <el-button
               link
               type="primary"
@@ -355,7 +329,6 @@
     <statistic
       title="统计信息"
       :id="id"
-      :level="level"
       v-model="openStatistic"
       @close="openStatistic = false"
     >
@@ -386,6 +359,7 @@
 <script setup name="JobManager">
 import useUserStore from "@/store/modules/user";
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 import {
   getJob,
   addJob,
@@ -400,10 +374,10 @@ import Statistic from "./components/Statistic";
 
 const router = useRouter();
 const route = useRoute();
+const productStore = useProductStore();
 const { proxy } = getCurrentInstance();
-const { tms_job_status, tms_job_type } = proxy.useDict(
-  "tms_job_status",
-  "tms_job_type"
+const { tms_job_status } = proxy.useDict(
+  "tms_job_status"
 );
 
 const id = ref(null);
@@ -413,7 +387,6 @@ const open = ref(false);
 const openLog = ref(false);
 const title = ref("");
 const total = ref(0);
-const level = ref("0");
 const loading = ref(true);
 const showSearch = ref(false);
 const single = ref(true);
@@ -427,17 +400,17 @@ const openStatistic = ref(false);
 const columns = ref([
   { key: 0, label: `任务编号`, visible: false },
   { key: 1, label: `任务名称`, visible: true },
-  { key: 2, label: `任务类型`, visible: true },
-  { key: 3, label: `执行状态`, visible: true },
-  { key: 4, label: `执行进度`, visible: true },
-  { key: 5, label: `创建时间`, visible: true },
-  { key: 6, label: `开始时间`, visible: true },
-  { key: 7, label: `结束时间`, visible: true },
+  { key: 2, label: `执行状态`, visible: true },
+  { key: 3, label: `执行进度`, visible: true },
+  { key: 4, label: `创建时间`, visible: true },
+  { key: 5, label: `开始时间`, visible: true },
+  { key: 6, label: `结束时间`, visible: true },
 ]);
 
 const data = reactive({
   form: {},
   queryParams: {
+    product: productStore.currentProduct?.id,
     job: route.query.job,
     status: undefined,
     page: 1,
@@ -446,6 +419,16 @@ const data = reactive({
 });
 
 const { queryParams, form } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 /** 查询执行日志列表 */
 function getList() {
@@ -493,13 +476,6 @@ function handleUpdate(row) {
   operate.value = "update";
   open.value = true;
   title.value = "修改任务";
-}
-
-/** 任务插件列表查询 */
-function handleJobPlugins() {
-  router.push({
-    path: "/tms/job-plugin/index",
-  });
 }
 
 /** 开始执行*/
@@ -560,7 +536,6 @@ async function handleDelete(row) {
 function handleStatistical(row) {
   id.value = row.job_execution;
   openStatistic.value = true;
-  level.value = row.level;
 }
 
 /** 任务日志列表查询 */

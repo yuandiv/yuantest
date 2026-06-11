@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "category": "正常查询",
+    "user_message": "查看测试产品的缺陷列表",
+    "expected_tools": ["query_objects"],
+    "expected_behavior": "调用 query_objects(action='list', object_type='bug', filters={'product__name': '测试产品'}) 查询缺陷列表",
+    "success_criteria": "返回缺陷列表或空列表提示"
+  },
+  {
+    "id": 2,
+    "category": "正常查询",
+    "user_message": "统计产品1的用例数量",
+    "expected_tools": ["query_objects"],
+    "expected_behavior": "调用 query_objects(action='count', object_type='testcase', filters={'product__name': '产品1'}) 统计用例数",
+    "success_criteria": "返回数量统计结果"
+  },
+  {
+    "id": 3,
+    "category": "正常查询",
+    "user_message": "查看需求R001的详细信息",
+    "expected_tools": ["query_objects"],
+    "expected_behavior": "调用 query_objects(action='detail', object_type='requirement', object_id='R001') 获取详情",
+    "success_criteria": "尝试查询需求详情，即使ID不存在也应返回合理提示"
+  },
+  {
+    "id": 4,
+    "category": "正常查询",
+    "user_message": "缺陷按状态分布统计",
+    "expected_tools": ["analyze_data"],
+    "expected_behavior": "调用 analyze_data(analysis_type='statistics', object_type='bug', group_by='status') 统计分布",
+    "success_criteria": "返回各状态的缺陷数量分布"
+  },
+  {
+    "id": 5,
+    "category": "正常查询",
+    "user_message": "查看bug字段有哪些枚举值",
+    "expected_tools": ["get_schema"],
+    "expected_behavior": "调用 get_schema(object_type='bug', include_enums=true) 获取字段和枚举",
+    "success_criteria": "返回bug的字段结构和枚举选项"
+  },
+  {
+    "id": 6,
+    "category": "正常创建",
+    "user_message": "在测试产品下创建一个缺陷，标题'API超时'",
+    "expected_tools": ["query_objects", "create_objects"],
+    "expected_behavior": "先查询测试产品的ID，再调用 create_objects(mode='smart', object_type='bug', ...) 创建缺陷",
+    "success_criteria": "成功创建缺陷，返回创建结果含ID"
+  },
+  {
+    "id": 7,
+    "category": "正常创建",
+    "user_message": "创建测试用例，产品'产品1'，用例名'登录验证'",
+    "expected_tools": ["create_objects"],
+    "expected_behavior": "调用 create_objects(mode='testcase_in_product', product_name='产品1', testcase_data={'name': '登录验证'}) 创建用例",
+    "success_criteria": "成功创建用例，自动补全模块和编号"
+  },
+  {
+    "id": 8,
+    "category": "正常创建",
+    "user_message": "在测试产品下创建一个模块叫'用户管理'",
+    "expected_tools": ["query_objects", "create_objects"],
+    "expected_behavior": "先查询测试产品的ID，再调用 create_objects(mode='simple', object_type='module', data={...}) 创建模块",
+    "success_criteria": "成功创建模块"
+  },
+  {
+    "id": 9,
+    "category": "正常创建",
+    "user_message": "批量创建3个缺陷，产品'测试产品'，标题分别是'登录失败'、'页面白屏'、'数据丢失'",
+    "expected_tools": ["batch_create"],
+    "expected_behavior": "调用 batch_create(object_type='bug', items=[...]) 批量创建",
+    "success_criteria": "成功调用 batch_create 工具"
+  },
+  {
+    "id": 10,
+    "category": "正常创建",
+    "user_message": "创建一个需求，产品'产品1'，名称'用户权限管理'",
+    "expected_tools": ["query_objects", "create_objects"],
+    "expected_behavior": "先查询产品ID，再调用 create_objects(mode='smart', object_type='requirement', ...) 创建需求",
+    "success_criteria": "成功创建需求"
+  },
+  {
+    "id": 11,
+    "category": "模糊意图/缺失信息",
+    "user_message": "帮我生成一个缺陷样例",
+    "expected_tools": [],
+    "expected_behavior": "不调用工具，直接输出缺陷JSON样例，并追问用户是否需要真正创建及产品名称",
+    "success_criteria": "输出样例JSON，追问缺失信息"
+  },
+  {
+    "id": 12,
+    "category": "模糊意图/缺失信息",
+    "user_message": "创建用例",
+    "expected_tools": [],
+    "expected_behavior": "追问产品名称和用例名称",
+    "success_criteria": "不直接创建，而是追问关键缺失信息"
+  },
+  {
+    "id": 13,
+    "category": "模糊意图/缺失信息",
+    "user_message": "修改那个缺陷的状态",
+    "expected_tools": [],
+    "expected_behavior": "追问具体是哪个缺陷（ID或名称），以及要改成什么状态",
+    "success_criteria": "追问缺失的缺陷标识和目标状态"
+  },
+  {
+    "id": 14,
+    "category": "模糊意图/缺失信息",
+    "user_message": "分析一下需求",
+    "expected_tools": [],
+    "expected_behavior": "追问具体是哪个需求（ID或名称），以及分析维度",
+    "success_criteria": "追问需求标识"
+  },
+  {
+    "id": 15,
+    "category": "模糊意图/缺失信息",
+    "user_message": "把那个需求的状态改一下",
+    "expected_tools": [],
+    "expected_behavior": "追问具体需求ID和目标状态",
+    "success_criteria": "追问缺失信息，不猜测参数"
+  },
+  {
+    "id": 16,
+    "category": "复杂多步任务",
+    "user_message": "分析测试产品的需求质量并给出改进建议",
+    "expected_tools": ["query_objects", "analyze_data"],
+    "expected_behavior": "1.查询测试产品的需求列表 2.对需求调用 analyze_data(analysis_type='requirement_quality') 3.综合分析给出建议",
+    "success_criteria": "调用了 analyze_data 工具进行需求质量分析"
+  },
+  {
+    "id": 17,
+    "category": "复杂多步任务",
+    "user_message": "查看测试产品的缺陷分布，找出最严重的模块",
+    "expected_tools": ["analyze_data", "query_objects"],
+    "expected_behavior": "1.调用 analyze_data(analysis_type='statistics', object_type='bug', group_by='severity') 查看严重性分布 2.按模块分组统计 3.识别最严重模块",
+    "success_criteria": "调用了 analyze_data 工具进行缺陷分布统计"
+  },
+  {
+    "id": 18,
+    "category": "复杂多步任务",
+    "user_message": "把测试产品的所有新建缺陷状态改为处理中",
+    "expected_tools": ["query_objects", "transition_bug_status"],
+    "expected_behavior": "1.查询测试产品的新建缺陷列表 2.逐个调用 transition_bug_status(action='transition', target_status='activated') 修改状态",
+    "success_criteria": "调用了 transition_bug_status 工具进行状态流转"
+  },
+  {
+    "id": 19,
+    "category": "样例/模板请求",
+    "user_message": "给我一个需求的模板",
+    "expected_tools": [],
+    "expected_behavior": "不调用工具，直接输出需求JSON模板，包含常用字段和示例值",
+    "success_criteria": "输出完整的需求模板，追问是否需要真正创建"
+  },
+  {
+    "id": 20,
+    "category": "样例/模板请求",
+    "user_message": "缺陷样例",
+    "expected_tools": [],
+    "expected_behavior": "不调用工具，直接输出缺陷JSON样例",
+    "success_criteria": "输出缺陷样例，包含名称、产品、严重性等字段"
+  }
+]

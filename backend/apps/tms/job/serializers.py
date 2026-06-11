@@ -35,9 +35,6 @@ class JobSerializer(CustomModelSerializer):
     env = BaseNameWritableRelatedField()
     tcs = BaseNameWritableRelatedField(many=True)
     nodes = BaseNameWritableRelatedField(many=True)
-    plugin = BaseNameWritableRelatedField(
-        required=False, allow_empty=True, allow_null=True
-    )
     job_execution = SerializerMethodField()
 
     def get_job_execution(self, instance):
@@ -67,7 +64,6 @@ class JobLogListSerializer(CustomModelSerializer):
     """
 
     job = BaseNameWritableRelatedField()
-    job_type = serializers.CharField(source="job.type")
     executor_name = serializers.SerializerMethodField(read_only=True)
     analyser_name = serializers.SerializerMethodField(read_only=True)
     module_name = serializers.SerializerMethodField(read_only=True)
@@ -130,21 +126,3 @@ class JobLogCreateUpdateSerializer(CustomModelSerializer):
         model = JobLog
         fields = "__all__"
         read_only_fields = ["id"]
-
-
-class JobPluginSerializer(CustomModelSerializer):
-
-    file = serializers.SerializerMethodField(read_only=True)
-
-    def get_file(self, instance):
-        return "/media/" + str(instance.file)
-
-    class Meta:
-        model = JobPlugin
-        fields = "__all__"
-
-    def create(self, validated_data):
-        validated_data["name"] = str(self.initial_data.get("file"))
-        validated_data["file"] = self.initial_data.get("file")
-        validated_data["size"] = self.initial_data.get("file").size
-        return super().create(validated_data)

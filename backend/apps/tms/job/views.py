@@ -3,15 +3,12 @@
 from rest_framework.decorators import action
 from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
-from django.http import FileResponse
 from apps.tms.models import Job, JobExecution, JobLog
 from apps.tms.job.serializers import *
 from apps.tms.job.filters import *
 from apps.tms.job.utils.results import *
 from apps.tms.job.resources import *
 from apps.tms import tasks
-from pathlib import Path
-from application.settings import BASE_DIR
 
 
 class JobViewSet(CustomModelViewSet):
@@ -66,18 +63,6 @@ class JobViewSet(CustomModelViewSet):
         try:
             for data in request.data:
                 tasks.stop(data)
-            return JsonResponse(msg="停止成功")
-        except Exception as ex:
-            return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
-
-    @action(detail=False, methods=["PUT"])
-    def stop_no_wait(self, request, *args, **kwargs):
-        """
-        停止执行任务
-        """
-        try:
-            for data in request.data:
-                tasks.stop_no_wait(data)
             return JsonResponse(msg="停止成功")
         except Exception as ex:
             return JsonResponse(code=500, msg=f"停止失败：{str(ex)}")
@@ -316,25 +301,3 @@ class JobLogViewSet(CustomModelViewSet):
     update_serializer_class = JobLogCreateUpdateSerializer
     filterset_class = JobLogFilterSet
     export_resources = JobLogResources
-
-
-class JobPluginViewSet(CustomModelViewSet):
-    """
-    任务插件接口
-    list:查询
-    create:新增
-    update:修改
-    retrieve:单例
-    destroy:删除
-    """
-
-    queryset = JobPlugin.objects.all()
-    serializer_class = JobPluginSerializer
-    permission_classes = []
-
-    @action(detail=False, methods=["POST"])
-    def download(self, request, pk=None, *args, **kwargs):
-        file_name = request.data.get("file")
-        file_path = BASE_DIR.joinpath(Path(file_name).relative_to("/"))
-        response = FileResponse(open(file_path, "rb"))
-        return response

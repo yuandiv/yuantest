@@ -117,6 +117,26 @@
         </el-button>
       </el-col>
       <el-col :span="1.5">
+        <el-button
+          type="primary"
+          plain
+          icon="MagicStick"
+          @click="openSmartImport = true"
+          v-hasPermi="['pms:requirement:import']"
+          >智能导入
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
+        <el-button
+          type="success"
+          plain
+          icon="DataAnalysis"
+          :disabled="multiple"
+          @click="openSmartAnalysis = true"
+          >智能分析
+        </el-button>
+      </el-col>
+      <el-col :span="1.5">
         <y-export
           :url="'pms/requirement/export/'"
           :ids="ids"
@@ -504,11 +524,18 @@
 
     <!-- 导入对话框-->
     <y-import :upload="upload" @submited="submited" />
+
+    <!-- 智能导入对话框 -->
+    <smart-import v-model="openSmartImport" :product-id="queryParams.product" @success="getList" />
+
+    <!-- 智能分析对话框 -->
+    <smart-analysis v-model="openSmartAnalysis" :requirement-ids="ids" :product-id="queryParams.product" @success="getList" />
   </div>
 </template>
 
 <script setup name="ReqList">
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 import { treeselect as selectModule } from "@/api/pms/module";
 import {
   listRequirement,
@@ -523,6 +550,8 @@ import AdCases from "./components/AdCases";
 import ReqClose from "./components/ReqClose";
 import ReqReview from "./components/ReqReview";
 import ReviewerSelect from "./components/ReviewerSelect";
+import SmartImport from "./components/SmartImport";
+import SmartAnalysis from "./components/SmartAnalysis";
 import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
@@ -543,6 +572,7 @@ const {
 );
 
 const route = useRoute();
+const productStore = useProductStore();
 
 const id = ref(null);
 const ids = ref([]);
@@ -558,6 +588,8 @@ const openReReq = ref(false);
 const openRsReq = ref(false);
 const openClReq = ref(false);
 const openAdCases = ref(false);
+const openSmartImport = ref(false);
+const openSmartAnalysis = ref(false);
 const showSearch = ref(false);
 const requirementList = ref([]);
 
@@ -593,7 +625,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: route.query.product,
+    product: productStore.currentProduct?.id || route.query.product,
     module: route.query.module,
     page: 1,
     limit: 10,
@@ -601,6 +633,16 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 function isEditButtonDisabled(row) {
   if (row.status === "closed") {

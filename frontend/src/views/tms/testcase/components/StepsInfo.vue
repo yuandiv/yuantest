@@ -1,6 +1,6 @@
 <template>
   <el-table
-    :data="props.form.steps"
+    :data="props.form.steps || []"
     border
     style="width: 100%"
     @row-dblclick="handleUpdateStep"
@@ -38,10 +38,8 @@ const props = defineProps({
 
 /** 步骤详细对话框事件 */
 function handleUpdateStep(row) {
-  if (props.form.type === "2") {
-    step.value = row;
-    open.value = true;
-    title.value = "步骤：" + row.step;
-  }
+  step.value = row;
+  open.value = true;
+  title.value = "步骤：" + row.step;
 }
 </script>

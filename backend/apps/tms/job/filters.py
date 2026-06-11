@@ -15,10 +15,7 @@ class JobFilterSet(FilterSet):
         fields = [
             "name",
             "product",
-            "type",
-            "policy",
             "env",
-            "level",
             "testplan",
             "owner",
             "creator",

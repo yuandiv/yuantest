@@ -99,7 +99,7 @@ watch(() => props.initialMode,  (newVal) => {
  
 onMounted(() => {
   loading.value  = true;
-  valueHtml.value  = props.modelValue; 
+  valueHtml.value  = props.modelValue ?? ""; 
   nextTick(() => {
     loading.value  = false;
   });

@@ -33,6 +33,8 @@ const timedChartData = ref([]);
 
 const data = reactive({
   form: {
+    total_counts: { requirement: 0, module: 0, version: 0, job: 0, testcase: 0, bug: 0 },
+    timed_counts: {},
     reqs_status: [],
     cases_status: [],
     bugs_status: [],

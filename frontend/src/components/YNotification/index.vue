@@ -217,14 +217,14 @@ onMounted(async () => {
   // WebSocket 消息处理
   websocketService.addMessageHandler((data) => {
     if (data.event === "new_notification") {
-      notifications.value.unshift(data.notification);
+      notifications.value.unshift(data.data);
       pagination.value.total += 1;
 
       // 如果当前弹出层未打开，显示桌面通知
       if (!popoverVisible.value && Notification.permission === "granted") {
-        new Notification(data.notification.title, {
-          body: data.notification.content,
-          icon: data.notification.avatar,
+        new Notification(data.data.title, {
+          body: data.data.content,
+          icon: data.data.avatar,
         });
       }
     }

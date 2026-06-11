@@ -54,7 +54,7 @@ export function delHawkeye(id) {
 // 清空鹰眼监控信息
 export function cleanHawkeye() {
   return request({
-    url: '/sys/hawkeye/clean/',
+    url: '/oms/hawkeye/clean/',
     method: 'delete'
   })
 }

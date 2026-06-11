@@ -16,9 +16,12 @@
           :class="{ 'submenu-title-noDropdown': !isNest }"
         >
           <svg-icon
-            :icon-class="
-              onlyOneChild.meta.icon || (item.meta && item.meta.icon)
-            "
+            v-if="onlyOneChild.meta.icon && onlyOneChild.meta.icon !== '#'"
+            :icon-class="onlyOneChild.meta.icon"
+          />
+          <svg-icon
+            v-else-if="item.meta && item.meta.icon && item.meta.icon !== '#'"
+            :icon-class="item.meta.icon"
           />
           <template #title
             ><span
@@ -38,7 +41,7 @@
       teleported
     >
       <template v-if="item.meta" #title>
-        <svg-icon :icon-class="item.meta && item.meta.icon" />
+        <svg-icon v-if="item.meta.icon && item.meta.icon !== '#'" :icon-class="item.meta.icon" />
         <span class="menu-title" :title="hasTitle(item.meta.title)">{{
           item.meta.title
         }}</span>

@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+
+from rest_framework import routers
+from django.urls import path
+from .views import (
+    AiChatView, AiConversationViewSet, AiTestConnectionView,
+    GenerateScriptView, AiAgentListView, AiTestPlanView,
+    AiBugAnalysisView, AiMCPConfigViewSet, AiAgentConfigViewSet,
+    AiRequirementImportView, AiRequirementAnalysisView,
+    AiMCPStatusView, AiMCPPresetView, AiSkillConfigViewSet,
+    QualityStandardView, GenerateDesignView, GenerateCasesView,
+    EvaluateCasesView,
+)
+
+router = routers.SimpleRouter()
+router.register(r'conversations', AiConversationViewSet, basename='ai-conversation')
+router.register(r'mcp_configs', AiMCPConfigViewSet, basename='ai-mcp-config')
+router.register(r'agent_configs', AiAgentConfigViewSet, basename='ai-agent-config')
+router.register(r'skill_configs', AiSkillConfigViewSet, basename='ai-skill-config')
+
+urlpatterns = [
+    path('chat/', AiChatView.as_view(), name='ai-chat'),
+    path('test_connection/', AiTestConnectionView.as_view(), name='ai-test-connection'),
+    path('generate_script/', GenerateScriptView.as_view(), name='ai-generate-script'),
+    path('agents/', AiAgentListView.as_view(), name='ai-agent-list'),
+    path('test_plan/', AiTestPlanView.as_view(), name='ai-test-plan'),
+    path('bug_analysis/', AiBugAnalysisView.as_view(), name='ai-bug-analysis'),
+    path('requirement_import/', AiRequirementImportView.as_view(), name='ai-requirement-import'),
+    path('requirement_analysis/', AiRequirementAnalysisView.as_view(), name='ai-requirement-analysis'),
+    path('mcp_status/', AiMCPStatusView.as_view(), name='ai-mcp-status'),
+    path('mcp_presets/', AiMCPPresetView.as_view(), name='ai-mcp-presets'),
+    path('mcp_configs/import_json/', AiMCPConfigViewSet.as_view({'post': 'import_json'}), name='ai-mcp-import-json'),
+    path('quality-standard/', QualityStandardView.as_view(), name='ai-quality-standard'),
+    path('generate-design/', GenerateDesignView.as_view(), name='ai-generate-design'),
+    path('generate-cases/', GenerateCasesView.as_view(), name='ai-generate-cases'),
+    path('evaluate-cases/', EvaluateCasesView.as_view(), name='ai-evaluate-cases'),
+]
+urlpatterns += router.urls

@@ -1,3 +1,4 @@
+import json
 import os
 from git.repo import Repo
 from git.repo.fun import is_git_dir
@@ -53,7 +54,7 @@ class GitRepository(object):
                                        max_count=50,
                                        date='format:%Y-%m-%d %H:%M')
         log_list = commit_log.split("\n")
-        return [eval(item) for item in log_list]
+        return [json.loads(item) for item in log_list]
 
     def tags(self):
         """
@@ -95,10 +96,38 @@ class GitRepository(object):
         """
         self.repo.git.checkout(tag)
 
-# if __name__ == '__main__':
-# local_path = os.path.join('codes', 't1')
-# repo = GitRepository(local_path, remote_path)
-# branch_list = repo.branches()
-# print(branch_list)
-# repo.change_to_branch('dev')
-# repo.pull()
+    def commit_and_push(self, message, branch=None):
+        """提交并推送"""
+        self.repo.git.add(A=True)
+        self.repo.index.commit(message)
+        if branch:
+            self.repo.git.push("origin", branch)
+        else:
+            self.repo.git.push()
+
+    def diff(self, commit1, commit2=None):
+        """获取差异"""
+        if commit2:
+            return self.repo.git.diff(commit1, commit2)
+        return self.repo.git.diff(commit1)
+
+    def log(self, max_count=20):
+        """获取提交日志"""
+        return self.commits()[:max_count]
+
+    def revert(self, commit_hash):
+        """回滚到指定 commit"""
+        self.repo.git.revert(commit_hash, no_commit=True)
+        self.repo.index.commit(f"Revert to {commit_hash}")
+
+    def get_current_commit(self):
+        """获取当前 commit hash"""
+        return self.repo.head.commit.hexsha
+
+    def create_branch(self, branch_name):
+        """创建新分支"""
+        self.repo.git.checkout("-b", branch_name)
+
+    def create_tag(self, tag_name, message=""):
+        """创建 tag"""
+        self.repo.create_tag(tag_name, message=message)

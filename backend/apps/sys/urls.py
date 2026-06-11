@@ -20,5 +20,6 @@ urlpatterns = [
     path("whitelist/", include("apps.sys.whitelist.urls")),
     path("loginlog/", include("apps.sys.loginlog.urls")),
     path("operlog/", include("apps.sys.operlog.urls")),
+    path("", include("apps.sys.dashboard.urls")),
 ]
 urlpatterns += router.urls

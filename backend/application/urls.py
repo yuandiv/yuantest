@@ -66,7 +66,6 @@ urlpatterns = [
     path("sys/", include("apps.sys.urls")),
     path("pms/", include("apps.pms.urls")),
     path("tms/", include("apps.tms.urls")),
-    path("rms/", include("apps.rms.urls")),
     path("oms/", include("apps.oms.urls")),
     path("dms/", include("apps.dms.urls")),
     path("tools/", include("apps.tools.urls")),

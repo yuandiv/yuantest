@@ -7,5 +7,7 @@ router = routers.SimpleRouter()
 
 urlpatterns = [
     path("general/", include("apps.tools.general.urls")),
+    path("ai/", include("apps.tools.ai.urls")),
+    path("knowledge/", include("apps.tools.knowledge.urls")),
 ]
 urlpatterns += router.urls

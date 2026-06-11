@@ -13,4 +13,4 @@ class HostFilterSet(FilterSet):
 
     class Meta:
         model = Host
-        fields = ["name", "address", "status", "start_time", "end_time"]
+        fields = ["name", "address", "status", "category", "start_time", "end_time"]

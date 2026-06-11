@@ -39,3 +39,11 @@ DEBUG = True  # 线上环境请设置为True
 ALLOWED_HOSTS = ["*"]
 LOGIN_NO_CAPTCHA_AUTH = True  # 登录接口 /api/token/ 是否需要验证码认证，用于测试，正式环境建议取消
 ENABLE_LOGIN_ANALYSIS_LOG = True  # 启动登录详细概略获取(通过调用api获取ip详细地址)
+
+# ================================================= #
+# ************** AI Agent 环境配置  ************** #
+# ================================================= #
+# API 基地址（供 AI Agent 引用，避免幻觉）
+API_BASE_URL = "http://localhost:8000"
+# 前端页面地址
+FRONTEND_BASE_URL = "http://localhost"

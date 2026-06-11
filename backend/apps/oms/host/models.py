@@ -4,6 +4,7 @@ from django.db import models, transaction
 from core.models import CoreModel, table_prefix
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from apps.sys.dict.models import DictData
+from utils.crypto import encrypt_credential, decrypt_credential
 
 """测试主机对象"""
 
@@ -12,6 +13,10 @@ class Host(CoreModel):
     TYPE_CHOICES = (
         (0, "密码验证"),
         (1, "私钥验证"),
+    )
+    CATEGORY_CHOICES = (
+        ("dut", "被测设备"),
+        ("executor", "执行机"),
     )
     name = models.CharField(max_length=128, verbose_name="主机名称")
     number = models.CharField(
@@ -23,16 +28,19 @@ class Host(CoreModel):
         null=True, blank=True, max_length=128, verbose_name="用户名"
     )
     password = models.CharField(
-        null=True, blank=True, max_length=128, verbose_name="密码"
+        null=True, blank=True, max_length=512, verbose_name="密码"
     )
     os = models.CharField(max_length=200, verbose_name="操作系统")
     enable = models.CharField(default="0", max_length=50, verbose_name="是否启用")
     type = models.CharField(max_length=50, default="0", verbose_name="主机类型")
+    category = models.CharField(
+        max_length=20, choices=CATEGORY_CHOICES, default="dut", verbose_name="设备类别"
+    )
     pkey = models.CharField(null=True, blank=True, max_length=255, verbose_name="私钥")
     pkey_passwd = models.CharField(
         null=True,
         blank=True,
-        max_length=255,
+        max_length=512,
         verbose_name="私钥密码",
     )
     vtype = models.SmallIntegerField(
@@ -41,6 +49,23 @@ class Host(CoreModel):
 
     def __str__(self) -> str:
         return "%s(%s)" % (self.name, self.address)
+
+    def get_password(self):
+        """获取解密后的密码"""
+        return decrypt_credential(self.password)
+
+    def get_pkey_passwd(self):
+        """获取解密后的私钥密码"""
+        return decrypt_credential(self.pkey_passwd)
+
+    def save(self, *args, **kwargs):
+        """保存时自动加密密码字段"""
+        # 仅在密码未被加密时才加密（Fernet 密文以 gAAAA 开头）
+        if self.password and not self.password.startswith("gAAAA"):
+            self.password = encrypt_credential(self.password)
+        if self.pkey_passwd and not self.pkey_passwd.startswith("gAAAA"):
+            self.pkey_passwd = encrypt_credential(self.pkey_passwd)
+        super().save(*args, **kwargs)
 
     class Meta:
         db_table = table_prefix + "oms_host"

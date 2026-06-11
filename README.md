@@ -263,4 +263,4 @@ pip-review --local --interactive
 
 ## 📄 许可证
 
-本项目采用MIT许可证 - 详情请查看LICENSE文件
+本项目采用GPL-3.0许可证 - 详情请查看LICENSE文件

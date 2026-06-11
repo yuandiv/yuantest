@@ -5,7 +5,6 @@ from apps.tms.job.views import *
 
 router = routers.SimpleRouter()
 router.register(r"log", JobLogViewSet)
-router.register(r"plugin", JobPluginViewSet)
 router.register(r"execution", JobExecutionViewSet)
 router.register(r"", JobViewSet)
 

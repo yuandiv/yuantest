@@ -77,7 +77,6 @@ INSTALLED_APPS = [
     "apps.sys",
     "apps.pms",
     "apps.tms",
-    "apps.rms",
     "apps.oms",
     "apps.dms",
     "apps.tools",
@@ -85,7 +84,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     # 跨域中间件
     "corsheaders.middleware.CorsMiddleware",

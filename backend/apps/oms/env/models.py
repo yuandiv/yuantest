@@ -20,6 +20,13 @@ class Env(CoreModel):
         db_constraint=False,
         verbose_name="主机名称",
     )
+    nodes = models.ManyToManyField(
+        blank=True,
+        to="oms.Host",
+        related_name="node_env_set",
+        db_constraint=False,
+        verbose_name="执行节点",
+    )
 
     @property
     def enabled_hosts(self):
@@ -32,7 +39,7 @@ class Env(CoreModel):
             if host.enable == "0":
                 enabled_hosts.append(
                     {
-                        "ip": host.ip,
+                        "ip": host.address,
                         "os": host.os,
                         "type": host.type,
                         "username": host.username,

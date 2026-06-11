@@ -306,9 +306,11 @@ import {
 } from "@/api/tms/testplan";
 import AuPlan from "./components/AuPlan";
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 
 const { proxy } = getCurrentInstance();
 const { sys_enable_disable } = proxy.useDict("sys_enable_disable");
+const productStore = useProductStore();
 
 const id = ref(null);
 const ids = ref([]);
@@ -348,7 +350,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: undefined,
+    product: productStore.currentProduct?.id,
     version: undefined,
     module: undefined,
     name: undefined,
@@ -358,6 +360,16 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 /** 查询列表 */
 function getList() {

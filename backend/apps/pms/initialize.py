@@ -577,6 +577,21 @@ class Init(Initialize):
                 "id": uuid.uuid4(),
                 "type": "pms_req_status",
                 "sort": 4,
+                "label": "已变更",
+                "value": "changed",
+                "tagType": "warning",
+                "tagClass": "",
+                "remark": "已变更",
+            },
+            {
+                "dept_belong_id": self.dept_belong_id,
+                "update_time": datetime.now(),
+                "create_time": datetime.now(),
+                "creator_id": self.creator_id,
+                "default": True,
+                "id": uuid.uuid4(),
+                "type": "pms_req_status",
+                "sort": 4,
                 "label": "已关闭",
                 "value": "closed",
                 "tagType": "info",
@@ -772,7 +787,9 @@ class Init(Initialize):
         初始化菜单表-产品管理
         """
         pms = uuid.uuid4()
+
         pms_product = uuid.uuid4()
+        pms_product_info = uuid.uuid4()
         pms_module = uuid.uuid4()
         pms_version = uuid.uuid4()
         pms_requirement = uuid.uuid4()
@@ -800,13 +817,14 @@ class Init(Initialize):
                 "create_time": datetime.now(),
                 "creator_id": self.creator_id,
                 "id": pms_product,
-                "name": "产品信息",
+                "name": "产品列表",
                 "type": "C",
                 "icon": "product",
                 "path": "product",
                 "component": "pms/product/index",
                 "perms": "pms:product:list",
                 "parent_id": pms,
+                "visible": "1",
                 "sort": 1,
             },
             {

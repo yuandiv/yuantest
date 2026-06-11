@@ -6,6 +6,7 @@ from .views import *
 
 router = routers.SimpleRouter()
 router.register(r'', OnlineDocumentViewSet)
+router.register(r'folders', DocumentFolderViewSet)
 
 urlpatterns = [
 ]

@@ -20,6 +20,7 @@
       </div>
       <app-main />
       <settings ref="settingRef" />
+      <y-ai-assistant />
     </div>
   </div>
 </template>

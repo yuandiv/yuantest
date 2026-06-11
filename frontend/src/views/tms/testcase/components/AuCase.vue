@@ -134,8 +134,6 @@
             >
               <steps
                 :loading="loading"
-                :type="form.type"
-                :module="form.module"
                 :steps="form.steps"
               />
             </el-form-item>
@@ -252,8 +250,6 @@ const data = reactive({
   form: {},
   queryParams: {
     product: undefined,
-    protocol: undefined,
-    packet: undefined,
     nopaginate: true,
   },
   rules: {
@@ -316,9 +312,7 @@ function open() {
           JSON.stringify(form.value.params) == "{}"
             ? undefined
             : form.value.params;
-        queryParams.value.product = form.value.product.value;
-        queryParams.value.protocol = form.value.protocol;
-        queryParams.value.packet = form.value.packet;
+        queryParams.value.product = form.value.product?.value;
         loading.value = false;
       });
       break;

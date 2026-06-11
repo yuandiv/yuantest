@@ -5,12 +5,12 @@ export default {
   title: import.meta.env.VITE_APP_TITLE,
 
   /**
-   * 侧边栏主题 深色主题theme-dark，浅色主题theme-light
+   * 侧边栏主题（已固定为浅色主题 theme-light）
    */
-  sidebarStyle: 'theme-dark',
+  sidebarStyle: 'theme-light',
 
   /**
-   * 顶栏主题  亮可选择亮色或主题色，亮色默认为 light，主题色为 theme
+   * 顶栏主题（已固定为亮色 light）
    */
   headerStyle:'light',
 

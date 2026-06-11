@@ -13,7 +13,7 @@ class TestCaseSerializer(CustomModelSerializer):
 
     product = BaseNameWritableRelatedField()
     module = BaseNameWritableRelatedField()
-    reqs = BaseNameWritableRelatedField(many=True)
+    reqs = BaseNameWritableRelatedField(many=True, required=False, allow_empty=True, allow_null=True)
     bug_set = BaseNameWritableRelatedField(
         many=True, required=False, allow_empty=True, allow_null=True
     )

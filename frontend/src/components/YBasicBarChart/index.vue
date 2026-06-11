@@ -108,6 +108,12 @@ const initChart = () => {
   }
 };
 
+onMounted(() => {
+  if (props.data && Object.keys(props.data).length > 0) {
+    initChart();
+  }
+});
+
 /** 监听 props.data 变化并初始化 */
 watch(
   () => props.data,
@@ -119,7 +125,14 @@ watch(
   { deep: true }
 );
 
+function resizeChart() {
+  if (chartInstance) {
+    chartInstance.resize();
+  }
+}
+
 onBeforeUnmount(() => {
+  window.removeEventListener("resize", resizeChart);
   if (chartInstance) {
     chartInstance.dispose();
     chartInstance = null;

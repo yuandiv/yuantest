@@ -75,7 +75,7 @@ const data = reactive({
   },
   rules: {
     name: [{ required: true, message: "环境名称不能为空", trigger: "blur" }],
-    name: [{ required: true, message: "网络拓扑不能为空", trigger: "blur" }],
+    topo: [{ required: true, message: "网络拓扑不能为空", trigger: "blur" }],
   },
 });
 
@@ -96,6 +96,7 @@ function open() {
       props.getMethod(props.id).then((res) => {
         form.value = res.data;
       });
+      break;
     default:
       reset();
   }

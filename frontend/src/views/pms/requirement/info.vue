@@ -270,6 +270,12 @@
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
+              <el-tab-pane label="AI分析" name="3">
+                <div style="margin-bottom: 10px">
+                  <el-button type="primary" size="small" @click="openSmartAnalysis = true">立即分析</el-button>
+                </div>
+                <analysis-history :requirement-id="id" />
+              </el-tab-pane>
             </el-tabs>
           </el-card>
           <br />
@@ -330,6 +336,9 @@
       @close="openAdCase = false"
     >
     </ad-cases>
+
+    <!-- 智能分析对话框 -->
+    <smart-analysis v-model="openSmartAnalysis" :requirement-ids="[id]" :product-id="form.product?.value" @success="getInfo" />
   </div>
 </template>
 <script setup name="ReqInfo">
@@ -344,6 +353,8 @@ import {
 import AuReq from "./components/AuReq";
 import AdCases from "./components/AdCases";
 import ReqClose from "./components/ReqClose";
+import AnalysisHistory from "./components/AnalysisHistory";
+import SmartAnalysis from "./components/SmartAnalysis";
 import YFlowChart from "@/components/YFlowChart";
 import { requirementFlowConfig, getPassedNodes } from "@/config/flowCharts";
 import useUserStore from "@/store/modules/user";
@@ -376,6 +387,7 @@ const title = ref("");
 const operate = ref("update");
 const loading = ref(false);
 const activeName = ref("1");
+const openSmartAnalysis = ref(false);
 const openAuReq = ref(false);
 const openAdCase = ref(false);
 const openClReq = ref(false);

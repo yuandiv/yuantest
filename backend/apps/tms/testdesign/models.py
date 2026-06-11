@@ -16,6 +16,10 @@ class TestDesign(CoreModel):
         db_constraint=False,
         verbose_name="所属产品",
     )
+    reqs = models.JSONField(default=list, verbose_name="关联需求ID列表", blank=True)
+    design_source = models.CharField(max_length=20, default="manual", verbose_name="设计来源")
+    design_config = models.JSONField(default=dict, verbose_name="AI生成配置", blank=True)
+    evaluation_report = models.JSONField(default=dict, verbose_name="评估报告", blank=True)
 
     def __str__(self) -> str:
         return self.name

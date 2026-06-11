@@ -76,7 +76,7 @@ async function submit() {
     if (!proxy.$refs.addRef || !(await proxy.$refs.addRef.validate())) return;
     const userInfo = await useUserStore().getInfo();
     for (const val of props.data) {
-      await props.updateMethod?.apply({
+      await props.updateMethod?.({
         id: val.id,
         status: "1",
         tags: form.value.tags || [],

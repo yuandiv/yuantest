@@ -19,6 +19,12 @@ class Product(CoreModel):
     number = models.CharField(max_length=128, verbose_name="产品编号")
     type = models.CharField(max_length=50, default="0", verbose_name="产品类型")
     script = models.TextField(null=True, blank=True, verbose_name="执行脚本")
+    framework_type = models.CharField(
+        max_length=20,
+        choices=[("pytest", "Pytest"), ("playwright", "Playwright")],
+        default="pytest",
+        verbose_name="测试框架"
+    )
 
     def __str__(self) -> str:
         return self.name

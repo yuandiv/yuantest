@@ -7,36 +7,55 @@ import json
 
 from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
-from django.utils.deprecation import MiddlewareMixin
+from django.core.exceptions import RequestAborted
+from asgiref.sync import sync_to_async
 
 from apps.sys.models import OperLog
 from core.request import *
 
 
-class ApiLoggingMiddleware(MiddlewareMixin):
+class ApiLoggingMiddleware:
     """
-    用于记录API访问日志中间件
+    用于记录API访问日志中间件（支持 ASGI 异步）
     """
 
-    def __init__(self, get_response=None):
-        super().__init__(get_response)
+    def __init__(self, get_response):
+        self.get_response = get_response
         self.enable = getattr(settings, 'API_LOG_ENABLE', None) or False
         self.methods = getattr(settings, 'API_LOG_METHODS', None) or set()
         self.oper_log_id = None
 
+    def __call__(self, request):
+        """同步入口（WSGI 兼容）"""
+        self._handle_request(request)
+        response = self.get_response(request)
+        self._handle_response(request, response)
+        return response
+
+    async def __acall__(self, request):
+        """异步入口（ASGI 优化）"""
+        try:
+            await sync_to_async(self._handle_request)(request)
+            response = await self.get_response(request)
+            await sync_to_async(self._handle_response)(request, response)
+            return response
+        except RequestAborted:
+            # 客户端断开连接，静默处理
+            raise
+
     @classmethod
-    def __handle_request(cls, request):
+    def _handle_request(cls, request):
         request.ip = get_request_ip(request)
         request.data = get_request_data(request)
         request.path = get_request_path(request)
 
-    def __process_view(self, request, view_func, view_args, view_kwargs):
+    def _process_view(self, request, view_func, view_args, view_kwargs):
         # 1、在OperLog中记录操作日志
         log = OperLog(module=get_verbose_name(view_func.cls.queryset))
         self.oper_log_id = log.id
         log.save()
 
-    def __handle_response(self, request, response):
+    def _handle_response(self, request, response):
         # data,ip由PermissionInterfaceMiddleware中间件中添加的属性
         body = getattr(request, 'data', {})
         # 请求含有password则用*替换掉(暂时先用于所有接口的password请求参数)
@@ -72,17 +91,16 @@ class ApiLoggingMiddleware(MiddlewareMixin):
             oper_log.save()
 
     # 在视图之前执行
-
     def process_request(self, request):
-        self.__handle_request(request)
+        self._handle_request(request)
 
     # 在视图之前执行顺序执行
     def process_view(self, request, view_func, view_args, view_kwargs):
         if hasattr(view_func, 'cls') and hasattr(view_func.cls, 'queryset'):
             if self.enable:
                 if self.methods == 'ALL' or request.method in self.methods:
-                    self.__process_view(request, view_func,
-                                        view_args, view_kwargs)
+                    self._process_view(request, view_func,
+                                       view_args, view_kwargs)
         return
 
     # 基于请求响应，在视图之后
@@ -95,5 +113,5 @@ class ApiLoggingMiddleware(MiddlewareMixin):
         """
         if self.enable:
             if self.methods == 'ALL' or request.method in self.methods:
-                self.__handle_response(request, response)
+                self._handle_response(request, response)
         return response

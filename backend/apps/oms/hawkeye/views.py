@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from core.response import JsonResponse
 from core.viewset import CustomModelViewSet
 from django.http import FileResponse
+from django.conf import settings
 from .models import Hawkeye
 from .serializers import *
 from .resources import *
@@ -28,6 +29,16 @@ class HawkeyeViewSet(CustomModelViewSet):
     filterset_class = HawkeyeFilterSet
     import_resources = HawkeyeResouces
     export_resources = HawkeyeResouces
+
+    @action(detail=False, methods=["DELETE"])
+    def clean(self, request, *args, **kwargs):
+        """清空鹰眼日志"""
+        try:
+            queryset = self.filter_queryset(self.get_queryset())
+            queryset.delete()
+            return JsonResponse(msg="清空成功")
+        except Exception as ex:
+            return JsonResponse(code=500, msg=f"清空失败：{str(ex)}")
 
 
 class HawkeyeJobViewSet(CustomModelViewSet):
@@ -99,6 +110,15 @@ class HawkeyeJobPluginViewSet(CustomModelViewSet):
     @action(detail=False, methods=["POST"])
     def download(self, request, pk=None, *args, **kwargs):
         file_name = request.data.get("file")
-        file_path = BASE_DIR.joinpath(Path(file_name).relative_to("/"))
+        # 安全检查：防止路径遍历攻击
+        if not file_name or ".." in file_name:
+            return JsonResponse(code=400, msg="非法文件路径")
+        # 限制只能下载 media 目录下的 hawkeye/plugins 文件
+        media_root = Path(settings.MEDIA_ROOT).resolve()
+        file_path = media_root.joinpath(file_name).resolve()
+        if not str(file_path).startswith(str(media_root)):
+            return JsonResponse(code=403, msg="无权访问该路径")
+        if not file_path.exists():
+            return JsonResponse(code=404, msg="文件不存在")
         response = FileResponse(open(file_path, "rb"))
         return response

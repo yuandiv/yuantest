@@ -1,11 +1,7 @@
 # -*- coding: utf-8 -*-
 
-import os
-import hashlib
-from application import settings
 from django.db import models
 from core.models import CoreModel, table_prefix
-from django.utils.translation import gettext_lazy as _
 from django.db.models import UniqueConstraint
 from django.utils import timezone
 from datetime import timedelta
@@ -58,18 +54,6 @@ class Job(CoreModel):
     )
     name = models.CharField(
         max_length=128, null=True, blank=True, verbose_name="任务名称"
-    )
-    type = models.CharField(max_length=50, default="0", verbose_name="任务类型")
-    policy = models.CharField(max_length=50, default="0", verbose_name="执行策略")
-    level = models.CharField(max_length=50, default="0", verbose_name="操作级别")
-    plugin = models.ForeignKey(
-        null=True,
-        blank=True,
-        to="JobPlugin",
-        related_name="job_set",
-        on_delete=models.DO_NOTHING,
-        db_constraint=False,
-        verbose_name="执行插件",
     )
     percentage = models.IntegerField(default=0, verbose_name="任务进度")
     cron = models.CharField(
@@ -183,7 +167,7 @@ class JobLog(CoreModel):
     stage = models.CharField(max_length=50, default="0", verbose_name="适用阶段")
     isauto = models.CharField(max_length=50, default="Y", verbose_name="是否可自动化")
     precondition = models.TextField(null=True, blank=True, verbose_name="预置条件")
-    steps = models.JSONField(default=dict, verbose_name="操作步骤")
+    steps = models.JSONField(default=list, verbose_name="操作步骤")
     detail = models.TextField(null=True, blank=True, verbose_name="详细日志")
     run_time = models.DateTimeField(
         null=True, blank=True, db_index=True, verbose_name="开始时间"
@@ -212,33 +196,3 @@ class JobLog(CoreModel):
         ordering = ("create_time",)
 
 
-def media_file_name(instance, filename):
-    h = instance.md5sum
-    basename, ext = os.path.splitext(filename)
-    return os.path.join("job/plugins", h[0:1], h[1:2], h + ext.lower())
-
-
-class JobPlugin(CoreModel):
-    """任务插件"""
-
-    name = models.CharField(null=True, blank=True, max_length=50, verbose_name="名称")
-    file = models.FileField(upload_to=media_file_name)
-    size = models.IntegerField(default=0, verbose_name="文件大小")
-    md5sum = models.CharField(blank=True, max_length=36, verbose_name="文件md5")
-
-    def __str__(self) -> str:
-        return self.file.url
-
-    def save(self, *args, **kwargs):
-        if not self.md5sum:  # file is new
-            md5 = hashlib.md5()
-            for chunk in self.file.chunks():
-                md5.update(chunk)
-            self.md5sum = md5.hexdigest()
-        super(JobPlugin, self).save(*args, **kwargs)
-
-    class Meta:
-        db_table = table_prefix + "tms_job_plugin"
-        verbose_name = "任务插件"
-        verbose_name_plural = verbose_name
-        ordering = ("-create_time",)

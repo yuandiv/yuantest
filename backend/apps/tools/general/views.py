@@ -4,7 +4,6 @@ from core.response import JsonResponse
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from apps.tools.general.utils.formatter import *
-from apps.tools.general.utils.generater import *
 
 
 class GeneralView(APIView):

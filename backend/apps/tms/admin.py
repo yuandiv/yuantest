@@ -7,7 +7,6 @@ from .models import (
     Job,
     JobExecution,
     JobLog,
-    JobPlugin,
     Bug,
     TestReport,
 )
@@ -17,6 +16,5 @@ admin.site.register(TestCase)
 admin.site.register(Job)
 admin.site.register(JobExecution)
 admin.site.register(JobLog)
-admin.site.register(JobPlugin)
 admin.site.register(Bug)
 admin.site.register(TestReport)

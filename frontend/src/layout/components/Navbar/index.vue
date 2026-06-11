@@ -1,5 +1,5 @@
 <template>
-  <div :class="['navbar-actions',navbarActionsClass]">
+  <div :class="['navbar-actions', navbarActionsClass]">
     <y-hamburger
       id="hamburger-container"
       :is-active="appStore.sidebar.opened"
@@ -14,11 +14,15 @@
     <y-top-nav
       v-if="settingsStore.topNav"
       id="topmenu-container"
-      :class="['topmenu-container',navbarActionsClass]"
+      :class="['topmenu-container', navbarActionsClass]"
     />
 
     <div class="navbar-actions__right">
       <template v-if="appStore.device !== 'mobile'">
+        <!-- 产品选择 -->
+        <div class="navbar-actions__item product-select-wrapper">
+          <y-product-select />
+        </div>
         <!-- 搜索 -->
         <div class="navbar-actions__item">
           <y-header-search />
@@ -96,14 +100,21 @@ import YHamburger from "@/components/YHamburger";
 import YScreenfull from "@/components/YScreenfull";
 import YSizeSelect from "@/components/YSizeSelect";
 import YHeaderSearch from "@/components/YHeaderSearch";
+import YProductSelect from "@/components/YProductSelect";
 import YNotification from "@/components/YNotification";
 import useAppStore from "@/store/modules/app";
+import useProductStore from "@/store/modules/product";
 import useUserStore from "@/store/modules/user";
 import useSettingsStore from "@/store/modules/settings";
 
 const appStore = useAppStore();
+const productStore = useProductStore();
 const userStore = useUserStore();
 const settingsStore = useSettingsStore();
+
+onMounted(() => {
+  productStore.initProduct();
+});
 
 function toggleSideBar() {
   appStore.toggleSideBar();
@@ -188,6 +199,11 @@ $hover-bg-dark: rgba(255, 255, 255, 0.1);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  .product-select-wrapper {
+    min-width: 208px;
+    padding: 0 4px;
   }
 
   .topmenu-container {

@@ -374,6 +374,7 @@
 
 <script setup name="CaseList">
 import { listProduct } from "@/api/pms/product";
+import useProductStore from "@/store/modules/product";
 import {
   listTestCase,
   getTestCase,
@@ -393,6 +394,7 @@ const { sys_enable_disable, tms_tc_level, tms_tc_stage, tms_tc_type } =
   );
 
 const route = useRoute();
+const productStore = useProductStore();
 
 const id = ref(null);
 const ids = ref([]);
@@ -434,7 +436,7 @@ const columns = ref([
 
 const data = reactive({
   queryParams: {
-    product: route.query.product,
+    product: productStore.currentProduct?.id || route.query.product,
     module: route.query.module,
     reqs: route.query.reqs,
     page: 1,
@@ -443,6 +445,16 @@ const data = reactive({
 });
 
 const { queryParams } = toRefs(data);
+
+watch(
+  () => productStore.currentProduct,
+  (newVal) => {
+    if (newVal) {
+      queryParams.value.product = newVal.id;
+      handleQuery();
+    }
+  }
+);
 
 /** 查询列表 */
 function getList() {

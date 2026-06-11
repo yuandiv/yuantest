@@ -4,7 +4,6 @@ import { Splitpanes, Pane } from "splitpanes";
 import "splitpanes/dist/splitpanes.css";
 import { generalExecutor } from "@/api/tools";
 import useUserStore from "@/store/modules/user";
-import GenerateStr from "./components/GenerateStr";
 
 const { proxy } = getCurrentInstance();
 
@@ -110,20 +109,7 @@ const switchOptions = [
       },
     ],
   },
-  {
-    value: "dataGenerater",
-    label: "数据生成器",
-    children: [
-      {
-        type: "customize",
-        value: "generate_str",
-        label: "字符串生成",
-        template:
-          '<task str_id="$id" str_group="ip" str_groupid="1"><[DATA[*@$sip:*$direc$dip:*]]></task>',
-        component: GenerateStr,
-      },
-    ],
-  },
+
 ];
 
 const data = reactive({

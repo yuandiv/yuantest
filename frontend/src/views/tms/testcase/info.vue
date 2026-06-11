@@ -78,7 +78,7 @@
                 <el-tooltip placement="right">
                   <template #content>
                     <div>
-                      当用例类型为“协议测试”时，可双击步骤所在行，在弹出的对话框中查看步骤详细信息。
+                      双击步骤所在行，可查看步骤详细信息。
                     </div>
                   </template>
                   <el-icon>
@@ -106,7 +106,7 @@
                 <el-table-column type="expand">
                   <template #default="props">
                     <div m="4">
-                      <el-table :data="props.row.steps" border>
+                      <el-table :data="props.row.steps || []" border>
                         <el-table-column label="编号" prop="id" width="80" />
                         <el-table-column
                           label="步骤"

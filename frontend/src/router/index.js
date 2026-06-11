@@ -257,20 +257,6 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/tms/job-plugin',
-    component: Layout,
-    hidden: true,
-    permissions: ['tms:job:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/tms/job/plugins'),
-        name: 'JobPlugins',
-        meta: { title: '任务插件', activeMenu: '/tms/job' }
-      }
-    ]
-  },
-  {
     path: '/tms/bug-info',
     component: Layout,
     hidden: true,
@@ -299,34 +285,6 @@ export const dynamicRoutes = [
     ]
   },
   {
-    path: '/rms/protocol-info',
-    component: Layout,
-    hidden: true,
-    permissions: ['rms:protocol:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/rms/protocol/info'),
-        name: 'ProtocolInfo',
-        meta: { title: '协议字段', activeMenu: '/rms/protocol' }
-      }
-    ]
-  },
-  {
-    path: '/rms/packet-info',
-    component: Layout,
-    hidden: true,
-    permissions: ['rms:packet:list'],
-    children: [
-      {
-        path: 'index',
-        component: () => import('@/views/rms/packet/info'),
-        name: 'PacketInfo',
-        meta: { title: '报文字段', activeMenu: '/rms/packet' }
-      }
-    ]
-  },
-  {
     path: '/oms/env-info',
     component: Layout,
     hidden: true,
@@ -351,6 +309,20 @@ export const dynamicRoutes = [
         component: () => import('@/views/oms/hawkeye/job'),
         name: 'HawkeyeJob',
         meta: { title: '监控任务', activeMenu: '/oms/hawkeye' }
+      }
+    ]
+  },
+  {
+    path: '/tools/ai-quality-standard',
+    component: Layout,
+    hidden: true,
+    permissions: ['tools:ai:config'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/tools/ai/quality-standard'),
+        name: 'AiQualityStandard',
+        meta: { title: '质量标准配置', activeMenu: '/tools/ai' }
       }
     ]
   },

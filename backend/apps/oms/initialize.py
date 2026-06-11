@@ -53,7 +53,7 @@ class Init(Initialize):
                 "creator_id": self.creator_id,
                 "id": uuid.uuid4(),
                 "name": "鹰眼日志状态",
-                "type": "oms_hawkeye_stutas",
+                "type": "oms_hawkeye_status",
                 "remark": "",
             },
             {

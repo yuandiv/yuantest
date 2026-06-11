@@ -1,5 +1,8 @@
 import { createApp } from 'vue'
 
+import * as echarts from 'echarts'
+import 'echarts/theme/macarons'
+
 import Cookies from 'js-cookie'
 
 import ElementPlus from 'element-plus'
@@ -8,6 +11,7 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import locale from 'element-plus/es/locale/lang/zh-cn'
 
 import '@/assets/styles/index.scss' // global css
+import '@/styles/robot-actions.scss' // robot actions styles
 
 import App from './App'
 import store from './store'
@@ -71,6 +75,8 @@ import YMind from "@/components/YMind"
 import YBasicPieChart from "@/components/YBasicPieChart"
 // 基础柱状图组件
 import YBasicBarChart from "@/components/YBasicBarChart"
+// AI助手组件
+import YAiAssistant from "@/components/YAiAssistant"
 
 
 
@@ -113,6 +119,7 @@ app.component('YTag', YTag)
 app.component('YMind', YMind)
 app.component('YBasicPieChart', YBasicPieChart)
 app.component('YBasicBarChart', YBasicBarChart)
+app.component('YAiAssistant', YAiAssistant)
 
 app.use(router)
 app.use(store)

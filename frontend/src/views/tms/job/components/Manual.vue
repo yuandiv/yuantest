@@ -9,7 +9,7 @@
         <h3><strong>操作步骤</strong></h3>
         <el-table
           v-loading="loading"
-          :data="form.steps"
+          :data="form.steps || []"
           border
           style="width: 100%"
         >
@@ -90,7 +90,7 @@ function open() {
     // 获取用例开始执行时间
     form.value.run_time = new Date(+new Date() + 8 * 3600 * 1000).toISOString();
     // 初始化执行结果
-    form.value.steps.some((val) => {
+    (form.value.steps || []).some((val) => {
       val.result = null;
     });
     queryParams.value.job = form.value.job.id;
@@ -105,7 +105,7 @@ function submit() {
   let block = 0;
   let stepUnFinishedList = [];
   // 统计各步骤的执行情况
-  form.value.steps.some((val) => {
+  (form.value.steps || []).some((val) => {
     if (val.result == null || val.result === "") {
       stepUnFinishedList.push(val.step);
     } else {
