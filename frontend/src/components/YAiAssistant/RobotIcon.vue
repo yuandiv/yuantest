@@ -34,7 +34,7 @@
       </g>
 
       <!-- 身体部件（根据动作调整） -->
-      <g class="robot-body" :transform="currentBodyTransform">
+      <g class="robot-body" :style="{ transform: currentBodyTransform }">
         <!-- 手臂（修复：更短，留出空间给手） -->
         <rect x="120" y="400" width="60" height="160" rx="15" fill="currentColor" opacity="0.8" />
         <!-- 手（修复：更大，位置更靠下，明显在手臂外部） -->

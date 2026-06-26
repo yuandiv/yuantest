@@ -194,26 +194,6 @@
     <!-- 添加文档对话框 -->
     <el-dialog v-model="showAddDocDialog" title="添加文档" width="600px">
       <el-tabs v-model="addDocTab">
-        <el-tab-pane label="在线文档" name="online">
-          <el-form label-width="80px">
-            <el-form-item label="文档ID">
-              <el-input v-model="addDocForm.source_id" placeholder="在线文档的UUID" />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="handleAddDoc('online')">添加</el-button>
-            </el-form-item>
-          </el-form>
-        </el-tab-pane>
-        <el-tab-pane label="离线文档" name="offline">
-          <el-form label-width="80px">
-            <el-form-item label="文档ID">
-              <el-input v-model="addDocForm.source_id" placeholder="离线文档的UUID" />
-            </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="handleAddDoc('offline')">添加</el-button>
-            </el-form-item>
-          </el-form>
-        </el-tab-pane>
         <el-tab-pane label="网页URL" name="url">
           <el-form label-width="80px">
             <el-form-item label="URL">
@@ -234,6 +214,30 @@
             </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="handleAddDoc('text')">添加</el-button>
+            </el-form-item>
+          </el-form>
+        </el-tab-pane>
+        <el-tab-pane label="文件上传" name="file">
+          <el-form label-width="80px">
+            <el-form-item label="文件">
+              <el-upload
+                ref="fileUploadRef"
+                :auto-upload="false"
+                :show-file-list="true"
+                :limit="1"
+                :on-change="handleFileChange"
+                :on-exceed="() => { ElMessage.warning('只能上传一个文件') }"
+              >
+                <el-button type="primary">选择文件</el-button>
+                <template #tip>
+                  <div style="font-size:12px;color:var(--el-text-color-secondary);margin-top:4px">
+                    支持 txt、md、pdf、docx 等常见格式
+                  </div>
+                </template>
+              </el-upload>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="handleAddDoc('file')" :loading="fileUploading">上传并添加</el-button>
             </el-form-item>
           </el-form>
         </el-tab-pane>
@@ -278,15 +282,15 @@ import { Plus } from '@element-plus/icons-vue'
 import {
   listKnowledgeBases, addKnowledgeBase, updateKnowledgeBase, deleteKnowledgeBase,
   listKnowledgeDocuments, deleteKnowledgeDocument, reprocessDocument,
-  addFromOnline, addFromOffline, addFromUrl, addFromText,
+  addFromUrl, addFromText, addFromFile,
   searchKnowledge, testEmbedding,
   listAgentBindings, addAgentBinding, deleteAgentBinding,
 } from '@/api/tools/knowledge'
 import { listAgentConfigs } from '@/api/tools/ai'
 
 // 状态映射
-const sourceTypeMap = { online: '在线文档', offline: '离线文档', url: '网页URL', text: '纯文本' }
-const statusMap = { pending: '待处理', processing: '处理中', completed: '已完成', failed: '处理失败' }
+const sourceTypeMap = { url: '网页URL', text: '纯文本', file: '文件上传' }
+const statusMap = { pending: '待处理', processing: '向量化中', completed: '已完成', failed: '处理失败' }
 const statusTypeMap = { pending: 'info', processing: 'warning', completed: 'success', failed: 'danger' }
 const searchModeMap = { auto: '自动', always: '始终搜索', never: '不搜索' }
 
@@ -309,8 +313,10 @@ const searchSearched = ref(false)
 const showKbDialog = ref(false)
 const kbForm = ref({})
 const showAddDocDialog = ref(false)
-const addDocTab = ref('online')
-const addDocForm = ref({ source_id: '', url: '', title: '', text: '' })
+const addDocTab = ref('url')
+const addDocForm = ref({ url: '', title: '', text: '' })
+const fileUploadRef = ref(null)
+const fileUploading = ref(false)
 const showAddBindingDialog = ref(false)
 const bindingForm = ref({ agent_config: '', search_mode: 'auto', priority: 0 })
 const availableAgents = ref([])
@@ -399,21 +405,38 @@ async function handleTestEmbedding() {
 async function handleAddDoc(type) {
   const kbId = currentKb.value.id
   try {
-    if (type === 'online') {
-      await addFromOnline({ knowledge_base_id: kbId, document_id: addDocForm.value.source_id })
-    } else if (type === 'offline') {
-      await addFromOffline({ knowledge_base_id: kbId, document_id: addDocForm.value.source_id })
-    } else if (type === 'url') {
+    if (type === 'url') {
       await addFromUrl({ knowledge_base_id: kbId, url: addDocForm.value.url })
     } else if (type === 'text') {
       await addFromText({ knowledge_base_id: kbId, title: addDocForm.value.title, text: addDocForm.value.text })
+    } else if (type === 'file') {
+      if (!addDocForm.value.file) {
+        ElMessage.warning('请先选择文件')
+        return
+      }
+      fileUploading.value = true
+      const formData = new FormData()
+      formData.append('knowledge_base_id', kbId)
+      formData.append('file', addDocForm.value.file)
+      await addFromFile(formData)
+      addDocForm.value.file = null
+      fileUploadRef.value?.clearFiles()
     }
-    ElMessage.success('文档添加成功，正在处理中...')
+    ElMessage.success('文档添加成功')
     showAddDocDialog.value = false
-    loadDocuments()
   } catch (e) {
     ElMessage.error('添加失败')
+    return
+  } finally {
+    fileUploading.value = false
   }
+  // 添加成功后刷新列表（与添加操作分离，避免错误被误吞）
+  await loadKnowledgeBases()
+  await loadDocuments()
+}
+
+function handleFileChange(uploadFile) {
+  addDocForm.value.file = uploadFile.raw
 }
 
 // 重新处理文档

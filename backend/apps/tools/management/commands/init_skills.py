@@ -37,7 +37,7 @@ BUILTIN_SKILLS = [
 - 关注数据类型、长度、格式、范围等约束条件
 - 考虑并发、性能、安全等非功能性场景""",
         "order": 10,
-        "agent_types": ["chat", "test_planner"],
+        "agent_ids": ["a1b2c3d4-e5f6-7890-abcd-ef0000000001", "a1b2c3d4-e5f6-7890-abcd-ef0000000004"],
     },
     {
         "name": "bug-analysis",
@@ -61,7 +61,7 @@ BUILTIN_SKILLS = [
 - 趋势判断（是否收敛、是否需要加强测试）
 - 改进建议（针对根因的具体改进措施）""",
         "order": 20,
-        "agent_types": ["chat", "bug_analyzer"],
+        "agent_ids": ["a1b2c3d4-e5f6-7890-abcd-ef0000000001", "a1b2c3d4-e5f6-7890-abcd-ef0000000002"],
     },
     {
         "name": "requirement-review",
@@ -84,7 +84,7 @@ BUILTIN_SKILLS = [
 - 改进建议（针对每个问题的具体修改建议）
 - 风险评估（未解决需求问题可能带来的风险）""",
         "order": 30,
-        "agent_types": ["chat", "requirement_analyzer"],
+        "agent_ids": ["a1b2c3d4-e5f6-7890-abcd-ef0000000001", "a1b2c3d4-e5f6-7890-abcd-ef0000000003"],
     },
     {
         "name": "test-report",
@@ -114,7 +114,7 @@ BUILTIN_SKILLS = [
 - 结论要客观，基于数据说话
 - 风险评估要具体，不能泛泛而谈""",
         "order": 40,
-        "agent_types": ["chat", "test_planner"],
+        "agent_ids": ["a1b2c3d4-e5f6-7890-abcd-ef0000000001", "a1b2c3d4-e5f6-7890-abcd-ef0000000004"],
     },
     {
         "name": "api-test-script",
@@ -152,7 +152,7 @@ BUILTIN_SKILLS = [
 - 必要的 conftest.py 配置
 - 运行说明""",
         "order": 50,
-        "agent_types": ["chat", "script_generator"],
+        "agent_ids": ["a1b2c3d4-e5f6-7890-abcd-ef0000000001", "a1b2c3d4-e5f6-7890-abcd-ef0000000005"],
     },
 ]
 
@@ -165,7 +165,7 @@ class Command(BaseCommand):
         updated_count = 0
 
         for skill_data in BUILTIN_SKILLS:
-            agent_types = skill_data.pop("agent_types", [])
+            agent_ids = skill_data.pop("agent_ids", [])
             skill, created = AiSkillConfig.objects.update_or_create(
                 name=skill_data["name"],
                 defaults={
@@ -180,8 +180,8 @@ class Command(BaseCommand):
                 updated_count += 1
 
             # 关联智能体
-            if agent_types:
-                agent_configs = AiAgentConfig.objects.filter(agent_type__in=agent_types)
+            if agent_ids:
+                agent_configs = AiAgentConfig.objects.filter(agent_id__in=agent_ids)
                 skill.agents.set(agent_configs)
 
         self.stdout.write(

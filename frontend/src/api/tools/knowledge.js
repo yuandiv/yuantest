@@ -73,22 +73,6 @@ export function reprocessDocument(id) {
   })
 }
 
-export function addFromOnline(data) {
-  return request({
-    url: baseUrl + 'documents/add_from_online/',
-    method: 'post',
-    data: data,
-  })
-}
-
-export function addFromOffline(data) {
-  return request({
-    url: baseUrl + 'documents/add_from_offline/',
-    method: 'post',
-    data: data,
-  })
-}
-
 export function addFromUrl(data) {
   return request({
     url: baseUrl + 'documents/add_from_url/',
@@ -101,6 +85,15 @@ export function addFromText(data) {
   return request({
     url: baseUrl + 'documents/add_from_text/',
     method: 'post',
+    data: data,
+  })
+}
+
+export function addFromFile(data) {
+  return request({
+    url: baseUrl + 'documents/add_from_file/',
+    method: 'post',
+    headers: { 'Content-Type': 'multipart/form-data' },
     data: data,
   })
 }
@@ -165,15 +158,5 @@ export function deleteAgentBinding(id) {
   return request({
     url: baseUrl + 'agent_bindings/' + id + '/',
     method: 'delete',
-  })
-}
-
-// ============ API 文档导入 ============
-
-export function ingestApiDocs(data) {
-  return request({
-    url: baseUrl + 'ingest_api_docs/',
-    method: 'post',
-    data: data,
   })
 }

@@ -88,8 +88,9 @@ const handleChange = (editor) => {
 };
  
 watch(() => props.modelValue,  (newVal) => {
-  if (newVal !== valueHtml.value)  {
-    valueHtml.value  = newVal;
+  const safeVal = newVal ?? "";
+  if (safeVal !== valueHtml.value)  {
+    valueHtml.value  = safeVal;
   }
 });
  

@@ -1,40 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-AI Prompt 构建器
-支持脚本生成、测试设计生成、测试用例生成
+提示词构建器
+用于动态构建 DesignGenerator 和 CaseGenerator 的系统提示词（嵌入质量标准数据）
+这些函数在应用启动时和标准配置更新时被调用
 """
-
-
-def build_script_prompt(testcase_data, framework_type="pytest"):
-    """根据用例数据和框架类型构建AI prompt"""
-    parts = [
-        f"用例名称: {testcase_data.get('name', '')}",
-        f"用例类型: {testcase_data.get('type_label', '未知')}",
-        f"描述: {testcase_data.get('description', '')}",
-        f"预置条件: {testcase_data.get('precondition', '')}",
-        f"测试框架: {framework_type}",
-        "",
-        "步骤详情:",
-    ]
-
-    for step in testcase_data.get("steps", []):
-        parts.append(f"\n步骤{step.get('id', '')}:")
-        parts.append(f"  描述: {step.get('step', '')}")
-        parts.append(f"  预期: {step.get('exp', '')}")
-
-    extra = testcase_data.get("extra_instructions", "")
-    if extra:
-        parts.append(f"\n额外指令: {extra}")
-
-    if framework_type == "playwright":
-        parts.append("\n请生成完整的 Playwright TypeScript 脚本。")
-    else:
-        parts.append("\n请生成完整的 pytest 脚本。")
-
-    return "\n".join(parts)
-
-
-# ===== 测试设计 / 用例生成 Prompt =====
 
 
 def build_design_system_prompt() -> str:
@@ -204,89 +173,3 @@ def build_case_system_prompt() -> str:
 4. 通过 create_objects(mode="testcase_in_product") 工具批量创建
 5. 创建完成后统计数量"""
     return prompt
-
-
-def build_design_prompt(requirement_ids: list, product_id: str = None) -> str:
-    """构建设计生成的用户消息"""
-    from .function_tools import _get_model
-
-    parts = ["请为以下需求生成结构化测试设计：\n"]
-
-    try:
-        Requirement = _get_model("requirement")
-        if Requirement:
-            for req_id in requirement_ids:
-                try:
-                    req = Requirement.objects.filter(id=req_id).values(
-                        "id", "name", "desc", "criteria"
-                    ).first()
-                    if req:
-                        parts.append(f"### 需求: {req['name']}（ID: {req['id']}）")
-                        if req.get("desc"):
-                            parts.append(f"描述: {req['desc']}")
-                        if req.get("criteria"):
-                            parts.append(f"验收标准: {req['criteria']}")
-                        parts.append("")
-                except Exception:
-                    parts.append(f"### 需求ID: {req_id}（查询失败）\n")
-    except Exception:
-        parts.append("（需求查询失败，请使用 query_objects 工具查询需求详情）\n")
-
-    parts.append("\n请基于以上需求，使用所有启用的测试设计方法论生成结构化测试设计。")
-    parts.append("输出为思维导图 JSON 格式（simple-mind-map 兼容）。")
-
-    return "\n".join(parts)
-
-
-def build_case_prompt(design_id: str, product_id: str = None, module_id: str = None) -> str:
-    """构建用例生成的用户消息"""
-    from .function_tools import _get_model
-
-    parts = ["请基于以下测试设计生成完整的测试用例：\n"]
-
-    try:
-        TestDesign = _get_model("testdesign")
-        if TestDesign:
-            design = TestDesign.objects.filter(id=design_id).values(
-                "id", "name", "params", "product"
-            ).first()
-            if design:
-                parts.append(f"### 测试设计: {design['name']}（ID: {design['id']}）")
-                if design.get("params"):
-                    import json
-                    params_str = json.dumps(design["params"], ensure_ascii=False, indent=2)
-                    # 限制长度，避免 prompt 过长
-                    if len(params_str) > 8000:
-                        params_str = params_str[:8000] + "\n...（内容过长已截断）"
-                    parts.append(f"思维导图数据:\n```json\n{params_str}\n```")
-                parts.append("")
-            else:
-                parts.append(f"测试设计ID {design_id} 未找到\n")
-    except Exception:
-        parts.append("（测试设计查询失败，请使用 query_objects 工具查询）\n")
-
-    # 补充产品/模块上下文
-    if product_id:
-        try:
-            Product = _get_model("product")
-            if Product:
-                product = Product.objects.filter(id=product_id).values("id", "name").first()
-                if product:
-                    parts.append(f"目标产品: {product['name']}（ID: {product['id']}）")
-        except Exception:
-            pass
-
-    if module_id:
-        try:
-            Module = _get_model("module")
-            if Module:
-                module = Module.objects.filter(id=module_id).values("id", "name").first()
-                if module:
-                    parts.append(f"目标模块: {module['name']}（ID: {module['id']}）")
-        except Exception:
-            pass
-
-    parts.append("\n请为测试设计中的每个测试点生成完整的测试用例，使用 create_objects(mode=\"testcase_in_product\") 工具创建。")
-    parts.append("先用 Plan-Execute 模式规划所有用例，再逐个创建。")
-
-    return "\n".join(parts)

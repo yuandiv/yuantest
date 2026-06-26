@@ -34,7 +34,7 @@
           </span>
           <el-link
             type="primary"
-            :underline="false"
+            underline="never"
             style="font-size: 12px; vertical-align: baseline"
             @click="downloadTemplate"
             >下载模板</el-link

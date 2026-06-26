@@ -33,4 +33,4 @@ class AiConfig(AppConfig):
 
             atexit.register(_cleanup_httpx_client)
         except Exception as e:
-            logger.warning(f"AI 模块初始化警告: {e}")
+            logger.warning(f"AI 模块 httpx 清理钩子注册失败: {e}")

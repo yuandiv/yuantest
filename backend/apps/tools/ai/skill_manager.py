@@ -14,13 +14,13 @@ class SkillManager:
     """Skill 管理器"""
 
     @staticmethod
-    def build_auto_routing_prompt(agent_type: str) -> str:
+    def build_auto_routing_prompt(agent_config) -> str:
         """构建 Skill 自动路由提示词，注入到系统提示词中"""
         from .models import AiSkillConfig
 
         skills = AiSkillConfig.objects.filter(
             enabled=True,
-            agents__agent_type=agent_type,
+            agents=agent_config,
         ).order_by("order", "id")
 
         if not skills.exists():
@@ -77,13 +77,13 @@ class SkillManager:
             return None
 
     @staticmethod
-    def get_active_skills_for_agent(agent_type: str) -> List[dict]:
+    def get_active_skills_for_agent(agent_config) -> List[dict]:
         """获取指定智能体的所有活跃 Skill"""
         from .models import AiSkillConfig
 
         skills = AiSkillConfig.objects.filter(
             enabled=True,
-            agents__agent_type=agent_type,
+            agents=agent_config,
         ).order_by("order", "id")
         return [
             {

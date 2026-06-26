@@ -21,6 +21,12 @@ logger = logging.getLogger(__name__)
 # Agent Loop 默认最大循环次数
 DEFAULT_MAX_AGENT_LOOP_ITERATIONS = 10
 
+# 检测 LLM 口头说要做但未实际调用工具的文本模式
+_INTENT_PATTERN = re.compile(
+    r'(?:我[先需]|让我先|需要先|先[来去]).{0,10}(?:查询|查找|获取|查看|搜索|核实|检查|检索|确认|查一[下回]|看看)',
+    re.IGNORECASE,
+)
+
 
 class BaseAgent(ABC):
     """
@@ -75,9 +81,24 @@ class BaseAgent(ABC):
         """
         return ""
 
-    async def build_system_prompt(self, user=None) -> str:
-        """构建完整的系统提示词（含动态工具描述、上下文、Skill 提示和知识库上下文）"""
+    async def build_system_prompt(self, user=None, include_examples=True) -> str:
+        """构建完整的系统提示词（含动态工具描述、上下文、Skill 提示和知识库上下文）
+
+        Args:
+            user: 当前用户
+            include_examples: 是否包含示例/规则等静态内容（仅在首轮对话时发送）
+        """
         base_prompt = self.get_system_prompt()
+        # 当不是首轮时，裁剪掉示例等静态内容，缩短上下文
+        if not include_examples:
+            # 在 ## 示例 处截断，保留前面的核心角色和规则
+            split_marker = "## 示例"
+            if split_marker in base_prompt:
+                base_prompt = base_prompt[:base_prompt.index(split_marker)].rstrip()
+            # 同样截断其他可选节
+            for marker in ["## 回复格式", "## 输出格式"]:
+                if marker in base_prompt:
+                    base_prompt = base_prompt[:base_prompt.index(marker)].rstrip()
         tools = self.get_tools_definition()
         if tools:
             # 收集基础提示词中未提及的工具
@@ -186,7 +207,7 @@ class BaseAgent(ABC):
         Yields:
             str: SSE 格式的事件字符串
         """
-        system_prompt = await self.build_system_prompt(user)
+        system_prompt = await self.build_system_prompt(user, include_examples=True)
         request_messages = self._build_messages(messages, system_prompt)
         tools = self.get_tools_definition()
 
@@ -222,6 +243,10 @@ class BaseAgent(ABC):
         reasoning_steps = []
         has_executed_tools = False
 
+        # 工具调用自愈：当 LLM 只输出文字但未实际调用工具时的重试次数
+        retry_count = 0
+        max_retries = 2
+
         try:
             iteration = 0
             max_iterations = self.get_max_iterations()
@@ -229,6 +254,11 @@ class BaseAgent(ABC):
             while iteration < max_iterations:
                 iteration += 1
                 logger.info(f"Agent Loop 迭代 #{iteration}")
+
+                # 从第二轮开始用精简版 system prompt（去掉示例等静态内容）
+                if iteration == 2 and request_messages and request_messages[0].get("role") == "system":
+                    short_prompt = await self.build_system_prompt(user, include_examples=False)
+                    request_messages[0] = {"role": "system", "content": short_prompt}
 
                 # 取消检查
                 if self._cancel_event and self._cancel_event.is_set():
@@ -246,12 +276,14 @@ class BaseAgent(ABC):
                 # 调用 LLM（带工具的流式调用）
                 tool_calls_to_execute = []
                 has_content = False
+                current_response_text = ""
 
                 async for event in self._llm_service.chat_with_tools_stream(
                     request_messages, tools, temperature=temperature, max_tokens=max_tokens
                 ):
                     if event["type"] == "content":
                         has_content = True
+                        current_response_text += event["content"]
                         yield sse_format({"type": "content", "content": event["content"], "iteration": iteration})
 
                     elif event["type"] == "thinking":
@@ -271,6 +303,8 @@ class BaseAgent(ABC):
 
                     elif event["type"] == "error":
                         yield sse_format({"type": "error", "content": event["content"]})
+                        yield sse_format({"type": "usage", "usage": total_usage})
+                        yield sse_format({"type": "done", "analysis_mode": "error"})
                         yield sse_format(
                             {"type": "agent_end", "agent_name": self.__class__.__name__}
                         )
@@ -280,8 +314,31 @@ class BaseAgent(ABC):
                 if has_content:
                     yield sse_format({"type": "content_end", "iteration": iteration})
 
-                # 没有工具调用，Agent Loop 结束
+                # 没有工具调用
                 if not tool_calls_to_execute:
+                    # === 自愈：检测 LLM 只输出文字但未实际调用工具的情况 ===
+                    if has_content and not has_executed_tools and retry_count < max_retries:
+                        if self._detect_unexecuted_tool_intent(current_response_text):
+                            retry_count += 1
+                            logger.info(f"检测到未执行的工具意图（重试 #{retry_count}/{max_retries}），继续循环")
+                            # 将当前轮次的文本追加到消息历史
+                            if current_response_text:
+                                request_messages.append({
+                                    "role": "assistant",
+                                    "content": current_response_text,
+                                })
+                            # 追加提示：要求实际调用工具
+                            request_messages.append({
+                                "role": "user",
+                                "content": (
+                                    "请直接调用工具完成上述操作，不要只输出说明或计划。"
+                                    "如果需要查询产品，请调用 query_objects；如果已有系统数据，直接调用 create_objects 或 batch_create 工具执行创建。"
+                                ),
+                            })
+                            # 继续循环，不结束
+                            continue
+                    # === 自愈结束 ===
+
                     # 思考结束
                     yield sse_format({"type": "thinking_end", "iteration": iteration})
                     # 检测 LLM 是否不支持 tool_calling（content 也为空）
@@ -348,18 +405,17 @@ class BaseAgent(ABC):
                         }
                     )
 
-                # 并行执行所有工具（return_exceptions=True 防止单个工具异常取消所有工具）
-                async def _execute_single_tool(tc):
-                    func_name = tc["function"]["name"]
-                    func_args = tc["function"]["arguments"]
-                    tool_call_id = tc["id"]
-                    result = await self.tool_registry.execute_tool(func_name, func_args, user)
-                    return tool_call_id, func_name, func_args, result
-
-                tool_results = await asyncio.gather(
-                    *[_execute_single_tool(tc) for tc in tool_calls_to_execute],
-                    return_exceptions=True,
-                )
+                # 串行执行所有工具（避免 sync_to_async 线程池竞争导致结果丢失）
+                tool_results = []
+                for tc in tool_calls_to_execute:
+                    try:
+                        func_name = tc["function"]["name"]
+                        func_args = tc["function"]["arguments"]
+                        tool_call_id = tc["id"]
+                        result = await self.tool_registry.execute_tool(func_name, func_args, user)
+                        tool_results.append((tool_call_id, func_name, func_args, result))
+                    except Exception as e:
+                        tool_results.append(e)
 
                 # 按原始顺序处理结果（兼容异常情况）
                 for i, raw_result in enumerate(tool_results):
@@ -488,6 +544,18 @@ class BaseAgent(ABC):
         """
         # 由子类覆盖此方法来控制是否启用 Planning
         return False
+
+    @staticmethod
+    def _detect_unexecuted_tool_intent(text: str) -> bool:
+        """
+        检测 LLM 是否在文本中说"将要执行"但未实际调用工具。
+
+        当 LLM 输出类似"我先查询系统中有哪些产品"的文本时，
+        说明它意图调用工具但受限于模型限制（tool_choice='auto' 下
+        DeepSeek 等模型经常只输出文字而不返回 tool_calls），
+        需要自愈重试。
+        """
+        return bool(_INTENT_PATTERN.search(text))
 
     async def _generate_plan(self, messages: list, user=None) -> dict:
         """

@@ -5,16 +5,17 @@ AI 助手服务层
 """
 
 import json
+from asgiref.sync import sync_to_async
 from .agent_service import get_agent_service
 from .utils import sse_format
 
 
-async def call_agent_stream(agent_type, messages, config, user=None, cancel_event=None):
+async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=None):
     """
     调用智能体进行流式对话
 
     Args:
-        agent_type: 智能体类型 (chat/test_planner/script_generator/bug_analyzer)
+        agent_id: 智能体唯一ID（UUID）
         messages: 消息列表
         config: LLM 配置
         user: 当前用户
@@ -28,35 +29,44 @@ async def call_agent_stream(agent_type, messages, config, user=None, cancel_even
         return
 
     agent_service = get_agent_service()
-    agent = agent_service.get_agent(agent_type, config)
+    agent = await agent_service.get_agent(agent_id, config)
 
     # 设置取消事件
     if cancel_event:
         agent._cancel_event = cancel_event
 
-    # 知识库上下文检索：如果智能体关联了知识库，自动检索相关内容
+    # 知识库上下文检索：只有智能体关联了知识库时才检索
     try:
-        from apps.tools.knowledge.services.retrieval_service import retrieval_service
-        kb_results = await retrieval_service.search_for_agent(
-            query=messages[-1].get("content", "") if messages else "",
-            agent_type=agent_type,
-            user=user,
-        )
-        if kb_results:
-            kb_context = retrieval_service.format_context(kb_results)
-            config["knowledge_context"] = kb_context
-            # 通知前端知识库检索结果
-            yield sse_format({
-                "type": "knowledge_retrieval",
-                "total": len(kb_results),
-                "sources": [
-                    {
-                        "title": r.get("metadata", {}).get("title", "未知来源"),
-                        "score": round(r.get("score", 0), 2),
-                    }
-                    for r in kb_results
-                ],
-            })
+        # 先快速检查是否有知识库绑定，避免不必要的查询
+        from apps.tools.knowledge.models import KnowledgeBaseAgent
+        has_kb = await KnowledgeBaseAgent.objects.filter(
+            agent_config__agent_id=agent_id
+        ).aexists()
+        if has_kb:
+            from apps.tools.knowledge.services.retrieval_service import retrieval_service
+            from .models import AiAgentConfig
+            _kb_agent_config = await AiAgentConfig.objects.filter(agent_id=agent_id).afirst()
+            if _kb_agent_config:
+                kb_results = await retrieval_service.search_for_agent(
+                    query=messages[-1].get("content", "") if messages else "",
+                    agent_config=_kb_agent_config,
+                    user=user,
+                )
+                if kb_results:
+                    kb_context = retrieval_service.format_context(kb_results)
+                    config["knowledge_context"] = kb_context
+                    # 通知前端知识库检索结果
+                    yield sse_format({
+                        "type": "knowledge_retrieval",
+                        "total": len(kb_results),
+                        "sources": [
+                            {
+                                "title": r.get("metadata", {}).get("title", "未知来源"),
+                                "score": round(r.get("score", 0), 2),
+                            }
+                            for r in kb_results
+                        ],
+                    })
     except Exception as e:
         # 知识库检索失败不影响主流程
         import logging
@@ -100,5 +110,9 @@ async def call_openai_stream(messages, config, user=None):
     调用 OpenAI Chat Completions API（流式）
     向后兼容，内部使用 AgentService
     """
-    async for chunk in call_agent_stream("chat", messages, config, user):
+    # 向后兼容：使用 chat 智能体的默认 agent_id
+    from .models import AiAgentConfig
+    _chat_agent = await sync_to_async(AiAgentConfig.objects.filter(is_builtin=True).afirst)()
+    _cid = str(_chat_agent.agent_id) if _chat_agent else "chat"
+    async for chunk in call_agent_stream(_cid, messages, config, user):
         yield chunk

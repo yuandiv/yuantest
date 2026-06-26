@@ -12,7 +12,7 @@ def create_notification(user, title, content, type="message", link="/system/noti
     :param content: 通知内容
     :param type: 通知类型 system/message/warning/error
     :param link: 点击跳转链接
-    :param priority: 优先级 normal/urgent
+    :param priority: 优先级 normal/urgent（保留参数，当前模型暂不支持该字段）
     """
     UserNotification.objects.create(
         user=user,
@@ -20,5 +20,4 @@ def create_notification(user, title, content, type="message", link="/system/noti
         content=content,
         type=type,
         link=link,
-        priority=priority,
     )

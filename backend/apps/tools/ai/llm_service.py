@@ -46,7 +46,8 @@ class LLMService:
         return self.config.get("api_key", "")
 
     def _get_model(self):
-        return self.config.get("model", "gpt-4o")
+        from django.conf import settings
+        return self.config.get("model", settings.DEFAULT_LLM_MODEL)
 
     def _get_temperature(self):
         return self.config.get("temperature", 0.7)
@@ -205,11 +206,14 @@ class LLMService:
                     yield {"type": "usage", "usage": usage}
                 continue
 
-            delta = choices[0].get("delta", {})
-            finish_reason = choices[0].get("finish_reason")
+            choice = choices[0]
+            delta = choice.get("delta", {})
+            finish_reason = choice.get("finish_reason")
 
-            # 处理思考链内容
-            thinking_content = extract_thinking_content(delta)
+            # 处理思考链内容（部分 API 在 choice 层级，部分在 delta 层级）
+            thinking_content = extract_thinking_content(choice)
+            if not thinking_content:
+                thinking_content = extract_thinking_content(delta)
             if thinking_content:
                 yield {"type": "thinking", "content": thinking_content}
 

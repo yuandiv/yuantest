@@ -2,9 +2,6 @@
 """
 AI 智能体评估命令
 使用 evaluation_cases.json 中的用例逐一测试，记录一次成功率
-
-用法：
-    python manage.py eval_agent --api-key sk-xxx [--api-url https://api.openai.com/v1] [--model gpt-4o] [--cases 1,2,3] [--agent-type chat] [--output result.json]
 """
 
 import asyncio
@@ -12,19 +9,29 @@ import json
 import time
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management.base import BaseCommand
 
 
 EVAL_CASES_PATH = Path(__file__).resolve().parent.parent.parent / "ai" / "evaluation_cases.json"
 
+_USAGE = (
+    'python manage.py eval_agent --api-key sk-xxx '
+    '[--api-url https://api.openai.com/v1] '
+    '[--model {model}] '
+    '[--cases 1,2,3] '
+    '[--agent-type chat] '
+    '[--output result.json]'
+).format(model=settings.DEFAULT_LLM_MODEL)
+
 
 class Command(BaseCommand):
-    help = "评估 AI 智能体：使用 evaluation_cases.json 中的用例逐一测试"
+    help = f"评估 AI 智能体：使用 evaluation_cases.json 中的用例逐一测试\n\n用法：\n    {_USAGE}"
 
     def add_arguments(self, parser):
         parser.add_argument("--api-key", type=str, required=True, help="LLM API Key")
         parser.add_argument("--api-url", type=str, default="https://api.openai.com/v1", help="LLM API URL")
-        parser.add_argument("--model", type=str, default="gpt-4o", help="LLM 模型名")
+        parser.add_argument("--model", type=str, default=settings.DEFAULT_LLM_MODEL, help="LLM 模型名")
         parser.add_argument("--cases", type=str, default=None, help="指定用例ID，逗号分隔，如 1,2,3")
         parser.add_argument("--agent-type", type=str, default="chat", help="智能体类型，默认 chat")
         parser.add_argument("--output", type=str, default=None, help="结果输出文件路径")

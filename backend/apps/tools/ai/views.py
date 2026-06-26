@@ -12,11 +12,12 @@ from rest_framework.views import APIView
 from core.async_view import AsyncAPIView
 from core.viewset import CustomModelViewSet
 from core.response import JsonResponse
-from .models import AiConversation, AiMessage, AiMCPConfig, AiAgentConfig, AiSkillConfig
+from .models import AiConversation, AiMessage, AiMCPConfig, AiAgentConfig, AiSkillConfig, AiModelConfig
 from .serializers import (
     AiConversationSerializer, AiConversationListSerializer,
     AiMessageSerializer, AiMCPConfigSerializer, AiAgentConfigSerializer,
     AiSkillConfigSerializer,
+    AiModelConfigSerializer,
 )
 from .services import call_agent_stream, call_openai_stream
 from .agent_service import get_agent_service
@@ -74,29 +75,51 @@ class AiChatView(AsyncAPIView):
         messages = request.data.get("messages", [])
         config = request.data.get("config", {})
         conversation_id = request.data.get("conversation_id")
-        agent_type = request.data.get("agent_type", "chat")
+        agent_id = request.data.get("agent_id")
         selected_skills = request.data.get("selected_skills", [])
         user = request.user
 
-        # 检查对话轮次限制
-        max_rounds = None
-        try:
-            from .models import AiAgentConfig
-            agent_config = await AiAgentConfig.objects.filter(agent_type=agent_type).afirst()
-            if agent_config:
-                max_rounds = agent_config.max_rounds
-                # 将 max_iterations 注入 config
-                config["max_iterations"] = agent_config.max_iterations
-        except Exception:
-            pass
+        # 如果前端未传 api_key，尝试从数据库模型配置中查找
+        if not config.get("api_key"):
+            model_name = config.get("model", "")
+            if model_name:
+                try:
+                    model_cfg = await AiModelConfig.objects.filter(
+                        model_name=model_name, is_active=True
+                    ).afirst()
+                    if model_cfg and model_cfg.api_key:
+                        config["api_key"] = model_cfg.api_key
+                        config["api_url"] = model_cfg.api_url
+                except Exception:
+                    pass
+
+        # 通过 agent_id 查找智能体配置
+        agent_config = None
+        if agent_id:
+            try:
+                agent_config = await AiAgentConfig.objects.filter(agent_id=agent_id).afirst()
+            except Exception:
+                pass
+
+        if not agent_config:
+            # fallback 到 chat 智能体
+            agent_config = await AiAgentConfig.objects.filter(
+                is_builtin=True
+            ).afirst()
+
+        # 从 agent_config 提取配置
+        # agent_config 已存在，直接使用
+        max_rounds = agent_config.max_rounds if agent_config else None
+        if agent_config:
+            config["max_iterations"] = agent_config.max_iterations
 
         # 注入 Skill 路由提示词到 config
         try:
             skill_prompt = ""
             if selected_skills:
                 skill_prompt = SkillManager.build_selected_skills_prompt(selected_skills)
-            if not skill_prompt:
-                skill_prompt = SkillManager.build_auto_routing_prompt(agent_type)
+            if not skill_prompt and agent_config:
+                skill_prompt = SkillManager.build_auto_routing_prompt(agent_config)
             if skill_prompt:
                 config["skill_prompt"] = skill_prompt
         except Exception:
@@ -156,7 +179,7 @@ class AiChatView(AsyncAPIView):
                     conversation=conversation,
                     role="user",
                     content=last_msg.get("content", ""),
-                    agent_type=agent_type,
+                    agent_config=agent_config,
                     creator=user,
                 )
                 last_user_msg_id = user_msg_obj.id
@@ -171,7 +194,7 @@ class AiChatView(AsyncAPIView):
             cancel_event = asyncio.Event()
 
             try:
-                async for chunk in call_agent_stream(agent_type, messages, config, user, cancel_event):
+                async for chunk in call_agent_stream(agent_id, messages, config, user, cancel_event):
                     # chunk 格式: "data: {...}\n\n"
                     try:
                         if chunk.startswith("data: "):
@@ -192,7 +215,7 @@ class AiChatView(AsyncAPIView):
                                             content="",
                                             thinking=current_thinking,
                                             iteration=current_iteration,
-                                            agent_type=agent_type,
+                                            agent_config=agent_config,
                                             creator=user,
                                         )
                                         current_thinking = ""
@@ -205,7 +228,7 @@ class AiChatView(AsyncAPIView):
                                             role="assistant",
                                             content=ai_content,
                                             iteration=data.get("iteration"),
-                                            agent_type=agent_type,
+                                            agent_config=agent_config,
                                             creator=user,
                                         )
                                         ai_content = ""
@@ -219,7 +242,7 @@ class AiChatView(AsyncAPIView):
                                         tool_name=data.get("tool_name", ""),
                                         tool_call_id=data.get("tool_call_id", ""),
                                         tool_args=data.get("tool_args"),
-                                        agent_type=agent_type,
+                                        agent_config=agent_config,
                                         creator=user,
                                     )
                                 elif data.get("type") == "plan":
@@ -231,7 +254,7 @@ class AiChatView(AsyncAPIView):
                                             "steps": data.get("steps", []),
                                             "reason": data.get("reason", ""),
                                         }, ensure_ascii=False),
-                                        agent_type=agent_type,
+                                        agent_config=agent_config,
                                         creator=user,
                                     )
                                 elif data.get("type") == "tool_result":
@@ -251,7 +274,7 @@ class AiChatView(AsyncAPIView):
                                             content=ai_content,
                                             iteration=data.get("iteration"),
                                             is_final=True,
-                                            agent_type=agent_type,
+                                            agent_config=agent_config,
                                             creator=user,
                                         )
                                         ai_content = ""
@@ -271,7 +294,7 @@ class AiChatView(AsyncAPIView):
                                             conversation=conversation,
                                             role="assistant",
                                             content=ai_content,
-                                            agent_type=agent_type,
+                                            agent_config=agent_config,
                                             creator=user,
                                         )
                                     # 更新用户消息状态为出错
@@ -321,9 +344,19 @@ class AiTestConnectionView(APIView):
     def post(self, request, *args, **kwargs):
         api_url = request.data.get("api_url", "").rstrip("/")
         api_key = request.data.get("api_key", "")
+        model_config_id = request.data.get("model_config_id")
 
         if not api_url:
             return JsonResponse(code=400, msg="API 地址不能为空")
+
+        # 如果没有传 api_key 但传了 model_config_id，从数据库查找
+        if not api_key and model_config_id:
+            try:
+                from .models import AiModelConfig
+                cfg = AiModelConfig.objects.get(id=model_config_id)
+                api_key = cfg.api_key
+            except (AiModelConfig.DoesNotExist, ValueError):
+                pass
 
         # 自动补全 /v1 后缀，与 LLMService 保持一致
         if not api_url.endswith("/v1"):
@@ -479,409 +512,6 @@ class AiAgentConfigViewSet(CustomModelViewSet):
     def perform_update(self, serializer):
         serializer.save(modifier=self.request.user)
 
-
-# ===== 需求智能导入/分析 =====
-
-# 预览令牌临时存储（生产环境应使用 Redis）
-_preview_store = {}
-
-REQUIREMENT_IMPORT_TEMPLATE_FIELDS = (
-    "name", "product", "module", "owner", "priority",
-    "origin", "classify", "desc", "criteria", "remark",
-)
-
-REQUIREMENT_EXTRACT_PROMPT = """你是一个专业的需求分析师。请从以下文档内容中提取需求，输出为JSON数组。
-
-## 需求模型字段定义
-- name: 需求名称（必填，简洁描述需求功能）
-- desc: 需求描述（详细说明功能、场景、约束）
-- criteria: 验收标准（可验证的通过条件，每行一条）
-- priority: 优先级（0-紧急, 1-高, 2-中, 3-低）
-- classify: 分类（0-功能, 1-性能, 2-安全, 3-兼容性, 4-可用性）
-- origin: 来源（0-客户需求, 1-内部需求, 2-市场需求, 3-合规需求）
-- remark: 备注
-
-## 提取规则
-1. 每个独立功能点提取为一条需求
-2. 对于只有简短描述的需求，自动展开生成详细的desc和criteria
-3. desc应包含：功能说明、适用场景、约束条件
-4. criteria应包含：功能验收条件、性能验收条件（如适用）
-5. 根据需求内容推断合理的priority和classify
-6. 如果文档中包含表格，每行通常对应一条需求
-
-## 文档内容
-{content}
-
-请输出JSON数组，每个元素对应一条需求。仅输出JSON，不要输出其他内容。"""
-
-REQUIREMENT_ENRICH_PROMPT = """你是一个专业的需求分析师。以下需求列表中部分字段为空，请根据需求名称和已有内容补全空缺字段。
-
-## 需要补全的需求
-{requirements}
-
-## 补全规则
-1. 对于desc为空或过短的需求，根据name展开生成详细描述（功能说明、适用场景、约束条件）
-2. 对于criteria为空的需求，根据name和desc生成可验证的验收标准（每行一条）
-3. 对于priority/classify/origin为空的需求，根据内容推断合理值
-4. 保留已有字段内容不变，仅补全空缺字段
-5. 输出完整的JSON数组（包含所有需求，含未修改的）
-
-请输出补全后的完整JSON数组。仅输出JSON，不要输出其他内容。"""
-
-
-class AiRequirementImportView(AsyncAPIView):
-    """需求智能导入接口"""
-    permission_classes = [IsAuthenticated]
-
-    async def post(self, request, *args, **kwargs):
-        action = request.data.get("action", "parse")
-
-        if action == "parse":
-            return await self._parse(request)
-        elif action == "confirm":
-            return await self._confirm(request)
-        else:
-            return JsonResponse(code=400, msg=f"无效的 action: {action}")
-
-    async def _parse(self, request):
-        """解析阶段：上传文件，返回提取结果供预览"""
-        file = request.FILES.get("file")
-        product_id = request.data.get("product_id")
-        config = request.data.get("config", {})
-        options = request.data.get("options", {})
-        ai_enrich = options.get("ai_enrich", True)
-
-        if not file:
-            return JsonResponse(code=400, msg="请上传文件")
-        if not product_id:
-            return JsonResponse(code=400, msg="请选择产品")
-        if not config.get("api_key"):
-            return JsonResponse(code=500, msg="未配置 API Key")
-
-        async def event_stream():
-            from .document_parser import DocumentParser
-            from .requirement_tools import _check_requirement_duplicates
-
-            # 1. 解析文档
-            yield sse_format({"type": "parse_start", "filename": file.name})
-
-            try:
-                parser = DocumentParser()
-                result = await asyncio.to_thread(parser.parse, file)
-            except (ValueError, ImportError) as e:
-                yield sse_format({"type": "error", "content": str(e)})
-                return
-
-            file_type = result["file_type"]
-            yield sse_format({
-                "type": "parse_progress",
-                "content": f"文件解析完成，类型: {'结构化' if file_type == 'structured' else '非结构化'}",
-            })
-
-            requirements = []
-            ai_enriched_fields = {}
-
-            if file_type == "structured":
-                # 结构化文件：模板匹配
-                match_result = DocumentParser.match_template(
-                    result["headers"], REQUIREMENT_IMPORT_TEMPLATE_FIELDS
-                )
-                yield sse_format({
-                    "type": "template_match",
-                    "matched": match_result["matched"],
-                    "fields": match_result["matched_fields"],
-                    "missing": match_result["missing_fields"],
-                    "extra": match_result["extra_fields"],
-                })
-
-                # 应用字段映射
-                field_mapping = match_result["field_mapping"]
-                for row in result["rows"]:
-                    mapped = {}
-                    for header, value in row.items():
-                        target_field = field_mapping.get(header)
-                        if target_field:
-                            mapped[target_field] = value
-                        else:
-                            mapped[header] = value
-                    requirements.append(mapped)
-
-                # 检查是否需要 AI 补全
-                needs_enrichment = False
-                for idx, req in enumerate(requirements):
-                    enriched = []
-                    if not req.get("desc") or len(req.get("desc", "").strip()) < 10:
-                        enriched.append("desc")
-                    if not req.get("criteria") or len(req.get("criteria", "").strip()) < 10:
-                        enriched.append("criteria")
-                    if not req.get("priority"):
-                        enriched.append("priority")
-                    if not req.get("classify"):
-                        enriched.append("classify")
-                    if enriched:
-                        ai_enriched_fields[str(idx)] = enriched
-                        needs_enrichment = True
-
-                if needs_enrichment and ai_enrich:
-                    yield sse_format({"type": "parse_progress", "content": "正在AI补全空缺字段..."})
-                    requirements = await self._enrich_requirements(requirements, config)
-            else:
-                # 非结构化文件：AI 全量提取
-                yield sse_format({"type": "parse_progress", "content": "正在AI提取需求..."})
-                requirements = await self._extract_requirements(result["raw_text"], config)
-                # 所有字段都是 AI 生成的
-                for idx in range(len(requirements)):
-                    ai_enriched_fields[str(idx)] = ["desc", "criteria"]
-
-            # 去重检测
-            req_names = [r.get("name", "") for r in requirements if r.get("name")]
-            duplicates = []
-            if req_names and product_id:
-                dup_result = await asyncio.to_thread(
-                    _check_requirement_duplicates,
-                    {"product_id": product_id, "requirement_names": req_names},
-                )
-                duplicates = dup_result.get("duplicates", [])
-
-            # 生成预览令牌
-            preview_token = str(uuid.uuid4())
-            _preview_store[preview_token] = {
-                "requirements": requirements,
-                "product_id": product_id,
-            }
-
-            yield sse_format({
-                "type": "extract_result",
-                "requirements": requirements,
-                "ai_enriched_fields": ai_enriched_fields,
-            })
-            yield sse_format({"type": "duplicate_check", "duplicates": duplicates})
-            yield sse_format({"type": "done", "preview_token": preview_token})
-
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
-
-    async def _confirm(self, request):
-        """确认阶段：用户确认后批量创建需求"""
-        preview_token = request.data.get("preview_token")
-        requirements = request.data.get("requirements", [])
-        duplicate_actions = request.data.get("duplicate_actions", {})
-
-        # 验证预览令牌
-        preview_data = _preview_store.pop(preview_token, None)
-        if not preview_data and not requirements:
-            return JsonResponse(code=400, msg="预览已过期，请重新解析")
-
-        product_id = preview_data.get("product_id") if preview_data else request.data.get("product_id")
-        if not requirements and preview_data:
-            requirements = preview_data.get("requirements", [])
-
-        from apps.pms.requirement.models import Requirement
-
-        success = 0
-        failed = 0
-        skipped = 0
-        errors = []
-
-        for req_data in requirements:
-            name = req_data.get("name", "").strip()
-            if not name:
-                failed += 1
-                errors.append({"name": "", "error": "需求名称为空"})
-                continue
-
-            # 检查重复处理方式
-            action = duplicate_actions.get(name, "create")
-            if action == "skip":
-                skipped += 1
-                continue
-
-            try:
-                if action == "override":
-                    # 覆盖已有需求
-                    existing = await Requirement.objects.filter(
-                        name=name, product_id=product_id
-                    ).afirst()
-                    if existing:
-                        existing.desc = req_data.get("desc", existing.desc)
-                        existing.criteria = req_data.get("criteria", existing.criteria)
-                        existing.priority = req_data.get("priority", existing.priority)
-                        existing.classify = req_data.get("classify", existing.classify)
-                        existing.origin = req_data.get("origin", existing.origin)
-                        existing.remark = req_data.get("remark", existing.remark)
-                        await existing.asave()
-                        success += 1
-                        continue
-
-                # 创建新需求
-                await Requirement.objects.acreate(
-                    name=name,
-                    product_id=product_id,
-                    module_id=req_data.get("module_id"),
-                    owner_id=req_data.get("owner_id"),
-                    priority=req_data.get("priority", "2"),
-                    classify=req_data.get("classify", "0"),
-                    origin=req_data.get("origin", "0"),
-                    desc=req_data.get("desc", ""),
-                    criteria=req_data.get("criteria", ""),
-                    remark=req_data.get("remark", ""),
-                    creator=request.user,
-                )
-                success += 1
-            except Exception as e:
-                failed += 1
-                errors.append({"name": name, "error": str(e)})
-
-        return JsonResponse(data={
-            "success": success,
-            "failed": failed,
-            "skipped": skipped,
-            "errors": errors,
-        }, msg="导入完成")
-
-    async def _extract_requirements(self, content: str, config: dict) -> list:
-        """使用 AI 从非结构化文本中提取需求"""
-        from .llm_service import LLMService
-        from .utils import safe_json_loads
-
-        llm = LLMService(config)
-        prompt = REQUIREMENT_EXTRACT_PROMPT.format(content=content[:8000])
-        messages = [{"role": "user", "content": prompt}]
-
-        try:
-            response = await llm.chat(messages, temperature=0.2)
-            result = safe_json_loads(response["content"])
-            if isinstance(result, list):
-                return result
-            return []
-        except Exception:
-            return []
-
-    async def _enrich_requirements(self, requirements: list, config: dict) -> list:
-        """使用 AI 补全空缺字段"""
-        from .llm_service import LLMService
-        from .utils import safe_json_loads
-
-        llm = LLMService(config)
-        req_json = json.dumps(requirements, ensure_ascii=False, indent=2)
-        prompt = REQUIREMENT_ENRICH_PROMPT.format(requirements=req_json[:8000])
-        messages = [{"role": "user", "content": prompt}]
-
-        try:
-            response = await llm.chat(messages, temperature=0.2)
-            result = safe_json_loads(response["content"])
-            if isinstance(result, list):
-                return result
-            return requirements
-        except Exception:
-            return requirements
-
-
-class AiRequirementAnalysisView(AsyncAPIView):
-    """需求智能分析接口"""
-    permission_classes = [IsAuthenticated]
-
-    async def post(self, request, *args, **kwargs):
-        requirement_ids = request.data.get("requirement_ids", [])
-        product_id = request.data.get("product_id")
-        analysis_types = request.data.get("analysis_types", [])
-        config = request.data.get("config", {})
-
-        if not config.get("api_key"):
-            return JsonResponse(code=500, msg="未配置 API Key")
-
-        if not requirement_ids and not product_id:
-            return JsonResponse(code=400, msg="请选择需求或产品")
-
-        # 构建分析请求消息
-        analysis_desc = "、".join(analysis_types) if analysis_types else "完整性、一致性、可测试性、隐含需求挖掘、覆盖度、风险评估、质量评分"
-
-        if requirement_ids:
-            req_desc = f"需求ID列表: {', '.join(str(rid) for rid in requirement_ids)}"
-        else:
-            req_desc = f"产品ID: {product_id}（分析该产品下所有需求）"
-
-        user_message = (
-            f"请对以下需求进行智能分析。\n\n"
-            f"分析范围: {req_desc}\n"
-            f"分析维度: {analysis_desc}\n\n"
-            f"请按以下步骤执行：\n"
-            f"1. 使用 query_objects 查询待分析的需求列表\n"
-            f"2. 对每个需求使用 analyze_data(analysis_type='requirement_quality') 获取客观质量指标\n"
-            f"3. 使用 discover_implicit_requirements 挖掘隐含需求\n"
-            f"4. 使用 analyze_data(analysis_type='requirement_coverage') 分析覆盖度\n"
-            f"5. 综合分析，输出结构化结果和 Markdown 报告"
-        )
-
-        messages = [{"role": "user", "content": user_message}]
-
-        # 收集分析内容，用于保存到数据库
-        collected_content = ""
-        collected_thinking = ""
-
-        async def event_stream():
-            nonlocal collected_content, collected_thinking
-
-            try:
-                async for chunk in call_agent_stream(
-                    "requirement_analyzer", messages, config, request.user
-                ):
-                    # 收集内容用于保存
-                    if chunk.startswith("data: "):
-                        try:
-                            data = json.loads(chunk[6:].strip())
-                            if data.get("type") == "content":
-                                collected_content += data.get("content", "")
-                            elif data.get("type") == "thinking":
-                                collected_thinking += data.get("content", "")
-                            elif data.get("type") == "done":
-                                # 分析完成，保存到数据库
-                                await self._save_analysis(
-                                    product_id=product_id,
-                                    requirement_ids=requirement_ids,
-                                    analysis_types=analysis_types,
-                                    report=collected_content,
-                                    user=request.user,
-                                )
-                        except (json.JSONDecodeError, KeyError):
-                            pass
-                    yield chunk
-            except (RequestAborted, GeneratorExit):
-                return
-
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
-
-    async def _save_analysis(self, product_id, requirement_ids, analysis_types, report, user):
-        """将分析结果保存到数据库"""
-        from apps.pms.requirement.analysis_models import RequirementAnalysis
-        from apps.pms.requirement.models import Requirement
-
-        try:
-            if not product_id and requirement_ids:
-                req = await Requirement.objects.filter(id__in=requirement_ids).afirst()
-                if req:
-                    product_id = req.product_id
-
-            analysis = await RequirementAnalysis.objects.acreate(
-                product_id=product_id,
-                analysis_types=analysis_types or ["completeness", "consistency", "testability", "implicit", "coverage", "risk", "quality_score"],
-                report=report,
-                summary=report[:200] if report else "",
-                status="completed",
-                creator=user,
-            )
-
-            if requirement_ids:
-                await analysis.requirements.aset(requirement_ids)
-
-        except Exception as e:
-            import logging
-            logging.getLogger(__name__).error(f"保存分析结果失败: {e}")
 
 
 # ===== MCP 状态 / 预设 / 导入 =====
@@ -1293,3 +923,18 @@ class EvaluateCasesView(APIView):
             return JsonResponse(data=report, msg="评估完成")
         except Exception as e:
             return JsonResponse(code=500, msg=f"评估失败: {str(e)}")
+
+
+# ===== 模型配置管理 =====
+
+class AiModelConfigViewSet(CustomModelViewSet):
+    """AI模型配置管理接口"""
+    queryset = AiModelConfig.objects.all()
+    serializer_class = AiModelConfigSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(creator=self.request.user)
+
+    def perform_update(self, serializer):
+        serializer.save(modifier=self.request.user)

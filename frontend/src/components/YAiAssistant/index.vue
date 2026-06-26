@@ -55,9 +55,9 @@
               <el-dropdown-menu>
                 <el-dropdown-item
                   v-for="agent in agentList"
-                  :key="agent.type"
-                  :command="agent.type"
-                  :class="{ 'is-active': currentAgent === agent.type }"
+                  :key="agent.agent_id"
+                  :command="agent.agent_id"
+                  :class="{ 'is-active': currentAgent === agent.agent_id }"
                 >
                   <div class="ai-agent-option">
                     <span class="ai-agent-option-name">{{ agent.name }}</span>
@@ -71,21 +71,21 @@
           </el-dropdown>
         </div>
         <div class="ai-drawer-header-right">
-          <div class="ai-header-status">
-            <span
-              class="ai-status-dot"
-              :class="{
-                'is-green': connectionStatus === 'green',
-                'is-red': connectionStatus === 'red',
-                'is-yellow': connectionStatus === 'yellow',
-              }"
-            >
-              <span
-                v-if="connectionStatus === 'green'"
-                class="ai-status-ping"
-              ></span>
+          <el-dropdown trigger="click" @command="selectModel" class="ai-model-selector">
+            <span class="ai-header-model">
+              {{ settings.model || '选择模型' }} <el-icon :size="12"><ArrowDown /></el-icon>
             </span>
-          </div>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item v-for="m in modelOptions" :key="m.id" :command="m.model_name"
+                  :class="{ 'is-active': settings.model === m.model_name }">
+                  <span class="ai-model-option-name">{{ m.name }}</span>
+                  <span class="ai-model-option-meta">{{ m.model_name }}</span>
+                </el-dropdown-item>
+                <el-dropdown-item v-if="modelOptions.length === 0" disabled>暂无可用模型</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
           <el-tooltip content="设置" placement="top">
             <el-icon
               class="ai-header-btn"
@@ -160,11 +160,6 @@
   <SettingsDialog
     v-model="settingVisible"
     :settings="settings"
-    :connection-status="connectionStatus"
-    :testing="testing"
-    :test-result="testResult"
-    @save="saveSettings"
-    @test-connection="handleTestConnection"
   />
 </template>
 
@@ -178,10 +173,11 @@ import {
   testConnection,
   listAgents,
 } from "@/api/tools/ai";
+import request from "@/utils/request";
 import Sidebar from "./Sidebar.vue";
 import MessageList from "./MessageList.vue";
 import ChatInput from "./ChatInput.vue";
-import SettingsDialog from "./SettingsDialog.vue";
+import SettingsDialog from "./settings";
 import RobotIcon from "./RobotIcon.vue";
 import { useRobotActions } from "./actions";
 
@@ -399,41 +395,34 @@ const currentConversationId = ref(null);
 const conversations = ref([]);
 
 // 智能体
-const currentAgent = ref("chat");
-const agentList = ref([
-  { type: "chat", name: "通用助手", description: "日常查询、操作和分析" },
-  {
-    type: "test_planner",
-    name: "测试规划师",
-    description: "基于需求生成结构化测试计划",
-  },
-  {
-    type: "design_generator",
-    name: "测试设计生成器",
-    description: "基于需求使用ISTQB方法论生成结构化测试设计",
-  },
-  {
-    type: "case_generator",
-    name: "用例生成器",
-    description: "根据测试设计批量生成测试用例",
-  },
-  {
-    type: "script_generator",
-    name: "脚本生成器",
-    description: "根据用例生成 pytest 脚本",
-  },
-  {
-    type: "bug_analyzer",
-    name: "缺陷分析师",
-    description: "分析缺陷分布、根因和趋势",
-  },
-]);
+const currentAgent = ref("");
+const agentList = ref([]);
+
+// 加载智能体列表
+async function loadAgentList() {
+  try {
+    const res = await request({ url: '/tools/ai/agent_configs/', method: 'get' });
+    const data = res.data || [];
+    agentList.value = data.map(a => ({
+      agent_id: a.agent_id,
+      name: a.name,
+      description: a.description || '',
+      max_rounds: a.max_rounds,
+      is_builtin: a.is_builtin,
+    }));
+    // 默认选中第一个
+    if (agentList.value.length > 0 && !currentAgent.value) {
+      currentAgent.value = agentList.value[0].agent_id;
+    }
+  } catch (e) { /* ignore */ }
+}
+loadAgentList();
 
 // 设置
 const settings = reactive({
   apiUrl: "https://api.openai.com/v1",
   apiKey: "",
-  model: "gpt-4o",
+  model: "deepseek-v4-flash",
   maxTokens: 2048,
   temperature: 0.7,
 });
@@ -443,12 +432,45 @@ const connectionStatus = ref("yellow");
 const testing = ref(false);
 const testResult = ref(null);
 
+// 可选模型列表（非纯嵌入模型）
+const modelOptions = ref([])
+async function loadModelOptions() {
+  try {
+    const res = await request({ url: '/tools/ai/model_configs/', method: 'get' })
+    modelOptions.value = (res.data || []).filter(m => {
+      const t = m.model_type
+      const types = Array.isArray(t) ? t : [t]
+      return types.some(type => type !== 'embedding') || types.length > 1
+    })
+  } catch (e) { /* ignore */ }
+}
+
+function selectModel(name) {
+  settings.model = name
+  saveSettings()
+}
+
 const { proxy } = getCurrentInstance();
 
 // 计算属性
 const currentAgentName = computed(() => {
-  const agent = agentList.value.find((a) => a.type === currentAgent.value);
+  const agent = agentList.value.find((a) => a.agent_id === currentAgent.value);
   return agent ? agent.name : "AI 助手";
+});
+
+const currentAgentType = computed(() => {
+  const agent = agentList.value.find((a) => a.agent_id === currentAgent.value);
+  // 通过智能体名称映射到类型键，用于匹配问候语和快捷操作
+  const nameMap = {
+    "通用助手": "chat",
+    "缺陷分析师": "bug_analyzer",
+    "需求分析师": "requirement_analyzer",
+    "测试规划师": "test_planner",
+    "脚本生成器": "script_generator",
+    "测试设计生成器": "design_generator",
+    "用例生成器": "case_generator",
+  };
+  return agent ? (nameMap[agent.name] || 'chat') : 'chat';
 });
 
 const currentAgentGreeting = computed(() => {
@@ -464,7 +486,7 @@ const currentAgentGreeting = computed(() => {
     requirement_analyzer:
       "你好！我是需求分析师，可以帮你对需求进行多维度质量分析。",
   };
-  return greetings[currentAgent.value] || greetings.chat;
+  return greetings[currentAgentType.value] || greetings.chat;
 });
 
 const currentQuickActions = computed(() => {
@@ -505,12 +527,12 @@ const currentQuickActions = computed(() => {
       { text: "模块缺陷分析", message: "分析各模块的缺陷数量分布" },
     ],
   };
-  return actions[currentAgent.value] || actions.chat;
+  return actions[currentAgentType.value] || actions.chat;
 });
 
 // 对话轮次计算
 const currentMaxRounds = computed(() => {
-  const agent = agentList.value.find((a) => a.type === currentAgent.value);
+  const agent = agentList.value.find((a) => a.agent_id === currentAgent.value);
   return agent?.max_rounds || null;
 });
 
@@ -602,9 +624,9 @@ async function handleTestConnection() {
 }
 
 // 切换智能体
-function switchAgent(type) {
+function switchAgent(agentId) {
   if (loading.value) return;
-  currentAgent.value = type;
+  currentAgent.value = agentId;
 }
 
 // Skill 选择变更
@@ -634,18 +656,6 @@ async function loadConversations() {
   try {
     const res = await listConversations({ page_size: 50 });
     conversations.value = res.data || [];
-  } catch (e) {
-    /* ignore */
-  }
-}
-
-// 加载智能体列表
-async function loadAgentList() {
-  try {
-    const res = await listAgents();
-    if (res.data && res.data.length > 0) {
-      agentList.value = res.data;
-    }
   } catch (e) {
     /* ignore */
   }
@@ -757,7 +767,7 @@ function handleSend(text) {
       messages: chatMessages,
       config,
       conversation_id: currentConversationId.value,
-      agent_type: currentAgent.value,
+      agent_id: currentAgent.value,
       selected_skills: selectedSkillIds.value,
     },
     (data) => {
@@ -933,6 +943,11 @@ function sendQuickMessage(text) {
 // 初始化
 onMounted(() => {
   loadSettings();
+  loadModelOptions();
+  // 如果有已保存的配置，自动检测连接状态
+  if (settings.apiKey && settings.apiUrl) {
+    handleTestConnection();
+  }
   const pos = loadFabPosition();
   fabPosition.left = pos.left;
   fabPosition.top = pos.top;
@@ -1057,6 +1072,22 @@ onUnmounted(() => {
 .ai-agent-selector {
   cursor: pointer;
 }
+
+.ai-header-model {
+  font-size: 13px;
+  color: var(--el-text-color-regular, #606266);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  &:hover { background: var(--el-fill-color-light, #f5f7fa); }
+}
+.ai-model-option-name { font-size: 13px; font-weight: 500; }
+.ai-model-option-meta { font-size: 11px; color: var(--el-text-color-placeholder, #a8abb2); margin-left: 8px; }
 
 .ai-drawer-title {
   font-size: 16px;

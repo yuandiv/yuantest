@@ -16,6 +16,8 @@ def _get_object_schema(args, user=None):
     """
     查询对象类型的字段结构
     返回字段名称、类型、是否必填、外键指向、枚举字典类型等信息
+    按【标量字段 → 外键字段 → 多对多 → 反向关联】排序，
+    确保创建对象所需的核心字段不会被截断
     """
     object_type = args.get("object_type")
 
@@ -28,34 +30,63 @@ def _get_object_schema(args, user=None):
     if not model:
         return {"error": f"无法加载模型: {object_type}"}
 
-    fields_info = []
     enum_fields = ENUM_FIELD_MAP.get(object_type, {})
 
-    for f in model._meta.get_fields():
-        field_info = {"name": f.name}
+    # 按类别分桶收集字段，确保重要字段排在前面
+    # priority: 0=标量, 1=外键, 2=正向多对多, 3=反向关联
+    buckets = {0: [], 1: [], 2: [], 3: []}
 
-        # 跳过内部字段
+    for f in model._meta.get_fields():
+        # 跳过内部审计字段（序列化器会自动处理）
         if f.name in ("creator", "modifier", "dept_belong_id"):
             continue
 
-        # 字段类型
+        field_info = {"name": f.name}
+        has_column = hasattr(f, "column") and f.column
+
+        # ===== 判断是否为反向关联 =====
+        # Django 的反向关联（auto_created=True）是 Django 自动创建的，
+        # 不是模型上定义的字段，创建/更新本对象时无需提供
+        is_reverse = getattr(f, 'auto_created', False)
+
+        if is_reverse:
+            # 反向关联 - 简化输出，只保留基本信息
+            if f.many_to_many or f.one_to_one:
+                type_label = "反向ManyToManyField" if f.many_to_many else "反向OneToOneField"
+                field_info["type"] = type_label
+            else:
+                field_info["type"] = "反向关系集合"
+            field_info["related_model"] = _get_model_name(f.related_model)
+            field_info["required"] = False
+            field_info["note"] = "创建/更新时无需提供"
+            buckets[3].append(field_info)
+            continue
+
+        # ===== 正向字段 =====
+        # 字段类型 + 优先级：必填的 FK 和数据字段在最前
         if f.many_to_many:
             field_info["type"] = "ManyToManyField"
             field_info["related_model"] = _get_model_name(f.related_model)
+            priority = 2
         elif f.many_to_one:
             field_info["type"] = "ForeignKey"
             field_info["related_model"] = _get_model_name(f.related_model)
             field_info["name"] = f.name + "_id"
             field_info["display_name"] = f.name
+            # 外键优先级：必填>可选
+            priority = 1
         elif f.one_to_one:
             field_info["type"] = "OneToOneField"
             field_info["related_model"] = _get_model_name(f.related_model)
-        elif hasattr(f, "column") and f.column:
+            priority = 2
+        elif has_column:
             field_info["type"] = type(f).__name__
+            # 标量字段：必填的（name,desc等）优先级0，可选的后移
+            priority = 0
         else:
-            continue
+            continue  # 跳过无法识别的字段
 
-        # 是否必填
+        # 是否必填（仅对正向字段有效）
         if hasattr(f, "blank"):
             field_info["required"] = not f.blank and not f.null
         elif hasattr(f, "null"):
@@ -65,11 +96,10 @@ def _get_object_schema(args, user=None):
         if hasattr(f, "verbose_name") and f.verbose_name:
             field_info["verbose_name"] = str(f.verbose_name)
 
-        # 枚举字典类型
+        # 枚举字典类型（仅正向标量字段可能有枚举映射）
         original_name = f.name
         if original_name in enum_fields:
             field_info["enum_dict_type"] = enum_fields[original_name]
-            # 获取枚举选项
             try:
                 enum_map = _get_enum_map(enum_fields[original_name])
                 field_info["enum_options"] = [
@@ -86,11 +116,42 @@ def _get_object_schema(args, user=None):
         if hasattr(f, "choices") and f.choices:
             field_info["choices"] = [{"value": c[0], "label": c[1]} for c in f.choices]
 
-        fields_info.append(field_info)
+        buckets[priority].append(field_info)
+
+    # 按优先级合并：标量(0) -> 外键(1) -> 多对多(2) -> 反向关联(3)
+    # 并在每个优先级内将必填字段排在前面
+    def _sort_bucket(bucket):
+        return sorted(bucket, key=lambda f: (0 if f.get("required") else 1, f.get("display_name", f["name"])))
+
+    # 关键优化：将 priority=0 中标量必填字段移到最前，
+    # 其余可选标量字段放到 priority=1 后面（即外键后面）
+    # 这样 name, desc, criteria 等必填数据字段排在外键前面
+    scalar_required = [f for f in buckets[0] if f.get("required")]
+    scalar_optional = [f for f in buckets[0] if not f.get("required")]
+
+    fields_info = (
+        _sort_bucket(scalar_required) +      # 先：必填标量（name, desc...）
+        _sort_bucket(buckets[1]) +            # 再：外键（product_id, owner_id...）
+        _sort_bucket(scalar_optional) +       # 然后：可选标量
+        _sort_bucket(buckets[2]) +            # 多对多
+        buckets[3]                            # 反向关联
+    )
+
+    # 在返回中增加一个摘要，帮助 AI 快速了解结构
+    required_count = sum(1 for f in fields_info if f.get("required"))
+    fk_count = len(buckets[1])
+    enum_count = sum(1 for f in buckets[0] if f.get("enum_dict_type"))
 
     return {
         "object_type": object_type,
         "model_name": model.__name__,
+        "summary": {
+            "total_fields": len(fields_info),
+            "required_fields_count": required_count,
+            "foreign_key_count": fk_count,
+            "enum_fields_count": enum_count,
+            "reverse_relations_count": len(buckets[3]),
+        },
         "fields": fields_info,
     }
 

@@ -6,10 +6,9 @@ from .views import (
     AiChatView, AiConversationViewSet, AiTestConnectionView,
     GenerateScriptView, AiAgentListView, AiTestPlanView,
     AiBugAnalysisView, AiMCPConfigViewSet, AiAgentConfigViewSet,
-    AiRequirementImportView, AiRequirementAnalysisView,
     AiMCPStatusView, AiMCPPresetView, AiSkillConfigViewSet,
     QualityStandardView, GenerateDesignView, GenerateCasesView,
-    EvaluateCasesView,
+    EvaluateCasesView, AiModelConfigViewSet,
 )
 
 router = routers.SimpleRouter()
@@ -17,6 +16,7 @@ router.register(r'conversations', AiConversationViewSet, basename='ai-conversati
 router.register(r'mcp_configs', AiMCPConfigViewSet, basename='ai-mcp-config')
 router.register(r'agent_configs', AiAgentConfigViewSet, basename='ai-agent-config')
 router.register(r'skill_configs', AiSkillConfigViewSet, basename='ai-skill-config')
+router.register(r'model_configs', AiModelConfigViewSet, basename='ai-model-config')
 
 urlpatterns = [
     path('chat/', AiChatView.as_view(), name='ai-chat'),
@@ -25,8 +25,6 @@ urlpatterns = [
     path('agents/', AiAgentListView.as_view(), name='ai-agent-list'),
     path('test_plan/', AiTestPlanView.as_view(), name='ai-test-plan'),
     path('bug_analysis/', AiBugAnalysisView.as_view(), name='ai-bug-analysis'),
-    path('requirement_import/', AiRequirementImportView.as_view(), name='ai-requirement-import'),
-    path('requirement_analysis/', AiRequirementAnalysisView.as_view(), name='ai-requirement-analysis'),
     path('mcp_status/', AiMCPStatusView.as_view(), name='ai-mcp-status'),
     path('mcp_presets/', AiMCPPresetView.as_view(), name='ai-mcp-presets'),
     path('mcp_configs/import_json/', AiMCPConfigViewSet.as_view({'post': 'import_json'}), name='ai-mcp-import-json'),

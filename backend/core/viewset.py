@@ -175,6 +175,20 @@ class CustomModelViewSet(
         根据请求数据中的ID列表批量删除 
         返回标准化响应格式 
         """
-        for model in self.get_queryset().filter(id__in=request.data):  
-            self._delete_model(model)
-        return JsonResponse(msg="删除成功") 
+        # 兼容多种前端传参格式：
+        #   1. 纯列表：[id1, id2, id3]
+        #   2. 对象包裹：{"ids": [id1, id2]} 或 {"ids": "id1,id2"}
+        #   3. 逗号分隔字符串：直接传 "id1,id2"
+        data = request.data
+        if isinstance(data, dict):
+            ids = data.get("ids") or data.get("idList") or data.get("pkList") or []
+        else:
+            ids = data
+        if isinstance(ids, str):
+            ids = [id_.strip() for id_ in ids.split(",") if id_.strip()]
+        if not isinstance(ids, (list, tuple)):
+            ids = [ids] if ids else []
+        with transaction.atomic():
+            for model in self.get_queryset().filter(id__in=ids):
+                self._delete_model(model)
+        return JsonResponse(msg="删除成功")

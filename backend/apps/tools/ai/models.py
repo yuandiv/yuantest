@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+import uuid
+
 from django.db import models
 from core.models import BaseModel, table_prefix
 
@@ -42,7 +44,10 @@ class AiMessage(BaseModel):
     thinking = models.TextField(default="", blank=True, verbose_name="思考链内容")
     iteration = models.IntegerField(null=True, blank=True, verbose_name="迭代轮次")
     is_final = models.BooleanField(default=False, verbose_name="是否最终回复")
-    agent_type = models.CharField(max_length=64, null=True, blank=True, verbose_name="智能体类型")
+    agent_config = models.ForeignKey(
+        "AiAgentConfig", null=True, blank=True, on_delete=models.SET_NULL,
+        verbose_name="智能体配置", db_constraint=False,
+    )
     token_usage = models.JSONField(null=True, blank=True, verbose_name="Token用量")
     status = models.CharField(
         max_length=32, null=True, blank=True,
@@ -60,19 +65,32 @@ class AiMessage(BaseModel):
 class AiAgentConfig(BaseModel):
     """智能体配置"""
 
-    agent_type = models.CharField(max_length=64, unique=True, verbose_name="智能体类型")
+    agent_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False, verbose_name="智能体唯一ID")
     name = models.CharField(max_length=128, verbose_name="智能体名称")
     description = models.TextField(default="", blank=True, verbose_name="描述")
     max_rounds = models.IntegerField(default=20, verbose_name="最大对话轮次")
     max_iterations = models.IntegerField(default=10, verbose_name="最大Agent Loop迭代次数")
     system_prompt = models.TextField(default="", blank=True, verbose_name="系统提示词")
+    allowed_tools = models.JSONField(default=list, blank=True, verbose_name="可用工具列表（空=全部可用）")
+    is_builtin = models.BooleanField(default=False, verbose_name="是否内置")
     enabled = models.BooleanField(default=True, verbose_name="是否启用")
+    max_tokens = models.IntegerField(default=4096, verbose_name="最大Token")
+    temperature = models.FloatField(default=0.7, verbose_name="温度")
+    order = models.IntegerField(default=0, verbose_name="排序权重")
 
     class Meta:
         db_table = table_prefix + "ai_agent_config"
         verbose_name = "智能体配置"
         verbose_name_plural = verbose_name
-        ordering = ["id"]
+        ordering = ["order", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["name", "is_builtin"],
+                name="unique_builtin_agent_name",
+                condition=models.Q(is_builtin=True),
+                violation_error_message="同名内置智能体已存在",
+            ),
+        ]
 
 
 class AiMCPConfig(BaseModel):
@@ -134,3 +152,33 @@ class AiSkillConfig(BaseModel):
         verbose_name = "AI技能配置"
         verbose_name_plural = verbose_name
         ordering = ["order", "id"]
+
+
+class AiModelConfig(BaseModel):
+    """AI模型配置（视觉 / 嵌入 / 推理 / 工具）"""
+    MODEL_TYPE_CHOICES = [
+        ("vision", "视觉"),
+        ("embedding", "嵌入"),
+        ("reasoning", "推理"),
+        ("tool", "工具"),
+    ]
+
+    name = models.CharField(max_length=128, verbose_name="显示名称")
+    model_type = models.JSONField(
+        default=list, blank=True, verbose_name="模型类型",
+        help_text="多选：vision(视觉)、embedding(嵌入)、reasoning(推理)、tool(工具)"
+    )
+    model_name = models.CharField(max_length=200, verbose_name="模型名称")
+    api_url = models.CharField(max_length=500, verbose_name="API地址")
+    api_key = models.TextField(blank=True, default="", verbose_name="API密钥")
+    is_active = models.BooleanField(default=True, verbose_name="是否启用")
+    order = models.IntegerField(default=0, verbose_name="排序权重")
+
+    class Meta:
+        db_table = table_prefix + "ai_model_config"
+        verbose_name = "AI模型配置"
+        verbose_name_plural = verbose_name
+        ordering = ["model_type", "order", "id"]
+
+    def __str__(self):
+        return f"{self.name} ({self.get_model_type_display()})"

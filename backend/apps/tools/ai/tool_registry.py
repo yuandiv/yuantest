@@ -548,19 +548,32 @@ def _register_builtin_tools(registry: ToolRegistry):
         if knowledge_base_id:
             kb_ids = [knowledge_base_id]
         else:
-            # 从 agent_type 关联的知识库中搜索
-            agent_type = arguments.get("agent_type", "chat")
+            # 从 agent_id 关联的知识库中搜索
+            agent_id = arguments.get("agent_id", "")
+            _agent_cfg_for_kb = None
+            if agent_id:
+                try:
+                    from apps.tools.ai.models import AiAgentConfig
+                    _cfg = await sync_to_async(AiAgentConfig.objects.get)(agent_id=agent_id)
+                    _agent_cfg_for_kb = _cfg
+                except Exception:
+                    pass
             from apps.tools.knowledge.models import KnowledgeBaseAgent
-            bindings = KnowledgeBaseAgent.objects.filter(
-                agent_config__agent_type=agent_type,
-                search_mode__in=['auto', 'always'],
-            ).values_list('knowledge_base_id', flat=True)
-            kb_ids = [str(kb_id) for kb_id in bindings]
+            if _agent_cfg_for_kb:
+                bindings = await sync_to_async(
+                    lambda: list(KnowledgeBaseAgent.objects.filter(
+                        agent_config=_agent_cfg_for_kb,
+                        search_mode__in=['auto', 'always'],
+                    ).values_list('knowledge_base_id', flat=True))
+                )()
+                kb_ids = [str(kb_id) for kb_id in bindings]
+            else:
+                kb_ids = []
 
         if not kb_ids:
             return {"results": [], "message": "未找到关联的知识库，请先配置知识库关联"}
 
-        results = await retrieval_service.search(
+        results = await sync_to_async(retrieval_service.search)(
             query=query,
             knowledge_base_ids=kb_ids,
         )

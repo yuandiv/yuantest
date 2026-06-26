@@ -7,9 +7,11 @@
 import logging
 from typing import AsyncGenerator, Optional
 
+from asgiref.sync import sync_to_async
+
 from .tool_registry import ToolRegistry, get_default_registry
 from .mcp_manager import MCPClientManager
-from .agents import AGENT_REGISTRY
+from .agents import GenericAgent
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +22,7 @@ class AgentService:
 
     职责：
     1. 管理共享的 ToolRegistry 和 MCPClientManager
-    2. 根据类型创建和缓存智能体实例
+    2. 根据 agent_id 查询数据库并创建智能体实例
     3. 提供统一的调用入口
     """
 
@@ -37,90 +39,67 @@ class AgentService:
     def mcp_manager(self) -> MCPClientManager:
         return self._mcp_manager
 
-    def get_agent(self, agent_type: str, config: dict = None):
+    async def get_agent(self, agent_id: str, config: dict = None):
         """
         获取智能体实例
 
         Args:
-            agent_type: 智能体类型 (chat/test_planner/script_generator/bug_analyzer)
+            agent_id: 智能体唯一ID（UUID，从数据库查询）
             config: LLM 配置
 
         Returns:
-            BaseAgent 实例
+            GenericAgent 实例
         """
-        # 默认使用 chat 智能体
-        if not agent_type or agent_type not in AGENT_REGISTRY:
-            agent_type = "chat"
+        config = config or {}
 
-        # 创建带配置的实例（每次可能配置不同，不缓存）
-        agent_class = AGENT_REGISTRY[agent_type]
-        agent = agent_class(
+        # 从数据库查找智能体配置
+        from .models import AiAgentConfig
+        try:
+            db_config = await sync_to_async(AiAgentConfig.objects.get)(agent_id=agent_id)
+        except (AiAgentConfig.DoesNotExist, ValueError):
+            # agent_id 无效或不存在，回退到 chat 智能体
+            db_config = await sync_to_async(AiAgentConfig.objects.filter(is_builtin=True).first)()
+            if not db_config:
+                # 极低概率：数据库完全没有数据时，创建一个空配置
+                db_config = AiAgentConfig(
+                    name="通用助手",
+                    system_prompt="你是测试管理系统 AI 助手。",
+                    allowed_tools=[],
+                    max_iterations=10,
+                )
+
+        # 将 DB 配置注入 config
+        if "max_iterations" not in config:
+            config["max_iterations"] = db_config.max_iterations
+
+        agent = GenericAgent(
             tool_registry=self._tool_registry,
-            config=config or {},
+            config=config,
+            db_config=db_config,
         )
         return agent
 
-    async def run_chat(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行通用对话"""
-        agent = self.get_agent("chat", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_test_plan(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行测试规划"""
-        agent = self.get_agent("test_planner", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_script_generate(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行脚本生成"""
-        agent = self.get_agent("script_generator", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_bug_analysis(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行缺陷分析"""
-        agent = self.get_agent("bug_analyzer", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_requirement_analysis(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行需求分析"""
-        agent = self.get_agent("requirement_analyzer", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_design_generate(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行测试设计生成"""
-        agent = self.get_agent("design_generator", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_case_generate(self, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """运行测试用例生成"""
-        agent = self.get_agent("case_generator", config)
-        async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
-            yield chunk
-
-    async def run_agent(self, agent_type: str, messages: list, config: dict, user=None) -> AsyncGenerator:
-        """统一运行入口"""
-        agent = self.get_agent(agent_type, config)
+    async def run_agent(self, agent_id: str, messages: list, config: dict, user=None) -> AsyncGenerator:
+        """统一运行入口：根据 agent_id 查找并运行智能体"""
+        agent = await self.get_agent(agent_id, config)
         async for chunk in agent.call_llm_with_agent_loop(messages, user=user):
             yield chunk
 
     def list_agents(self) -> list:
-        """列出所有可用智能体，优先从数据库读取"""
+        """列出所有可用智能体，从数据库读取"""
         try:
             from .models import AiAgentConfig
-            configs = AiAgentConfig.objects.filter(enabled=True).order_by("id")
+            configs = AiAgentConfig.objects.filter(enabled=True).order_by("order", "id")
             if configs.exists():
                 return [
                     {
-                        "type": c.agent_type,
+                        "id": c.id,
+                        "agent_id": str(c.agent_id),
                         "name": c.name,
                         "description": c.description,
                         "max_rounds": c.max_rounds,
                         "max_iterations": c.max_iterations,
+                        "is_builtin": c.is_builtin,
                     }
                     for c in configs
                 ]
@@ -129,13 +108,13 @@ class AgentService:
 
         # fallback 到硬编码默认值
         return [
-            {"type": "chat", "name": "通用助手", "description": "日常查询、操作和分析", "max_rounds": 20, "max_iterations": 12},
-            {"type": "test_planner", "name": "测试规划师", "description": "基于需求生成结构化测试计划", "max_rounds": 20, "max_iterations": 10},
-            {"type": "script_generator", "name": "脚本生成器", "description": "根据用例生成 pytest 自动化测试脚本", "max_rounds": 20, "max_iterations": 10},
-            {"type": "bug_analyzer", "name": "缺陷分析师", "description": "分析缺陷分布、根因和趋势", "max_rounds": 20, "max_iterations": 10},
-            {"type": "requirement_analyzer", "name": "需求分析师", "description": "对需求进行多维度质量分析，包括完整性、一致性、可测试性、隐含需求挖掘等", "max_rounds": 20, "max_iterations": 10},
-            {"type": "design_generator", "name": "测试设计生成器", "description": "基于需求使用ISTQB方法论生成结构化测试设计", "max_rounds": 20, "max_iterations": 10},
-            {"type": "case_generator", "name": "用例生成器", "description": "根据测试设计批量生成测试用例", "max_rounds": 20, "max_iterations": 15},
+            {"id": 0, "agent_id": "", "name": "通用助手", "description": "日常查询、操作和分析", "max_rounds": 20, "max_iterations": 12, "is_builtin": True},
+            {"id": 1, "agent_id": "", "name": "缺陷分析师", "description": "分析缺陷分布、根因和趋势", "max_rounds": 20, "max_iterations": 10, "is_builtin": True},
+            {"id": 2, "agent_id": "", "name": "需求分析师", "description": "对需求进行多维度质量分析", "max_rounds": 20, "max_iterations": 10, "is_builtin": True},
+            {"id": 3, "agent_id": "", "name": "测试规划师", "description": "基于需求生成结构化测试计划", "max_rounds": 20, "max_iterations": 10, "is_builtin": True},
+            {"id": 4, "agent_id": "", "name": "脚本生成器", "description": "根据用例生成自动化测试脚本", "max_rounds": 20, "max_iterations": 8, "is_builtin": True},
+            {"id": 5, "agent_id": "", "name": "测试设计生成器", "description": "基于需求使用ISTQB方法论生成结构化测试设计", "max_rounds": 20, "max_iterations": 10, "is_builtin": True},
+            {"id": 6, "agent_id": "", "name": "用例生成器", "description": "根据测试设计批量生成测试用例", "max_rounds": 20, "max_iterations": 15, "is_builtin": True},
         ]
 
     async def init_mcp(self):

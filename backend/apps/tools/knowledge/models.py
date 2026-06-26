@@ -16,23 +16,12 @@ class KnowledgeBase(BaseModel):
         verbose_name="所属项目",
         db_constraint=False,
     )
-    embedding_engine = models.CharField(
-        max_length=50,
-        default="openai",
-        choices=[("openai", "OpenAI"), ("ollama", "Ollama"), ("local", "本地模型")],
-        verbose_name="嵌入引擎",
-    )
-    embedding_model = models.CharField(
-        max_length=200, default="text-embedding-3-small", verbose_name="嵌入模型"
-    )
-    embedding_api_url = models.CharField(
-        max_length=500, blank=True, default="", verbose_name="嵌入API地址"
-    )
-    embedding_api_key = models.TextField(
-        blank=True, default="", verbose_name="嵌入API密钥"
-    )
-    embedding_dimensions = models.IntegerField(
-        null=True, blank=True, verbose_name="嵌入维度"
+    embedding_model_config = models.ForeignKey(
+        "tools.AiModelConfig",
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        verbose_name="嵌入模型配置",
+        db_constraint=False,
     )
     chunk_size = models.IntegerField(default=1000, verbose_name="分块大小")
     chunk_overlap = models.IntegerField(default=20, verbose_name="分块重叠")
@@ -64,24 +53,23 @@ class KnowledgeDocument(BaseModel):
     source_type = models.CharField(
         max_length=20,
         choices=[
-            ("online", "在线文档"),
-            ("offline", "离线文档"),
             ("url", "网页URL"),
             ("text", "纯文本"),
+            ("file", "文件上传"),
         ],
         verbose_name="来源类型",
     )
-    source_id = models.UUIDField(null=True, blank=True, verbose_name="源文档ID")
     title = models.CharField(max_length=500, verbose_name="文档标题")
     content = models.TextField(verbose_name="原始文本内容")
     word_count = models.IntegerField(default=0, verbose_name="字数")
     token_count = models.IntegerField(default=0, verbose_name="Token估算数")
+    metadata = models.JSONField(default=dict, blank=True, verbose_name="元数据（来源追溯等）")
     status = models.CharField(
         max_length=20,
         default="pending",
         choices=[
             ("pending", "待处理"),
-            ("processing", "处理中"),
+            ("processing", "向量化中"),
             ("completed", "已完成"),
             ("failed", "处理失败"),
         ],

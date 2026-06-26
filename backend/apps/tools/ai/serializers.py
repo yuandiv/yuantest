@@ -2,18 +2,23 @@
 
 from rest_framework import serializers
 from core.serializers import CustomModelSerializer
-from .models import AiConversation, AiMessage, AiMCPConfig, AiAgentConfig, AiSkillConfig
+from .models import AiConversation, AiMessage, AiMCPConfig, AiAgentConfig, AiSkillConfig, AiModelConfig
 
 
 class AiMessageSerializer(CustomModelSerializer):
     """AI消息序列化器"""
+
+    agent_config_name = serializers.CharField(
+        source='agent_config.name', read_only=True, default=None
+    )
 
     class Meta:
         model = AiMessage
         fields = [
             "id", "conversation", "role", "content", "tool_name",
             "tool_call_id", "tool_args", "tool_result", "thinking",
-            "iteration", "is_final", "agent_type", "token_usage", "status", "create_time"
+            "iteration", "is_final", "agent_config", "agent_config_name",
+            "token_usage", "status", "create_time",
         ]
         read_only_fields = ["id"]
 
@@ -52,8 +57,10 @@ class AiAgentConfigSerializer(CustomModelSerializer):
 
     class Meta:
         model = AiAgentConfig
-        fields = ["id", "agent_type", "name", "description", "max_rounds", "max_iterations", "system_prompt", "enabled", "create_time", "update_time"]
-        read_only_fields = ["id", "agent_type"]
+        fields = ["id", "agent_id", "name", "description", "max_rounds", "max_iterations",
+                  "max_tokens", "temperature", "system_prompt", "allowed_tools", "is_builtin", "enabled",
+                  "order", "create_time", "update_time"]
+        read_only_fields = ["id", "agent_id", "is_builtin"]
 
 
 class AiMCPConfigSerializer(CustomModelSerializer):
@@ -97,3 +104,17 @@ class AiSkillConfigSerializer(CustomModelSerializer):
         ret = super().to_representation(instance)
         ret["agent_ids"] = list(instance.agents.values_list("id", flat=True))
         return ret
+
+
+class AiModelConfigSerializer(CustomModelSerializer):
+    """AI模型配置序列化器"""
+
+    class Meta:
+        model = AiModelConfig
+        fields = ["id", "name", "model_type", "model_name", "api_url", "api_key",
+                  "is_active", "order",
+                  "create_time", "update_time"]
+        read_only_fields = ["id"]
+        extra_kwargs = {
+            "api_key": {"write_only": True},
+        }

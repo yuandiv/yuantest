@@ -143,7 +143,7 @@ async function handleAiGenerate() {
           } else if (data.type === "done") {
             form.value.script_source = "ai";
             form.value.script_config = {
-              model: aiConfig.model || "gpt-4o",
+              model: aiConfig.model || "deepseek-v4-flash",
               generated_at: new Date().toISOString(),
               extra_instructions: aiExtraInstructions.value,
             };

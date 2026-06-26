@@ -21,7 +21,7 @@ class BaseVectorStore(ABC):
     """向量存储抽象基类"""
 
     @abstractmethod
-    async def add_vectors(self, namespace: str, vectors: List[dict]) -> bool:
+    def add_vectors(self, namespace: str, vectors: List[dict]) -> bool:
         """
         添加向量
         vectors: [{"id": str, "vector": List[float], "metadata": dict, "content": str}, ...]
@@ -29,7 +29,7 @@ class BaseVectorStore(ABC):
         pass
 
     @abstractmethod
-    async def search(self, namespace: str, query_vector: List[float],
+    def search(self, namespace: str, query_vector: List[float],
                      top_k: int = 4, similarity_threshold: float = 0.25) -> List[dict]:
         """
         相似性搜索
@@ -38,12 +38,12 @@ class BaseVectorStore(ABC):
         pass
 
     @abstractmethod
-    async def delete_vectors(self, namespace: str, vector_ids: List[str]) -> bool:
+    def delete_vectors(self, namespace: str, vector_ids: List[str]) -> bool:
         """删除向量"""
         pass
 
     @abstractmethod
-    async def delete_namespace(self, namespace: str) -> bool:
+    def delete_namespace(self, namespace: str) -> bool:
         """删除整个命名空间"""
         pass
 
@@ -70,7 +70,7 @@ class LanceDBVectorStore(BaseVectorStore):
         """命名空间转表名"""
         return f"kb_{namespace.replace('-', '_')}"
 
-    async def add_vectors(self, namespace: str, vectors: List[dict]) -> bool:
+    def add_vectors(self, namespace: str, vectors: List[dict]) -> bool:
         """添加向量到 LanceDB"""
         try:
             import pyarrow as pa
@@ -102,7 +102,7 @@ class LanceDBVectorStore(BaseVectorStore):
             logger.error(f"添加向量失败: {e}")
             return False
 
-    async def search(self, namespace: str, query_vector: List[float],
+    def search(self, namespace: str, query_vector: List[float],
                      top_k: int = 4, similarity_threshold: float = 0.25) -> List[dict]:
         """在 LanceDB 中执行相似性搜索"""
         try:
@@ -141,7 +141,7 @@ class LanceDBVectorStore(BaseVectorStore):
             logger.error(f"向量搜索失败: {e}")
             return []
 
-    async def delete_vectors(self, namespace: str, vector_ids: List[str]) -> bool:
+    def delete_vectors(self, namespace: str, vector_ids: List[str]) -> bool:
         """删除指定向量"""
         try:
             db = self._get_db()
@@ -153,7 +153,7 @@ class LanceDBVectorStore(BaseVectorStore):
             logger.error(f"删除向量失败: {e}")
             return False
 
-    async def delete_namespace(self, namespace: str) -> bool:
+    def delete_namespace(self, namespace: str) -> bool:
         """删除整个命名空间（表）"""
         try:
             db = self._get_db()

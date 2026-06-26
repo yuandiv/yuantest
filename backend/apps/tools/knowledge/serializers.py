@@ -55,3 +55,20 @@ class KnowledgeBaseAgentSerializer(CustomModelSerializer):
         model = KnowledgeBaseAgent
         fields = "__all__"
         read_only_fields = ["id"]
+
+
+class KnowledgeSearchSerializer(serializers.Serializer):
+    """知识库搜索-序列化器"""
+
+    query = serializers.CharField(help_text="搜索查询")
+    knowledge_base_ids = serializers.ListField(child=serializers.CharField(), help_text="知识库ID列表")
+    top_k = serializers.IntegerField(default=4, help_text="返回文档数")
+    similarity_threshold = serializers.FloatField(default=0.25, help_text="相似性阈值")
+
+
+class EmbeddingTestSerializer(serializers.Serializer):
+    """嵌入测试-序列化器"""
+
+    api_url = serializers.CharField(help_text="API地址")
+    api_key = serializers.CharField(required=False, allow_blank=True, default="", help_text="API密钥")
+    embedding_model = serializers.CharField(default="BAAI/bge-small-zh-v1.5", help_text="嵌入模型名称")

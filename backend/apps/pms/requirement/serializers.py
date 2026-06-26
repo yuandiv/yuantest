@@ -57,7 +57,9 @@ class CreateUpdateRequirementSerializer(CustomModelSerializer):
     owner = UserNameWritableRelatedField(
         required=False, allow_empty=True, allow_null=True
     )
-    reviewers = UserNameWritableRelatedField(many=True)
+    reviewers = UserNameWritableRelatedField(
+        many=True, required=False, allow_empty=True
+    )
     testcase_set = BaseNameWritableRelatedField(
         many=True, required=False, allow_empty=True, allow_null=True
     )

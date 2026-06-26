@@ -36,27 +36,33 @@ class RetrievalService:
         # 获取嵌入配置
         config = embedding_config or {}
         if not config.get("embedding_model"):
-            # 从知识库配置中获取
+            # 从知识库关联的集中模型中获取配置
             from apps.tools.knowledge.models import KnowledgeBase
             try:
-                kb = KnowledgeBase.objects.get(id=knowledge_base_ids[0])
-                config = {
-                    "api_url": kb.embedding_api_url,
-                    "api_key": kb.embedding_api_key,
-                    "embedding_model": kb.embedding_model,
-                    "embedding_dimensions": kb.embedding_dimensions,
-                }
+                from asgiref.sync import sync_to_async
+                kb = await sync_to_async(KnowledgeBase.objects.get)(id=knowledge_base_ids[0])
+                embed_cfg = kb.embedding_model_config
+                if embed_cfg:
+                    config = {
+                        "api_url": embed_cfg.api_url,
+                        "api_key": embed_cfg.api_key,
+                        "embedding_model": embed_cfg.model_name,
+                    }
+                else:
+                    logger.warning(f"知识库 {knowledge_base_ids[0]} 未配置嵌入模型")
+                    return []
                 if not top_k or top_k == 4:
                     top_k = kb.top_k
                 if not similarity_threshold or similarity_threshold == 0.25:
                     similarity_threshold = kb.similarity_threshold
-            except Exception:
+            except Exception as e:
+                logger.error(f"获取知识库嵌入配置失败: {e}")
                 pass
 
         # Step 1: 嵌入查询
         embedding_service = EmbeddingService(config)
         try:
-            query_vector = await embedding_service.embed_query(query)
+            query_vector = await sync_to_async(embedding_service.embed_query)(query)
         except Exception as e:
             logger.error(f"查询嵌入失败: {e}")
             return []
@@ -70,7 +76,7 @@ class RetrievalService:
 
         for kb_id in knowledge_base_ids:
             try:
-                results = await vector_store.search(
+                results = await sync_to_async(vector_store.search)(
                     namespace=kb_id,
                     query_vector=query_vector,
                     top_k=top_k,
@@ -85,12 +91,18 @@ class RetrievalService:
 
         # Step 3: 合并排序
         all_results.sort(key=lambda x: x.get("score", 0), reverse=True)
-        return all_results[:top_k]
+        top_results = all_results[:top_k]
+        if not top_results:
+            logger.info(f"知识库检索无结果: query=\"{query}\", kb_ids={knowledge_base_ids}, threshold={similarity_threshold}")
+        else:
+            scores = [round(r.get("score", 0), 3) for r in top_results]
+            logger.info(f"知识库检索完成: query=\"{query}\", 结果数={len(top_results)}, 分数={scores}")
+        return top_results
 
     async def search_for_agent(
         self,
         query: str,
-        agent_type: str,
+        agent_config,
         user=None,
     ) -> List[dict]:
         """
@@ -98,11 +110,14 @@ class RetrievalService:
         根据智能体关联的知识库进行搜索
         """
         from apps.tools.knowledge.models import KnowledgeBaseAgent, KnowledgeBase
+        from asgiref.sync import sync_to_async
 
         # 查找智能体关联的知识库
-        bindings = KnowledgeBaseAgent.objects.filter(
-            agent_config__agent_type=agent_type,
-        ).select_related('knowledge_base', 'agent_config').order_by('-priority')
+        bindings = await sync_to_async(
+            lambda: list(KnowledgeBaseAgent.objects.filter(
+                agent_config=agent_config,
+            ).select_related('knowledge_base', 'agent_config').order_by('-priority'))
+        )()
 
         if not bindings:
             return []
@@ -115,17 +130,21 @@ class RetrievalService:
         kb_ids = [str(b.knowledge_base_id) for b in active_bindings]
         first_kb = active_bindings[0].knowledge_base
 
+        embed_cfg = first_kb.embedding_model_config
+        if not embed_cfg:
+            return []
+        embedding_config = {
+            "api_url": embed_cfg.api_url,
+            "api_key": embed_cfg.api_key,
+            "embedding_model": embed_cfg.model_name,
+        }
+
         return await self.search(
             query=query,
             knowledge_base_ids=kb_ids,
             top_k=first_kb.top_k,
             similarity_threshold=first_kb.similarity_threshold,
-            embedding_config={
-                "api_url": first_kb.embedding_api_url,
-                "api_key": first_kb.embedding_api_key,
-                "embedding_model": first_kb.embedding_model,
-                "embedding_dimensions": first_kb.embedding_dimensions,
-            },
+            embedding_config=embedding_config,
         )
 
     def format_context(self, results: List[dict]) -> str:

@@ -76,6 +76,7 @@ class RequirementViewSet(CustomModelViewSet):
 
     queryset = Requirement.objects.all()
     serializer_class = RequirementSerializer
+    lookup_value_regex = "[0-9a-f-]{36}"
     list_serializer_class = ListRequirementSerializer
     create_serializer_class = CreateUpdateRequirementSerializer
     update_serializer_class = CreateUpdateRequirementSerializer
