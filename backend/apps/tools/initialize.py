@@ -101,21 +101,7 @@ class Init(Initialize):
                 "parent_id": tools,
                 "sort": 3,
             },
-            {
-                "dept_belong_id": self.dept_belong_id,
-                "update_time": datetime.now(),
-                "create_time": datetime.now(),
-                "creator_id": self.creator_id,
-                "id": uuid.uuid4(),
-                "name": "知识库",
-                "type": "C",
-                "icon": "knowledge",
-                "path": "knowledge",
-                "component": "tools/knowledge/index",
-                "perms": "tools:knowledge:list",
-                "parent_id": tools,
-                "sort": 4,
-            },
+
         ]
         self.save(Menu, self.menu_oms_data, "菜单表")
 

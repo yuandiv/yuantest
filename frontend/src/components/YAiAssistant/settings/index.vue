@@ -1,5 +1,5 @@
 <template>
-  <y-dialog v-model="visible" title="AI 助手设置" width="800px" maxhight="70vh" append-to-body>
+  <y-dialog v-model="visible" title="AI 助手设置" width="960px" maxhight="70vh" append-to-body>
     <div class="ai-setting-layout">
       <div class="ai-setting-menu">
         <div v-for="tab in settingTabs" :key="tab.name" class="ai-setting-menu-item"

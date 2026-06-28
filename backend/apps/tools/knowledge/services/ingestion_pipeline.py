@@ -133,6 +133,13 @@ def vectorize_document(document_id: str) -> dict:
         kb.vector_count = sum(d.chunks.count() for d in kb.documents.all())
         kb.save(update_fields=["doc_count", "vector_count", "update_time"])
 
+        # P1 增强：使 BM25 索引缓存失效，下次检索时自动重建
+        try:
+            from .bm25_retriever import invalidate_bm25_index
+            invalidate_bm25_index(str(kb.id))
+        except Exception:
+            pass
+
         logger.info(f"文档向量化完成: {doc.title} ({len(chunks)} 个分块)")
         return {
             "document_id": str(doc.id),
@@ -295,6 +302,13 @@ def ingest_document(
         kb.vector_count = sum(d.chunks.count() for d in kb.documents.all())
         kb.save(update_fields=["doc_count", "vector_count", "update_time"])
 
+        # P1 增强：使 BM25 索引缓存失效，下次检索时自动重建
+        try:
+            from .bm25_retriever import invalidate_bm25_index
+            invalidate_bm25_index(str(kb.id))
+        except Exception:
+            pass
+
         logger.info(f"文档摄入完成: {doc.title} ({len(chunks)} 个分块)")
         return {
             "document_id": str(doc.id),
@@ -332,6 +346,13 @@ def delete_document_from_knowledge_base(document_id: str) -> bool:
         kb.doc_count = kb.documents.count()
         kb.vector_count = sum(d.chunks.count() for d in kb.documents.all())
         kb.save(update_fields=["doc_count", "vector_count", "update_time"])
+
+        # P1 增强：使 BM25 索引缓存失效
+        try:
+            from .bm25_retriever import invalidate_bm25_index
+            invalidate_bm25_index(str(kb.id))
+        except Exception:
+            pass
 
         return True
     except Exception as e:

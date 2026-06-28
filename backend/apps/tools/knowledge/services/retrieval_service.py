@@ -1,20 +1,28 @@
 # -*- coding: utf-8 -*-
 """
-RAG 检索服务
-实现查询嵌入 → 向量搜索 → 结果组装的完整检索流程
+RAG 检索服务（P1 增强：混合检索 + Rerank）
+
+P1 优化前：单路向量检索 → 按相似度排序 → 截断
+P1 优化后：查询改写 → 多路检索(向量+BM25) → RRF融合 → Cross-Encoder Rerank → 截断
+
+接口完全兼容：search() / search_for_agent() / format_context() 签名不变
+调用方（services.py / tool_registry.py / views.py）无需修改
 """
 
 import logging
 from typing import List, Optional
 
+from asgiref.sync import sync_to_async
+
 from .embedding_service import EmbeddingService
+from .hybrid_retrieval import hybrid_search
 from .vector_store import get_vector_store
 
 logger = logging.getLogger(__name__)
 
 
 class RetrievalService:
-    """RAG 检索服务"""
+    """RAG 检索服务（混合检索 + Rerank）"""
 
     async def search(
         self,
@@ -25,21 +33,24 @@ class RetrievalService:
         embedding_config: dict = None,
     ) -> List[dict]:
         """
-        RAG 检索流程：
-        1. 将 query 嵌入为向量
-        2. 在各知识库的向量空间中执行相似性搜索
-        3. 合并结果、按相似度排序、返回 top_k
+        混合检索流程（P1 增强）：
+
+        1. 查询改写/扩展（QueryRewriter）
+        2. 多路检索：向量检索 + BM25 关键词检索
+        3. RRF (Reciprocal Rank Fusion) 融合
+        4. Cross-Encoder Rerank 重排序
+        5. 返回 top_k 结果
+
+        自动降级：BM25/Rerank 不可用时回退到纯向量检索
         """
         if not query or not knowledge_base_ids:
             return []
 
-        # 获取嵌入配置
+        # 获取嵌入配置和知识库参数
         config = embedding_config or {}
         if not config.get("embedding_model"):
-            # 从知识库关联的集中模型中获取配置
             from apps.tools.knowledge.models import KnowledgeBase
             try:
-                from asgiref.sync import sync_to_async
                 kb = await sync_to_async(KnowledgeBase.objects.get)(id=knowledge_base_ids[0])
                 embed_cfg = kb.embedding_model_config
                 if embed_cfg:
@@ -59,18 +70,55 @@ class RetrievalService:
                 logger.error(f"获取知识库嵌入配置失败: {e}")
                 pass
 
-        # Step 1: 嵌入查询
+        # 调用混合检索管线
+        try:
+            results = await hybrid_search(
+                query=query,
+                knowledge_base_ids=knowledge_base_ids,
+                top_k=top_k,
+                similarity_threshold=similarity_threshold,
+                embedding_config=config,
+                enable_rerank=True,
+                enable_bm25=True,
+                enable_query_expansion=True,
+            )
+        except Exception as e:
+            logger.error(f"混合检索异常，降级为纯向量检索: {e}")
+            results = await self._fallback_vector_search(
+                query, knowledge_base_ids, top_k, similarity_threshold, config
+            )
+
+        if not results:
+            logger.info(f"知识库检索无结果: query=\"{query}\", kb_ids={knowledge_base_ids}")
+        else:
+            scores = [round(r.get("score", 0), 3) for r in results]
+            methods = [r.get("retrieval_method", "?") for r in results]
+            logger.info(f"知识库检索完成: query=\"{query}\", 结果数={len(results)}, 分数={scores}, 方法={methods}")
+
+        return results
+
+    async def _fallback_vector_search(
+        self,
+        query: str,
+        knowledge_base_ids: List[str],
+        top_k: int,
+        similarity_threshold: float,
+        config: dict,
+    ) -> List[dict]:
+        """降级：纯向量检索（混合检索失败时使用）"""
+        if not config or not config.get("embedding_model"):
+            return []
+
         embedding_service = EmbeddingService(config)
         try:
             query_vector = await sync_to_async(embedding_service.embed_query)(query)
         except Exception as e:
-            logger.error(f"查询嵌入失败: {e}")
+            logger.error(f"降级检索 - 查询嵌入失败: {e}")
             return []
 
         if not query_vector:
             return []
 
-        # Step 2: 在各知识库中搜索
         vector_store = get_vector_store()
         all_results = []
 
@@ -82,22 +130,14 @@ class RetrievalService:
                     top_k=top_k,
                     similarity_threshold=similarity_threshold,
                 )
-                # 添加知识库信息
                 for r in results:
                     r["knowledge_base_id"] = kb_id
                 all_results.extend(results)
             except Exception as e:
-                logger.error(f"知识库 {kb_id} 搜索失败: {e}")
+                logger.error(f"降级检索 - 知识库 {kb_id} 搜索失败: {e}")
 
-        # Step 3: 合并排序
         all_results.sort(key=lambda x: x.get("score", 0), reverse=True)
-        top_results = all_results[:top_k]
-        if not top_results:
-            logger.info(f"知识库检索无结果: query=\"{query}\", kb_ids={knowledge_base_ids}, threshold={similarity_threshold}")
-        else:
-            scores = [round(r.get("score", 0), 3) for r in top_results]
-            logger.info(f"知识库检索完成: query=\"{query}\", 结果数={len(top_results)}, 分数={scores}")
-        return top_results
+        return all_results[:top_k]
 
     async def search_for_agent(
         self,
@@ -109,8 +149,7 @@ class RetrievalService:
         为智能体检索知识库内容
         根据智能体关联的知识库进行搜索
         """
-        from apps.tools.knowledge.models import KnowledgeBaseAgent, KnowledgeBase
-        from asgiref.sync import sync_to_async
+        from apps.tools.knowledge.models import KnowledgeBaseAgent
 
         # 查找智能体关联的知识库
         bindings = await sync_to_async(

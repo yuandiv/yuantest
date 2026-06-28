@@ -10,9 +10,9 @@ from .agent_service import get_agent_service
 from .utils import sse_format
 
 
-async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=None):
+async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=None, conversation_id=None):
     """
-    调用智能体进行流式对话
+    调用智能体进行流式对话（LangGraph 驱动）
 
     Args:
         agent_id: 智能体唯一ID（UUID）
@@ -20,6 +20,7 @@ async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=
         config: LLM 配置
         user: 当前用户
         cancel_event: 取消事件，用于中断 Agent Loop
+        conversation_id: 对话ID，用于 LangGraph 状态持久化（thread_id）
 
     Yields:
         str: SSE 格式的事件字符串
@@ -27,6 +28,11 @@ async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=
     if not config.get("api_key"):
         yield sse_format({"type": "error", "content": "未配置 API Key，请在设置中配置"})
         return
+
+    # 注入 conversation_id 到 config，供 LangGraph checkpointer 作为 thread_id
+    # 实现状态持久化与中断恢复
+    if conversation_id:
+        config["conversation_id"] = str(conversation_id)
 
     agent_service = get_agent_service()
     agent = await agent_service.get_agent(agent_id, config)
@@ -55,14 +61,16 @@ async def call_agent_stream(agent_id, messages, config, user=None, cancel_event=
                 if kb_results:
                     kb_context = retrieval_service.format_context(kb_results)
                     config["knowledge_context"] = kb_context
-                    # 通知前端知识库检索结果
+                    # 通知前端知识库检索结果（P1 增强：含检索方法信息）
                     yield sse_format({
                         "type": "knowledge_retrieval",
                         "total": len(kb_results),
+                        "retrieval_method": "hybrid",  # P1: 混合检索(向量+BM25+Rerank)
                         "sources": [
                             {
                                 "title": r.get("metadata", {}).get("title", "未知来源"),
                                 "score": round(r.get("score", 0), 2),
+                                "method": r.get("retrieval_method", "vector"),
                             }
                             for r in kb_results
                         ],

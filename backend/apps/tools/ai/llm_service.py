@@ -174,12 +174,15 @@ class LLMService:
         yield 事件类型：
         - {"type": "content", "content": "..."} — 文本内容增量
         - {"type": "thinking", "content": "..."} — 思考链增量
+        - {"type": "thinking_end"} — 思考结束（推理→内容切换时自动发出）
         - {"type": "tool_calls", "tool_calls": [...]} — 工具调用完成
         - {"type": "stop", "finish_reason": "..."} — 停止
         - {"type": "usage", "usage": {...}} — Token 用量
         """
         tool_calls_buffer = {}
         current_tool_call_id = None
+        # 跟踪推理状态：模型从 reasoning 切换到 content 时自动发出 thinking_end
+        has_thinking = False
 
         async for line in response.aiter_lines():
             if not line:
@@ -215,10 +218,16 @@ class LLMService:
             if not thinking_content:
                 thinking_content = extract_thinking_content(delta)
             if thinking_content:
+                has_thinking = True
                 yield {"type": "thinking", "content": thinking_content}
+                logger.debug(f"推理内容增量: {thinking_content[:80]}...")
 
             # 处理工具调用
             if delta.get("tool_calls"):
+                # 推理→工具调用切换时发出 thinking_end
+                if has_thinking:
+                    yield {"type": "thinking_end"}
+                    has_thinking = False
                 for tool_call_delta in delta["tool_calls"]:
                     tc_id = tool_call_delta.get("id") or current_tool_call_id
                     if tc_id:
@@ -239,10 +248,17 @@ class LLMService:
                     if tool_call_delta.get("function", {}).get("arguments"):
                         tool_calls_buffer[tc_index]["function"]["arguments"] += tool_call_delta["function"]["arguments"]
 
-            # 处理文本内容（移除 think 标签）
+            # 处理文本内容（清除 think 标签）
             if delta.get("content"):
+                # 推理→内容切换时发出 thinking_end
+                if has_thinking:
+                    yield {"type": "thinking_end"}
+                    has_thinking = False
                 content = delta["content"]
-                yield {"type": "content", "content": content}
+                # 清除  {{--<think> 标签（防止思考内容同时出现在 content 中）
+                content = strip_think_tags(content)
+                if content:
+                    yield {"type": "content", "content": content}
 
             # 工具调用完成
             if finish_reason == "tool_calls" and tool_calls_buffer:
@@ -268,6 +284,10 @@ class LLMService:
 
             # 停止
             if finish_reason == "stop":
+                # 如果还有未结束的思考，发出 thinking_end
+                if has_thinking:
+                    yield {"type": "thinking_end"}
+                    has_thinking = False
                 usage = data.get("usage", {})
                 yield {"type": "stop", "finish_reason": "stop", "usage": usage}
 

@@ -9,6 +9,8 @@ from .views import (
     AiMCPStatusView, AiMCPPresetView, AiSkillConfigViewSet,
     QualityStandardView, GenerateDesignView, GenerateCasesView,
     EvaluateCasesView, AiModelConfigViewSet,
+    AiTraceView, AiCostStatsView,
+    AiMemoryView,
 )
 
 router = routers.SimpleRouter()
@@ -32,5 +34,8 @@ urlpatterns = [
     path('generate-design/', GenerateDesignView.as_view(), name='ai-generate-design'),
     path('generate-cases/', GenerateCasesView.as_view(), name='ai-generate-cases'),
     path('evaluate-cases/', EvaluateCasesView.as_view(), name='ai-evaluate-cases'),
+    path('traces/', AiTraceView.as_view(), name='ai-traces'),
+    path('cost_stats/', AiCostStatsView.as_view(), name='ai-cost-stats'),
+    path('memories/', AiMemoryView.as_view(), name='ai-memories'),
 ]
 urlpatterns += router.urls

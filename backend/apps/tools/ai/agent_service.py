@@ -12,6 +12,7 @@ from asgiref.sync import sync_to_async
 from .tool_registry import ToolRegistry, get_default_registry
 from .mcp_manager import MCPClientManager
 from .agents import GenericAgent
+from .langgraph_agent import LangGraphAgent
 
 logger = logging.getLogger(__name__)
 
@@ -72,7 +73,10 @@ class AgentService:
         if "max_iterations" not in config:
             config["max_iterations"] = db_config.max_iterations
 
-        agent = GenericAgent(
+        # 使用 LangGraph 驱动的 Agent（P0 优化：替代原 GenericAgent）
+        # LangGraphAgent 继承 BaseAgent，复用 prompt 构建逻辑，
+        # 执行循环交给 LangGraph StateGraph（Plan-Execute 分离 + 并行工具 + 状态持久化 + HITL）
+        agent = LangGraphAgent(
             tool_registry=self._tool_registry,
             config=config,
             db_config=db_config,

@@ -192,9 +192,15 @@ class AiChatView(AsyncAPIView):
             current_iteration = None
             current_tool_call = None
             cancel_event = asyncio.Event()
+            # 可观测性：累积本轮 token 用量，用于更新对话级聚合
+            round_usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+            round_request_id = None
 
             try:
-                async for chunk in call_agent_stream(agent_id, messages, config, user, cancel_event):
+                async for chunk in call_agent_stream(
+                    agent_id, messages, config, user, cancel_event,
+                    conversation_id=conversation_id_val,
+                ):
                     # chunk 格式: "data: {...}\n\n"
                     try:
                         if chunk.startswith("data: "):
@@ -265,6 +271,15 @@ class AiChatView(AsyncAPIView):
                                             tool_call_id=data.get("tool_call_id"),
                                         ).aupdate(tool_result=data.get("result"))
                                         current_tool_call = None
+                                elif data.get("type") == "usage":
+                                    # P2 可观测性：累积本轮 token 用量
+                                    usage_data = data.get("usage", {})
+                                    round_usage["prompt_tokens"] += usage_data.get("prompt_tokens", 0)
+                                    round_usage["completion_tokens"] += usage_data.get("completion_tokens", 0)
+                                    round_usage["total_tokens"] += usage_data.get("total_tokens", 0)
+                                elif data.get("type") == "trace_summary":
+                                    # P2 可观测性：记录本轮 request_id，用于关联 trace
+                                    round_request_id = data.get("request_id")
                                 elif data.get("type") == "done":
                                     # AI 回复完成，保存 AI 消息
                                     if ai_content:
@@ -288,6 +303,26 @@ class AiChatView(AsyncAPIView):
                                     # 更新用户消息状态为已完成
                                     if last_user_msg_id:
                                         await AiMessage.objects.filter(id=last_user_msg_id).aupdate(status="completed")
+                                    # P2 可观测性：更新对话级 token 聚合
+                                    if round_usage["total_tokens"] > 0:
+                                        from django.db.models import F
+                                        await AiConversation.objects.filter(id=conversation.id).aupdate(
+                                            total_prompt_tokens=F("total_prompt_tokens") + round_usage["prompt_tokens"],
+                                            total_completion_tokens=F("total_completion_tokens") + round_usage["completion_tokens"],
+                                            total_tokens=F("total_tokens") + round_usage["total_tokens"],
+                                        )
+                                    # P3 长期记忆：后台异步提取记忆（不阻塞 SSE 响应）
+                                    try:
+                                        from .memory_service import memory_service
+                                        asyncio.create_task(
+                                            memory_service.extract_from_conversation(
+                                                conversation_id=str(conversation.id),
+                                                user=user,
+                                                agent_config=agent_config,
+                                            )
+                                        )
+                                    except Exception:
+                                        pass
                                 elif data.get("type") == "error":
                                     if ai_content:
                                         await AiMessage.objects.acreate(
@@ -938,3 +973,269 @@ class AiModelConfigViewSet(CustomModelViewSet):
 
     def perform_update(self, serializer):
         serializer.save(modifier=self.request.user)
+
+
+# ===== 可观测性：Trace 查询 + 成本统计 =====
+
+class AiTraceView(APIView):
+    """
+    AI 调用链路追踪查询
+
+    GET /tools/ai/traces/?request_id=xxx  — 查询单次请求的完整调用链
+    GET /tools/ai/traces/?conversation_id=xxx — 查询对话的所有 trace
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        from .models import AiTrace
+
+        request_id = request.query_params.get("request_id")
+        conversation_id = request.query_params.get("conversation_id")
+        trace_type = request.query_params.get("trace_type")
+        limit = min(int(request.query_params.get("limit", 100)), 500)
+
+        qs = AiTrace.objects.all()
+
+        if request_id:
+            qs = qs.filter(request_id=request_id)
+        elif conversation_id:
+            qs = qs.filter(conversation_id=conversation_id)
+        else:
+            return JsonResponse(code=400, msg="请提供 request_id 或 conversation_id 参数")
+
+        if trace_type:
+            qs = qs.filter(trace_type=trace_type)
+
+        traces = qs.order_by("request_id", "seq")[:limit]
+
+        result = []
+        for t in traces:
+            result.append({
+                "id": str(t.id),
+                "request_id": t.request_id,
+                "seq": t.seq,
+                "trace_type": t.trace_type,
+                "node_name": t.node_name,
+                "iteration": t.iteration,
+                "input_summary": t.input_summary[:200] if t.input_summary else "",
+                "output_summary": t.output_summary[:200] if t.output_summary else "",
+                "duration_ms": t.duration_ms,
+                "status": t.status,
+                "error_message": t.error_message,
+                "prompt_tokens": t.prompt_tokens,
+                "completion_tokens": t.completion_tokens,
+                "total_tokens": t.total_tokens,
+                "metadata": t.metadata,
+                "create_time": t.create_time.isoformat() if t.create_time else None,
+            })
+
+        return JsonResponse(data={"traces": result, "total": len(result)}, msg="查询成功")
+
+
+class AiCostStatsView(APIView):
+    """
+    AI 成本统计
+
+    GET /tools/ai/cost_stats/?range=7days — 按日期范围统计成本
+    GET /tools/ai/cost_stats/?group_by=agent — 按维度聚合（agent/user/date）
+
+    返回：总 token 用量、按维度分组的 token 分布、调用次数
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        from .models import AiConversation, AiTrace
+        from django.db.models import Sum, Count
+        from datetime import datetime, timedelta
+
+        range_str = request.query_params.get("range", "7days")
+        group_by = request.query_params.get("group_by", "date")
+
+        # 计算日期范围
+        now = datetime.now()
+        if range_str == "1day":
+            start_date = now - timedelta(days=1)
+        elif range_str == "30days":
+            start_date = now - timedelta(days=30)
+        elif range_str == "all":
+            start_date = None
+        else:  # 7days
+            start_date = now - timedelta(days=7)
+
+        # 对话级统计
+        conv_qs = AiConversation.objects.all()
+        if start_date:
+            conv_qs = conv_qs.filter(create_time__gte=start_date)
+
+        total_conversations = conv_qs.count()
+
+        # 聚合 token
+        agg = conv_qs.aggregate(
+            total_prompt=Sum("total_prompt_tokens"),
+            total_completion=Sum("total_completion_tokens"),
+            total_tokens_sum=Sum("total_tokens"),
+        )
+        total_prompt = agg.get("total_prompt") or 0
+        total_completion = agg.get("total_completion") or 0
+        total_tokens = agg.get("total_tokens_sum") or 0
+
+        # Trace 级统计（更细粒度）
+        trace_qs = AiTrace.objects.all()
+        if start_date:
+            trace_qs = trace_qs.filter(create_time__gte=start_date)
+
+        trace_agg = trace_qs.filter(trace_type="llm_call").aggregate(
+            total_prompt=Sum("prompt_tokens"),
+            total_completion=Sum("completion_tokens"),
+            total_tokens_sum=Sum("total_tokens"),
+            call_count=Count("id"),
+        )
+        llm_call_count = trace_agg.get("call_count") or 0
+        tool_call_count = trace_qs.filter(trace_type="tool_call").count()
+        retrieval_count = trace_qs.filter(trace_type="retrieval").count()
+
+        # 按维度分组
+        groups = []
+        if group_by == "agent":
+            from .models import AiAgentConfig
+            for agent in AiAgentConfig.objects.all():
+                agent_traces = trace_qs.filter(agent_config=agent, trace_type="llm_call")
+                agent_agg = agent_traces.aggregate(
+                    tokens=Sum("total_tokens"),
+                    calls=Count("id"),
+                )
+                if (agent_agg.get("calls") or 0) > 0:
+                    groups.append({
+                        "key": agent.name,
+                        "agent_id": str(agent.agent_id),
+                        "total_tokens": agent_agg.get("tokens") or 0,
+                        "call_count": agent_agg.get("calls") or 0,
+                    })
+        elif group_by == "user":
+            from django.contrib.auth import get_user_model
+            User = get_user_model()
+            user_ids = conv_qs.values_list("user_id", flat=True).distinct()
+            for uid in user_ids:
+                user_conv = conv_qs.filter(user_id=uid)
+                user_agg = user_conv.aggregate(
+                    tokens=Sum("total_tokens"),
+                    convs=Count("id"),
+                )
+                if (user_agg.get("tokens") or 0) > 0:
+                    try:
+                        uname = User.objects.get(id=uid).username
+                    except Exception:
+                        uname = str(uid)
+                    groups.append({
+                        "key": uname,
+                        "total_tokens": user_agg.get("tokens") or 0,
+                        "conversation_count": user_agg.get("convs") or 0,
+                    })
+        else:
+            # 按日期分组
+            date_qs = trace_qs.filter(trace_type="llm_call")
+            if start_date:
+                date_qs = date_qs.filter(create_time__gte=start_date)
+            from django.db.models.functions import TruncDate
+            date_groups = date_qs.annotate(
+                date=TruncDate("create_time")
+            ).values("date").annotate(
+                tokens=Sum("total_tokens"),
+                calls=Count("id"),
+            ).order_by("date")
+            for dg in date_groups:
+                groups.append({
+                    "key": dg["date"].isoformat() if dg["date"] else "",
+                    "total_tokens": dg["tokens"] or 0,
+                    "call_count": dg["calls"] or 0,
+                })
+
+        # 估算成本（简单模型：$0.002/1K input, $0.006/1K output）
+        estimated_cost = round(
+            (total_prompt / 1000 * 0.002) + (total_completion / 1000 * 0.006), 4
+        )
+
+        return JsonResponse(data={
+            "range": range_str,
+            "summary": {
+                "total_conversations": total_conversations,
+                "total_prompt_tokens": total_prompt,
+                "total_completion_tokens": total_completion,
+                "total_tokens": total_tokens,
+                "estimated_cost_usd": estimated_cost,
+                "llm_call_count": llm_call_count,
+                "tool_call_count": tool_call_count,
+                "retrieval_count": retrieval_count,
+            },
+            "groups": groups,
+            "group_by": group_by,
+        }, msg="统计成功")
+
+
+# ===== 长期记忆管理 =====
+
+class AiMemoryView(APIView):
+    """
+    AI 长期记忆管理
+
+    GET  /tools/ai/memories/               — 查看当前用户的所有记忆
+    GET  /tools/ai/memories/?active=true   — 只看活跃记忆
+    GET  /tools/ai/memories/?type=preference — 按类型过滤
+    DELETE /tools/ai/memories/?memory_id=xxx — 删除指定记忆
+    POST /tools/ai/memories/decay/          — 手动触发记忆衰减
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, *args, **kwargs):
+        from .models import AiMemory
+
+        qs = AiMemory.objects.filter(user=request.user)
+        active_only = request.query_params.get("active", "").lower() == "true"
+        memory_type = request.query_params.get("type")
+        if active_only:
+            qs = qs.filter(is_active=True)
+        if memory_type:
+            qs = qs.filter(memory_type=memory_type)
+
+        qs = qs.order_by("-importance", "-create_time")[:200]
+
+        result = []
+        for m in qs:
+            result.append({
+                "id": str(m.id),
+                "memory_type": m.memory_type,
+                "content": m.content,
+                "importance": m.importance,
+                "access_count": m.access_count,
+                "is_active": m.is_active,
+                "source_conversation": str(m.source_conversation_id) if m.source_conversation_id else None,
+                "create_time": m.create_time.isoformat() if m.create_time else None,
+            })
+
+        return JsonResponse(data={"memories": result, "total": len(result)}, msg="查询成功")
+
+    def delete(self, request, *args, **kwargs):
+        from .models import AiMemory
+
+        memory_id = request.query_params.get("memory_id")
+        if not memory_id:
+            return JsonResponse(code=400, msg="请提供 memory_id 参数")
+
+        deleted, _ = AiMemory.objects.filter(id=memory_id, user=request.user).delete()
+        if deleted:
+            return JsonResponse(msg="记忆已删除")
+        return JsonResponse(code=404, msg="记忆不存在或无权删除")
+
+    def post(self, request, *args, **kwargs):
+        """手动触发记忆衰减"""
+        from .memory_service import memory_service
+        from asgiref.sync import async_to_sync
+
+        action = request.data.get("action", "decay")
+        if action == "decay":
+            count = async_to_sync(memory_service.decay_memories)(user=request.user)
+            return JsonResponse(data={"decayed_count": count}, msg=f"已标记 {count} 条记忆为不活跃")
+        return JsonResponse(code=400, msg="不支持的操作")

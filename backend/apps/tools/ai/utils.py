@@ -117,22 +117,21 @@ def safe_json_loads(text):
 def extract_thinking_content(delta_or_message):
     """
     从 LLM 响应中提取思考链内容
-    支持三种格式：
+    支持多种格式：
     1. reasoning_content 字段（DeepSeek 等模型原生支持）
-    2. thinking_delta 字段（流式模式）
-    3. <think...</think 标签解析
+    2. reasoning 字段（部分 API 提供商使用）
+    3. thinking_delta 字段（流式模式）
+    4. thinking 字段（Anthropic Claude thinking 模式等）
+    5. thought 字段（部分国产模型使用）
+    6. <think...</think 标签解析（QwQ 等模型）
     """
-    # 格式1: reasoning_content（非流式）
-    reasoning = delta_or_message.get("reasoning_content", "")
-    if reasoning:
-        return reasoning
+    # 依次检查所有已知字段名（优先级：原生字段 > 通用字段 > 标签解析）
+    for field in ("reasoning_content", "reasoning", "thinking_delta", "thinking", "thought"):
+        value = delta_or_message.get(field, "")
+        if value:
+            return value
 
-    # 格式2: thinking_delta（流式）
-    thinking_delta = delta_or_message.get("thinking_delta", "")
-    if thinking_delta:
-        return thinking_delta
-
-    # 格式3: 从 content 中解析 <think 标签
+    # 从 content 中解析 <think 标签
     content = delta_or_message.get("content", "")
     if content and "<think" in content:
         think_match = re.search(r'<think[^>]*>([\s\S]*?)(?:</think|$)', content)
