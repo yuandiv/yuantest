@@ -44,10 +44,7 @@ function handleChange(val) {
 }
 
 function goProductlist() {
-  const id = productStore.currentProduct?.id;
-  if (id) {
-    router.push(`/pms/product`);
-  }
+  router.push('/pms/product');
 }
 </script>
 

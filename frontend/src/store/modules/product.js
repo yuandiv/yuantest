@@ -1,4 +1,4 @@
-import { listProduct, getProduct, getFirstProduct } from '@/api/pms/product'
+import { listProduct, getProduct } from '@/api/pms/product'
 
 const useProductStore = defineStore(
   'product',
@@ -46,15 +46,7 @@ const useProductStore = defineStore(
           this.currentProduct = this.productList[0]
           localStorage.setItem('currentProductId', this.productList[0].id)
         } else {
-          try {
-            const res = await getFirstProduct()
-            this.currentProduct = res.data
-            if (this.currentProduct) {
-              localStorage.setItem('currentProductId', this.currentProduct.id)
-            }
-          } catch {
-            this.currentProduct = null
-          }
+          this.currentProduct = null
         }
       }
     }

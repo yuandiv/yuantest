@@ -704,13 +704,11 @@ function cancel() {
 function handleAdd() {
   reset();
   initTreeData();
-  getUser().then((response) => {
-    getRoles();
-    getPosts();
-    open.value = true;
-    title.value = "添加用户";
-    form.value.password = initPassword.value;
-  });
+  getRoles();
+  getPosts();
+  open.value = true;
+  title.value = "添加用户";
+  form.value.password = initPassword.value;
 }
 
 /** 修改按钮操作 */

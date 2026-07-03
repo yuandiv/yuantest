@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, onMounted, onBeforeUnmount } from "vue";
 import { Marked } from "marked";
 import hljs from "highlight.js";
 import "highlight.js/styles/vs2015.css";

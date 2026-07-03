@@ -42,9 +42,11 @@ class DashboardViewSet(CustomModelViewSet):
         cases_status_merged = defaultdict(int)
         bugs_status_merged = defaultdict(int)
 
+        # 统计属性列表（循环内外共用，必须在循环外定义以避免产品为空时未绑定）
+        attr_names = ["requirement", "module", "version", "job", "testcase", "bug", "testdesign"]
+
         for product in products:
             # 累加 total_counts
-            attr_names = ["requirement", "module", "version", "job", "testcase", "bug", "testdesign"]
             for attr in attr_names:
                 total_counts[attr] += getattr(product, f"{attr}_set").count()
 
