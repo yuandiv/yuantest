@@ -20,6 +20,11 @@ class TestDesign(CoreModel):
     design_source = models.CharField(max_length=20, default="manual", verbose_name="设计来源")
     design_config = models.JSONField(default=dict, verbose_name="AI生成配置", blank=True)
     evaluation_report = models.JSONField(default=dict, verbose_name="评估报告", blank=True)
+    review_status = models.CharField(
+        max_length=20, default="draft",
+        verbose_name="评审状态",
+        help_text="draft=草稿, reviewing=评审中, approved=已通过, rejected=已驳回"
+    )
 
     def __str__(self) -> str:
         return self.name

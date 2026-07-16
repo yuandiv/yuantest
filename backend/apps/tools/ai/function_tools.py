@@ -766,8 +766,8 @@ def _batch_create(args, user=None):
         return {"error": "缺少 object_type 参数"}
     if not items or not isinstance(items, list):
         return {"error": "缺少 items 参数或格式不正确（应为数组）"}
-    if len(items) > 20:
-        return {"error": "单次批量创建最多支持 20 个对象"}
+    if len(items) > 50:
+        return {"error": "单次批量创建最多支持 50 个对象，如需创建更多请分批调用"}
 
     results = []
     errors = []

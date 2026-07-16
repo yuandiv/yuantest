@@ -66,6 +66,50 @@ async def _auto_save_script(testcase_data, script, framework_type):
         pass
 
 
+async def _validate_and_save_report(testcase_data, script, framework_type):
+    """验证脚本质量并保存质量报告
+
+    调用框架适配器的validate_script方法，将检查结果写入ScriptQualityReport。
+
+    Args:
+        testcase_data: 用例数据字典
+        script: 脚本内容
+        framework_type: 框架类型
+
+    Returns:
+        dict: 质量检查结果（保存失败返回None）
+    """
+    try:
+        from apps.tms.testcase.adapters.registry import get_adapter
+        from apps.tms.testcase.models import ScriptQualityReport
+
+        adapter = get_adapter(framework_type)
+        testcase_steps = testcase_data.get("steps", [])
+        result = adapter.validate_script(script, testcase_steps)
+
+        # 保存质量报告到数据库
+        testcase_id = testcase_data.get("id")
+        if testcase_id:
+            await ScriptQualityReport.objects.acreate(
+                testcase_id=testcase_id,
+                script_source="ai",
+                overall_score=result["overall_score"],
+                quality_level=result["quality_level"],
+                syntax_passed=result["syntax_passed"],
+                static_score=result["static_score"],
+                semantic_coverage=result["semantic_coverage"],
+                details={
+                    "syntax_errors": result["syntax_errors"],
+                    "static_issues": result["static_issues"],
+                },
+                suggestions=result["suggestions"],
+            )
+
+        return result
+    except Exception:
+        return None
+
+
 class AiChatView(AsyncAPIView):
     """AI助手对话接口"""
 
@@ -428,6 +472,7 @@ class GenerateScriptView(AsyncAPIView):
         config = request.data.get("config", {})
         framework_type = request.data.get("framework_type", "pytest")
         auto_save = request.data.get("auto_save", True)
+        auto_validate = request.data.get("auto_validate", True)
 
         if not config.get("api_key"):
             return JsonResponse(code=500, msg="未配置 API Key")
@@ -454,6 +499,18 @@ class GenerateScriptView(AsyncAPIView):
                 script = _extract_script_from_sse(script_content)
                 if script:
                     await _auto_save_script(testcase_data, script, framework_type)
+
+                    # 自动质量检查
+                    if auto_validate:
+                        validation_result = await _validate_and_save_report(
+                            testcase_data, script, framework_type
+                        )
+                        if validation_result:
+                            # 推送质量检查结果到前端
+                            yield sse_format({
+                                "type": "script_validation",
+                                "data": validation_result,
+                            })
 
         response = StreamingHttpResponse(
             event_stream(),

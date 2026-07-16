@@ -147,3 +147,6 @@ def finalize_execution(job_id, job_execution_id):
     update_execution(
         job_execution_id, status=Status.SUCCESS.value, finished=datetime.now()
     )
+    # 执行完成后自动触发AI分析
+    from apps.tms.tasks import analyze_execution_result
+    analyze_execution_result.delay(job_id, job_execution_id)

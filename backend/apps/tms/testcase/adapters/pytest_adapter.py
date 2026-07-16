@@ -5,7 +5,10 @@ Pytest 框架适配器
 """
 
 import os
+import ast
+import py_compile
 import shutil
+import tempfile
 from .base import FrameworkAdapter
 
 
@@ -249,3 +252,243 @@ def test_step_{step_id:03d}():
             dest = os.path.join(local_path, "framework")
             if not os.path.exists(dest):
                 shutil.copytree(framework_src, dest)
+
+    def validate_script(self, script: str, testcase_steps: list = None) -> dict:
+        """验证 pytest 脚本质量
+
+        执行三层检查：语法检查(py_compile+ast)、静态分析(导入/函数/断言)、语义覆盖率(步骤覆盖)。
+
+        Args:
+            script: 脚本内容
+            testcase_steps: 用例步骤列表（可选，用于语义覆盖率检查）
+
+        Returns:
+            dict: 质量检查结果
+        """
+        result = {
+            "syntax_passed": False,
+            "syntax_errors": [],
+            "static_score": 0,
+            "static_issues": [],
+            "semantic_coverage": 0.0,
+            "overall_score": 0,
+            "quality_level": "poor",
+            "suggestions": [],
+        }
+
+        if not script or not script.strip():
+            result["syntax_errors"].append("脚本内容为空")
+            result["suggestions"].append("请先生成脚本内容")
+            return result
+
+        # 第一层：语法检查
+        syntax_passed, syntax_errors = self._check_syntax(script)
+        result["syntax_passed"] = syntax_passed
+        result["syntax_errors"] = syntax_errors
+
+        if not syntax_passed:
+            result["suggestions"].append("脚本存在语法错误，请修复后再进行后续检查")
+            result["overall_score"] = 0
+            result["quality_level"] = "poor"
+            return result
+
+        # 第二层：静态分析
+        static_score, static_issues = self._static_analyze(script)
+        result["static_score"] = static_score
+        result["static_issues"] = static_issues
+
+        # 第三层：语义覆盖率
+        semantic_coverage = self._check_semantic_coverage(script, testcase_steps)
+        result["semantic_coverage"] = round(semantic_coverage, 2)
+
+        # 计算综合评分
+        overall = int(syntax_passed * 30 + static_score * 0.5 + semantic_coverage * 20)
+        result["overall_score"] = min(overall, 100)
+
+        # 确定质量等级
+        if result["overall_score"] >= 90:
+            result["quality_level"] = "excellent"
+        elif result["overall_score"] >= 75:
+            result["quality_level"] = "good"
+        elif result["overall_score"] >= 60:
+            result["quality_level"] = "fair"
+        else:
+            result["quality_level"] = "poor"
+
+        # 生成改进建议
+        result["suggestions"] = self._generate_suggestions(result, static_issues)
+
+        return result
+
+    def _check_syntax(self, script: str) -> tuple:
+        """检查 Python 脚本语法正确性
+
+        使用 py_compile 检查编译级语法错误，使用 ast 检查结构级语法问题。
+
+        Args:
+            script: 脚本内容
+
+        Returns:
+            tuple: (是否通过, 错误列表)
+        """
+        errors = []
+
+        # py_compile 检查
+        try:
+            with tempfile.NamedTemporaryFile(suffix='.py', mode='w', delete=False, encoding='utf-8') as f:
+                f.write(script)
+                temp_path = f.name
+            try:
+                py_compile.compile(temp_path, doraise=True)
+            finally:
+                os.unlink(temp_path)
+        except py_compile.PyCompileError as e:
+            errors.append(f"编译错误: {str(e)}")
+
+        # AST 解析检查
+        try:
+            ast.parse(script)
+        except SyntaxError as e:
+            errors.append(f"语法错误 (行{e.lineno}): {e.msg}")
+
+        return len(errors) == 0, errors
+
+    def _static_analyze(self, script: str) -> tuple:
+        """静态分析 pytest 脚本质量
+
+        检查项：是否有 pytest 导入、是否有测试函数、是否有断言、断言数量等。
+
+        Args:
+            script: 脚本内容
+
+        Returns:
+            tuple: (评分0-100, 问题列表)
+        """
+        issues = []
+        score = 100
+
+        try:
+            tree = ast.parse(script)
+        except SyntaxError:
+            return 0, ["脚本无法解析"]
+
+        # 检查 pytest 导入
+        has_pytest_import = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    if alias.name == 'pytest':
+                        has_pytest_import = True
+            elif isinstance(node, ast.ImportFrom):
+                if node.module == 'pytest':
+                    has_pytest_import = True
+        if not has_pytest_import:
+            issues.append("缺少 pytest 导入")
+            score -= 15
+
+        # 检查测试函数
+        test_functions = [
+            node for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')
+        ]
+        if not test_functions:
+            issues.append("缺少 test_ 开头的测试函数")
+            score -= 30
+
+        # 检查断言
+        assert_count = 0
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assert):
+                assert_count += 1
+            elif isinstance(node, ast.Call):
+                func = node.func
+                if isinstance(func, ast.Attribute) and func.attr in ('assertEqual', 'assertIn', 'assertTrue', 'assertFalse', 'assertIsNone', 'assertRaises'):
+                    assert_count += 1
+
+        if assert_count == 0 and test_functions:
+            issues.append("测试函数中缺少 assert 断言")
+            score -= 25
+        elif test_functions and assert_count < len(test_functions):
+            issues.append(f"断言数量不足（{assert_count}个断言 / {len(test_functions)}个测试函数），建议每个测试函数至少包含一个断言")
+            score -= 10
+
+        # 检查是否有 pass 占位符
+        for func in test_functions:
+            body = func.body
+            if len(body) == 1 and isinstance(body[0], ast.Pass):
+                issues.append(f"测试函数 {func.name} 仅有 pass 占位符，需补充实现")
+                score -= 10
+
+        return max(score, 0), issues
+
+    def _check_semantic_coverage(self, script: str, testcase_steps: list = None) -> float:
+        """检查脚本对用例步骤的语义覆盖率
+
+        通过关键词匹配判断脚本是否覆盖了用例步骤中描述的操作。
+
+        Args:
+            script: 脚本内容
+            testcase_steps: 用例步骤列表
+
+        Returns:
+            float: 覆盖率(0-1)
+        """
+        if not testcase_steps:
+            return 1.0
+
+        script_lower = script.lower()
+        covered = 0
+
+        for step in testcase_steps:
+            step_text = step.get("step", "").lower()
+            expected = step.get("exp", "").lower()
+
+            # 检查步骤描述中的关键词是否出现在脚本中
+            keywords = [w for w in step_text.split() if len(w) > 2]
+            if keywords and any(kw in script_lower for kw in keywords):
+                covered += 1
+                continue
+
+            # 检查预期结果关键词
+            expected_keywords = [w for w in expected.split() if len(w) > 2]
+            if expected_keywords and any(kw in script_lower for kw in expected_keywords):
+                covered += 1
+
+        return covered / len(testcase_steps) if testcase_steps else 1.0
+
+    def _generate_suggestions(self, result: dict, static_issues: list) -> list:
+        """根据检查结果生成改进建议
+
+        Args:
+            result: 检查结果字典
+            static_issues: 静态分析问题列表
+
+        Returns:
+            list: 改进建议列表
+        """
+        suggestions = []
+
+        if not result["syntax_passed"]:
+            suggestions.append("脚本存在语法错误，请先修复语法问题")
+
+        for issue in static_issues:
+            if "缺少 pytest 导入" in issue:
+                suggestions.append("请在脚本头部添加 `import pytest`")
+            elif "缺少 test_" in issue:
+                suggestions.append("请使用 test_ 前缀命名测试函数，如 test_login_success")
+            elif "缺少 assert" in issue:
+                suggestions.append("请在测试函数中添加 assert 断言来验证预期结果")
+            elif "断言数量不足" in issue:
+                suggestions.append("建议每个测试函数至少包含一个 assert 断言")
+            elif "pass 占位符" in issue:
+                suggestions.append("请补充 pass 占位函数的实际测试逻辑")
+
+        if result["semantic_coverage"] < 0.5:
+            suggestions.append("脚本对用例步骤的覆盖率较低，请确保覆盖所有测试步骤")
+        elif result["semantic_coverage"] < 0.8:
+            suggestions.append("脚本对部分用例步骤未覆盖，建议补充对应的测试逻辑")
+
+        if not suggestions:
+            suggestions.append("脚本质量良好，无需额外修改")
+
+        return suggestions

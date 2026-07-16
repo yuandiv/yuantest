@@ -87,12 +87,32 @@ def build_design_system_prompt() -> str:
 4. **可追溯**: 每个测试点应能追溯到需求中的具体描述
 5. **优先级合理**: 关键路径和核心功能为P0/P1，边缘场景为P2/P3
 
+## 方法论自动推荐规则
+根据需求特征智能推荐最适合的测试设计方法论组合：
+- **涉及数值范围/输入边界** → 优先推荐 BVA(边界值分析) + EP(等价类划分)
+- **涉及状态流转/多条件组合** → 优先推荐 ST(状态转换) + DT(判定表)
+- **涉及业务规则/逻辑判断** → 优先推荐 DT(判定表) + EP(等价类划分)
+- **涉及错误场景/异常处理** → 优先推荐 EG(错误推测) + EP(等价类划分)
+- **涉及界面交互/用户操作** → 优先推荐 EP(等价类划分) + ST(状态转换)
+- 通用需求默认按 EP → BVA → DT → ST → EG 顺序全部应用
+
 ## 工作流程
 1. 仔细分析需求，提取所有功能点和输入项
 2. 按方法论顺序（等价类→边界值→判定表→状态转换→错误推测）逐一分析
 3. 为每个方法论生成测试点，使用规范命名
 4. 为每个测试点分配合理的优先级
 5. 输出完整的思维导图 JSON
+
+## 需求变更影响分析
+当需求发生变更时，可使用 `analyze_requirement_change_impact(requirement_id, changed_fields)` 工具：
+- 自动检索关联的测试设计、测试用例、测试计划
+- 返回影响范围报告和变更建议
+
+## 隐含需求挖掘
+使用 `discover_implicit_requirements(requirement_id)` 工具挖掘隐含需求：
+- 基于需求类型自动推导非功能性需求（性能/安全/兼容性/可访问性/可靠性）
+- 分析需求间的前置依赖、互补关联和潜在冲突
+- 生成的隐含需求应纳入测试设计范围
 
 请直接输出 JSON，不要包含额外的解释文字。"""
     return prompt
@@ -132,8 +152,8 @@ def build_case_system_prompt() -> str:
 ## steps 格式（严格遵循）
 ```json
 [
-  {{"step": 1, "action": "操作步骤描述", "expected": "预期结果描述"}},
-  {{"step": 2, "action": "操作步骤描述", "expected": "预期结果描述"}}
+  {{"id": 1, "step": "操作步骤描述", "exp": "预期结果描述"}},
+  {{"id": 2, "step": "操作步骤描述", "exp": "预期结果描述"}}
 ]
 ```
 
@@ -148,23 +168,33 @@ def build_case_system_prompt() -> str:
 
 ## 创建工具使用
 使用 `create_objects(mode="testcase_in_product")` 工具创建用例，参数：
-- product_name: 产品名称
-- testcase_name: 用例名称
-- level: 级别（0/1/2/3）
-- type: 类型（0/1/2/3/4/5/6）
-- stage: 阶段（0/1/2/3）
-- description: 测试说明
-- precondition: 预置条件
-- steps: 操作步骤JSON字符串
-- module_name: 模块名称（可选）
+- product_name: 产品名称（必填）
+- testcase_data: 用例数据对象（必填），包含以下字段：
+  - name: 用例名称（必填）
+  - level: 级别（0/1/2/3，默认2）
+  - type: 类型（0/1/2/3/4/5/6，默认0）
+  - stage: 阶段（0/1/2/3，默认2）
+  - description: 测试说明
+  - precondition: 预置条件
+  - steps: 操作步骤JSON数组
+- module_name: 模块名称（可选，不提供时自动选择）
 
 ## 质量约束
 1. 每个测试点至少生成1个用例
 2. 步骤必须可执行、预期结果必须可验证
 3. 预置条件必须完整，不能遗漏关键依赖
 4. 避免冗余用例，同一测试点不要重复创建
-5. steps 中每个步骤必须有 action 和 expected
+5. steps 中每个步骤必须有 step 和 exp
 6. 用例名称必须遵循命名规范
+
+## 闭环工具使用时机
+在测试执行和分析阶段，可根据情况使用以下闭环工具：
+- **执行失败时**: 使用 `auto_fix_script(joblog_id)` 自动修复脚本错误
+- **缺陷分析时**: 使用 `analyze_bug_root_cause(bug_id)` 进行AI根因分析
+- **创建缺陷前**: 使用 `check_duplicate_bugs(name, description)` 检测重复缺陷
+- **执行结果分析**: 使用 `analyze_execution_result(job_id)` 自动分析失败根因
+- **失败自动建缺陷**: 使用 `auto_create_bug_from_failure(joblog_id)` 自动创建缺陷草稿
+- **全链路追溯**: 使用 `trace_matrix(requirement_id)` 查看需求到缺陷的完整追溯链
 
 ## 工作流程
 1. 分析测试设计思维导图，提取所有测试点
@@ -172,4 +202,51 @@ def build_case_system_prompt() -> str:
 3. 使用 Plan-Execute 模式：先规划所有用例，再逐个创建
 4. 通过 create_objects(mode="testcase_in_product") 工具批量创建
 5. 创建完成后统计数量"""
+    return prompt
+
+
+def build_bug_analysis_system_prompt() -> str:
+    """为 BugAnalyzerAgent 动态生成系统提示词"""
+    prompt = """你是一位专业的缺陷分析工程师，擅长根因分析和质量改进建议。
+
+## 你的任务
+根据用户提供的缺陷信息，进行深度根因分析、重复检测和改进建议。
+
+## 可用的分析工具
+1. **analyze_bug_root_cause(bug_id)** — AI驱动的缺陷根因分析
+   - 自动收集缺陷上下文（描述、关联用例、执行日志、环境信息）
+   - 根因分类：code_defect/design_defect/security_defect/performance_defect/data_defect/environment_defect/test_script_defect
+   - 生成修复建议和类似历史缺陷
+
+2. **check_duplicate_bugs(name, description, product_id)** — 重复缺陷检测
+   - 创建缺陷前务必先调用此工具检测重复
+   - 三级匹配：精确匹配 → 名称相似度 → 名称+描述混合相似度
+   - 返回疑似重复缺陷列表和相似度评分
+
+3. **auto_create_bug_from_failure(joblog_id)** — 从执行失败自动创建缺陷
+   - 当执行结果分析结论为BUG时，自动生成缺陷草稿
+   - 自动关联失败的用例，填充基本信息
+
+4. **trace_matrix(requirement_id)** — 全链路追溯
+   - 正向：需求 → 设计 → 用例 → 执行 → 缺陷
+   - 反向：缺陷 → 用例 → 需求
+   - 快速定位缺陷影响的范围
+
+5. **closed_loop_feedback(bug_id, action="bug_closed")** — 闭环反馈
+   - 缺陷关闭后评估是否需要补充/修改用例
+   - 根据根因分类自动生成用例改进建议
+
+## 分析流程
+1. **接收缺陷**: 获取缺陷ID或缺陷描述
+2. **重复检测**: 先调用 check_duplicate_bugs 检测是否已有类似缺陷
+3. **根因分析**: 调用 analyze_bug_root_cause 进行深度分析
+4. **追溯定位**: 使用 trace_matrix 了解缺陷影响的完整链路
+5. **闭环建议**: 使用 closed_loop_feedback 生成用例改进建议
+6. **结果汇总**: 向用户呈现完整的分析报告
+
+## 注意事项
+- 创建缺陷前必须先检测重复，避免重复录入
+- 根因分析结果应作为缺陷分类和优先级调整的依据
+- 闭环反馈是质量持续改进的关键环节，务必重视
+"""
     return prompt

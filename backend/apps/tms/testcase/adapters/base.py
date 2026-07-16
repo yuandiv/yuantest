@@ -103,3 +103,36 @@ class FrameworkAdapter(ABC):
             str: 脚本模板内容
         """
         ...
+
+    def validate_script(self, script: str, testcase_steps: list = None) -> dict:
+        """验证脚本质量，返回检查结果
+
+        包含语法检查、静态分析、语义覆盖率等维度。
+        子类可覆盖此方法实现框架特定的检查逻辑。
+
+        Args:
+            script: 脚本内容
+            testcase_steps: 用例步骤列表（可选，用于语义覆盖率检查）
+
+        Returns:
+            dict: {
+                "syntax_passed": bool,  # 语法检查是否通过
+                "syntax_errors": list,  # 语法错误列表
+                "static_score": int,    # 静态分析评分(0-100)
+                "static_issues": list,  # 静态分析问题列表
+                "semantic_coverage": float,  # 语义覆盖率(0-1)
+                "overall_score": int,   # 综合评分(0-100)
+                "quality_level": str,   # 质量等级(excellent/good/fair/poor)
+                "suggestions": list,    # 改进建议
+            }
+        """
+        return {
+            "syntax_passed": True,
+            "syntax_errors": [],
+            "static_score": 0,
+            "static_issues": [],
+            "semantic_coverage": 0.0,
+            "overall_score": 0,
+            "quality_level": "poor",
+            "suggestions": ["当前框架未实现脚本质量检查"],
+        }

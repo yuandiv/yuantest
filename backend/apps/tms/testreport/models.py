@@ -38,6 +38,11 @@ class TestReport(CoreModel):
     )
     start_time = models.DateTimeField(null=True, blank=True, verbose_name="开始时间")
     end_time = models.DateTimeField(null=True, blank=True, verbose_name="结束时间")
+    content = models.JSONField(
+        default=dict, blank=True,
+        verbose_name="报告内容",
+        help_text="结构化报告数据，包含执行概要、用例通过率、模块覆盖率、缺陷分布、风险项、改进建议等"
+    )
 
     def __str__(self) -> str:
         return self.name

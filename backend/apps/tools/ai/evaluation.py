@@ -31,13 +31,27 @@ class CaseSetEvaluator:
             if not design:
                 return []
 
-            # 通过产品关联查找用例
-            cases = list(
-                TestCase.objects.filter(product_id=design.product_id).values(
-                    "id", "name", "description", "precondition", "steps",
-                    "level", "type", "reqs",
+            # 优先通过设计关联的需求过滤用例
+            design_reqs = design.reqs if design.reqs else []
+            if design_reqs:
+                # 通过 reqs M2M 反向查询关联的用例
+                cases = list(
+                    TestCase.objects.filter(
+                        product_id=design.product_id,
+                        reqs__id__in=design_reqs,
+                    ).distinct().values(
+                        "id", "name", "description", "precondition", "steps",
+                        "level", "type", "reqs",
+                    )
                 )
-            )
+            else:
+                # 无关联需求时，回退到产品级查询
+                cases = list(
+                    TestCase.objects.filter(product_id=design.product_id).values(
+                        "id", "name", "description", "precondition", "steps",
+                        "level", "type", "reqs",
+                    )
+                )
             return cases
         except Exception as e:
             logger.error(f"获取测试用例失败: {e}")
@@ -94,6 +108,8 @@ class CaseSetEvaluator:
             "methodology_coverage": self._eval_methodology_coverage,
             "case_effectiveness": self._eval_case_effectiveness,
             "standardization": self._eval_standardization,
+            "runtime_pass_rate": self._eval_runtime_pass_rate,
+            "defect_detection_rate": self._eval_defect_detection_rate,
         }
         evaluator = evaluator_map.get(metric_key)
         if evaluator:
@@ -116,7 +132,7 @@ class CaseSetEvaluator:
                 issues.append(f"用例 {case.get('id', '?')} 步骤缺失")
             else:
                 for step in case["steps"]:
-                    if not step.get("action") or not step.get("expected"):
+                    if not step.get("step") or not step.get("exp"):
                         is_correct = False
                         issues.append(f"用例 {case.get('id', '?')} 步骤不完整")
                         break
@@ -139,7 +155,7 @@ class CaseSetEvaluator:
 
         for case in cases:
             steps = case.get("steps", [])
-            assertion_count = sum(1 for s in steps if s.get("expected"))
+            assertion_count = sum(1 for s in steps if s.get("exp"))
             total_assertions += assertion_count
 
             if assertion_count == 0:
@@ -304,6 +320,107 @@ class CaseSetEvaluator:
         }
         return score, detail
 
+    def _eval_runtime_pass_rate(self, cases: list, config: dict) -> tuple:
+        """运行时通过率：从JobLog统计用例历史通过率
+
+        Args:
+            cases: 用例数据列表
+            config: 指标配置
+
+        Returns:
+            tuple: (分数, 详情)
+        """
+        try:
+            from apps.tms.job.models import JobLog
+
+            total = len(cases)
+            if total == 0:
+                return 0.0, {"note": "无测试用例"}
+
+            pass_count = 0
+            never_executed = 0
+            case_pass_rates = {}
+
+            for case in cases:
+                case_id = case.get("id")
+                if not case_id:
+                    continue
+
+                logs = JobLog.objects.filter(testcase_id=case_id)
+                log_count = logs.count()
+
+                if log_count == 0:
+                    never_executed += 1
+                    case_pass_rates[str(case_id)] = {"executed": 0, "pass_rate": None}
+                    continue
+
+                # 统计通过次数
+                passed = logs.filter(detail__in=["0", "PASS", "pass"]).count()
+                rate = passed / log_count
+                case_pass_rates[str(case_id)] = {
+                    "executed": log_count,
+                    "pass_rate": round(rate, 2),
+                }
+                if rate >= 0.8:
+                    pass_count += 1
+
+            # 分数：通过率>=80%的用例占比
+            score = pass_count / total if total > 0 else 0
+            detail = {
+                "total_cases": total,
+                "high_pass_rate_count": pass_count,
+                "never_executed_count": never_executed,
+                "sample_rates": dict(list(case_pass_rates.items())[:10]),
+            }
+            return score, detail
+
+        except Exception as e:
+            return 0.0, {"error": str(e)}
+
+    def _eval_defect_detection_rate(self, cases: list, config: dict) -> tuple:
+        """缺陷发现率：从Bug关联统计用例的缺陷发现率
+
+        Args:
+            cases: 用例数据列表
+            config: 指标配置
+
+        Returns:
+            tuple: (分数, 详情)
+        """
+        try:
+            from apps.tms.bug.models import Bug
+
+            total = len(cases)
+            if total == 0:
+                return 0.0, {"note": "无测试用例"}
+
+            found_bugs_count = 0
+            case_bug_counts = {}
+
+            for case in cases:
+                case_id = case.get("id")
+                if not case_id:
+                    continue
+
+                bug_count = Bug.objects.filter(tcs__id=case_id).count()
+                case_bug_counts[str(case_id)] = bug_count
+
+                if bug_count > 0:
+                    found_bugs_count += 1
+
+            # 分数：发现缺陷的用例占比（发现缺陷说明用例有效）
+            score = found_bugs_count / total if total > 0 else 0
+            detail = {
+                "total_cases": total,
+                "cases_with_bugs": found_bugs_count,
+                "cases_without_bugs": total - found_bugs_count,
+                "sample_bug_counts": dict(list(case_bug_counts.items())[:10]),
+            }
+            return score, detail
+
+        except Exception as e:
+            return 0.0, {"error": str(e)}
+
     def _generate_suggestions(self, report: dict) -> list:
         """根据评估结果生成改进建议"""
         suggestions = []
@@ -353,6 +470,22 @@ class CaseSetEvaluator:
                     f"命名标准化不足, 示例: {', '.join(examples[:3])}. "
                     f"建议遵循格式: {detail.get('naming_format', '')}"
                 )
+
+        # 运行时通过率建议
+        if scores.get("runtime_pass_rate", 1) < 0.8:
+            detail = details.get("runtime_pass_rate", {})
+            never_executed = detail.get("never_executed_count", 0)
+            if never_executed:
+                suggestions.append(f"有 {never_executed} 个用例从未执行过，建议补充执行验证")
+            else:
+                suggestions.append("部分用例历史通过率偏低，建议检查用例有效性")
+
+        # 缺陷发现率建议
+        if scores.get("defect_detection_rate", 1) < 0.3:
+            detail = details.get("defect_detection_rate", {})
+            without_bugs = detail.get("cases_without_bugs", 0)
+            if without_bugs:
+                suggestions.append(f"有 {without_bugs} 个用例从未发现过缺陷，建议评估用例覆盖的测试点是否充分")
 
         if not suggestions:
             suggestions.append("用例集质量良好，所有指标均达到基线标准")

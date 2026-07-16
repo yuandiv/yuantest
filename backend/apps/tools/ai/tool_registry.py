@@ -174,11 +174,15 @@ def _register_builtin_tools(registry: ToolRegistry):
         _update_object, _delete_object, _analyze_data,
         _batch_create,
     )
-    from .requirement_tools import _discover_implicit_requirements
+    from .requirement_tools import _discover_implicit_requirements, _analyze_requirement_change_impact, _check_requirement_duplicates
     from .schema_tools import _get_schema
     from .business_tools import (
         _transition_bug_status, _transition_requirement_status,
-        _execute_test_job,
+        _execute_test_job, _analyze_execution_result,
+        _auto_create_bug_from_failure, _analyze_bug_root_cause,
+        _trace_matrix, _auto_fix_script, _check_duplicate_bugs,
+        _closed_loop_feedback, _llm_analyze_failure, _generate_test_report,
+        _deduplicate_testcases, _predict_defect_trend,
     )
 
     # ===== 1. 查询工具（合并 query_objects + get_object_detail + count_objects）=====
@@ -272,7 +276,7 @@ def _register_builtin_tools(registry: ToolRegistry):
     # ===== 3. 批量创建工具 =====
     registry.register(
         name="batch_create",
-        description="批量创建同类型对象。当用户需要一次性创建多个对象时使用此工具。",
+        description="批量创建同类型对象。当用户需要一次性创建多个对象时使用此工具。单次最多支持50个对象，超出请分批调用。",
         parameters={
             "type": "object",
             "properties": {
@@ -411,6 +415,57 @@ def _register_builtin_tools(registry: ToolRegistry):
             "required": ["requirement_id"]
         },
         handler=_discover_implicit_requirements,
+        category="analysis",
+    )
+
+    # ===== 7.5 需求变更影响分析工具 =====
+    registry.register(
+        name="analyze_requirement_change_impact",
+        description="分析需求变更对测试资产的影响范围。当需求关键字段（名称/描述/验收标准/优先级等）变更时，检索关联的测试设计、测试用例、测试计划，返回受影响对象列表和影响等级评估。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "requirement_id": {
+                    "type": "string",
+                    "description": "需求的UUID"
+                },
+                "changed_fields": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "变更的字段名列表（如 ['name', 'desc', 'criteria']），不提供则分析所有关键字段"
+                }
+            },
+            "required": ["requirement_id"]
+        },
+        handler=_analyze_requirement_change_impact,
+        category="analysis",
+    )
+
+    # ===== 7.6 需求重复检测工具 =====
+    registry.register(
+        name="check_requirement_duplicates",
+        description="检查需求之间的重复/相似情况。基于名称相似度(SequenceMatcher)检测同一产品下的重复需求，支持精确匹配和相似度匹配。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "product_id": {
+                    "type": "string",
+                    "description": "产品ID（限定检测范围）"
+                },
+                "requirement_names": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "待检测的需求名称列表"
+                },
+                "similarity_threshold": {
+                    "type": "number",
+                    "description": "相似度阈值（0-1，默认0.7）",
+                    "default": 0.7
+                }
+            },
+            "required": ["product_id", "requirement_names"]
+        },
+        handler=_check_requirement_duplicates,
         category="analysis",
     )
 
@@ -605,7 +660,282 @@ def _register_builtin_tools(registry: ToolRegistry):
         category="knowledge",
     )
 
-    # ===== 13. 脚本质量检查工具 =====
+    # ===== 13. 执行结果分析工具 =====
+    registry.register(
+        name="analyze_execution_result",
+        description="分析测试执行结果，自动分类失败根因（环境问题ENV/用例问题CASE/脚本问题SCRIPT/产品缺陷BUG/待定TODO）。返回失败用例的根因分析分布和详情。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "job_id": {
+                    "type": "string",
+                    "description": "执行任务的UUID"
+                },
+                "execution_id": {
+                    "type": "string",
+                    "description": "执行记录UUID（可选，默认查询最新一次）"
+                }
+            },
+            "required": ["job_id"]
+        },
+        handler=_analyze_execution_result,
+        category="analysis",
+    )
+
+    # ===== 13.5 执行失败自动创建缺陷工具 =====
+    registry.register(
+        name="auto_create_bug_from_failure",
+        description="从测试执行失败自动创建缺陷草稿。当执行结果分析结论为BUG时，自动收集失败信息（用例名/步骤/日志/环境）生成缺陷草稿，草稿需人工确认后激活。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "joblog_id": {
+                    "type": "string",
+                    "description": "执行日志(JobLog)的ID"
+                }
+            },
+            "required": ["joblog_id"]
+        },
+        handler=_auto_create_bug_from_failure,
+        category="mutation",
+    )
+
+    # ===== 13.6 缺陷根因分析工具 =====
+    registry.register(
+        name="analyze_bug_root_cause",
+        description="AI驱动的缺陷根因分析。收集缺陷描述、关联用例、执行日志等信息，推断根因类别（代码缺陷/设计缺陷/安全缺陷/性能缺陷/数据问题/环境问题/测试脚本问题），并生成修复建议和类似历史缺陷。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "bug_id": {
+                    "type": "string",
+                    "description": "缺陷的UUID"
+                }
+            },
+            "required": ["bug_id"]
+        },
+        handler=_analyze_bug_root_cause,
+        category="analysis",
+    )
+
+    # ===== 13.7 全链路追溯矩阵工具 =====
+    registry.register(
+        name="trace_matrix",
+        description="全链路追溯矩阵。支持正向追溯（需求->设计->用例->执行->缺陷）和反向追溯（缺陷->用例->设计->需求）。通过 source_type 和 source_id 指定起点，direction 控制追溯方向。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "source_type": {
+                    "type": "string",
+                    "enum": ["requirement", "design", "testcase", "bug", "execution"],
+                    "description": "追溯起点的对象类型"
+                },
+                "source_id": {
+                    "type": "string",
+                    "description": "追溯起点的对象UUID"
+                },
+                "direction": {
+                    "type": "string",
+                    "enum": ["forward", "backward"],
+                    "description": "追溯方向：forward=正向（源头到末端），backward=反向（末端到源头）",
+                    "default": "forward"
+                }
+            },
+            "required": ["source_type", "source_id"]
+        },
+        handler=_trace_matrix,
+        category="analysis",
+    )
+
+    # ===== 13.8 脚本执行失败自动修复工具 =====
+    registry.register(
+        name="auto_fix_script",
+        description="脚本执行失败自动修复。收集失败日志+原始脚本+用例步骤，生成修复建议。仅对分析结论为SCRIPT的失败用例有效。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "joblog_id": {
+                    "type": "string",
+                    "description": "执行日志(JobLog)的ID"
+                }
+            },
+            "required": ["joblog_id"]
+        },
+        handler=_auto_fix_script,
+        category="mutation",
+    )
+
+    # ===== 13.9 重复缺陷自动检测工具 =====
+    registry.register(
+        name="check_duplicate_bugs",
+        description="检查缺陷是否与已有缺陷重复。支持两种模式：1) 提供 bug_id 检查已有缺陷的重复情况；2) 提供 name（可选 description）检查待创建缺陷是否重复。三级匹配策略：精确匹配 -> 名称相似度匹配 -> 名称+描述混合相似度匹配。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "bug_id": {
+                    "type": "string",
+                    "description": "已有缺陷ID（模式1：检查已有缺陷是否重复）"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "缺陷名称（模式2：检查待创建缺陷是否重复）"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "缺陷描述（模式2：辅助相似度判断）"
+                },
+                "product_id": {
+                    "type": "string",
+                    "description": "产品ID（限定检测范围，提高准确性）"
+                },
+                "similarity_threshold": {
+                    "type": "number",
+                    "description": "相似度阈值（0-1，默认0.7）",
+                    "default": 0.7
+                }
+            }
+        },
+        handler=_check_duplicate_bugs,
+        category="analysis",
+    )
+
+    # ===== 13.10 智能测试闭环反馈工具 =====
+    registry.register(
+        name="closed_loop_feedback",
+        description="智能测试闭环反馈：缺陷->用例优化、执行->设计改进。通过 action 参数选择操作：bug_closed（缺陷关闭后评估用例改进）、execution_completed（执行完成后更新用例有效性评分）、review_stale_cases（检查长期未执行或持续失败的用例）。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": ["bug_closed", "execution_completed", "review_stale_cases"],
+                    "description": "反馈类型：bug_closed=缺陷关闭反馈，execution_completed=执行结果反馈，review_stale_cases=陈旧用例检查"
+                },
+                "bug_id": {
+                    "type": "string",
+                    "description": "缺陷ID（action=bug_closed时必填）"
+                },
+                "job_id": {
+                    "type": "string",
+                    "description": "执行任务ID（action=execution_completed时必填）"
+                },
+                "execution_id": {
+                    "type": "string",
+                    "description": "执行记录ID（action=execution_completed时可选）"
+                },
+                "product_id": {
+                    "type": "string",
+                    "description": "产品ID（action=review_stale_cases时必填）"
+                }
+            },
+            "required": ["action"]
+        },
+        handler=_closed_loop_feedback,
+        category="analysis",
+    )
+
+    # ===== 13.11 LLM辅助分析工具 =====
+    registry.register(
+        name="llm_analyze_failure",
+        description="对启发式规则无法分类的失败用例进行LLM深度分析。支持两种模式：1) 提供joblog_id分析单个用例；2) 提供job_id批量分析该任务下所有TODO分类的失败用例。分析结果会自动回写到JobLog.analysis字段。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "joblog_id": {
+                    "type": "string",
+                    "description": "执行日志ID（模式1：分析单个用例）"
+                },
+                "job_id": {
+                    "type": "string",
+                    "description": "执行任务ID（模式2：批量分析TODO用例）"
+                },
+                "execution_id": {
+                    "type": "string",
+                    "description": "执行记录ID（模式2时可选，默认取最新）"
+                }
+            }
+        },
+        handler=_llm_analyze_failure,
+        category="analysis",
+    )
+
+    # ===== 13.12 测试报告自动生成工具 =====
+    registry.register(
+        name="generate_test_report",
+        description="基于执行记录自动生成测试报告。自动收集执行数据，生成包含执行概要、模块覆盖率、缺陷分布、风险项和改进建议的结构化报告内容。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "report_id": {
+                    "type": "string",
+                    "description": "测试报告ID（必填，用于更新已有报告）"
+                },
+                "job_id": {
+                    "type": "string",
+                    "description": "执行任务ID（可选，自动关联最近执行记录）"
+                },
+                "execution_id": {
+                    "type": "string",
+                    "description": "执行记录ID（可选，指定特定执行记录）"
+                }
+            },
+            "required": ["report_id"]
+        },
+        handler=_generate_test_report,
+        category="mutation",
+    )
+
+    # ===== 13.13 用例去重工具 =====
+    registry.register(
+        name="deduplicate_testcases",
+        description="检测产品下的重复测试用例。基于名称相似度(60%权重)和步骤内容相似度(40%权重)检测冗余用例，返回合并建议。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "product_id": {
+                    "type": "string",
+                    "description": "产品ID（必填）"
+                },
+                "module_id": {
+                    "type": "string",
+                    "description": "模块ID（可选，限定检测范围）"
+                },
+                "similarity_threshold": {
+                    "type": "number",
+                    "description": "综合相似度阈值（0-1，默认0.8）",
+                    "default": 0.8
+                }
+            },
+            "required": ["product_id"]
+        },
+        handler=_deduplicate_testcases,
+        category="analysis",
+    )
+
+    # ===== 13.14 缺陷趋势预测工具 =====
+    registry.register(
+        name="predict_defect_trend",
+        description="基于历史缺陷数据预测缺陷趋势。分析缺陷收敛趋势、重启率、修复时长等指标，生成预警信息。趋势分类：converging(收敛中)、stable(稳定)、diverging(发散)。",
+        parameters={
+            "type": "object",
+            "properties": {
+                "product_id": {
+                    "type": "string",
+                    "description": "产品ID（必填）"
+                },
+                "days": {
+                    "type": "integer",
+                    "description": "分析天数（默认30天）",
+                    "default": 30
+                }
+            },
+            "required": ["product_id"]
+        },
+        handler=_predict_defect_trend,
+        category="analysis",
+    )
+
+    # ===== 14. 脚本质量检查工具 =====
     def _generate_and_validate_script(arguments, user):
         """生成测试脚本并自动质量检查，合格后回填到用例"""
         testcase_id = arguments["testcase_id"]

@@ -5,10 +5,14 @@
 
 from .pytest_adapter import PytestAdapter
 from .playwright_adapter import PlaywrightAdapter
+from .robot_adapter import RobotAdapter
+from .cypress_adapter import CypressAdapter
 
 ADAPTER_REGISTRY = {
     "pytest": PytestAdapter,
     "playwright": PlaywrightAdapter,
+    "robot": RobotAdapter,
+    "cypress": CypressAdapter,
 }
 
 

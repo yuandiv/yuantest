@@ -46,6 +46,20 @@ class TestCase(CoreModel):
         default=dict, null=True, blank=True, verbose_name="AI生成配置",
         help_text="AI生成脚本时的配置信息"
     )
+    effectiveness_score = models.FloatField(
+        default=0.0,
+        verbose_name="有效性评分",
+        help_text="基于历史通过率和缺陷发现率计算，0-100分"
+    )
+    design = models.ForeignKey(
+        to="tms.TestDesign",
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="testcases",
+        db_constraint=False,
+        verbose_name="关联测试设计",
+        help_text="用例来源的测试设计，建立设计->用例的直接追溯链"
+    )
 
     def __str__(self) -> str:
         return self.number

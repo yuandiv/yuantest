@@ -145,3 +145,120 @@ def monitor_and_update_progress(testcases_results, job_id, total_cases):
         completed = sum(result.ready() for result in testcases_results.results)
         percentage = (completed / total_cases) * 100
         update_job(job_id, percentage=percentage)
+
+
+@app.task
+def analyze_execution_result(job_id, job_execution_id):
+    """AI自动分析执行结果
+
+    执行完成后自动触发，收集失败用例信息并自动填充analysis字段。
+
+    Args:
+        job_id: 任务ID
+        job_execution_id: 执行记录ID
+    """
+    from apps.tms.job.utils.db import update_execution_case
+    from apps.tms.models import JobLog, JobExecution
+
+    try:
+        job_logs = JobLog.objects.filter(job_execution=job_execution_id)
+        failed_logs = []
+
+        for log in job_logs:
+            # 检测失败用例（detail字段为"1"或"FAIL"表示失败）
+            if log.detail in ("1", "FAIL", "fail", "error"):
+                failed_logs.append(log)
+
+        if not failed_logs:
+            # 全部通过，无需分析
+            return
+
+        # 对每个失败用例进行自动分析
+        for log in failed_logs:
+            analysis = _auto_analyze_failure(log)
+            if analysis:
+                update_execution_case(log.id, analysis=analysis)
+
+        # 更新执行记录的分析摘要
+        total = job_logs.count()
+        failed_count = len(failed_logs)
+        analysis_summary = _build_analysis_summary(failed_logs, total)
+        JobExecution.objects.filter(id=job_execution_id).update(
+            detail=analysis_summary
+        )
+
+    except Exception as e:
+        traceback.print_exc()
+
+
+def _auto_analyze_failure(job_log):
+    """根据失败用例信息自动分析根因分类
+
+    基于用例脚本、执行日志、步骤等信息进行启发式分类。
+
+    Args:
+        job_log: JobLog对象
+
+    Returns:
+        str: 分析结论（ENV/CASE/SCRIPT/BUG/TODO）
+    """
+    # 如果已有分析结论，跳过
+    if job_log.analysis:
+        return job_log.analysis
+
+    script = job_log.script or ""
+    steps = job_log.steps or []
+    detail = job_log.detail or ""
+
+    # 启发式规则：根据脚本和执行信息推断根因
+    # 无脚本的用例失败 -> 用例问题
+    if not script.strip():
+        return "CASE"
+
+    # 脚本中有语法错误特征（如SyntaxError、ImportError） -> 脚本问题
+    script_error_keywords = ["SyntaxError", "ImportError", "ModuleNotFoundError", "NameError", "IndentationError"]
+    if any(kw in (detail or "") for kw in script_error_keywords):
+        return "SCRIPT"
+
+    # 脚本中有连接/超时错误特征 -> 环境问题
+    env_error_keywords = ["ConnectionError", "TimeoutError", "ConnectionRefused", "connect timed out", "503", "502", "ENOTFOUND"]
+    if any(kw in (detail or "") for kw in env_error_keywords):
+        return "ENV"
+
+    # 脚本中有断言失败特征 -> 可能是产品缺陷
+    assertion_keywords = ["AssertionError", "AssertionError", "expect", "assert", "Expected", "但实际"]
+    if any(kw in (detail or "") for kw in assertion_keywords):
+        return "BUG"
+
+    # 默认标记为待定
+    return "TODO"
+
+
+def _build_analysis_summary(failed_logs, total):
+    """构建执行结果分析摘要
+
+    Args:
+        failed_logs: 失败的JobLog列表
+        total: 总用例数
+
+    Returns:
+        str: 分析摘要文本
+    """
+    analysis_counts = {"ENV": 0, "CASE": 0, "SCRIPT": 0, "BUG": 0, "TODO": 0}
+    for log in failed_logs:
+        analysis = log.analysis or "TODO"
+        # 重新分析未分类的
+        if analysis == "TODO":
+            analysis = _auto_analyze_failure(log)
+            if analysis and analysis != "TODO":
+                from apps.tms.job.utils.db import update_execution_case
+                update_execution_case(log.id, analysis=analysis)
+        analysis_counts[analysis] = analysis_counts.get(analysis, 0) + 1
+
+    parts = [f"共{total}个用例，{len(failed_logs)}个失败。"]
+    parts.append(f"根因分析: 环境问题{analysis_counts.get('ENV', 0)}个, "
+                 f"用例问题{analysis_counts.get('CASE', 0)}个, "
+                 f"脚本问题{analysis_counts.get('SCRIPT', 0)}个, "
+                 f"产品缺陷{analysis_counts.get('BUG', 0)}个, "
+                 f"待定{analysis_counts.get('TODO', 0)}个。")
+    return " ".join(parts)

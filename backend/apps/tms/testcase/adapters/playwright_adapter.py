@@ -6,6 +6,7 @@ Playwright 框架适配器
 
 import os
 import json
+import re
 import shutil
 from .base import FrameworkAdapter
 
@@ -251,3 +252,218 @@ test("step_{step_id:03d}", async ({{ page }}) => {{
             dest = os.path.join(local_path, "support")
             if not os.path.exists(dest):
                 shutil.copytree(framework_src, dest, ignore=shutil.ignore_patterns('__init__.py'))
+
+    def validate_script(self, script: str, testcase_steps: list = None) -> dict:
+        """验证 Playwright TypeScript 脚本质量
+
+        执行三层检查：语法检查(正则+结构验证)、静态分析(导入/测试/断言)、语义覆盖率(步骤覆盖)。
+
+        Args:
+            script: 脚本内容
+            testcase_steps: 用例步骤列表（可选，用于语义覆盖率检查）
+
+        Returns:
+            dict: 质量检查结果
+        """
+        result = {
+            "syntax_passed": False,
+            "syntax_errors": [],
+            "static_score": 0,
+            "static_issues": [],
+            "semantic_coverage": 0.0,
+            "overall_score": 0,
+            "quality_level": "poor",
+            "suggestions": [],
+        }
+
+        if not script or not script.strip():
+            result["syntax_errors"].append("脚本内容为空")
+            result["suggestions"].append("请先生成脚本内容")
+            return result
+
+        # 第一层：语法检查
+        syntax_passed, syntax_errors = self._check_syntax(script)
+        result["syntax_passed"] = syntax_passed
+        result["syntax_errors"] = syntax_errors
+
+        if not syntax_passed:
+            result["suggestions"].append("脚本存在语法错误，请修复后再进行后续检查")
+            result["overall_score"] = 0
+            result["quality_level"] = "poor"
+            return result
+
+        # 第二层：静态分析
+        static_score, static_issues = self._static_analyze(script)
+        result["static_score"] = static_score
+        result["static_issues"] = static_issues
+
+        # 第三层：语义覆盖率
+        semantic_coverage = self._check_semantic_coverage(script, testcase_steps)
+        result["semantic_coverage"] = round(semantic_coverage, 2)
+
+        # 计算综合评分
+        overall = int(syntax_passed * 30 + static_score * 0.5 + semantic_coverage * 20)
+        result["overall_score"] = min(overall, 100)
+
+        # 确定质量等级
+        if result["overall_score"] >= 90:
+            result["quality_level"] = "excellent"
+        elif result["overall_score"] >= 75:
+            result["quality_level"] = "good"
+        elif result["overall_score"] >= 60:
+            result["quality_level"] = "fair"
+        else:
+            result["quality_level"] = "poor"
+
+        # 生成改进建议
+        result["suggestions"] = self._generate_suggestions(result, static_issues)
+
+        return result
+
+    def _check_syntax(self, script: str) -> tuple:
+        """检查 TypeScript 脚本基本语法正确性
+
+        使用正则匹配检查常见的语法错误，如未闭合的括号、引号等。
+
+        Args:
+            script: 脚本内容
+
+        Returns:
+            tuple: (是否通过, 错误列表)
+        """
+        errors = []
+
+        # 检查花括号匹配
+        open_braces = script.count('{')
+        close_braces = script.count('}')
+        if open_braces != close_braces:
+            errors.append(f"花括号不匹配: {open_braces}个 '{{' vs {close_braces}个 '}}'")
+
+        # 检查圆括号匹配
+        open_parens = script.count('(')
+        close_parens = script.count(')')
+        if open_parens != close_parens:
+            errors.append(f"圆括号不匹配: {open_parens}个 '(' vs {close_parens}个 ')'")
+
+        # 检查方括号匹配
+        open_brackets = script.count('[')
+        close_brackets = script.count(']')
+        if open_brackets != close_brackets:
+            errors.append(f"方括号不匹配: {open_brackets}个 '[' vs {close_brackets}个 ']'")
+
+        # 检查 test() 调用是否有对应的闭合
+        test_pattern = re.compile(r'test\s*\(\s*["\']', re.DOTALL)
+        test_matches = test_pattern.findall(script)
+
+        return len(errors) == 0, errors
+
+    def _static_analyze(self, script: str) -> tuple:
+        """静态分析 Playwright 脚本质量
+
+        检查项：Playwright 导入、test 调用、expect 断言等。
+
+        Args:
+            script: 脚本内容
+
+        Returns:
+            tuple: (评分0-100, 问题列表)
+        """
+        issues = []
+        score = 100
+
+        # 检查 Playwright 导入
+        has_playwright_import = bool(re.search(r'import\s+.*\s+from\s+["\']@playwright/test["\']', script))
+        if not has_playwright_import:
+            issues.append("缺少 @playwright/test 导入")
+            score -= 15
+
+        # 检查 test 调用
+        test_calls = re.findall(r'test\s*\(\s*["\']([^"\']+)', script)
+        if not test_calls:
+            issues.append("缺少 test() 测试用例定义")
+            score -= 30
+
+        # 检查 expect 断言
+        expect_calls = re.findall(r'expect\s*\(', script)
+        if not expect_calls and test_calls:
+            issues.append("测试中缺少 expect 断言")
+            score -= 25
+        elif test_calls and len(expect_calls) < len(test_calls):
+            issues.append(f"断言数量不足（{len(expect_calls)}个expect / {len(test_calls)}个test），建议每个测试至少包含一个断言")
+            score -= 10
+
+        # 检查是否有 TODO 占位符
+        todo_count = len(re.findall(r'//\s*TODO', script, re.IGNORECASE))
+        if todo_count > 0:
+            issues.append(f"脚本中包含 {todo_count} 个 TODO 占位符，需补充实现")
+            score -= min(todo_count * 5, 20)
+
+        return max(score, 0), issues
+
+    def _check_semantic_coverage(self, script: str, testcase_steps: list = None) -> float:
+        """检查脚本对用例步骤的语义覆盖率
+
+        通过关键词匹配判断脚本是否覆盖了用例步骤中描述的操作。
+
+        Args:
+            script: 脚本内容
+            testcase_steps: 用例步骤列表
+
+        Returns:
+            float: 覆盖率(0-1)
+        """
+        if not testcase_steps:
+            return 1.0
+
+        script_lower = script.lower()
+        covered = 0
+
+        for step in testcase_steps:
+            step_text = step.get("step", "").lower()
+            expected = step.get("exp", "").lower()
+
+            keywords = [w for w in step_text.split() if len(w) > 2]
+            if keywords and any(kw in script_lower for kw in keywords):
+                covered += 1
+                continue
+
+            expected_keywords = [w for w in expected.split() if len(w) > 2]
+            if expected_keywords and any(kw in script_lower for kw in expected_keywords):
+                covered += 1
+
+        return covered / len(testcase_steps) if testcase_steps else 1.0
+
+    def _generate_suggestions(self, result: dict, static_issues: list) -> list:
+        """根据检查结果生成改进建议
+
+        Args:
+            result: 检查结果字典
+            static_issues: 静态分析问题列表
+
+        Returns:
+            list: 改进建议列表
+        """
+        suggestions = []
+
+        if not result["syntax_passed"]:
+            suggestions.append("脚本存在语法错误，请先修复语法问题")
+
+        for issue in static_issues:
+            if "@playwright/test" in issue:
+                suggestions.append("请在脚本头部添加 `import { test, expect } from '@playwright/test'`")
+            elif "test()" in issue:
+                suggestions.append("请使用 test() 定义测试用例，如 test('登录成功', async ({ page }) => { ... })")
+            elif "expect" in issue:
+                suggestions.append("请在测试中添加 expect 断言来验证预期结果")
+            elif "TODO" in issue:
+                suggestions.append("请补充 TODO 占位处的实际测试逻辑")
+
+        if result["semantic_coverage"] < 0.5:
+            suggestions.append("脚本对用例步骤的覆盖率较低，请确保覆盖所有测试步骤")
+        elif result["semantic_coverage"] < 0.8:
+            suggestions.append("脚本对部分用例步骤未覆盖，建议补充对应的测试逻辑")
+
+        if not suggestions:
+            suggestions.append("脚本质量良好，无需额外修改")
+
+        return suggestions

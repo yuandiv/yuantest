@@ -89,6 +89,31 @@ class Bug(CoreModel):
     )
     closed_time = models.DateTimeField(null=True, blank=True, verbose_name="关闭时间")
 
+    # AI分析扩展字段
+    root_cause_category = models.CharField(
+        max_length=50, blank=True, default="",
+        verbose_name="根因分类",
+        help_text="AI根因分析结论: code_defect/design_defect/security_defect/performance_defect/data_defect/environment_defect/test_script_defect"
+    )
+    duplicate_of = models.ForeignKey(
+        to="self",
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name="duplicates",
+        db_constraint=False,
+        verbose_name="重复缺陷",
+        help_text="标记此缺陷为指定缺陷的重复"
+    )
+    similarity_score = models.FloatField(
+        null=True, blank=True,
+        verbose_name="相似度评分"
+    )
+    commit_ids = models.JSONField(
+        default=list, blank=True,
+        verbose_name="关联代码提交",
+        help_text="关联的代码提交哈希列表"
+    )
+
     def save(self, *args, **kwargs):
         if self.pk:
             original = Bug.objects.filter(id=self.pk).first()
